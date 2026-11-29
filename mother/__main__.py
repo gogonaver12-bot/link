@@ -100,6 +100,11 @@ def cmd_daily():
         log += ["## 자동 파이프라인"] + ([f"- {r}" for r in ran] or ["- 오늘 실행할 것 없음"])
         ups = [agents.upgrade(n) for n in agents.all_agents()]
         log += ["## 에이전트 업그레이드"] + [f"- {u['name']} → v{u['version']}" for u in ups if u] or ["- 없음"]
+        try:  # 비서 자가 학습: 반복된 자가검수 문제 → 교훈 규칙 (토큰 0)
+            from . import bisa
+            log += ["## 🤵 비서 자가 학습", bisa.learn()]
+        except Exception as e:
+            log += ["## 🤵 비서 자가 학습", f"- 실패: {str(e)[:120]}"]
         log += ["## 작업큐", cmd_jobs()]
         try:  # Superpowers systematic-debugging 방식으로 최근 에러 자동 진단
             from . import doctor
@@ -166,6 +171,8 @@ def main(argv=None):
     od = sp.add_parser("order", help="크몽·숨고 주문 처리: order <blog|review|detail|translate|ppt> \"고객 요청\"")
     od.add_argument("service"); od.add_argument("request")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
+    sp.add_parser("bisa", help='AI 비서: bisa "오더"(PPT 강의·조사자료·이미지 자동) / list / add / plugin / feedback / upgrade / sessions / absorb'
+                  ).add_argument("words", nargs="*")
     lc = sp.add_parser("local", help="PC 렌더 쇼츠: local plan <horror|ainews> \"브리프\" [--speed 0.85] / local list")
     lc.add_argument("action", choices=["plan", "list"]); lc.add_argument("kind", nargs="?", default="horror")
     lc.add_argument("brief", nargs="?", default=""); lc.add_argument("--speed", type=float)
@@ -368,6 +375,9 @@ def main(argv=None):
     elif x.cmd == "doctor":
         from . import doctor
         p(doctor.run())
+    elif x.cmd == "bisa":
+        from . import bisa
+        p(bisa.cli(x.words))
     elif x.cmd == "hub":
         from . import hub
         p(hub.sync_claude())

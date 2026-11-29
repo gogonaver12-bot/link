@@ -16,6 +16,12 @@
 - 최초 1회: 저장소 Settings → Pages → Branch `main` / `(root)` → Save
 - 앱에서 바로 실행하려면: 앱 ⚙️ 설정 → 깃허브 토큰(이 저장소만, Actions 읽기/쓰기) 붙여넣기
 
+## 🤵 AI 비서 (bisa) — 오더 한 줄로 PPT 강의·조사자료·이미지
+- 깃허브 이슈 제목을 `비서: 인공지능 윤리 강의 PPT 10장` 으로 만들면 자동 실행 → 결과 링크가 댓글로 (또는 Actions → ai-secretary)
+- 내 PC: `python -m mother bisa "광합성 강의 조사자료 정리해줘"` · `bisa "벚꽃길 사진 2장"` · `bisa feedback "고칠 점"`
+- 맞는 기능·AI 팀원 자동 선택 → 자가 검수 점수 미달이면 스스로 고쳐 다시 → 반복 문제는 교훈으로 저장. 팀원 추가 `bisa add`, 기능 추가 `bisa plugin`, 다른 세션 작업 가져오기 `bisa sessions`
+- 자세히: [mother/bisa/README.md](mother/bisa/README.md)
+
 ## 2. 모든 AI 통합 (16종)
 Claude · Gemini · Groq · Cerebras · OpenRouter · Mistral · Ollama(내 PC) · ChatGPT · DeepSeek · Grok · Qwen · Kimi · Together · Upstage Solar · 네이버 HyperCLOVA X · Perplexity
 - **키만 Secrets에 넣으면 자동 연결** (`.env.example` 참고). 새 AI는 `config.yaml → providers`에 한 줄 추가
