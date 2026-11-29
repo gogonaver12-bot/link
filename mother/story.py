@@ -10,7 +10,7 @@ import zlib
 import subprocess
 import sys
 
-from . import cinematic, continuity, providers, store
+from . import cinematic, motion, continuity, providers, store
 
 DIR = store.ROOT / "stories"
 SHORTS = store.ROOT / "shorts_factory"
@@ -182,8 +182,10 @@ def _write(b, n):
         '"description":"","tags":[""]}. ' + f"장면 {_cfg()['scenes']}개(합쳐 약 {_cfg()['minutes']}분), 첫 장면은 3초 안에 궁금증. "
         "한 화에 다 밝히지 말 것: 이번 화 계획 범위만 다루고, 질문 하나에 답하면 더 큰 질문 하나를 남김. 중간쯤 작은 반전 1개, "
         "마지막 장면은 결정적 순간 직전에 끊기(클리프행어). "
+        "감정 스토리보드: 시청자 감정을 건드릴 핵심 순간 하나(억울함·그리움·두려움·지키고 싶은 마음 중 하나)를 정하고, "
+        "그 순간은 대사보다 표정·침묵·손짓 클로즈업으로 보여줌. "
         + cinematic.WRITER_RULE + " " + RULES
-        + _owner_rules(), "story_writer")
+        + motion.brief(b.get("genre", "")) + _owner_rules(), "story_writer")
 
 
 def _veo_prompt(b, sc, speak=None):

@@ -813,3 +813,11 @@ def test_cinematic_golden_formula():
     assert "RED V-Raptor" in cinematic.lens("Low-angle tracking shot following a runner")
     assert cinematic.compose("Close-up, slow dolly in on [a] crying").startswith("Close-up, slow dolly in")
     assert "English:" not in cinematic.compose("Wide shot, crane up over a farm", "English: A remote farming village")
+
+
+def test_motion_bible_brief_and_link_check(monkeypatch, tmp_path):
+    from mother import motion, store
+    monkeypatch.setattr(store, "SKILLS", tmp_path)
+    assert "유튜브 링크" in motion.learn("사극 칼싸움", ["https://example.com/x"])  # 유튜브 아니면 거절
+    (tmp_path / "motion-사극-칼싸움.md").write_text("---\ndescription: x\n---\n# 사극 칼싸움 모션 바이블\n1 무게 이동 먼저", encoding="utf-8")
+    assert "무게 이동" in motion.brief("판타지 사극 칼싸움") and motion.brief("로맨스") == ""
