@@ -34,7 +34,7 @@ def main():
     print("브라우저가 열리면 " + ("AI 실사 드라마 채널을 선택" if story else "업로드할 새 채널(예: F ai-LAB)을 선택" if youtube_only else "내 구글 계정 선택")
           + " → (확인되지 않은 앱 경고가 나오면 '고급' → '이동') → 허용")
     flow = InstalledAppFlow.from_client_secrets_file(str(secret_file), scopes)
-    creds = flow.run_local_server(port=0, prompt="consent", access_type="offline")
+    creds = flow.run_local_server(port=0, prompt="consent select_account", access_type="offline")
     if not creds.refresh_token:
         sys.exit("refresh token 을 못 받았어요. 다시 실행해서 '허용'을 눌러 주세요.")
     info = json.loads(secret_file.read_text(encoding="utf-8"))

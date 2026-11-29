@@ -12,3 +12,10 @@
 1. youtube.com → 프로필 → 채널 전환 → **채널 만들기** → 이름 `F ai-LAB`
 2. 이 폴더의 `google_login_youtube.bat` 더블클릭 → 브라우저에서 **F ai-LAB** 선택 → 허용
 3. `YOUTUBE_OAUTH_REFRESH_TOKEN` 이 Secrets 에 저장되면 다음 실행부터 숏츠는 새 채널로 올라가요 (블로그는 기존 계정 그대로)
+
+
+## AI 실사 드라마를 다른 구글 계정으로 올리기
+1. 다른 구글 계정으로 youtube.com 로그인 → 프로필 → **채널 만들기** (이름 예: AI 실사 드라마)
+2. 구글 클라우드 콘솔 → API 및 서비스 → OAuth 동의 화면 → **테스트 사용자**에 그 다른 계정 이메일 추가 (앱이 '테스트' 상태일 때 필수, 안 하면 "액세스 차단됨")
+3. PC에서 `google_login_story.bat` 실행 → 브라우저에서 **다른 계정** 선택 → 허용 → `YOUTUBE_STORY_REFRESH_TOKEN` 자동 저장
+4. 그 전까지 만든 드라마는 메인 채널에 안 올리고 보관함(GitHub 릴리스 story-backlog)에 저장 → 연결되면 매일 실행 때 오래된 순서로 자동 업로드

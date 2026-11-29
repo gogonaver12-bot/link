@@ -93,6 +93,13 @@ def cmd_daily():
                 raise
             except Exception as e:
                 log += [f"## {name}", f"- 실패: {type(e).__name__}: {str(e)[:150]}"]
+        try:  # 드라마 계정이 연결됐으면 보관함에 쌓인 AI 실사 드라마부터 그 계정에 업로드
+            from . import backlog
+            done_bl = backlog.flush()
+            if done_bl or backlog.items():
+                log += ["## 📦 AI 실사 드라마 보관함"] + (done_bl or [f"- {len(backlog.items())}편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)"])
+        except Exception as e:
+            log += ["## 📦 AI 실사 드라마 보관함", f"- 실패: {str(e)[:150]}"]
         if store.now().weekday() == 0:  # 매주 월요일: 모든 사업·파이프라인 재검증 → 살아남은 것만 유지
             from . import viability
             log += ["## 🧪 주간 생존 토너먼트"] + [f"- {r}" for r in viability.test_all()]

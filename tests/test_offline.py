@@ -842,3 +842,16 @@ def test_split_look_word_boundaries():
                                "wearing tactical black combat gear with arm patch, holstered sidearm")
     assert f["age"] == "32 years old" and "cold sharp eyes" in f["face"] and "scarred" in f["face"]  # 'cold'≠나이, 'scarred'≠소품
     assert "combat gear" in f["outfit"] and f["props"] == "holstered sidearm" and f["body"] == "athletic build"
+
+
+def test_story_goes_to_backlog_not_main_channel(monkeypatch, tmp_path):
+    from mother import backlog, store
+    monkeypatch.setattr(store, "DATA", tmp_path)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    monkeypatch.delenv("YOUTUBE_STORY_REFRESH_TOKEN", raising=False)
+    mp4 = tmp_path / "story-x-ep01.mp4"
+    mp4.write_bytes(b"0")
+    msg = backlog.hold(mp4, {"title": "x 1화", "story": True})
+    assert "보관함" in msg and backlog.items()[0]["file"] == "story-x-ep01.mp4"
+    assert backlog.flush() == []  # 드라마 계정 연결 전엔 아무것도 안 올림
