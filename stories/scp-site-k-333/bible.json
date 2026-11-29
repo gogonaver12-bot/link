@@ -11,21 +11,45 @@
       "name": "강도진",
       "role": "신입 연구원 (Subject of Anomaly)",
       "voice": "male",
-      "look": "English: 25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge"
+      "look": "English: 25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge",
+      "fixed": {
+        "age": "25 years old",
+        "face": "sharp facial features, pale skin, tired dark circles under eyes",
+        "hair": "messy black hair",
+        "outfit": "a crisp white lab coat over a plain navy shirt",
+        "props": "silver ID badge",
+        "body": "slender build"
+      }
     },
     {
       "id": "sojin",
       "name": "한소진",
       "role": "수석 보안관 (Lead Security Officer)",
       "voice": "female",
-      "look": "English: 32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm"
+      "look": "English: 32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm",
+      "fixed": {
+        "age": "32 years old",
+        "face": "cold sharp eyes, scarred left eyebrow",
+        "hair": "tied-back dark brown hair",
+        "outfit": "tactical black combat gear with Foundation arm patch",
+        "props": "holstered sidearm",
+        "body": "athletic and sturdy build"
+      }
     },
     {
       "id": "doctorlee",
       "name": "이박사",
       "role": "격리 구역 책임 연구원 (Site Director)",
       "voice": "old_male",
-      "look": "English: 55 years old, deep wrinkles, silver-rimmed glasses, receding gray hair, stooped posture, wearing a stained white lab coat and black leather gloves, expressionless demeanor"
+      "look": "English: 55 years old, deep wrinkles, silver-rimmed glasses, receding gray hair, stooped posture, wearing a stained white lab coat and black leather gloves, expressionless demeanor",
+      "fixed": {
+        "age": "55 years old",
+        "face": "deep wrinkles, expressionless demeanor",
+        "hair": "receding gray hair",
+        "outfit": "a stained white lab coat and black leather gloves",
+        "props": "silver-rimmed glasses",
+        "body": "stooped posture"
+      }
     }
   ],
   "mystery": "새벽 3시 33분의 존재는 신입 도진의 미래 시체가 아니라, 재단이 인간의 기억을 조작해 무한히 반복시키는 '시간 루프 실험'의 실패작이다. 도진은 이미 100번째 투입된 클론이며, 매일 밤 격리실에서 소멸하고 있었다.",

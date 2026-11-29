@@ -834,3 +834,11 @@ def test_free_talk_skips_without_hf_token(monkeypatch, tmp_path):
     a = tmp_path / "a.mp3"
     a.write_bytes(b"x")
     assert hftalk.talk(tmp_path / "i.jpg", a, tmp_path / "o.mp4") is None and hftalk._quota["out"]  # 5분 대기 없이 바로 건너뜀
+
+
+def test_split_look_word_boundaries():
+    from mother import continuity
+    f = continuity._split_look("English: 32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic build, "
+                               "wearing tactical black combat gear with arm patch, holstered sidearm")
+    assert f["age"] == "32 years old" and "cold sharp eyes" in f["face"] and "scarred" in f["face"]  # 'cold'≠나이, 'scarred'≠소품
+    assert "combat gear" in f["outfit"] and f["props"] == "holstered sidearm" and f["body"] == "athletic build"
