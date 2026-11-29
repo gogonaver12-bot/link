@@ -3,6 +3,7 @@
 통합 검색: `python -m mother search all "할 일"` · 앱 → 더보기 → 🔎 통합 검색
 
 ## 스킬
+- **ai-secretary** — PPT 강의·강의 조사자료 정리·사진/이미지 생성·AI 팀원 지시를 오더 한 줄로 처리하는 LINK AI 비서(bisa) 사용법. 사용자가 강의 자료, 발표 PPT, 슬라이드, 조사 정리, 이미지/사진 생성, 새 에이전트 추가를 원할 때. (`skills/ai-secretary.md`)
 - **company_work_prompts** — 업무 비서용 프롬프트 15종 — 이메일, 회의록, 주간보고, 기획서, 엑셀, 요약, 보고 문장, 우선순위, 클레임, PPT, 채용, 협상, 매뉴얼, 브레인스토밍 (`skills/company_work_prompts.md`)
 - **growth-marketing-os-funnel-decomposition** — Senior performance analyst skill that answers "why did sales drop (or jump)?" using rigorous funnel decomposition. Use whenever store metric (`skills/growth-marketing-os-funnel-decomposition.md`)
 - **local-shorts-factory** — Use when the user wants a horror 3D or AI news short rendered with the PC video factory (Supertonic TTS, Blender) instead of the cloud pipel (`skills/local-shorts-factory.md`)

@@ -39,6 +39,14 @@ business:
   kill_after_days: 30      #   30일 경과 → 탈락
   target_roi: 1.0          # ROI 100% 이상 → 확장(scale)
 
+bisa:                      # 🤵 AI 비서: python -m mother bisa "오더"
+  slides: 10               # PPT 본문 기본 장수 (오더에 "15장"이라 쓰면 그 수)
+  lecture_images: 3        # 강의 PPT에 넣을 AI 이미지 수 (0 = 끔, 오더에 "이미지 없이"도 가능)
+  theme: 파랑              # 파랑·초록·주황·회색·보라
+  pass_score: 75           # 자가 검수 통과 점수 — 미달이면 문제를 피드백으로 넣어 스스로 다시 만듦
+  retry_rounds: 2          # 자가 수정 최대 횟수 (토큰 절약하려면 1)
+  image_model: gpt-image-1 # OPENAI_API_KEY 있을 때 쓸 이미지 모델
+
 agent_review:
   min_avg_score: 6.5       # 평균 점수 미만 에이전트 → 프롬프트 자동 업그레이드
   window: 10               # 최근 N회 평가 기준

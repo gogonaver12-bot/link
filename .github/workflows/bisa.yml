@@ -1,0 +1,92 @@
+name: ai-secretary
+run-name: "🤵 비서: ${{ github.event.inputs.order || github.event.issue.title }}"
+# 오더 넣는 법 ① Actions → ai-secretary → Run workflow → 오더 입력
+#            ② 이슈 제목을 "비서: 인공지능 윤리 강의 PPT 10장" 처럼 쓰면 자동 실행 → 결과가 댓글로 (저장소 주인·협업자만)
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: '오더 (예: 인공지능 윤리 강의 PPT 10장 / 광합성 조사자료 정리 / 벚꽃 사진 2장 / feedback "글씨 크게" / sessions / list)'
+        required: true
+  issues:
+    types: [opened]
+
+permissions: { contents: write, issues: write }
+concurrency: { group: bisa, cancel-in-progress: false }
+
+jobs:
+  run:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.issue.title, '비서') &&
+       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 0 }   # 다른 세션 브랜치 훑기(sessions)용
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: 오더 실행
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY || secrets.CLAUDE_API }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API || secrets.GOOGLE_AI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.CHATGPT_API_KEY || secrets.GPT_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
+          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
+          CLOVA_API_KEY: ${{ secrets.CLOVA_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HUGGINGFACE_TOKEN }}
+          PYTHONUNBUFFERED: "1"
+          ORDER_INPUT: ${{ github.event.inputs.order }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set -o pipefail
+          if [ -n "$ORDER_INPUT" ]; then ORDER="$ORDER_INPUT"
+          else ORDER="$(printf '%s %s' "${ISSUE_TITLE#비서}" "${ISSUE_BODY:-}" | sed -e 's/^[[:space:]:：]*//' | tr '\r\n' '  ')"; fi
+          STATUS=0
+          python -m mother bisa "$ORDER" 2>&1 | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY" || STATUS=$?
+          python -m mother record "$STATUS" out.txt "비서: $ORDER" || true   # 휴대폰 앱에 결과 표시
+          python -m mother export || true
+          exit $STATUS
+      - name: 결과 저장 (깃허브에 커밋)
+        if: always()
+        run: |
+          git config user.name "mother-agent"
+          git config user.email "mother-agent@users.noreply.github.com"
+          git add -A -- $(ls -d data reports agents skills workspace plugins prompts .claude app/data* 2>/dev/null) || true
+          git diff --cached --quiet || git commit -qm "bisa: $(date -u +%F) 오더 결과"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs -q origin main && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }
+          done
+      - name: 이슈에 결과 댓글
+        if: always() && github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TREE_URL: ${{ github.server_url }}/${{ github.repository }}/tree/main
+        run: |
+          OUT=$(python -c 'import json;print(json.load(open("data/bisa_last.json")).get("out",""))' 2>/dev/null || true)
+          { echo "### 🤵 비서 결과"; echo '```'; tail -c 3000 out.txt 2>/dev/null || echo "(출력 없음)"; echo '```';
+            [ -n "$OUT" ] && echo "📁 파일 (PPT·이미지·대본·조사자료): $TREE_URL/$OUT";
+            echo "🔧 실행 기록: $RUN_URL";
+            echo; echo "마음에 안 들면 새 이슈 제목을 \`비서: feedback \"고칠 점\"\` 으로 쓰면 반영해 다시 만들어요."; } > comment.md
+          gh issue comment "$NUM" --body-file comment.md
