@@ -54,16 +54,24 @@ def images(slug, cid):
 
 # ───────── 2. 고정 외모 설명 ─────────
 def _split_look(look):
-    """AI 없이도: 영어 외모 문장을 쉼표로 나눠 항목에 배치."""
-    parts = [p.strip() for p in re.split(r",|;| and wearing | wearing ", _clean(look)) if p.strip()]
+    """AI 없이도: 영어 외모 문장을 쉼표로 나눠 항목에 배치 (단어 경계로 정확히 — 'cold'를 나이로, 'scarred'를 소품으로 오인하지 않게)."""
+    parts = []
+    for p in re.split(r",|;", _clean(look)):
+        p = p.strip()
+        m = re.match(r"(?:and\s+)?wearing\s+(.+)", p, re.I)
+        if m:
+            parts.append(("outfit", m.group(1).strip()))
+        elif p:
+            parts.append((None, p))
+    keys = [("age", r"\b\d+\s*-?\s*years?\b|\byears? old\b|\b(young|teen(age)?|elderly|middle-aged|child|adult)\b"),
+            ("hair", r"\bhair\b|\bbald\b|\bbraids?\b|\bponytail\b|\bcrew cut\b|\bbun\b"),
+            ("face", r"\b(face|facial|eyes?|eyebrows?|jaw|nose|freckles?|beard|skin|cheeks?|lips?|scar(red|s)?|mustache|wrinkles?|circles|features)\b"),
+            ("outfit", r"\b(dress|tunic|shirt|coat|jacket|robe|uniform|armou?r|vest|boots|plates|hoodie|skirt|suit|gear|gown|cloak)\b"),
+            ("props", r"\b(holding|carry\w*|sword|bag|staff|glasses|necklace|ring|hat|scarf|badge|sidearm|holster\w*|pistol|gun|gloves?)\b"),
+            ("body", r"\b(build|tall|short|slim|slender|muscular|thin|stocky|petite|figure|height|floating|hovering|posture|stooped)\b")]
     f = dict.fromkeys(FIELDS, "")
-    keys = {"age": r"\d+.?year|old|young|child|teen|adult|elderly|\bage", "hair": r"hair|bald|braid|ponytail|crew cut|bun",
-            "outfit": r"wear|dress|tunic|shirt|coat|jacket|robe|uniform|armor|vest|boots|plates|hoodie|skirt|suit",
-            "props": r"holding|carr|sword|bag|staff|glasses|necklace|ring|hat|scarf",
-            "body": r"build|tall|short|slim|muscular|thin|stocky|petite|figure|height|float|hover",
-            "face": r"face|eye|jaw|nose|freckle|beard|skin|cheek|lip|scar|mustache"}
-    for p in parts:
-        k = next((k for k, rx in keys.items() if re.search(rx, p, re.I)), "face")
+    for k, p in parts:
+        k = k or next((k for k, rx in keys if re.search(rx, p, re.I)), "face")
         f[k] = f"{f[k]}, {p}".strip(", ")
     return f
 

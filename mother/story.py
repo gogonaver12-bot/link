@@ -192,7 +192,7 @@ def _veo_prompt(b, sc, speak=None):
     """Google Flow·Gemini 앱(Veo)에 붙여넣을 장면 프롬프트 — 인물 사진을 재료(Ingredients)로 넣으면 같은 얼굴로 나옴.
     speak=True(인물 대사 장면): 그 인물이 한국어 대사를 직접 말하게(입 모양·목소리 포함)."""
     text, refs = _shot_prompt(b, sc.get("shot", ""))
-    who = next((f"{c['name']} ({c['look'].split(',')[0]})" for c in b["characters"] if c["id"] == sc.get("speaker")), "")
+    who = next((f"{c['name']} ({cinematic.clean(c['look'].split(',')[0])})" for c in b["characters"] if c["id"] == sc.get("speaker")), "")
     speak = (sc.get("speaker") not in (None, "", "narrator")) if speak is None else speak
     talk = (f'{who} looks at the other person and says in Korean, clearly with natural lip sync: "{sc.get("line", "")}" — then pauses. '
             "Only this one line of speech, natural room tone, no music." if speak else
