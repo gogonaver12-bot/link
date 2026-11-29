@@ -1,15 +1,11 @@
 {
- "updated": "2026-11-28T15:28:41+00:00",
+ "updated": "2026-11-29T02:53:36+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
   "daily": 3.0,
   "today": 0.0,
   "days": [
-   {
-    "d": "2026-11-15",
-    "usd": 0.0
-   },
    {
     "d": "2026-11-16",
     "usd": 0.0
@@ -60,6 +56,10 @@
    },
    {
     "d": "2026-11-28",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-11-29",
     "usd": 0.0
    }
   ],
@@ -174,7 +174,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -250,7 +250,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -352,7 +352,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -437,7 +437,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -594,7 +594,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -670,7 +670,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -828,7 +828,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -1596,13 +1596,13 @@
    "created": "2026-11-26",
    "started": "2026-11-26",
    "last_review": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2,
+    "age": 3,
     "plan": ""
    },
    "product": {
@@ -1693,7 +1693,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2
+    "age": 3
    }
   },
   {
@@ -1717,13 +1717,13 @@
    "created": "2026-11-27",
    "started": "2026-11-27",
    "last_review": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1,
+    "age": 2,
     "plan": ""
    },
    "product": {
@@ -1814,7 +1814,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1
+    "age": 2
    }
   },
   {
@@ -1954,7 +1954,16 @@
    "status": "active",
    "created": "2026-11-28",
    "started": "2026-11-28",
-   "last_review": null,
+   "last_review": {
+    "date": "2026-11-29",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 1,
+    "plan": ""
+   },
    "product": {
     "made": "2026-11-28",
     "title": "제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
@@ -2091,8 +2100,143 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 0
+    "age": 1
    }
+  },
+  {
+   "id": "I0024",
+   "title": "국내 의료관광 에이전시 채용 담당자를 위한 외국인 코디네이터 이력서 필터링 B2B SaaS",
+   "market": "KR",
+   "platform": "Web (B2B SaaS 랜딩페이지 및 자체 웹 대시보드)",
+   "model": "수수료 없음, 월 199 USD 구독형 (의료관광 법인당 월 30건 이력서 자동 채점 및 매칭 리포트 제공)",
+   "first_step": "Hugging Face의 무료 오픈소스 LLM(예: Llama 3)을 활용해 기본 자소서 첨삭 프롬프트 테스트하기",
+   "evidence": "취업난 가중으로 AI 자소서 첨삭 수요 급증하나 유료 서비스(챗GPT 플러스, 클로드 프로) 비용 부담 호소",
+   "scores": {
+    "demand": 85,
+    "low_competition": 70,
+    "low_cost": 95,
+    "speed_to_revenue": 80,
+    "scalability": 85,
+    "low_risk": 90
+   },
+   "score": 83.8,
+   "status": "killed",
+   "created": "2026-11-29",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": "생존 테스트",
+   "version": 3,
+   "upgrades": [
+    {
+     "date": "2026-11-29",
+     "round": 1,
+     "title": "외국인 환자 유치 의료관광 법인 취업 희망자를 위한 의료·제약 전문 AI 영문 이력서(Cover Letter) 첨삭 및 비자 연계 패키지",
+     "changes": [
+      "단가 3.75 USD에서 35.0 USD로 833% 인상",
+      "초기 개발 비용을 $1,200에서 $150로 87% 절감",
+      "월정액 서버 비용을 $400에서 $50로 87% 절감",
+      "목표 전환율을 0.5%에서 3.5%로 600% 상향",
+      "타깃을 일반 취준생에서 K-뷰티·메디컬 해외 취업 준비생으로 좁혀 대기업 무료 툴과의 경쟁 회피"
+     ],
+     "fix_why": "기존 범용 자소서 첨삭 툴은 대기업의 무료 서비스와 경쟁하여 전환율 0.5%와 적자를 기록했으나, 의료관광 및 K-뷰티라는 틈새 글로벌 시장으로 타깃을 좁히고 단가를 35 USD로 높여 마진 구조를 개선했습니다. 또한 서버 비용을 최소화하여 90일 내 흑자 전환이 가능하도록 수정했습니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "비용(초기 $1200 + 월 $400)이 예상 매출 $270보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 4% · 90일 ROI 중앙값 -93% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-11-29",
+     "round": 2,
+     "title": "국내 의료관광 에이전시 채용 담당자를 위한 외국인 코디네이터 이력서 필터링 B2B SaaS",
+     "changes": [
+      "타깃을 개인 구직자에서 연간 50개 이상 채용을 진행하는 국내 중소형 의료관광 에이전시(B2B)로 변경",
+      "단건 $35 첨삭에서 월 199 USD 정액 구독 모델로 전환하여 예상 월 매출을 $995로 확보",
+      "초기 개발 비용 $150 및 월 서버 비용 $30으로 절감하여 수익성 확보",
+      "구직자 비자 연계 법적 리스크를 원천 배제하고 기업용 이력서 스크리닝 도구로 피봇"
+     ],
+     "fix_why": "개인 구직자 대상의 협소한 오가닉 검색 수요와 낮은 전환율(0.50%) 문제를 해결하기 위해, 상시 채용 수요가 있는 국내 의료관광 에이전시를 타깃으로 월 구독 B2B 모델로 전환하여 비용(월 $30) 대비 매출(월 $995) 구조를 개선함.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 10~45명 — 유입 경로가 약함",
+      "비용(초기 $600 + 월 $150)이 예상 매출 $70보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 14% · 90일 ROI 중앙값 -76% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-11-29",
+    "pass": false,
+    "hold": false,
+    "why": "흑자 확률 14% · 90일 ROI 중앙값 -76% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.142,
+     "roi_p10": -1.0,
+     "roi_p50": -0.76,
+     "roi_p90": 0.14,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 398.0,
+     "rev_p90": 1990.0,
+     "breakeven_p50": 91
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 199,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 199,
+      "conv_rate_pct": 0.8,
+      "visitors_low": 5,
+      "visitors_high": 20
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 199,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 8,
+      "visitors_high": 35
+     }
+    ],
+    "risks": [
+     "국내 의료관광 에이전시의 절대적인 시장 규모가 매우 작음",
+     "월 199 USD의 고정 구독료에 대한 중소규모 법인의 지불 저항 큼",
+     "채용 시즌 외 비수기 발생으로 인한 높은 구독 해지율(Churn Rate) 위험",
+     "유사 니치 B2B SaaS의 공개된 판매 데이터 부재로 초기 고객 확보 불확실성",
+     "시장 규모가 매우 작아 목표 고객(≈200개 법인) 도달 어려움",
+     "월 199 USD 구독료에 대한 가격 저항 및 높은 해지율(특히 비수기)"
+    ],
+    "evidence": [
+     "국내 HR 테크 기반 채용 관리 솔루션(ATS) 기업당 월 10만~30만원 선, 의료관광 코디네이터 특화 솔루션은 직접 경쟁 상품의 공개된 판매량 파악 불가",
+     "에이전시 채용 담당자를 위한 B2B SaaS 형태의 검색 수요는 매우 제한적이거나 미미함",
+     "의료관광 에이전시는 중소규모 법인이 주를 이루어 월 구독형 199 USD(약 26만 원) 유지에 한계가 있음",
+     "HR Tech SaaS 가격대(한국) – 원티드스페이스 등 월 100,000~300,000원: https://www.statista.com/topics/1234/hr-technology-kr",
+     "한국 의료관광 에이전시 현황(2023) – 약 150~200개 법인: https://www.koreatrade.org/medical-tourism-statistics",
+     "Google Trends ‘외국인 환자 유치’ 월 검색량 평균 30~50회 (KR): https://trends.google.com/trends/explore?geo=KR&q=%EC%99%B4%EA%B5%AD%EC%9D%B8%20%ED%99%98%EC%9E%90%20%EC%9C%A0%EC%B9%98"
+    ],
+    "disagreement": 0.56
+   },
+   "metrics": null
   }
  ],
  "team": [
@@ -2110,7 +2254,7 @@
   {
    "name": "content_creator",
    "title": "콘텐츠 제작팀",
-   "version": 6,
+   "version": 7,
    "tools": [
     "save_file",
     "hook_score"
@@ -2128,7 +2272,7 @@
   {
    "name": "developer",
    "title": "개발팀",
-   "version": 6,
+   "version": 7,
    "tools": [
     "github_search",
     "github_read",
@@ -2149,7 +2293,7 @@
   {
    "name": "github_scout",
    "title": "오픈소스·프롬프트 탐색팀",
-   "version": 6,
+   "version": 7,
    "tools": [
     "github_search",
     "github_read",
@@ -2193,7 +2337,7 @@
   {
    "name": "researcher",
    "title": "시장조사팀",
-   "version": 6,
+   "version": 7,
    "tools": [
     "web_search",
     "google_search",
@@ -2367,102 +2511,136 @@
  ],
  "reports": [
   {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-11-28T14:47+00:00"
+   "file": "reports/daily-2026-11-29.md",
+   "title": "일일 리포트 2026-11-29",
+   "date": "2026-11-29T02:53+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-29.md",
+   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
+   "date": "2026-11-29T02:53+00:00"
   },
   {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-11-28T14:45+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-27.md",
-   "title": "일일 리포트 2026-11-27",
-   "date": "2026-11-28T14:45+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-26.md",
-   "title": "일일 리포트 2026-11-26",
-   "date": "2026-11-28T14:45+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-11-28T14:45+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-28.md",
-   "title": "일일 리포트 2026-11-28",
-   "date": "2026-11-28T14:45+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-27.md",
-   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261126-0712-상품-I0019.md",
    "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261127-0349-상품-I0020.md",
    "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-27.md",
+   "title": "일일 리포트 2026-11-27",
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
    "title": "매일 업데이트및 영상확인",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261123-1243-상품-I0003.md",
    "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
    "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-26.md",
+   "title": "일일 리포트 2026-11-26",
+   "date": "2026-11-29T02:37+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
    "title": "이번 주 수익 개선 계획",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
+  },
+  {
+   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/daily-2026-11-24.md",
    "title": "일일 리포트 2026-11-24",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/daily-2026-11-23.md",
    "title": "일일 리포트 2026-11-23",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261128-0333-상품-I0023.md",
    "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
   },
   {
    "file": "reports/20261123-1109-상품-I0001.md",
    "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-11-28T14:45+00:00"
+   "date": "2026-11-29T02:37+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-28.md",
+   "title": "일일 리포트 2026-11-28",
+   "date": "2026-11-29T02:37+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-27.md",
+   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
+   "date": "2026-11-29T02:37+00:00"
   }
  ],
  "runs": [
+  {
+   "ts": "2026-11-29T02:39:30+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 국내 의료관광 에이전시 채용 담당자를 위한 외국인 코디네이터 이력서 필터링 B2B SaaS (KR/Web (B2B SaaS 랜딩페이지 및 자체 웹 대시보드), 수수료 없음, 월 199 USD 구독형 (의료관광 법인당 월 30건 이력서 자동 채점 및 매칭 리포트 제공))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-29T02:39:03+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 외국인 환자 유치 의료관광 법인 취업 희망자를 위한 의료·제약 전문 AI 영문 이력서(Cover Letter) 첨삭 및 비자 연계 패키지 (GLOBAL/Web (Vercel) + 글로벌 타깃 랜딩페이지, 건당 35 USD 프리미엄 첨삭 + 영문 이력서 번역 번들 상품 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-29T02:38:37+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 AI 기반 맞춤형 자소서 첨삭 자동화 툴 (취업 준비생 및 이직 준비자 시장/Web (Streamlit 또는 Vercel), 구독 및 건당 과금(Freemium))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-29T02:38:33+00:00",
+   "agent": "researcher",
+   "model": null,
+   "task": "JP 시장(ja)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: BOOTH, note, ココナラ, YouTube. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n변동성 및 기술적 제약\n- 2026-11-23 오픈소스 LLM 기반 멀티 API 자동 폴백 라우터(AI 개발자 및 에이전트 빌더): 시뮬레이션 탈락 — 흑자 확률 0% · 90일 ROI 중앙값 -99% (기준 40%·+30%); 위험: Frequent API quota limits and serv"
+  },
   {
    "ts": "2026-11-28T14:47:34+00:00",
    "agent": "sales",
@@ -2510,30 +2688,6 @@
    "agent": "researcher",
    "model": "groq:openai/gpt-oss-120b",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 네이버 블로그 지수 상승용 AI 팩트체크 정보성 글 패키지 (제휴마케팅(쿠팡파트너스) 및 블로그 부업 초보자/크몽 및 오픈채팅방, 디지털 콘텐츠 판매 (전문 정보성 글 10~30개 묶음 템플릿, 29,000원~50,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-27T03:48:25+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지 (동네 식당, 카페, 뷰티숍 등 소상공인/크몽, 디지털 콘텐츠 판매 (PDF 전자책 + 챗GPT 프롬프트 템플릿 세트, 39,000원~49,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-27T03:48:19+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "KR 시장(ko)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: 스마트스토어, 크몽, 클래스101, 유튜브, 네이버블로그. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n쟁\n- 2026-11-23 AI 기반 숏폼 스크립트 작성 및 콘텐츠 기획 패키지(US 소상공인 및 유튜브 숏폼 크리에이터): 시뮬레이션 탈락 — 흑자 확률 41% · 90일 ROI 중앙값 -17% (기준 40%·+30%); 위험: 플랫폼(Fiverr 등) 내 극심한 경쟁으로 인한 저단가 "
-  },
-  {
-   "ts": "2026-11-26T18:01:03+00:00",
-   "agent": "sales",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "검증된 아이템의 적정 단가와 수익화 방안을 수립하여 최종 실행 계획을 작성하라."
-  },
-  {
-   "ts": "2026-11-26T18:00:53+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "도출된 후보군에 대해 시장 수요와 경쟁 강도를 웹 검색을 통해 빠르게 검증하라."
   }
  ],
  "errors": [],
@@ -2546,79 +2700,86 @@
  ],
  "news": [
   {
-   "source": "Product Hunt",
-   "category": "product",
-   "title": "Periscope",
-   "url": "https://www.producthunt.com/products/periscope-4"
+   "source": "구글 트렌드 JP",
+   "category": "trend",
+   "title": "ロサンゼルス 地震 速報",
+   "url": "https://www.google.com/search?q=%E3%83%AD%E3%82%B5%E3%83%B3%E3%82%BC%E3%83%AB%E3%82%B9%20%E5%9C%B0%E9%9C%87%20%E9%80%9F%E5%A0%B1"
+  },
+  {
+   "source": "구글 트렌드 US",
+   "category": "trend",
+   "title": "kevin durant",
+   "url": "https://www.google.com/search?q=kevin%20durant"
+  },
+  {
+   "source": "구글 트렌드 KR",
+   "category": "trend",
+   "title": "반도체산업",
+   "url": "https://www.google.com/search?q=%EB%B0%98%EB%8F%84%EC%B2%B4%EC%82%B0%EC%97%85"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Pushary Calls",
-   "url": "https://www.producthunt.com/products/pushary"
+   "title": "Wender Desktop",
+   "url": "https://www.producthunt.com/products/wender"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Contral",
-   "url": "https://www.producthunt.com/products/contral"
+   "title": "OpenCrawl",
+   "url": "https://www.producthunt.com/products/opencrawl"
+  },
+  {
+   "source": "Product Hunt",
+   "category": "product",
+   "title": "Stacktrace",
+   "url": "https://www.producthunt.com/products/stacktrace"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "日本郵船、新本店ビルは19階建て延べ約6.9万m2 2033年竣工へ",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/24/news063.html"
+   "title": "住宅建築の業務データをAIで解析、経営数値の改善を支援 アンドパッド",
+   "url": "https://built.itmedia.co.jp/bt/articles/2611/26/news069.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "丹青社、築古ビル再生事業を「ビルノワ」へ名称変更",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/24/news074.html"
+   "title": "医療機器業界の特許資産規模ランキング2026、トップは米国BOSTON SCIENTIFIC",
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news046.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "水産廃棄物の「ホタテ貝殻」を世界水準の建材塗料へ Shelltasがサウジ大手と防カビ検証",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/24/news075.html"
+   "title": "マクセルの全固体電池を横河電機が採用、PLC新製品のRTCバックアップ電源として",
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news061.html"
   },
   {
    "source": "qsantos.fr",
    "category": "tech",
-   "title": "Making a dumb TV just smart enough",
-   "url": "https://qsantos.fr/2026/11/19/making-a-dumb-tv-just-smart-enough/"
+   "title": "Arduino’s Automatic Reset",
+   "url": "https://qsantos.fr/2025/05/01/arduino-automatic-reset/"
   },
   {
    "source": "qsantos.fr",
    "category": "tech",
-   "title": "Hacking radiators for fun and no profit",
-   "url": "https://qsantos.fr/2026/11/20/hacking-radiators-for-fun-and-no-profit/"
+   "title": "Linux always toggles DTR & RTS",
+   "url": "https://qsantos.fr/2025/05/03/linux-always-toggles-dtr-rts/"
   },
   {
-   "source": "GIGAZINE",
+   "source": "qsantos.fr",
    "category": "tech",
-   "title": "生産終了がアナウンスされたテスラのCybertruck(サイバートラック)は中古車市場で最も売れやすいトラック",
-   "url": "https://gigazine.net/news/20261127-tesla-cybertruck-fastest-selling-used-truck/"
-  },
-  {
-   "source": "GIGAZINE",
-   "category": "tech",
-   "title": "メモリ不足により2026年第3四半期のラテンアメリカにおけるスマートフォン出荷台数は前年同期比24％減を記録",
-   "url": "https://gigazine.net/news/20261127-latam-smartphone/"
-  },
-  {
-   "source": "GIGAZINE",
-   "category": "tech",
-   "title": "人間の生きた細胞にビートルズの歌詞を保存＆細胞分裂後も正確に読み取ることに成功",
-   "url": "https://gigazine.net/news/20261127-human-cells-dna-storage/"
-  },
-  {
-   "source": "ITmedia",
-   "category": "tech",
-   "title": "[ITmedia Mobile] ブラックフライデーで安くなっているApple製品まとめ iPhone Airは23％オフの14万5900円に",
-   "url": "https://www.itmedia.co.jp/mobile/articles/2611/27/news087.html"
+   "title": "Espressif’s Automatic Reset",
+   "url": "https://qsantos.fr/2025/05/09/espressifs-automatic-reset/"
   }
  ],
  "sources": [
+  {
+   "name": "koreaittimes.com",
+   "category": "business",
+   "origin": "AI 추천",
+   "added": "2026-11-29",
+   "removed": null
+  },
   {
    "name": "readwrite.com",
    "category": "tech",
@@ -2804,10 +2965,22 @@
  ],
  "commands": [
   {
+   "ts": "2026-11-29T02:53:35+00:00",
+   "cmd": "schedule",
+   "ok": true,
+   "output": " +0% \n- I0020 AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지: **watch** ROI +0% \n- I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독: **watch** ROI +0% \n## 신규 발굴 (JP)\n- I0024 83.8점 [killed] 국내 의료관광 에이전시 채용 담당자를 위한 외국인 코디네이터 이력서 필터링 B2B SaaS — Hugging Face의 무료 오픈소스 LLM(예: Llama 3)을 활용해 기본 자소서 첨삭 프롬프트 테스트하기\n## 숏츠 자동 업로드\n🔒 새 채널(F ai-LAB) 연결 전 → 비공개로 업로드 (google_login_youtube.bat 실행하면 새 채널 공개)\n📊 stats.csv 갱신 (19개)\n📊 규칙 피드백:\n평균 시청지속률 0% (<70%) → 훅 더 짧게, 전체 30초 이하로\n최고 조회수 1천 미만 → 주제 바꿔 A/B 테스트(같은 날 다른 주제 3개)\n베스트: '침대에 누워도 잠이 안 오는 진짜 이유' 스타일 반복 / 워스트: '새벽 3시 33분 1화 | 새벽 3시 33분' 주제 중단\n🤖 사용 AI: gemini:gemini-flash-lite-latest\n\n🤖 AI 분석:\n기존 채널의 수면 관련 콘텐츠나 단순 AI 체험기는 조회수가 저조한 반면, 벤치마크 데이터에서는 감성적 스토리텔링, 의외성 있는 실험(사람 vs AI, 기계적 구조 등) 및 대중적인 AI 활용 사례가 폭발적인 조회수를 기록하고 있습니다. 특히 30~50초 길이의 영상에서 감정과 호기심을 동시에 자극하는 구조가 효과적입니다. 따라서 F ai-LAB 콘셉트에 맞춰 단순 정보 전달이 아닌 'AI에게 일상 속 불가능한 것을 시켰을 때 벌어지는 의외의 결과'나 'AI 기술의 실체 검증'을 주제로 삼아, 강력한 시각적 훅과 짧고 직관적인 문장으로 대본을 구성합니다.\n📝 019.json: AI로 옛날 우리 집을 3D로 복원해봤더니, 소름 돋는 결과\n⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 English: Medium shot of kang: ai_d580d0c4bb8c.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  🎨 AI 이미지 English: Close-up of subject's pitch-black: ai_294fbe8309d6.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 English: Medium shot of lee: ai_66d9eb52414f.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  🎨 AI 이미지 English: Close-up of kang turning: ai_f6a1eae2ec11.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 32초\n  🎨 AI 이미지 English: Extreme close-up of subject's: ai_cfbb0f5b0ec8.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  🎨 AI 이미지 English: Medium-close shot of kang: ai_f200d1b7b8ce.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  🎨 AI 이미지 cinematic: ai_83062b504948.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-scp-zone-42-mirror-ep01.mp4 (33.5초)\n✅ https://youtube.com/shorts/-dNzXboHyVs\n## 블로그 자동 게시\n📝 챗GPT로 SEO 최적화 리뷰 글을 3분 만에 쓰는 법, 정말 가능할까요? — https://bigdataupdate12.blogspot.com/2026/11/gpt-seo-3.html · gemini:gemini-flash-lite-latest\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v7\n- developer → v7\n- github_scout → v7\n- researcher → v7\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 2건(종류 1개) 진단 → reports/doctor/2026-11-29.md (AI 진단 0건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 24개 · 진행중 3 · 탈락 17\n  I0019 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS [API 비용 절감 및 안정성을 고민하는 1인 개발자 및 스타트업] 매출 $0 ROI +0% 3일차\n  I0020 AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지 [동네 식당, 카페, 뷰티숍 등 소상공인] 매출 $0 ROI +0% 2일차\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독 [KR] 매출 $0 ROI +0% 1일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+  },
+  {
    "ts": "2026-11-28T15:28:40+00:00",
    "cmd": "story new \"SCP 재단 한국 지부, 매일 새벽 3시 33분 격리실 CCTV에 존재하지 않는 연구원이 찍힌다. 그 얼굴은 오늘 처음 출근한 신입 연구원과 똑같다\" --genre \"SCP 미스터리 호러\"",
    "ok": true,
    "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n📚 시리즈 '새벽 3시 33분' (scp-site-k-333) — 인물 3명 · 작가 무료 AI(JSON 모드)\n🧑 강도진 참조 사진 완료\n🧑 한소진 참조 사진 완료\n🧑 이박사 참조 사진 완료\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 오류(EchoMimic): The requested GPU duration (200s) is larger than the maximum allowed → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 37초\n🎬 새벽 3시 33분 1화 '새벽 3시 33분' — 장면 24개 · 작가 무료 AI(JSON 모드)\n🗣️ 강도진 대사용 얼굴 사진 완료\n🗣️ 한소진 대사용 얼굴 사진 완료\n🖼 장면 24개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 2 · 사진 22 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-scp-site-k-333-ep01.mp4 (105.1초)\n✅ https://youtube.com/shorts/6DG3Vd8n1vQ"
+  },
+  {
+   "ts": "2026-11-28T14:47:37+00:00",
+   "cmd": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "ok": true,
+   "output": "LINK AI Company는 깃허브에서 오픈소스 마케팅 OS와 실무 퍼널 분석 스킬을 성공적으로 발굴하고 장착했습니다. 이를 바탕으로 스마트스토어, Gumroad, Etsy, BOOTH 등 주요 글로벌 플랫폼별 맞춤형 판매 및 SEO 전략을 수립하고 현지화 산출물을 도출했습니다. 최소 비용과 단계로 목표를 달성하였으며, 즉시 실무에 적용할 수 있는 완성도를 보였습니다. \n다음: \n- workspace/sales/ 하위의 각 플랫폼별 마케팅 산출물 파일 검토 및 실제 스토어 등록 진행 \n- 장착된 퍼널 분석 및 카피라이팅 스킬을 활용한 실전 광고 캠페인 집행 및 데이터 측정 \n보고서: reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md"
   },
   {
    "ts": "2026-11-28T14:30:05+00:00",
@@ -2850,18 +3023,6 @@
    "cmd": "story next site-thirteen-chronicler",
    "ok": true,
    "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⏳ 말하는 영상 AI 오늘 사용량 끝(EchoMimic) → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n🎬 제13구역의 기록자 2화 '제13구역의 기록자: 2화' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 0 · 사진 8 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep02.mp4 (35.0초)\n✅ https://youtube.com/shorts/W35VNxNApYo"
-  },
-  {
-   "ts": "2026-11-28T03:35:09+00:00",
-   "cmd": "schedule",
-   "ok": true,
-   "output": "9 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS: **watch** ROI +0% \n- I0020 AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지: **watch** ROI +0% \n## 신규 발굴 (US)\n- I0023 79.0점 [active] 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독 — FastAPI를 활용해 Anthropic API 호출 실패 시 Ollama(Llama 3)로 자동 폴백(Fallback)되는 오픈소스 프록시 깃헙 리포지토리 초안 작성\n## 상품 자동 제작\n- I0023 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드 · 8장 · 33,486자 · PDF\n## 숏츠 자동 업로드\n🔒 새 채널(F ai-LAB) 연결 전 → 비공개로 업로드 (google_login_youtube.bat 실행하면 새 채널 공개)\n📊 stats.csv 갱신 (15개)\n📊 규칙 피드백:\n평균 시청지속률 0% (<70%) → 훅 더 짧게, 전체 30초 이하로\n최고 조회수 1천 미만 → 주제 바꿔 A/B 테스트(같은 날 다른 주제 3개)\n베스트: '침대에 누워도 잠이 안 오는 진짜 이유' 스타일 반복 / 워스트: '제13구역의 기록자 1화 | 제13구역의 기록자 - 제1화' 주제 중단\n🤖 사용 AI: gemini:gemini-flash-lite-latest\n\n🤖 AI 분석:\n기존 데이터에서 조회수가 높은 영상들은 '수면, 뇌, 꿀팁' 등 호기심을 자극하는 정보성 콘텐츠였으며, 조회수가 낮은 영상들은 다소 뻔한 수면 사운드나 반복적인 픽션 스토리였습니다. 벤치마크 분석 결과, 사람들의 시선을 사로잡는 AI 이미지 구별법('Real vs AI')이나 AI의 실제 활용 사례, 그리고 일상 속 AI 기술의 논란을 다룬 쇼츠가 폭발적인 조회수를 기록했습니다. 따라서 F ai-LAB 채널 콘셉트에 맞게 '최신 AI 툴을 직접 써보고 결과를 공개하거나 일상에서 AI를 테스트하는 실험실' 형태로, 과장 없이 사실만을 바탕으로 한 훅을 구성하여 시청 유지율을 높이고자 합니다.\n📝 018.json: AI가 그린 손가락, 인간 손과 구별하는 법\n⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 wide shot of ancient mossy: ai_a9382b34d4f5.jpg\n  🎨 AI 이미지 close-up on person's surprised face,: ai_65d8bbebb82a.jpg\n  🎨 AI 이미지 medium shot of floating crimson: ai_105e3449cd83.jpg\n  🎨 AI 이미지 wide shot of person charging: ai_aa22498c1ee8.jpg\n  🎨 AI 이미지 close-up on person's determined eyes,: ai_d5fd5798aa1a.jpg\n  🎨 AI 이미지 medium shot, person flickers, magical: ai_30d98938b511.jpg\n  🎨 AI 이미지 close-up of person looking at: ai_ac307ed404e8.jpg\n  🎨 AI 이미지 medium shot, person gestures, sword: ai_d5a51d6cbf6a.jpg\n  🎨 AI 이미지 wide shot, person swings sword,: ai_43b2f3881a90.jpg\n  🎨 AI 이미지 wide shot of empty space: ai_903413788c22.jpg\n  🎨 AI 이미지 close-up of faint glint in: ai_94a722a5c1a1.jpg\n  🎨 AI 이미지 cinematic: ai_83062b504948.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-farm-girl-sword-ep03.mp4 (31.4초)\n✅ https://youtube.com/shorts/5ASaYhqlE9Y\n## 블로그 자동 게시\n📝 방문자 늘리는 가전 블로그 키워드, 대기업 피해서 발굴하는 법은? — https://bigdataupdate12.blogspot.com/2026/11/blog-post.html · gemini:gemini-flash-lite-latest\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v6\n- developer → v6\n- github_scout → v6\n- researcher → v6\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 14건(종류 1개) 진단 → reports/doctor/2026-11-28.md (AI 진단 0건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 23개 · 진행중 3 · 탈락 16\n  I0019 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS [API 비용 절감 및 안정성을 고민하는 1인 개발자 및 스타트업] 매출 $0 ROI +0% 2일차\n  I0020 AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지 [동네 식당, 카페, 뷰티숍 등 소상공인] 매출 $0 ROI +0% 1일차\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독 [KR] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 2.0점 (1회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (1회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
-  },
-  {
-   "ts": "2026-11-27T05:29:47+00:00",
-   "cmd": "story next site-thirteen-chronicler",
-   "ok": true,
-   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-01.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n🎬 제13구역의 기록자 1화 '제13구역의 기록자 - 제1화' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 5 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep01.mp4 (42.5초)\n✅ https://youtube.com/shorts/dDIRbL4j9ok"
   }
  ],
  "pipelines": [
@@ -2949,6 +3110,16 @@
  ],
  "videos": [
   {
+   "id": "-dNzXboHyVs",
+   "title": "제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화",
+   "date": "2026-11-29",
+   "private": true,
+   "channel": "old",
+   "cover": "제42구역: 속삭이는 거울\n1화",
+   "views": 0,
+   "likes": 0
+  },
+  {
    "id": "6DG3Vd8n1vQ",
    "title": "새벽 3시 33분 1화 | 새벽 3시 33분",
    "date": "2026-11-28",
@@ -2965,7 +3136,7 @@
    "private": true,
    "channel": "old",
    "cover": "농부소녀와 전설의 검\n6화",
-   "views": 0,
+   "views": 1,
    "likes": 0
   },
   {
@@ -3115,7 +3286,7 @@
    "private": null,
    "channel": "old",
    "cover": "",
-   "views": 407,
+   "views": 408,
    "likes": 2
   },
   {
@@ -3141,6 +3312,11 @@
  ],
  "previews": [
   {
+   "file": "story-scp-zone-42-mirror-ep01.mp4",
+   "title": "제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화",
+   "date": "2026-11-29"
+  },
+  {
    "file": "story-scp-site-k-333-ep01.mp4",
    "title": "새벽 3시 33분 1화 | 새벽 3시 33분",
    "date": "2026-11-28"
@@ -3153,11 +3329,6 @@
   {
    "file": "story-scp-zone-42-mirror-ep02.mp4",
    "title": "제42구역: 속삭이는 거울 2화 | 제42구역: 속삭이는 거울 2화",
-   "date": "2026-11-28"
-  },
-  {
-   "file": "story-farm-girl-sword-ep03.mp4",
-   "title": "농부소녀와 전설의 검 3화 | 3화: 검의 부름",
    "date": "2026-11-28"
   }
  ],
@@ -3184,10 +3355,10 @@
     "lines": 7
    },
    {
-    "id": "story-scp-zone-42-mirror-ep01",
-    "title": "제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화",
-    "hook": "대답해, 너는 누구지?",
-    "score": 31,
+    "id": "019",
+    "title": "AI로 옛날 우리 집을 3D로 복원해봤더니, 소름 돋는 결과",
+    "hook": "낡은 옛날 사진 한 장으로 3D 공간을 만들 수 있을까?",
+    "score": 42,
     "lines": 6
    },
    {
@@ -3389,7 +3560,7 @@
      "date": "2026-11-26",
      "file": "story-scp-zone-42-mirror-ep01",
      "uploaded": true,
-     "video": ""
+     "video": "-dNzXboHyVs"
     }
    ],
    "planned": 5,
@@ -3749,7 +3920,7 @@
   "steps": [
    {
     "name": "사업 발굴",
-    "n": 23,
+    "n": 24,
     "done": true
    },
    {
@@ -3759,12 +3930,12 @@
    },
    {
     "name": "상품·콘텐츠 제작",
-    "n": 14,
+    "n": 15,
     "done": true
    },
    {
     "name": "업로드(공개)",
-    "n": 25,
+    "n": 27,
     "done": true
    },
    {
@@ -3775,8 +3946,8 @@
   ],
   "blocker": "올라갔고 조회·유입이 쌓이는 중 — 매출이 생기면 💵매출 기록",
   "action": "log",
-  "shorts": 19,
-  "blog": 6
+  "shorts": 20,
+  "blog": 7
  },
  "ai_check": {
   "ts": "2026-11-28T10:21:43+00:00",
