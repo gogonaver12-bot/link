@@ -10,6 +10,8 @@ WRITER_RULE = (
     "② 피사체 [id] + 동작 딱 1개를 동사로 구체적으로(예: turning head slowly, beads of sweat dripping, fabric fluttering in the wind) "
     "③ 배경 깊이와 표면 질감(예: wet asphalt reflecting neon lights, dust particles floating in the air, weathered concrete) "
     "④ 빛의 방향·시간대·색보정(예: golden hour backlighting, volumetric god rays, chiaroscuro lighting, teal and orange color grading). "
+    "장면 종류 섞기: 전체의 1/3 이상은 사람 얼굴이 없는 장면(공간 전경·소품 인서트·모니터/CCTV 화면·손이나 발 클로즈업·문틈 POV), "
+    "얼굴 클로즈업은 2장면 연속 금지, 장소가 바뀌면 첫 장면은 와이드 전경(Wide establishing shot). "
     "렌즈 스펙은 자동으로 붙으니 쓰지 말 것. beautiful·awesome·masterpiece·ultra 8k 같은 추상 형용사 금지, 한 장면에 동작 2개 이상 금지."
 )
 

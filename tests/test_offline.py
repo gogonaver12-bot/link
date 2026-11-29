@@ -2,6 +2,7 @@
 import json
 import shutil
 import types
+from pathlib import Path
 
 import pytest
 
@@ -821,3 +822,15 @@ def test_motion_bible_brief_and_link_check(monkeypatch, tmp_path):
     assert "유튜브 링크" in motion.learn("사극 칼싸움", ["https://example.com/x"])  # 유튜브 아니면 거절
     (tmp_path / "motion-사극-칼싸움.md").write_text("---\ndescription: x\n---\n# 사극 칼싸움 모션 바이블\n1 무게 이동 먼저", encoding="utf-8")
     assert "무게 이동" in motion.brief("판타지 사극 칼싸움") and motion.brief("로맨스") == ""
+
+
+def test_free_talk_skips_without_hf_token(monkeypatch, tmp_path):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shorts_factory"))
+    import hftalk
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    monkeypatch.delenv("FREE_TALK_ANON", raising=False)
+    monkeypatch.setitem(hftalk._quota, "out", False)
+    a = tmp_path / "a.mp3"
+    a.write_bytes(b"x")
+    assert hftalk.talk(tmp_path / "i.jpg", a, tmp_path / "o.mp4") is None and hftalk._quota["out"]  # 5분 대기 없이 바로 건너뜀
