@@ -4,6 +4,9 @@ from . import core
 
 
 def main(argv):
+    for stream in (sys.stdout, sys.stderr):      # 윈도우 콘솔(cp949/cp1252)에서도 한글·이모지 출력
+        if stream is not None and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     if argv[:1] == ["list"]:
         for p in core.load_plugins():
             print(f"{p.key:16} {p.name}  {('[오류] ' + p.error) if p.error else p.desc}")
