@@ -20,6 +20,10 @@ def talk(img, audio, out: Path, motion=None):
     """img: 장면 사진, audio: 그 줄 대사 목소리(mp3/wav), motion: 같은 장면의 움직이는 영상(있으면 입 모양만 맞춤)."""
     if _quota["out"] or os.getenv("FREE_TALK", "1") != "1" or not audio:
         return None
+    if not (os.getenv("HF_TOKEN") or os.getenv("FREE_TALK_ANON")):  # 로그인 없이는 매번 5분 대기 후 실패(GPU 시간 한도) → 시간만 버림
+        _quota["out"] = True
+        print("  ⏭️ 말하는 영상 AI 건너뜀: 무료 HF_TOKEN 이 있어야 돌아가요 (없으면 매번 5분 기다렸다 실패) → 움직이는 장면 + 목소리", flush=True)
+        return None
     out = Path(out)
     if out.exists():
         return out
