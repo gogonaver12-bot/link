@@ -31,7 +31,7 @@ def channels():
     st = store.cfg().get("story", {}).get("channel_name", "스토리 채널")
     return [{"id": "youtube", "name": f"유튜브 숏츠 ({yt})", "ready": youtube_ready(), "need": "구글 1회 연결"},
             {"id": "youtube_story", "name": f"유튜브 AI 실사 드라마 ({st})", "ready": bool(os.getenv("YOUTUBE_STORY_REFRESH_TOKEN")),
-             "need": "스토리 채널 만들고 google_login_story.bat 실행 (그전엔 비공개로 올림)"},
+             "need": f"다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 {len(store.load_json('story_backlog.json', []))}편부터 자동 업로드 (메인 채널엔 안 올림)"},
             {"id": "blogger", "name": "블로그(Blogger)", "ready": google_ready() and bool(os.getenv("BLOGGER_BLOG_ID")),
              "need": "구글 1회 연결 + BLOGGER_BLOG_ID"},
             {"id": "kmong", "name": "크몽·Gumroad", "ready": False, "need": "자동 등록 API 없음 → 업로드 키트 준비"}]
@@ -102,8 +102,14 @@ def produce(s, private, log, done):
     uploaded = False
     if mp4.exists():
         preview(mp4, meta)
-    if meta.get("story") and not os.getenv("YOUTUBE_STORY_REFRESH_TOKEN"):
-        private = True  # 스토리는 별도 채널 — 그 채널 연결 전엔 비공개
+    if meta.get("story") and mp4.exists():  # AI 실사 드라마는 다른 계정(드라마 채널)에만 — 메인 채널에는 올리지 않음
+        from . import backlog
+        if not os.getenv("YOUTUBE_STORY_REFRESH_TOKEN"):
+            log.append(backlog.hold(mp4, meta))
+            done["shorts"].append(s.stem)
+            store.save_json("published.json", done)
+            return False
+        log += backlog.flush()  # 계정 연결 후: 보관함에 쌓인 지난 회차부터 먼저
     if mp4.exists() and youtube_ready() and not _limit["hit"]:
         args = ["upload.py", str(mp4)] + (["--private"] if private or _cfg().get("youtube_privacy", "public") != "public" else [])
         res = _py(*args)
