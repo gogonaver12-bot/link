@@ -175,6 +175,7 @@ def main(argv=None):
     st = sp.add_parser("story", help="AI 실사 스토리: story new \"로그라인\" [--genre 판타지] / story next <slug> / story plan <slug>(Gemini 장면용 대본) / story render <slug> / story list")
     st.add_argument("action", choices=["new", "next", "list", "plan", "render"]); st.add_argument("arg", nargs="?", default="")
     st.add_argument("--genre", default=""); st.add_argument("--private", action="store_true")
+    st.add_argument("--minutes", type=float, default=0, help="이번 화 길이(분) — 예: --minutes 5")
     od = sp.add_parser("order", help="크몽·숨고 주문 처리: order <blog|review|detail|translate|ppt> \"고객 요청\"")
     od.add_argument("service"); od.add_argument("request")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
@@ -362,7 +363,10 @@ def main(argv=None):
             p(story.episode(b["slug"], x.private))
         else:
             slug = x.arg or (story.all_series() or [{}])[-1].get("slug", "")
-            p(story.plan_episode(slug)[1] if x.action == "plan" else story.episode(slug, x.private))
+            if x.minutes and x.action in ("plan", "next"):
+                story.plan_episode(slug, x.minutes)  # 길이를 정해 대본부터 → next 는 이어서 바로 영상까지
+            p(story.plan_episode(slug)[1] if x.action == "plan" and not x.minutes else
+              f"📝 {x.minutes:g}분 회차 대본·Flow 프롬프트 준비 완료 (앱 스토리 화면)" if x.action == "plan" else story.episode(slug, x.private))
     elif x.cmd == "order":
         from . import orders
         p(orders.make(x.service, x.request))

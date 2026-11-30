@@ -98,6 +98,40 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     path.write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
+def has_audio(p):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", str(p)],
+                       capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+def ambience(scene_clips, cues, total, work):
+    """스토리: Flow·Veo로 만든 장면 영상의 현장 소리(발소리·바람·기계음)를 장면 길이만큼 이어 붙인 배경 소리 트랙.
+    내레이션 장면에서도 영상 속 실제 소리가 깔려 자연스러움(효과음 따로 안 넣음). 소리 있는 영상이 없으면 None."""
+    if not scene_clips:
+        return None
+    bounds, start, parts, found = [c[0] for c in cues[1:]] + [total], 0.0, [], False
+    for i, end in enumerate(bounds):
+        d = max(0.5, end - start)
+        start = end
+        c = scene_clips[i] if i < len(scene_clips) else ""
+        p = (ROOT / c) if c and not Path(c).is_absolute() else Path(c or "")
+        out = work / f"amb{i:02d}.wav"
+        if c and p.suffix.lower() == ".mp4" and p.exists() and "-talk" not in p.stem and has_audio(p):
+            sh(["ffmpeg", "-y", "-stream_loop", "-1", "-i", p, "-t", f"{d:.2f}", "-vn", "-ac", "1", "-ar", "48000",
+                "-af", "afade=t=in:d=0.3,afade=t=out:st=" + f"{max(0.0, d - 0.4):.2f}" + ":d=0.4", out])
+            found = True
+        else:
+            sh(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", f"{d:.2f}", out])
+        parts.append(out)
+    if not found:
+        return None
+    lst = work / "amb.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    amb = work / "amb.m4a"
+    sh(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c:a", "aac", "-b:a", "128k", amb])
+    return amb
+
+
 def background(total, colors, work, cues, keywords, subject="", scene_clips=None):
     clips = sorted((ROOT / "assets" / "clips").glob("*.mp4"))
     if scene_clips:  # 스토리: 줄마다 정해진 장면(AI 이미지) — 없는 장면만 무료 영상으로 채움
@@ -232,7 +266,7 @@ def main():
     for j, (_, line, p, d) in enumerate(segs):
         g = 0.0
         if s.get("story") and j < len(segs) - 1:  # 스토리: 대사 사이 숨 쉬는 틈 + 장면 최소 길이 → 전환이 빠르지 않게
-            g = round(max(GAP, MIN_SCENE - d), 2)
+            g = round(max(GAP, float(s.get("min_scene") or MIN_SCENE) - d), 2)  # 긴 회차(5분)는 장면을 더 길게 → Flow 8초 영상을 충분히 보여줌
             gp = work / f"g{j:02d}.mp3"
             sh(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{g}", "-c:a", "libmp3lame", "-b:a", "48k", gp])
         cues.append((t, t + d + g, line)); parts.append(p); t += d + g  # 말 시작은 장면 시작과 정확히 맞춤(입 모양 유지)
@@ -253,7 +287,8 @@ def main():
 
     out = Path(a.out) / f"{sp.stem}.mp4"
     cmd = ["ffmpeg", "-y", "-i", bg, "-i", voice_mp3]
-    extra, afilter = sound.mix(cues, total, seed=sp.stem, story=bool(s.get("story")))  # 배경음악(목소리 나오면 자동으로 작아짐) + 효과음
+    amb = ambience(s.get("clips"), cues, total, work) if s.get("story") else None  # Flow 영상 속 실제 현장 소리
+    extra, afilter = sound.mix(cues, total, seed=sp.stem, story=bool(s.get("story")), amb=amb)  # 배경음악(목소리 나오면 자동으로 작아짐) + 효과음
     cmd += extra
     vf = "[0:v]null[v]" if s.get("no_subtitles") else f"[0:v]ass={ass}:fontsdir={FONT.parent}[v]"  # 실사 스토리: 자막 없이 영상과 말로
     cmd += ["-filter_complex", f"{vf};{afilter}",

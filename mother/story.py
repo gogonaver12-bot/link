@@ -28,7 +28,14 @@ RULES = ("규칙: 오리지널 캐릭터만 — 기존 작품·캐릭터의 이�
          "SCP 재단 소재는 CC BY-SA 출처 표기). 실존 인물·혐오·선정적 묘사 금지. 대사는 짧고 자연스러운 한국어.")
 
 
+_OVR = {}  # 이번 회차만 길이 바꾸기 (story plan <slug> --minutes 5)
+
+
 def _cfg():
+    return {**_base_cfg(), **_OVR}
+
+
+def _base_cfg():
     return {"writer": store.cfg().get("shorts", {}).get("writer", "auto"), "images_per_episode": 12, "motion_scenes": 4,
             "talk_scenes": 6, "subtitles": False, "minutes": 1, "scenes": "8~11", "max_scenes": 12, "max_sec": 59,
             **store.cfg().get("story", {})}
@@ -202,8 +209,20 @@ def _veo_prompt(b, sc, speak=None):
             "No subtitles, no on-screen text."), refs
 
 
-def plan_episode(slug):
-    """다음 화 대본 + 장면별 Gemini 프롬프트를 먼저 만들어 둠 → 폰 Gemini 앱으로 장면 영상을 만들어 올림 → story render."""
+def plan_episode(slug, minutes=None):
+    """다음 화 대본 + 장면별 Gemini 프롬프트를 먼저 만들어 둠 → 폰 Gemini 앱으로 장면 영상을 만들어 올림 → story render.
+    minutes: 이번 화만 길이 지정(예: 5분 → 장면 36~42개·장면 최소 6.5초로 Flow 8초 영상을 충분히 보여줌)."""
+    if minutes:
+        m = float(minutes)
+        _OVR.update({"minutes": m, "scenes": f"{int(m * 7)}~{int(m * 8.5)}", "max_scenes": int(m * 9), "max_sec": int(m * 60 + 25),
+                     "min_scene": 6.5 if m >= 3 else 3.2})
+    try:
+        return _plan(slug)
+    finally:
+        _OVR.clear()
+
+
+def _plan(slug):
     b = load(slug)
     n = len(b["made"]) + 1
     if continuity.ensure_fixed(b):  # 인물마다 고정 외모 설명(한 번 정하면 그대로)
@@ -221,7 +240,14 @@ def plan_episode(slug):
         out.append({"i": i, "speaker": sc.get("speaker"), "line": sc["line"], "prompt": prompt,
                     "ingredients": continuity.ingredients(b, ids),
                     "refs": [str(r.relative_to(store.ROOT)) for r in refs if r.exists()]})
+    # Flow 크레딧은 한정 → 꼭 Flow로 만들 장면(⭐): 인물 대사(입 모양·목소리) + 첫 장면(훅) + 마지막 3장면(클리프행어), 최대 flow_priority개
+    keys = [o["i"] for o in out if o["speaker"] not in (None, "", "narrator")]
+    keys = list(dict.fromkeys([0] + [o["i"] for o in out[-3:]] + keys))[:int(_cfg().get("flow_priority", 16))]
+    for o in out:
+        o["flow"] = o["i"] in keys
     ep["scenes"] = scenes
+    if _OVR:
+        ep["max_sec"], ep["min_scene"] = _cfg()["max_sec"], _cfg().get("min_scene")
     plan = {"n": n, "ep": ep, "writer": used, "created": store.today(), "scenes": out}
     (DIR / slug / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     (DIR / slug / "clips").mkdir(parents=True, exist_ok=True)
@@ -323,7 +349,8 @@ def render_episode(slug, private=False):
     names = {c["id"]: c["name"] for c in b["characters"]}
     attrib = "\n\n출처: SCP 재단(SCP Foundation) — CC BY-SA 3.0" if "scp" in (b.get("genre", "") + b.get("logline", "")).lower() else ""
     script = {
-        "title": f"{b['title']} {n}화 | {ep.get('title', '')}"[:90], "story": True, "max_sec": _cfg()["max_sec"],
+        "title": f"{b['title']} {n}화 | {ep.get('title', '')}"[:90], "story": True, "max_sec": ep.get("max_sec") or _cfg()["max_sec"],
+        "min_scene": ep.get("min_scene"),
         "hook": scenes[0]["line"], "lines": [s["line"] for s in scenes[1:]], "cta": ep.get("cta", ""),
         "voices": [voice(s.get("speaker")) for s in scenes] + [VOICES["narrator"]],
         "speakers": [names.get(s.get("speaker"), "") for s in scenes] + [""],

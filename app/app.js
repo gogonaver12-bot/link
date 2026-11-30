@@ -69,7 +69,7 @@ function md(src) {
 }
 
 /* ───────── 데이터 ───────── */
-const APP_V = 26;  // mother/dashboard.py APP_VERSION 과 같게
+const APP_V = 27;  // mother/dashboard.py APP_VERSION 과 같게
 async function forceUpdate() {  // 옛 앱 화면이 남아 있을 때: 캐시·서비스워커 지우고 새로 받기
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { /* 무시 */ }
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* 무시 */ }
@@ -440,7 +440,8 @@ function geminiBox(b) {  // 폰 Gemini 앱(플러스)으로 장면 영상을 만
     <ol class="steps-ol" style="font-size:12px;margin:6px 0"><li>인물 사진을 길게 눌러 저장</li>
       <li><a href="${esc(store.get("flow_url") || "https://labs.google/fx/tools/flow")}" target="_blank" rel="noopener">${store.get("flow_url") ? "내 Flow 프로젝트" : "Google Flow"}</a> → <b>재료로 동영상(Ingredients)</b> → 사진 첨부 + 📋 프롬프트 붙여넣기 → 세로 9:16 → 생성 → 다운로드 (Gemini 앱 동영상도 가능)</li>
       <li>⬆️ 영상 올리기 — 대사 장면은 영상 속 목소리를 그대로 써요 · 못 만든 장면은 자동으로 채워요</li></ol>
-    ${P.scenes.map((s) => `<div class="gem-sc ${s.clip ? "done" : ""}"><b>${s.i + 1}</b><div class="grow"><div class="t wrap">${esc(s.line)}</div>
+    ${P.scenes.some((s) => s.flow) ? `<div class="m" style="margin:4px 0">⭐ 표시 장면 ${P.scenes.filter((s) => s.flow).length}개(대사·첫 장면·마지막)부터 Flow로 만드세요 — 크레딧이 모자라면 나머지는 자동으로 채워요</div>` : ""}
+    ${P.scenes.map((s) => `<div class="gem-sc ${s.clip ? "done" : ""}"><b>${s.flow ? "⭐" : ""}${s.i + 1}</b><div class="grow"><div class="t wrap">${esc(s.line)}</div>
       ${s.ingredients ? `<div class="m wrap" style="font-size:11px">${esc(s.ingredients)}</div>` : ""}
       <div class="gem-refs">${(s.refs || []).map((r) => `<img src="${imgUrl(r)}" alt="인물 사진 — 길게 눌러 저장">`).join("")}</div>
       <div class="btns" style="grid-template-columns:1fr 1fr;margin-top:6px"><button class="btn small ghost" data-copy="${esc(s.prompt)}">📋 프롬프트</button>
