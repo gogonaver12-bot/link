@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T03:25:30+00:00",
+ "updated": "2026-11-30T18:18:56+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
@@ -2848,124 +2848,124 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-11-30T03:25+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-30.md",
-   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-11-30T03:25+00:00"
-  },
-  {
-   "file": "reports/20261130-0300-상품-I0025.md",
-   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-11-30T03:00+00:00"
-  },
-  {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/doctor/2026-11-29.md",
    "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-30.md",
+   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261126-0712-상품-I0019.md",
    "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261127-0349-상품-I0020.md",
    "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-27.md",
    "title": "일일 리포트 2026-11-27",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-30.md",
+   "title": "일일 리포트 2026-11-30",
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
    "title": "매일 업데이트및 영상확인",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261123-1243-상품-I0003.md",
    "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
    "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-25.md",
    "title": "일일 리포트 2026-11-25",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-29.md",
    "title": "일일 리포트 2026-11-29",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
    "title": "이번 주 수익 개선 계획",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-24.md",
    "title": "일일 리포트 2026-11-24",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-23.md",
    "title": "일일 리포트 2026-11-23",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
+  },
+  {
+   "file": "reports/20261130-0300-상품-I0025.md",
+   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261128-0333-상품-I0023.md",
    "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/20261123-1109-상품-I0001.md",
    "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/daily-2026-11-28.md",
    "title": "일일 리포트 2026-11-28",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-11-30T02:56+00:00"
+   "date": "2026-11-30T17:25+00:00"
   }
  ],
  "runs": [
@@ -3317,6 +3317,12 @@
  ],
  "commands": [
   {
+   "ts": "2026-11-30T18:18:54+00:00",
+   "cmd": "story render scp-site-k-333",
+   "ok": true,
+   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 63초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-01.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-02.mp4\n  ⏭️ 말하는 영상 AI 건너뜀: 무료 HF_TOKEN 이 있어야 돌아가요 (없으면 매번 5분 기다렸다 실패) → 움직이는 장면 + 목소리\n  ⏳ 무료 이미지 AI 잠깐 대기 31초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 20초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 29초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 29초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 32초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 14초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 46초\n  ⏳ 무료 이미지 AI 잠깐 대기 47초\n  ⏳ 무료 이미지 AI 잠깐 대기 47초\n🎬 새벽 3시 33분 2화 '지워지는 영상' — 장면 28개 · 작가 Claude Opus (Fable 크레딧 없어 대신 작성)\n🖼 장면 28개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 0 · 사진 28 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ 130초 초과 → 본문 1줄 줄임(훅·마무리는 유지)\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-scp-site-k-333-ep02.mp4 (129.0초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (1편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
+  },
+  {
    "ts": "2026-11-30T03:25:28+00:00",
    "cmd": "schedule",
    "ok": true,
@@ -3369,12 +3375,6 @@
    "cmd": "ai check",
    "ok": true,
    "output": "Claude: 💳 연결은 됐지만 충전 잔액 없음 — 사이트에서 결제/충전 필요\n✅ gemini: 정상 (gemini-flash-lite-latest)\n✅ groq: 정상 (openai/gpt-oss-120b)\nopenai: ⚠️ 키 값에 공백·줄바꿈 또는 다른 회사 키가 들어있음 — Secrets 값을 다시 붙여넣기\n유튜브(구글) API 키로 되는 것:\n  ✅ 유튜브 조회(인기·검색): 가능\n  ⚠️ Gemini AI: 오류 403\n  ⚠️ 블로그(Blogger) 읽기: 오류 403\n  🔒 유튜브 업로드: API 키로는 불가 — 구글 로그인 허락(OAuth) 필요\n  ⚠️ 블로그 글쓰기: 오류 403"
-  },
-  {
-   "ts": "2026-11-28T08:40:29+00:00",
-   "cmd": "story next scp-zone-42-mirror",
-   "ok": true,
-   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 오류(EchoMimic): The requested GPU duration (200s) is larger than the maximum allowed → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-00.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-01.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 7초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n🎬 제42구역: 속삭이는 거울 2화 '제42구역: 속삭이는 거울 2화' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 5 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-scp-zone-42-mirror-ep02.mp4 (46.9초)\n✅ https://youtube.com/shorts/Pmwq7iHHehg"
   }
  ],
  "pipelines": [
@@ -3445,7 +3445,7 @@
    "id": "youtube_story",
    "name": "유튜브 AI 실사 드라마 (AI 실사 드라마)",
    "ready": false,
-   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 0편부터 자동 업로드 (메인 채널엔 안 올림)"
+   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 1편부터 자동 업로드 (메인 채널엔 안 올림)"
   },
   {
    "id": "blogger",
@@ -3664,6 +3664,11 @@
  ],
  "previews": [
   {
+   "file": "story-scp-site-k-333-ep02.mp4",
+   "title": "새벽 3시 33분 2화 | 지워지는 영상",
+   "date": "2026-11-30"
+  },
+  {
    "file": "story-scp-zone-42-mirror-ep01.mp4",
    "title": "제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화",
    "date": "2026-11-29"
@@ -3676,11 +3681,6 @@
   {
    "file": "story-farm-girl-sword-ep06.mp4",
    "title": "농부소녀와 전설의 검 6화 | 제6화: 왕국 기사단장의 방문",
-   "date": "2026-11-28"
-  },
-  {
-   "file": "story-scp-zone-42-mirror-ep02.mp4",
-   "title": "제42구역: 속삭이는 거울 2화 | 제42구역: 속삭이는 거울 2화",
    "date": "2026-11-28"
   }
  ],
@@ -3975,6 +3975,15 @@
    ],
    "episodes": [
     {
+     "n": 2,
+     "title": "지워지는 영상",
+     "summary": "3시 33분이 지나자 존재는 사라지고, 다음 날 도진은 소진이 그 영상을 지우는 것을 목격한 뒤 자신의 담당 개체 SCP-7411 파일조차 열 수 없다는 걸 알게 된다.",
+     "date": "2026-11-30",
+     "file": "story-scp-site-k-333-ep02",
+     "uploaded": false,
+     "video": ""
+    },
+    {
      "n": 1,
      "title": "새벽 3시 33분",
      "summary": "신입 연구원 도진은 첫 출근 날, 격리실 CCTV에서 자신과 똑같은 얼굴의 존재를 발견한다.",
@@ -3985,301 +3994,7 @@
     }
    ],
    "planned": 8,
-   "plan": {
-    "n": 2,
-    "title": "지워지는 영상",
-    "scenes": [
-     {
-      "i": 0,
-      "speaker": "narrator",
-      "line": "3시 33분. 복도의 불이 하나씩 꺼졌다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow push in down a long sterile white corridor as the fluorescent tubes switch off one by one toward the camera. Cold stainless steel walls and a sealed containment door at the far end. Flickering cold blue light fading into total darkness, high-contrast shadows, desaturated teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"3시 33분. 복도의 불이 하나씩 꺼졌다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 1,
-      "speaker": "narrator",
-      "line": "다시 불이 들어왔을 때.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, static camera with subtle handheld drift on a single fluorescent tube stuttering back to life with a faint buzz. Dust particles floating in the air around the metal fixture. Harsh white light bursting against the dark ceiling, clinical color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"다시 불이 들어왔을 때.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 2,
-      "speaker": "narrator",
-      "line": "그는 흔적도 없이 사라져 있었다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Low-angle handheld shot moving slowly toward the open containment cell door, cold mist drifting out across the polished floor. Empty steel room with scratched walls inside. Flickering overhead light, deep shadows, cold blue color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"그는 흔적도 없이 사라져 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 3,
-      "speaker": "dojin",
-      "line": "방금... 분명히 봤잖아요.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium close-up, slow dolly in on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) breathing heavily with his back pressed against the corridor wall. Sterile white wall tiles and a blinking red alarm lamp behind him. Cold fluorescent top light with red alarm glow on one side of his face, teal and red grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"방금... 분명히 봤잖아요.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin-talk.jpg",
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 4,
-      "speaker": "doctorlee",
-      "line": "기록하게. 오늘도 정상이군.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 이박사 [doctorlee]: age 55 years old; face deep wrinkles, expressionless demeanor; hair receding gray hair; outfit a stained white lab coat and black leather gloves; props silver-rimmed glasses; body stooped posture. Medium shot, slow push in on 이박사 (55 years old, deep wrinkles, silver-rimmed glasses, receding gray hair, stooped posture, wearing a stained white lab coat and black leather gloves, expressionless demeanor) calmly adjusting his silver-rimmed glasses with a gloved hand. Long empty corridor stretching behind him with the containment door now closed. Flat cold overhead light, emotionless clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. 이박사 (55 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"기록하게. 오늘도 정상이군.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 이박사(doctorlee.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/doctorlee-talk.jpg",
-       "stories/scp-site-k-333/chars/doctorlee.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 5,
-      "speaker": "dojin",
-      "line": "정상이라뇨? 사람이 나왔잖아요!",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium shot, handheld camera following 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) as he steps forward and points back toward the cell. Steel doors and warning signs blurred in the background. Harsh fluorescent light with flickering instability, cold desaturated grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"정상이라뇨? 사람이 나왔잖아요!\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin-talk.jpg",
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 6,
-      "speaker": "narrator",
-      "line": "'오늘도'라는 말이 귀에 걸렸다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow push in on a silver ID badge trembling slightly on a white lab coat as its wearer breathes. Fabric weave and scratched metal surface in sharp detail. Cold side light glinting off the badge, shallow focus, clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"'오늘도'라는 말이 귀에 걸렸다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 7,
-      "speaker": "narrator",
-      "line": "그날 밤, 도진은 잠들지 못했다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Wide establishing shot, slow push in on a tiny windowless staff bunk room where 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) sits motionless on the edge of a narrow metal bed in silhouette. Bare concrete walls and a humming ventilation grille. Single dim desk lamp, deep shadows, cold teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"그날 밤, 도진은 잠들지 못했다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 8,
-      "speaker": "narrator",
-      "line": "다음 날 새벽 2시, 통제실.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow dolly in on a dark CCTV control room filled with rows of glowing CRT monitors showing empty corridors. Cables snaking across a steel floor, dust in the air. Monitor glow as the only light source, green and blue color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"다음 날 새벽 2시, 통제실.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 9,
-      "speaker": "narrator",
-      "line": "누군가 먼저 와 있었다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Over-the-shoulder slow push in from behind a dark silhouette seated at the control console, face unseen. Wall of flickering monitors in front of her. Backlit by blue monitor glow, chiaroscuro lighting, moody cinematic grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"누군가 먼저 와 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 10,
-      "speaker": "sojin",
-      "line": "삭제까지 10초...",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Close-up, slow push in on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) whispering to herself as her gloved finger hovers over a red delete key. Console buttons and a progress bar reflected in her eyes. Face lit from below by cold monitor glow, chiaroscuro lighting. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 한소진 (32 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"삭제까지 10초...\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/sojin-talk.jpg",
-       "stories/scp-site-k-333/chars/sojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 11,
-      "speaker": "dojin",
-      "line": "소진 씨, 지금 뭐 하는 거예요?",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium shot, handheld camera on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) standing frozen in the control room doorway, holding a flashlight. Dark corridor behind him, monitor light spilling across the floor. Flashlight beam cutting through dusty air, cold teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"소진 씨, 지금 뭐 하는 거예요?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin-talk.jpg",
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 12,
-      "speaker": "sojin",
-      "line": "넌 아무것도 못 본 거야.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Close-up, slow dolly in on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) turning her head slowly toward the doorway, her scarred eyebrow catching the light. Blurred wall of CCTV monitors behind her. Hard side light from the monitors, deep shadows, desaturated grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 한소진 (32 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"넌 아무것도 못 본 거야.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/sojin-talk.jpg",
-       "stories/scp-site-k-333/chars/sojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 13,
-      "speaker": "narrator",
-      "line": "화면에 뜬 삭제 목록.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Insert close-up, slow push in on a CRT monitor scrolling a file list of video files named 0333_CAM07. Scan lines and slight screen curvature visible. Green phosphor glow in a dark room, retro analog color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"화면에 뜬 삭제 목록.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 14,
-      "speaker": "narrator",
-      "line": "같은 이름의 영상이 수백 개였다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow tilt down a seemingly endless list of identical file names, each with a different date. Flickering pixels and static noise on the glass. Green monitor glow, cold clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"같은 이름의 영상이 수백 개였다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 15,
-      "speaker": "narrator",
-      "line": "날짜는 7년 전부터 이어져 있었다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Macro shot, slow push in on the oldest date at the bottom of the list blinking on the screen. Dust on the curved monitor glass. Dim green glow with a faint red standby light, high-contrast grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on Phantom Flex4K, 100mm macro lens, razor-sharp focus, warm rim lighting, natural film grain. Natural breathing and blinking. Mood matches this narration: \"날짜는 7년 전부터 이어져 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 16,
-      "speaker": "dojin",
-      "line": "이게 다... 3시 33분이에요?",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium shot, slow push in on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) leaning toward the monitor, green light washing over his pale face. Rows of monitors and tangled cables behind him. Monitor glow as key light, deep shadows, green and teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"이게 다... 3시 33분이에요?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin-talk.jpg",
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 17,
-      "speaker": "sojin",
-      "line": "알면 다쳐. 돌아가.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Medium shot, handheld camera on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) stepping between him and the monitor, her hand resting on her holstered sidearm. Dark control room with blinking status lights. Hard top light, chiaroscuro shadows, cold grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 한소진 (32 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"알면 다쳐. 돌아가.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/sojin-talk.jpg",
-       "stories/scp-site-k-333/chars/sojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 18,
-      "speaker": "narrator",
-      "line": "그녀의 손이 떨리고 있었다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow push in on a gloved hand trembling on a holster strap. Black tactical fabric and worn leather in sharp detail. Single cold rim light from the monitors, shallow depth, desaturated grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"그녀의 손이 떨리고 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 19,
-      "speaker": "narrator",
-      "line": "마치 이 순간을 이미 아는 것처럼.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Close-up, slow dolly in on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) looking away in silence, eyes glistening, jaw clenched. Blurred monitors glowing behind her. Soft cold light on her face with deep shadow on one side, melancholic teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"마치 이 순간을 이미 아는 것처럼.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/sojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 20,
-      "speaker": "narrator",
-      "line": "도진은 자료실로 향했다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow push in on a narrow archive room lined with steel filing cabinets and a single old terminal at the end. Concrete floor with puddles reflecting the light. Red emergency lighting, deep shadows, red and teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"도진은 자료실로 향했다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 21,
-      "speaker": "narrator",
-      "line": "자신이 맡은 개체, SCP-7411.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Insert close-up, slow push in on an old terminal screen as the text SCP-7411 is typed into a search field with a blinking cursor. Worn keyboard keys in the foreground. Amber screen glow in darkness, retro clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"자신이 맡은 개체, SCP-7411.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 22,
-      "speaker": "dojin",
-      "line": "제 담당 개체잖아요...",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium close-up, handheld camera on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) swiping his silver ID badge across the terminal card reader. Steel cabinets blurred behind him. Red emergency light mixed with amber screen glow, tense grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"제 담당 개체잖아요...\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin-talk.jpg",
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 23,
-      "speaker": "narrator",
-      "line": "접근 거부. 열람 권한 없음.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Insert close-up, static camera with subtle handheld drift on the terminal screen flashing red ACCESS DENIED, its glow reflecting on a wet steel desk. Dust floating in the red light. Pulsing red light, high-contrast grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"접근 거부. 열람 권한 없음.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 24,
-      "speaker": "narrator",
-      "line": "그런데, 화면 맨 아래 한 줄.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Macro shot, slow push in on a line of small text at the bottom of the screen reading PREVIOUS ACCESS ATTEMPTS: 99. Screen pixels and scan lines visible. Dim red and amber glow, shallow depth, eerie grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on Phantom Flex4K, 100mm macro lens, razor-sharp focus, warm rim lighting, natural film grain. Natural breathing and blinking. Mood matches this narration: \"그런데, 화면 맨 아래 한 줄.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     },
-     {
-      "i": 25,
-      "speaker": "dojin",
-      "line": "난 여기 처음 왔는데...?",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Close-up, slow dolly in on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) frozen in disbelief, a bead of sweat sliding down his temple. Red-lit filing cabinets blurred behind him. Red emergency light from the side, deep shadow on half his face, desaturated red grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"난 여기 처음 왔는데...?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/dojin-talk.jpg",
-       "stories/scp-site-k-333/chars/dojin.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 26,
-      "speaker": "doctorlee",
-      "line": "그 파일은 아직 이르네.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 이박사 [doctorlee]: age 55 years old; face deep wrinkles, expressionless demeanor; hair receding gray hair; outfit a stained white lab coat and black leather gloves; props silver-rimmed glasses; body stooped posture. Medium shot, slow push in on 이박사 (55 years old, deep wrinkles, silver-rimmed glasses, receding gray hair, stooped posture, wearing a stained white lab coat and black leather gloves, expressionless demeanor) stepping out of the darkness of the archive doorway, gloved hands folded in front of him. Long red-lit corridor behind him. Backlit silhouette with red rim light, chiaroscuro lighting. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. 이박사 (55 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"그 파일은 아직 이르네.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 이박사(doctorlee.jpg)",
-      "refs": [
-       "stories/scp-site-k-333/chars/doctorlee-talk.jpg",
-       "stories/scp-site-k-333/chars/doctorlee.jpg"
-      ],
-      "clip": false
-     },
-     {
-      "i": 27,
-      "speaker": "narrator",
-      "line": "시계가 3시 32분을 가리킨다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow push in on a red digital wall clock flipping from 03:31 to 03:32. Scratched plastic casing and a cracked wall behind it. Glowing red digits in darkness, high-contrast grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"시계가 3시 32분을 가리킨다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "clip": false
-     }
-    ]
-   },
+   "plan": null,
    "check": {
     "n": 2,
     "date": "2026-11-29",
@@ -4298,9 +4013,11 @@
    },
    "threads": [
     "격리실 안의 도진과 똑같은 얼굴을 한 정체 모를 존재의 정체는 무엇인가?",
-    "봉쇄된 방에 어떻게 사람이 들어갈 수 있었는가?"
+    "봉쇄된 방에 어떻게 사람이 들어갈 수 있었는가?",
+    "닥터 리가 말한 '오늘도'라는 표현의 진정한 의미는 무엇인가?",
+    "소진은 왜 자발적으로 CCTV 영상을 삭제하고 은폐하는가?"
    ],
-   "ledger_eps": 1
+   "ledger_eps": 2
   },
   {
    "slug": "mountain-shadow",
@@ -4611,7 +4328,7 @@
    "  ⚠️ 블로그 글쓰기: 오류 403"
   ]
  },
- "app_version": 26,
+ "app_version": 27,
  "keys_set": {
   "GOOGLE_OAUTH_CLIENT_ID": true,
   "GOOGLE_OAUTH_CLIENT_SECRET": true,
