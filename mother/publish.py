@@ -66,7 +66,7 @@ def preview(mp4, meta, keep=4):
     """앱 '영상확인'에서 바로 볼 미리보기(540p, 폰 화면에서 선명) — 최근 몇 개만 남김. 업로드 전·한도 초과여도 폰에서 확인 가능."""
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     out = PREVIEWS / mp4.name
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", "scale=540:-2:flags=lanczos", "-c:v", "libx264", "-crf", "26",
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp4), "-vf", f"scale={960 if meta.get('aspect') == '16:9' else 540}:-2:flags=lanczos", "-c:v", "libx264", "-crf", "26",
                         "-preset", "slow", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(out)], capture_output=True)
     if r.returncode:
         return None

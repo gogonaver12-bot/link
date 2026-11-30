@@ -48,7 +48,7 @@ def gemini(prompt, refs, out):
     if parts:
         prompt = "Keep the exact same person(s) as in the reference image(s): same face, hair, outfit. " + prompt
     body = {"contents": [{"parts": parts + [{"text": prompt}]}],
-            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": os.environ.get("IMAGE_ASPECT", "9:16")}}}
     try:
         res = _req(f"{BASE}/{m}:generateContent", body)
     except urllib.error.HTTPError as e:
@@ -107,5 +107,7 @@ def generate(keyword, cache: Path, refs=None, style=None, name=None, seed=None):
         return out
     if os.environ.get("FREE_IMAGES", "1") == "1":
         jpg = out.with_suffix(".jpg")
-        return pollinations(prompt, jpg, seed if seed is not None else int(hashlib.md5(key.encode()).hexdigest()[:6], 16))
+        wide = os.environ.get("IMAGE_ASPECT") == "16:9"  # 긴 회차(가로 영화 화면)
+        return pollinations(prompt, jpg, seed if seed is not None else int(hashlib.md5(key.encode()).hexdigest()[:6], 16),
+                            *((1920, 1080) if wide else (1080, 1920)))
     return None
