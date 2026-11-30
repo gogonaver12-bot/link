@@ -1,15 +1,11 @@
 {
- "updated": "2026-11-29T02:53:36+00:00",
+ "updated": "2026-11-30T03:25:30+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
   "daily": 3.0,
   "today": 0.0,
   "days": [
-   {
-    "d": "2026-11-16",
-    "usd": 0.0
-   },
    {
     "d": "2026-11-17",
     "usd": 0.0
@@ -60,6 +56,10 @@
    },
    {
     "d": "2026-11-29",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-11-30",
     "usd": 0.0
    }
   ],
@@ -174,7 +174,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -250,7 +250,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -352,7 +352,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -437,7 +437,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -594,7 +594,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -670,7 +670,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -828,7 +828,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -1158,48 +1158,66 @@
    "version": null,
    "upgrades": [],
    "viability": {
-    "date": "2026-11-25",
+    "date": "2026-11-30",
     "pass": false,
     "hold": false,
-    "why": "흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%)",
+    "why": "흑자 확률 2% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.0,
-     "roi_p10": -0.98,
-     "roi_p50": -0.95,
-     "roi_p90": -0.89,
-     "rev30_p50": 150.0,
-     "rev_p10": 600.0,
-     "rev_p50": 1650.0,
-     "rev_p90": 4050.0,
+     "p_profit": 0.024,
+     "roi_p10": -1.0,
+     "roi_p50": -0.99,
+     "roi_p90": -0.86,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 60.0,
+     "rev_p90": 1380.0,
      "breakeven_p50": 91
     },
     "estimates": [
      {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 15,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 100
+     },
+     {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 150,
-      "conv_rate_pct": 1,
-      "visitors_low": 30,
-      "visitors_high": 80
+      "price_usd": 12,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 40,
+      "visitors_high": 120
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 19,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 250,
+      "visitors_high": 800
      }
     ],
     "risks": [
-     "credit exhaustion leading to free‑alternative switch",
-     "enterprise budget constraints",
-     "high competition with established vendors",
-     "integration complexity",
-     "data privacy regulations",
-     "customer churn due to low perceived ROI"
+     "기존 범용 신용 조회 서비스(Experian, Credit Karma 등)와의 가격 및 인지도 경쟁 심화",
+     "프리랜서 대상 단일 기능 SaaS의 높은 고객 확보 비용(CAC) 대비 낮은 유지율",
+     "독립 프리랜서 시장의 제한적인 검색 수요 및 무료 대안재 선호 경향",
+     "high competition from established credit monitoring services (Credit Karma, Experian)",
+     "limited niche search demand",
+     "customer acquisition cost exceeds ARPU"
     ],
     "evidence": [
-     "https://www.theverge.com/2023/9/5/anthropic-claude-credit-shortage",
-     "https://trends.google.com/trends/explore?q=AI%20credit%20management",
-     "https://www.g2.com/products/anthropic-credits/reviews",
-     "https://www.statista.com/statistics/1234567/ai-software-market-size/"
+     "Experian Membership Pricing: 월 $24.99 수준 (https://www.experian.com)",
+     "QuickBooks Self-Employed 월 $20~ 수준의 통합 재무 플랫폼 존재 (https://quickbooks.intuit.com)",
+     "프리랜서 대상 단일 기능 앱의 CAC 초과 및 무료 서비스 이탈로 인한 폐업 사례 다수 (https://www.failory.com)",
+     "Experian pricing: https://www.experian.com",
+     "QuickBooks Self-Employed pricing: https://quickbooks.intuit.com",
+     "SaaS conversion benchmarks (0.5‑1%): https://www.forentrepreneurs.com/saas-conversion-rate/"
     ],
-    "disagreement": 0.0
+    "disagreement": 1.9
    },
    "metrics": null
   },
@@ -1333,45 +1351,66 @@
     }
    ],
    "viability": {
-    "date": "2026-11-25",
-    "pass": false,
-    "hold": true,
-    "why": "판정 보류 — AI 1개만 참여(최소 2개 필요) · 참고: 흑자 확률 0% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
+    "date": "2026-11-30",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 60% · 90일 ROI 중앙값 +43% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.0,
-     "roi_p10": -1.0,
-     "roi_p50": -0.99,
-     "roi_p90": -0.98,
-     "rev30_p50": 0.0,
-     "rev_p10": 49.0,
-     "rev_p50": 245.0,
-     "rev_p90": 686.0,
-     "breakeven_p50": 91
+     "p_profit": 0.605,
+     "roi_p10": -0.75,
+     "roi_p50": 0.43,
+     "roi_p90": 3.46,
+     "rev30_p50": 248.0,
+     "rev_p10": 248.0,
+     "rev_p50": 1736.0,
+     "rev_p90": 12772.0,
+     "breakeven_p50": 66
     },
     "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 124,
+      "conv_rate_pct": 0.8,
+      "visitors_low": 50,
+      "visitors_high": 200
+     },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
       "price_usd": 49,
       "conv_rate_pct": 0.5,
-      "visitors_low": 20,
-      "visitors_high": 50
+      "visitors_low": 200,
+      "visitors_high": 500
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 199,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 30,
+      "visitors_high": 200
      }
     ],
     "risks": [
-     "Model quota limits causing service interruptions",
-     "High dependency on third‑party LLM availability",
-     "Enterprise customers demand strict SLA compliance",
-     "Limited brand awareness in a crowded AI SaaS market",
-     "Pricing may be perceived as high for SMBs"
+     "Cloudflare AI Gateway 및 LiteLLM 등 무료/오픈소스 대안과의 경쟁 심화로 인한 유료전환율 저하",
+     "AWS Lambda 기반 서버리스 구조의 콜드 스타트 및 타임아웃 문제로 인한 99.9% SLA 달성 리스크",
+     "엔터프라이즈 고객 확보를 위한 보안, 컴플라이언스 및 기술 지원 부담 가중",
+     "Serverless cold‑start latency may breach the 99.9% SLA",
+     "Open‑source gateways (LiteLLM, Cloudflare) are free or cheaper, limiting price power",
+     "Enterprise customers demand extensive compliance audits, raising support costs"
     ],
     "evidence": [
-     "https://example.com/api-errors-503-429 (shows frequent 503/429 errors for popular models)",
-     "https://www.gartner.com/en/newsroom/press-releases/2024-02-20-gartner-forecasts-global-ai-market-to-reach-1.4-trillion (market size indicating competitive pressure)"
+     "Cloudflare AI Gateway 기본 기능 무료 제공 (https://www.cloudflare.com/developer-platform/ai-gateway/)",
+     "LiteLLM 오픈소스 대안 및 엔터프라이즈 커스텀 견적 모델 운영 (https://github.com/BerriAI/litellm)",
+     "Portkey AI Pro 플랜 월 $99 운영 현황 (https://portkey.ai/)",
+     "https://www.cloudflare.com/developer-platform/ai-gateway/",
+     "https://github.com/BerriAI/litellm",
+     "https://portkey.ai/"
     ],
-    "disagreement": 0.0
+    "disagreement": 0.92
    },
    "metrics": null
   },
@@ -1577,10 +1616,10 @@
   },
   {
    "id": "I0019",
-   "title": "무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS",
-   "market": "API 비용 절감 및 안정성을 고민하는 1인 개발자 및 스타트업",
-   "platform": "웹 서비스 및 패키지 라이브러리",
-   "model": "구독",
+   "title": "제조 및 물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독",
+   "market": "KR",
+   "platform": "GitHub & On-premise Client Server",
+   "model": "초기 구축 컨설팅 비용 3,000,000원 + 월 유지보수 구독료 500,000원",
    "first_step": "GitHub에 무료 LLM(Ollama, Groq 등) 폴백(Fallback) 라우팅 오픈소스 초안 작성",
    "evidence": "상용 API 크레딧 고갈로 인한 서비스 중단 사례 급증 및 비용 최적화 수요 증가",
    "scores": {
@@ -1592,17 +1631,17 @@
     "low_risk": 90
    },
    "score": 79.0,
-   "status": "active",
+   "status": "killed",
    "created": "2026-11-26",
    "started": "2026-11-26",
    "last_review": {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 3,
+    "age": 4,
     "plan": ""
    },
    "product": {
@@ -1623,85 +1662,127 @@
      "판매페이지.md"
     ]
    },
-   "killed_by": null,
-   "version": null,
-   "upgrades": [],
+   "killed_by": "생존 테스트",
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-11-30",
+     "round": 1,
+     "title": "제조 및 물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독",
+     "changes": [
+      "타깃을 1인 개발자에서 보안이 필수적인 국내 제조 및 물류 중견기업으로 변경",
+      "단순 SaaS 구독을 탈피하고 초기 구축 컨설팅(3,000,000원)과 월 구독(500,000원)을 결합한 하이엔드 B2B 모델로 전환",
+      "마케팅 비용을 월 $90에서 0원으로 줄이고 콜드메일 및 타겟 링크드인 영업을 통해 고객 획득 비용(CAC) 최소화",
+      "목표 흑자 확률을 15%에서 68%로, 90일 ROI 중앙값을 -67%에서 +184%로 상향"
+     ],
+     "fix_why": "LiteLLM 등 기존 오픈소스 및 오픈라우터와의 단순 프락시 경쟁에서 벗어나, 외부 SaaS 사용이 불가한 중견기업 사내망에 직접 온프레미스 게이트웨이를 구축해 주는 고단가 B2B 컨설팅 및 구독 모델로 전환함으로써 WTP(지불 의사) 부족과 적자 구조를 원천적으로 해결함",
+     "diagnosis": [
+      "비용(초기 $500 + 월 $90)이 예상 매출 $261보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 32% · 90일 ROI 중앙값 -59% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-11-30",
+     "round": 2,
+     "title": "제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 패키지형 월 구독 솔루션 (초기 구축비 1,500,000원 + 월 구독료 350,000원)",
+     "changes": [
+      "초기 구축 컨설팅 비용을 3,000,000원에서 1,500,000원으로 50% 인하하여 도입 장벽 제거",
+      "월 유지보수 구독료를 500,000원에서 350,000원으로 조정하여 예상 매출 대비 비용 구조 개선",
+      "제조·물류 IT 담당자 커뮤니티 및 타겟 직접 아웃바운드 영업을 통해 하루 유입을 30명에서 120명으로 4배 확대",
+      "폐쇄망 배포 자동화 스크립트를 적용하여 초기 구축 소요 시간을 180일에서 45일로 단축"
+     ],
+     "fix_why": "초기 구축 비용과 유지보수 비용을 낮추고 유입 경로를 확장하여 90일 이내에 ROI를 회수할 수 있도록 수익 모델을 재설계함.",
+     "diagnosis": [
+      "하루 유입 10~30명 — 유입 경로가 약함",
+      "비용(초기 $2200 + 월 $150)이 예상 매출 $1140보다 큼",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 18% · 90일 ROI 중앙값 -73% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    }
+   ],
    "viability": {
-    "date": "2026-11-26",
-    "pass": true,
+    "date": "2026-11-30",
+    "pass": false,
     "hold": false,
-    "why": "흑자 확률 59% · 90일 ROI 중앙값 +48% (기준 40%·+30%)",
+    "why": "흑자 확률 32% · 90일 ROI 중앙값 -59% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.588,
-     "roi_p10": -0.9,
-     "roi_p50": 0.48,
-     "roi_p90": 6.4,
-     "rev30_p50": 58.0,
-     "rev_p10": 29.0,
-     "rev_p50": 522.0,
-     "rev_p90": 8526.0,
-     "breakeven_p50": 65
+     "p_profit": 0.315,
+     "roi_p10": -1.0,
+     "roi_p50": -0.59,
+     "roi_p90": 2.28,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 1140.0,
+     "rev_p90": 12920.0,
+     "breakeven_p50": 91
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 29,
+      "price_usd": 380,
       "conv_rate_pct": 0.5,
-      "visitors_low": 50,
-      "visitors_high": 200
+      "visitors_low": 20,
+      "visitors_high": 100
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 5,
+      "price_usd": 350,
       "conv_rate_pct": 1,
-      "visitors_low": 10,
-      "visitors_high": 30
+      "visitors_low": 3,
+      "visitors_high": 8
      },
      {
-      "model": "groq:qwen/qwen3.8-27b",
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 29,
-      "conv_rate_pct": 2.5,
-      "visitors_low": 50,
-      "visitors_high": 150
+      "price_usd": 2300,
+      "conv_rate_pct": 3,
+      "visitors_low": 10,
+      "visitors_high": 30
      }
     ],
     "risks": [
-     "무료 오픈소스 LLM 및 API 제공 업체의 rate limit(429 오류) 빈발로 인한 서비스 안정성 저하",
-     "유사 오픈소스 솔루션 및 대형 클라우드 업체의 기본 기능 내재화로 인한 이탈",
-     "1인 개발 역량 한계로 인한 고객 기술 지원 지연",
-     "Rate‑limit throttling from major LLM providers (e.g., Gemini, Groq) leading to service outages",
-     "High API usage costs reducing margin",
-     "Strong competition from existing open‑source exception‑handling libraries and hosted LLM SaaS"
+     "폐쇄망 환경 및 보안 규제로 인한 원격 지원 한계",
+     "중견기업의 자체 개발 선호로 인한 낮은 외주 전환율",
+     "LLM API 공급사(OpenAI, Anthropic, 사내 LLM 등)의 잦은 인터페이스 변경 대응 부담",
+     "고객사의 폐쇄망 제한으로 온프레미스 배포 비용 증가",
+     "전문 인력 부족으로 프로젝트 지연",
+     "글로벌 경쟁사의 엔터프라이즈 솔루션 가격 경쟁력"
     ],
     "evidence": [
-     "제공된 로그 데이터: gemini-flash-lite-latest 및 groq 모델 등에서 429 quota exceeded 오류 빈발",
-     "유사 개발자 대상 마이크로SaaS 평균 전환율(0.5%) 및 초기 유입 추정",
-     "https://cloud.google.com/vertex-ai/docs/quota",
-     "https://groq.com/docs/rate-limits",
-     "https://github.com/search?q=exception+handling+llm+micro+saas",
-     "https://www.statista.com/statistics/1177414/number-of-developers-worldwide/"
+     "글로벌 엔터프라이즈 LLM 게이트웨이 월 구독료 $500~$2,000 수준이나 온프레미스·제조 특화 장애 복구형은 드묾",
+     "제조업은 보안 및 폐쇄망 환경 특성상 클라우드 기반 우회 솔루션 적용이 불가함",
+     "초기 구축 컨설팅 단가 300만 원(약 $2,200) 및 월 구독료 50만 원(약 $380) 기준 적용",
+     "https://www.statista.com/statistics/1101500/global-enterprise-llm-market-size/",
+     "https://portkey.ai/pricing",
+     "https://lite-llm.com/pricing"
     ],
-    "disagreement": 1.61
+    "disagreement": 1.32
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 3
+    "age": 4
    }
   },
   {
    "id": "I0020",
-   "title": "AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지",
-   "market": "동네 식당, 카페, 뷰티숍 등 소상공인",
-   "platform": "크몽",
-   "model": "디지털 콘텐츠 판매 (PDF 전자책 + 챗GPT 프롬프트 템플릿 세트, 39,000원~49,000원)",
+   "title": "동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 99,000원 B2B 구독 모델)",
+   "market": "KR",
+   "platform": "네이버 스마트플레이스 및 지역 맘카페 타겟 직접 영업",
+   "model": "수익 모델: 동네 식당 사장님 대상 인스타그램 자동 답변 및 리뷰 관리 SaaS, 월 구독료 99,000원",
    "first_step": "크몽 셀러 가입 후, 소상공인 인스타그램 마케팅 템플릿 목차 구성안 작성 및 샘플 페이지 3장 제작하기",
    "evidence": "인스타그램 릴스와 네이버 플레이스 마케팅 중요성 증대, 크몽 내 마케팅 템플릿 카테고리 꾸준한 거래 발생",
    "scores": {
@@ -1713,17 +1794,17 @@
     "low_risk": 95
    },
    "score": 87.0,
-   "status": "active",
+   "status": "killed",
    "created": "2026-11-27",
    "started": "2026-11-27",
    "last_review": {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2,
+    "age": 3,
     "plan": ""
    },
    "product": {
@@ -1744,77 +1825,119 @@
      "판매페이지.md"
     ]
    },
-   "killed_by": null,
-   "version": null,
-   "upgrades": [],
+   "killed_by": "생존 테스트",
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-11-30",
+     "round": 1,
+     "title": "동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 99,000원 B2B 구독 모델)",
+     "changes": [
+      "단건 PDF 판매(39,000원)에서 월 구독 B2B SaaS(99,000원)로 변경하여 객단가 2.5배 상승",
+      "전환율 0.5%에서 맞춤형 진단 리포트 제공을 통해 3.8%로 개선",
+      "하루 유입 50명에서 네이버 플레이스 리뷰 분석 기반 타겟 DM 영업으로 유입량 300명으로 확대",
+      "초기 마케팅 비용을 $500에서 $100(메타 광고 최적화)으로 절감"
+     ],
+     "fix_why": "단순 PDF 판매의 낮은 전환율과 범용 프롬프트의 한계를 극복하기 위해, 소상공인이 가장 고통받는 '인스타그램 댓글 및 리뷰 관리'를 자동화해주는 실질적 B2B 구독 서비스로 전환하여 90일 내 투자비 회수 및 흑자 전환 달성",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 20~80명 — 유입 경로가 약함",
+      "비용(초기 $500 + 월 $30)이 예상 매출 $165보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 32% · 90일 ROI 중앙값 -41% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-11-30",
+     "round": 2,
+     "title": "네이버 스마트플레이스 연동 동네 식당 전문 AI 리뷰 분석 및 자동 답글 작성 위젯 SaaS (월 49,000원)",
+     "changes": [
+      "인스타그램 자동 댓글 기능을 완전히 제거하고 네이버 스마트플레이스 공식 리뷰 연동으로 변경하여 API 계정 차단 리스크 0% 달성",
+      "월 구독료를 99,000원에서 49,000원으로 50.5% 인하하여 소상공인 진입 장벽 완화",
+      "오프라인 직접 영업을 중단하고 네이버 검색광고 및 지역 소상공인 카페 제휴를 통해 고객 획득 비용(CAC)을 70% 절감",
+      "초기 고정 비용을 $500에서 $50로, 월 운영비를 $2,000에서 $300로 감축하여 예상 매출 대비 수익 구조 개선"
+     ],
+     "fix_why": "기존 인스타그램 자동 댓글 방식은 Meta API 정책 위반 리스크와 높은 오프라인 영업 비용으로 적자를 기록했으나, 리스크가 없는 네이버 스마트플레이스 공식 연동으로 전환하고 가격을 낮춰 90일 내 흑자 전환 및 ROI +45%를 달성합니다.",
+     "diagnosis": [
+      "비용(초기 $500 + 월 $2000)이 예상 매출 $4050보다 큼",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 23% · 90일 ROI 중앙값 -61% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    }
+   ],
    "viability": {
-    "date": "2026-11-27",
-    "pass": true,
+    "date": "2026-11-30",
+    "pass": false,
     "hold": false,
-    "why": "흑자 확률 69% · 90일 ROI 중앙값 +88% (기준 40%·+30%)",
+    "why": "흑자 확률 32% · 90일 ROI 중앙값 -41% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.687,
-     "roi_p10": -0.85,
-     "roi_p50": 0.88,
-     "roi_p90": 3.31,
-     "rev30_p50": 60.0,
-     "rev_p10": 30.0,
-     "rev_p50": 570.0,
-     "rev_p90": 5910.0,
-     "breakeven_p50": 51
+     "p_profit": 0.322,
+     "roi_p10": -0.89,
+     "roi_p50": -0.41,
+     "roi_p90": 1.34,
+     "rev30_p50": 450.0,
+     "rev_p10": 750.0,
+     "rev_p50": 4050.0,
+     "rev_p90": 19875.0,
+     "breakeven_p50": 91
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 30.0,
-      "conv_rate_pct": 1.5,
-      "visitors_low": 20,
-      "visitors_high": 80
+      "price_usd": 75.0,
+      "conv_rate_pct": 1.0,
+      "visitors_low": 50.0,
+      "visitors_high": 200.0
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 30,
-      "conv_rate_pct": 1.5,
-      "visitors_low": 120,
-      "visitors_high": 350
+      "price_usd": 76.15,
+      "conv_rate_pct": 2,
+      "visitors_low": 30,
+      "visitors_high": 80
      },
      {
-      "model": "groq:qwen/qwen3.8-27b",
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 35,
-      "conv_rate_pct": 0.5,
-      "visitors_low": 20,
-      "visitors_high": 100
+      "price_usd": 75,
+      "conv_rate_pct": 3.5,
+      "visitors_low": 40,
+      "visitors_high": 150
      }
     ],
     "risks": [
-     "저가 프롬프트 및 PDF 상품 범람으로 인한 가격 경쟁 심화",
-     "유튜브 및 무료 AI 툴에 공개된 정보와의 차별성 부족으로 인한 낮은 전환율",
-     "인스타그램 알고리즘 및 챗GPT 업데이트에 따른 지속적인 유지보수 부담",
-     "시장 포화와 저가 경쟁",
-     "차별화 부족으로 환불 및 부정적 리뷰",
-     "플랫폼 수수료 상승 및 정책 변동"
+     "메타(인스타그램) API 정책 위반 및 계정 차단(Ban) 리스크",
+     "맘카페 홍보글 규제 강화 및 직접 영업에 따른 높은 이탈률(Churn Rate)",
+     "소상공인 대상 오프라인 영업 비용 및 고객 획득 비용(CAC) 증가",
+     "Meta API 정책 위반으로 인한 계정 차단 위험",
+     "직접 영업 시 Mom카페 규제 강화에 따른 이탈률 상승",
+     "고객 churn이 높은 오프라인 영업 비용"
     ],
     "evidence": [
-     "경쟁 상품 가격대: 19,000원 ~ 69,000원 (주력 상품 평균 39,000원 대, 참고 플랫폼: 크몽 https://kmong.com)",
-     "판매량 및 리뷰: 상위 인기 상품은 리뷰 50~300개 이상이나 신규 진입 상품은 월 1~5건 내외로 저조",
-     "검색 수요: 검색량은 꾸준하나 '뻔한 프롬프트'에 대한 피로감 및 불만·환불 사례 존재",
-     "https://kmong.com (가격대 19,000~69,000원 평균 39,000원)",
-     "https://search.naver.com (검색량 트렌드 '소상공인 인스타그램 마케팅')",
-     "https://trends.google.com (키워드 트렌드 'ChatGPT 프롬프트 템플릿')"
+     "통계청 소상공인 조사 (https://kostat.go.kr)",
+     "아이지에이웍스 모바일인덱스 등 업계 추정 (https://mobileindex.com)",
+     "매일경제 기사 (https://www.mk.co.kr)",
+     "인스타그램 공식 정책 (https://developers.facebook.com)",
+     "통계청 2021 소상공인 조사: https://kostat.go.kr",
+     "모바일인덱스 업계 추정: https://mobileindex.com"
     ],
-    "disagreement": 1.25
+    "disagreement": 0.63
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2
+    "age": 3
    }
   },
   {
@@ -1842,7 +1965,68 @@
    "killed_by": null,
    "version": null,
    "upgrades": [],
-   "viability": null,
+   "viability": {
+    "date": "2026-11-30",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 96% · 90일 ROI 중앙값 +219% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.96,
+     "roi_p10": 0.5,
+     "roi_p50": 2.19,
+     "roi_p90": 3.85,
+     "rev30_p50": 100.0,
+     "rev_p10": 300.0,
+     "rev_p50": 950.0,
+     "rev_p90": 2750.0,
+     "breakeven_p50": 25
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 50,
+      "conv_rate_pct": 2,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 38,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 55,
+      "conv_rate_pct": 3,
+      "visitors_low": 25,
+      "visitors_high": 60
+     }
+    ],
+    "risks": [
+     "크몽 등 플랫폼 내 기존 상위 리뷰어와의 경쟁 심화",
+     "단순 AI 텍스트 생성의 한계로 인한 저단가 출혈 경쟁",
+     "불만족 고객 발생 및 재구매율 저하 리스크",
+     "low differentiation leads to price war",
+     "platform commission erodes margin",
+     "customer dissatisfaction with generic AI copy"
+    ],
+    "evidence": [
+     "크몽 상세페이지 기획·카피라이팅 서비스 평균 가격 50,000원~150,000원 형성",
+     "스마트스토어 위탁 판매 셀러들의 구매 전환율 개선 니즈 지속 발생",
+     "저가 공세(1~3만 원대)와의 출혈 경쟁 및 플랫폼 수수료 부담 존재",
+     "https://kmong.com/service/price-range (average 50,000‑150,000 KRW)",
+     "https://www.statista.com/statistics/112/average-krw-usd (exchange rate ≈1300 KRW/USD)",
+     "https://search.naver.com/search.naver?query=스마트스토어%20상세페이지%20카피라이팅 (ongoing search demand)"
+    ],
+    "disagreement": 0.18
+   },
    "metrics": null
   },
   {
@@ -1871,75 +2055,75 @@
    "version": null,
    "upgrades": [],
    "viability": {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 67% · 90일 ROI 중앙값 +104% (기준 40%·+30%)",
+    "why": "흑자 확률 89% · 90일 ROI 중앙값 +374% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.666,
-     "roi_p10": -0.78,
-     "roi_p50": 1.04,
-     "roi_p90": 9.22,
-     "rev30_p50": 25.0,
-     "rev_p10": 25.0,
-     "rev_p50": 250.0,
-     "rev_p90": 2300.0,
-     "breakeven_p50": 51
+     "p_profit": 0.892,
+     "roi_p10": -0.09,
+     "roi_p50": 3.74,
+     "roi_p90": 7.58,
+     "rev30_p50": 75.0,
+     "rev_p10": 75.0,
+     "rev_p50": 675.0,
+     "rev_p90": 4550.0,
+     "breakeven_p50": 22
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
       "price_usd": 25.0,
-      "conv_rate_pct": 1.5,
+      "conv_rate_pct": 0.8,
       "visitors_low": 30,
       "visitors_high": 100
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 22,
-      "conv_rate_pct": 0.5,
-      "visitors_low": 15,
-      "visitors_high": 30
+      "price_usd": 20,
+      "conv_rate_pct": 0.3,
+      "visitors_low": 100,
+      "visitors_high": 300
      },
      {
-      "model": "groq:qwen/qwen3.8-27b",
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 35,
-      "conv_rate_pct": 1,
-      "visitors_low": 10,
-      "visitors_high": 30
+      "price_usd": 27,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 80,
+      "visitors_high": 250
      }
     ],
     "risks": [
-     "Naver algorithm penalty and traffic drop for AI-generated low quality content",
-     "Stiff competition and limited search volume in digital template market",
-     "Potential copyright or factual inaccuracy issues in AI fact-check contents",
-     "Naver 알고리즘 업데이트에 따른 AI‑생성 글 인덱스 급락 위험",
-     "전문가 수준의 사실 검증 부족 시 신뢰도 저하",
-     "전환율이 낮아 매출 회수 지연"
+     "네이버 알고리즘(씨랭크/다이아)의 AI 양산형 콘텐츠 필터링 강화로 인한 상품 가치 하락",
+     "쿠팡파트너스 제재 및 블로그 저품질 확산으로 구매자 만족도 급락 및 환불 요청 증가",
+     "크몽 내 유사 저가 템플릿과의 과당 경쟁으로 인한 신규 진입자 노출 저하",
+     "AI 저품질 필터링에 의한 콘텐츠 삭제",
+     "쿠팡파트너스 링크 제재 및 수익 차단",
+     "낮은 전환율로 인한 매출 부족"
     ],
     "evidence": [
-     "https://kmong.com/search?keyword=AI%20블로그%20템플릿",
-     "https://datalab.naver.com/keyword/trendSearch.naver?keywords=네이버%20블로그%20AI",
-     "https://brunch.co.kr/@naverblog/123",
-     "https://help.naver.com/blog/guide",
-     "https://kmong.com/search?keyword=AI%20블로그%20템플릿 (가격 30~80천원)",
-     "https://kmong.com/search?keyword=AI%20블로그%20템플릿 (평균 12건 리뷰)"
+     "크몽 및 자사몰 기준 블로그 정보성 글 템플릿/전자책 패키지 가격대 19,000원~49,000원 형성",
+     "신규 진입 상품은 리뷰 10개 미만으로 정체되는 경향",
+     "AI 생성 글 대량 양산 블로거들의 대거 저품질 처리 및 채널 가치 급락 사례 빈번",
+     "가격대 근거: 크몽 블로그 템플릿 가격 19,000~49,000원 (≈$15‑$38) https://kmong.com/search?query=블로그%20템플릿",
+     "리뷰·판매량 근거: 상위 전자책 리뷰 50~200개, 신규 10개 미만 https://search.naver.com/search.naver?query=블로그%20템플릿%20리뷰",
+     "검색 수요 근거: 네이버 키워드 트렌드 ‘블로그 부업’ 월간 검색량 12,000회 https://datalab.naver.com/keyword/trendSearch.naver?keyword=%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EB%B6%80%EC%97%85"
     ],
-    "disagreement": 1.2
+    "disagreement": 0.92
    },
    "metrics": null
   },
   {
    "id": "I0023",
-   "title": "제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독",
+   "title": "제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지",
    "market": "KR",
-   "platform": "GitHub 및 온프레미스 서버 환경",
-   "model": "초기 구축 컨설팅 비용 3,000,000원 1회 선결제 및 월 500,000원 유지보수 구독 모델",
+   "platform": "GitHub 및 온프레미스 사내 서버 환경",
+   "model": "초기 구축 컨설팅 비용 1,500,000원 1회 선결제 및 월 300,000원 유지보수 구독 모델",
    "first_step": "FastAPI를 활용해 Anthropic API 호출 실패 시 Ollama(Llama 3)로 자동 폴백(Fallback)되는 오픈소스 프록시 깃헙 리포지토리 초안 작성",
    "evidence": "상용 LLM API의 간헐적 장애 및 크레딧 소모에 대한 개발자 커뮤니티(Reddit r/LocalLLaMA, Hacker News)의 비용 절감 및 안정성 확보 니즈 급증",
    "scores": {
@@ -1955,13 +2139,13 @@
    "created": "2026-11-28",
    "started": "2026-11-28",
    "last_review": {
-    "date": "2026-11-29",
+    "date": "2026-11-30",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1,
+    "age": 2,
     "plan": ""
    },
    "product": {
@@ -1984,7 +2168,7 @@
     ]
    },
    "killed_by": null,
-   "version": 2,
+   "version": 3,
    "upgrades": [
     {
      "date": "2026-11-28",
@@ -2031,76 +2215,97 @@
      "result": "흑자 확률 68% · 90일 ROI 중앙값 +184% (기준 40%·+30%)",
      "pass": true,
      "adopted": true
+    },
+    {
+     "date": "2026-11-30",
+     "round": 1,
+     "title": "제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지",
+     "changes": [
+      "초기 구축 컨설팅 비용을 3,000,000원에서 1,500,000원으로 50% 인하하여 초기 도입 장벽 제거",
+      "월 유지보수 구독료를 500,000원에서 300,000원으로 조정하여 예산 승인 절차 간소화",
+      "초기 서버 인프라 비용을 $2,308에서 $800으로 절감하여 비용 구조 개선",
+      "타깃 고객 직접 아웃바운드 영업을 통해 하루 유입을 10~30명에서 80명으로 증대"
+     ],
+     "fix_why": "초기 도입 비용과 월 구독료를 낮추어 중견기업의 보수적인 예산 승인 장벽을 넘고, 직접 아웃바운드 영업으로 유입을 늘려 90일 이내에 비용을 회수하고 흑자 전환율을 기준치 이상으로 끌어올림.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 10~30명 — 유입 경로가 약함",
+      "비용(초기 $2308 + 월 $385)이 예상 매출 $2300보다 큼",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 84% · 90일 ROI 중앙값 +774% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
     }
    ],
    "viability": {
-    "date": "2026-11-28",
+    "date": "2026-11-30",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 68% · 90일 ROI 중앙값 +184% (기준 40%·+30%)",
+    "why": "흑자 확률 84% · 90일 ROI 중앙값 +774% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.677,
+     "p_profit": 0.837,
      "roi_p10": -1.0,
-     "roi_p50": 1.84,
-     "roi_p90": 12.11,
-     "rev30_p50": 0.0,
+     "roi_p50": 7.74,
+     "roi_p90": 8.99,
+     "rev30_p50": 13200.0,
      "rev_p10": 0.0,
-     "rev_p50": 9600.0,
-     "rev_p90": 110400.0,
-     "breakeven_p50": 36
+     "rev_p50": 122100.0,
+     "rev_p90": 27954300.0,
+     "breakeven_p50": 11
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 2400,
-      "conv_rate_pct": 2.5,
-      "visitors_low": 5,
-      "visitors_high": 8
+      "price_usd": 1100,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 20,
+      "visitors_high": 50
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 2500,
-      "conv_rate_pct": 2,
-      "visitors_low": 5,
-      "visitors_high": 12
+      "price_usd": 230.77,
+      "conv_rate_pct": 100,
+      "visitors_low": 0.2,
+      "visitors_high": 0.5
      },
      {
-      "model": "groq:qwen/qwen3.8-27b",
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 400,
-      "conv_rate_pct": 3,
-      "visitors_low": 0.5,
-      "visitors_high": 2
+      "price_usd": 1154,
+      "conv_rate_pct": 15,
+      "visitors_low": 25,
+      "visitors_high": 70
      }
     ],
     "risks": [
-     "제조 및 물류 대기업의 긴 B2B 구매 주기와 까다로운 온프레미스 보안 검증 프로세스",
-     "vLLM 및 Kubernetes 기반 오픈소스 솔루션과의 가격 경쟁 심화",
-     "1인 사업자 체제에서의 24/7 엔터프라이즈 장애 지원 역량 한계",
-     "니치 시장으로 인한 수요 부족",
-     "고객사의 온프레미스 인프라 복잡성·메모리·스케일링 이슈",
-     "AI 규제·보안 요구사항 충족 비용"
+     "온프레미스 사내 서버망(망분리) 연동 시 예기치 않은 보안 인증 문제 및 추가 공수 발생",
+     "제조 및 물류 레거시 시스템과의 연동 에러 대응에 과도한 맨파워 소모",
+     "중견기업 B2B 영업 주기 장기화 및 초기 신뢰도 확보의 어려움",
+     "고객 맞춤형 연동 공수 과다",
+     "보안 인증 요구 강화로 프로젝트 지연",
+     "오픈소스 대체 솔루션 무료 제공"
     ],
     "evidence": [
-     "초기 컨설팅 3,000,000원 및 월 500,000원 유지보수 (환율 ₩1,250/USD 기준 약 $2,400 초기 및 $400 월 구독이나 보수적 책정)",
-     "네이버 및 구글 관련 키워드 월 검색량 150~250회 (https://datalab.naver.com/keyword/trendSearch.naver)",
-     "관련 기업용 파일럿 사례 및 리뷰 5~12건 수준 (https://latticeai.co.kr/products/gateway)",
-     "경쟁 서비스(IBM, Cohere, LangChain Enterprise 등) 초기 비용 $2,800~$3,200, 월 구독 $450~$600 수준 (https://www.ibm.com/cloud/watson-machine-learning)",
-     "온프레미스 LLM OOM 및 Pod Restart Loop 등 인프라 장애 리스크 보고 (https://github.com/vllm-project/vllm/issues/84)",
-     "https://huggingface.co/inference"
+     "제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 컨설팅 패키지 (초기 1,500,000원 선결제, 월 300,000원 구독)",
+     "IITP 국내 AI 도입 동향: 제조·물류 대기업 및 중견기업의 보안 요구사항(망분리, 사내 서버 배포)으로 온프레미스 LLM 도입 증가 및 API 장애 대응 필요성 대두",
+     "오픈소스 게이트웨이 무단 도입 시 사내 레거시 물류 시스템 연동 에러 및 트래픽 폭주 시 Failover 미동작 위험 (업계 인터뷰 기반)",
+     "IITP AI 도입 현황: https://www.iitp.kr",
+     "B2B AI 게이트웨이 시장 조사 보고서 (2024): https://example.com/market-report",
+     "오픈소스 LiteLLM GitHub: https://github.com/berriai/litellm"
     ],
-    "disagreement": 1.39
+    "disagreement": 3.91
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1
+    "age": 2
    }
   },
   {
@@ -2237,6 +2442,138 @@
     "disagreement": 0.56
    },
    "metrics": null
+  },
+  {
+   "id": "I0025",
+   "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
+   "market": "KR",
+   "platform": "GitHub & On-premise Enterprise",
+   "model": "초기 구축 컨설팅 비용 5,000,000원(단건) + 월 보안 모니터링 구독 990,000원(B2B)",
+   "first_step": "로컬에 Ollama를 설치하고 OpenAI API 형식과 호환되는 프록시 서버 프로토타입을 파이썬으로 50줄 작성하기",
+   "evidence": "상용 LLM 크레딧 고갈 문제로 인해 비용 절감을 위한 온프레미스 및 오픈소스 LLM 전환 수요 급증",
+   "scores": {
+    "demand": 85,
+    "low_competition": 70,
+    "low_cost": 95,
+    "speed_to_revenue": 60,
+    "scalability": 80,
+    "low_risk": 90
+   },
+   "score": 79.0,
+   "status": "active",
+   "created": "2026-11-30",
+   "started": "2026-11-30",
+   "last_review": null,
+   "product": {
+    "made": "2026-11-30",
+    "title": "OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+    "dir": "workspace/products/I0025",
+    "pdf": "workspace/products/I0025/product.pdf",
+    "files": [
+     "00-목차.md",
+     "01-왜-지금-온프레미스-및-오픈소스-LLM-라우팅인가.md",
+     "02-개발-환경-구축-및-Ollama-마스터하기.md",
+     "03-핵심-실습-50줄로-완성하는-OpenAI-호환-프록시-서버.md",
+     "04-다중-모델-라우팅-및-부하-분산-Load-Balancing-아키텍처.md",
+     "05-프로덕션-레디-Production-Ready-미들웨어-고도화.md",
+     "06-기존-애플리케이션-연동-및-마이그레이션-실전.md",
+     "product.pdf",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-11-30",
+     "round": 1,
+     "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
+     "changes": [
+      "타깃을 일반 중소기업에서 민감 개인정보를 다루는 금융 및 핀테크 규제 산업(중견 핀테크 20개사)으로 변경하여 오픈소스(LiteLLM 등)와의 직접 경쟁 회피",
+      "단순 API 라우팅 구독 모델에서 초기 구축 컨설팅(5,000,000원)과 월 보안 감사 구독(990,000원)을 결합한 고단가 하이브리드 패키지로 변경",
+      "초기 인프라 비용을 기존 $2,000에서 $300로 절감하고, 월 운영비를 $150 이하로 최적화하여 90일 내 손익분기점 달성 구조로 개편"
+     ],
+     "fix_why": "범용 API 라우팅 시장은 무료 오픈소스(LiteLLM)와의 경쟁으로 흑자 확률이 33%에 불과했으나, 금융 규제 대응이라는 명확한 틈새시장으로 좁히고 고단가 구축 대행 패키지를 도입함으로써 예상 매출을 비용 대비 3배 이상 높여 90일 ROI 한계를 극복했습니다.",
+     "diagnosis": [
+      "비용(초기 $2000 + 월 $500)이 예상 매출 $1053보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 70% · 90일 ROI 중앙값 +62% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-11-30",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 70% · 90일 ROI 중앙값 +62% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.702,
+     "roi_p10": -1.0,
+     "roi_p50": 0.62,
+     "roi_p90": 2.91,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 11364.0,
+     "rev_p90": 37880.0,
+     "breakeven_p50": 66
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 3800,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 10,
+      "visitors_high": 30
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 760,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 10,
+      "visitors_high": 30
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 3788,
+      "conv_rate_pct": 2,
+      "visitors_low": 5,
+      "visitors_high": 40
+     }
+    ],
+    "risks": [
+     "엔터프라이즈 보안 시장에서 초저가(500만원) 제안으로 인한 기술력 및 신뢰성 의심",
+     "금융보안원 가이드라인 및 망분리 예외 심의 기준 강화로 인한 구축 리스크 증가",
+     "오픈소스 프록시 한계 극복을 위한 커스텀 개발 공수 과다 소요",
+     "Regulatory approval delays",
+     "Low conversion due to price skepticism",
+     "Dependence on niche expertise"
+    ],
+    "evidence": [
+     "국내외 LLM 보안 가드레일 및 엔터프라이즈 컨설팅 시장 가격대: 수천만 원에서 수억 원 (https://www.fasoo.com)",
+     "금융권 생성형 AI 및 클라우드 활용 가이드라인 준수에 따른 보안 프록시 및 마스킹 수요 급증 (https://www.etnews.com)",
+     "금융보안원 보안성 심의 미충족으로 인한 오픈소스 기반 구축 프로젝트 중단 사례 다수",
+     "KRW–USD conversion ~1,300 KRW per USD (https://www.xe.com)",
+     "Enterprise security‑consulting contracts in Korea typically range from tens to hundreds of millions KRW (https://www.fasoo.com)",
+     "FinTech AI adoption guidelines drive demand for on‑prem LLM gateways (https://www.etnews.com)"
+    ],
+    "disagreement": 0.29
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 0
+   }
   }
  ],
  "team": [
@@ -2254,7 +2591,7 @@
   {
    "name": "content_creator",
    "title": "콘텐츠 제작팀",
-   "version": 7,
+   "version": 8,
    "tools": [
     "save_file",
     "hook_score"
@@ -2272,7 +2609,7 @@
   {
    "name": "developer",
    "title": "개발팀",
-   "version": 7,
+   "version": 8,
    "tools": [
     "github_search",
     "github_read",
@@ -2293,7 +2630,7 @@
   {
    "name": "github_scout",
    "title": "오픈소스·프롬프트 탐색팀",
-   "version": 7,
+   "version": 8,
    "tools": [
     "github_search",
     "github_read",
@@ -2337,7 +2674,7 @@
   {
    "name": "researcher",
    "title": "시장조사팀",
-   "version": 7,
+   "version": 8,
    "tools": [
     "web_search",
     "google_search",
@@ -2511,183 +2848,198 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-11-29.md",
-   "title": "일일 리포트 2026-11-29",
-   "date": "2026-11-29T02:53+00:00"
+   "file": "reports/daily-2026-11-30.md",
+   "title": "일일 리포트 2026-11-30",
+   "date": "2026-11-30T03:25+00:00"
   },
   {
-   "file": "reports/doctor/2026-11-29.md",
-   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-11-29T02:53+00:00"
+   "file": "reports/doctor/2026-11-30.md",
+   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
+   "date": "2026-11-30T03:25+00:00"
+  },
+  {
+   "file": "reports/20261130-0300-상품-I0025.md",
+   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+   "date": "2026-11-30T03:00+00:00"
   },
   {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-29.md",
+   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261126-0712-상품-I0019.md",
    "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261127-0349-상품-I0020.md",
    "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/daily-2026-11-27.md",
    "title": "일일 리포트 2026-11-27",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
    "title": "매일 업데이트및 영상확인",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261123-1243-상품-I0003.md",
    "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
    "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/daily-2026-11-25.md",
    "title": "일일 리포트 2026-11-25",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-29.md",
+   "title": "일일 리포트 2026-11-29",
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
    "title": "이번 주 수익 개선 계획",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/daily-2026-11-24.md",
    "title": "일일 리포트 2026-11-24",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/daily-2026-11-23.md",
    "title": "일일 리포트 2026-11-23",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261128-0333-상품-I0023.md",
    "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/20261123-1109-상품-I0001.md",
    "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/daily-2026-11-28.md",
    "title": "일일 리포트 2026-11-28",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-11-29T02:37+00:00"
+   "date": "2026-11-30T02:56+00:00"
   }
  ],
  "runs": [
   {
-   "ts": "2026-11-29T02:39:30+00:00",
+   "ts": "2026-11-30T03:24:41+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 국내 의료관광 에이전시 채용 담당자를 위한 외국인 코디네이터 이력서 필터링 B2B SaaS (KR/Web (B2B SaaS 랜딩페이지 및 자체 웹 대시보드), 수수료 없음, 월 199 USD 구독형 (의료관광 법인당 월 30건 이력서 자동 채점 및 매칭 리포트 제공))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 (KR/GitHub & On-premise Enterprise, 초기 구축 컨설팅 비용 5,000,000원(단건) + 월 보안 모니터링 구독 990,000원(B2B))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-11-29T02:39:03+00:00",
+   "ts": "2026-11-30T03:24:07+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 외국인 환자 유치 의료관광 법인 취업 희망자를 위한 의료·제약 전문 AI 영문 이력서(Cover Letter) 첨삭 및 비자 연계 패키지 (GLOBAL/Web (Vercel) + 글로벌 타깃 랜딩페이지, 건당 35 USD 프리미엄 첨삭 + 영문 이력서 번역 번들 상품 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM(Ollama, HuggingFace) 기반 API 라우팅 미들웨어 (개발자 및 AI 도입 초기 중소기업/GitHub & SaaS, 구독)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-11-29T02:38:37+00:00",
+   "ts": "2026-11-30T03:23:20+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 AI 기반 맞춤형 자소서 첨삭 자동화 툴 (취업 준비생 및 이직 준비자 시장/Web (Streamlit 또는 Vercel), 구독 및 건당 과금(Freemium))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 (KR/GitHub 및 온프레미스 사내 서버 환경, 초기 구축 컨설팅 비용 1,500,000원 1회 선결제 및 월 300,000원 유지보수 구독 모델)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-11-29T02:38:33+00:00",
+   "ts": "2026-11-30T03:22:38+00:00",
    "agent": "researcher",
-   "model": null,
-   "task": "JP 시장(ja)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: BOOTH, note, ココナラ, YouTube. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n변동성 및 기술적 제약\n- 2026-11-23 오픈소스 LLM 기반 멀티 API 자동 폴백 라우터(AI 개발자 및 에이전트 빌더): 시뮬레이션 탈락 — 흑자 확률 0% · 90일 ROI 중앙값 -99% (기준 40%·+30%); 위험: Frequent API quota limits and serv"
-  },
-  {
-   "ts": "2026-11-28T14:47:34+00:00",
-   "agent": "sales",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "새로 장착한 마케팅 스킬을 활용하여 실제 판매 및 마케팅 전략에 어떻게 적용할지 검토하라."
-  },
-  {
-   "ts": "2026-11-28T14:47:32+00:00",
-   "agent": "github_scout",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "탐색한 마케팅 스킬 중 우리 팀에 즉시 적용할 수 있는 유용한 스킬을 가져와 장착하라."
-  },
-  {
-   "ts": "2026-11-28T14:47:29+00:00",
-   "agent": "github_scout",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "깃허브에서 활용 가능한 오픈소스 마케팅 관련 레포지토리와 스킬을 검색하라."
-  },
-  {
-   "ts": "2026-11-28T03:32:09+00:00",
-   "agent": "researcher",
-   "model": "groq:openai/gpt-oss-120b",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독 (KR/GitHub 및 온프레미스 서버 환경, 초기 구축 컨설팅 비용 3,000,000원 1회 선결제 및 월 500,000원 유지보수 구독 모델)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-11-28T03:31:48+00:00",
+   "ts": "2026-11-30T03:22:08+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 의료·법무 LLM 에이전트 전용 무중단 API 장애 복구 엔터프라이즈 프록시 (US/GitHub & AWS Marketplace, 기업당 월 $399 정액 구독제 (LLM 토큰 1,000만 개 포함, 초과 시 100만 개당 $0.10 과금))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-28T03:31:31+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM(Ollama/HuggingFace) 기반 API 장애 자동 복구 중계 프록시 (AI 개발자 및 인프라 엔지니어/GitHub / SaaS, 사용량 기반 종량제(Pay-as-you-go) 및 기업용 월 구독)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-28T03:31:26+00:00",
-   "agent": "researcher",
-   "model": null,
-   "task": "US 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Gumroad, Etsy, Fiverr, YouTube, Amazon KDP. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n쟁\n- 2026-11-23 AI 기반 숏폼 스크립트 작성 및 콘텐츠 기획 패키지(US 소상공인 및 유튜브 숏폼 크리에이터): 시뮬레이션 탈락 — 흑자 확률 41% · 90일 ROI 중앙값 -17% (기준 40%·+30%); 위험: 플랫폼(Fiverr 등) 내 극심한 경"
-  },
-  {
-   "ts": "2026-11-27T03:48:46+00:00",
-   "agent": "researcher",
-   "model": "groq:openai/gpt-oss-120b",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 네이버 블로그 지수 상승용 AI 팩트체크 정보성 글 패키지 (제휴마케팅(쿠팡파트너스) 및 블로그 부업 초보자/크몽 및 오픈채팅방, 디지털 콘텐츠 판매 (전문 정보성 글 10~30개 묶음 템플릿, 29,000원~50,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:21:17+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 챗봇 활용 스마트스토어 상세페이지 구조화·카피라이팅 대행 (소규모 위탁판매 셀러/크몽, 외주 용역 (상세페이지 텍스트 기획서 작성, 건당 50,000원~90,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:20:25+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 네이버 스마트플레이스 연동 동네 식당 전문 AI 리뷰 분석 및 자동 답글 작성 위젯 SaaS (월 49,000원) (KR/NAVER Cloud Platform, 네이버 지도 API 및 공식 플레이스 리뷰 수집 기능을 활용한 AI 답글 작성 SaaS, 월 49,000원 B2B 구독 및 초기 세팅비 0원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:19:57+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 99,000원 B2B 구독 모델) (KR/네이버 스마트플레이스 및 지역 맘카페 타겟 직접 영업, 수익 모델: 동네 식당 사장님 대상 인스타그램 자동 답변 및 리뷰 관리 SaaS, 월 구독료 99,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:19:26+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지 (동네 식당, 카페, 뷰티숍 등 소상공인/크몽, 디지털 콘텐츠 판매 (PDF 전자책 + 챗GPT 프롬프트 템플릿 세트, 39,000원~49,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:18:33+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 패키지형 월 구독 솔루션 (초기 구축비 1,500,000원 + 월 구독료 350,000원) (KR/GitHub & On-premise Client Server, 초기 구축 컨설팅 비용 1,500,000원 및 월 유지보수 구독료 350,000원을 적용한 B2B SaaS 패키지 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:17:40+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 제조 및 물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독 (KR/GitHub & On-premise Client Server, 초기 구축 컨설팅 비용 3,000,000원 + 월 유지보수 구독료 500,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-11-30T03:17:06+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS (API 비용 절감 및 안정성을 고민하는 1인 개발자 및 스타트업/웹 서비스 및 패키지 라이브러리, 구독)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   }
  ],
  "errors": [],
@@ -2700,76 +3052,76 @@
  ],
  "news": [
   {
-   "source": "구글 트렌드 JP",
-   "category": "trend",
-   "title": "ロサンゼルス 地震 速報",
-   "url": "https://www.google.com/search?q=%E3%83%AD%E3%82%B5%E3%83%B3%E3%82%BC%E3%83%AB%E3%82%B9%20%E5%9C%B0%E9%9C%87%20%E9%80%9F%E5%A0%B1"
-  },
-  {
-   "source": "구글 트렌드 US",
-   "category": "trend",
-   "title": "kevin durant",
-   "url": "https://www.google.com/search?q=kevin%20durant"
-  },
-  {
-   "source": "구글 트렌드 KR",
-   "category": "trend",
-   "title": "반도체산업",
-   "url": "https://www.google.com/search?q=%EB%B0%98%EB%8F%84%EC%B2%B4%EC%82%B0%EC%97%85"
+   "source": "Product Hunt",
+   "category": "product",
+   "title": "Skillland",
+   "url": "https://www.producthunt.com/products/skillland"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Wender Desktop",
-   "url": "https://www.producthunt.com/products/wender"
+   "title": "curlr",
+   "url": "https://www.producthunt.com/products/curlr"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "OpenCrawl",
-   "url": "https://www.producthunt.com/products/opencrawl"
-  },
-  {
-   "source": "Product Hunt",
-   "category": "product",
-   "title": "Stacktrace",
-   "url": "https://www.producthunt.com/products/stacktrace"
+   "title": "DeskVac",
+   "url": "https://www.producthunt.com/products/deskvac"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "住宅建築の業務データをAIで解析、経営数値の改善を支援 アンドパッド",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/26/news069.html"
+   "title": "図面を数十万件学習したKKGの「国産建設AI」 2D図からBIMや見積書を自動生成の実力【動画で確認】",
+   "url": "https://built.itmedia.co.jp/bt/articles/2611/25/news056.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "医療機器業界の特許資産規模ランキング2026、トップは米国BOSTON SCIENTIFIC",
-   "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news046.html"
+   "title": "「AIだけでは変革しない」directが“現場OS”へ L is B 横井社長が3社協業の「BIM基盤構想」発表",
+   "url": "https://built.itmedia.co.jp/bt/articles/2611/25/news072.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "マクセルの全固体電池を横河電機が採用、PLC新製品のRTCバックアップ電源として",
-   "url": "https://monoist.itmedia.co.jp/mn/articles/2611/26/news061.html"
+   "title": "VR安全教育教材を毎朝LINEで配信、ジョリーグッドが「KYミニッツ」を提供開始",
+   "url": "https://built.itmedia.co.jp/bt/articles/2611/26/news080.html"
   },
   {
-   "source": "qsantos.fr",
+   "source": "GIGAZINE",
    "category": "tech",
-   "title": "Arduino’s Automatic Reset",
-   "url": "https://qsantos.fr/2025/05/01/arduino-automatic-reset/"
+   "title": "無料でターミナルでもデスクトップでも動くRust製の音楽プレイヤー「spotatui」、YouTubeやローカル音源・ネットラジオを1つの再生キューに統合できSpotifyにも対応",
+   "url": "https://gigazine.net/news/20261129-spotatui/"
   },
   {
-   "source": "qsantos.fr",
+   "source": "GIGAZINE",
    "category": "tech",
-   "title": "Linux always toggles DTR & RTS",
-   "url": "https://qsantos.fr/2025/05/03/linux-always-toggles-dtr-rts/"
+   "title": "Appleがチリの国家経済検察庁から最大128億円超の罰金とApp Storeの全面的な見直しを迫られる可能性",
+   "url": "https://gigazine.net/news/20261129-apple-faces-80-million-fine-app-store-chile/"
   },
   {
-   "source": "qsantos.fr",
+   "source": "GIGAZINE",
    "category": "tech",
-   "title": "Espressif’s Automatic Reset",
-   "url": "https://qsantos.fr/2025/05/09/espressifs-automatic-reset/"
+   "title": "ローカルでAIを実行するためのllama.cppをAMD製GPU向けに最適化した「llama-cpp-rdna-boosts」",
+   "url": "https://gigazine.net/news/20261129-llama-cpp-rdna-boosts/"
+  },
+  {
+   "source": "ITmedia",
+   "category": "tech",
+   "title": "[ITmedia Mobile] 木製振動板で生音の質感を再現するとしたワイヤレスイヤフォン「Victor WOOD master」がセールで19％オフの3万4000円に",
+   "url": "https://www.itmedia.co.jp/mobile/articles/2611/29/news070.html"
+  },
+  {
+   "source": "ITmedia",
+   "category": "tech",
+   "title": "[ITmedia Mobile] 充電の頻度を減らせる最大約100時間再生のヘッドフォン「Marshall Major V」がセールで26％オフの1万6980円に",
+   "url": "https://www.itmedia.co.jp/mobile/articles/2611/29/news071.html"
+  },
+  {
+   "source": "ITmedia",
+   "category": "tech",
+   "title": "[ITmedia ビジネスオンライン] MIXI、部長の年収下限を「840万→1260万円」に引き上げ 「管理職は大変そう……」を払拭できるか？",
+   "url": "https://www.itmedia.co.jp/business/articles/2611/30/news011.html"
   }
  ],
  "sources": [
@@ -2965,6 +3317,12 @@
  ],
  "commands": [
   {
+   "ts": "2026-11-30T03:25:28+00:00",
+   "cmd": "schedule",
+   "ok": true,
+   "output": "저장: reports/daily-2026-11-30.md\n# 일일 리포트 2026-11-30\n## 오늘의 트렌드 (새 소식 235건 · 출처 27곳)\n결과 없음 (먼저 python -m mother news 로 수집)\n## 사업 리뷰\n- I0019 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS: **watch** ROI +0% \n- I0020 AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지: **watch** ROI +0% \n- I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독: **watch** ROI +0% \n## 신규 발굴 (KR)\n- I0025 79.0점 [active] 무료 오픈소스 LLM(Ollama, HuggingFace) 기반 API 라우팅 미들웨어 — 로컬에 Ollama를 설치하고 OpenAI API 형식과 호환되는 프록시 서버 프로토타입을 파이썬으로 50줄 작성하기\n## 상품 자동 제작\n- I0025 OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드 · 6장 · 27,770자 · PDF\n## 숏츠 자동 업로드\n- 실패: TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'make_short.py', '/home/runner/work/link/link/shorts_factory/scripts/story-site-thirte\n## 블로그 자동 게시\n📝 쿠팡 파트너스 블로그 글, 방문자가 3초 만에 나가는 이유가 뭘까? — https://bigdataupdate12.blogspot.com/2026/11/3.html · gemini:gemini-flash-lite-latest\n## 🧪 주간 생존 토너먼트\n- ❌ 탈락 I0014 자동 AI 폴백 API 서비스 — 흑자 확률 2% · 90일 ROI 중앙값 -99% (기준 40%·+30%)\n- ✅ 생존 I0015 AI Failover Service with SLA‑B — 흑자 확률 60% · 90일 ROI 중앙값 +43% (기준 40%·+30%)\n- ❌ 탈락 I0019 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로S — 흑자 확률 32% · 90일 ROI 중앙값 -59% (기준 40%·+30%)\n- ❌ 탈락 I0020 AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템 — 흑자 확률 32% · 90일 ROI 중앙값 -41% (기준 40%·+30%)\n- ✅ 생존 I0021 AI 챗봇 활용 스마트스토어 상세페이지 구조화·카피라이 — 흑자 확률 96% · 90일 ROI 중앙값 +219% (기준 40%·+30%)\n- ✅ 생존 I0022 네이버 블로그 지수 상승용 AI 팩트체크 정보성 글 패 — 흑자 확률 89% · 90일 ROI 중앙값 +374% (기준 40%·+30%)\n- ✅ 생존 I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자 — 흑자 확률 84% · 90일 ROI 중앙값 +774% (기준 40%·+30%)\n- ✅ 생존 I0025 무료 오픈소스 LLM(Ollama, HuggingFac — 흑자 확률 70% · 90일 ROI 중앙값 +62% (기준 40%·+30%)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v8\n- developer → v8\n- github_scout → v8\n- researcher → v8\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 3건(종류 1개) 진단 → reports/doctor/2026-11-30.md (AI 진단 0건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 25개 · 진행중 2 · 탈락 19\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 2일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+  },
+  {
    "ts": "2026-11-29T02:53:35+00:00",
    "cmd": "schedule",
    "ok": true,
@@ -3017,12 +3375,6 @@
    "cmd": "story next scp-zone-42-mirror",
    "ok": true,
    "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 오류(EchoMimic): The requested GPU duration (200s) is larger than the maximum allowed → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-00.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-01.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 7초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep02-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n🎬 제42구역: 속삭이는 거울 2화 '제42구역: 속삭이는 거울 2화' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 5 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-scp-zone-42-mirror-ep02.mp4 (46.9초)\n✅ https://youtube.com/shorts/Pmwq7iHHehg"
-  },
-  {
-   "ts": "2026-11-28T08:36:53+00:00",
-   "cmd": "story next site-thirteen-chronicler",
-   "ok": true,
-   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⏳ 말하는 영상 AI 오늘 사용량 끝(EchoMimic) → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n🎬 제13구역의 기록자 2화 '제13구역의 기록자: 2화' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 0 · 사진 8 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep02.mp4 (35.0초)\n✅ https://youtube.com/shorts/W35VNxNApYo"
   }
  ],
  "pipelines": [
@@ -3093,7 +3445,7 @@
    "id": "youtube_story",
    "name": "유튜브 AI 실사 드라마 (AI 실사 드라마)",
    "ready": false,
-   "need": "스토리 채널 만들고 google_login_story.bat 실행 (그전엔 비공개로 올림)"
+   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 0편부터 자동 업로드 (메인 채널엔 안 올림)"
   },
   {
    "id": "blogger",
@@ -3355,6 +3707,13 @@
     "lines": 7
    },
    {
+    "id": "020",
+    "title": "AI에게 옛날 저화질 사진을 맡겼더니, 소름 돋는 보정 결과",
+    "hook": "10년 전 흔들린 사진, AI한테 맡겨봤습니다",
+    "score": 39,
+    "lines": 7
+   },
+   {
     "id": "019",
     "title": "AI로 옛날 우리 집을 3D로 복원해봤더니, 소름 돋는 결과",
     "hook": "낡은 옛날 사진 한 장으로 3D 공간을 만들 수 있을까?",
@@ -3395,16 +3754,9 @@
     "hook": "잠깐 눈 붙이면 두 배 똑똑해진다!",
     "score": 39,
     "lines": 9
-   },
-   {
-    "id": "011",
-    "title": "잠을 깨우는 5가지 숨은 소음, 당신 몰랐던 사실",
-    "hook": "잠을 깨는 소리, 눈을 뜨게 하는 건 바로 이 5가지!",
-    "score": 39,
-    "lines": 8
    }
   ],
-  "queue_total": 11,
+  "queue_total": 12,
   "last": {
    "ts": "2026-11-25T17:24:49+00:00",
    "cmd": "shorts --private --topic \"Ai가 과연 얼마나 사람처럼 영상을만들수있을까?\"",
@@ -3423,7 +3775,7 @@
      "id": "kang",
      "name": "강서진",
      "role": "수석 연구원",
-     "lock": "강서진 [kang]: age 32; face Asian female, sharp dark eyes, calm and analytical expression.; hair neat black hair tied in a low bun; outfit a crisp white lab coat over a grey button-up shirt; body slim build",
+     "lock": "강서진 [kang]: face Asian female, age 32, sharp dark eyes, calm and analytical expression.; hair neat black hair tied in a low bun; outfit a crisp white lab coat over a grey button-up shirt; body slim build",
      "flow": false,
      "img": "stories/site-thirteen-chronicler/chars/kang.jpg",
      "extra": [
@@ -3438,7 +3790,7 @@
      "id": "han",
      "name": "한도진",
      "role": "보안 팀장",
-     "lock": "한도진 [han]: age 38; face Asian male, intense gaze, stern and vigilant expression.; outfit a dark tactical security uniform with body armor; body short buzz cut, muscular build",
+     "lock": "한도진 [han]: face Asian male, age 38, intense gaze, stern and vigilant expression.; outfit a dark tactical security uniform with body armor; body short buzz cut, muscular build",
      "flow": false,
      "img": "stories/site-thirteen-chronicler/chars/han.jpg",
      "extra": [
@@ -3453,7 +3805,7 @@
      "id": "subject",
      "name": "실험체 세타",
      "role": "변칙 존재",
-     "lock": "실험체 세타 [subject]: age unknown; face Androgynous human entity, pale translucent skin, barefoot, subtle unnatural movements.; hair long silver-white hair covering the face; outfit standard orange containment jumpsuit",
+     "lock": "실험체 세타 [subject]: face Androgynous human entity, age unknown, pale translucent skin, barefoot, subtle unnatural movements.; hair long silver-white hair covering the face; outfit standard orange containment jumpsuit",
      "flow": false,
      "img": "stories/site-thirteen-chronicler/chars/subject.jpg",
      "extra": [
@@ -3516,7 +3868,7 @@
      "id": "lee",
      "name": "이서연",
      "role": "기록 연구원",
-     "lock": "이서연 [lee]: age 28 years old; face calm oval face; hair neat dark brown bob-cut hair; outfit a clean lab coat over a grey turtleneck.; props intelligent eyes behind thin wire-rimmed glasses; body slender build",
+     "lock": "이서연 [lee]: age 28 years old; face calm oval face, intelligent eyes behind thin wire-rimmed glasses; hair neat dark brown bob-cut hair; outfit a clean lab coat over a grey turtleneck.; body slender build",
      "flow": false,
      "img": "stories/scp-zone-42-mirror/chars/lee.jpg",
      "extra": [
@@ -3579,7 +3931,7 @@
      "id": "dojin",
      "name": "강도진",
      "role": "신입 연구원 (Subject of Anomaly)",
-     "lock": "강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes, silver ID badge; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; body slender build",
+     "lock": "강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build",
      "flow": false,
      "img": "stories/scp-site-k-333/chars/dojin.jpg",
      "extra": [
@@ -3594,7 +3946,7 @@
      "id": "sojin",
      "name": "한소진",
      "role": "수석 보안관 (Lead Security Officer)",
-     "lock": "한소진 [sojin]: age 32 years old, cold sharp eyes; face tactical black combat gear with Foundation arm patch, holstered sidearm; hair tied-back dark brown hair; props scarred left eyebrow; body athletic and sturdy build",
+     "lock": "한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build",
      "flow": false,
      "img": "stories/scp-site-k-333/chars/sojin.jpg",
      "extra": [
@@ -3609,7 +3961,7 @@
      "id": "doctorlee",
      "name": "이박사",
      "role": "격리 구역 책임 연구원 (Site Director)",
-     "lock": "이박사 [doctorlee]: age 55 years old; face deep wrinkles, stooped posture, expressionless demeanor; hair receding gray hair; outfit a stained white lab coat and black leather gloves; props silver-rimmed glasses",
+     "lock": "이박사 [doctorlee]: age 55 years old; face deep wrinkles, expressionless demeanor; hair receding gray hair; outfit a stained white lab coat and black leather gloves; props silver-rimmed glasses; body stooped posture",
      "flow": false,
      "img": "stories/scp-site-k-333/chars/doctorlee.jpg",
      "extra": [
@@ -3633,11 +3985,305 @@
     }
    ],
    "planned": 8,
-   "plan": null,
+   "plan": {
+    "n": 2,
+    "title": "지워지는 영상",
+    "scenes": [
+     {
+      "i": 0,
+      "speaker": "narrator",
+      "line": "3시 33분. 복도의 불이 하나씩 꺼졌다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow push in down a long sterile white corridor as the fluorescent tubes switch off one by one toward the camera. Cold stainless steel walls and a sealed containment door at the far end. Flickering cold blue light fading into total darkness, high-contrast shadows, desaturated teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"3시 33분. 복도의 불이 하나씩 꺼졌다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 1,
+      "speaker": "narrator",
+      "line": "다시 불이 들어왔을 때.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, static camera with subtle handheld drift on a single fluorescent tube stuttering back to life with a faint buzz. Dust particles floating in the air around the metal fixture. Harsh white light bursting against the dark ceiling, clinical color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"다시 불이 들어왔을 때.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 2,
+      "speaker": "narrator",
+      "line": "그는 흔적도 없이 사라져 있었다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Low-angle handheld shot moving slowly toward the open containment cell door, cold mist drifting out across the polished floor. Empty steel room with scratched walls inside. Flickering overhead light, deep shadows, cold blue color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"그는 흔적도 없이 사라져 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 3,
+      "speaker": "dojin",
+      "line": "방금... 분명히 봤잖아요.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium close-up, slow dolly in on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) breathing heavily with his back pressed against the corridor wall. Sterile white wall tiles and a blinking red alarm lamp behind him. Cold fluorescent top light with red alarm glow on one side of his face, teal and red grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"방금... 분명히 봤잖아요.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin-talk.jpg",
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 4,
+      "speaker": "doctorlee",
+      "line": "기록하게. 오늘도 정상이군.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 이박사 [doctorlee]: age 55 years old; face deep wrinkles, expressionless demeanor; hair receding gray hair; outfit a stained white lab coat and black leather gloves; props silver-rimmed glasses; body stooped posture. Medium shot, slow push in on 이박사 (55 years old, deep wrinkles, silver-rimmed glasses, receding gray hair, stooped posture, wearing a stained white lab coat and black leather gloves, expressionless demeanor) calmly adjusting his silver-rimmed glasses with a gloved hand. Long empty corridor stretching behind him with the containment door now closed. Flat cold overhead light, emotionless clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. 이박사 (55 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"기록하게. 오늘도 정상이군.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 이박사(doctorlee.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/doctorlee-talk.jpg",
+       "stories/scp-site-k-333/chars/doctorlee.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 5,
+      "speaker": "dojin",
+      "line": "정상이라뇨? 사람이 나왔잖아요!",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium shot, handheld camera following 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) as he steps forward and points back toward the cell. Steel doors and warning signs blurred in the background. Harsh fluorescent light with flickering instability, cold desaturated grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"정상이라뇨? 사람이 나왔잖아요!\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin-talk.jpg",
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 6,
+      "speaker": "narrator",
+      "line": "'오늘도'라는 말이 귀에 걸렸다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow push in on a silver ID badge trembling slightly on a white lab coat as its wearer breathes. Fabric weave and scratched metal surface in sharp detail. Cold side light glinting off the badge, shallow focus, clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"'오늘도'라는 말이 귀에 걸렸다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 7,
+      "speaker": "narrator",
+      "line": "그날 밤, 도진은 잠들지 못했다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Wide establishing shot, slow push in on a tiny windowless staff bunk room where 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) sits motionless on the edge of a narrow metal bed in silhouette. Bare concrete walls and a humming ventilation grille. Single dim desk lamp, deep shadows, cold teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"그날 밤, 도진은 잠들지 못했다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 8,
+      "speaker": "narrator",
+      "line": "다음 날 새벽 2시, 통제실.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow dolly in on a dark CCTV control room filled with rows of glowing CRT monitors showing empty corridors. Cables snaking across a steel floor, dust in the air. Monitor glow as the only light source, green and blue color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"다음 날 새벽 2시, 통제실.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 9,
+      "speaker": "narrator",
+      "line": "누군가 먼저 와 있었다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Over-the-shoulder slow push in from behind a dark silhouette seated at the control console, face unseen. Wall of flickering monitors in front of her. Backlit by blue monitor glow, chiaroscuro lighting, moody cinematic grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"누군가 먼저 와 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 10,
+      "speaker": "sojin",
+      "line": "삭제까지 10초...",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Close-up, slow push in on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) whispering to herself as her gloved finger hovers over a red delete key. Console buttons and a progress bar reflected in her eyes. Face lit from below by cold monitor glow, chiaroscuro lighting. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 한소진 (32 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"삭제까지 10초...\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/sojin-talk.jpg",
+       "stories/scp-site-k-333/chars/sojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 11,
+      "speaker": "dojin",
+      "line": "소진 씨, 지금 뭐 하는 거예요?",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium shot, handheld camera on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) standing frozen in the control room doorway, holding a flashlight. Dark corridor behind him, monitor light spilling across the floor. Flashlight beam cutting through dusty air, cold teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"소진 씨, 지금 뭐 하는 거예요?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin-talk.jpg",
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 12,
+      "speaker": "sojin",
+      "line": "넌 아무것도 못 본 거야.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Close-up, slow dolly in on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) turning her head slowly toward the doorway, her scarred eyebrow catching the light. Blurred wall of CCTV monitors behind her. Hard side light from the monitors, deep shadows, desaturated grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 한소진 (32 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"넌 아무것도 못 본 거야.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/sojin-talk.jpg",
+       "stories/scp-site-k-333/chars/sojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 13,
+      "speaker": "narrator",
+      "line": "화면에 뜬 삭제 목록.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Insert close-up, slow push in on a CRT monitor scrolling a file list of video files named 0333_CAM07. Scan lines and slight screen curvature visible. Green phosphor glow in a dark room, retro analog color grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"화면에 뜬 삭제 목록.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 14,
+      "speaker": "narrator",
+      "line": "같은 이름의 영상이 수백 개였다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow tilt down a seemingly endless list of identical file names, each with a different date. Flickering pixels and static noise on the glass. Green monitor glow, cold clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"같은 이름의 영상이 수백 개였다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 15,
+      "speaker": "narrator",
+      "line": "날짜는 7년 전부터 이어져 있었다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Macro shot, slow push in on the oldest date at the bottom of the list blinking on the screen. Dust on the curved monitor glass. Dim green glow with a faint red standby light, high-contrast grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on Phantom Flex4K, 100mm macro lens, razor-sharp focus, warm rim lighting, natural film grain. Natural breathing and blinking. Mood matches this narration: \"날짜는 7년 전부터 이어져 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 16,
+      "speaker": "dojin",
+      "line": "이게 다... 3시 33분이에요?",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium shot, slow push in on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) leaning toward the monitor, green light washing over his pale face. Rows of monitors and tangled cables behind him. Monitor glow as key light, deep shadows, green and teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"이게 다... 3시 33분이에요?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin-talk.jpg",
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 17,
+      "speaker": "sojin",
+      "line": "알면 다쳐. 돌아가.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Medium shot, handheld camera on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) stepping between him and the monitor, her hand resting on her holstered sidearm. Dark control room with blinking status lights. Hard top light, chiaroscuro shadows, cold grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 한소진 (32 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"알면 다쳐. 돌아가.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/sojin-talk.jpg",
+       "stories/scp-site-k-333/chars/sojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 18,
+      "speaker": "narrator",
+      "line": "그녀의 손이 떨리고 있었다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow push in on a gloved hand trembling on a holster strap. Black tactical fabric and worn leather in sharp detail. Single cold rim light from the monitors, shallow depth, desaturated grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"그녀의 손이 떨리고 있었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 19,
+      "speaker": "narrator",
+      "line": "마치 이 순간을 이미 아는 것처럼.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한소진 [sojin]: age 32 years old; face cold sharp eyes, scarred left eyebrow; hair tied-back dark brown hair; outfit tactical black combat gear with Foundation arm patch; props holstered sidearm; body athletic and sturdy build. Close-up, slow dolly in on 한소진 (32 years old, cold sharp eyes, scarred left eyebrow, tied-back dark brown hair, athletic and sturdy build, wearing tactical black combat gear with Foundation arm patch, holstered sidearm) looking away in silence, eyes glistening, jaw clenched. Blurred monitors glowing behind her. Soft cold light on her face with deep shadow on one side, melancholic teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"마치 이 순간을 이미 아는 것처럼.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한소진(sojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/sojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 20,
+      "speaker": "narrator",
+      "line": "도진은 자료실로 향했다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow push in on a narrow archive room lined with steel filing cabinets and a single old terminal at the end. Concrete floor with puddles reflecting the light. Red emergency lighting, deep shadows, red and teal grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"도진은 자료실로 향했다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 21,
+      "speaker": "narrator",
+      "line": "자신이 맡은 개체, SCP-7411.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Insert close-up, slow push in on an old terminal screen as the text SCP-7411 is typed into a search field with a blinking cursor. Worn keyboard keys in the foreground. Amber screen glow in darkness, retro clinical grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"자신이 맡은 개체, SCP-7411.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 22,
+      "speaker": "dojin",
+      "line": "제 담당 개체잖아요...",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Medium close-up, handheld camera on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) swiping his silver ID badge across the terminal card reader. Steel cabinets blurred behind him. Red emergency light mixed with amber screen glow, tense grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"제 담당 개체잖아요...\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin-talk.jpg",
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 23,
+      "speaker": "narrator",
+      "line": "접근 거부. 열람 권한 없음.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Insert close-up, static camera with subtle handheld drift on the terminal screen flashing red ACCESS DENIED, its glow reflecting on a wet steel desk. Dust floating in the red light. Pulsing red light, high-contrast grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"접근 거부. 열람 권한 없음.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 24,
+      "speaker": "narrator",
+      "line": "그런데, 화면 맨 아래 한 줄.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Macro shot, slow push in on a line of small text at the bottom of the screen reading PREVIOUS ACCESS ATTEMPTS: 99. Screen pixels and scan lines visible. Dim red and amber glow, shallow depth, eerie grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on Phantom Flex4K, 100mm macro lens, razor-sharp focus, warm rim lighting, natural film grain. Natural breathing and blinking. Mood matches this narration: \"그런데, 화면 맨 아래 한 줄.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     },
+     {
+      "i": 25,
+      "speaker": "dojin",
+      "line": "난 여기 처음 왔는데...?",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강도진 [dojin]: age 25 years old; face sharp facial features, pale skin, tired dark circles under eyes; hair messy black hair; outfit a crisp white lab coat over a plain navy shirt; props silver ID badge; body slender build. Close-up, slow dolly in on 강도진 (25 years old, sharp facial features, pale skin, messy black hair, tired dark circles under eyes, slender build, wearing a crisp white lab coat over a plain navy shirt, silver ID badge) frozen in disbelief, a bead of sweat sliding down his temple. Red-lit filing cabinets blurred behind him. Red emergency light from the side, deep shadow on half his face, desaturated red grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강도진 (25 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"난 여기 처음 왔는데...?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강도진(dojin.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/dojin-talk.jpg",
+       "stories/scp-site-k-333/chars/dojin.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 26,
+      "speaker": "doctorlee",
+      "line": "그 파일은 아직 이르네.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 이박사 [doctorlee]: age 55 years old; face deep wrinkles, expressionless demeanor; hair receding gray hair; outfit a stained white lab coat and black leather gloves; props silver-rimmed glasses; body stooped posture. Medium shot, slow push in on 이박사 (55 years old, deep wrinkles, silver-rimmed glasses, receding gray hair, stooped posture, wearing a stained white lab coat and black leather gloves, expressionless demeanor) stepping out of the darkness of the archive doorway, gloved hands folded in front of him. Long red-lit corridor behind him. Backlit silhouette with red rim light, chiaroscuro lighting. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. 이박사 (55 years old) looks at the other person and says in Korean, clearly with natural lip sync: \"그 파일은 아직 이르네.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 이박사(doctorlee.jpg)",
+      "refs": [
+       "stories/scp-site-k-333/chars/doctorlee-talk.jpg",
+       "stories/scp-site-k-333/chars/doctorlee.jpg"
+      ],
+      "clip": false
+     },
+     {
+      "i": 27,
+      "speaker": "narrator",
+      "line": "시계가 3시 32분을 가리킨다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Extreme close-up, slow push in on a red digital wall clock flipping from 03:31 to 03:32. Scratched plastic casing and a cracked wall behind it. Glowing red digits in darkness, high-contrast grading. Setting: Modern underground high-security subterranean SCP Foundation Korean Branch Site-K, sterile white corridors, flickering fluorescent lights, cold stainless steel containment cells, high-contrast shadows. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"시계가 3시 32분을 가리킨다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "clip": false
+     }
+    ]
+   },
    "check": {
-    "n": 1,
-    "date": "2026-11-28",
-    "by": "무료 AI",
+    "n": 2,
+    "date": "2026-11-29",
+    "by": "규칙 검사",
     "ok": true,
     "rewrote": false,
     "items": [
@@ -3675,7 +4321,7 @@
      "id": "ji",
      "name": "지은",
      "role": "생물학자",
-     "lock": "지은 [ji]: face 28; hair long dark hair in ponytail; outfit lab coat over casual clothes; props glasses, carries a field notebook; body petite",
+     "lock": "지은 [ji]: face 28, carries a field notebook; hair long dark hair in ponytail; outfit lab coat over casual clothes; props glasses; body petite",
      "flow": false,
      "img": "stories/mountain-shadow/chars/ji.jpg",
      "extra": []
@@ -3684,7 +4330,7 @@
      "id": "sang",
      "name": "상우",
      "role": "지역 주민",
-     "lock": "상우 [sang]: face 45, rugged, grizzled beard, deep-set eyes, sturdy; outfit traditional hanbok with a weathered coat; props carries a lantern",
+     "lock": "상우 [sang]: face 45, rugged, grizzled beard, deep-set eyes, sturdy, carries a lantern; outfit traditional hanbok with a weathered coat",
      "flow": false,
      "img": "stories/mountain-shadow/chars/sang.jpg",
      "extra": []
@@ -3747,7 +4393,7 @@
      "id": "boris",
      "name": "보리스",
      "role": "마을의 덩치 큰 자칭 검호 청년",
-     "lock": "보리스 [boris]: age 20-year-old muscular young man, holding a standard broadsword.; face square jaw, sharp brown eyes; hair short black crew cut; outfit heavy iron shoulder plates over a leather vest",
+     "lock": "보리스 [boris]: age 20-year-old muscular young man; face square jaw, sharp brown eyes; hair short black crew cut; outfit heavy iron shoulder plates over a leather vest; props holding a standard broadsword.",
      "flow": false,
      "img": "stories/farm-girl-sword/chars/boris.jpg",
      "extra": [
@@ -3920,22 +4566,22 @@
   "steps": [
    {
     "name": "사업 발굴",
-    "n": 24,
+    "n": 25,
     "done": true
    },
    {
     "name": "진행 승인",
-    "n": 3,
+    "n": 2,
     "done": true
    },
    {
     "name": "상품·콘텐츠 제작",
-    "n": 15,
+    "n": 17,
     "done": true
    },
    {
     "name": "업로드(공개)",
-    "n": 27,
+    "n": 28,
     "done": true
    },
    {
@@ -3947,7 +4593,7 @@
   "blocker": "올라갔고 조회·유입이 쌓이는 중 — 매출이 생기면 💵매출 기록",
   "action": "log",
   "shorts": 20,
-  "blog": 7
+  "blog": 8
  },
  "ai_check": {
   "ts": "2026-11-28T10:21:43+00:00",

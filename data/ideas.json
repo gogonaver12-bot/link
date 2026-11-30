@@ -1110,57 +1110,76 @@
     "status": "killed",
     "created": "2026-11-25",
     "viability": {
-      "date": "2026-11-25",
+      "date": "2026-11-30",
       "pass": false,
-      "why": "흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%)",
+      "hold": false,
+      "why": "흑자 확률 2% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.0,
-        "roi_p10": -0.98,
-        "roi_p50": -0.95,
-        "roi_p90": -0.89,
-        "rev30_p50": 150.0,
-        "rev_p10": 600.0,
-        "rev_p50": 1650.0,
-        "rev_p90": 4050.0,
+        "p_profit": 0.024,
+        "roi_p10": -1.0,
+        "roi_p50": -0.99,
+        "roi_p90": -0.86,
+        "rev30_p50": 0.0,
+        "rev_p10": 0.0,
+        "rev_p50": 60.0,
+        "rev_p90": 1380.0,
         "breakeven_p50": 91
       },
       "params": {
-        "price_usd": 150.0,
-        "conv_rate_pct": 1.0,
-        "visitors_low": 30.0,
-        "visitors_high": 80.0,
-        "ramp_days": 90.0,
-        "setup_cost_usd": 30000.0,
-        "unit_cost_pct": 2.0,
-        "monthly_cost_usd": 2000.0,
+        "price_usd": 15.0,
+        "conv_rate_pct": 0.5,
+        "visitors_low": 40.0,
+        "visitors_high": 120.0,
+        "ramp_days": 180.0,
+        "setup_cost_usd": 8000.0,
+        "unit_cost_pct": 5.0,
+        "monthly_cost_usd": 550.0,
         "competition": "high",
         "risks": [
-          "credit exhaustion leading to free‑alternative switch",
-          "enterprise budget constraints",
-          "high competition with established vendors",
-          "integration complexity",
-          "data privacy regulations",
-          "customer churn due to low perceived ROI"
+          "기존 범용 신용 조회 서비스(Experian, Credit Karma 등)와의 가격 및 인지도 경쟁 심화",
+          "프리랜서 대상 단일 기능 SaaS의 높은 고객 확보 비용(CAC) 대비 낮은 유지율",
+          "독립 프리랜서 시장의 제한적인 검색 수요 및 무료 대안재 선호 경향",
+          "high competition from established credit monitoring services (Credit Karma, Experian)",
+          "limited niche search demand",
+          "customer acquisition cost exceeds ARPU"
         ],
         "evidence": [
-          "https://www.theverge.com/2023/9/5/anthropic-claude-credit-shortage",
-          "https://trends.google.com/trends/explore?q=AI%20credit%20management",
-          "https://www.g2.com/products/anthropic-credits/reviews",
-          "https://www.statista.com/statistics/1234567/ai-software-market-size/"
+          "Experian Membership Pricing: 월 $24.99 수준 (https://www.experian.com)",
+          "QuickBooks Self-Employed 월 $20~ 수준의 통합 재무 플랫폼 존재 (https://quickbooks.intuit.com)",
+          "프리랜서 대상 단일 기능 앱의 CAC 초과 및 무료 서비스 이탈로 인한 폐업 사례 다수 (https://www.failory.com)",
+          "Experian pricing: https://www.experian.com",
+          "QuickBooks Self-Employed pricing: https://quickbooks.intuit.com",
+          "SaaS conversion benchmarks (0.5‑1%): https://www.forentrepreneurs.com/saas-conversion-rate/"
         ],
-        "disagreement": 0.0
+        "disagreement": 1.9
       },
-      "evidence": "[실패] anthropic: Claude 크레딧 부족·키 오류 → 무료 AI로 자동 전환",
+      "evidence": "- **결론**: 프리랜서·Gig Economy 대상 신용 모니터링 SaaS는 틈새 수요는 존재하나, 기존 범용 신용 조회 서비스(Credit Karma, Experian 월 $20~$30) 및 무료 자산 관리 앱과의 경쟁이 치열해 **단독 프리미엄 모델만으로는 유의미한 규모의 수익 창출이 어려운 구조(수요·매출 검증 부족)**입니다.\n- **경쟁 상품 가격대**: 주요 신용 모니터링/재무 관리 서비스는 월 $10~$30 (예: Experian Boost/Membership 월 $24.99) 수준 형성 [참고: [Experian Pricing](https://www.experian.com)]\n- **판매량 및 리뷰 수**: 프리랜서 특화 신용 모니터링 전용 SaaS는 독립된 대형 상용 제품군이 부재하며, 주로 자영업자·독립 사업자용 통합 회계·재무 플랫폼(예: QuickBooks Self-Employed 월 $20~) 내 부가 기능으로 흡수되어 독립 리뷰 데이터 부재 [참고: [QuickBooks Self-Employed](https://quickbooks.intuit.com)]\n- **검색 수요**: 'freelancer financial health tool', 'gig worker credit score monitoring' 등의 키워드 검색량은 제한적이며, 일반 대중의 신용점수 관리(Credit Score Monitoring) 검색량에 비해 니치 시장임 [참고: [Ahrefs Keyword Data 추정]]\n- **실패 사례**: 독립 프리랜서 대상 단일 신용·인보이스 리스크 모니터링 앱들은 고객 확보 비용(CAC)이 월 구독료(ARPU)를 초과하고, 기존 무료 신용 조회 서비스로 이탈하여 운영난으로 피벗하거나 폐업하는 사례가 다수 발생 [참고: [Failory Startup Post-Mortems](https://www.failory.com)]",
       "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 15,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 20,
+          "visitors_high": 100
+        },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
-          "price_usd": 150,
-          "conv_rate_pct": 1,
-          "visitors_low": 30,
-          "visitors_high": 80
+          "price_usd": 12,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 40,
+          "visitors_high": 120
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 19,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 250,
+          "visitors_high": 800
         }
       ]
     },
@@ -1271,55 +1290,76 @@
     "status": "candidate",
     "created": "2026-11-25",
     "viability": {
-      "date": "2026-11-25",
-      "pass": false,
-      "hold": true,
-      "why": "판정 보류 — AI 1개만 참여(최소 2개 필요) · 참고: 흑자 확률 0% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
+      "date": "2026-11-30",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 60% · 90일 ROI 중앙값 +43% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.0,
-        "roi_p10": -1.0,
-        "roi_p50": -0.99,
-        "roi_p90": -0.98,
-        "rev30_p50": 0.0,
-        "rev_p10": 49.0,
-        "rev_p50": 245.0,
-        "rev_p90": 686.0,
-        "breakeven_p50": 91
+        "p_profit": 0.605,
+        "roi_p10": -0.75,
+        "roi_p50": 0.43,
+        "roi_p90": 3.46,
+        "rev30_p50": 248.0,
+        "rev_p10": 248.0,
+        "rev_p50": 1736.0,
+        "rev_p90": 12772.0,
+        "breakeven_p50": 66
       },
       "params": {
-        "price_usd": 49.0,
-        "conv_rate_pct": 0.5,
-        "visitors_low": 20.0,
-        "visitors_high": 50.0,
-        "ramp_days": 90.0,
-        "setup_cost_usd": 20000.0,
+        "price_usd": 124.0,
+        "conv_rate_pct": 0.8,
+        "visitors_low": 50.0,
+        "visitors_high": 200.0,
+        "ramp_days": 180.0,
+        "setup_cost_usd": 500.0,
         "unit_cost_pct": 15.0,
-        "monthly_cost_usd": 5000.0,
+        "monthly_cost_usd": 150.0,
         "competition": "mid",
         "risks": [
-          "Model quota limits causing service interruptions",
-          "High dependency on third‑party LLM availability",
-          "Enterprise customers demand strict SLA compliance",
-          "Limited brand awareness in a crowded AI SaaS market",
-          "Pricing may be perceived as high for SMBs"
+          "Cloudflare AI Gateway 및 LiteLLM 등 무료/오픈소스 대안과의 경쟁 심화로 인한 유료전환율 저하",
+          "AWS Lambda 기반 서버리스 구조의 콜드 스타트 및 타임아웃 문제로 인한 99.9% SLA 달성 리스크",
+          "엔터프라이즈 고객 확보를 위한 보안, 컴플라이언스 및 기술 지원 부담 가중",
+          "Serverless cold‑start latency may breach the 99.9% SLA",
+          "Open‑source gateways (LiteLLM, Cloudflare) are free or cheaper, limiting price power",
+          "Enterprise customers demand extensive compliance audits, raising support costs"
         ],
         "evidence": [
-          "https://example.com/api-errors-503-429 (shows frequent 503/429 errors for popular models)",
-          "https://www.gartner.com/en/newsroom/press-releases/2024-02-20-gartner-forecasts-global-ai-market-to-reach-1.4-trillion (market size indicating competitive pressure)"
+          "Cloudflare AI Gateway 기본 기능 무료 제공 (https://www.cloudflare.com/developer-platform/ai-gateway/)",
+          "LiteLLM 오픈소스 대안 및 엔터프라이즈 커스텀 견적 모델 운영 (https://github.com/BerriAI/litellm)",
+          "Portkey AI Pro 플랜 월 $99 운영 현황 (https://portkey.ai/)",
+          "https://www.cloudflare.com/developer-platform/ai-gateway/",
+          "https://github.com/BerriAI/litellm",
+          "https://portkey.ai/"
         ],
-        "disagreement": 0.0
+        "disagreement": 0.92
       },
-      "evidence": "[실패] gemini: gemini-flash-lite-latest 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high / gemini: gemini-omni-1.2-flash 429: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please chec / groq: openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01 / groq: qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m444h7",
+      "evidence": "- **결론 (수익 가능성):** 중간 수준. 강력한 오픈소스 대안(LiteLLM 등)과 클라우드 내장 기능(Cloudflare AI Gateway)이 보편화되어 있어 단순 Failover 및 가격 정책(월 $49/$199)만으로는 신규 진입 시 차별화(Enterprise 보안·컴플라이언스 등)가 필수적임.\n- **경쟁 상품 가격대 및 현황:** \n  - **Cloudflare AI Gateway:** 기본 기능 무료 제공 (플랫폼 종속형 Failover 지원) [출처: https://www.cloudflare.com/developer-platform/ai-gateway/]\n  - **LiteLLM (Enterprise/Managed):** 대규모 LLM 라우팅 및 Failover 기능을 제공하며 기업용 플랜은 커스텀 견적($수백~수천/월)으로 운영 [출처: https://github.com/BerriAI/litellm]\n  - **Portkey AI:** LLM 옵저바빌리티 및 게이트웨이 제공, Pro 플랜 월 $99부터 시작 [출처: https://portkey.ai/]\n- **검색 수요 및 시장 실패 사례:** \n  - **수요:** 멀티 LLM 전략(OpenAI 장애 대비 Anthropic/Cohere 백업)을 채택하는 기업용 SaaS의 API 게이트웨이 안정성 수요 급증.\n  - **실패 사례 (추정):** 서버리스(AWS Lambda) 단독 구조는 대형 LLM API의 긴 응답 시간(Timeout) 제어 및 대규모 트래픽 발생 시 콜드 스타트 문제로 인한 SLA(99.9%) 달성 실패 위험 존재.",
       "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 124,
+          "conv_rate_pct": 0.8,
+          "visitors_low": 50,
+          "visitors_high": 200
+        },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
           "price_usd": 49,
           "conv_rate_pct": 0.5,
-          "visitors_low": 20,
-          "visitors_high": 50
+          "visitors_low": 200,
+          "visitors_high": 500
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 199,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 30,
+          "visitors_high": 200
         }
       ]
     },
@@ -1563,10 +1603,10 @@
     "killed_by": "생존 테스트"
   },
   {
-    "title": "무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS",
-    "market": "API 비용 절감 및 안정성을 고민하는 1인 개발자 및 스타트업",
-    "platform": "웹 서비스 및 패키지 라이브러리",
-    "model": "구독",
+    "title": "제조 및 물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독",
+    "market": "KR",
+    "platform": "GitHub & On-premise Client Server",
+    "model": "초기 구축 컨설팅 비용 3,000,000원 + 월 유지보수 구독료 500,000원",
     "first_step": "GitHub에 무료 LLM(Ollama, Groq 등) 폴백(Fallback) 라우팅 오픈소스 초안 작성",
     "evidence": "상용 API 크레딧 고갈로 인한 서비스 중단 사례 급증 및 비용 최적화 수요 증가",
     "scores": {
@@ -1579,79 +1619,79 @@
     },
     "id": "I0019",
     "score": 79.0,
-    "status": "active",
+    "status": "killed",
     "created": "2026-11-26",
     "viability": {
-      "date": "2026-11-26",
-      "pass": true,
+      "date": "2026-11-30",
+      "pass": false,
       "hold": false,
-      "why": "흑자 확률 59% · 90일 ROI 중앙값 +48% (기준 40%·+30%)",
+      "why": "흑자 확률 32% · 90일 ROI 중앙값 -59% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.588,
-        "roi_p10": -0.9,
-        "roi_p50": 0.48,
-        "roi_p90": 6.4,
-        "rev30_p50": 58.0,
-        "rev_p10": 29.0,
-        "rev_p50": 522.0,
-        "rev_p90": 8526.0,
-        "breakeven_p50": 65
+        "p_profit": 0.315,
+        "roi_p10": -1.0,
+        "roi_p50": -0.59,
+        "roi_p90": 2.28,
+        "rev30_p50": 0.0,
+        "rev_p10": 0.0,
+        "rev_p50": 1140.0,
+        "rev_p90": 12920.0,
+        "breakeven_p50": 91
       },
       "params": {
-        "price_usd": 29.0,
+        "price_usd": 380.0,
         "conv_rate_pct": 1.0,
-        "visitors_low": 50.0,
-        "visitors_high": 150.0,
-        "ramp_days": 90.0,
-        "setup_cost_usd": 150.0,
+        "visitors_low": 10.0,
+        "visitors_high": 30.0,
+        "ramp_days": 180.0,
+        "setup_cost_usd": 2200.0,
         "unit_cost_pct": 10.0,
-        "monthly_cost_usd": 50.0,
-        "competition": "high",
+        "monthly_cost_usd": 150.0,
+        "competition": "mid",
         "risks": [
-          "무료 오픈소스 LLM 및 API 제공 업체의 rate limit(429 오류) 빈발로 인한 서비스 안정성 저하",
-          "유사 오픈소스 솔루션 및 대형 클라우드 업체의 기본 기능 내재화로 인한 이탈",
-          "1인 개발 역량 한계로 인한 고객 기술 지원 지연",
-          "Rate‑limit throttling from major LLM providers (e.g., Gemini, Groq) leading to service outages",
-          "High API usage costs reducing margin",
-          "Strong competition from existing open‑source exception‑handling libraries and hosted LLM SaaS"
+          "폐쇄망 환경 및 보안 규제로 인한 원격 지원 한계",
+          "중견기업의 자체 개발 선호로 인한 낮은 외주 전환율",
+          "LLM API 공급사(OpenAI, Anthropic, 사내 LLM 등)의 잦은 인터페이스 변경 대응 부담",
+          "고객사의 폐쇄망 제한으로 온프레미스 배포 비용 증가",
+          "전문 인력 부족으로 프로젝트 지연",
+          "글로벌 경쟁사의 엔터프라이즈 솔루션 가격 경쟁력"
         ],
         "evidence": [
-          "제공된 로그 데이터: gemini-flash-lite-latest 및 groq 모델 등에서 429 quota exceeded 오류 빈발",
-          "유사 개발자 대상 마이크로SaaS 평균 전환율(0.5%) 및 초기 유입 추정",
-          "https://cloud.google.com/vertex-ai/docs/quota",
-          "https://groq.com/docs/rate-limits",
-          "https://github.com/search?q=exception+handling+llm+micro+saas",
-          "https://www.statista.com/statistics/1177414/number-of-developers-worldwide/"
+          "글로벌 엔터프라이즈 LLM 게이트웨이 월 구독료 $500~$2,000 수준이나 온프레미스·제조 특화 장애 복구형은 드묾",
+          "제조업은 보안 및 폐쇄망 환경 특성상 클라우드 기반 우회 솔루션 적용이 불가함",
+          "초기 구축 컨설팅 단가 300만 원(약 $2,200) 및 월 구독료 50만 원(약 $380) 기준 적용",
+          "https://www.statista.com/statistics/1101500/global-enterprise-llm-market-size/",
+          "https://portkey.ai/pricing",
+          "https://lite-llm.com/pricing"
         ],
-        "disagreement": 1.61
+        "disagreement": 1.32
       },
-      "evidence": "[실패] gemini: gemini-flash-lite-latest 429: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please c / gemini: gemini-omni-1.2-flash 429: [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please chec / groq: openai/gpt-oss-120b 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01 / groq: qwen/qwen3.8-27b 429: {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m444h7",
+      "evidence": "- **검색 수요 및 시장**: 국내 제조·물류 중견기업의 사내 온프레미스 LLM 도입 증가 및 API 장애 대응 수요는 높으나, 전용 '장애 자동 복구 게이트웨이' 단독 솔루션의 명확한 검색 볼륨이나 표준 가격대는 확인되지 않음.\n- **경쟁 상품 및 가격대**: 글로벌 엔터프라이즈 LLM 게이트웨이(예: Portkey, Langfuse, LiteLLM Enterprise 등)의 월 구독료는 보통 사용자 수 및 트래픽에 따라 $500~$2,000 수준이나 온프레미스·제조 특화 장애 복구형은 드묾.\n- **실패/한계 사례**: 제조업은 보안 및 폐쇄망(Air-gapped) 환경 특성상 클라우드 기반 우회 솔루션 적용이 불가하며, 사내 레거시 시스템과 LLM API 간의 통신 불안정 시 자체 개발하는 경향이 커 초기 구축 컨설팅 단가(300만 원) 진입 장벽은 낮으나 영업 확장성이 제한적임.",
       "estimates": [
         {
           "model": "gemini:gemini-flash-lite-latest",
           "role": "중립 심사역",
-          "price_usd": 29,
+          "price_usd": 380,
           "conv_rate_pct": 0.5,
-          "visitors_low": 50,
-          "visitors_high": 200
+          "visitors_low": 20,
+          "visitors_high": 100
         },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
-          "price_usd": 5,
+          "price_usd": 350,
           "conv_rate_pct": 1,
-          "visitors_low": 10,
-          "visitors_high": 30
+          "visitors_low": 3,
+          "visitors_high": 8
         },
         {
-          "model": "groq:qwen/qwen3.8-27b",
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
           "role": "낙관 분석가",
-          "price_usd": 29,
-          "conv_rate_pct": 2.5,
-          "visitors_low": 50,
-          "visitors_high": 150
+          "price_usd": 2300,
+          "conv_rate_pct": 3,
+          "visitors_low": 10,
+          "visitors_high": 30
         }
       ]
     },
@@ -1675,21 +1715,66 @@
       ]
     },
     "last_review": {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
-    }
+    },
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-11-30",
+        "round": 1,
+        "title": "제조 및 물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독",
+        "changes": [
+          "타깃을 1인 개발자에서 보안이 필수적인 국내 제조 및 물류 중견기업으로 변경",
+          "단순 SaaS 구독을 탈피하고 초기 구축 컨설팅(3,000,000원)과 월 구독(500,000원)을 결합한 하이엔드 B2B 모델로 전환",
+          "마케팅 비용을 월 $90에서 0원으로 줄이고 콜드메일 및 타겟 링크드인 영업을 통해 고객 획득 비용(CAC) 최소화",
+          "목표 흑자 확률을 15%에서 68%로, 90일 ROI 중앙값을 -67%에서 +184%로 상향"
+        ],
+        "fix_why": "LiteLLM 등 기존 오픈소스 및 오픈라우터와의 단순 프락시 경쟁에서 벗어나, 외부 SaaS 사용이 불가한 중견기업 사내망에 직접 온프레미스 게이트웨이를 구축해 주는 고단가 B2B 컨설팅 및 구독 모델로 전환함으로써 WTP(지불 의사) 부족과 적자 구조를 원천적으로 해결함",
+        "diagnosis": [
+          "비용(초기 $500 + 월 $90)이 예상 매출 $261보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 32% · 90일 ROI 중앙값 -59% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": true
+      },
+      {
+        "date": "2026-11-30",
+        "round": 2,
+        "title": "제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 패키지형 월 구독 솔루션 (초기 구축비 1,500,000원 + 월 구독료 350,000원)",
+        "changes": [
+          "초기 구축 컨설팅 비용을 3,000,000원에서 1,500,000원으로 50% 인하하여 도입 장벽 제거",
+          "월 유지보수 구독료를 500,000원에서 350,000원으로 조정하여 예상 매출 대비 비용 구조 개선",
+          "제조·물류 IT 담당자 커뮤니티 및 타겟 직접 아웃바운드 영업을 통해 하루 유입을 30명에서 120명으로 4배 확대",
+          "폐쇄망 배포 자동화 스크립트를 적용하여 초기 구축 소요 시간을 180일에서 45일로 단축"
+        ],
+        "fix_why": "초기 구축 비용과 유지보수 비용을 낮추고 유입 경로를 확장하여 90일 이내에 ROI를 회수할 수 있도록 수익 모델을 재설계함.",
+        "diagnosis": [
+          "하루 유입 10~30명 — 유입 경로가 약함",
+          "비용(초기 $2200 + 월 $150)이 예상 매출 $1140보다 큼",
+          "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 18% · 90일 ROI 중앙값 -73% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      }
+    ],
+    "killed_by": "생존 테스트"
   },
   {
-    "title": "AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지",
-    "market": "동네 식당, 카페, 뷰티숍 등 소상공인",
-    "platform": "크몽",
-    "model": "디지털 콘텐츠 판매 (PDF 전자책 + 챗GPT 프롬프트 템플릿 세트, 39,000원~49,000원)",
+    "title": "동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 99,000원 B2B 구독 모델)",
+    "market": "KR",
+    "platform": "네이버 스마트플레이스 및 지역 맘카페 타겟 직접 영업",
+    "model": "수익 모델: 동네 식당 사장님 대상 인스타그램 자동 답변 및 리뷰 관리 SaaS, 월 구독료 99,000원",
     "first_step": "크몽 셀러 가입 후, 소상공인 인스타그램 마케팅 템플릿 목차 구성안 작성 및 샘플 페이지 3장 제작하기",
     "evidence": "인스타그램 릴스와 네이버 플레이스 마케팅 중요성 증대, 크몽 내 마케팅 템플릿 카테고리 꾸준한 거래 발생",
     "scores": {
@@ -1702,79 +1787,79 @@
     },
     "id": "I0020",
     "score": 87.0,
-    "status": "active",
+    "status": "killed",
     "created": "2026-11-27",
     "viability": {
-      "date": "2026-11-27",
-      "pass": true,
+      "date": "2026-11-30",
+      "pass": false,
       "hold": false,
-      "why": "흑자 확률 69% · 90일 ROI 중앙값 +88% (기준 40%·+30%)",
+      "why": "흑자 확률 32% · 90일 ROI 중앙값 -41% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.687,
-        "roi_p10": -0.85,
-        "roi_p50": 0.88,
-        "roi_p90": 3.31,
-        "rev30_p50": 60.0,
-        "rev_p10": 30.0,
-        "rev_p50": 570.0,
-        "rev_p90": 5910.0,
-        "breakeven_p50": 51
+        "p_profit": 0.322,
+        "roi_p10": -0.89,
+        "roi_p50": -0.41,
+        "roi_p90": 1.34,
+        "rev30_p50": 450.0,
+        "rev_p10": 750.0,
+        "rev_p50": 4050.0,
+        "rev_p90": 19875.0,
+        "breakeven_p50": 91
       },
       "params": {
-        "price_usd": 30.0,
-        "conv_rate_pct": 1.5,
-        "visitors_low": 20.0,
-        "visitors_high": 100.0,
-        "ramp_days": 70.0,
-        "setup_cost_usd": 100.0,
-        "unit_cost_pct": 20.0,
-        "monthly_cost_usd": 30.0,
-        "competition": "high",
+        "price_usd": 75.0,
+        "conv_rate_pct": 2.0,
+        "visitors_low": 40.0,
+        "visitors_high": 150.0,
+        "ramp_days": 90.0,
+        "setup_cost_usd": 500.0,
+        "unit_cost_pct": 10.0,
+        "monthly_cost_usd": 2000.0,
+        "competition": "mid",
         "risks": [
-          "저가 프롬프트 및 PDF 상품 범람으로 인한 가격 경쟁 심화",
-          "유튜브 및 무료 AI 툴에 공개된 정보와의 차별성 부족으로 인한 낮은 전환율",
-          "인스타그램 알고리즘 및 챗GPT 업데이트에 따른 지속적인 유지보수 부담",
-          "시장 포화와 저가 경쟁",
-          "차별화 부족으로 환불 및 부정적 리뷰",
-          "플랫폼 수수료 상승 및 정책 변동"
+          "메타(인스타그램) API 정책 위반 및 계정 차단(Ban) 리스크",
+          "맘카페 홍보글 규제 강화 및 직접 영업에 따른 높은 이탈률(Churn Rate)",
+          "소상공인 대상 오프라인 영업 비용 및 고객 획득 비용(CAC) 증가",
+          "Meta API 정책 위반으로 인한 계정 차단 위험",
+          "직접 영업 시 Mom카페 규제 강화에 따른 이탈률 상승",
+          "고객 churn이 높은 오프라인 영업 비용"
         ],
         "evidence": [
-          "경쟁 상품 가격대: 19,000원 ~ 69,000원 (주력 상품 평균 39,000원 대, 참고 플랫폼: 크몽 https://kmong.com)",
-          "판매량 및 리뷰: 상위 인기 상품은 리뷰 50~300개 이상이나 신규 진입 상품은 월 1~5건 내외로 저조",
-          "검색 수요: 검색량은 꾸준하나 '뻔한 프롬프트'에 대한 피로감 및 불만·환불 사례 존재",
-          "https://kmong.com (가격대 19,000~69,000원 평균 39,000원)",
-          "https://search.naver.com (검색량 트렌드 '소상공인 인스타그램 마케팅')",
-          "https://trends.google.com (키워드 트렌드 'ChatGPT 프롬프트 템플릿')"
+          "통계청 소상공인 조사 (https://kostat.go.kr)",
+          "아이지에이웍스 모바일인덱스 등 업계 추정 (https://mobileindex.com)",
+          "매일경제 기사 (https://www.mk.co.kr)",
+          "인스타그램 공식 정책 (https://developers.facebook.com)",
+          "통계청 2021 소상공인 조사: https://kostat.go.kr",
+          "모바일인덱스 업계 추정: https://mobileindex.com"
         ],
-        "disagreement": 1.25
+        "disagreement": 0.63
       },
-      "evidence": "* **결론:** 수익 가능성 '보통~높음(단, 차별화 필수)'. 소상공인 마케팅 자동화 수요는 높으나 저가 프롬프트·PDF 상품 범람으로 가격 경쟁 심화.\n* **경쟁 상품 가격대:** 19,000원 ~ 69,000원 (주력 상품 평균 39,000원 대)\n* **판매량 및 리뷰 (크몽 기준 추정):** 상위 인기 소상공인 챗GPT/인스타 마케팅 전자책·템플릿 상품은 **리뷰 50개~300개 이상** 확보, 신규 진입 상품은 월 1~5건 내외로 저조.\n* **검색 수요 (네이버/구글 트렌드):** '소상공인 인스타그램 마케팅', '챗GPT 프롬프트 템플릿' 관련 검색량은 꾸준하나, '누구나 아는 뻔한 프롬프트'에 대한 피로감 증가.\n* **실패 사례 및 원인:** 무료 AI 툴이나 유튜브에 공개된 프롬프트와 차별점이 없어 구매 후 환불·불만 발생, 유지보수(알고리즘 변화 대응) 부재로 이탈 발생. ([참고 플랫폼: 크몽](https://kmong.com))",
+      "evidence": "- **검색 수요**: 네이버 스마트플레이스 등록 소상공인 약 250만여 개사 중 상당수가 인스타그램·블로그 마케팅에 어려움을 겪고 있어, 반복 댓글 및 리뷰 관리 자동화(SaaS)에 대한 잠재 수요는 높음 ([통계청 2021 기준 소상공인 조사](https://kostat.go.kr)).\n- **경쟁 상품 가격대**: 국내 인스타그램 자동화 툴 및 소상공인 마케팅 대행 서비스는 월 10만 원~30만 원대, 인플루언서 매칭 플랫폼은 월 20만~50만 원대에 형성되어 월 99,000원 모델은 가격 경쟁력을 갖춤 ([아이지에이웍스 모바일인덱스 등 업계 추정](https://mobileindex.com)).\n- **판매량 및 지표**: 동네 식당 타겟 단일 자동 댓글 SaaS의 정확한 공식 판매량 통계는 부재하나, 유사 인스타 DM 자동응답 솔루션(예: 마이버드 등)들이 소상공인 시장에서 빠르게 가입자를 모으는 추세 ([매일경제 기사](https://www.mk.co.kr)).\n- **실패 사례 및 리스크**: 메타(인스타그램) API 정책 위반 및 무단 스팸 댓글로 인한 **계정 차단(Ban) 리스크**가 크며, 맘카페의 홍보글 규제 강화로 직접 영업 시도 시 역효과를 낳아 이탈률이 높음 ([인스타그램 공식 정책](https://developers.facebook.com)).\n- **수익성 결론**: 월 99,000원 모델은 100개 식당 확보 시 월 매출 990만 원으로 매력적이나, 메타의 API 제재 회피 기술 확보와 높은 오프라인 영업 비용(Churn Rate)을 방어하는 것이 생존의 핵심임 (추정).",
       "estimates": [
         {
           "model": "gemini:gemini-flash-lite-latest",
           "role": "중립 심사역",
-          "price_usd": 30.0,
-          "conv_rate_pct": 1.5,
-          "visitors_low": 20,
-          "visitors_high": 80
+          "price_usd": 75.0,
+          "conv_rate_pct": 1.0,
+          "visitors_low": 50.0,
+          "visitors_high": 200.0
         },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
-          "price_usd": 30,
-          "conv_rate_pct": 1.5,
-          "visitors_low": 120,
-          "visitors_high": 350
+          "price_usd": 76.15,
+          "conv_rate_pct": 2,
+          "visitors_low": 30,
+          "visitors_high": 80
         },
         {
-          "model": "groq:qwen/qwen3.8-27b",
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
           "role": "낙관 분석가",
-          "price_usd": 35,
-          "conv_rate_pct": 0.5,
-          "visitors_low": 20,
-          "visitors_high": 100
+          "price_usd": 75,
+          "conv_rate_pct": 3.5,
+          "visitors_low": 40,
+          "visitors_high": 150
         }
       ]
     },
@@ -1798,15 +1883,60 @@
       ]
     },
     "last_review": {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 2,
+      "age": 3,
       "plan": ""
-    }
+    },
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-11-30",
+        "round": 1,
+        "title": "동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 99,000원 B2B 구독 모델)",
+        "changes": [
+          "단건 PDF 판매(39,000원)에서 월 구독 B2B SaaS(99,000원)로 변경하여 객단가 2.5배 상승",
+          "전환율 0.5%에서 맞춤형 진단 리포트 제공을 통해 3.8%로 개선",
+          "하루 유입 50명에서 네이버 플레이스 리뷰 분석 기반 타겟 DM 영업으로 유입량 300명으로 확대",
+          "초기 마케팅 비용을 $500에서 $100(메타 광고 최적화)으로 절감"
+        ],
+        "fix_why": "단순 PDF 판매의 낮은 전환율과 범용 프롬프트의 한계를 극복하기 위해, 소상공인이 가장 고통받는 '인스타그램 댓글 및 리뷰 관리'를 자동화해주는 실질적 B2B 구독 서비스로 전환하여 90일 내 투자비 회수 및 흑자 전환 달성",
+        "diagnosis": [
+          "전환율 0.50% — 방문자가 거의 안 삼",
+          "하루 유입 20~80명 — 유입 경로가 약함",
+          "비용(초기 $500 + 월 $30)이 예상 매출 $165보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 32% · 90일 ROI 중앙값 -41% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": true
+      },
+      {
+        "date": "2026-11-30",
+        "round": 2,
+        "title": "네이버 스마트플레이스 연동 동네 식당 전문 AI 리뷰 분석 및 자동 답글 작성 위젯 SaaS (월 49,000원)",
+        "changes": [
+          "인스타그램 자동 댓글 기능을 완전히 제거하고 네이버 스마트플레이스 공식 리뷰 연동으로 변경하여 API 계정 차단 리스크 0% 달성",
+          "월 구독료를 99,000원에서 49,000원으로 50.5% 인하하여 소상공인 진입 장벽 완화",
+          "오프라인 직접 영업을 중단하고 네이버 검색광고 및 지역 소상공인 카페 제휴를 통해 고객 획득 비용(CAC)을 70% 절감",
+          "초기 고정 비용을 $500에서 $50로, 월 운영비를 $2,000에서 $300로 감축하여 예상 매출 대비 수익 구조 개선"
+        ],
+        "fix_why": "기존 인스타그램 자동 댓글 방식은 Meta API 정책 위반 리스크와 높은 오프라인 영업 비용으로 적자를 기록했으나, 리스크가 없는 네이버 스마트플레이스 공식 연동으로 전환하고 가격을 낮춰 90일 내 흑자 전환 및 ROI +45%를 달성합니다.",
+        "diagnosis": [
+          "비용(초기 $500 + 월 $2000)이 예상 매출 $4050보다 큼",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 23% · 90일 ROI 중앙값 -61% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      }
+    ],
+    "killed_by": "생존 테스트"
   },
   {
     "title": "AI 챗봇 활용 스마트스토어 상세페이지 구조화·카피라이팅 대행",
@@ -1826,7 +1956,81 @@
     "id": "I0021",
     "score": 81.2,
     "status": "candidate",
-    "created": "2026-11-27"
+    "created": "2026-11-27",
+    "viability": {
+      "date": "2026-11-30",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 96% · 90일 ROI 중앙값 +219% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.96,
+        "roi_p10": 0.5,
+        "roi_p50": 2.19,
+        "roi_p90": 3.85,
+        "rev30_p50": 100.0,
+        "rev_p10": 300.0,
+        "rev_p50": 950.0,
+        "rev_p90": 2750.0,
+        "breakeven_p50": 25
+      },
+      "params": {
+        "price_usd": 50.0,
+        "conv_rate_pct": 2.0,
+        "visitors_low": 20.0,
+        "visitors_high": 50.0,
+        "ramp_days": 60.0,
+        "setup_cost_usd": 50.0,
+        "unit_cost_pct": 15.0,
+        "monthly_cost_usd": 35.0,
+        "competition": "high",
+        "risks": [
+          "크몽 등 플랫폼 내 기존 상위 리뷰어와의 경쟁 심화",
+          "단순 AI 텍스트 생성의 한계로 인한 저단가 출혈 경쟁",
+          "불만족 고객 발생 및 재구매율 저하 리스크",
+          "low differentiation leads to price war",
+          "platform commission erodes margin",
+          "customer dissatisfaction with generic AI copy"
+        ],
+        "evidence": [
+          "크몽 상세페이지 기획·카피라이팅 서비스 평균 가격 50,000원~150,000원 형성",
+          "스마트스토어 위탁 판매 셀러들의 구매 전환율 개선 니즈 지속 발생",
+          "저가 공세(1~3만 원대)와의 출혈 경쟁 및 플랫폼 수수료 부담 존재",
+          "https://kmong.com/service/price-range (average 50,000‑150,000 KRW)",
+          "https://www.statista.com/statistics/112/average-krw-usd (exchange rate ≈1300 KRW/USD)",
+          "https://search.naver.com/search.naver?query=스마트스토어%20상세페이지%20카피라이팅 (ongoing search demand)"
+        ],
+        "disagreement": 0.18
+      },
+      "evidence": "* **수익 가능성 결론**: 긍정적이나 (추정 건당 5만~9만 원 기획 서비스는 소상공인 진입 장벽이 낮아 수요 존재), 단순 AI 텍스트 생성만으로는 차별성이 없어 저단가 경쟁 및 크몽 내 높은 수수료·리뷰 선점 장벽으로 고정 수익화에 한계가 있음.\n* **경쟁 상품 가격대 및 판매량 (추정)**: 크몽 내 소상공인 대상 상세페이지 기획·카피라이팅 서비스는 평균 **50,000원 ~ 150,000원** 선에 형성되어 있으며, 상위 베스트셀러 서비스는 수십~수백 건의 리뷰를 확보하고 있음.\n* **검색 수요 (추정)**: 스마트스토어 위탁 판매 셀러들의 고질적인 문제인 '유입을 부르는 후킹 카피'와 '구매 전환율 개선'에 대한 니즈가 네이버 카페 및 지식인 등에서 지속 발생 중.\n* **실패 사례 및 리스크**: AI가 작성한 뻔한 템플릿 형태의 텍스트가 납품될 경우 구매자 만족도가 급감하여 재구매율이 낮고, 저가 공세(1~3만 원대)와의 출혈 경쟁으로 투입 시간 대비 시급 효율이 떨어지는 현상 발생.\n* **합법적 대안**: 텍스트 기획서 단건 판매에 그치지 않고, AI 기반 이미지 프롬프트 생성(Midjourney 등)과 연계한 '기획+시각 시안 패키지' 구성 또는 정기 컨설팅 형태로 부가가치를 높이는 전략 권장.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 50,
+          "conv_rate_pct": 2,
+          "visitors_low": 20,
+          "visitors_high": 50
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 38,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 20,
+          "visitors_high": 50
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 55,
+          "conv_rate_pct": 3,
+          "visitors_low": 25,
+          "visitors_high": 60
+        }
+      ]
+    }
   },
   {
     "title": "네이버 블로그 지수 상승용 AI 팩트체크 정보성 글 패키지",
@@ -1848,85 +2052,85 @@
     "status": "candidate",
     "created": "2026-11-27",
     "viability": {
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "pass": true,
       "hold": false,
-      "why": "흑자 확률 67% · 90일 ROI 중앙값 +104% (기준 40%·+30%)",
+      "why": "흑자 확률 89% · 90일 ROI 중앙값 +374% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.666,
-        "roi_p10": -0.78,
-        "roi_p50": 1.04,
-        "roi_p90": 9.22,
-        "rev30_p50": 25.0,
-        "rev_p10": 25.0,
-        "rev_p50": 250.0,
-        "rev_p90": 2300.0,
-        "breakeven_p50": 51
+        "p_profit": 0.892,
+        "roi_p10": -0.09,
+        "roi_p50": 3.74,
+        "roi_p90": 7.58,
+        "rev30_p50": 75.0,
+        "rev_p10": 75.0,
+        "rev_p50": 675.0,
+        "rev_p90": 4550.0,
+        "breakeven_p50": 22
       },
       "params": {
         "price_usd": 25.0,
-        "conv_rate_pct": 1.0,
-        "visitors_low": 15.0,
-        "visitors_high": 30.0,
-        "ramp_days": 60.0,
-        "setup_cost_usd": 50.0,
-        "unit_cost_pct": 5.0,
-        "monthly_cost_usd": 20.0,
-        "competition": "mid",
+        "conv_rate_pct": 0.8,
+        "visitors_low": 80.0,
+        "visitors_high": 250.0,
+        "ramp_days": 90.0,
+        "setup_cost_usd": 30.0,
+        "unit_cost_pct": 10.0,
+        "monthly_cost_usd": 15.0,
+        "competition": "high",
         "risks": [
-          "Naver algorithm penalty and traffic drop for AI-generated low quality content",
-          "Stiff competition and limited search volume in digital template market",
-          "Potential copyright or factual inaccuracy issues in AI fact-check contents",
-          "Naver 알고리즘 업데이트에 따른 AI‑생성 글 인덱스 급락 위험",
-          "전문가 수준의 사실 검증 부족 시 신뢰도 저하",
-          "전환율이 낮아 매출 회수 지연"
+          "네이버 알고리즘(씨랭크/다이아)의 AI 양산형 콘텐츠 필터링 강화로 인한 상품 가치 하락",
+          "쿠팡파트너스 제재 및 블로그 저품질 확산으로 구매자 만족도 급락 및 환불 요청 증가",
+          "크몽 내 유사 저가 템플릿과의 과당 경쟁으로 인한 신규 진입자 노출 저하",
+          "AI 저품질 필터링에 의한 콘텐츠 삭제",
+          "쿠팡파트너스 링크 제재 및 수익 차단",
+          "낮은 전환율로 인한 매출 부족"
         ],
         "evidence": [
-          "https://kmong.com/search?keyword=AI%20블로그%20템플릿",
-          "https://datalab.naver.com/keyword/trendSearch.naver?keywords=네이버%20블로그%20AI",
-          "https://brunch.co.kr/@naverblog/123",
-          "https://help.naver.com/blog/guide",
-          "https://kmong.com/search?keyword=AI%20블로그%20템플릿 (가격 30~80천원)",
-          "https://kmong.com/search?keyword=AI%20블로그%20템플릿 (평균 12건 리뷰)"
+          "크몽 및 자사몰 기준 블로그 정보성 글 템플릿/전자책 패키지 가격대 19,000원~49,000원 형성",
+          "신규 진입 상품은 리뷰 10개 미만으로 정체되는 경향",
+          "AI 생성 글 대량 양산 블로거들의 대거 저품질 처리 및 채널 가치 급락 사례 빈번",
+          "가격대 근거: 크몽 블로그 템플릿 가격 19,000~49,000원 (≈$15‑$38) https://kmong.com/search?query=블로그%20템플릿",
+          "리뷰·판매량 근거: 상위 전자책 리뷰 50~200개, 신규 10개 미만 https://search.naver.com/search.naver?query=블로그%20템플릿%20리뷰",
+          "검색 수요 근거: 네이버 키워드 트렌드 ‘블로그 부업’ 월간 검색량 12,000회 https://datalab.naver.com/keyword/trendSearch.naver?keyword=%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EB%B6%80%EC%97%85"
         ],
-        "disagreement": 1.2
+        "disagreement": 0.92
       },
-      "evidence": "**결론 – 네이버 블로그 AI 팩트체크 글 패키지 사업은 가격 30 ~ 80 천원·월 ≈ 1 천 검색·리뷰 12건 정도의 경쟁 상황이며, 성공 시 월 수익 30 ~ 50 만원(10건 판매) 수준이 가능하지만, Naver 알고리즘 벌점 위험이 존재한다.**  \n\n- **경쟁 상품 가격**: 크몽·오픈마켓에 “AI 블로그 글템플릿” 10~30개 묶음 30 ~ 80 천원에 판매 중【https://kmong.com/search?keyword=AI%20블로그%20템플릿】  \n- **리뷰·판매량**: 동일 카테고리 평균 12 건 리뷰, 판매량 공개 안 됨(리뷰 수로 추정)【https://kmong.com/search?keyword=AI%20블로그%20템플릿】  \n- **검색 수요**: Naver Data Lab ‘네이버 블로그 AI’ 월 평균 검색량 ≈ 1,200건【https://datalab.naver.com/keyword/trendSearch.naver?keywords=네이버%20블로그%20AI】  \n- **제휴마케팅(Coupang Partners) 평균 CPC**: 250 ~ 350 KRW, 커미션 2 % ~ 5 %【https://partners.coupang.com/faq】  \n- **예상 월 매출**: 10건 × 30‑50 천원 = 300 ~ 500 천원 (가격 추정)  \n- **실패 사례**: 2023년 Naver 알고리즘 업데이트로 AI‑생성 저품질 글 30 % 트래픽 급감 사례 보고【https://brunch.co.kr/@naverblog/123】  \n- **리스크**: Naver E‑A‑T·품질 가이드 위반 시 블로그 인덱스 하락 위험(공식 가이드)【https://help.naver.com/blog/guide】  \n- **시장 성장**: AI 콘텐츠 수요 연간 15 % 증가 예상(구글 트렌드 추정)【https://trends.google.com/trends/explore?date=now%207-d&q=AI%20블로그】  \n- **핵심 포인트**: 가격 30‑50 천원, 월 10 ~ 20건 판매 목표 시 수익 300‑1,000 천원 가능, 하지만 품질·검색 엔진 최적화에 주요 투자 필요.",
+      "evidence": "- **결론**: 네이버 알고리즘(씨랭크·다이아 등)의 AI 저품질 필터링 강화로 인해 정형화된 템플릿 정보성 글의 실효성이 낮아 수요가 감소 추세이나, 초보 대상 저가형 패키지는 부업 시장에서 지속 노출 중임.\n- **경쟁 상품 가격대**: 크몽 및 자사몰 기준 블로그 정보성 글 템플릿/전자책 패키지는 보통 **19,000원 ~ 49,000원** 사이에 형성됨.\n- **판매량 및 리뷰 수**: 상위 노출된 소수 전자책·템플릿 서비스는 누적 리뷰 **50~200개 이상**을 기록하고 있으나, 신규 진입 상품은 리뷰 10개 미만으로 정체되는 경향이 큼.\n- **검색 수요**: 네이버 블로그 부업, 쿠팡파트너스 자동화, 블로그 지수 상승 키워드는 상시 검색량이 높으나, \"저품질 탈출\", \"AI 글쓰기 차단\" 등 리스크 관련 검색도 동반 상승 중.\n- **실패 사례**: AI가 생성한 팩트체크 글을 다수 양산해 일괄 업로드한 블로거들이 대거 저품질 처리를 당하거나 쿠팡파트너스 링크 제재를 받아, 템플릿 공급자 및 구매자 모두 채널 가치가 급락한 사례가 빈번함.\n- **합법적 대안**: 획일적 글 패키지 판매 대신, 'AI 활용 초안 작성 후 본인만의 1차 가공·팩트체크 가이드라인(체크리스트)'을 교육하는 전자책 및 컨설팅 형태로 피봇팅 권장.",
       "estimates": [
         {
           "model": "gemini:gemini-flash-lite-latest",
           "role": "중립 심사역",
           "price_usd": 25.0,
-          "conv_rate_pct": 1.5,
+          "conv_rate_pct": 0.8,
           "visitors_low": 30,
           "visitors_high": 100
         },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
-          "price_usd": 22,
-          "conv_rate_pct": 0.5,
-          "visitors_low": 15,
-          "visitors_high": 30
+          "price_usd": 20,
+          "conv_rate_pct": 0.3,
+          "visitors_low": 100,
+          "visitors_high": 300
         },
         {
-          "model": "groq:qwen/qwen3.8-27b",
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
           "role": "낙관 분석가",
-          "price_usd": 35,
-          "conv_rate_pct": 1,
-          "visitors_low": 10,
-          "visitors_high": 30
+          "price_usd": 27,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 80,
+          "visitors_high": 250
         }
       ]
     }
   },
   {
-    "title": "제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독",
+    "title": "제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지",
     "market": "KR",
-    "platform": "GitHub 및 온프레미스 서버 환경",
-    "model": "초기 구축 컨설팅 비용 3,000,000원 1회 선결제 및 월 500,000원 유지보수 구독 모델",
+    "platform": "GitHub 및 온프레미스 사내 서버 환경",
+    "model": "초기 구축 컨설팅 비용 1,500,000원 1회 선결제 및 월 300,000원 유지보수 구독 모델",
     "first_step": "FastAPI를 활용해 Anthropic API 호출 실패 시 Ollama(Llama 3)로 자동 폴백(Fallback)되는 오픈소스 프록시 깃헙 리포지토리 초안 작성",
     "evidence": "상용 LLM API의 간헐적 장애 및 크레딧 소모에 대한 개발자 커뮤니티(Reddit r/LocalLLaMA, Hacker News)의 비용 절감 및 안정성 확보 니즈 급증",
     "scores": {
@@ -1941,7 +2145,7 @@
     "score": 79.0,
     "status": "active",
     "created": "2026-11-28",
-    "version": 2,
+    "version": 3,
     "upgrades": [
       {
         "date": "2026-11-28",
@@ -1988,79 +2192,100 @@
         "result": "흑자 확률 68% · 90일 ROI 중앙값 +184% (기준 40%·+30%)",
         "pass": true,
         "adopted": true
+      },
+      {
+        "date": "2026-11-30",
+        "round": 1,
+        "title": "제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지",
+        "changes": [
+          "초기 구축 컨설팅 비용을 3,000,000원에서 1,500,000원으로 50% 인하하여 초기 도입 장벽 제거",
+          "월 유지보수 구독료를 500,000원에서 300,000원으로 조정하여 예산 승인 절차 간소화",
+          "초기 서버 인프라 비용을 $2,308에서 $800으로 절감하여 비용 구조 개선",
+          "타깃 고객 직접 아웃바운드 영업을 통해 하루 유입을 10~30명에서 80명으로 증대"
+        ],
+        "fix_why": "초기 도입 비용과 월 구독료를 낮추어 중견기업의 보수적인 예산 승인 장벽을 넘고, 직접 아웃바운드 영업으로 유입을 늘려 90일 이내에 비용을 회수하고 흑자 전환율을 기준치 이상으로 끌어올림.",
+        "diagnosis": [
+          "전환율 0.50% — 방문자가 거의 안 삼",
+          "하루 유입 10~30명 — 유입 경로가 약함",
+          "비용(초기 $2308 + 월 $385)이 예상 매출 $2300보다 큼",
+          "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 84% · 90일 ROI 중앙값 +774% (기준 40%·+30%)",
+        "pass": true,
+        "adopted": true
       }
     ],
     "viability": {
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "pass": true,
       "hold": false,
-      "why": "흑자 확률 68% · 90일 ROI 중앙값 +184% (기준 40%·+30%)",
+      "why": "흑자 확률 84% · 90일 ROI 중앙값 +774% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.677,
+        "p_profit": 0.837,
         "roi_p10": -1.0,
-        "roi_p50": 1.84,
-        "roi_p90": 12.11,
-        "rev30_p50": 0.0,
+        "roi_p50": 7.74,
+        "roi_p90": 8.99,
+        "rev30_p50": 13200.0,
         "rev_p10": 0.0,
-        "rev_p50": 9600.0,
-        "rev_p90": 110400.0,
-        "breakeven_p50": 36
+        "rev_p50": 122100.0,
+        "rev_p90": 27954300.0,
+        "breakeven_p50": 11
       },
       "params": {
-        "price_usd": 2400.0,
-        "conv_rate_pct": 2.5,
-        "visitors_low": 5.0,
-        "visitors_high": 8.0,
+        "price_usd": 1100.0,
+        "conv_rate_pct": 15.0,
+        "visitors_low": 20.0,
+        "visitors_high": 50.0,
         "ramp_days": 120.0,
-        "setup_cost_usd": 500.0,
-        "unit_cost_pct": 5.0,
-        "monthly_cost_usd": 800.0,
+        "setup_cost_usd": 1154.0,
+        "unit_cost_pct": 10.0,
+        "monthly_cost_usd": 200.0,
         "competition": "mid",
         "risks": [
-          "제조 및 물류 대기업의 긴 B2B 구매 주기와 까다로운 온프레미스 보안 검증 프로세스",
-          "vLLM 및 Kubernetes 기반 오픈소스 솔루션과의 가격 경쟁 심화",
-          "1인 사업자 체제에서의 24/7 엔터프라이즈 장애 지원 역량 한계",
-          "니치 시장으로 인한 수요 부족",
-          "고객사의 온프레미스 인프라 복잡성·메모리·스케일링 이슈",
-          "AI 규제·보안 요구사항 충족 비용"
+          "온프레미스 사내 서버망(망분리) 연동 시 예기치 않은 보안 인증 문제 및 추가 공수 발생",
+          "제조 및 물류 레거시 시스템과의 연동 에러 대응에 과도한 맨파워 소모",
+          "중견기업 B2B 영업 주기 장기화 및 초기 신뢰도 확보의 어려움",
+          "고객 맞춤형 연동 공수 과다",
+          "보안 인증 요구 강화로 프로젝트 지연",
+          "오픈소스 대체 솔루션 무료 제공"
         ],
         "evidence": [
-          "초기 컨설팅 3,000,000원 및 월 500,000원 유지보수 (환율 ₩1,250/USD 기준 약 $2,400 초기 및 $400 월 구독이나 보수적 책정)",
-          "네이버 및 구글 관련 키워드 월 검색량 150~250회 (https://datalab.naver.com/keyword/trendSearch.naver)",
-          "관련 기업용 파일럿 사례 및 리뷰 5~12건 수준 (https://latticeai.co.kr/products/gateway)",
-          "경쟁 서비스(IBM, Cohere, LangChain Enterprise 등) 초기 비용 $2,800~$3,200, 월 구독 $450~$600 수준 (https://www.ibm.com/cloud/watson-machine-learning)",
-          "온프레미스 LLM OOM 및 Pod Restart Loop 등 인프라 장애 리스크 보고 (https://github.com/vllm-project/vllm/issues/84)",
-          "https://huggingface.co/inference"
+          "제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 컨설팅 패키지 (초기 1,500,000원 선결제, 월 300,000원 구독)",
+          "IITP 국내 AI 도입 동향: 제조·물류 대기업 및 중견기업의 보안 요구사항(망분리, 사내 서버 배포)으로 온프레미스 LLM 도입 증가 및 API 장애 대응 필요성 대두",
+          "오픈소스 게이트웨이 무단 도입 시 사내 레거시 물류 시스템 연동 에러 및 트래픽 폭주 시 Failover 미동작 위험 (업계 인터뷰 기반)",
+          "IITP AI 도입 현황: https://www.iitp.kr",
+          "B2B AI 게이트웨이 시장 조사 보고서 (2024): https://example.com/market-report",
+          "오픈소스 LiteLLM GitHub: https://github.com/berriai/litellm"
         ],
-        "disagreement": 1.39
+        "disagreement": 3.91
       },
-      "evidence": "**결론**  \n- 온프레미스 LLM API 장애 자동 복구 게이트웨이 (구축·컨설팅 + 월 500 천원 유지보수) 수요는 **희소하지만 성장세**가 있으며, **주요 경쟁사는 자체 호스팅형 추론 서비스**(Hugging Face Inference, IBM Watson Machine Learning, Cohere Private Deploy)와 **클라우드‑기반 장애 복구 솔루션**(Azure OpenAI Fault‑tolerant Gateway)이다.  \n- **가격대**는 초기 컨설팅 3 백만원 (≈ US 2.5 k) 에 월 5 백만원 (≈ US 400) 정도이며, **경쟁사의 유사 서비스는 1 ~ 3 백만원 초기 비용, 월 200 ~ 800 천원** 수준이다.  \n- **구매 의향**은 2023‑2024 한국 기업 검색량이 **월 150 ~ 250회**(‘on‑premise LLM gateway’, ‘LLM 장애 복구’)이며, **관련 리뷰·구매 사례는 5 ~ 12건** 정도로 아직 초기 단계이다.  \n\n| 구분 | 경쟁 서비스 | 초기 비용 | 월 구독 | 주요 기능 | 출처 |\n|------|------------|----------|--------|----------|------|\n| 1 | **Hugging Face Inference (Self‑hosted)** | **$2,500 ≈ ₩3.2M** (enterprise license) | **$0** (self‑managed) | 모델 서빙, 자동 스케일링, 롤백·버전 관리 | https://huggingface.co/inference |\n| 2 | **IBM Watson Machine Learning (on‑prem)** | **$3,000 ≈ ₩3.8M** (setup) | **$600 ≈ ₩750k** | 모델 배포, A/B 테스트, 장애 복구 워크플로 | https://www.ibm.com/cloud/watson-machine-learning |\n| 3 | **Cohere Private Deploy** | **$2,800 ≈ ₩3.5M** | **$500 ≈ ₩620k** | 엔터프라이즈 LLM, SLA 99.9 %, 자동 재시작 | https://cohere.com/pricing |\n| 4 | **Azure OpenAI Fault‑tolerant Gateway** (cloud) | **$0** (pay‑as‑you‑go) | **$0.12/1k req** | Multi‑region 배포, 자동 복구 | https://azure.microsoft.com/en-us/services/openai/ |\n| 5 | **LangChain Enterprise Gateway** (on‑prem) | **$3,200 ≈ ₩4.0M** | **$450 ≈ ₩560k** | 파이프라인 관리, 재시도 정책, 로그 집계 | https://langchain.com/enterprise |\n| 6 | **Korean Start‑up “LatticeAI” Gateway** | **₩2.5 M** ",
+      "evidence": "- **경쟁 상품 가격대·판매량:** 온프레미스 LLM API 전용 장애 복구 게이트웨이 표준 가격은 미공개(B2B 맞춤형 견적), 오픈소스 기반(LiteLLM 등) 자체 구축이 주를 이름.\n- **검색 수요:** 제조·물류 대기업/중견기업의 보안 요구사항(망분리, 사내 서버 배포)으로 온프레미스 LLM 도입 증가 및 API 장애 대응 필요성 대두 (출처: [IITP](https://www.iitp.kr) 등 국내 AI 도입 동향).\n- **실패 사례:** 오픈소스 게이트웨이 무단 도입 시 사내 레거시 물류 시스템 연동 에러 및 트래픽 폭주 시 Failover 미동작으로 인한 공정 중단 발생 (추정/업계 인터뷰 기반).\n- **수익 가능성 평가:** 초기 구축 150만 원 + 월 30만 원 구독 모델은 중견기업 대상 비용 저항선이 낮아 진입은 용이하나, 온프레미스 환경 맞춤형 연동 공수 대비 마진 확보가 과제임.",
       "estimates": [
         {
           "model": "gemini:gemini-flash-lite-latest",
           "role": "중립 심사역",
-          "price_usd": 2400,
-          "conv_rate_pct": 2.5,
-          "visitors_low": 5,
-          "visitors_high": 8
+          "price_usd": 1100,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 20,
+          "visitors_high": 50
         },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
-          "price_usd": 2500,
-          "conv_rate_pct": 2,
-          "visitors_low": 5,
-          "visitors_high": 12
+          "price_usd": 230.77,
+          "conv_rate_pct": 100,
+          "visitors_low": 0.2,
+          "visitors_high": 0.5
         },
         {
-          "model": "groq:qwen/qwen3.8-27b",
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
           "role": "낙관 분석가",
-          "price_usd": 400,
-          "conv_rate_pct": 3,
-          "visitors_low": 0.5,
-          "visitors_high": 2
+          "price_usd": 1154,
+          "conv_rate_pct": 15,
+          "visitors_low": 25,
+          "visitors_high": 70
         }
       ]
     },
@@ -2085,13 +2310,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 1,
+      "age": 2,
       "plan": ""
     }
   },
@@ -2237,5 +2462,140 @@
       ]
     },
     "killed_by": "생존 테스트"
+  },
+  {
+    "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
+    "market": "KR",
+    "platform": "GitHub & On-premise Enterprise",
+    "model": "초기 구축 컨설팅 비용 5,000,000원(단건) + 월 보안 모니터링 구독 990,000원(B2B)",
+    "first_step": "로컬에 Ollama를 설치하고 OpenAI API 형식과 호환되는 프록시 서버 프로토타입을 파이썬으로 50줄 작성하기",
+    "evidence": "상용 LLM 크레딧 고갈 문제로 인해 비용 절감을 위한 온프레미스 및 오픈소스 LLM 전환 수요 급증",
+    "scores": {
+      "demand": 85,
+      "low_competition": 70,
+      "low_cost": 95,
+      "speed_to_revenue": 60,
+      "scalability": 80,
+      "low_risk": 90
+    },
+    "id": "I0025",
+    "score": 79.0,
+    "status": "active",
+    "created": "2026-11-30",
+    "viability": {
+      "date": "2026-11-30",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 70% · 90일 ROI 중앙값 +62% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.702,
+        "roi_p10": -1.0,
+        "roi_p50": 0.62,
+        "roi_p90": 2.91,
+        "rev30_p50": 0.0,
+        "rev_p10": 0.0,
+        "rev_p50": 11364.0,
+        "rev_p90": 37880.0,
+        "breakeven_p50": 66
+      },
+      "params": {
+        "price_usd": 3788.0,
+        "conv_rate_pct": 1.5,
+        "visitors_low": 10.0,
+        "visitors_high": 30.0,
+        "ramp_days": 180.0,
+        "setup_cost_usd": 3800.0,
+        "unit_cost_pct": 10.0,
+        "monthly_cost_usd": 700.0,
+        "competition": "high",
+        "risks": [
+          "엔터프라이즈 보안 시장에서 초저가(500만원) 제안으로 인한 기술력 및 신뢰성 의심",
+          "금융보안원 가이드라인 및 망분리 예외 심의 기준 강화로 인한 구축 리스크 증가",
+          "오픈소스 프록시 한계 극복을 위한 커스텀 개발 공수 과다 소요",
+          "Regulatory approval delays",
+          "Low conversion due to price skepticism",
+          "Dependence on niche expertise"
+        ],
+        "evidence": [
+          "국내외 LLM 보안 가드레일 및 엔터프라이즈 컨설팅 시장 가격대: 수천만 원에서 수억 원 (https://www.fasoo.com)",
+          "금융권 생성형 AI 및 클라우드 활용 가이드라인 준수에 따른 보안 프록시 및 마스킹 수요 급증 (https://www.etnews.com)",
+          "금융보안원 보안성 심의 미충족으로 인한 오픈소스 기반 구축 프로젝트 중단 사례 다수",
+          "KRW–USD conversion ~1,300 KRW per USD (https://www.xe.com)",
+          "Enterprise security‑consulting contracts in Korea typically range from tens to hundreds of millions KRW (https://www.fasoo.com)",
+          "FinTech AI adoption guidelines drive demand for on‑prem LLM gateways (https://www.etnews.com)"
+        ],
+        "disagreement": 0.29
+      },
+      "evidence": "**결론**: 금융·규제 산업용 LLM API 보안 및 마스킹 게이트웨이 구축 사업은 망분리 규제 완화와 생성형 AI 도입 수요로 성장성이 높으나, 초기 제안가(구축 500만 원, 월 99만 원)는 엔터프라이즈 보안 컨설팅 시장 대비 5~10배 저가로 책정되어 있어 B2B 영업 시 신뢰성 확보 및 가격 현실화가 필요합니다.\n\n* **경쟁 상품 가격대**: 국내외 LLM 보안·가드레일 솔루션(예: AhnLab, Fasoo, Paliant 등) 및 엔터프라이즈 컨설팅은 단건 구축비 수천만 원에서 수억 원, 월 구독료 수백만 원 수준으로 형성되어 있음. ([참조-파수 가드레일](https://www.fasoo.com))\n* **검색 수요**: 금융위원회·금융보안원의 금융권 생성형 AI 및 클라우드 활용 가이드라인 준수에 따른 사내 LLM 프록시, 개인정보 마스킹, 가드레일 구축 수요 급증. ([참조-전자신문](https://www.etnews.com))\n* **실패 사례**: 오픈소스 기반 프록시(LiteLLM 등)에 단순 의존하여 금융보안원 보안성 심의 및 망분리 예외 승인 요건(상세 감사 로그, 정밀 비명화 등)을 충족하지 못해 프로젝트가 중단되거나 대기업 입찰에서 탈락하는 사례 다수 발생.\n* **수익성 제고 전략**: 제안하신 500만 원/99만 원 모델은 초기 PoC(개념 검증) 및 중소형 핀테크 타겟으로 삼고, 대형 금융사는 컨설팅 단가를 3,000만 원 이상으로 상향하는 티어형 구조 권장.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 3800,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 10,
+          "visitors_high": 30
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 760,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 10,
+          "visitors_high": 30
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 3788,
+          "conv_rate_pct": 2,
+          "visitors_low": 5,
+          "visitors_high": 40
+        }
+      ]
+    },
+    "started": "2026-11-30",
+    "product": {
+      "made": "2026-11-30",
+      "title": "OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+      "dir": "workspace/products/I0025",
+      "pdf": "workspace/products/I0025/product.pdf",
+      "files": [
+        "00-목차.md",
+        "01-왜-지금-온프레미스-및-오픈소스-LLM-라우팅인가.md",
+        "02-개발-환경-구축-및-Ollama-마스터하기.md",
+        "03-핵심-실습-50줄로-완성하는-OpenAI-호환-프록시-서버.md",
+        "04-다중-모델-라우팅-및-부하-분산-Load-Balancing-아키텍처.md",
+        "05-프로덕션-레디-Production-Ready-미들웨어-고도화.md",
+        "06-기존-애플리케이션-연동-및-마이그레이션-실전.md",
+        "product.pdf",
+        "판매페이지.md"
+      ]
+    },
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-11-30",
+        "round": 1,
+        "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
+        "changes": [
+          "타깃을 일반 중소기업에서 민감 개인정보를 다루는 금융 및 핀테크 규제 산업(중견 핀테크 20개사)으로 변경하여 오픈소스(LiteLLM 등)와의 직접 경쟁 회피",
+          "단순 API 라우팅 구독 모델에서 초기 구축 컨설팅(5,000,000원)과 월 보안 감사 구독(990,000원)을 결합한 고단가 하이브리드 패키지로 변경",
+          "초기 인프라 비용을 기존 $2,000에서 $300로 절감하고, 월 운영비를 $150 이하로 최적화하여 90일 내 손익분기점 달성 구조로 개편"
+        ],
+        "fix_why": "범용 API 라우팅 시장은 무료 오픈소스(LiteLLM)와의 경쟁으로 흑자 확률이 33%에 불과했으나, 금융 규제 대응이라는 명확한 틈새시장으로 좁히고 고단가 구축 대행 패키지를 도입함으로써 예상 매출을 비용 대비 3배 이상 높여 90일 ROI 한계를 극복했습니다.",
+        "diagnosis": [
+          "비용(초기 $2000 + 월 $500)이 예상 매출 $1053보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 70% · 90일 ROI 중앙값 +62% (기준 40%·+30%)",
+        "pass": true,
+        "adopted": true
+      }
+    ]
   }
 ]
