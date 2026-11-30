@@ -241,7 +241,7 @@ def _plan(slug):
                     "ingredients": continuity.ingredients(b, ids),
                     "refs": [str(r.relative_to(store.ROOT)) for r in refs if r.exists()]})
     # Flow 크레딧은 한정 → 꼭 Flow로 만들 장면(⭐): 인물 대사(입 모양·목소리) + 첫 장면(훅) + 마지막 3장면(클리프행어), 최대 flow_priority개
-    keys = [o["i"] for o in out if o["speaker"] not in (None, "", "narrator")]
+    keys = [o["i"] for o in reversed(out) if o["speaker"] not in (None, "", "narrator")]  # 절정에 가까운 대사부터
     keys = list(dict.fromkeys([0] + [o["i"] for o in out[-3:]] + keys))[:int(_cfg().get("flow_priority", 16))]
     for o in out:
         o["flow"] = o["i"] in keys
