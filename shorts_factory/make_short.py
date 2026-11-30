@@ -16,7 +16,7 @@ ROOT = Path(__file__).parent
 FONT = ROOT / "assets" / "BlackHanSans.ttf"
 MAX_SEC = 59.0
 W, H = 1080, 1920
-XF = 0.6  # 스토리 장면 전환: 0.6초 디졸브(겹쳐서 부드럽게 넘어감)
+XF, XFK = 0.6, "fade"  # 스토리 장면 전환: 0.6초 디졸브 (대본에서 xfade 로 바꿀 수 있음: pixelize=CRT 글리치 느낌)
 GAP, MIN_SCENE = 0.7, 3.2  # 스토리: 대사 사이 숨 쉬는 틈, 장면 최소 길이(너무 빠른 전환 방지)
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "15", "-pix_fmt", "yuv420p"]  # 중간 조각은 거의 무손실(두 번 압축해도 화질 유지)
 
@@ -218,7 +218,7 @@ def background(total, colors, work, cues, keywords, subject="", scene_clips=None
         chain, prev = [], "[0:v]"
         for j in range(1, len(segs)):
             out = "[v]" if j == len(segs) - 1 else f"[x{j}]"
-            chain.append(f"{prev}[{j}:v]xfade=transition=fade:duration={XF}:offset={starts[j]:.3f}{out}")
+            chain.append(f"{prev}[{j}:v]xfade=transition={XFK}:duration={XF}:offset={starts[j]:.3f}{out}")
             prev = out
         sh(["ffmpeg", "-y", *sum([["-i", p] for p in segs], []), "-filter_complex", ";".join(chain), "-map", "[v]", *ENC, bg])
         return bg
@@ -235,6 +235,11 @@ def main():
     a = ap.parse_args()
     sp = Path(a.script)
     s = json.loads(sp.read_text(encoding="utf-8"))
+    global W, H, XF, XFK
+    if s.get("aspect") == "16:9":  # 긴 회차: 가로 영화 화면(유튜브 일반 영상)
+        W, H = 1920, 1080
+    if s.get("xfade"):
+        XFK, XF = s["xfade"], float(s.get("xfade_dur") or 0.35)
     voice = s.get("voice", "ko-KR-SunHiNeural")
     rate = s.get("rate", "+12%")
     lines = [s["hook"], *s["lines"], s.get("cta", "")]
@@ -290,7 +295,10 @@ def main():
     amb = ambience(s.get("clips"), cues, total, work) if s.get("story") else None  # Flow 영상 속 실제 현장 소리
     extra, afilter = sound.mix(cues, total, seed=sp.stem, story=bool(s.get("story")), amb=amb)  # 배경음악(목소리 나오면 자동으로 작아짐) + 효과음
     cmd += extra
-    vf = "[0:v]null[v]" if s.get("no_subtitles") else f"[0:v]ass={ass}:fontsdir={FONT.parent}[v]"  # 실사 스토리: 자막 없이 영상과 말로
+    vf = "[0:v]null[v]" if s.get("no_subtitles") else f"[0:v]ass={ass}:fontsdir={FONT.parent}[v]"
+    if s.get("letterbox"):  # 영화 같은 위아래 검은 띠 (예: 2.35:1)
+        bar = max(0, int(H * (1 - (W / H) / float(s["letterbox"])) / 2))
+        vf = vf.replace("[v]", f",drawbox=x=0:y=0:w=iw:h={bar}:color=black:t=fill,drawbox=x=0:y=ih-{bar}:w=iw:h={bar}:color=black:t=fill[v]")  # 실사 스토리: 자막 없이 영상과 말로
     cmd += ["-filter_complex", f"{vf};{afilter}",
             "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}",
             "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-maxrate", "16M", "-bufsize", "32M",
@@ -298,7 +306,7 @@ def main():
     sh(cmd)
     meta = {"title": s["title"], "description": s.get("description", ""), "tags": s.get("tags", []),
             "duration": round(total, 1), "file": out.name, "cover": s.get("cover", ""),
-            "made_for_kids": bool(s.get("made_for_kids")), "story": bool(s.get("story"))}
+            "made_for_kids": bool(s.get("made_for_kids")), "story": bool(s.get("story")), "aspect": "16:9" if W > H else "9:16"}
     out.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"✅ {out} ({total:.1f}초)")
 

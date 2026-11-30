@@ -41,7 +41,8 @@ def yt(story=False):
 def upload(path, private):
     from googleapiclient.http import MediaFileUpload
     meta = json.loads(Path(path).with_suffix(".json").read_text(encoding="utf-8"))
-    title = meta["title"][:90] + " #shorts"
+    long_form = meta.get("aspect") == "16:9" or meta.get("duration", 0) > 180  # 가로·3분 넘으면 일반 영상
+    title = meta["title"][:90] + ("" if long_form else " #shorts")
     import os
     story = bool(meta.get("story"))
     brand = os.getenv("STORY_CHANNEL_NAME" if story else "CHANNEL_NAME", "")

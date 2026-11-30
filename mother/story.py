@@ -195,7 +195,7 @@ def _write(b, n):
         + motion.brief(b.get("genre", "")) + _owner_rules(), "story_writer")
 
 
-def _veo_prompt(b, sc, speak=None):
+def _veo_prompt(b, sc, speak=None, aspect=None):
     """Google Flow·Gemini 앱(Veo)에 붙여넣을 장면 프롬프트 — 인물 사진을 재료(Ingredients)로 넣으면 같은 얼굴로 나옴.
     speak=True(인물 대사 장면): 그 인물이 한국어 대사를 직접 말하게(입 모양·목소리 포함)."""
     text, refs = _shot_prompt(b, sc.get("shot", ""))
@@ -204,7 +204,9 @@ def _veo_prompt(b, sc, speak=None):
     talk = (f'{who} looks at the other person and says in Korean, clearly with natural lip sync: "{sc.get("line", "")}" — then pauses. '
             "Only this one line of speech, natural room tone, no music." if speak else
             f'Mood matches this narration: "{sc.get("line", "")}". No speech, no music.')
-    return (f"Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. {text}. Natural breathing and blinking. "
+    frame = ("Cinematic widescreen 16:9 live-action shot framed for a 2.35:1 letterbox crop (keep faces and action in the middle band)"
+             if aspect == "16:9" else "Vertical 9:16 live-action K-drama shot")
+    return (f"{frame}, 8 seconds, one clear action. {text}. Natural breathing and blinking. "
             f"{talk} Keep every person exactly like the attached reference photos. "
             "No subtitles, no on-screen text."), refs
 
@@ -233,7 +235,7 @@ def _plan(slug):
     scenes = [s for s in ep.get("scenes", []) if s.get("line")][:_cfg()["max_scenes"]]
     out = []
     for i, sc in enumerate(scenes):
-        prompt, refs = _veo_prompt(b, sc)
+        prompt, refs = _veo_prompt(b, sc, aspect=ep.get("aspect"))
         face = continuity.face(slug, sc.get("speaker"))
         refs = ([face] if face.exists() else []) + [r for r in refs if r != face]
         ids = list(dict.fromkeys([sc.get("speaker")] + [r.stem.split("-")[0] for r in refs]))
@@ -248,6 +250,12 @@ def _plan(slug):
     ep["scenes"] = scenes
     if _OVR:
         ep["max_sec"], ep["min_scene"] = _cfg()["max_sec"], _cfg().get("min_scene")
+        if _cfg().get("minutes", 0) >= 3:  # 레퍼런스(괴물연구소 등) 스타일: 긴 회차는 가로 영화 화면 + 2.35:1 띠, 호러·SCP는 CRT 글리치 전환
+            ep.setdefault("aspect", "16:9")
+            ep.setdefault("letterbox", 2.35)
+            if re.search(r"scp|호러|horror|미스터리", b.get("genre", ""), re.I):
+                ep.setdefault("xfade", "pixelize")
+                ep.setdefault("xfade_dur", 0.35)
     plan = {"n": n, "ep": ep, "writer": used, "created": store.today(), "scenes": out}
     (DIR / slug / "plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     (DIR / slug / "clips").mkdir(parents=True, exist_ok=True)
@@ -274,6 +282,8 @@ def render_episode(slug, private=False):
     plan = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else plan_episode(slug)[0]
     n, ep, used = plan["n"], plan["ep"], plan.get("writer", "")
     scenes = ep["scenes"]
+    import os as _os
+    _os.environ["IMAGE_ASPECT"] = "16:9" if ep.get("aspect") == "16:9" else "9:16"  # 가로 회차는 그림도 가로로
     ai, imgs, log = _img(), [], [f"🎬 {b['title']} {n}화 '{ep.get('title', '')}' — 장면 {len(scenes)}개 · 작가 {used}"]
     log += character_sheets(b)  # 지난번에 못 만든 인물 사진이 있으면 이번에 만듦
     log += talk_portraits(b)
@@ -326,13 +336,13 @@ def render_episode(slug, private=False):
         still, motion = p, None
         last = p or last
         if p and not reuse and i < _cfg()["motion_scenes"] and not speaks:  # 내레이션·행동 장면: Gemini Veo(결제·예산 안) → 무료 영상 AI
-            veo_prompt, _ = _veo_prompt(b, sc)
+            veo_prompt, _ = _veo_prompt(b, sc, aspect=ep.get("aspect"))
             motion = aivideo.veo_animate(p, veo_prompt, p.with_name(p.stem + "-veo.mp4")) or \
                 hfvideo.animate(p, f"{sc.get('shot', '')}. {sc.get('line', '')}", p.with_suffix(".mp4"))
         if still and speaks:  # 인물 대사 장면: 대사용 얼굴 사진(회차 내내 같은 얼굴) + 목소리 → 말하며 움직이는 영상(입 모양 맞춤)
             face = continuity.face(slug, sc.get("speaker"))
             t = None
-            vp, _ = _veo_prompt(b, sc)
+            vp, _ = _veo_prompt(b, sc, aspect=ep.get("aspect"))
             vv = aivideo.veo_animate(face if face.exists() else still, vp, cache / f"ep{n:02d}-{i:02d}-veo.mp4")  # 프롬프트에 대사 포함
             if vv:  # Gemini Veo가 직접 말함 → 말 끝까지 잘라서 그 소리를 이 줄 목소리로 사용(입 모양과 소리가 같은 출처)
                 try:
@@ -350,7 +360,8 @@ def render_episode(slug, private=False):
     attrib = "\n\n출처: SCP 재단(SCP Foundation) — CC BY-SA 3.0" if "scp" in (b.get("genre", "") + b.get("logline", "")).lower() else ""
     script = {
         "title": f"{b['title']} {n}화 | {ep.get('title', '')}"[:90], "story": True, "max_sec": ep.get("max_sec") or _cfg()["max_sec"],
-        "min_scene": ep.get("min_scene"),
+        "min_scene": ep.get("min_scene"), "aspect": ep.get("aspect"), "letterbox": ep.get("letterbox"),
+        "xfade": ep.get("xfade"), "xfade_dur": ep.get("xfade_dur"),
         "hook": scenes[0]["line"], "lines": [s["line"] for s in scenes[1:]], "cta": ep.get("cta", ""),
         "voices": [voice(s.get("speaker")) for s in scenes] + [VOICES["narrator"]],
         "speakers": [names.get(s.get("speaker"), "") for s in scenes] + [""],
