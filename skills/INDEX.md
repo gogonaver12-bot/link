@@ -10,6 +10,7 @@
 - **mkt-copywriting** — When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead (`skills/mkt-copywriting.md`)
 - **mkt-seo-audit** — When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang,  (`skills/mkt-seo-audit.md`)
 - **reels_team_prompts** — 숏폼 팀 프롬프트 — 레퍼런스 탐색, 성과 분석(조회수 ≥ 구독자 3배), 대본 각색(구조 유지·내용 교체), 표지 문구 5안, 목소리 선택 (`skills/reels_team_prompts.md`)
+- **style-scp-실사-드라마** — SCP 실사 드라마 레퍼런스 스타일 바이블 — 대본·장면·Flow 프롬프트 쓸 때 (`skills/style-scp-실사-드라마.md`)
 - **superpowers-code-review** — Use when completing tasks, implementing major features, or before merging to verify work meets requirements (`skills/superpowers-code-review.md`)
 - **superpowers-systematic-debugging** — Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes (`skills/superpowers-systematic-debugging.md`)
 - **superpowers-tdd** — Use when implementing any feature or bugfix, before writing implementation code (`skills/superpowers-tdd.md`)
