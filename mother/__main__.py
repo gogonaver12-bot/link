@@ -172,6 +172,7 @@ def main(argv=None):
     sh_.add_argument("--skip", default="", help="대기 대본 빼기 (예: 007,008)")
     mo = sp.add_parser("motion", help="액션 모션 학습: motion learn \"장르\" <유튜브 링크 1~5개> → Gemini가 영상을 보고 원리만 skills/motion-장르.md 로")
     mo.add_argument("action", choices=["learn"]); mo.add_argument("genre"); mo.add_argument("links", nargs="*")
+    mo.add_argument("--kind", choices=["motion", "style"], default="motion", help="style: 레퍼런스 영상의 연출 스타일 전체 분석")
     st = sp.add_parser("story", help="AI 실사 스토리: story new \"로그라인\" [--genre 판타지] / story next <slug> / story plan <slug>(Gemini 장면용 대본) / story render <slug> / story list")
     st.add_argument("action", choices=["new", "next", "list", "plan", "render"]); st.add_argument("arg", nargs="?", default="")
     st.add_argument("--genre", default=""); st.add_argument("--private", action="store_true")
@@ -352,7 +353,7 @@ def main(argv=None):
         p(publish.skip(x.skip) if x.skip else publish.shorts(private=x.private, topic=x.topic))
     elif x.cmd == "motion":
         from . import motion
-        p(motion.learn(x.genre, x.links))
+        p(motion.learn(x.genre, x.links, x.kind))
     elif x.cmd == "story":
         from . import story
         if x.action == "list":
