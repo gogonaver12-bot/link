@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T05:15:26+00:00",
+ "updated": "2026-12-01T05:17:35+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
@@ -2574,6 +2574,123 @@
     "roi": 0.0,
     "age": 1
    }
+  },
+  {
+   "id": "I0026",
+   "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
+   "market": "KR",
+   "platform": "GitHub & AWS",
+   "model": "초기 구축 컨설팅 비용 3,000,000원 + 월 보안 유지보수 구독료 500,000원",
+   "first_step": "FastAPI와 Ollama를 활용해 Claude/OpenAI API 호출 실패 시 로컬 또는 무료 모델로 자동 포백(Fallback)하는 오픈소스 파이썬 라이브러리 초안 작성",
+   "evidence": "상용 LLM 크레딧 고갈 및 키 오류(Rate Limit, Authentication Error)로 인한 서비스 중단 방지 수요가 개발자 커뮤니티(Reddit, GitHub)에서 급증",
+   "scores": {
+    "demand": 85,
+    "low_competition": 70,
+    "low_cost": 90,
+    "speed_to_revenue": 65,
+    "scalability": 80,
+    "low_risk": 85
+   },
+   "score": 78.8,
+   "status": "active",
+   "created": "2026-12-01",
+   "started": "2026-12-01",
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-01",
+     "round": 1,
+     "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
+     "changes": [
+      "타깃을 일반 개발자에서 금융 및 핀테크 규제 산업 보안 담당자로 변경",
+      "초기 개발 비용을 $500에서 $150로 절감하고, 월 서버 비용을 $200에서 $50로 최적화",
+      "단순 사용량 기반 종량제에서 3,000,000원 단건 컨설팅 및 월 500,000원 구독 패키지로 전환하여 객단가 500% 상향"
+     ],
+     "fix_why": "범용 LLM 라우팅 미들웨어 시장의 극심한 가격 경쟁과 낮은 전환율(0.50%) 문제를 해결하기 위해, 규제 준수와 보안이 절대적으로 필요한 금융 및 핀테크 시장으로 좁혀 타깃을 재설정했습니다. 고가의 구축 컨설팅과 구독 모델을 결합해 객단가를 높이고 초기 비용을 대폭 낮춤으로써 90일 내 흑자 전환과 ROI 목표치를 달성했습니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "비용(초기 $500 + 월 $200)이 예상 매출 $594보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 70% · 90일 ROI 중앙값 +150% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-01",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 70% · 90일 ROI 중앙값 +150% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.704,
+     "roi_p10": -1.0,
+     "roi_p50": 1.5,
+     "roi_p90": 6.33,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 9232.0,
+     "rev_p90": 76164.0,
+     "breakeven_p50": 55
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 2250.0,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 30,
+      "visitors_high": 75
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 2308,
+      "conv_rate_pct": 1.0,
+      "visitors_low": 5,
+      "visitors_high": 15
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 2308,
+      "conv_rate_pct": 2,
+      "visitors_low": 10,
+      "visitors_high": 25
+     }
+    ],
+    "risks": [
+     "맞춤형 마스킹 로직 부재로 인한 재구축 비용 발생",
+     "금융 규제 개정에 따른 모델 재학습 및 유지보수 비용 증가",
+     "맞춤형 마스킹 로직 부재로 재구축 비용 발생",
+     "규제 개정에 따른 모델 재학습·추가 비용",
+     "고객 이탈률 상승 및 장기 계약 확보 어려움",
+     "클라우드 사용량 급증 시 비용 폭증"
+    ],
+    "evidence": [
+     "초기 구축 컨설팅 비용 3,000,000원 및 월 보안 유지보수 구독료 500,000원 (환율 약 1,333원/USD 기준 적용)",
+     "Microsoft Azure Compliance AI 연간 약 4,800,000원, Google Cloud Vertex AI Security Guard 월 600,000원 수준",
+     "전문 보안 컨설팅 업체 프로젝트당 5,000,000 ~ 15,000,000원",
+     "GitHub 검색 'LLM security audit' 월 평균 2,300회 검색, 네이버 검색 '금융 LLM 보안 감사' 월 평균 1,600건",
+     "https://azure.microsoft.com/ko-kr/pricing/details/cognitive-services/compliance/",
+     "https://cloud.google.com/vertex‑ai/docs/security‑guard"
+    ],
+    "disagreement": 1.1
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 0
+   }
   }
  ],
  "team": [
@@ -2970,6 +3087,24 @@
  ],
  "runs": [
   {
+   "ts": "2026-12-01T05:16:30+00:00",
+   "agent": "researcher",
+   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 (KR/GitHub & AWS, 초기 구축 컨설팅 비용 3,000,000원 + 월 보안 유지보수 구독료 500,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-01T05:15:15+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM(Ollama/HuggingFace) 기반 API 라우팅 미들웨어 (AI 개발자 및 소규모 스타트업/GitHub & AWS/Cloudflare, 구독 및 사용량 기반 종량제(SaaS))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-01T05:15:08+00:00",
+   "agent": "researcher",
+   "model": null,
+   "task": "GLOBAL 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Product Hunt, AppSumo, Upwork, Lemon Squeezy. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\nS(기업용 AI 도입 기업): 시뮬레이션 탈락 — 흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%); 위험: credit exhaustion leading to free‑alternative switch, enterprise budg"
+  },
+  {
    "ts": "2026-11-30T03:24:41+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
@@ -3022,24 +3157,6 @@
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 기반 자영업자 맞춤형 인스타그램/블로그 마케팅 템플릿 패키지 (동네 식당, 카페, 뷰티숍 등 소상공인/크몽, 디지털 콘텐츠 판매 (PDF 전자책 + 챗GPT 프롬프트 템플릿 세트, 39,000원~49,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-30T03:18:33+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 패키지형 월 구독 솔루션 (초기 구축비 1,500,000원 + 월 구독료 350,000원) (KR/GitHub & On-premise Client Server, 초기 구축 컨설팅 비용 1,500,000원 및 월 유지보수 구독료 350,000원을 적용한 B2B SaaS 패키지 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-30T03:17:40+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 제조 및 물류 중견기업용 온프레미스 LLM API 장애 자동 복구 전용 게이트웨이 구축 대행 컨설팅 및 월 구독 (KR/GitHub & On-premise Client Server, 초기 구축 컨설팅 비용 3,000,000원 + 월 유지보수 구독료 500,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-30T03:17:06+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM 기반 예외 처리 자동화 마이크로SaaS (API 비용 절감 및 안정성을 고민하는 1인 개발자 및 스타트업/웹 서비스 및 패키지 라이브러리, 구독)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   }
  ],
  "errors": [],
@@ -3317,10 +3434,10 @@
  ],
  "commands": [
   {
-   "ts": "2026-12-01T05:15:24+00:00",
-   "cmd": "agent upgrade",
+   "ts": "2026-12-01T05:17:34+00:00",
+   "cmd": "biz scout --market GLOBAL",
    "ok": true,
-   "output": "analyst: 유지\ncontent_creator: v9 업그레이드\ndeveloper: v9 업그레이드\ngithub_scout: v9 업그레이드\nlocalizer: 유지\noffice_assistant: 유지\nresearcher: v9 업그레이드\nsales: 유지\nviral_analyst: 유지"
+   "output": "I0026 78.8점 [active] KR/GitHub & AWS 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅\n   → FastAPI와 Ollama를 활용해 Claude/OpenAI API 호출 실패 시 로컬 또는 무료 모델로 자동 포백(Fallback)하는 오픈소스 파이썬 라이브러리 초안 작성"
   },
   {
    "ts": "2026-11-30T19:14:19+00:00",
@@ -4746,12 +4863,12 @@
   "steps": [
    {
     "name": "사업 발굴",
-    "n": 25,
+    "n": 26,
     "done": true
    },
    {
     "name": "진행 승인",
-    "n": 2,
+    "n": 3,
     "done": true
    },
    {
