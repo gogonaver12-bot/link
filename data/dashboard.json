@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T05:42:36+00:00",
+ "updated": "2026-12-01T05:53:03+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
@@ -2990,122 +2990,132 @@
   {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/doctor/2026-11-29.md",
    "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/doctor/2026-11-30.md",
    "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-28.md",
-   "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261127-0349-상품-I0020.md",
-   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-27.md",
-   "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-26.md",
-   "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-29.md",
-   "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
-   "title": "이번 주 수익 개선 계획",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-24.md",
-   "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261130-0300-상품-I0025.md",
-   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261128-0333-상품-I0023.md",
-   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-28.md",
-   "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-01.md",
+   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 3건 · 종류 2개",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-28.md",
+   "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/20261126-0712-상품-I0019.md",
+   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/20261127-0349-상품-I0020.md",
+   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-27.md",
+   "title": "일일 리포트 2026-11-27",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-30.md",
+   "title": "일일 리포트 2026-11-30",
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
    "title": "매일 업데이트및 영상확인",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-26.md",
+   "title": "일일 리포트 2026-11-26",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-29.md",
+   "title": "일일 리포트 2026-11-29",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
+   "title": "이번 주 수익 개선 계획",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-24.md",
+   "title": "일일 리포트 2026-11-24",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-23.md",
+   "title": "일일 리포트 2026-11-23",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/20261130-0300-상품-I0025.md",
+   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/20261128-0333-상품-I0023.md",
+   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
+   "date": "2026-12-01T05:33+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-28.md",
+   "title": "일일 리포트 2026-11-28",
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/20261123-1243-상품-I0003.md",
    "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
    "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
   },
   {
    "file": "reports/20261123-1109-상품-I0001.md",
    "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:33+00:00"
   }
  ],
  "runs": [
@@ -3457,8 +3467,14 @@
  ],
  "commands": [
   {
-   "ts": "2026-12-01T05:42:35+00:00",
-   "cmd": "story new \"공포 괴담 아파트이야기\" --genre \"호러\"",
+   "ts": "2026-12-01T05:53:01+00:00",
+   "cmd": "story next site-thirteen-chronicler",
+   "ok": true,
+   "output": "⚠️ Flow 자동 모드 불가(Omni 429) — AI Studio 결제 연결이 필요할 수 있어요 → 무료 영상/그림\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep03-00.mp4\n  ⏭️ 말하는 영상 AI 건너뜀: 무료 HF_TOKEN 이 있어야 돌아가요 (없으면 매번 5분 기다렸다 실패) → 움직이는 장면 + 목소리\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep03-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n🎬 제13구역의 기록자 3화 '제13구역의 기록자 - 제3화' — 장면 15개 · 작가 무료 AI(JSON 모드)\n🤖 Flow 자동 모드: 남은 예산 $5.00 → ⭐장면부터 최대 4개 자동 생성 시도\n🖼 장면 15개: 🤖 Flow 자동 0 · 🗣️ 말하는 영상 0 · 직접 올린 Flow 영상 0 · Gemini Veo 0 · 무료 움직임 2 · 사진 13 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep03.mp4 (67.3초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (3편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
+  },
+  {
+   "ts": "2026-12-01T05:32:20+00:00",
+   "cmd": "benchmark",
    "ok": true,
    "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n📚 시리즈 '404호의 밤' (room-404-night) — 인물 3명 · 작가 무료 AI(JSON 모드)\n🧑 민우 참조 사진 완료\n🧑 은지 참조 사진 완료\n🧑 경자 참조 사진 완료\n  ⏳ 무료 이미지 AI 잠깐 대기 37초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏭️ 말하는 영상 AI 건너뜀: 무료 HF_TOKEN 이 있어야 돌아가요 (없으면 매번 5분 기다렸다 실패) → 움직이는 장면 + 목소리\n  ⏳ 무료 이미지 AI 잠깐 대기 8초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 6초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 38초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n🎬 404호의 밤 1화 '404호의 밤 - 1화' — 장면 18개 · 작가 무료 AI(JSON 모드)\n🖼 장면 18개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 2 · 사진 16 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-room-404-night-ep01.mp4 (75.3초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (2편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
   },
@@ -3497,24 +3513,6 @@
    "cmd": "story new \"SCP 재단 한국 지부, 매일 새벽 3시 33분 격리실 CCTV에 존재하지 않는 연구원이 찍힌다. 그 얼굴은 오늘 처음 출근한 신입 연구원과 똑같다\" --genre \"SCP 미스터리 호러\"",
    "ok": true,
    "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n📚 시리즈 '새벽 3시 33분' (scp-site-k-333) — 인물 3명 · 작가 무료 AI(JSON 모드)\n🧑 강도진 참조 사진 완료\n🧑 한소진 참조 사진 완료\n🧑 이박사 참조 사진 완료\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 오류(EchoMimic): The requested GPU duration (200s) is larger than the maximum allowed → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 37초\n🎬 새벽 3시 33분 1화 '새벽 3시 33분' — 장면 24개 · 작가 무료 AI(JSON 모드)\n🗣️ 강도진 대사용 얼굴 사진 완료\n🗣️ 한소진 대사용 얼굴 사진 완료\n🖼 장면 24개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 2 · 사진 22 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-scp-site-k-333-ep01.mp4 (105.1초)\n✅ https://youtube.com/shorts/6DG3Vd8n1vQ"
-  },
-  {
-   "ts": "2026-11-28T14:47:37+00:00",
-   "cmd": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "ok": true,
-   "output": "LINK AI Company는 깃허브에서 오픈소스 마케팅 OS와 실무 퍼널 분석 스킬을 성공적으로 발굴하고 장착했습니다. 이를 바탕으로 스마트스토어, Gumroad, Etsy, BOOTH 등 주요 글로벌 플랫폼별 맞춤형 판매 및 SEO 전략을 수립하고 현지화 산출물을 도출했습니다. 최소 비용과 단계로 목표를 달성하였으며, 즉시 실무에 적용할 수 있는 완성도를 보였습니다. \n다음: \n- workspace/sales/ 하위의 각 플랫폼별 마케팅 산출물 파일 검토 및 실제 스토어 등록 진행 \n- 장착된 퍼널 분석 및 카피라이팅 스킬을 활용한 실전 광고 캠페인 집행 및 데이터 측정 \n보고서: reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md"
-  },
-  {
-   "ts": "2026-11-28T14:30:05+00:00",
-   "cmd": "story plan farm-girl-sword",
-   "ok": true,
-   "output": "📝 농부소녀와 전설의 검 7화 '농부소녀와 전설의 검 7화' 대본 준비 — 장면 8개 · 앱에서 장면마다 Google Flow(또는 Gemini 앱)로 영상을 만들어 올린 뒤 '완성하기' (대사 장면은 인물이 직접 말하게 프롬프트에 대사 포함)"
-  },
-  {
-   "ts": "2026-11-28T14:00:48+00:00",
-   "cmd": "story next farm-girl-sword",
-   "ok": true,
-   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep06-00.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 7초\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 오류(EchoMimic): The requested GPU duration (200s) is larger than the maximum allowed → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep06-01.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep06-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 6초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n🎬 농부소녀와 전설의 검 6화 '제6화: 왕국 기사단장의 방문' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 5 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-farm-girl-sword-ep06.mp4 (30.7초)\n✅ https://youtube.com/shorts/UH_6negjz3E"
   }
  ],
  "pipelines": [
@@ -3585,7 +3583,7 @@
    "id": "youtube_story",
    "name": "유튜브 AI 실사 드라마 (AI 실사 드라마)",
    "ready": false,
-   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 2편부터 자동 업로드 (메인 채널엔 안 올림)"
+   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 3편부터 자동 업로드 (메인 채널엔 안 올림)"
   },
   {
    "id": "blogger",
@@ -3804,8 +3802,13 @@
  ],
  "previews": [
   {
-   "file": "story-room-404-night-ep01.mp4",
-   "title": "404호의 밤 1화 | 404호의 밤 - 1화",
+   "file": "story-site-thirteen-chronicler-ep03.mp4",
+   "title": "제13구역의 기록자 3화 | 제13구역의 기록자 - 제3화",
+   "date": "2026-12-01"
+  },
+  {
+   "file": "story-site-thirteen-chronicler-ep02.mp4",
+   "title": "제13구역의 기록자 2화 | 제13구역의 기록자: 2화",
    "date": "2026-12-01"
   },
   {
@@ -3817,11 +3820,6 @@
    "file": "story-scp-zone-42-mirror-ep01.mp4",
    "title": "제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화",
    "date": "2026-11-29"
-  },
-  {
-   "file": "story-scp-site-k-333-ep01.mp4",
-   "title": "새벽 3시 33분 1화 | 새벽 3시 33분",
-   "date": "2026-11-28"
   }
  ],
  "studio": {
@@ -3959,6 +3957,15 @@
    ],
    "episodes": [
     {
+     "n": 3,
+     "title": "제13구역의 기록자 - 제3화",
+     "summary": "격리실의 전기가 차단되고, 모니터 너머에서 정체불명의 경보음이 울리기 시작한다.",
+     "date": "2026-12-01",
+     "file": "story-site-thirteen-chronicler-ep03",
+     "uploaded": false,
+     "video": ""
+    },
+    {
      "n": 2,
      "title": "제13구역의 기록자: 2화",
      "summary": "실험체 세타가 강서진의 잊고 싶었던 과거의 기억을 꺼내며 격리실을 공포로 물들인다.",
@@ -3978,254 +3985,7 @@
     }
    ],
    "planned": 5,
-   "plan": {
-    "n": 3,
-    "title": "제13구역의 기록자 - 3화",
-    "scenes": [
-     {
-      "i": 0,
-      "speaker": "narrator",
-      "line": "기록, 세 번째 시간.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Extreme close-up shot, slow dolly in, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) blinking slowly, weathered concrete wall behind with damp patches, dim overhead fluorescent lighting with green and orange color grading. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"기록, 세 번째 시간.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/kang.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 1,
-      "speaker": "kang",
-      "line": "전력 시스템이 흔들린다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. slow push in. Medium shot, static camera, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) sitting upright at metal interrogation desk, dark concrete room with moisture stains, cool teal ambient light with harsh rim light. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"전력 시스템이 흔들린다.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/kang.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 2,
-      "speaker": "narrator",
-      "line": "모니터의 불빛이 꺼진다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Close-up shot, fast pan, two-way mirror reflecting nothing, dust particles floating in the dark air, cold flickering fluorescent tube overhead. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"모니터의 불빛이 꺼진다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 3,
-      "speaker": "han",
-      "line": "서진, 당장 나와.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한도진 [han]: age 38; face intense gaze, stern and vigilant expression; hair short buzz cut; outfit dark tactical security uniform with body armor; body muscular build. Medium close-up shot, handheld camera, 한도진 (Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.) speaking into radio communicator, heavy steel security door in the background, dim amber warning light. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 한도진 (Asian male) looks at the other person and says in Korean, clearly with natural lip sync: \"서진, 당장 나와.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한도진(han.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/han-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/han.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 4,
-      "speaker": "narrator",
-      "line": "접속이 차단되었다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow tracking, empty control corridor with flickering emergency lights, exposed overhead pipes, dark metallic texture. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"접속이 차단되었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 5,
-      "speaker": "kang",
-      "line": "도진 팀장, 들립니까?",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. slow push in. Medium close-up shot, static camera, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) leaning toward the metallic glass partition, scratched concrete surface, cold blue tone. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"도진 팀장, 들립니까?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/kang.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 6,
-      "speaker": "narrator",
-      "line": "대답은 메아리뿐이다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Close-up shot, slow zoom, empty stainless steel microphone on the desk, scratched metallic surface, low-key lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"대답은 메아리뿐이다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 7,
-      "speaker": "narrator",
-      "line": "어둠이 밀려온다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Wide shot, static, heavy security door sealed tightly, dark concrete floor reflecting faint red emergency lights, ominous atmosphere. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. Mood matches this narration: \"어둠이 밀려온다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 8,
-      "speaker": "subject",
-      "line": "시작되었어.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 실험체 세타 [subject]: age unknown; face pale translucent skin with subtle unnatural movements; hair long silver-white hair covering the face; outfit standard orange containment jumpsuit; body androgynous human entity, barefoot. Medium shot, slow dolly in, 실험체 세타 (Androgynous human entity, age unknown, pale translucent skin, long silver-white hair covering the face, wearing standard orange containment jumpsuit, barefoot, subtle unnatural movements.) sitting motionless on the floor, orange jumpsuit texture, pale skin under faint red emergency lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 실험체 세타 (Androgynous human entity) looks at the other person and says in Korean, clearly with natural lip sync: \"시작되었어.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 실험체 세타(subject.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/subject-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/subject.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 9,
-      "speaker": "narrator",
-      "line": "격리실 내부의 온도 저하.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Extreme close-up shot, static, frost forming on cold concrete wall, tiny water droplets freezing, moody teal and orange contrast. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"격리실 내부의 온도 저하.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 10,
-      "speaker": "kang",
-      "line": "온도가 내려간다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Close-up shot, handheld camera, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) breathing out visible water vapor, white lab coat collar, dim monochromatic lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"온도가 내려간다.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/kang.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 11,
-      "speaker": "narrator",
-      "line": "비상 전원이 작동한다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Medium shot, fast pan, ceiling security camera rotating slowly, dark concrete ceiling, flickering orange warning light. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. Mood matches this narration: \"비상 전원이 작동한다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 12,
-      "speaker": "han",
-      "line": "보안 프로토콜 발령.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한도진 [han]: age 38; face intense gaze, stern and vigilant expression; hair short buzz cut; outfit dark tactical security uniform with body armor; body muscular build. Medium close-up shot, rapid tracking, 한도진 (Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.) running down narrow concrete corridor, tactical armor straps moving, dark shadows. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 한도진 (Asian male) looks at the other person and says in Korean, clearly with natural lip sync: \"보안 프로토콜 발령.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한도진(han.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/han-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/han.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 13,
-      "speaker": "narrator",
-      "line": "경보음이 귓가를 채운다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Close-up shot, static, heavy steel wall vent vibrating violently, dust falling from bolts, dim industrial lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"경보음이 귓가를 채운다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 14,
-      "speaker": "kang",
-      "line": "이 소리는 뭐지?",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Medium close-up shot, slow dolly in, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) looking up at ceiling speaker, sharp dark eyes reflecting red light, weathered concrete wall. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"이 소리는 뭐지?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/kang.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 15,
-      "speaker": "narrator",
-      "line": "모니터 화면의 노이즈.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Close-up shot, static, computer monitor displaying static white noise, dark interrogation room interior, teal color grade. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"모니터 화면의 노이즈.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 16,
-      "speaker": "subject",
-      "line": "빛이 사라질 거야.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 실험체 세타 [subject]: age unknown; face pale translucent skin with subtle unnatural movements; hair long silver-white hair covering the face; outfit standard orange containment jumpsuit; body androgynous human entity, barefoot. Medium close-up shot, slow zoom, 실험체 세타 (Androgynous human entity, age unknown, pale translucent skin, long silver-white hair covering the face, wearing standard orange containment jumpsuit, barefoot, subtle unnatural movements.) tilting head sideways, long silver-white hair covering eyes, orange jumpsuit fabric. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 실험체 세타 (Androgynous human entity) looks at the other person and says in Korean, clearly with natural lip sync: \"빛이 사라질 거야.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 실험체 세타(subject.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/subject-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/subject.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 17,
-      "speaker": "narrator",
-      "line": "완벽한 정적.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Wide shot, static, pitch black corridor with single red emergency beacon, cold concrete floor, absolute silence. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. Mood matches this narration: \"완벽한 정적.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": false,
-      "clip": false
-     },
-     {
-      "i": 18,
-      "speaker": "kang",
-      "line": "물러서지 않겠다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Medium shot, slow dolly in, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) gripping edge of metal desk firmly, knuckles whitening, calm and resolute expression, low-key lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"물러서지 않겠다.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/kang.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 19,
-      "speaker": "narrator",
-      "line": "문이 열리기 시작한다.",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Close-up shot, slow tracking, heavy steel locking mechanism turning automatically, sparks flying from electric panel, weathered metal texture. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"문이 열리기 시작한다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "",
-      "refs": [],
-      "flow": true,
-      "clip": false
-     },
-     {
-      "i": 20,
-      "speaker": "han",
-      "line": "안 돼, 멈춰!",
-      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한도진 [han]: age 38; face intense gaze, stern and vigilant expression; hair short buzz cut; outfit dark tactical security uniform with body armor; body muscular build. Medium close-up shot, rapid zoom, 한도진 (Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.) shouting toward the open corridor, dark tactical uniform, tense expression. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 한도진 (Asian male) looks at the other person and says in Korean, clearly with natural lip sync: \"안 돼, 멈춰!\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
-      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한도진(han.jpg)",
-      "refs": [
-       "stories/site-thirteen-chronicler/chars/han-talk.jpg",
-       "stories/site-thirteen-chronicler/chars/han.jpg"
-      ],
-      "flow": true,
-      "clip": false
-     }
-    ]
-   },
+   "plan": null,
    "check": {
     "n": 3,
     "date": "2026-12-01",
@@ -4243,13 +4003,26 @@
     "issues": [
      {
       "type": "설정",
-      "scene": 21,
-      "detail": "대본의 마지막 문장이 중간에 잘려 있으며 JSON 형식이 깨져 있습니다."
+      "scene": 2,
+      "detail": "강서진의 외모 설정 중 장갑(gloved finger) 착용 설정이 없습니다."
+     },
+     {
+      "type": "이름",
+      "scene": 4,
+      "detail": "한도진이 강서진을 부를 때 '서진야'가 아니라 설정에 맞는 올바른 호칭을 사용해야 합니다."
+     },
+     {
+      "type": "설정",
+      "scene": 6,
+      "detail": "강서진의 의상 설정은 'crisp white lab coat over a grey button-up shirt'이며, 셔츠 깃(collar)에 대한 세부 설정이 과도하게 추가되었습니다."
      }
     ]
    },
-   "threads": [],
-   "ledger_eps": 0
+   "threads": [
+    "세타의 정체와 폭주 목적",
+    "제13구역 시스템을 장악한 주체"
+   ],
+   "ledger_eps": 1
   },
   {
    "slug": "scp-zone-42-mirror",

@@ -15,8 +15,18 @@
   "issues": [
     {
       "type": "설정",
-      "scene": 21,
-      "detail": "대본의 마지막 문장이 중간에 잘려 있으며 JSON 형식이 깨져 있습니다."
+      "scene": 2,
+      "detail": "강서진의 외모 설정 중 장갑(gloved finger) 착용 설정이 없습니다."
+    },
+    {
+      "type": "이름",
+      "scene": 4,
+      "detail": "한도진이 강서진을 부를 때 '서진야'가 아니라 설정에 맞는 올바른 호칭을 사용해야 합니다."
+    },
+    {
+      "type": "설정",
+      "scene": 6,
+      "detail": "강서진의 의상 설정은 'crisp white lab coat over a grey button-up shirt'이며, 셔츠 깃(collar)에 대한 세부 설정이 과도하게 추가되었습니다."
     }
   ]
 }

@@ -1,10 +1,5 @@
 [
   {
-    "file": "story-scp-site-k-333-ep01.mp4",
-    "title": "새벽 3시 33분 1화 | 새벽 3시 33분",
-    "date": "2026-11-28"
-  },
-  {
     "file": "story-scp-zone-42-mirror-ep01.mp4",
     "title": "제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화",
     "date": "2026-11-29"
@@ -17,6 +12,11 @@
   {
     "file": "story-room-404-night-ep01.mp4",
     "title": "404호의 밤 1화 | 404호의 밤 - 1화",
+    "date": "2026-12-01"
+  },
+  {
+    "file": "story-site-thirteen-chronicler-ep03.mp4",
+    "title": "제13구역의 기록자 3화 | 제13구역의 기록자 - 제3화",
     "date": "2026-12-01"
   }
 ]
