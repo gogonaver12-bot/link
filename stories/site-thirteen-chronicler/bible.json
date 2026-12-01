@@ -11,21 +11,45 @@
       "name": "강서진",
       "role": "수석 연구원",
       "voice": "female",
-      "look": "Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression."
+      "look": "Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.",
+      "fixed": {
+        "age": "32 years old",
+        "face": "sharp dark eyes with calm and analytical expression",
+        "hair": "neat black hair tied in a low bun",
+        "outfit": "crisp white lab coat over a grey button-up shirt",
+        "props": "none",
+        "body": "slim build"
+      }
     },
     {
       "id": "han",
       "name": "한도진",
       "role": "보안 팀장",
       "voice": "male",
-      "look": "Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression."
+      "look": "Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.",
+      "fixed": {
+        "age": "38",
+        "face": "intense gaze, stern and vigilant expression",
+        "hair": "short buzz cut",
+        "outfit": "dark tactical security uniform with body armor",
+        "props": "none",
+        "body": "muscular build"
+      }
     },
     {
       "id": "subject",
       "name": "실험체 세타",
       "role": "변칙 존재",
       "voice": "male",
-      "look": "Androgynous human entity, age unknown, pale translucent skin, long silver-white hair covering the face, wearing standard orange containment jumpsuit, barefoot, subtle unnatural movements."
+      "look": "Androgynous human entity, age unknown, pale translucent skin, long silver-white hair covering the face, wearing standard orange containment jumpsuit, barefoot, subtle unnatural movements.",
+      "fixed": {
+        "age": "unknown",
+        "face": "pale translucent skin with subtle unnatural movements",
+        "hair": "long silver-white hair covering the face",
+        "outfit": "standard orange containment jumpsuit",
+        "props": "none",
+        "body": "androgynous human entity, barefoot"
+      }
     }
   ],
   "episodes": [

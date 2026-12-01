@@ -1,0 +1,348 @@
+{
+  "n": 3,
+  "ep": {
+    "title": "제13구역의 기록자 - 3화",
+    "summary": "격리실의 전기가 차단되고 알 수 없는 경보음이 울리며 강서진은 암흑 속에 갇힌다.",
+    "scenes": [
+      {
+        "speaker": "narrator",
+        "line": "기록, 세 번째 시간.",
+        "shot": "Extreme close-up shot, slow dolly in, [kang] blinking slowly, weathered concrete wall behind with damp patches, dim overhead fluorescent lighting with green and orange color grading."
+      },
+      {
+        "speaker": "kang",
+        "line": "전력 시스템이 흔들린다.",
+        "shot": "Medium shot, static camera, [kang] sitting upright at metal interrogation desk, dark concrete room with moisture stains, cool teal ambient light with harsh rim light."
+      },
+      {
+        "speaker": "narrator",
+        "line": "모니터의 불빛이 꺼진다.",
+        "shot": "Close-up shot, fast pan, two-way mirror reflecting nothing, dust particles floating in the dark air, cold flickering fluorescent tube overhead."
+      },
+      {
+        "speaker": "han",
+        "line": "서진, 당장 나와.",
+        "shot": "Medium close-up shot, handheld camera, [han] speaking into radio communicator, heavy steel security door in the background, dim amber warning light."
+      },
+      {
+        "speaker": "narrator",
+        "line": "접속이 차단되었다.",
+        "shot": "Wide establishing shot, slow tracking, empty control corridor with flickering emergency lights, exposed overhead pipes, dark metallic texture."
+      },
+      {
+        "speaker": "kang",
+        "line": "도진 팀장, 들립니까?",
+        "shot": "Medium close-up shot, static camera, [kang] leaning toward the metallic glass partition, scratched concrete surface, cold blue tone."
+      },
+      {
+        "speaker": "narrator",
+        "line": "대답은 메아리뿐이다.",
+        "shot": "Close-up shot, slow zoom, empty stainless steel microphone on the desk, scratched metallic surface, low-key lighting."
+      },
+      {
+        "speaker": "narrator",
+        "line": "어둠이 밀려온다.",
+        "shot": "Wide shot, static, heavy security door sealed tightly, dark concrete floor reflecting faint red emergency lights, ominous atmosphere."
+      },
+      {
+        "speaker": "subject",
+        "line": "시작되었어.",
+        "shot": "Medium shot, slow dolly in, [subject] sitting motionless on the floor, orange jumpsuit texture, pale skin under faint red emergency lighting."
+      },
+      {
+        "speaker": "narrator",
+        "line": "격리실 내부의 온도 저하.",
+        "shot": "Extreme close-up shot, static, frost forming on cold concrete wall, tiny water droplets freezing, moody teal and orange contrast."
+      },
+      {
+        "speaker": "kang",
+        "line": "온도가 내려간다.",
+        "shot": "Close-up shot, handheld camera, [kang] breathing out visible water vapor, white lab coat collar, dim monochromatic lighting."
+      },
+      {
+        "speaker": "narrator",
+        "line": "비상 전원이 작동한다.",
+        "shot": "Medium shot, fast pan, ceiling security camera rotating slowly, dark concrete ceiling, flickering orange warning light."
+      },
+      {
+        "speaker": "han",
+        "line": "보안 프로토콜 발령.",
+        "shot": "Medium close-up shot, rapid tracking, [han] running down narrow concrete corridor, tactical armor straps moving, dark shadows."
+      },
+      {
+        "speaker": "narrator",
+        "line": "경보음이 귓가를 채운다.",
+        "shot": "Close-up shot, static, heavy steel wall vent vibrating violently, dust falling from bolts, dim industrial lighting."
+      },
+      {
+        "speaker": "kang",
+        "line": "이 소리는 뭐지?",
+        "shot": "Medium close-up shot, slow dolly in, [kang] looking up at ceiling speaker, sharp dark eyes reflecting red light, weathered concrete wall."
+      },
+      {
+        "speaker": "narrator",
+        "line": "모니터 화면의 노이즈.",
+        "shot": "Close-up shot, static, computer monitor displaying static white noise, dark interrogation room interior, teal color grade."
+      },
+      {
+        "speaker": "subject",
+        "line": "빛이 사라질 거야.",
+        "shot": "Medium close-up shot, slow zoom, [subject] tilting head sideways, long silver-white hair covering eyes, orange jumpsuit fabric."
+      },
+      {
+        "speaker": "narrator",
+        "line": "완벽한 정적.",
+        "shot": "Wide shot, static, pitch black corridor with single red emergency beacon, cold concrete floor, absolute silence."
+      },
+      {
+        "speaker": "kang",
+        "line": "물러서지 않겠다.",
+        "shot": "Medium shot, slow dolly in, [kang] gripping edge of metal desk firmly, knuckles whitening, calm and resolute expression, low-key lighting."
+      },
+      {
+        "speaker": "narrator",
+        "line": "문이 열리기 시작한다.",
+        "shot": "Close-up shot, slow tracking, heavy steel locking mechanism turning automatically, sparks flying from electric panel, weathered metal texture."
+      },
+      {
+        "speaker": "han",
+        "line": "안 돼, 멈춰!",
+        "shot": "Medium close-up shot, rapid zoom, [han] shouting toward the open corridor, dark tactical uniform, tense expression."
+      }
+    ],
+    "cta": "다음 화에서 진실이 밝혀집니다. 구독하고 이어보기.",
+    "description": "전기가 차단된 제13구역 지하 격리실. 어둠 속에서 실험체 세타의 진짜 목적이 드러나기 시작한다.",
+    "tags": [
+      "SCP",
+      "SF드라마",
+      "미스터리",
+      "스릴러",
+      "숏폼드라마"
+    ]
+  },
+  "writer": "무료 AI(JSON 모드)",
+  "created": "2026-12-01",
+  "scenes": [
+    {
+      "i": 0,
+      "speaker": "narrator",
+      "line": "기록, 세 번째 시간.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Extreme close-up shot, slow dolly in, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) blinking slowly, weathered concrete wall behind with damp patches, dim overhead fluorescent lighting with green and orange color grading. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"기록, 세 번째 시간.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/kang.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 1,
+      "speaker": "kang",
+      "line": "전력 시스템이 흔들린다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. slow push in. Medium shot, static camera, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) sitting upright at metal interrogation desk, dark concrete room with moisture stains, cool teal ambient light with harsh rim light. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"전력 시스템이 흔들린다.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/kang.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 2,
+      "speaker": "narrator",
+      "line": "모니터의 불빛이 꺼진다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Close-up shot, fast pan, two-way mirror reflecting nothing, dust particles floating in the dark air, cold flickering fluorescent tube overhead. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"모니터의 불빛이 꺼진다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 3,
+      "speaker": "han",
+      "line": "서진, 당장 나와.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한도진 [han]: age 38; face intense gaze, stern and vigilant expression; hair short buzz cut; outfit dark tactical security uniform with body armor; body muscular build. Medium close-up shot, handheld camera, 한도진 (Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.) speaking into radio communicator, heavy steel security door in the background, dim amber warning light. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 한도진 (Asian male) looks at the other person and says in Korean, clearly with natural lip sync: \"서진, 당장 나와.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한도진(han.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/han-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/han.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 4,
+      "speaker": "narrator",
+      "line": "접속이 차단되었다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Wide establishing shot, slow tracking, empty control corridor with flickering emergency lights, exposed overhead pipes, dark metallic texture. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on DJI Inspire 3, 24mm lens, photorealistic, high dynamic range, natural film grain. Natural breathing and blinking. Mood matches this narration: \"접속이 차단되었다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 5,
+      "speaker": "kang",
+      "line": "도진 팀장, 들립니까?",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. slow push in. Medium close-up shot, static camera, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) leaning toward the metallic glass partition, scratched concrete surface, cold blue tone. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"도진 팀장, 들립니까?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/kang.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 6,
+      "speaker": "narrator",
+      "line": "대답은 메아리뿐이다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Close-up shot, slow zoom, empty stainless steel microphone on the desk, scratched metallic surface, low-key lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"대답은 메아리뿐이다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 7,
+      "speaker": "narrator",
+      "line": "어둠이 밀려온다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Wide shot, static, heavy security door sealed tightly, dark concrete floor reflecting faint red emergency lights, ominous atmosphere. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. Mood matches this narration: \"어둠이 밀려온다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 8,
+      "speaker": "subject",
+      "line": "시작되었어.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 실험체 세타 [subject]: age unknown; face pale translucent skin with subtle unnatural movements; hair long silver-white hair covering the face; outfit standard orange containment jumpsuit; body androgynous human entity, barefoot. Medium shot, slow dolly in, 실험체 세타 (Androgynous human entity, age unknown, pale translucent skin, long silver-white hair covering the face, wearing standard orange containment jumpsuit, barefoot, subtle unnatural movements.) sitting motionless on the floor, orange jumpsuit texture, pale skin under faint red emergency lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 실험체 세타 (Androgynous human entity) looks at the other person and says in Korean, clearly with natural lip sync: \"시작되었어.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 실험체 세타(subject.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/subject-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/subject.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 9,
+      "speaker": "narrator",
+      "line": "격리실 내부의 온도 저하.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Extreme close-up shot, static, frost forming on cold concrete wall, tiny water droplets freezing, moody teal and orange contrast. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"격리실 내부의 온도 저하.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 10,
+      "speaker": "kang",
+      "line": "온도가 내려간다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Close-up shot, handheld camera, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) breathing out visible water vapor, white lab coat collar, dim monochromatic lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"온도가 내려간다.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/kang.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 11,
+      "speaker": "narrator",
+      "line": "비상 전원이 작동한다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Medium shot, fast pan, ceiling security camera rotating slowly, dark concrete ceiling, flickering orange warning light. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. Mood matches this narration: \"비상 전원이 작동한다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 12,
+      "speaker": "han",
+      "line": "보안 프로토콜 발령.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한도진 [han]: age 38; face intense gaze, stern and vigilant expression; hair short buzz cut; outfit dark tactical security uniform with body armor; body muscular build. Medium close-up shot, rapid tracking, 한도진 (Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.) running down narrow concrete corridor, tactical armor straps moving, dark shadows. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. 한도진 (Asian male) looks at the other person and says in Korean, clearly with natural lip sync: \"보안 프로토콜 발령.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한도진(han.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/han-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/han.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 13,
+      "speaker": "narrator",
+      "line": "경보음이 귓가를 채운다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Close-up shot, static, heavy steel wall vent vibrating violently, dust falling from bolts, dim industrial lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"경보음이 귓가를 채운다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 14,
+      "speaker": "kang",
+      "line": "이 소리는 뭐지?",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Medium close-up shot, slow dolly in, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) looking up at ceiling speaker, sharp dark eyes reflecting red light, weathered concrete wall. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"이 소리는 뭐지?\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/kang.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 15,
+      "speaker": "narrator",
+      "line": "모니터 화면의 노이즈.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Close-up shot, static, computer monitor displaying static white noise, dark interrogation room interior, teal color grade. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. Mood matches this narration: \"모니터 화면의 노이즈.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 16,
+      "speaker": "subject",
+      "line": "빛이 사라질 거야.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 실험체 세타 [subject]: age unknown; face pale translucent skin with subtle unnatural movements; hair long silver-white hair covering the face; outfit standard orange containment jumpsuit; body androgynous human entity, barefoot. Medium close-up shot, slow zoom, 실험체 세타 (Androgynous human entity, age unknown, pale translucent skin, long silver-white hair covering the face, wearing standard orange containment jumpsuit, barefoot, subtle unnatural movements.) tilting head sideways, long silver-white hair covering eyes, orange jumpsuit fabric. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 실험체 세타 (Androgynous human entity) looks at the other person and says in Korean, clearly with natural lip sync: \"빛이 사라질 거야.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 실험체 세타(subject.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/subject-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/subject.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 17,
+      "speaker": "narrator",
+      "line": "완벽한 정적.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. slow push in. Wide shot, static, pitch black corridor with single red emergency beacon, cold concrete floor, absolute silence. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain. Natural breathing and blinking. Mood matches this narration: \"완벽한 정적.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": false
+    },
+    {
+      "i": 18,
+      "speaker": "kang",
+      "line": "물러서지 않겠다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 강서진 [kang]: age 32 years old; face sharp dark eyes with calm and analytical expression; hair neat black hair tied in a low bun; outfit crisp white lab coat over a grey button-up shirt; body slim build. Medium shot, slow dolly in, 강서진 (Asian female, age 32, sharp dark eyes, neat black hair tied in a low bun, slim build, wearing a crisp white lab coat over a grey button-up shirt, calm and analytical expression.) gripping edge of metal desk firmly, knuckles whitening, calm and resolute expression, low-key lighting. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 강서진 (Asian female) looks at the other person and says in Korean, clearly with natural lip sync: \"물러서지 않겠다.\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 강서진(kang.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/kang-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/kang.jpg"
+      ],
+      "flow": true
+    },
+    {
+      "i": 19,
+      "speaker": "narrator",
+      "line": "문이 열리기 시작한다.",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. Close-up shot, slow tracking, heavy steel locking mechanism turning automatically, sparks flying from electric panel, weathered metal texture. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on RED V-Raptor, 24mm wide-angle lens, high shutter speed, natural motion blur, cinematic contrast. Natural breathing and blinking. Mood matches this narration: \"문이 열리기 시작한다.\". No speech, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "",
+      "refs": [],
+      "flow": true
+    },
+    {
+      "i": 20,
+      "speaker": "han",
+      "line": "안 돼, 멈춰!",
+      "prompt": "Vertical 9:16 live-action K-drama shot, 8 seconds, one clear action. CHARACTER LOCK (identical in every scene, never change face, hair, outfit, props or body): 한도진 [han]: age 38; face intense gaze, stern and vigilant expression; hair short buzz cut; outfit dark tactical security uniform with body armor; body muscular build. Medium close-up shot, rapid zoom, 한도진 (Asian male, age 38, intense gaze, short buzz cut, muscular build, wearing a dark tactical security uniform with body armor, stern and vigilant expression.) shouting toward the open corridor, dark tactical uniform, tense expression. Setting: Modern underground concrete interrogation room, cold fluorescent flickering lights, metallic two-way mirror, heavy steel security doors, claustrophobic and tense atmosphere. Shot on ARRI Alexa 65, 85mm prime lens, f/1.4 shallow depth of field, hyper-realistic skin texture, natural 35mm film grain. Natural breathing and blinking. 한도진 (Asian male) looks at the other person and says in Korean, clearly with natural lip sync: \"안 돼, 멈춰!\" — then pauses. Only this one line of speech, natural room tone, no music. Keep every person exactly like the attached reference photos. No subtitles, no on-screen text.",
+      "ingredients": "🧩 Flow 재료(Ingredients)에 이 캐릭터 이미지를 넣으세요: 한도진(han.jpg)",
+      "refs": [
+        "stories/site-thirteen-chronicler/chars/han-talk.jpg",
+        "stories/site-thirteen-chronicler/chars/han.jpg"
+      ],
+      "flow": true
+    }
+  ]
+}

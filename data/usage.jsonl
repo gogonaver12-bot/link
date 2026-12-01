@@ -835,3 +835,9 @@
 {"ts": "2026-12-01T05:26:03+00:00", "agent": "prompt_engineer", "model": "groq:openai/gpt-oss-120b", "in": 432, "out": 391, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-01T05:26:12+00:00", "agent": "prompt_engineer", "model": "gemini:gemini-flash-lite-latest", "in": 319, "out": 116, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-01T05:26:18+00:00", "agent": "doctor", "model": "gemini:gemini-flash-lite-latest", "in": 2241, "out": 915, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-01T05:34:01+00:00", "agent": "story_lock", "model": "gemini:gemini-flash-lite-latest", "in": 212, "out": 66, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-01T05:34:01+00:00", "agent": "story_lock", "model": "gemini:gemini-flash-lite-latest", "in": 202, "out": 55, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-01T05:34:02+00:00", "agent": "story_lock", "model": "gemini:gemini-flash-lite-latest", "in": 204, "out": 75, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-01T05:34:07+00:00", "agent": "story_writer_json", "model": "gemini:gemini-flash-lite-latest", "in": 2408, "out": 1505, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-01T05:34:09+00:00", "agent": "story_check", "model": "gemini:gemini-flash-lite-latest", "in": 1758, "out": 1124, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-01T05:34:10+00:00", "agent": "story_check", "model": "gemini:gemini-flash-lite-latest", "in": 1758, "out": 14, "cache_read": 0, "usd": 0.0}
