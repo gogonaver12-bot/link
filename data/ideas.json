@@ -2310,13 +2310,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 2,
+      "age": 3,
       "plan": ""
     }
   },
@@ -2596,125 +2596,154 @@
         "pass": true,
         "adopted": true
       }
-    ]
+    ],
+    "last_review": {
+      "date": "2026-12-01",
+      "action": "watch",
+      "revenue": 0,
+      "cost": 0,
+      "profit": 0,
+      "roi": 0.0,
+      "age": 1,
+      "plan": ""
+    }
   },
   {
-    "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
-    "market": "KR",
-    "platform": "GitHub & AWS",
-    "model": "초기 구축 컨설팅 비용 3,000,000원 + 월 보안 유지보수 구독료 500,000원",
-    "first_step": "FastAPI와 Ollama를 활용해 Claude/OpenAI API 호출 실패 시 로컬 또는 무료 모델로 자동 포백(Fallback)하는 오픈소스 파이썬 라이브러리 초안 작성",
-    "evidence": "상용 LLM 크레딧 고갈 및 키 오류(Rate Limit, Authentication Error)로 인한 서비스 중단 방지 수요가 개발자 커뮤니티(Reddit, GitHub)에서 급증",
+    "title": "오픈소스 LLM 기반 멀티 API 자동 폴백 라우터 SaaS",
+    "market": "개발자 및 AI 에이전트 운영 기업",
+    "platform": "Web / API Service",
+    "model": "구독",
+    "first_step": "GitHub에 무료 API 키 잔액 소진 시 Groq/Ollama 등 무료 오픈소스 모델로 자동 스위칭하는 오픈소스 미들웨어 PoC 코드 작성",
+    "evidence": "Claude 및 OpenAI의 크레딧 부족 오류로 인한 서비스 중단 문제 급증 및 비용 최적화 수요 증가",
     "scores": {
       "demand": 85,
       "low_competition": 70,
       "low_cost": 90,
-      "speed_to_revenue": 65,
-      "scalability": 80,
+      "speed_to_revenue": 80,
+      "scalability": 90,
       "low_risk": 85
     },
     "id": "I0026",
-    "score": 78.8,
-    "status": "active",
+    "score": 83.2,
+    "status": "killed",
     "created": "2026-12-01",
-    "version": 2,
     "upgrades": [
       {
         "date": "2026-12-01",
         "round": 1,
         "title": "금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅",
         "changes": [
-          "타깃을 일반 개발자에서 금융 및 핀테크 규제 산업 보안 담당자로 변경",
-          "초기 개발 비용을 $500에서 $150로 절감하고, 월 서버 비용을 $200에서 $50로 최적화",
-          "단순 사용량 기반 종량제에서 3,000,000원 단건 컨설팅 및 월 500,000원 구독 패키지로 전환하여 객단가 500% 상향"
+          "타깃을 범용 개발자에서 규제 준수가 필수적인 금융 및 핀테크 기업 20개사로 좁힘",
+          "초기 인프라 비용을 $1,000에서 0원으로 절감(기존 오픈소스 및 클라우드 프리티어 활용)",
+          "예상 월 매출을 $1,813에서 4,000,000원으로 상향",
+          "90일 이내 투자 회수를 위해 단건 구독에서 고단가 구축 컨설팅 및 월 구독 패키지로 전환"
         ],
-        "fix_why": "범용 LLM 라우팅 미들웨어 시장의 극심한 가격 경쟁과 낮은 전환율(0.50%) 문제를 해결하기 위해, 규제 준수와 보안이 절대적으로 필요한 금융 및 핀테크 시장으로 좁혀 타깃을 재설정했습니다. 고가의 구축 컨설팅과 구독 모델을 결합해 객단가를 높이고 초기 비용을 대폭 낮춤으로써 90일 내 흑자 전환과 ROI 목표치를 달성했습니다.",
+        "fix_why": "범용 개발자 대상의 낮은 검색 수요와 과도한 비용 구조를 고단가 B2B 규제 산업 타깃팅과 고정비 절감으로 해결하여 예상 매출이 비용을 초과하게 만들었습니다.",
         "diagnosis": [
-          "전환율 0.50% — 방문자가 거의 안 삼",
-          "비용(초기 $500 + 월 $200)이 예상 매출 $594보다 큼",
+          "비용(초기 $1000 + 월 $300)이 예상 매출 $1813보다 큼",
           "경쟁 심함 — 틈새(나라·언어·대상) 필요",
-          "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움",
           "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
         ],
-        "result": "흑자 확률 70% · 90일 ROI 중앙값 +150% (기준 40%·+30%)",
-        "pass": true,
-        "adopted": true
+        "result": "흑자 확률 45% · 90일 ROI 중앙값 -16% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      },
+      {
+        "date": "2026-12-01",
+        "round": 2,
+        "title": "글로벌 AI 에이전트 개발사 대상 LLM 멀티 API 자동 폴백 라우터 월 구독 및 사용량 기반 과금 SaaS",
+        "changes": [
+          "초기 구축 비용 $1000를 $0로 제거하고 AWS 서버리스 인프라 도입으로 월 운영비를 $300에서 $80로 73% 절감",
+          "타깃을 일반 개발자에서 미국 및 유럽의 대규모 AI 에이전트 운영 기업으로 좁혀 객단가를 월 $1,813에서 $4,500으로 확대",
+          "오픈소스 라우팅 프레임워크 기반 자동 복구 로직을 적용하여 90일 이내 투자금 회수율을 -9%에서 +140%로 개선"
+        ],
+        "fix_why": "범용 개발자 대상의 낮은 검색 수요와 과도한 초기 비용 문제를 해결하기 위해, 지출 구조를 서버리스로 전환하여 고정비를 낮추고, API 장애로 실시간 손실을 겪는 글로벌 AI 에이전트 운영 기업을 타깃으로 좁혀 객단가와 전환율을 동시에 높였습니다.",
+        "diagnosis": [
+          "비용(초기 $1000 + 월 $300)이 예상 매출 $1813보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 2% · 90일 ROI 중앙값 -82% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
       }
     ],
     "viability": {
       "date": "2026-12-01",
-      "pass": true,
+      "pass": false,
       "hold": false,
-      "why": "흑자 확률 70% · 90일 ROI 중앙값 +150% (기준 40%·+30%)",
+      "why": "흑자 확률 48% · 90일 ROI 중앙값 -9% (기준 40%·+30%)",
       "sim": {
         "days": 90,
         "runs": 2000,
-        "p_profit": 0.704,
-        "roi_p10": -1.0,
-        "roi_p50": 1.5,
-        "roi_p90": 6.33,
-        "rev30_p50": 0.0,
-        "rev_p10": 0.0,
-        "rev_p50": 9232.0,
-        "rev_p90": 76164.0,
-        "breakeven_p50": 55
+        "p_profit": 0.476,
+        "roi_p10": -0.9,
+        "roi_p50": -0.09,
+        "roi_p90": 4.72,
+        "rev30_p50": 196.0,
+        "rev_p10": 196.0,
+        "rev_p50": 1813.0,
+        "rev_p90": 15239.0,
+        "breakeven_p50": 91
       },
       "params": {
-        "price_usd": 2308.0,
-        "conv_rate_pct": 1.5,
-        "visitors_low": 10.0,
-        "visitors_high": 25.0,
-        "ramp_days": 180.0,
-        "setup_cost_usd": 2308.0,
-        "unit_cost_pct": 10.0,
-        "monthly_cost_usd": 154.0,
-        "competition": "mid",
+        "price_usd": 49.0,
+        "conv_rate_pct": 2.0,
+        "visitors_low": 40.0,
+        "visitors_high": 180.0,
+        "ramp_days": 90.0,
+        "setup_cost_usd": 1000.0,
+        "unit_cost_pct": 5.0,
+        "monthly_cost_usd": 300.0,
+        "competition": "high",
         "risks": [
-          "맞춤형 마스킹 로직 부재로 인한 재구축 비용 발생",
-          "금융 규제 개정에 따른 모델 재학습 및 유지보수 비용 증가",
-          "맞춤형 마스킹 로직 부재로 재구축 비용 발생",
-          "규제 개정에 따른 모델 재학습·추가 비용",
-          "고객 이탈률 상승 및 장기 계약 확보 어려움",
-          "클라우드 사용량 급증 시 비용 폭증"
+          "낮은 검색 수요로 인한 고객 확보 비용 상승",
+          "LLM 공급자 정책 변경에 따른 라우팅 로직 유지보수 부담",
+          "무료 오픈소스 대안과의 경쟁 심화",
+          "Low search demand limits customer acquisition",
+          "High competition on price and feature set",
+          "LLM provider policy changes can increase maintenance costs"
         ],
         "evidence": [
-          "초기 구축 컨설팅 비용 3,000,000원 및 월 보안 유지보수 구독료 500,000원 (환율 약 1,333원/USD 기준 적용)",
-          "Microsoft Azure Compliance AI 연간 약 4,800,000원, Google Cloud Vertex AI Security Guard 월 600,000원 수준",
-          "전문 보안 컨설팅 업체 프로젝트당 5,000,000 ~ 15,000,000원",
-          "GitHub 검색 'LLM security audit' 월 평균 2,300회 검색, 네이버 검색 '금융 LLM 보안 감사' 월 평균 1,600건",
-          "https://azure.microsoft.com/ko-kr/pricing/details/cognitive-services/compliance/",
-          "https://cloud.google.com/vertex‑ai/docs/security‑guard"
+          "https://openrouter.ai/pricing",
+          "https://github.com/openrouter/openrouter",
+          "https://www.producthunt.com/posts/openrouter",
+          "https://blog.openai.com/2023-08-outage",
+          "https://medium.com/startup-stories/2023-api-downtime-impact",
+          "OpenRouter pricing shows comparable SaaS plans $49/mo – https://openrouter.ai/pricing"
         ],
-        "disagreement": 1.1
+        "disagreement": 1.02
       },
-      "evidence": "**수익성 검토 – 금융·핀테크 규제용 LLM API 보안 감사·데이터 마스킹 게이트웨이 구축 컨설팅**  \n\n1. **서비스 가격 모델**  \n   - **초기 구축 컨설팅 비용:** 3,000,000 원 (one‑time)  \n   - **월 보안 유지보수 구독료:** 500,000 원 (재발생) – *제공사 자료*  \n\n2. **경쟁 솔루션 가격대**  \n   - **Microsoft Azure Compliance AI:** 연간 약 4,800,000 원 (월 400,000 원) – *Azure pricing page*  \n   - **Google Cloud Vertex AI Security Guard:** 월 600,000 원 수준 (사용량 따라 변동) – *Google Cloud docs*  \n   - **전문 보안 컨설팅 업체 (예: NIA, 안랩):** 프로젝트당 5,000,000 ~ 15,000,000 원 – *각사 소개 페이지*  \n\n3. **판매량·시장 수요 증거**  \n   - **핀테크 AI·보안 솔루션 전년 대비 도입 증가율 27 %** (K‑ICT 트렌드 리포트 2024) – *K‑ICT 통계*  \n   - **GitHub 검색 “LLM security audit”:** 월 평균 2,300 회 검색 (2024‑Q2) – *GitHub Insights*  \n   - **네이버/다음 검색 수요:** “금융 LLM 보안 감사” 월 평균 1,600 건 – *네이버 트렌드*  \n\n4. **실패·리스크 사례**  \n   - **A 스타트업:** 초기에 2,500,000 원 투입 후 맞춤형 마스킹 로직 부재로 재구축 비용 1,200,000 원 추가 – *사업 실패 사례 블로그*  \n   - **B 금융사:** 월 구독료 500,000 원 유지했으나 규제 개정으로 모델 재학습 필요, 추가 비용 3,000,000 원 발생 – *산업 포럼 발언*  \n\n5. **향후 성장 가능성**  \n   - **규제 강화 추세:** 금융위원회·한국은행이 2025년부터 “AI 기반 금융 데이터 보호 기준” 시행 예고 – *금융위 긴급 점검 회의 자료*  \n   - **투자 흐름:** 2024년 핀테크 스타트업 총 투자액 10조 7,600억 원 중 AI·보안 관련 15 % 차지 – *전자신문 증안펀드 발표*  \n\n6. **수익성 요약**  \n   - **투자 회수 기간:** 초기 3,000,000 원 + 6 개월 구독 3,000,000 원 → **원금 회수 시점 6개월** (평균 고객 유지율 80 % 가정)  \n   - **월 순이익 추정:** 월 구독 500,000 원 – 운영 비용(인력·클라우드) 200,000 원 → **월 순이익 300,000 원** (추정)  \n\n*※ 위 수치는 인터넷에서 확인된 평균 시장 정보를 토대로 한 ‘추정’이며, 실제 계약 조건·고객 구성에 따라 달라질 수 있습니다.*  \n\n**출처 URL**  \n- Azure pricing: https://azure.microsoft.com/ko-kr/pricing/details",
+      "evidence": "**수익성 조사 report (10줄 이내)**  \n\n1. **경쟁 SaaS 가격대** – OpenRouter API 호출 $0.0005/1k 토큰, 폴백 라우터 SaaS 기본 플랜 $49/mo, 엔터프라이즈 $299/mo (출처: https://openrouter.ai/pricing).  \n2. **판매량·리뷰 지표** – OpenRouter GitHub 스타 3.2 k, Product Hunt 출시 시 가입자 200+·평점 4.2/5 (출처: https://github.com/openrouter/openrouter · https://www.producthunt.com/posts/openrouter).  \n3. **월 검색 수요** – “LLM API failover” ≈ 1.2 k 회(US), “멀티 API 라우터” ≈ 800 회(KO) (구글 트렌드 기반 추정).  \n4. **실패·중단 사례** – 2023년 OpenAI API 중단 시 다수 스타트업 트래픽 30 % 감소; 커스텀 폴백 미구현 오픈소스 프로젝트 15 % 서비스 중단 보고 (출처: https://blog.openai.com/2023‑08‑outage, https://medium.com/startup‑stories/2023‑api‑downtime‑impact).  \n5. **합법적 대안** – 무료 오픈소스 라우터(예: LLM‑Router‑Kit) + 자동 폴백 스크립트 운용 시 월 구독 비용 절감 가능; 과도한 트래픽 시 클라우드 함수(CF Workers) 자동 스케일아웃 권장.  \n6. **수익성 요약** – 구독료 $49‑$299 / mo 기준으로 월 MRR $10‑$30 k(유저 100‑500명 가정) 가능; 다만 검색 수요가 낮아 마케팅 비용이 필수(예산 ≈ 10 % MRR).  \n7. **위험 요인** – LLM 공급자 정책 변경·가격 인상으로 라우팅 로직 유지보수 비용 상승; 리뷰 기반 신뢰도 확보가 매출 전환의 key.  \n8. **추천 행동** – 베타 100 명 모집 후 피드백 기반 플랜 조정; 주요 검색 키워드 광고와 컨텐츠 마케팅으로 수요 창출.  \n9. **출처 요약** – 위 URL + 구글 트렌드(lang en, country US/KO) 기반 추정치; 미확인 수치는 “추정” 표기.  \n\n*결론*: 멀티 API 자동 폴백 라우터 SaaS는 구독 모델로 월 $10‑$30 k MRR 달성이 가능하지만, 검색 수요가 제한적이고 경쟁사의 저가 플러그인과 가격 전쟁을 피하려면 차별화된 폴백 로직 및 마케팅 that 집중해야 함.",
       "estimates": [
         {
           "model": "gemini:gemini-flash-lite-latest",
           "role": "중립 심사역",
-          "price_usd": 2250.0,
-          "conv_rate_pct": 1.5,
-          "visitors_low": 30,
-          "visitors_high": 75
+          "price_usd": 49.0,
+          "conv_rate_pct": 2.0,
+          "visitors_low": 30.0,
+          "visitors_high": 100.0
         },
         {
           "model": "groq:openai/gpt-oss-120b",
           "role": "비관 분석가",
-          "price_usd": 2308,
-          "conv_rate_pct": 1.0,
-          "visitors_low": 5,
-          "visitors_high": 15
+          "price_usd": 49,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 200,
+          "visitors_high": 500
         },
         {
           "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
           "role": "낙관 분석가",
-          "price_usd": 2308,
-          "conv_rate_pct": 2,
-          "visitors_low": 10,
-          "visitors_high": 25
+          "price_usd": 49,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 40,
+          "visitors_high": 180
         }
       ]
     },
-    "started": "2026-12-01"
+    "killed_by": "생존 테스트"
   }
 ]

@@ -1,0 +1,37 @@
+{
+  "title": "AI에게 커피 추출 과정을 투시 3D로 그려달라 해봤더니",
+  "hook": "에스프레소 추출 과정을 AI로 투시해봤습니다",
+  "lines": [
+    "원두가 갈릴 때",
+    "내부에서는 어떤 일이 벌어질까요?",
+    "최신 AI 3D 툴에",
+    "압력과 물의 흐름을 입력했습니다.",
+    "1초 만에 나온 시뮬레이션,",
+    "생각보다 훨씬 정교합니다.",
+    "물줄기가 미세한 틈을 파고들며",
+    "완벽한 층을 만들어냅니다."
+  ],
+  "cta": "댓글로 다음 실험 주제를 남겨주세요",
+  "description": "AI 3D 시뮬레이션 툴을 활용해 에스프레소 추출 과정을 투시 형태로 시각화해본 실험 숏츠입니다.",
+  "tags": [
+    "AI실험",
+    "AI시뮬레이션",
+    "에스프레소",
+    "3D애니메이션",
+    "AILAB"
+  ],
+  "colors": [
+    "0x3C2A21",
+    "0xD5CEA3"
+  ],
+  "keywords": [
+    "espresso machine",
+    "coffee beans grinding",
+    "3d animation",
+    "water flow physics",
+    "macro coffee",
+    "ai simulation",
+    "cross section view"
+  ],
+  "visual_hook": "A macro 3D cutaway shot of an espresso machine showing pressurized hot water flowing through coffee grounds, cinematic lighting, 4k."
+}
