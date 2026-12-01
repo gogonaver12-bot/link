@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "title": "404호의 밤",
+  "title_en": "room_404_night",
+  "genre": "호러",
+  "logline": "재개발 예정인 낡은 아파트 404호에 이사 온 청년이 매일 밤 벽 너머에서 들리는 기괴한 소음과 주민들의 실종 사건을 파헤치며 마주하는 공포",
+  "tone": "기괴하고 서늘한 분위기, 극단적인 긴장감, 어두운 색감과 사실적인 사운드",
+  "setting": "modern, gloomy apartment building at night, peeling wallpaper, flickering fluorescent lights, narrow corridors, eerie and claustrophobic atmosphere",
+  "characters": [
+    {
+      "id": "minwoo",
+      "name": "민우",
+      "role": "주인공, 404호에 이사 온 프리랜서 웹디자이너",
+      "voice": "male",
+      "look": "early 20s, sharp jawline, messy black hair, dark circles under eyes, slender build, wearing a worn-out gray hoodie and dark jeans"
+    },
+    {
+      "id": "eunji",
+      "name": "은지",
+      "role": "민우의 여자친구, 비밀을 파헤치는 것을 돕는 인물",
+      "voice": "female",
+      "look": "early 20s, oval face, shoulder-length brown hair, expressive brown eyes, medium height, wearing a beige trench coat over a white sweater"
+    },
+    {
+      "id": "landlord",
+      "name": "경자",
+      "role": "아파트 관리소장, 뭔가 숨기는 듯한 노파",
+      "voice": "old_female",
+      "look": "late 60s, wrinkled face, thin gray hair tied in a bun, cold sunken eyes, hunched back, wearing a faded green cardigan and dark trousers"
+    }
+  ],
+  "mystery": "404호는 물리적으로 존재하지 않는 공간이며, 아파트 전체가 과거 대형 화재로 사망한 주민들의 기억이 만든 거대한 영적 감옥이다.",
+  "episodes": [
+    "1화: 민우가 404호에 이사 온 첫날 밤, 벽을 긁는 기괴한 소음과 함께 현관문이 밖에서 잠기는 이상 현상을 보여주고 끝남",
+    "2화: 복도에서 마주친 관리소장 경자가 404호는 원래 사람이 살 수 없는 방이라고 경고하며 단서인 낡은 열쇠를 흘리고 감",
+    "3화: 열쇠로 열린 벽장 속에서 이전 세입자의 것으로 보이는 수십 개의 휴대전화와 피묻은 일기장을 발견함",
+    "4화: 여자친구 은지가 아파트를 방문했다가 민우의 기억이 며칠째 조작되어 있다는 사실을 깨닫고 혼란에 빠짐",
+    "5화: 아파트 주민들이 모두 밤마다 똑같은 꿈을 꾸며 벽을 향해 긁는 행동을 반복한다는 집단적 기이함이 드러남",
+    "6화: 낡은 일기장의 암호를 풀자, 이 아파트가 재개발이 아니라 과거 화재 참사를 은폐하기 위해 지어졌다는 기록이 나옴",
+    "7화: 관리소장 경자의 정체가 화재 당시 유일하게 탈출하지 못한 관리인이며, 아파트 전체가 거대한 혼령의 감옥임을 밝혀냄",
+    "8화: 탈출하려던 민우와 은지가 벽 속으로 빨려 들어가며, 404호의 문이 영원히 닫히지 않는 새로운 악몽의 시작을 암시함"
+  ],
+  "slug": "room-404-night",
+  "created": "2026-12-01",
+  "made": [
+    {
+      "n": 1,
+      "title": "404호의 밤 - 1화",
+      "summary": "낡은 아파트 404호에 이사 온 첫날 밤, 벽을 긁는 소음과 함께 현관문이 잠긴다.",
+      "date": "2026-12-01",
+      "file": "story-room-404-night-ep01",
+      "uploaded": false
+    }
+  ],
+  "writer": "무료 AI(JSON 모드)"
+}
