@@ -69,7 +69,7 @@ function md(src) {
 }
 
 /* ───────── 데이터 ───────── */
-const APP_V = 27;  // mother/dashboard.py APP_VERSION 과 같게
+const APP_V = 28;  // mother/dashboard.py APP_VERSION 과 같게
 async function forceUpdate() {  // 옛 앱 화면이 남아 있을 때: 캐시·서비스워커 지우고 새로 받기
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { /* 무시 */ }
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* 무시 */ }
@@ -449,7 +449,8 @@ function geminiBox(b) {  // 폰 Gemini 앱(플러스)으로 장면 영상을 만
         data-upslug="${esc(b.slug)}" data-upn="${P.n}" data-upi="${s.i}"></label></div></div></div>`).join("")}
     <div class="btns" style="margin-top:10px"><a class="btn ghost" style="text-align:center" href="${esc(store.get("flow_url") || "https://labs.google/fx/tools/flow")}" target="_blank" rel="noopener">🎬 ${store.get("flow_url") ? "내 Flow 프로젝트 열기" : "Flow 열기"}</a>
       <button class="btn ghost" data-copy="${esc(P.scenes.map((s) => `[장면 ${s.i + 1}] ${s.ingredients ? s.ingredients + "\n" : ""}${s.prompt}`).join("\n\n"))}">📋 프롬프트 전부 복사</button></div>
-    <button class="btn" style="margin-top:10px;width:100%" data-cmd="story render ${esc(b.slug)}" data-label="${esc(b.title)} ${P.n}화 완성">✅ 올린 장면으로 ${P.n}화 완성하기</button></div>`;
+    <button class="btn" style="margin-top:10px;width:100%" data-cmd="story render ${esc(b.slug)}" data-label="${esc(b.title)} ${P.n}화 완성">🤖 ${P.n}화 자동 완성하기</button>
+    <p class="note" style="margin-top:6px">누르면 끝까지 자동: 올린 영상 → (결제 연결 시) ⭐장면부터 같은 구글 영상 AI로 자동 생성(월 예산 안) → 나머지 무료 영상·그림 → 목소리·소리·업로드</p></div>`;
 }
 async function uploadClip(input) {
   const f = input.files[0]; if (!f) return;

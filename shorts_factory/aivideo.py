@@ -214,3 +214,103 @@ def veo_animate(img, prompt, out: Path, seconds=8, dialogue=None):
         why = "AI Studio 결제 연결이 필요해요" if code in (429, 403, 400) else str(e)[:80]
         print(f"  ⚠️ Gemini Veo 불가({code or 'x'}) — {why} → 무료 영상 AI로", flush=True)
         return None
+
+
+def _b64img(p):
+    p = Path(p)
+    return base64.b64encode(p.read_bytes()).decode(), ("image/jpeg" if p.suffix.lower() in (".jpg", ".jpeg") else "image/png")
+
+
+def scene_clip(prompt, refs, out: Path, aspect="9:16", seconds=8):
+    """Flow 자동 모드: Flow에 붙여넣던 장면 프롬프트 그대로 구글 영상 모델(API)로 생성 — 사람 손 없이.
+    인물 사진(refs, 최대 3장)을 재료로 같은 얼굴 유지. 순서: Veo(predictLongRunning) → Gemini Omni(interactions).
+    예산(AI_VIDEO_BUDGET)·결제 안 되면 None → 무료 영상 AI/그림으로."""
+    key = os.environ.get("GEMINI_API_KEY")
+    out = Path(out)
+    if out.exists():
+        return out
+    if _veo["down"] or not key or os.environ.get("GEMINI_VIDEO", "1") != "1":
+        return None
+    budget = float(os.environ.get("AI_VIDEO_BUDGET", "5"))
+    usd = round(seconds * max(VEO_USD_PER_SEC, GEMINI_USD_PER_SEC), 2)
+    if month_spent() + usd > budget:
+        print(f"  💸 이번 달 AI 영상 예산 ${budget} 다 씀 → 남은 장면은 무료 영상/그림", flush=True)
+        _veo["down"] = True
+        return None
+    refs = [Path(r) for r in (refs or []) if r and Path(r).exists()][:3]
+    hdr = {"Content-Type": "application/json", "x-goog-api-key": key}
+    errs = []
+    try:  # 1) Veo
+        model = _veo_model(key)
+    except Exception as e:
+        model, errs = "", [f"모델 목록 {str(e)[:60]}"]
+    if model:
+        inst = {"prompt": prompt[:1800]}
+        if refs:
+            inst["referenceImages"] = [{"image": dict(zip(("bytesBase64Encoded", "mimeType"), _b64img(r))), "referenceType": "asset"} for r in refs]
+        params = {"aspectRatio": aspect, "resolution": "720p", "personGeneration": "allow_adult",
+                  "negativePrompt": "text, subtitles, watermark, distorted face, extra fingers"}
+        tries = [(inst, params), (inst, {k: v for k, v in params.items() if k not in ("personGeneration", "resolution")})]
+        if refs:  # 참조 사진 여러 장을 못 받는 모델이면: 첫 사진으로 시작하는 영상
+            one = {"prompt": inst["prompt"], "image": dict(zip(("bytesBase64Encoded", "mimeType"), _b64img(refs[0])))}
+            tries.append((one, {"aspectRatio": aspect}))
+        for inst_i, par in tries:
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/{model}:predictLongRunning",
+                                             json.dumps({"instances": [inst_i], "parameters": par}).encode(), headers=hdr, method="POST")
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    op = json.load(r)
+                for _ in range(72):  # 최대 약 12분
+                    time.sleep(10)
+                    with urllib.request.urlopen(urllib.request.Request(
+                            f"https://generativelanguage.googleapis.com/v1beta/{op['name']}", headers={"x-goog-api-key": key}), timeout=30) as r:
+                        op = json.load(r)
+                    if op.get("done"):
+                        break
+                res = op.get("response", {})
+                samples = (res.get("generateVideoResponse") or res).get("generatedSamples") or res.get("videos") or []
+                uri = (samples[0].get("video") or {}).get("uri") if samples else None
+                if not uri:
+                    raise RuntimeError(str(op.get("error") or "영상이 오지 않음(안전 필터 등)")[:100])
+                with urllib.request.urlopen(urllib.request.Request(uri, headers={"x-goog-api-key": key}), timeout=180) as r:
+                    out.write_bytes(r.read())
+                _log(usd, model.split("/")[-1], prompt)
+                print(f"  🎬 Flow 자동(Veo) {out.name} (${usd}, 이번 달 ${month_spent():.2f}/${budget})", flush=True)
+                return out
+            except urllib.error.HTTPError as e:
+                errs.append(f"Veo {e.code}")
+                if e.code in (401, 403, 429):
+                    break
+            except Exception as e:
+                errs.append(f"Veo {str(e)[:60]}")
+                break
+    # 2) Gemini Omni (Veo 후속 모델, interactions API)
+    parts = [{"type": "text", "text": prompt[:1800]}] + [
+        {"type": "image", "data": d, "mime_type": m} for d, m in (_b64img(r) for r in refs)]
+    for inp in ([parts] if refs else []) + [prompt[:1800]]:
+        body = {"model": GEMINI_MODEL, "input": inp,
+                "response_format": {"type": "video", "aspect_ratio": aspect, "resolution": "720p", "duration": f"{seconds}s"}}
+        try:
+            req = urllib.request.Request(GEMINI_API, json.dumps(body).encode(), method="POST", headers=hdr)
+            with urllib.request.urlopen(req, timeout=900) as r:
+                reply = json.load(r)
+            video = None
+            for step in reply.get("steps", []):
+                if step.get("type") == "model_output":
+                    video = next((c for c in step.get("content", []) if c.get("type") == "video" and c.get("data")), None) or video
+            if not video:
+                errs.append("Omni 영상 없음")
+                continue
+            out.write_bytes(base64.b64decode(video["data"]))
+            _log(usd, GEMINI_MODEL, prompt)
+            print(f"  🎬 Flow 자동(Gemini Omni) {out.name} (${usd}, 이번 달 ${month_spent():.2f}/${budget})", flush=True)
+            return out
+        except urllib.error.HTTPError as e:
+            errs.append(f"Omni {e.code}")
+            if e.code in (401, 403, 429):
+                break
+        except Exception as e:
+            errs.append(f"Omni {str(e)[:60]}")
+    _veo["down"] = True
+    print(f"  ⚠️ Flow 자동 모드 불가({', '.join(errs)[:120]}) — AI Studio 결제 연결이 필요할 수 있어요 → 무료 영상/그림", flush=True)
+    return None

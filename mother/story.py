@@ -295,7 +295,15 @@ def render_episode(slug, private=False):
         next((c.get("voice") for c in b["characters"] if c["id"] == spk), "female"), VOICES["female"])
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shorts_factory"))  # 코드 위치(데이터 폴더와 별개)
     import aivideo, hfvideo, hftalk
-    audios, talks = [], 0
+    audios, talks, auto = [], 0, 0
+    # Flow 자동 모드: 남은 영상 예산 안에서 ⭐장면부터 Flow 프롬프트 그대로 구글 영상 모델(API)로 생성 — 사람 손 없이
+    plan_sc = {x["i"]: x for x in plan.get("scenes", [])}
+    per = 8 * max(aivideo.VEO_USD_PER_SEC, aivideo.GEMINI_USD_PER_SEC)
+    left = float(os.environ.get("AI_VIDEO_BUDGET", "5")) - aivideo.month_spent()
+    order = [i for i in sorted(range(len(scenes)), key=lambda i: (not plan_sc.get(i, {}).get("flow"), i)) if not clip_path(slug, n, i).exists()]
+    auto_set = set(order[:max(0, int(left // per))]) if os.getenv("GEMINI_API_KEY") and _cfg().get("flow_auto", True) else set()
+    if auto_set:
+        log.append(f"🤖 Flow 자동 모드: 남은 예산 ${left:.2f} → ⭐장면부터 최대 {len(auto_set)}개 자동 생성 시도")
     step = max(1, -(-len(scenes) // _cfg()["images_per_episode"]))  # 장면이 많으면(2분 회차) 그림은 step 장면마다 새로, 사이는 같은 그림을 다른 카메라로
     last = None
     for i, sc in enumerate(scenes):
@@ -324,6 +332,22 @@ def render_episode(slug, private=False):
             imgs.append(str(t.resolve()) if t else str(up.resolve()))
             gem += 1
             continue
+        if i in auto_set:  # Flow 자동 모드
+            ps = plan_sc.get(i, {})
+            pr = ps.get("prompt") or _veo_prompt(b, sc, aspect=ep.get("aspect"))[0]
+            vv = aivideo.scene_clip(pr, [store.ROOT / r for r in ps.get("refs", [])], cache / f"ep{n:02d}-{i:02d}-auto.mp4",
+                                    aspect=ep.get("aspect") or "9:16")
+            if vv:
+                t = None
+                if speaks and au and _has_audio(vv):  # 영상 속 인물이 직접 말함 → 그 목소리·입 모양 그대로
+                    try:
+                        t = aivideo.speech_cut(vv, au)
+                    except Exception:
+                        t = None
+                talks += bool(t)
+                imgs.append(str((t or vv).resolve()))
+                auto += 1
+                continue
         prompt, refs = _shot_prompt(b, sc.get("shot", ""))
         reuse = bool(i % step and last)
         try:
@@ -380,8 +404,8 @@ def render_episode(slug, private=False):
     (DIR / slug / f"ep{n:02d}.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
     veo = sum(1 for x in imgs if x.endswith("-veo.mp4"))
     tk = sum(1 for x in imgs if x.endswith("-talk.mp4"))
-    log.append(f"🖼 장면 {len(scenes)}개: 🗣️ 말하는 영상 {tk} · 직접 올린 Gemini 영상 {gem} · Gemini Veo {veo} · 무료 움직임 "
-               f"{sum(1 for x in imgs if x.endswith('.mp4')) - tk - veo - gem} · 사진 {sum(1 for x in imgs if x and not x.endswith('.mp4'))} · 자막 {'있음' if _cfg()['subtitles'] else '없음'}")
+    log.append(f"🖼 장면 {len(scenes)}개: 🤖 Flow 자동 {auto} · 🗣️ 말하는 영상 {tk} · 직접 올린 Flow 영상 {gem} · Gemini Veo {veo} · 무료 움직임 "
+               f"{max(0, sum(1 for x in imgs if x.endswith('.mp4')) - tk - veo - gem - auto)} · 사진 {sum(1 for x in imgs if x and not x.endswith('.mp4'))} · 자막 {'있음' if _cfg()['subtitles'] else '없음'}")
     done = store.load_json("published.json", {"blog": []})
     done.setdefault("shorts", [])
     sc = store.cfg().get("shorts", {})

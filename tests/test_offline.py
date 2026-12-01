@@ -624,7 +624,7 @@ def test_story_plan_then_render_uses_uploaded_clip(monkeypatch, tmp_path):
     got = {}
     monkeypatch.setattr(publish, "produce", lambda sp, private, log, done: got.setdefault("s", json.loads(sp.read_text(encoding="utf-8"))) and True)
     out = story.render_episode("s1", private=True)
-    assert got["s"]["clips"][0].endswith("ep01-00.mp4") and "Gemini 영상 1" in out and not (tmp_path / "stories" / "s1" / "plan.json").exists()
+    assert got["s"]["clips"][0].endswith("ep01-00.mp4") and "Flow 영상 1" in out and not (tmp_path / "stories" / "s1" / "plan.json").exists()
 
 
 def test_skills_sh_ranking(monkeypatch):
@@ -855,3 +855,15 @@ def test_story_goes_to_backlog_not_main_channel(monkeypatch, tmp_path):
     msg = backlog.hold(mp4, {"title": "x 1화", "story": True})
     assert "보관함" in msg and backlog.items()[0]["file"] == "story-x-ep01.mp4"
     assert backlog.flush() == []  # 드라마 계정 연결 전엔 아무것도 안 올림
+
+
+def test_flow_auto_priority_within_budget(monkeypatch, tmp_path):
+    """Flow 자동 모드: 예산 안에서 ⭐장면부터, 결제 안 되면 조용히 무료로 (scene_clip None)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "shorts_factory"))
+    import aivideo
+    monkeypatch.setattr(aivideo, "LOG", tmp_path / "spend.json")
+    monkeypatch.setenv("AI_VIDEO_BUDGET", "1")
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setitem(aivideo._veo, "down", False)
+    assert aivideo.scene_clip("p", [], tmp_path / "o.mp4", seconds=8) is None and aivideo._veo["down"]  # $1 < 8초 비용 → 예산 초과로 건너뜀

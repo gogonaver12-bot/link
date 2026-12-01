@@ -123,6 +123,7 @@ story:                                  # AI 실사 스토리 — 별도 유튜�
   scenes: "22~26"                       # 한 화 장면 수
   max_scenes: 28
   max_sec: 130
+  flow_auto: true                       # Flow 자동 모드: 결제 연결된 Gemini 키면 ⭐장면부터 같은 구글 영상 AI로 자동 생성(월 예산 shorts.ai_video_budget_usd_month 안)
   images_per_episode: 14                # 그림 수(장면이 더 많으면 사이 장면은 같은 그림을 다른 카메라 움직임으로)
   motion_scenes: 4
   talk_scenes: 6                        # 인물 대사 장면 N개는 사진+목소리로 '말하는 영상'(입 모양 맞춤, 무료 AI 하루 사용량 안에서)
