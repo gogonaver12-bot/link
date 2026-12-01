@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T05:26:21+00:00",
+ "updated": "2026-12-01T05:32:22+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
@@ -2988,134 +2988,134 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-12-01.md",
-   "title": "일일 리포트 2026-12-01",
-   "date": "2026-12-01T05:26+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-01.md",
-   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 3건 · 종류 2개",
-   "date": "2026-12-01T05:26+00:00"
-  },
-  {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/doctor/2026-11-29.md",
    "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/doctor/2026-11-30.md",
    "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-01.md",
+   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 3건 · 종류 2개",
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261127-0349-상품-I0020.md",
-   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/daily-2026-11-27.md",
    "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/daily-2026-11-30.md",
    "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/daily-2026-11-29.md",
    "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
-   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
-   "title": "이번 주 수익 개선 계획",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-24.md",
-   "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261130-0300-상품-I0025.md",
-   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-12-01T05:15+00:00"
-  },
-  {
-   "file": "reports/20261128-0333-상품-I0023.md",
-   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-12-01T05:15+00:00"
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/daily-2026-11-28.md",
    "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
    "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/20261126-0712-상품-I0019.md",
+   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/20261127-0349-상품-I0020.md",
+   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
    "title": "매일 업데이트및 영상확인",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/20261123-1243-상품-I0003.md",
    "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
    "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
+   "title": "이번 주 수익 개선 계획",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-24.md",
+   "title": "일일 리포트 2026-11-24",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-23.md",
+   "title": "일일 리포트 2026-11-23",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/20261130-0300-상품-I0025.md",
+   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+   "date": "2026-12-01T05:31+00:00"
+  },
+  {
+   "file": "reports/20261128-0333-상품-I0023.md",
+   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
+   "date": "2026-12-01T05:31+00:00"
   },
   {
    "file": "reports/20261123-1109-상품-I0001.md",
    "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-01T05:15+00:00"
+   "date": "2026-12-01T05:31+00:00"
   }
  ],
  "runs": [
@@ -3142,6 +3142,24 @@
    "agent": "researcher",
    "model": null,
    "task": "US 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Gumroad, Etsy, Fiverr, YouTube, Amazon KDP. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\nS(기업용 AI 도입 기업): 시뮬레이션 탈락 — 흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%); 위험: credit exhaustion leading to free‑alternative switch, enterprise budget con"
+  },
+  {
+   "ts": "2026-12-01T05:16:30+00:00",
+   "agent": "researcher",
+   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 (KR/GitHub & AWS, 초기 구축 컨설팅 비용 3,000,000원 + 월 보안 유지보수 구독료 500,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-01T05:15:15+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM(Ollama/HuggingFace) 기반 API 라우팅 미들웨어 (AI 개발자 및 소규모 스타트업/GitHub & AWS/Cloudflare, 구독 및 사용량 기반 종량제(SaaS))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-01T05:15:08+00:00",
+   "agent": "researcher",
+   "model": null,
+   "task": "GLOBAL 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Product Hunt, AppSumo, Upwork, Lemon Squeezy. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\nS(기업용 AI 도입 기업): 시뮬레이션 탈락 — 흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%); 위험: credit exhaustion leading to free‑alternative switch, enterprise budg"
   },
   {
    "ts": "2026-11-30T03:24:41+00:00",
@@ -3172,24 +3190,6 @@
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 네이버 블로그 지수 상승용 AI 팩트체크 정보성 글 패키지 (제휴마케팅(쿠팡파트너스) 및 블로그 부업 초보자/크몽 및 오픈채팅방, 디지털 콘텐츠 판매 (전문 정보성 글 10~30개 묶음 템플릿, 29,000원~50,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-30T03:21:17+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 챗봇 활용 스마트스토어 상세페이지 구조화·카피라이팅 대행 (소규모 위탁판매 셀러/크몽, 외주 용역 (상세페이지 텍스트 기획서 작성, 건당 50,000원~90,000원))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-30T03:20:25+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 네이버 스마트플레이스 연동 동네 식당 전문 AI 리뷰 분석 및 자동 답글 작성 위젯 SaaS (월 49,000원) (KR/NAVER Cloud Platform, 네이버 지도 API 및 공식 플레이스 리뷰 수집 기능을 활용한 AI 답글 작성 SaaS, 월 49,000원 B2B 구독 및 초기 세팅비 0원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-11-30T03:19:57+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 99,000원 B2B 구독 모델) (KR/네이버 스마트플레이스 및 지역 맘카페 타겟 직접 영업, 수익 모델: 동네 식당 사장님 대상 인스타그램 자동 답변 및 리뷰 관리 SaaS, 월 구독료 99,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   }
  ],
  "errors": [],
@@ -3467,10 +3467,28 @@
  ],
  "commands": [
   {
+   "ts": "2026-12-01T05:32:20+00:00",
+   "cmd": "benchmark",
+   "ok": true,
+   "output": "최근 10개 인기 AI 숏츠(하루 조회수 순, 중앙 길이 57초):\n- ⭐구독자의 13.8배 · 하루 321,695회 · 56초 · Netflix's Steps is actually Hilarious #shorts #netflix #netflixmovies #animation #netflixoriginal · 태그: \n- ⭐구독자의 58.6배 · 하루 398,755회 · 62초 · How Observation Haki Works in Real Life · 태그: \n- ⭐구독자의 596.1배 · 하루 448,453회 · 65초 · So You Built a Mechanical Watch ⌚ · 태그: \n- ⭐구독자의 324.4배 · 하루 537,007회 · 34초 · AI로 딸을 다시 만난 유가족, 강아지 반응은… #shorts · 태그: \n- ⭐구독자의 316.0배 · 하루 451,644회 · 57초 · 90s Raat ko Aam Chori🥭rakhwale ne pakda toh dada ji ne kya kiya? ।Ghibli style #shorts #viralshorts · 태그: 90s nostalgia, trending, explore, viral shorts\n- ⭐구독자의 58.1배 · 하루 229,629회 · 63초 · Her Small Act of Kindness Led to a Gift She Never Expected #shorts  #kindness  #emotionalstory · 태그: emotional story, kindness story, heartwarming story, young woman helps elderly man\n- ⭐구독자의 35.9배 · 하루 223,389회 · 57초 · How Does the Kamehameha Actually Work? · 태그: \n- ⭐구독자의 14.2배 · 하루 81,681회 · 53초 · What Makes Isagi's Flow State Work · 태그: \n- ⭐구독자의 274.8배 · 하루 107,079회 · 27초 · Goodbye GTA V 🫡\n \nGenerated with Seedance 2.5 on mujoai.com — AI crea... #Shorts · 태그: \n- ⭐구독자의 9.9배 · 하루 338,905회 · 29초 · When the Red Scarf Heroine Meets the Umbrella Gentleman.#shorts #animation · 태그: shorts, animation, cartoon"
+  },
+  {
    "ts": "2026-12-01T05:26:20+00:00",
    "cmd": "daily",
    "ok": true,
    "output": "[구글 트렌드 US] nme | https://www.google.com/search?q=nme\n- [구글 트렌드 KR] 강유정 | https://www.google.com/search?q=%EA%B0%95%EC%9C%A0%EC%A0%95\n## 사업 리뷰\n- I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지: **watch** ROI +0% \n- I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅: **watch** ROI +0% \n## 신규 발굴 (US)\n- I0026 83.2점 [killed] 오픈소스 LLM 기반 멀티 API 자동 폴백 라우터 SaaS — GitHub에 무료 API 키 잔액 소진 시 Groq/Ollama 등 무료 오픈소스 모델로 자동 스위칭하는 오픈소스 미들웨어 PoC 코드 작성\n## 숏츠 자동 업로드\n🔒 새 채널(F ai-LAB) 연결 전 → 비공개로 업로드 (google_login_youtube.bat 실행하면 새 채널 공개)\n📊 stats.csv 갱신 (20개)\n📊 규칙 피드백:\n평균 시청지속률 0% (<70%) → 훅 더 짧게, 전체 30초 이하로\n최고 조회수 1천 미만 → 주제 바꿔 A/B 테스트(같은 날 다른 주제 3개)\n베스트: '침대에 누워도 잠이 안 오는 진짜 이유' 스타일 반복 / 워스트: '제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화' 주제 중단\n🤖 사용 AI: gemini:gemini-flash-lite-latest\n\n🤖 AI 분석:\n조회수가 높은 벤치마크 영상들은 'AI로 실제 상황을 시각화'하거나 '호기심을 자극하는 실험/과정'을 30~55초 이내의 짧은 길이로 풀어내어 높은 몰입도를 이끌어냈습니다. 특히 'AI로 과거를 복원하거나 미래 기술을 시뮬레이션'한 형태의 숏츠가 좋은 성과를 보였습니다. 반면 기존의 수면/우주 관련 정적인 지식 전달 숏츠는 조회수가 매우 낮았습니다. 이에 따라 채널 콘셉트인 'F ai-LAB — AI로 직접 해보는 실험실'에 맞춰, 일상 속 궁금증을 최신 AI 툴로 시뮬레이션해본 실험 결과(예: AI에게 커피 추출 과정을 투시 3D 애니메이션으로 만들어달라고 시켰을 때의 결과)를 다루어 호기심을 유발하고, 한 줄당 15자 안팎의 짧은 문장과 6~9줄의 본문 구조를 적용하여 이탈률을 낮추도록 설계했습니다.\n📝 021.json: AI에게 커피 추출 과정을 투시 3D로 그려달라 해봤더니\n⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 Close-up of kang, cold fluorescent: ai_56c40d5e518f.jpg\n  🎨 AI 이미지 Medium shot of subject, pale: ai_62a4bf16b17d.jpg\n  🎨 AI 이미지 Extreme close-up of kang, widening: ai_64dfb4516216.jpg\n  🎨 AI 이미지 Wide shot of the interrogation: ai_b339354fb4d9.jpg\n  🎨 AI 이미지 Medium shot of han, dark: ai_55a7005c2558.jpg\n  🎨 AI 이미지 Close-up of kang, trembling lips,: ai_990ec07b6366.jpg\n  🎨 AI 이미지 Close-up of subject, face pressed: ai_92a78091022b.jpg\n  🎨 AI 이미지 Wide dark shot of the: ai_d367bf36c17b.jpg\n  🎨 AI 이미지 cinematic: ai_83062b504948.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep02.mp4 (38.7초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (2편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드\n## 블로그 자동 게시\n📝 블로그 조회수는 높은데 쿠팡 파트너스 수익이 '0원'인 결정적인 이유는 무엇일까요? — https://bigdataupdate12.blogspot.com/2026/11/0.html · gemini:gemini-flash-lite-latest\n## 📦 AI 실사 드라마 보관함\n- 2편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v9\n- developer → v9\n- github_scout → v9\n- researcher → v9\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 3건(종류 2개) 진단 → reports/doctor/2026-12-01.md (AI 진단 1건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 26개 · 진행중 2 · 탈락 20\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 3일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 1일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+  },
+  {
+   "ts": "2026-12-01T05:17:34+00:00",
+   "cmd": "biz scout --market GLOBAL",
+   "ok": true,
+   "output": "I0026 78.8점 [active] KR/GitHub & AWS 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅\n   → FastAPI와 Ollama를 활용해 Claude/OpenAI API 호출 실패 시 로컬 또는 무료 모델로 자동 포백(Fallback)하는 오픈소스 파이썬 라이브러리 초안 작성"
+  },
+  {
+   "ts": "2026-12-01T05:15:24+00:00",
+   "cmd": "agent upgrade",
+   "ok": true,
+   "output": "analyst: 유지\ncontent_creator: v9 업그레이드\ndeveloper: v9 업그레이드\ngithub_scout: v9 업그레이드\nlocalizer: 유지\noffice_assistant: 유지\nresearcher: v9 업그레이드\nsales: 유지\nviral_analyst: 유지"
   },
   {
    "ts": "2026-11-30T19:14:19+00:00",
@@ -3507,24 +3525,6 @@
    "cmd": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
    "ok": true,
    "output": "LINK AI Company는 깃허브에서 오픈소스 마케팅 OS와 실무 퍼널 분석 스킬을 성공적으로 발굴하고 장착했습니다. 이를 바탕으로 스마트스토어, Gumroad, Etsy, BOOTH 등 주요 글로벌 플랫폼별 맞춤형 판매 및 SEO 전략을 수립하고 현지화 산출물을 도출했습니다. 최소 비용과 단계로 목표를 달성하였으며, 즉시 실무에 적용할 수 있는 완성도를 보였습니다. \n다음: \n- workspace/sales/ 하위의 각 플랫폼별 마케팅 산출물 파일 검토 및 실제 스토어 등록 진행 \n- 장착된 퍼널 분석 및 카피라이팅 스킬을 활용한 실전 광고 캠페인 집행 및 데이터 측정 \n보고서: reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md"
-  },
-  {
-   "ts": "2026-11-28T14:30:05+00:00",
-   "cmd": "story plan farm-girl-sword",
-   "ok": true,
-   "output": "📝 농부소녀와 전설의 검 7화 '농부소녀와 전설의 검 7화' 대본 준비 — 장면 8개 · 앱에서 장면마다 Google Flow(또는 Gemini 앱)로 영상을 만들어 올린 뒤 '완성하기' (대사 장면은 인물이 직접 말하게 프롬프트에 대사 포함)"
-  },
-  {
-   "ts": "2026-11-28T14:00:48+00:00",
-   "cmd": "story next farm-girl-sword",
-   "ok": true,
-   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep06-00.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 7초\n  ⏱️ 말하는 영상 AI 너무 오래 걸림(Wan2.2-S2V) → 다음 AI\n  ⚠️ 말하는 영상 AI 오류(EchoMimic): The requested GPU duration (200s) is larger than the maximum allowed → 다음 AI\n  ⚠️ 말하는 영상 AI 모두 막힘 → 나머지 대사는 움직이는 장면 + 목소리로 (HF_TOKEN 넣으면 사용량↑)\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep06-01.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep06-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 6초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n🎬 농부소녀와 전설의 검 6화 '제6화: 왕국 기사단장의 방문' — 장면 8개 · 작가 무료 AI(JSON 모드)\n🖼 장면 8개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 5 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-farm-girl-sword-ep06.mp4 (30.7초)\n✅ https://youtube.com/shorts/UH_6negjz3E"
-  },
-  {
-   "ts": "2026-11-28T10:21:44+00:00",
-   "cmd": "ai check",
-   "ok": true,
-   "output": "Claude: 💳 연결은 됐지만 충전 잔액 없음 — 사이트에서 결제/충전 필요\n✅ gemini: 정상 (gemini-flash-lite-latest)\n✅ groq: 정상 (openai/gpt-oss-120b)\n✅ nvidia: 정상 (nvidia/nemotron-3.5-lightning-30b-a3b)\nopenai: ⚠️ 키 값에 공백·줄바꿈 또는 다른 회사 키가 들어있음 — Secrets 값을 다시 붙여넣기\n유튜브(구글) API 키로 되는 것:\n  ✅ 유튜브 조회(인기·검색): 가능\n  ⚠️ Gemini AI: 오류 403\n  ⚠️ 블로그(Blogger) 읽기: 오류 403\n  🔒 유튜브 업로드: API 키로는 불가 — 구글 로그인 허락(OAuth) 필요\n  ⚠️ 블로그 글쓰기: 오류 403"
   }
  ],
  "pipelines": [
@@ -4901,7 +4901,7 @@
    },
    {
     "name": "진행 승인",
-    "n": 3,
+    "n": 2,
     "done": true
    },
    {
@@ -4941,7 +4941,7 @@
    "  ⚠️ 블로그 글쓰기: 오류 403"
   ]
  },
- "app_version": 27,
+ "app_version": 28,
  "keys_set": {
   "GOOGLE_OAUTH_CLIENT_ID": true,
   "GOOGLE_OAUTH_CLIENT_SECRET": true,
