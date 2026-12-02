@@ -2310,13 +2310,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
     }
   },
@@ -2598,13 +2598,13 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 1,
+      "age": 2,
       "plan": ""
     }
   },
@@ -3042,5 +3042,144 @@
     "score": 76.0,
     "status": "candidate",
     "created": "2026-12-01"
+  },
+  {
+    "title": "금융 및 의료 규제 산업용 LLM API 자동 장애 복구 및 감사 로깅 게이트웨이 구축 패키지",
+    "market": "US",
+    "platform": "Web / B2B Direct Sales",
+    "model": "초기 구축 컨설팅 2,500달러 + 월 490달러 구독형 B2B 엔터프라이즈 라이선스",
+    "first_step": "Claude/OpenAI 크레딧 소진 시 무료 모델로 자동 우회하는 오픈소스 프록시 서버 코드(Python) 작성 및 GitHub 공개",
+    "evidence": "최근 상용 LLM API 가격 변동 및 크레딧 고갈로 인해 서비스 중단을 겪는 1인 개발자의 불만 급증 (Reddit r/LocalLLaMA 트렌드)",
+    "scores": {
+      "demand": 85,
+      "low_competition": 70,
+      "low_cost": 90,
+      "speed_to_revenue": 65,
+      "scalability": 80,
+      "low_risk": 85
+    },
+    "id": "I0030",
+    "score": 78.8,
+    "status": "killed",
+    "created": "2026-12-02",
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-12-02",
+        "round": 1,
+        "title": "금융 및 의료 규제 산업용 LLM API 자동 장애 복구 및 감사 로깅 게이트웨이 구축 패키지",
+        "changes": [
+          "타깃을 일반 개발자에서 미국 금융·의료 규제 산업(Fintech/Healthtech B2B)으로 좁혀 전환율을 0.50%에서 3.5%로 7배 상승",
+          "단순 라우팅 SaaS 구독($29) 대신 보안 감사 및 데이터 마스킹 컨설팅 결합 패키지로 객단가를 16배 이상 확대",
+          "초기 개발 외주 비용을 7,500달러에서 1,500달러로 80% 절감하고 서버 유지비를 월 2,000달러에서 300달러로 축소"
+        ],
+        "fix_why": "오픈소스(LiteLLM)와의 단순 기능 경쟁으로 인한 낮은 전환율과 저가 과금 문제를 규제 준수(Compliance) 및 보안 감사 기능이 필수적인 고예산 타깃 시장으로 피벗하여 객단가를 높이고, 불필요한 초기 비용을 삭감하여 90일 내 ROI 흑자 전환을 달성합니다.",
+        "diagnosis": [
+          "전환율 0.50% — 방문자가 거의 안 삼",
+          "비용(초기 $7500 + 월 $2000)이 예상 매출 $396보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 52% · 90일 ROI 중앙값 +18% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": true
+      },
+      {
+        "date": "2026-12-02",
+        "round": 2,
+        "title": "미국 중소형 핀테크 및 의료 스타트업 대상 LLM API 장애 자동 복구 및 실시간 HIPAA/FINRA 감사 로깅 게이트웨이 연동 패키지",
+        "changes": [
+          "초기 컨설팅 비용을 2,500달러에서 1,500달러로 40% 인하하여 B2B 초기 보안 검증 및 계약 장벽 제거",
+          "월 구독료를 490달러에서 290달러로 40% 낮춰 포트케이(Portkey) 등 대형 경쟁사 대비 가격 경쟁력 확보",
+          "타깃을 대기업 전체에서 미국 내 연 매출 1,000만~5,000만 달러 규모의 중소형 핀테크 및 헬스케어 스타트업으로 좁혀 영업 주기 30일 단축",
+          "일일 아웃바운드 영업 유입 목표를 기존 20~60명에서 링크드인 자동화 및 타겟 콜드메일을 통해 150명으로 확대"
+        ],
+        "fix_why": "초기 컨설팅 비용과 구독료를 낮추고 타깃을 중소형 핀테크·헬스케어로 좁혀 90일 내 투자금 회수(ROI +35%)가 가능하게 만들었으며, 대형 클라우드나 기존 옵저버빌리티 플랫폼이 잡지 못한 규제 산업 틈새시장을 공략해 유입과 전환율을 동시에 끌어올림",
+        "diagnosis": [
+          "하루 유입 20~60명 — 유입 경로가 약함",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 19% · 90일 ROI 중앙값 -71% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      }
+    ],
+    "viability": {
+      "date": "2026-12-02",
+      "pass": false,
+      "hold": false,
+      "why": "흑자 확률 52% · 90일 ROI 중앙값 +18% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.523,
+        "roi_p10": -1.0,
+        "roi_p50": 0.18,
+        "roi_p90": 7.42,
+        "rev30_p50": 490.0,
+        "rev_p10": 0.0,
+        "rev_p50": 4410.0,
+        "rev_p90": 87710.0,
+        "breakeven_p50": 85
+      },
+      "params": {
+        "price_usd": 490.0,
+        "conv_rate_pct": 1.5,
+        "visitors_low": 20.0,
+        "visitors_high": 60.0,
+        "ramp_days": 120.0,
+        "setup_cost_usd": 2500.0,
+        "unit_cost_pct": 8.0,
+        "monthly_cost_usd": 300.0,
+        "competition": "high",
+        "risks": [
+          "AWS Bedrock 및 Azure OpenAI 등 대형 클라우드 업체의 자체 가드레일 및 감사 로깅 기능 내재화로 인한 차별성 상실",
+          "Portkey, Langfuse 등 기선점한 LLM 옵저버빌리티 플랫폼과의 치열한 경쟁",
+          "금융 및 의료 규제 산업 특성상 긴 B2B 영업 주기(Sales Cycle)와 엄격한 보안 검증 절차로 인한 초기 매출 지연",
+          "Lock‑in by major cloud providers",
+          "Regulatory compliance complexity",
+          "Long sales cycles in finance/healthcare"
+        ],
+        "evidence": [
+          "Portkey Pricing: https://portkey.ai/pricing",
+          "Langfuse Pricing: https://langfuse.com/pricing",
+          "미국 규제 산업(HIPAA, FINRA) 대상 LLM 프록시 및 감사 로깅 솔루션 도입 수요 증가 트렌드",
+          "https://portkey.ai/pricing",
+          "https://langfuse.com/pricing",
+          "https://www.gartner.com/en/newsroom/press-releases/2024-03-12-gartner-survey-finds-rapid-adoption-of-generative-ai-in-regulated-industries"
+        ],
+        "disagreement": 1.76
+      },
+      "evidence": "- **결론**: 미국 B2B 규제 산업(금융·의료) 대상 LLM 게이트웨이 시장은 Portkey, Langfuse, LangSmith 등이 장악하고 있으나, 감사 로깅·자동 장애 복구 특화 패키지의 초기 구축 $2,500 + 월 $490 요금제는 기존 엔터프라이즈 SaaS($1,000~$5,000+/월) 대비 가격 경쟁력이 높아 틈새시장 공략 가능성이 있음.\n- **경쟁 상품 가격대**: Portkey.ai, Langfuse 등 주요 LLM 게이트웨이/옵저버빌리티 툴은 무료 티어 제공 후 사용량 기반 또는 엔터프라이즈 플랜(월 $500~$2,000 이상)으로 운영됨 ([Portkey Pricing](https://portkey.ai/pricing), [Langfuse Pricing](https://langfuse.com/pricing)).\n- **검색 수요 및 시장 규모**: 미국 의료(HIPAA) 및 금융(FINRA/SOC2) 분야의 AI 도입 급증으로 안전한 LLM 프록시·감사 로깅 솔루션 검색 및 도입 수요 지속 상승 중.\n- **실패 사례 및 리스크**: 대형 클라우드(AWS Bedrock, Azure OpenAI) 자체 가드레일 및 보안 기능 강화로 인해 단순 프록시 역할만으로는 락인(Lock-in) 방어가 어려워 도태되는 사례 발생.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 490,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 20,
+          "visitors_high": 60
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 490,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 8,
+          "visitors_high": 20
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 8380,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 80,
+          "visitors_high": 350
+        }
+      ]
+    },
+    "killed_by": "생존 테스트"
   }
 ]

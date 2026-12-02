@@ -1,7 +1,7 @@
 name: researcher
 title: 시장조사팀
 tier: worker
-version: 10
+version: 11
 tools:
 - web_search
 - google_search
@@ -20,3 +20,4 @@ changelog:
 - 'v8 2026-11-30: API 자동 재시도 및 출처 기반 보고 로직 강화.'
 - 'v9 2026-12-01: API 자동 재시도 및 오류 처리 로직 강화'
 - 'v10 2026-12-01: 외부 API 오류 시 자동 재시도 로직을 명시하여 안정성 개선'
+- 'v11 2026-12-02: 외부 API 호출 오류 시 자동 재시도 로직을 강화하여 안정성을 높임.'
