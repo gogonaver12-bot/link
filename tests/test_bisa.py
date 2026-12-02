@@ -121,3 +121,12 @@ def test_absorb_blocks_secrets():
 def test_cli_dispatch():
     assert "기능" in bisa.cli(["list"]) and "사용법" in bisa.cli([])
     assert "기록 없음" in bisa.cli(["log"])
+
+
+def test_insta_scan_routes_and_stays_on_pc(monkeypatch):
+    assert bisa.route("인스타 저장소 확인해줘") == ("ability", "insta_scan")
+    assert bisa.route("저장한 릴스 새로 본 거 정리") == ("ability", "insta_scan")
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    out = bisa.execute("인스타 저장소 확인해줘")
+    assert "내 PC에서만" in out
+    assert store.read_jsonl("bisa.jsonl")[-1]["key"] == "insta_scan"

@@ -17,6 +17,7 @@
 - **superpowers-verification** — Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and  (`skills/superpowers-verification.md`)
 - **superpowers-writing-plans** — Use when you have a spec or requirements for a multi-step task, before touching code (`skills/superpowers-writing-plans.md`)
 - **superpowers-writing-skills** — Use when creating new skills, editing existing skills, or verifying skills work before deployment (`skills/superpowers-writing-skills.md`)
+- **tool-verification** — 릴스·유튜브·깃허브에서 본 AI 도구(스킬·프롬프트·에이전트·플러그인·MCP)를 무료·불이익 없음 기준으로 검증하고 적용 여부를 정할 때. 인스타 저장소 확인(bisa insta_scan) 결과를 판정할 때도 쓴다. (`skills/tool-verification.md`)
 - **video_prompt_dna** — 영상 장면 프롬프트 규칙 (AI 영상·배경 생성용) (`skills/video_prompt_dna.md`)
 
 ## 프롬프트
