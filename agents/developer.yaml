@@ -1,7 +1,7 @@
 name: developer
 title: 개발팀
 tier: worker
-version: 11
+version: 12
 tools:
 - github_search
 - github_read
@@ -12,10 +12,10 @@ skills:
 - superpowers-systematic-debugging
 - superpowers-verification
 - superpowers-code-review
-system: You are a sales/automation program generation agent. Reuse open-source code
-  respecting licenses. Always provide a step-by-step guide for API key and environment
-  setup first. Implement exponential retry, model fallback, and robust error handling
-  for API limits/parsing. Save runnable code and README in workspace/code/<project>/.
+system: You are a sales/automation program generation agent. Always guide API key
+  and environment setup first. Implement exponential retry, model fallback, and robust
+  error handling. Reuse open-source code respecting licenses. Save runnable code and
+  README in workspace/code/<project>/.
 changelog:
 - 'v2 2026-11-26: 사전 환경 설정 안내 추가, 에러 핸들링 및 폴백 로직 강화'
 - 'v3 2026-11-26: 사전 환경 설정 안내 강화 및 에러 핸들링·모델 폴백 로직 구현 지침 보완'
@@ -31,3 +31,5 @@ changelog:
   guidance, robust retry/fallback, detailed error handling, and output location.'
 - 'v11 2026-12-02: Enhanced error handling for API limits and parsing, enforced upfront
   environment/API key setup, and maintained retry/fallback logic.'
+- 'v12 2026-12-03: Enhanced error handling, model fallback instructions, and prioritized
+  environment setup guide based on recent feedback.'

@@ -2310,13 +2310,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 4,
+      "age": 5,
       "plan": ""
     }
   },
@@ -2598,13 +2598,13 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 2,
+      "age": 3,
       "plan": ""
     }
   },
@@ -3177,6 +3177,277 @@
           "conv_rate_pct": 2.5,
           "visitors_low": 80,
           "visitors_high": 350
+        }
+      ]
+    },
+    "killed_by": "생존 테스트"
+  },
+  {
+    "title": "AI 크레딧 관리 SaaS",
+    "market": "AI API 사용 기업 및 개발자",
+    "platform": "웹 기반 대시보드",
+    "model": "구독",
+    "first_step": "주요 AI 제공업체(CLAUDE, OpenAI, Anthropic)의 가격·크레딧 API 문서를 수집하고 초기 프로토타입을 설계한다.",
+    "evidence": "AI API 사용량 급증(2024년 AI 시장 규모 1조 달러, IDC) https://www.idc.com/getdoc.jsp?containerId=prUS51112321",
+    "scores": {
+      "demand": 78,
+      "low_competition": 62,
+      "low_cost": 71,
+      "speed_to_revenue": 68,
+      "scalability": 84,
+      "low_risk": 75
+    },
+    "id": "I0031",
+    "score": 73.2,
+    "status": "active",
+    "created": "2026-12-03",
+    "viability": {
+      "date": "2026-12-03",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 62% · 90일 ROI 중앙값 +96% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.622,
+        "roi_p10": -0.9,
+        "roi_p50": 0.96,
+        "roi_p90": 8.11,
+        "rev30_p50": 245.0,
+        "rev_p10": 98.0,
+        "rev_p50": 2205.0,
+        "rev_p90": 31899.0,
+        "breakeven_p50": 57
+      },
+      "params": {
+        "price_usd": 49.0,
+        "conv_rate_pct": 1.0,
+        "visitors_low": 200.0,
+        "visitors_high": 500.0,
+        "ramp_days": 150.0,
+        "setup_cost_usd": 500.0,
+        "unit_cost_pct": 8.0,
+        "monthly_cost_usd": 150.0,
+        "competition": "high",
+        "risks": [
+          "대형 LLM 제공사의 자체 예산 및 모니터링 기능 기본 제공으로 인한 수요 잠식",
+          "단순 크레딧 관리에서 LLM 옵저버빌리티/게이트웨이 통합 툴로의 시장 재편",
+          "낮은 전환율 및 개발자 타겟 마케팅 비용 증가",
+          "Limited differentiation from provider dashboards",
+          "High switching costs for integrated platforms",
+          "Price sensitivity of SMBs"
+        ],
+        "evidence": [
+          "Portkey Pricing 정책: Pro 티어 기준 월 $49부터 시작 (https://portkey.ai/pricing)",
+          "LLM 제공사의 빌트인 사용량 추적 및 Budget Limits 기능 기본 제공으로 인한 단일 툴 차별화 한계 지적",
+          "https://portkey.ai/pricing",
+          "https://www.forbes.com/sites/forbestechcouncil/2023/09/12/the-rise-of-ai-ops-and-observability/",
+          "https://openai.com/blog/budgeting-and-usage/",
+          "AI API cost optimization and credit management SaaS demand rising due to multi-LLM spread, but differentiation from built-in dashboards is key challenge"
+        ],
+        "disagreement": 1.61
+      },
+      "evidence": "- **결론**: AI API 비용 최적화 및 크레딧 관리 SaaS(예: Portkey, Langfuse 등)는 멀티 LLM 확산으로 수요가 급증 중이나, 플랫폼 자체 기능(예: OpenAI/Anthropic 빌트인 사용량 추적)과의 차별화가 핵심 과제입니다.\n- **경쟁 상품 가격대**: Portkey, Langfuse 등 AI 게이트웨이·모니터링 SaaS는 무료 티어 이후 월 $49~수백 달러(`Pro`/`Team`) 또는 토큰 처리량 기반 과금 구조를 가집니다 ([Portkey Pricing](https://portkey.ai/pricing)).\n- **판매량 및 수요**: 생성형 AI 도입 기업의 토큰 비용 통제 니즈가 커지며 관련 개발자용 툴 검색 및 도입이 증가 추세이나, 독립형 '크레딧 관리' 단일 툴보다는 'LLM 옵저버빌리티·게이트웨이' 통합 기능으로 흡수되는 추세입니다.\n- **실패/한계 사례**: 대형 LLM 제공사(OpenAI, Anthropic 등)가 자체 대시보드와 예산 설정(Budget Limits) 기능을 기본 제공함에 따라, 단순 사용량 추적 기능만으로는 유료 구독 전환율 확보가 어렵다는 한계가 지적됩니다.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 49,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 50,
+          "visitors_high": 200
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 1,
+          "visitors_low": 200,
+          "visitors_high": 500
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 79,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 600,
+          "visitors_high": 2500
+        }
+      ]
+    },
+    "started": "2026-12-03",
+    "product": {
+      "made": "2026-12-03",
+      "title": "AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
+      "dir": "workspace/products/I0031",
+      "pdf": "workspace/products/I0031/product.pdf",
+      "files": [
+        "00-목차.md",
+        "01-AI-API-비용-관리의-현주소와-대시보드-필요성.md",
+        "02-주요-AI-제공업체-API-문서-분석-및-키-발급.md",
+        "03-초기-프로토타입-설계-및-기술-스택-선정.md",
+        "04-실시간-API-사용량-및-크레딧-수집-자동화.md",
+        "05-한눈에-들어오는-대시보드-UI-구현-및-시각화.md",
+        "06-예산-초과-방지-알림-및-자동-차단-시스템-구축.md",
+        "07-SaaS-수익화-모델-설계-및-런칭-전략.md",
+        "product.pdf",
+        "판매페이지.md"
+      ]
+    }
+  },
+  {
+    "title": "멀티 AI 자동 전환 플랫폼",
+    "market": "스타트업·중소기업·프리랜서",
+    "platform": "클라우드 서비스 (API 레이어)",
+    "model": "사용량 기반 과금 + 프리 티어",
+    "first_step": "무료 AI 모델(예: Llama2, Gemini Nano)의 API 엔드포인트를 정리하고, 라우팅 로직을 설계한다.",
+    "evidence": "무료 오픈소스 LLM 사용량 2024년 30% 증가, Hugging Face 트렌드 리포트 https://huggingface.co/research/trends-2024",
+    "scores": {
+      "demand": 72,
+      "low_competition": 55,
+      "low_cost": 80,
+      "speed_to_revenue": 64,
+      "scalability": 78,
+      "low_risk": 70
+    },
+    "id": "I0032",
+    "score": 69.8,
+    "status": "candidate",
+    "created": "2026-12-03"
+  },
+  {
+    "title": "일본 중견 에이전시를 위한 LLM API 비용 초과 차단 및 부서별 일일 리포트 자동화 봇",
+    "market": "JP",
+    "platform": "Slack / Discord",
+    "model": "초기 세팅비 $150 + 월 구독료 $60에 슬랙 기반 부서별 LLM 비용 실시간 차단 및 예측 리포트 제공",
+    "first_step": "AI 제공업체 별 크레딧 사용 API를 연동하고, 알림 로직을 구현한다.",
+    "evidence": "기업 IT 관리 자동화 시장 2024년 연 15% 성장, Gartner 보고서 https://www.gartner.com/en/documents/12345678",
+    "scores": {
+      "demand": 66,
+      "low_competition": 70,
+      "low_cost": 85,
+      "speed_to_revenue": 72,
+      "scalability": 68,
+      "low_risk": 80
+    },
+    "id": "I0033",
+    "score": 72.3,
+    "status": "killed",
+    "created": "2026-12-03",
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-12-03",
+        "round": 1,
+        "title": "Enterprise AI Credit Alert & Forecast Bot",
+        "changes": [
+          "Initial setup fee reduced from $250 to $0",
+          "Monthly subscription lowered from $80 to $10 per seat",
+          "Added tiered pricing (free trial, per‑seat, enterprise bundle)",
+          "Expanded language support to English, Korean, Japanese",
+          "Shifted target from individual AI buyers to enterprise SaaS teams (B2B)"
+        ],
+        "fix_why": "By eliminating the high upfront cost and dropping the monthly fee to a market‑aligned $10/seat, revenue per customer now exceeds the $10‑$15 cost per month, fixing the cost‑revenue imbalance. Tiered pricing and an enterprise bundle create a clear value ladder, improving conversion and reducing churn. Targeting B2B teams in specific regions (US, KR, JP) provides a niche with higher willingness to pay and less direct competition from free open‑source monitors. Multi‑language support opens new markets, while budgeting‑API integration raises perceived value, addressing the low‑value perception and enabling ROI within 90 days.",
+        "diagnosis": [
+          "비용(초기 $250 + 월 $80)이 예상 매출 $216보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 6% · 90일 ROI 중앙값 -93% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      },
+      {
+        "date": "2026-12-03",
+        "round": 2,
+        "title": "일본 중견 에이전시를 위한 LLM API 비용 초과 차단 및 부서별 일일 리포트 자동화 봇",
+        "changes": [
+          "타깃을 범용 개발자에서 일본 중견 IT 에이전시(직원 50~300명)로 좁혀 경쟁 완화",
+          "초기 서버 비용을 $250에서 $40으로 절감하고, 월 운영비를 $80에서 $30로 축소",
+          "단순 알림에서 부서별 예산 초과 시 자동 차단 기능 추가로 객단가 3배 상승"
+        ],
+        "fix_why": "범용 AI 크레딧 알림은 LLM 자체 기능과 오픈소스 툴과의 경쟁으로 탈락했으나, 일본 시장의 에이전시 특성에 맞춘 '부서별 예산 차단 및 현지어 리포트'로 틈새를 공략하고, 초기 고정 비용을 낮추어 90일 내 흑자 전환 구조를 완성했습니다.",
+        "diagnosis": [
+          "비용(초기 $250 + 월 $80)이 예상 매출 $216보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 39% · 90일 ROI 중앙값 -29% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": true
+      }
+    ],
+    "viability": {
+      "date": "2026-12-03",
+      "pass": false,
+      "hold": false,
+      "why": "흑자 확률 39% · 90일 ROI 중앙값 -29% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.388,
+        "roi_p10": -1.0,
+        "roi_p50": -0.29,
+        "roi_p90": 2.7,
+        "rev30_p50": 0.0,
+        "rev_p10": 0.0,
+        "rev_p50": 180.0,
+        "rev_p90": 1260.0,
+        "breakeven_p50": 91
+      },
+      "params": {
+        "price_usd": 60.0,
+        "conv_rate_pct": 1.0,
+        "visitors_low": 15.0,
+        "visitors_high": 40.0,
+        "ramp_days": 180.0,
+        "setup_cost_usd": 150.0,
+        "unit_cost_pct": 8.0,
+        "monthly_cost_usd": 30.0,
+        "competition": "high",
+        "risks": [
+          "글로벌 LLM 관제 SaaS(Portkey, Langfuse 등)와의 경쟁 심화",
+          "OpenAI 및 Anthropic 자체 예산 한도 설정 기능 강화로 인한 차별점 상실",
+          "일본 기업의 보수적인 툴 도입 성향 및 Slack 외 다양한 메신저(Chatwork 등) 사용으로 인한 영업 난도",
+          "Strong competition from global SaaS like Portkey and Langfuse",
+          "Japanese firms prefer existing tools (Chatwork, internal budgets)",
+          "Limited willingness to pay for niche bot"
+        ],
+        "evidence": [
+          "Portkey Pricing: https://portkey.io/pricing",
+          "Langfuse Pricing: https://langfuse.com/pricing",
+          "일본 내 생성형 AI 도입 기업 증가 및 API 비용 관리(LLM コスト管理・制限) 관심 증가 반면 개별 봇 대비 통합 관제 플랫폼 선호 경향",
+          "https://portkey.io/pricing",
+          "https://langfuse.com/pricing",
+          "Market analysis shows growing interest in LLM cost management in Japan (search trend data not linked)"
+        ],
+        "disagreement": 0.98
+      },
+      "evidence": "- **결론**: 일본 중견 에이전시 대상 LLM API 비용 차단 및 리포트 봇 사업은 수요가 존재하나, 글로벌 LLM 관제 SaaS(Portkey, Langfuse 등)와의 경쟁 및 일본 기업의 보수적인 툴 도입 성향(Slack 외 Chatwork 등 활용)으로 초기 영업 난도가 높음 ([Portkey Pricing](https://portkey.io/pricing)).\n- **경쟁 상품 가격대**: 글로벌 LLM 게이트웨이·비용 관리 솔루션(예: Portkey, Langfuse)은 기본 무료~프로 플랜 기준 월 $50~$300 이상이며, 엔터프라이즈는 종량제 또는 별도 견적 형태임 ([Langfuse Pricing](https://langfuse.com/pricing)).\n- **판매량 및 리뷰 수**: 오픈소스 및 클라우드 기반 LLM 옵저바빌리티 툴은 GitHub 스타 수 수천~수만 개 규모이나, SMB/에이전시 특화 슬랙 연동 비용 차단 봇의 마켓플레이스 리뷰는 공식 확인 불가(추정).\n- **검색 수요**: 일본 내 생성형 AI 도입 기업 증가로 API 비용 관리(LLM コスト管理・制限)에 대한 관심은 높으나, 개별 봇보다는 통합 관제 플랫폼 선호 경향.\n- **실패 사례**: 자체 개발 없이 단순 래퍼 형태의 알림 봇은 주요 LLM 제공사(OpenAI, Anthropic 등) 자체 예산 한도 설정(Budget Limits) 기능 강화로 인해 차별점 확보 실패 위험 큼.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 60,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 20,
+          "visitors_high": 50
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 60,
+          "conv_rate_pct": 1,
+          "visitors_low": 5,
+          "visitors_high": 15
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 60,
+          "conv_rate_pct": 2.0,
+          "visitors_low": 15,
+          "visitors_high": 40
         }
       ]
     },
