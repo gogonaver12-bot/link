@@ -7,3 +7,5 @@ audio_src/
 tools/audio_pack/.audio_key
 .venv/
 .pytest_cache/
+research/video/*/frames/
+research/video/*/video.*

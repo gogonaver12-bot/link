@@ -6,6 +6,8 @@
 - **ai-secretary** — PPT 강의·강의 조사자료 정리·사진/이미지 생성·AI 팀원 지시를 오더 한 줄로 처리하는 LINK AI 비서(bisa) 사용법. 사용자가 강의 자료, 발표 PPT, 슬라이드, 조사 정리, 이미지/사진 생성, 새 에이전트 추가를 원할 때. (`skills/ai-secretary.md`)
 - **company_work_prompts** — 업무 비서용 프롬프트 15종 — 이메일, 회의록, 주간보고, 기획서, 엑셀, 요약, 보고 문장, 우선순위, 클레임, PPT, 채용, 협상, 매뉴얼, 브레인스토밍 (`skills/company_work_prompts.md`)
 - **game-broken-crown** — Use when working on the Unity game "부서진 왕관" (Broken Crown) — design, levels, balance, performance, or upgrading the game session's skills/pr (`skills/game-broken-crown.md`)
+- **game-genre-research** — Use when the user wants to find popular or well-made games in a genre they're making and borrow features, systems, themes, or UI ideas (benc (`skills/game-genre-research.md`)
+- **game-video-analysis** — Use when the user shares a game video (YouTube, Steam trailer, gameplay file) or wants trailers analyzed for UI, HUD, systems, theme, pacing (`skills/game-video-analysis.md`)
 - **growth-marketing-os-funnel-decomposition** — Senior performance analyst skill that answers "why did sales drop (or jump)?" using rigorous funnel decomposition. Use whenever store metric (`skills/growth-marketing-os-funnel-decomposition.md`)
 - **local-shorts-factory** — Use when the user wants a horror 3D or AI news short rendered with the PC video factory (Supertonic TTS, Blender) instead of the cloud pipel (`skills/local-shorts-factory.md`)
 - **mkt-copywriting** — When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead (`skills/mkt-copywriting.md`)

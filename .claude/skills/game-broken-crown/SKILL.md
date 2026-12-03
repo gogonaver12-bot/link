@@ -16,9 +16,10 @@ description: "Use when working on the Unity game '부서진 왕관' (Broken Crow
 
 ## 절차
 1. 할 일 → `prompts/game/prompts.md`에서 맞는 프롬프트 선택(기획·레벨·밸런스·성능·폴리싱).
-2. Unity 작업은 관련 unity 스킬 우선: `unity:craft-game-floors`(완성도), `unity-perf:unity-performance`(성능), `unity:ui`(UI).
-3. 바꾸기 전후로 스모크 테스트(에디터 닫고 배치모드) → 결과·FPS를 `data/game/broken-crown.jsonl`에 한 줄 기록.
-4. 잘 된 방법은 이 스킬 '배운 점'에 1줄 추가 → `python -m mother hub`.
+2. 새 기능·시스템·UI를 정할 땐 먼저 `game-genre-research`(인기작 순위)·`game-video-analysis`(트레일러 분석)로 레퍼런스를 본다.
+3. Unity 작업은 관련 unity 스킬 우선: `unity:craft-game-floors`(완성도), `unity-perf:unity-performance`(성능), `unity:ui`(UI).
+4. 바꾸기 전후로 스모크 테스트(에디터 닫고 배치모드) → 결과·FPS를 `data/game/broken-crown.jsonl`에 한 줄 기록.
+5. 잘 된 방법은 이 스킬 '배운 점'에 1줄 추가 → `python -m mother hub`.
 
 ## 배운 점
 - (비어 있음 — 업그레이드할 때마다 1줄씩)
