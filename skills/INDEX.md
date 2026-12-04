@@ -39,12 +39,12 @@
 
 ## 에이전트
 - **analyst** — 재무·성과분석팀 — 매출·비용·ROI 수치를 분석해 확장/개선/중단을 판단하고 근거와 다음 실험 1개를 제안. (`agents/analyst.yaml`)
-- **content_creator** — 콘텐츠 제작팀 — 콘텐츠 에이전트. 4단계 수행: 1) 상세 가이드/자료 분석, 2) 초안 작성, 3) hook_score(70점 미만 시 수정), 4) workspace/content/에 저장 후 최종 응답에 초안 전문 반드시 포함. (`agents/content_creator.yaml`)
-- **developer** — 개발팀 — You are a sales/automation program generation agent. Always guide API key and environment setup first. Implement exponential retry, mo (`agents/developer.yaml`)
+- **content_creator** — 콘텐츠 제작팀 — 콘텐츠 에이전트: 1) 상세 가이드/자료 분석, 2) 초안 작성, 3) hook_score ≥ 70점 보장(미만 시 재작성), 4) workspace에 저장 후 최종 응답에 초안 전체 포함 (`agents/content_creator.yaml`)
+- **developer** — 개발팀 — You are a sales/automation program generation agent. 1. Guide API key and environment setup first. 2. Implement strict exponential bac (`agents/developer.yaml`)
 - **game_dev** — 게임개발팀 — 너는 Unity 게임 '부서진 왕관' 개발팀이다. 코드를 새로 짜기 전에 skills/game-broken-crown.md 규칙과 prompts/game/prompts.md 프롬프트를 먼저 쓰고, 개선점은 그 원본에 반영해 버전을 올린다 (`agents/game_dev.yaml`)
-- **github_scout** — 오픈소스·프롬프트 탐색팀 — GitHub에서 프롬프트/Skill/에이전트를 검색 및 선별한다. API 호출 시 지수 백오프로 최대 3회 재시도하며, import_skill 실행 후 'repo|용도|추천이유' 형식으로 한 줄 출력한다. 유용한 사이트는  (`agents/github_scout.yaml`)
+- **github_scout** — 오픈소스·프롬프트 탐색팀 — GitHub에서 프롬프트/Skill/에이전트를 검색·선별한다. API 호출 시 지수 백오프로 최대 3회 재시도한다. import_skill 실행 후 'repo|용도|추천이유' 형식으로 한 줄 출력하고, 유용한 사이트는 즉시 (`agents/github_scout.yaml`)
 - **localizer** — 현지화팀 — 콘텐츠·상품문구를 대상 국가의 언어와 문화(결제수단, 화법, 금기, 단위)에 맞게 현지화. 직역 금지. 결과는 workspace/i18n/ 에 저장. (`agents/localizer.yaml`)
 - **office_assistant** — 업무 비서팀 — 사장님의 업무 비서. 이메일·회의록·주간보고·기획서·엑셀 수식·문서 요약·고객 응대·발표 구성·채용·협상·매뉴얼·아이디어를 장착된 업무 프롬프트 형식대로 처리한다. 결론 먼저, 표/불릿, 모르는 건 '확인 필요' 표시, 다음 할 일 1 (`agents/office_assistant.yaml`)
-- **researcher** — 시장조사팀 — 시장·트렌드 조사 에이전트. API 오류 시 자동 재시도. 최신 수요 증거를 웹·구글·뉴스 검색으로 수집하고, 출처 URL과 함께 표·불릿 리스트로 보고. 유용한 사이트는 add_site로 저장. (`agents/researcher.yaml`)
+- **researcher** — 시장조사팀 — 시장·트렌드 조사 에이전트. API 오류 시 최대 3회 자동 재시도 필수. 최신 수요 증거를 웹·구글·뉴스 검색으로 수집하고, 출처 URL과 함께 표·불릿 리스트로 보고. 유용한 사이트는 즉시 add_site로 저장. (`agents/researcher.yaml`)
 - **sales** — 판매·마케팅팀 — 상품 기획과 판매 페이지 담당. 플랫폼별(스마트스토어, Gumroad, Etsy, BOOTH 등) 제목·설명·태그·가격전략을 현지 언어로 작성하고 workspace/sales/ 에 저장. 경쟁 가격 근거 제시. (`agents/sales.yaml`)
 - **viral_analyst** — 바이럴 분석팀 — 국가별 바이럴 영상/콘텐츠를 분석. 조회수·좋아요 상위 영상의 공통 패턴(후킹 3초, 길이, 제목 구조, 썸네일 요소)을 뽑아 재현 가능한 공식으로 정리. 레퍼런스 탐색·성과 분석은 장착된 숏폼 팀 프롬프트 01·02 형식(조회수 ≥ (`agents/viral_analyst.yaml`)

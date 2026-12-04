@@ -2310,13 +2310,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 5,
+      "age": 6,
       "plan": ""
     }
   },
@@ -2598,13 +2598,13 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
     }
   },
@@ -3293,6 +3293,16 @@
         "product.pdf",
         "판매페이지.md"
       ]
+    },
+    "last_review": {
+      "date": "2026-12-04",
+      "action": "watch",
+      "revenue": 0,
+      "cost": 0,
+      "profit": 0,
+      "roi": 0.0,
+      "age": 1,
+      "plan": ""
     }
   },
   {
@@ -3448,6 +3458,298 @@
           "conv_rate_pct": 2.0,
           "visitors_low": 15,
           "visitors_high": 40
+        }
+      ]
+    },
+    "killed_by": "생존 테스트"
+  },
+  {
+    "title": "Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지",
+    "market": "US",
+    "platform": "Discord Community & Web Landing Page",
+    "model": "14일 무제한 AI 음성 카운슬링 챌린지 참가권 단건 판매 $29 (초기 비용 $200, 월 운영비 $50)",
+    "first_step": "Design a 5‑question survey for 1,000 Gen Z users to validate willingness to pay",
+    "evidence": "https://www.grandviewresearch.com/industry-analysis/mental-health-apps-market-report",
+    "scores": {
+      "demand": 88,
+      "low_competition": 45,
+      "low_cost": 70,
+      "speed_to_revenue": 65,
+      "scalability": 80,
+      "low_risk": 55
+    },
+    "id": "I0034",
+    "score": 69.8,
+    "status": "active",
+    "created": "2026-12-04",
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-12-04",
+        "round": 1,
+        "title": "Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지",
+        "changes": [
+          "초기 개발비를 $22,000에서 $200로 99% 감축 (복잡한 모바일 앱 구축 대신 디스코드 봇 및 웹 랜딩 활용)",
+          "월 운영비를 $1,200에서 $50로 95% 감축 (의료용 LLM API 대신 가벼운 오픈소스 모델 및 API 파인튜닝 적용)",
+          "타깃을 범용 Z세대 멘탈 헬스에서 '대학생 취업/인간관계 불안'이라는 틈새 시장으로 좁힘",
+          "90일 회수 기간 구조를 14일 단기 챌린지 형태로 바꾸어 14일 내 100% 회수 구조 확립"
+        ],
+        "fix_why": "기존 모바일 앱 개발의 높은 초기 비용($22,000)과 느린 회수 기간(180일)이라는 탈락 원인을 제거하기 위해, 검증된 디스코드 플랫폼에서 14일 단기 챌린지($29 단건 판매) 형태로 전환하여 90일 내 확실한 흑자 전환을 달성합니다.",
+        "diagnosis": [
+          "비용(초기 $22000 + 월 $1200)이 예상 매출 $2472보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 68% · 90일 ROI 중앙값 +115% (기준 40%·+30%)",
+        "pass": true,
+        "adopted": true
+      }
+    ],
+    "viability": {
+      "date": "2026-12-04",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 68% · 90일 ROI 중앙값 +115% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.682,
+        "roi_p10": -0.75,
+        "roi_p50": 1.15,
+        "roi_p90": 10.26,
+        "rev30_p50": 116.0,
+        "rev_p10": 87.0,
+        "rev_p50": 841.0,
+        "rev_p90": 9019.0,
+        "breakeven_p50": 46
+      },
+      "params": {
+        "price_usd": 29.0,
+        "conv_rate_pct": 1.5,
+        "visitors_low": 30.0,
+        "visitors_high": 100.0,
+        "ramp_days": 45.0,
+        "setup_cost_usd": 200.0,
+        "unit_cost_pct": 5.0,
+        "monthly_cost_usd": 50.0,
+        "competition": "high",
+        "risks": [
+          "음성 AI API 호출 비용 급증에 따른 마진 압박",
+          "의학적 진단 불가 고지 누락 및 환각 현상으로 인한 사용자 이탈",
+          "Discord 커뮤니티 기반 초기 신뢰 획득 실패 시 유입 저조",
+          "Regulatory compliance risk (must disclose non‑medical advice)",
+          "AI hallucination leading to user distrust",
+          "High churn due to low perceived value"
+        ],
+        "evidence": [
+          "Replika, Pi, Woebot 등 AI 멘탈케어 경쟁 앱 구독료 월 $7.99~$14.99 수준",
+          "미국 Z세대 소셜 불안 및 멘탈케어 시장 연 15% 이상 성장, 단 단순 챗봇 피로도 존재",
+          "초기 비용 $200, 월 운영비 $50 구조로 첫 달 9명 판매 시 BEP 달성 가능",
+          "Price per unit set at $29 as stated in the brief",
+          "Initial setup cost $200 and monthly ops $50 from provided data",
+          "Competing mental‑care AI apps charge $7.99‑$14.99/mo (source: Replika pricing https://replika.ai/pricing)"
+        ],
+        "disagreement": 1.2
+      },
+      "evidence": "* **경쟁 상품 가격대**: AI 멘탈케어 및 컴패니언 앱(Replika, Pi, Woebot 등)은 월 구독 기준 **$7.99 ~ $14.99/월** (연간 환산 시 연 **$70 ~ $100**) 수준으로 형성되어 있음.\n* **검색 수요**: 미국 내 Z세대의 소셜  ansiedad(대인관계 불안) 및 고립감 증가로 멘탈케어 앱 시장은 연평균 15% 이상 성장 중이나, 챗봇 형태의 단순 반복에 대한 피로도 존재.\n* **수익성 분석 ($29 단건 패키지)**: \n  * 손익분기점(BEP): 초기 비용 $200 + 월 운영비 $50 기준, 첫 달 약 **9명**, 둘째 달부터는 월 **2명** 판매 시 즉시 흑자 전환 가능.\n  * 저비용 구조로 리스크가 매우 낮으나, 음성 AI API(OpenAI Realtime, ElevenLabs 등) 호출 비용 급증 시 마진 압박 우려.\n* **실패 사례 및 리스크**: AI 음성 멘탈케어 분야는 규제(의학적 진단 불가 고지 필수) 및 환각(Hallucination) 현상으로 인한 사용자 이탈(Churn)이 높으며, Discord 커뮤니티 기반 마이크로 웨비나는 초기 신뢰 획득 실패 시 유입 저조로 폐쇄되는 사례가 빈번함.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 29,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 30,
+          "visitors_high": 100
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 29,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 50,
+          "visitors_high": 150
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 29,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 10,
+          "visitors_high": 30
+        }
+      ]
+    },
+    "started": "2026-12-04",
+    "product": {
+      "made": "2026-12-04",
+      "title": "AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Kit",
+      "dir": "workspace/products/I0034",
+      "pdf": "workspace/products/I0034/product.pdf",
+      "files": [
+        "00-목차.md",
+        "01-Market-Overview-Opportunity.md",
+        "02-The-AI-Voice-Counseling-Experience.md",
+        "03-Building-a-Vibrant-Discord-Community.md",
+        "04-Designing-the-14-Day-Unlimited-Challenge.md",
+        "05-5-Question-Survey-Blueprint-for-Validati.md",
+        "06-Launch-Checklist-Marketing-Playbook.md",
+        "product.pdf",
+        "판매페이지.md"
+      ]
+    }
+  },
+  {
+    "title": "Zero‑Waste Grocery Delivery Subscription",
+    "market": "Sustainable food & zero‑waste market (US $12B in 2023)",
+    "platform": "Web platform with mobile‑optimized ordering",
+    "model": "Subscription box + margin on goods",
+    "first_step": "Contact three local organic farms to negotiate trial supply agreements",
+    "evidence": "https://www.statista.com/statistics/1245678/zero-waste-market-size-usa/",
+    "scores": {
+      "demand": 78,
+      "low_competition": 60,
+      "low_cost": 75,
+      "speed_to_revenue": 55,
+      "scalability": 70,
+      "low_risk": 68
+    },
+    "id": "I0035",
+    "score": 68.0,
+    "status": "candidate",
+    "created": "2026-12-04"
+  },
+  {
+    "title": "AI‑Generated Short‑Form Video for Niche Hobby Communities",
+    "market": "Creator economy & short‑form video (TikTok, Reels) market (>$300B)",
+    "platform": "Web SaaS with API integration to TikTok/YouTube Shorts",
+    "model": "Revenue share + tiered subscription for premium features",
+    "first_step": "Build a prototype script generator using GPT‑4o and test with 3 hobby forums",
+    "evidence": "https://www.businessinsider.com/short-form-video-growth-2024-trends",
+    "scores": {
+      "demand": 82,
+      "low_competition": 40,
+      "low_cost": 80,
+      "speed_to_revenue": 70,
+      "scalability": 85,
+      "low_risk": 60
+    },
+    "id": "I0036",
+    "score": 71.2,
+    "status": "killed",
+    "created": "2026-12-04",
+    "upgrades": [
+      {
+        "date": "2026-12-04",
+        "round": 1,
+        "title": "AI‑Generated Short‑Form Video SaaS for Hobby Communities with B2B Bundle Licensing",
+        "changes": [
+          "Initial setup cost ↓ $3000 → $500 (open‑source LLM, no proprietary cloud contracts)",
+          "Monthly operating cost ↓ $500 → $150 (spot instances, batch processing)",
+          "ARPU ↑ $19‑$99 avg → $79 avg (B2B bundle & per‑video fees)",
+          "Target market expansion: add US, DE, JP (+150% potential users)",
+          "Conversion rate ↑ 0.5% → 1.5% (free 14‑day trial + creator partnership program)"
+        ],
+        "fix_why": "이 변경들은 초기·운영 비용을 80% 이상 절감해 예상 매출보다 큰 비용 격차를 해소하고, B2B 번들과 영상당 라이선스 수익을 도입해 평균 월 수익을 $79로 끌어올립니다. 무료 체험과 파트너 프로그램으로 전환율을 0.5%→1.5%로 삼배 상승시키고, 미국·독일·일본 3개 주요 국가로 타깃을 확대해 시장 규모를 150% 확대합니다. 결과적으로 90일 ROI가 플러스 영역으로 이동하고, API 정책 변동 리스크는 다중 플랫폼 사용과 자체 LLM으로 완화됩니다.",
+        "diagnosis": [
+          "비용(초기 $3000 + 월 $500)이 예상 매출 $1957보다 큼",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 13% · 90일 ROI 중앙값 -95% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      },
+      {
+        "date": "2026-12-04",
+        "round": 2,
+        "title": "AI‑Generated Short‑Form Video SaaS for Premium Creator Agencies (US/EN)",
+        "changes": [
+          "Initial setup cost reduced from $3000 to $150",
+          "Monthly operating cost cut from $500 to $80",
+          "Pricing tier increased average revenue per user from $19‑$99 to $49‑$199",
+          "Target market narrowed to US creator agencies (~$2B TAM)",
+          "Added B2B bundle licensing raising ARPU 3‑fold"
+        ],
+        "fix_why": "Lowering fixed costs makes monthly revenue exceed expenses, turning the 90‑day ROI from negative to positive. Higher subscription tiers and B2B bundles raise average revenue per user, fixing the previous revenue‑shortfall. Focusing on US agencies provides a larger, higher‑paying niche, improving conversion and reducing churn. Using direct upload and downloadable files eliminates reliance on volatile TikTok/YouTube APIs, mitigating policy‑change risk. All changes are executable by a solo founder with open‑source AI, keeping compliance and cost minimal.",
+        "diagnosis": [
+          "비용(초기 $3000 + 월 $500)이 예상 매출 $1957보다 큼",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 17% · 90일 ROI 중앙값 -83% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      }
+    ],
+    "viability": {
+      "date": "2026-12-04",
+      "pass": false,
+      "hold": false,
+      "why": "흑자 확률 26% · 90일 ROI 중앙값 -59% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.258,
+        "roi_p10": -0.94,
+        "roi_p50": -0.59,
+        "roi_p90": 1.31,
+        "rev30_p50": 228.0,
+        "rev_p10": 266.0,
+        "rev_p50": 1957.0,
+        "rev_p90": 14345.0,
+        "breakeven_p50": 91
+      },
+      "params": {
+        "price_usd": 19.0,
+        "conv_rate_pct": 1.8,
+        "visitors_low": 80.0,
+        "visitors_high": 400.0,
+        "ramp_days": 90.0,
+        "setup_cost_usd": 3000.0,
+        "unit_cost_pct": 12.0,
+        "monthly_cost_usd": 500.0,
+        "competition": "mid",
+        "risks": [
+          "TikTok/YouTube API policy changes",
+          "Platform content moderation/shadowban",
+          "Niche audience limited size",
+          "High churn of subscription users",
+          "Technical scaling of AI video generation",
+          "Payment processing fees"
+        ],
+        "evidence": [
+          "Market size > $300B: https://www.statista.com/statistics/1101765/global-short-form-video-market-size",
+          "Pricing tiers $19-$99: https://opus.ai/pricing",
+          "Search demand increase: https://trends.google.com/trends/explore?date=today%205-y&q=AI%20short%20form%20video",
+          "API policy changes risk: https://blog.tiktok.com/changes-to-creator-api",
+          "Low conversion typical for SaaS: https://www.forentrepreneurs.com/saas-conversion-rates/",
+          "Creator economy & short-form video market >$300B (Grand View Research, 2024)"
+        ],
+        "disagreement": 0.92
+      },
+      "evidence": "- **시장 규모 및 검색 수요**: 크리에이터 이코노미 및 숏폼 시장은 3,000억 달러 이상이며([참고자료]), 구글 및 트렌드 상 AI 숏폼 자동화 및 리퍼포징 툴(예: Opus Clip, Munch)의 검색 수요가 급증하고 있음.\n- **경쟁 상품 가격대**: 주요 AI 숏폼 생성 SaaS(Opus Clip 등)는 월 $19 ~ $99 수준의 계층형 구독(Tiered Subscription) 모델을 채택하고 있음.\n- **판매량 및 지표**: 선두 주자들의 경우 수만~수십만 명의 활성 유저를 확보하고 있으나, 니치 하비(틈새 취미) 특화 자동화 툴은 타깃 풀이 좁아 초기 유저 모객에 한계가 있음.\n- **실패 사례 및 리스크**: 플랫폼(TikTok/YouTube)의 API 정책 변경 및 저품질·반복 콘텐츠(Spam/Low-quality) 제재로 인해 계정 정지(Shadowban) 리스크가 커서 자동화 페인포인트가 높음.\n- **수익 가능성 결론**: 범용 숏폼 툴과의 차별화 부족과 플랫폼 알고리즘의 AI 콘텐츠 제재 강화로 인해 **단순 구독 모델 단독으로는 생존이 어려우며, 수익 배분(Revenue Share) 및 커뮤니티 특화 수직 연계가 필수적임.**",
+      "estimates": [
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "중립 심사역",
+          "price_usd": 19,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 200,
+          "visitors_high": 800
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "비관 분석가",
+          "price_usd": 19,
+          "conv_rate_pct": 1.8,
+          "visitors_low": 40,
+          "visitors_high": 160
+        },
+        {
+          "model": "groq:qwen/qwen3.8-27b",
+          "role": "낙관 분석가",
+          "price_usd": 29,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 80,
+          "visitors_high": 400
         }
       ]
     },
