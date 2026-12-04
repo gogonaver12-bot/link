@@ -1,0 +1,40 @@
+name: game-kit-sync
+# 게임 스킬·프롬프트·에이전트가 바뀌면(또는 매일 자동 업그레이드 뒤) broken-crown-kit에 자동 반영
+on:
+  push:
+    branches: [main]
+    paths: ["skills/game-*", "prompts/game/**", "agents/game_*", "tools/game/**", "tests/test_game_tools.py"]
+  schedule:
+    - cron: "17 23 * * *"   # 매일 08:17 KST (mother 자동 업그레이드 이후)
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: game-kit-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 토큰 확인
+        id: tok
+        env: { KIT_TOKEN: "${{ secrets.KIT_TOKEN }}" }
+        run: |
+          if [ -z "$KIT_TOKEN" ]; then echo "::notice::KIT_TOKEN 시크릿이 없어 건너뜀 (broken-crown-kit 쓰기 권한 토큰 필요)"; echo ok=0 >> "$GITHUB_OUTPUT"; else echo ok=1 >> "$GITHUB_OUTPUT"; fi
+      - if: steps.tok.outputs.ok == '1'
+        uses: actions/checkout@v4
+      - if: steps.tok.outputs.ok == '1'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.tok.outputs.ok == '1'
+        run: pip install -q -r requirements.txt && python -m mother hub && python -m pytest -q tests/test_game_tools.py
+      - if: steps.tok.outputs.ok == '1'
+        uses: actions/checkout@v4
+        with: { repository: gogonaver12-bot/broken-crown-kit, token: "${{ secrets.KIT_TOKEN }}", path: kit }
+      - if: steps.tok.outputs.ok == '1'
+        name: 동기화·푸시
+        run: |
+          bash tools/game/sync_kit.sh kit
+          cd kit
+          git config user.name "game-kit-sync"; git config user.email "game-kit-sync@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -qm "sync: link 게임 스킬·프롬프트·에이전트 자동 반영 ($(date -u +%F))"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break || sleep $((2**i)); done

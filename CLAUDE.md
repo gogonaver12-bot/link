@@ -28,4 +28,5 @@
 - 게임은 코드를 매번 새로 짜지 않고 **스킬·프롬프트·에이전트를 업그레이드하는 방식**으로 만든다: `skills/game-*.md`(제작 규칙) · `prompts/game/`(기획·레벨·밸런스 프롬프트) · `agents/game-*.yaml`(게임팀).
 - 개선점이 생기면 원본(스킬·프롬프트·에이전트)을 고치고 `python -m mother hub`로 묶는다. 나중에 게임 전용 세션에 이 묶음을 그대로 옮겨 업그레이드한다.
 - 공유·외부개발용 사본: `gogonaver12-bot/broken-crown-kit`(비공개). 게임 스킬·프롬프트·에이전트를 고치면 키트에도 같이 반영한다.
+- 자동 반영: main에 게임 파일이 바뀌거나 매일 08:17 KST에 `.github/workflows/game-kit-sync.yml`이 키트로 복사한다(`KIT_TOKEN` 시크릿 필요). 수동: `bash tools/game/sync_kit.sh <키트 폴더>`.
 - 기존 게임 IP 복제 금지(이름·캐릭터·그림·레벨), 장르·메커니즘 참고와 사용자 자체 디자인만 사용.
