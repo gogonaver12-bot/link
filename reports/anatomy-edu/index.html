@@ -7,13 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning: calm, exact, like an anatomy atlas
-   IDEA a scientific plate from an anatomy textbook that actually moves
-   PICTURE a large articulated figure; the chosen muscle shortens and thickens between origin (blue) and insertion (green) and swings the joint
+/* VOICE everyday learning: calm, exact, an anatomy atlas
+   IDEA a plate from an anatomy atlas that moves: écorché figure in grey, the studied muscle in carmine
+   PICTURE layered, shaded muscles with fibres over real bone shapes, driven by joints; beside it 3D rotating renders and classic plates
    COLOUR white plate, ink, carmine muscle, prussian-blue origin, leaf-green insertion; night plate #0f1217
    TYPE Noto Serif KR 700 titles + Noto Sans KR text
-   LAYOUT laptop: chips under title, plate left 55% with controls, facts right; phone: title, chips, plate, controls, facts */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#ebe8e2);--mute:light-dark(#555c69,#a0a7b3);--panel:light-dark(#f5f4f1,#171b22);--line:light-dark(#e1dfd9,#2b313b);--skin:light-dark(#ececee,#252a32);--skinE:light-dark(#c3c3c8,#4a515c);--bone:light-dark(#f5efe1,#d8d0bf);--boneE:light-dark(#a39a84,#7a7366);--mus:light-dark(#c1121f,#e2444f);--fib:light-dark(#ef8a8f,#ff9aa1);--org:light-dark(#2f43b0,#8ea0ff);--ins:light-dark(#4b8a26,#8fcb5a)}
+   LAYOUT laptop: chips, plate 55% + facts; image strip; quiz + table. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#ebe8e2);--mute:light-dark(#555c69,#a0a7b3);--panel:light-dark(#f6f5f2,#161a21);--line:light-dark(#e1dfd9,#2b313b);
+--g0:light-dark(#9c9fa8,#3b424e);--g1:light-dark(#f0f1f3,#78818f);--gf:light-dark(#ffffff,#a3acb9);--deep:light-dark(#b4b7bf,#272c35);--ol:light-dark(#80838c,#14171d);
+--r0:light-dark(#7d0c15,#7a0f18);--r1:light-dark(#e4545d,#ff6f77);--rf:light-dark(#ffc0c4,#ffc9cc);
+--t0:light-dark(#cfc8b6,#958e7e);--t1:light-dark(#fdfaf3,#efe9dc);
+--b0:light-dark(#d6cbb1,#8d8573);--b1:light-dark(#fdf9ef,#ebe4d4);--bo:light-dark(#9a8f76,#5e584c);--ghost:light-dark(#eceef1,#1f242c);
+--org:light-dark(#2f43b0,#8ea0ff);--ins:light-dark(#3f8a1c,#8fcb5a);--mus:light-dark(#c1121f,#e2444f)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -25,25 +30,35 @@ h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;font-weight:700;line-height:1
 h1{font-size:clamp(30px,4.4vw,48px)}
 h2{font-size:clamp(28px,3.4vw,38px)}
 h3{font-size:22px;margin-bottom:12px}
-.lead{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.lead{color:var(--mute);margin:10px 0 0;max-width:64ch}
 .o{color:var(--org);font-weight:700}.i{color:var(--ins);font-weight:700}.m{color:var(--mus);font-weight:700}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scroll-snap-type:x mandatory}
 .chips button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:inherit;font-size:15px;cursor:pointer;display:flex;gap:6px;align-items:center}
 .chips button small{color:var(--mute);font-size:13px}
 .chips button[aria-pressed=true]{background:var(--mus);border-color:var(--mus);color:#fff}
 .chips button[aria-pressed=true] small{color:#ffe1e3}
-button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
-.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:14px}
 .plate{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 14px}
-.fig{position:relative;height:clamp(420px,58vh,600px)}
+.seg{display:flex;gap:4px;padding:2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:max-content;max-width:100%}
+.seg button{min-height:40px;padding:4px 14px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fig{position:relative;height:clamp(460px,64vh,660px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:"Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round}
+.g0{stop-color:var(--g0)}.g1{stop-color:var(--g1)}.r0{stop-color:var(--r0)}.r1{stop-color:var(--r1)}.t0{stop-color:var(--t0)}.t1{stop-color:var(--t1)}
+.mo{stroke:var(--ol);stroke-width:.6}.fg{fill:none;stroke:var(--gf);stroke-width:.55;opacity:.6}.fr{fill:none;stroke:var(--rf);stroke-width:.6;opacity:.75}
+.tl{fill:none;stroke:var(--t1);stroke-width:1.4}
+.dp{fill:var(--deep);stroke:var(--ol);stroke-width:.7}.gh{fill:var(--ghost);stroke:var(--deep);stroke-width:1}
+.bn{fill:url(#bgr);stroke:var(--bo);stroke-width:.8}.ho{fill:var(--deep);stroke:var(--bo);stroke-width:.6}
+.rbo{fill:none;stroke:var(--bo);stroke-width:5;stroke-linecap:round}.rbi{fill:none;stroke:var(--b1);stroke-width:3.4;stroke-linecap:round}
+.far{opacity:.5}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:6px 8px 0}
 .play{min-width:44px;min-height:44px;border-radius:50%;border:0;background:var(--mus);color:#fff;font-size:17px;cursor:pointer}
 .ctl input[type=range]{flex:1 1 180px;accent-color:var(--mus);height:44px}
 .read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 .read div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.read b{display:block;font-size:clamp(18px,2.2vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read b{display:block;font-size:clamp(17px,2.2vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
 .read span{font-size:13px;color:var(--mute)}
 .info .sub{color:var(--mute);margin:6px 0 14px}
 .info p{margin:0 0 14px}
@@ -54,6 +69,13 @@ dd{margin:0}
 dd ul{margin:0;padding-left:18px}
 .ex{background:var(--panel);border-radius:10px;padding:12px 14px;margin-top:16px}
 .ex strong{color:var(--mus)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:clamp(20px,3vw,36px)}
+.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.gal .im{height:clamp(300px,40vw,440px);display:grid;place-items:center;padding:10px}
+.gal img{max-width:100%;max-height:100%;object-fit:contain}
+.gal figcaption{background:var(--panel);padding:10px 14px;font-size:14px;color:var(--mute)}
+.gal figcaption b{color:var(--ink);font-size:15px;display:block}
+.gal figcaption a{color:var(--org)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
 .quiz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .quiz .q{font-size:18px;margin:0 0 14px}
@@ -71,22 +93,24 @@ th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);verti
 th{font-size:14px;color:var(--mute);font-weight:500}
 td:first-child{font-weight:700;white-space:nowrap}
 .note{color:var(--mute);font-size:13px;margin-top:14px}
+.note a{color:var(--mute)}
 @media(max-width:900px){.main,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.fig{height:430px}.read b{font-size:17px}.opts{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;font-size:13px}}
+@media(max-width:600px){.fig{height:470px}.read b{font-size:16px}.gal{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;font-size:13px}}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0">
  <div class="wrap">
   <h1>움직이는 근육 해부 교육집</h1>
-  <p class="lead">근육을 고르면 <span class="o">이는곳</span>과 <span class="i">닿는곳</span> 사이에서 <span class="m">근육</span>이 짧고 두꺼워지며 관절을 움직입니다. 막대를 끌어 원하는 각도에서 멈춰 보세요.</p>
+  <p class="lead">근육을 고르면 회색 근육들 사이에서 <span class="m">공부할 근육</span>이 짧고 두꺼워지며 관절을 움직입니다. <span class="o">이는곳</span>은 파랑, <span class="i">닿는곳</span>은 초록입니다. 아래에는 3D 회전 모형과 고전 해부도가 함께 있습니다.</p>
   <nav class="chips" id="chips" aria-label="근육 고르기"></nav>
  </div>
 </header>
 <main class="band" style="padding-top:0">
  <div class="wrap main">
   <section class="plate" aria-label="움직이는 근육 그림">
-   <div class="fig"><svg id="fig" viewBox="0 0 420 530" preserveAspectRatio="xMidYMid meet" role="img" aria-label="근육 수축 애니메이션"></svg></div>
+   <div class="seg" role="group" aria-label="보기 방식"><button id="mMus" aria-pressed="true">근육 보기</button><button id="mBone" aria-pressed="false">뼈대 보기</button></div>
+   <div class="fig"><svg id="fig" viewBox="100 20 220 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="근육 수축 애니메이션"></svg></div>
    <div class="ctl">
     <button class="play" id="play" aria-label="멈춤">❚❚</button>
     <input type="range" id="pos" min="0" max="1000" value="0" aria-label="동작 진행">
@@ -99,6 +123,7 @@ td:first-child{font-weight:700;white-space:nowrap}
   </section>
   <article class="info" id="info" aria-live="polite"></article>
  </div>
+ <div class="wrap gal" id="gal"></div>
 </main>
 <section class="band" style="padding-top:0">
  <div class="wrap two">
@@ -114,154 +139,327 @@ td:first-child{font-weight:700;white-space:nowrap}
    <div class="scroll"><table class="stack"><thead><tr><th>근육</th><th>이는곳</th><th>닿는곳</th><th>주요 작용</th><th>신경</th></tr></thead><tbody id="tb"></tbody></table></div>
   </div>
  </div>
- <p class="wrap note">그림은 옆모습·앞모습을 단순화한 2D 모형이라 실제 근육의 3차원 경로와 다를 수 있습니다. 용어는 대한해부학회 우리말 용어(괄호 안 한자어)를 따랐습니다.</p>
+ <p class="wrap note">움직이는 그림은 옆·앞·뒤 모습을 단순화한 2D 모형입니다. 3D 회전 모형은 BodyParts3D/Anatomography(CC BY-SA 2.1 JP)와 위키미디어 공용 기여자(CC BY-SA 4.0), 고전 해부도는 Gray's Anatomy(1918)·Sobotta(1909, 퍼블릭 도메인) 등에서 가져왔고 각 그림 아래에 출처와 라이선스를 적었습니다. 용어는 대한해부학회 우리말 용어(괄호 안 한자어)를 따랐습니다.</p>
 </section>
 <script>
 {
 const M=[
-{id:'lat',n:'넓은등근',k:'광배근',la:'Latissimus dorsi',r:'등',v:'side',j:'sh',a:[160,-30],jn:'어깨관절',
- d:'인체에서 가장 넓은 근육입니다. 등 가운데에서 허리·골반까지 넓게 퍼져 시작해, 근섬유가 한 줄기로 모여 위팔뼈 안쪽에 붙습니다.',
+{id:'lat',n:'넓은등근',k:'광배근',la:'Latissimus dorsi',r:'등',v:'back',tg:['lat'],j:'sh',a:[165,12],jn:'어깨관절',
+ d:'인체에서 가장 넓은 근육입니다. 등 가운데에서 허리·골반까지 넓게 퍼져 시작해, 근섬유가 한 줄기로 모여 위팔뼈 안쪽에 붙습니다. 아래쪽은 넓은 힘줄막(등허리근막)으로 이어집니다.',
  o:['T7–L5 가시돌기','등허리근막·엉덩뼈능선','9(10)–12번 갈비뼈','어깨뼈 아래각'],i:['위팔뼈 결절사이고랑(작은결절능선)'],
- f:['어깨관절 폄','어깨관절 모음','어깨관절 안쪽돌림'],mv:'어깨관절 폄',ex:'턱걸이로 몸을 끌어올리거나 노를 저을 때',tr:'턱걸이, 랫풀다운, 바벨 로우',ne:'가슴등신경(C6–C8)',
- h:[{o:[182,168],w:7},{o:[180,212],w:8},{o:[182,248],w:8},{o:[194,262],w:7}],ins:{s:'ua',t:.16,o:4},tl:8,lo:[118,232],li:[14,-8]},
-{id:'pec',n:'큰가슴근',k:'대흉근',la:'Pectoralis major',r:'가슴',v:'front',j:'sh',a:[100,12],jn:'어깨관절',
+ f:['어깨관절 모음','어깨관절 폄','어깨관절 안쪽돌림'],mv:'어깨관절 모음·폄',ex:'턱걸이로 몸을 끌어올리거나 노를 저을 때',tr:'턱걸이, 랫풀다운, 바벨 로우',ne:'가슴등신경(C6–C8)',
+ g:['lat-3d.gif','lat-plate.png'],c:['넓은등근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','등 근육 해부도 (Gray 409) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['Latissimus_dorsi_muscle_animation.gif','Gray409.png']},
+{id:'pec',n:'큰가슴근',k:'대흉근',la:'Pectoralis major',r:'가슴',v:'front',tg:['pec'],j:'sh',a:[100,12],jn:'어깨관절',
  d:'가슴 앞면을 덮는 부채꼴 근육입니다. 빗장뼈와 복장뼈에서 넓게 시작해 겨드랑 앞벽을 이루며 위팔뼈에 붙습니다.',
  o:['빗장뼈 안쪽 절반 (빗장갈래)','복장뼈 앞면·1–6번 갈비연골 (복장갈비갈래)','배곧은근집 앞층'],i:['위팔뼈 큰결절능선'],
  f:['어깨관절 모음','어깨관절 안쪽돌림','어깨관절 굽힘 (빗장갈래)'],mv:'어깨관절 모음',ex:'팔로 무언가를 끌어안거나 앞으로 밀어낼 때',tr:'벤치프레스, 푸시업, 케이블 플라이',ne:'안쪽·가쪽가슴신경(C5–T1)',
- h:[{o:[222,127],w:7},{o:[204,146],w:8},{o:[204,170],w:8},{o:[208,193],w:7}],ins:{s:'ua',t:.2,o:0},tl:8,lo:[150,214],li:[12,26]},
-{id:'delt',n:'어깨세모근',k:'삼각근',la:'Deltoid',r:'어깨',v:'front',j:'sh',a:[2,95],jn:'어깨관절',
+ g:['pec-3d.gif','pec-plate.png'],c:['큰가슴근 3D 모형 · DrJanaOfficial · CC BY-SA 4.0','가슴·어깨 근육 해부도 (Gray 410) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['PectoralisMajor.gif','Gray410.png']},
+{id:'delt',n:'어깨세모근',k:'삼각근',la:'Deltoid',r:'어깨',v:'front',tg:['delt'],j:'sh',a:[5,100],jn:'어깨관절',
  d:'어깨를 둥글게 덮는 세모꼴 근육입니다. 앞·중간·뒤 세 부분이 각각 다른 방향으로 팔을 움직이고, 중간부분이 팔을 옆으로 들어 올립니다.',
  o:['빗장뼈 가쪽 1/3 (앞부분)','어깨뼈 봉우리 (중간부분)','어깨뼈가시 (뒤부분)'],i:['위팔뼈 세모근거친면'],
- f:['어깨관절 벌림 (중간)','굽힘·안쪽돌림 (앞)','폄·가쪽돌림 (뒤)'],mv:'어깨관절 벌림',ex:'팔을 옆으로 들어 선반 위 물건을 꺼낼 때 (처음 약 15°는 가시위근이 돕습니다)',tr:'사이드 레터럴 레이즈, 숄더 프레스',ne:'겨드랑신경(C5–C6)',
- h:[{o:[233,129],w:8},{o:[250,123],w:10},{o:[263,131],w:8}],ins:{s:'ua',t:.45,o:5},tl:6,lo:[214,104],li:[10,-14]},
-{id:'bic',n:'위팔두갈래근',k:'상완이두근',la:'Biceps brachii',r:'위팔',v:'side',j:'el',a:[5,140],jn:'팔꿉관절',pose:{sh:5},
+ f:['어깨관절 벌림 (중간)','굽힘·안쪽돌림 (앞)','폄·가쪽돌림 (뒤)'],mv:'어깨관절 벌림',ex:'팔을 옆으로 들어 선반 위 물건을 꺼낼 때',tr:'사이드 레터럴 레이즈, 숄더 프레스',ne:'겨드랑신경(C5–C6)',
+ g:['delt-3d.gif','delt-plate.jpg'],c:['어깨세모근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','어깨세모근 이는곳·닿는곳 도해 · Vishram Singh · CC0'],p:['Deltoid_muscle_animation4.gif','Deltoid_muscle_origin_and_insertion.jpg']},
+{id:'bic',n:'위팔두갈래근',k:'상완이두근',la:'Biceps brachii',r:'위팔',v:'side',tg:['bic'],j:'el',a:[5,140],jn:'팔꿉관절',pose:{sh:5},
  d:'위팔 앞면의 두 갈래 근육입니다. 어깨뼈에서 긴갈래와 짧은갈래로 시작해 하나로 합쳐진 뒤 노뼈에 붙어 팔꿈치를 굽힙니다.',
  o:['긴갈래: 어깨뼈 관절위결절','짧은갈래: 어깨뼈 부리돌기'],i:['노뼈거친면','두갈래근널힘줄'],
- f:['팔꿉관절 굽힘','아래팔 뒤침','어깨관절 굽힘 보조'],mv:'팔꿉관절 굽힘',ex:'장바구니를 들어 올리거나 병뚜껑을 돌려 열 때(뒤침)',tr:'덤벨 컬, 친업',ne:'근육피부신경(C5–C6)',
- h:[{o:[211,128],w:8},{o:[222,136],w:8}],via:{s:'ua',t:.55,o:13},ins:{s:'fa',t:.12,o:5},tl:16,lo:[232,112],li:[16,14]},
-{id:'tri',n:'위팔세갈래근',k:'상완삼두근',la:'Triceps brachii',r:'위팔',v:'side',j:'el',a:[140,5],jn:'팔꿉관절',pose:{sh:5},
+ f:['팔꿉관절 굽힘','아래팔 뒤침','어깨관절 굽힘 보조'],mv:'팔꿉관절 굽힘',ex:'장바구니를 들어 올리거나 병뚜껑을 돌려 열 때',tr:'덤벨 컬, 친업',ne:'근육피부신경(C5–C6)',
+ g:['bic-3d.gif','bic-plate.png'],c:['위팔두갈래근·세갈래근 수축 애니메이션 · Niwadare · CC BY-SA 4.0','위팔두갈래근 위치 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP'],p:['Animation_triceps_biceps.gif','Biceps_brachii_muscle06.png']},
+{id:'tri',n:'위팔세갈래근',k:'상완삼두근',la:'Triceps brachii',r:'위팔',v:'side',tg:['tri'],j:'el',a:[140,5],jn:'팔꿉관절',pose:{sh:5},
  d:'위팔 뒷면 전체를 차지하는 세 갈래 근육입니다. 세 갈래가 모여 자뼈 팔꿈치머리에 붙어 팔꿈치를 폅니다.',
  o:['긴갈래: 어깨뼈 관절아래결절','가쪽갈래: 위팔뼈 뒤면 (노신경고랑 위)','안쪽갈래: 위팔뼈 뒤면 (노신경고랑 아래)'],i:['자뼈 팔꿈치머리'],
  f:['팔꿉관절 폄','어깨관절 폄·모음 보조 (긴갈래)'],mv:'팔꿉관절 폄',ex:'바닥을 밀고 일어나거나 팔을 쭉 뻗어 공을 던질 때',tr:'푸시업, 딥스, 트라이셉스 익스텐션',ne:'노신경(C6–C8)',
- h:[{o:[198,150],w:8},{o:{s:'ua',t:.28,o:-7},w:7}],ins:{s:'fa',t:-.12,o:-4},tl:20,lo:[118,150],li:[-60,22]},
-{id:'glu',n:'큰볼기근',k:'대둔근',la:'Gluteus maximus',r:'엉덩이',v:'side',j:'hip',a:[75,-20],jn:'엉덩관절',
+ g:['tri-3d.gif','tri-plate.png'],c:['위팔세갈래근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','위팔 뒤 근육 해부도 (Gray 412) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['Triceps_brachii_muscle_-_animation02.gif','Gray412.png']},
+{id:'glu',n:'큰볼기근',k:'대둔근',la:'Gluteus maximus',r:'엉덩이',v:'side',tg:['gmax'],j:'hip',a:[80,-20],jn:'엉덩관절',
  d:'엉덩이의 둥근 모양을 만드는 몸에서 가장 무거운 근육입니다. 골반 뒤에서 시작해 넙다리뼈와 엉덩정강띠에 붙어 몸을 일으켜 세웁니다.',
  o:['엉덩뼈 뒤면 (뒤볼기근선 뒤)','엉치뼈·꼬리뼈 뒷면','엉치결절인대·등허리근막'],i:['넙다리뼈 볼기근거친면','엉덩정강띠'],
  f:['엉덩관절 폄','엉덩관절 가쪽돌림','벌림 (위쪽 섬유)'],mv:'엉덩관절 폄',ex:'계단을 오르거나 앉았다가 일어설 때',tr:'스쿼트, 힙 쓰러스트, 런지',ne:'아래볼기신경(L5–S2)',
- h:[{o:[182,254],w:10},{o:[172,276],w:11},{o:[176,297],w:9}],ins:{s:'th',t:.22,o:-9},tl:10,lo:[104,262],li:[-58,30]},
-{id:'quad',n:'넙다리네갈래근',k:'대퇴사두근',la:'Quadriceps femoris',r:'넓적다리',v:'side',j:'kn',a:[100,0],jn:'무릎관절',pose:{hip:28},
+ g:['glu-3d.gif','glu-plate.png'],c:['큰볼기근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','큰볼기근 위치 · Mikael Häggström · 퍼블릭 도메인'],p:['Gluteus_maximus_3D.gif','Gluteus_maximus_muscle.PNG']},
+{id:'quad',n:'넙다리네갈래근',k:'대퇴사두근',la:'Quadriceps femoris',r:'넓적다리',v:'side',tg:['rf','vl'],j:'kn',a:[100,0],jn:'무릎관절',pose:{hip:30},
  d:'넓적다리 앞면의 네 갈래 근육입니다. 네 갈래가 무릎뼈로 모이고, 무릎인대를 거쳐 정강뼈에 붙어 무릎을 폅니다.',
  o:['넙다리곧은근: 아래앞엉덩뼈가시','가쪽·안쪽·중간넓은근: 넙다리뼈 몸통'],i:['무릎뼈 → 무릎인대 → 정강뼈거친면'],
  f:['무릎관절 폄','엉덩관절 굽힘 (넙다리곧은근)'],mv:'무릎관절 폄',ex:'공을 차거나 의자에서 일어설 때',tr:'스쿼트, 레그 익스텐션, 레그 프레스',ne:'넙다리신경(L2–L4)',
- h:[{o:[223,268],w:9},{o:{s:'th',t:.25,o:10},w:10}],via:{s:'th',t:.97,o:15},ins:{s:'sh',t:.12,o:8},tl:30,lo:[240,250],li:[14,22],pat:1},
-{id:'gas',n:'장딴지근',k:'비복근',la:'Gastrocnemius',r:'종아리',v:'side',j:'ank',a:[-10,40],jn:'발목관절',pose:{kn:4},
+ g:['quad-3d.gif','quad-plate.png'],c:['넙다리네갈래근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','넓적다리 앞 근육 해부도 (Gray 430) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['Quadriceps_3D.gif','Gray430.png']},
+{id:'gas',n:'장딴지근',k:'비복근',la:'Gastrocnemius',r:'종아리',v:'side',tg:['gas'],j:'ank',a:[-15,40],jn:'발목관절',pose:{kn:4},
  d:'종아리의 볼록한 모양을 만드는 두 갈래 근육입니다. 무릎 뒤에서 시작해 아킬레스힘줄로 이어져 발꿈치뼈에 붙습니다.',
  o:['안쪽갈래: 넙다리뼈 안쪽관절융기 뒤','가쪽갈래: 넙다리뼈 가쪽관절융기 뒤'],i:['발꿈치힘줄(아킬레스힘줄) → 발꿈치뼈'],
  f:['발목 발바닥굽힘','무릎관절 굽힘 보조'],mv:'발목 발바닥굽힘',ex:'까치발을 들거나 달릴 때 땅을 박차고 나갈 때',tr:'카프 레이즈, 줄넘기',ne:'정강신경(S1–S2)',
- h:[{o:{s:'th',t:.93,o:-8},w:10},{o:{s:'th',t:.88,o:-3},w:8}],via:{s:'sh',t:.35,o:-15},ins:{s:'ft',t:-.28,o:-3},tl:48,lo:[110,380],li:[-62,4]}
+ g:['gas-3d.gif','gas-plate.png'],c:['장딴지근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','장딴지근 해부도 · Johannes Sobotta (1909) · 퍼블릭 도메인'],p:['Gastrocnemius_muscle_-_animation.gif','Sobo_1909_303_-_Gastrocnemius_muscle.png']}
 ];
-const V={side:{S:[208,140],H:[206,285]},front:{S:[248,140],H:[218,290]}};
-const R=Math.PI/180,dir=a=>[Math.sin(a*R),Math.cos(a*R)];
-const $=id=>document.getElementById(id),svg=$('fig');
-let cur=M[0],p=0,t=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,B0=[],Bmax=1,prevB=0;
-const add=(P,d,k)=>[P[0]+d[0]*k,P[1]+d[1]*k];
-function pose(m,pp){
- const q=Object.assign({sh:8,el:m.v=='front'?6:12,hip:m.v=='front'?3:0,kn:3,ank:0},m.pose);
- q[m.j]=m.a[0]+(m.a[1]-m.a[0])*pp;
- const S=V[m.v].S,H=V[m.v].H,aU=q.sh,E=add(S,dir(aU),90),aF=aU+q.el,W=add(E,dir(aF),80);
- const aT=q.hip,K=add(H,dir(aT),105),aS=aT-q.kn,A=add(K,dir(aS),100),aP=aS+90-q.ank;
+/* ---------- body model ---------- */
+const LEN={ua:95,fa:80,hd:50,th:118,sh:120,ft:62};
+const VW={
+ side:{S:[222,142],H:[216,292],q:{sh:6,el:14,hip:0,kn:2,ank:0}},
+ front:{S:[272,140],H:[236,292],q:{sh:10,el:8,hip:4,kn:6,ank:0}},
+ back:{S:[272,140],H:[236,292],q:{sh:10,el:8,hip:4,kn:6,ank:0}}
+};
+const R=Math.PI/180,dir=a=>[Math.sin(a*R),Math.cos(a*R)],add=(P,d,k)=>[P[0]+d[0]*k,P[1]+d[1]*k];
+const f1=v=>v.toFixed(1),fp=p=>f1(p[0])+','+f1(p[1]);
+function pose(vk,q){
+ const v=VW[vk],S=v.S,H=v.H,aU=q.sh,E=add(S,dir(aU),LEN.ua),aF=aU+q.el,W=add(E,dir(aF),LEN.fa);
+ const aT=q.hip,K=add(H,dir(aT),LEN.th),aS=aT-q.kn,A=add(K,dir(aS),LEN.sh),aP=vk=='side'?aS+90-q.ank:aS;
  return {q,S,E,W,H,K,A,ab:{sh:aU,el:aF,hip:aT,kn:aS,ank:aP},jp:{sh:S,el:E,hip:H,kn:K,ank:A},
-  sg:{ua:{p:S,a:aU,l:90},fa:{p:E,a:aF,l:80},th:{p:H,a:aT,l:105},sh:{p:K,a:aS,l:100},ft:{p:A,a:aP,l:44}}};
+  sg:{ua:{p:S,a:aU,l:LEN.ua},fa:{p:E,a:aF,l:LEN.fa},hd:{p:W,a:aF,l:LEN.hd},th:{p:H,a:aT,l:LEN.th},sh:{p:K,a:aS,l:LEN.sh},ft:{p:A,a:aP,l:LEN.ft}}};
 }
-function pt(sp,P){if(Array.isArray(sp))return sp;const g=P.sg[sp.s],d=dir(g.a);return [g.p[0]+d[0]*sp.t*g.l+d[1]*sp.o,g.p[1]+d[1]*sp.t*g.l-d[0]*sp.o]}
-function path(m,h,P){const a=[pt(h.o,P)];if(m.via)a.push(pt(m.via,P));a.push(pt(m.ins,P));return a}
-function plen(a){let s=0;for(let k=1;k<a.length;k++)s+=Math.hypot(a[k][0]-a[k-1][0],a[k][1]-a[k-1][1]);return s}
-function at(a,d){for(let k=1;k<a.length;k++){const L=Math.hypot(a[k][0]-a[k-1][0],a[k][1]-a[k-1][1]);if(d<=L||k==a.length-1){const u=L?Math.min(d/L,1):0;return {p:[a[k-1][0]+(a[k][0]-a[k-1][0])*u,a[k-1][1]+(a[k][1]-a[k-1][1])*u],k}}d-=L}}
-const bl=(m,a)=>Math.max(plen(a)-m.tl,8);
-function belly(m,h,a,b0){
- const B=bl(m,a),W=h.w*Math.min(Math.max((b0/B)**.75,.6),2.2),N=22,c=[];
- for(let k=0;k<=N;k++)c.push(at(a,B*k/N).p);
- const L=[],Rr=[],F=[[],[],[]];
- for(let k=0;k<=N;k++){const p0=c[Math.max(k-1,0)],p1=c[Math.min(k+1,N)],dx=p1[0]-p0[0],dy=p1[1]-p0[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,u=k/N,w=W*(.22+.78*Math.sin(Math.PI*u)**.8);
-  L.push([c[k][0]+nx*w,c[k][1]+ny*w]);Rr.push([c[k][0]-nx*w,c[k][1]-ny*w]);[-.5,0,.5].forEach((f,z)=>F[z].push([c[k][0]+nx*w*f,c[k][1]+ny*w*f]))}
- const pl=x=>x.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
- const e=at(a,B),tend=[e.p,...a.slice(e.k)];
- return {B,s:`<polygon points="${pl(L.concat(Rr.reverse()))}" fill="var(--mus)" stroke="color-mix(in srgb,var(--mus) 70%,#000)" stroke-width="1"/>`+F.map(f=>`<polyline points="${pl(f)}" fill="none" stroke="var(--fib)" stroke-width="1" opacity=".8"/>`).join('')+`<polyline points="${pl(tend)}" fill="none" stroke="var(--bone)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pl(tend)}" fill="none" stroke="var(--boneE)" stroke-width=".8" stroke-dasharray="3 3"/>`};
+function pt(sp,sg){if(typeof sp[0]!='string')return sp;const g=sg[sp[0]],d=dir(g.a);return [g.p[0]+d[0]*sp[1]*g.l+d[1]*sp[2],g.p[1]+d[1]*sp[1]*g.l-d[0]*sp[2]]}
+function sm(P,closed=true){const n=P.length;let d='M'+fp(P[0]);const g=i=>closed?P[(i+n)%n]:P[Math.max(0,Math.min(n-1,i))];
+ for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);d+=`C${fp([p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6])} ${fp([p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6])} ${fp(p2)}`}
+ return d+(closed?'Z':'')}
+/* limb outlines: [t, front(+o), back(-o)] */
+const BP={side:{ua:[[-.12,11,12],[0,15,14],[.3,15,14],[.6,14,13],[.9,12,12],[1.04,10,11]],fa:[[-.1,9,11],[.15,13,10],[.5,10,8],[.85,7,6],[1.02,7,6]],hd:[[0,7,6],[.35,9,7],[.75,8,5],[1,4,3]],th:[[-.12,22,26],[.1,24,28],[.4,22,21],[.75,18,16],[1,15,14],[1.06,13,12]],sh:[[-.04,14,14],[.12,13,19],[.32,11,22],[.55,9,15],[.85,6,8],[1,7,8]]},
+ front:{ua:[[-.1,14,9],[0,17,11],[.3,15,12],[.6,13,12],[.9,12,12],[1.04,11,11]],fa:[[-.05,12,11],[.2,14,12],[.6,10,9],[1,6,7]],hd:[[0,8,8],[.4,10,9],[.8,8,7],[1,4,4]],th:[[-.06,24,6],[.08,26,12],[.3,24,16],[.7,19,14],[.95,15,14],[1.05,14,13]],sh:[[0,14,14],[.25,14,17],[.6,10,11],[.95,7,7],[1.02,8,8]]}};
+BP.back=BP.front;
+const FOOTS=[[-.27,6],[-.32,-6],[-.24,-19],[0,-21],[.5,-21],[.9,-19],[1.02,-15],[1,-11],[.75,-7],[.4,-1],[.1,8],[-.15,9]];
+const FOOTF=[[-9,-2],[9,-2],[12,10],[15,22],[5,27],[-7,25],[-11,12]];
+function prof(sg,s,rows){const a=rows.map(r=>pt([s,r[0],r[1]],sg)),b=rows.map(r=>pt([s,r[0],-r[2]],sg)).reverse();return a.concat(b)}
+function footPts(vk,sg){const A=sg.ft.p;return vk=='side'?FOOTS.map(r=>pt(['ft',r[0],r[1]],sg)):FOOTF.map(r=>[A[0]+r[0],A[1]+r[1]])}
+const mir=P=>P.map(p=>[420-p[0],p[1]]);
+const TOR={side:[[234,104],[246,118],[254,134],[268,160],[268,192],[258,222],[260,250],[258,280],[248,306],[230,322],[208,328],[188,322],[178,300],[184,268],[194,240],[190,206],[186,168],[190,136],[200,116],[208,100]]};
+{const r=[[210,98],[222,100],[226,112],[246,122],[266,126],[280,134],[272,150],[264,168],[260,196],[252,228],[256,252],[262,272],[264,294],[252,312],[232,322],[214,330]];TOR.front=TOR.back=r.concat(mir(r).reverse())}
+const HEAD={side:[[200,82],[198,60],[212,42],[236,38],[254,48],[262,66],[264,78],[272,90],[264,94],[266,102],[262,106],[262,114],[250,120],[236,114],[226,106],[212,100]]};
+{const e=[];for(let k=0;k<20;k++){const t=k/20*2*Math.PI;e.push([210+26*Math.sin(t),64-33*Math.cos(t)])}HEAD.front=HEAD.back=e}
+/* ---------- muscles: [id, origin edge, insertion edge, opts] ---------- */
+const MS={
+side:{body:[
+ ['erec',[[194,298],[198,288]],[[194,140],[200,132]],{b:5}],
+ ['serr',[[254,172],[258,192],[256,212]],[[218,152],[212,196]],{b:2}],
+ ['obl',[[252,196],[250,222],[240,240]],[[262,262],[256,282],[244,272]],{b:2}],
+ ['rabd',[[250,306],[256,304]],[[264,200],[256,196]],{b:3,int:[.3,.52,.74]}],
+ ['lat',[[192,168],[194,228],[200,262],[216,262]],[['ua',.17,3]],{b:4,tO:.12}],
+ ['trapU',[[204,82],[202,100],[198,124]],[[228,126],[216,132]],{b:3}],
+ ['trapL',[[192,148],[190,180],[192,212]],[[212,136],[206,140]],{b:2}],
+ ['scm',[[250,138],[244,134]],[[214,92],[210,90]],{b:4,tO:.1,tI:.1}],
+ ['pec',[[248,140],[256,165],[262,196]],[['ua',.18,7]],{b:8,tI:.08}],
+ ['gmed',[[230,258],[206,268]],[['th',.02,-2]],{b:6}],
+ ['tfl',[[250,272],[246,276]],[['sh',.04,4]],{b:5,tI:.62,tw:3}],
+ ['gmax',[[200,270],[186,296],[194,322]],[['th',.24,-6],['th',.12,-9]],{b:12}],
+ ['sol',[['sh',.12,-6],['sh',.28,-3]],[['ft',-.27,-6]],{b:9,tI:.4}],
+ ['bfem',[[206,320],['th',.45,-10]],[['sh',.06,-9]],{b:12,tI:.15}],
+ ['vl',[['th',.08,-4],['th',.16,6]],[['th',.95,8],['th',.88,0]],{b:14}],
+ ['rf',[[246,286]],[['th',.97,14]],{b:11,tO:.1,tI:.12,tw:3}],
+ ['plig',[['th',1,16]],[['sh',.12,8]],{tend:1,tw:3}],
+ ['ta',[['sh',.12,7],['sh',.4,8]],[['ft',.38,-2]],{b:7,tI:.42}],
+ ['edl',[['sh',.18,3]],[['ft',.85,-10]],{b:4,tI:.5}],
+ ['pero',[['sh',.06,-3],['sh',.4,-2]],[['ft',.15,-14]],{b:4,tI:.48,v:['sh',.97,-7]}],
+ ['gas',[['th',.95,-10],['th',.9,-4]],[['ft',-.27,-6]],{b:11,tI:.42,tO:.05,v:['sh',.3,-16]}]],
+ arm:[
+ ['tri',[[212,152],['ua',.2,-7],['ua',.45,-8]],[['fa',-.07,-5]],{b:11,tI:.18}],
+ ['brach',[['ua',.5,5],['ua',.62,7]],[['fa',.1,2]],{b:8}],
+ ['bic',[[228,130],[238,142]],[['fa',.14,4]],{b:11,tO:.2,tI:.16,v:['ua',.55,13]}],
+ ['ext',[['ua',.97,-3],['ua',.93,0]],[['fa',.98,-5],['fa',.98,-1]],{b:7,tI:.3}],
+ ['flx',[['ua',1.02,3]],[['fa',.97,2]],{b:7,tI:.32}],
+ ['brr',[['ua',.7,8]],[['fa',.96,3]],{b:8,tI:.35}],
+ ['delt',[[248,132],[232,124],[212,132]],[['ua',.45,1]],{b:12}]]},
+front:{body:[
+ ['serr',[[262,168],[264,186],[262,204]],[[272,160],[274,196]],{b:2}],
+ ['obl',[[258,200],[262,226],[258,246]],[[232,256],[240,282],[256,270]],{b:2}],
+ ['rabd',[[212,302],[224,300]],[[212,196],[238,194]],{b:2,int:[.3,.5,.7]}],
+ ['trapU',[[218,96],[222,110]],[[262,124],[248,126]],{b:2}],
+ ['scm',[[214,134],[222,132]],[[236,92],[232,90]],{b:3,tO:.1}],
+ ['pec',[[246,128],[214,134],[214,170],[218,198],[236,208]],[['ua',.2,0]],{b:6,tI:.08}],
+ ['gmed',[[256,262],[264,276]],[['th',.03,14]],{b:4}],
+ ['add',[[222,304],[230,300]],[['th',.62,-12]],{b:12}],
+ ['vl',[['th',.1,16]],[['th',.92,12]],{b:11}],
+ ['vm',[['th',.4,-8]],[['th',.95,-6]],{b:11}],
+ ['rf',[[252,288]],[['th',.97,1]],{b:11,tO:.1,tI:.1}],
+ ['tfl',[[262,274]],[['sh',.03,12]],{b:5,tI:.62,tw:3}],
+ ['sart',[[262,270]],[['sh',.1,-12]],{b:2,v:['th',.7,-14]}],
+ ['plig',[['th',1,1]],[['sh',.12,1]],{tend:1,tw:4}],
+ ['gasm',[['th',.95,-9]],[['sh',.55,-12]],{b:7}],
+ ['sol',[['sh',.3,-10]],[['sh',.95,-5]],{b:3}],
+ ['pero',[['sh',.08,13]],[['sh',.95,9]],{b:5,tI:.4}],
+ ['ta',[['sh',.1,6]],[['sh',1.03,-4]],{b:7,tI:.4}]],
+ arm:[
+ ['tri',[['ua',.25,-10]],[['fa',-.04,-5]],{b:6}],
+ ['brach',[['ua',.5,9]],[['fa',.12,1]],{b:6}],
+ ['bic',[[268,136],[252,142]],[['fa',.14,-1]],{b:10,tO:.2,tI:.14,v:['ua',.55,0]}],
+ ['pt',[['ua',.98,-9]],[['fa',.5,7]],{b:3}],
+ ['flx',[['ua',1.02,-9],['ua',1,-6]],[['fa',.97,-4],['fa',.97,1]],{b:8,tI:.33}],
+ ['brr',[['ua',.72,11]],[['fa',.96,8]],{b:8,tI:.35}],
+ ['delt',[[246,128],[266,122],[282,128]],[['ua',.45,6]],{b:9}]]},
+back:{body:[
+ ['erec',[[214,290],[224,290]],[[214,150],[220,150]],{b:4}],
+ ['infra',[[228,150],[236,188],[244,192]],[['ua',.02,6]],{b:5}],
+ ['tmaj',[[240,196]],[['ua',.18,-4]],{b:5}],
+ ['obl',[[256,220],[258,244]],[[256,264],[250,266]],{b:2}],
+ ['gmed',[[236,262],[258,264]],[['th',.03,12]],{b:5}],
+ ['lat',[[212,170],[212,230],[214,268],[234,262],[252,248]],[['ua',.17,-5]],{b:4,tO:.3}],
+ ['trap',[[211,86],[211,120],[211,170],[211,218]],[[258,124],[266,128],[248,134],[232,150]],{b:2,tO:.06}],
+ ['gmax',[[232,262],[214,286],[214,318]],[['th',.1,14],['th',.24,10]],{b:11}],
+ ['add',[[214,314]],[['th',.65,-12]],{b:9}],
+ ['vl',[['th',.15,18]],[['th',.9,14]],{b:4}],
+ ['sol',[['sh',.15,-12],['sh',.15,12]],[['sh',.85,-2],['sh',.85,4]],{b:3}],
+ ['semt',[[226,320]],[['sh',.1,-12]],{b:10,tI:.3}],
+ ['bfem',[[230,320],['th',.45,10]],[['sh',.06,13]],{b:11,tI:.12}],
+ ['gasm',[['th',.97,-6]],[['sh',.58,-3]],{b:11}],
+ ['gasl',[['th',.97,8]],[['sh',.55,4]],{b:10}],
+ ['achil',[['sh',.57,1]],[['sh',1.06,1]],{tend:1,tw:4}]],
+ arm:[
+ ['tri',[[266,156],['ua',.2,10]],[['fa',-.05,0]],{b:12,tI:.22}],
+ ['brr',[['ua',.72,12]],[['fa',.96,9]],{b:7,tI:.35}],
+ ['ext',[['ua',1,9]],[['fa',.97,5],['fa',.97,0]],{b:8,tI:.3}],
+ ['fcu',[['ua',1,-8]],[['fa',.97,-6]],{b:7,tI:.3}],
+ ['delt',[[234,140],[256,130],[272,126]],[['ua',.45,8]],{b:9}]]}
+};
+const mk=a=>({id:a[0],O:a[1],I:a[2],...a[3]});
+for(const k in MS){MS[k].body=MS[k].body.map(mk);MS[k].arm=MS[k].arm.map(mk)}
+/* ---------- muscle geometry ---------- */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1],nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return [v[0]/l,v[1]/l]};
+function edgeAt(P,u){if(P.length==1)return P[0];const L=[0];for(let k=1;k<P.length;k++)L.push(L[k-1]+Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]));let d=u*L[L.length-1];
+ for(let k=1;k<P.length;k++)if(d<=L[k]||k==P.length-1){const s=L[k]-L[k-1]?(d-L[k-1])/(L[k]-L[k-1]):0;return [P[k-1][0]+(P[k][0]-P[k-1][0])*s,P[k-1][1]+(P[k][1]-P[k-1][1])*s]}}
+function geo(m,sg,L0){
+ const O=m.O.map(s=>pt(s,sg)),I=m.I.map(s=>pt(s,sg)),V=m.v?pt(m.v,sg):null,o5=edgeAt(O,.5),i5=edgeAt(I,.5),n0=nrm([-(i5[1]-o5[1]),i5[0]-o5[0]]);
+ const sd=dot([edgeAt(O,1)[0]-edgeAt(O,0)[0]+edgeAt(I,1)[0]-edgeAt(I,0)[0],edgeAt(O,1)[1]-edgeAt(O,0)[1]+edgeAt(I,1)[1]-edgeAt(I,0)[1]],n0),sgn=sd<0?-1:1;
+ const tO=m.tO||0,tI=m.tend?1:(m.tI||0),tw=m.tw??1.8,b=m.b||0,vw=m.vw??b*.6+2,o1=O.length==1,i1=I.length==1;
+ const base=u=>{const P0=edgeAt(O,u),P2=edgeAt(I,u);let C;if(V){const Vu=add(V,n0,(u-.5)*2*vw*sgn);C=[2*Vu[0]-(P0[0]+P2[0])/2,2*Vu[1]-(P0[1]+P2[1])/2]}else C=[(P0[0]+P2[0])/2,(P0[1]+P2[1])/2];return [P0,C,P2]};
+ const bz=(B,s)=>{const[P0,C,P2]=B,a=(1-s)*(1-s),c=2*s*(1-s),e=s*s;return [[a*P0[0]+c*C[0]+e*P2[0],a*P0[1]+c*C[1]+e*P2[1]],nrm([-(2*(1-s)*(C[1]-P0[1])+2*s*(P2[1]-C[1])),2*(1-s)*(C[0]-P0[0])+2*s*(P2[0]-C[0])])]};
+ let Lc=0;{const B=base(.5);let pr=B[0];for(let k=1;k<=12;k++){const q=bz(B,k/12)[0];Lc+=Math.hypot(q[0]-pr[0],q[1]-pr[1]);pr=q}}
+ const kk=L0?Math.min(Math.max((L0/Lc)**.65,.75),1.75):1;
+ const shp=s=>{if(m.tend)return 0;const x=(s-tO)/(1-tO-tI);return x<=0||x>=1?0:Math.sin(Math.PI*x)**.8};
+ const F=(u,s)=>{const B=base(u),[p,nn]=bz(B,s),n=dot(nn,n0)<0?[-nn[0],-nn[1]]:nn,w=(2*u-1)*sgn*(tw*((1-s)*o1+s*i1)+b*kk*shp(s));return [p[0]+n[0]*w,p[1]+n[1]*w]};
+ return {O,I,F,n0,Lc,tO,tI};
 }
-const seg=(A,B,w,c)=>`<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const skin=(A,B,w)=>seg(A,B,w+2,'var(--skinE)')+seg(A,B,w,'var(--skin)');
-const bone=(A,B,w)=>seg(A,B,w+2,'var(--boneE)')+seg(A,B,w,'var(--bone)');
-const TS={side:'M196,98 C176,108 170,150 174,200 C177,235 166,262 170,302 L240,302 C242,268 236,244 240,214 C250,178 252,132 230,102 Z',front:'M176,106 C160,118 146,122 140,136 C138,170 160,200 170,232 C168,256 160,278 162,304 L238,304 C240,278 232,256 230,232 C240,200 262,170 260,136 C254,122 240,118 224,106 Z'};
-function staticLimbs(v){
- if(v!='front')return {s:'',b:''};
- const S=[152,140],E=add(S,dir(-8),90),W=add(E,dir(-14),80),H=[182,290],K=add(H,dir(-3),105),A=add(K,dir(-3),100);
- return {s:skin(S,E,26)+skin(E,W,21)+skin(W,add(W,dir(-14),22),14)+skin(H,K,38)+skin(K,A,28)+skin(A,[A[0]-10,A[1]+12],14),
-  b:bone(S,E,6)+bone(E,W,5)+bone(H,K,7)+bone(K,A,6)};
+const lin=(a,b,n)=>Array.from({length:n},(_,k)=>a+(b-a)*k/(n-1));
+function outline(G,s0,s1,n){const ss=lin(s0,s1,n),us=[.2,.4,.6,.8];return ss.map(s=>G.F(0,s)).concat(us.map(u=>G.F(u,s1)),ss.slice().reverse().map(s=>G.F(1,s)),us.slice().reverse().map(u=>G.F(u,s0)))}
+let gid=0;
+function grad(G,tone){const id='q'+(gid++),M0=G.F(.5,.5),w=Math.hypot(...sub(G.F(1,.5),G.F(0,.5)))/2+3,a=add(M0,G.n0,-w),b=add(M0,G.n0,w);
+ return [id,`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}"><stop offset="0" class="${tone}0"/><stop offset=".45" class="${tone}1"/><stop offset="1" class="${tone}0"/></linearGradient>`]}
+function drawMuscle(m,sg,L0,red){
+ const G=geo(m,sg,L0);let s='';
+ const[tg,tgs]=grad(G,'t');s+=tgs;
+ if(G.tO>0)s+=`<path d="${sm(outline(G,0,G.tO+.02,5))}" fill="url(#${tg})" class="mo"/>`;
+ if(G.tI>0)s+=`<path d="${sm(outline(G,m.tend?0:1-G.tI-.02,1,m.tend?10:6))}" fill="url(#${tg})" class="mo"/>`;
+ if(!m.tend){const[id,gs]=grad(G,red?'r':'g');s+=gs+`<path d="${sm(outline(G,G.tO,1-G.tI,14))}" fill="url(#${id})" class="mo"/>`;
+  const nf=red?12:7,ss=lin(G.tO+.03,1-G.tI-.03,10);let d='';for(let k=0;k<nf;k++){const u=(k+.5)/nf;d+='M'+ss.map(x=>fp(G.F(u,x))).join('L')}s+=`<path d="${d}" class="${red?'fr':'fg'}"/>`;
+  if(m.int)s+=`<path d="${m.int.map(x=>'M'+fp(G.F(.04,x))+'L'+fp(G.F(.96,x))).join('')}" class="tl"/>`}
+ return {s,G};
 }
-function skel(v){
- let s='';
- if(v=='side'){
-  for(let y=104;y<282;y+=9)s+=`<rect x="179" y="${y}" width="11" height="6" rx="2" fill="var(--bone)" stroke="var(--boneE)" stroke-width=".8"/>`;
-  for(let k=0;k<8;k++){const y=118+k*15;s+=`<path d="M188,${y} Q214,${y-8} ${236-k*3},${y+12}" fill="none" stroke="var(--boneE)" stroke-width="3.5"/><path d="M188,${y} Q214,${y-8} ${236-k*3},${y+12}" fill="none" stroke="var(--bone)" stroke-width="2"/>`}
-  s+='<path d="M176,262 C180,244 214,246 222,262 C226,276 214,292 200,296 C186,296 172,282 176,262Z" fill="var(--bone)" stroke="var(--boneE)"/>';
- }else{
-  s+=bone([200,124],[152,128],5)+bone([200,124],[248,128],5)+bone([200,122],[200,190],7);
-  for(let k=0;k<7;k++){const y=136+k*14,w=40-k*1.5;['M200,'+y+' C'+(200+w)+','+(y-4)+' '+(206+w)+','+(y+8)+' '+(198+w)+','+(y+22),'M200,'+y+' C'+(200-w)+','+(y-4)+' '+(194-w)+','+(y+8)+' '+(202-w)+','+(y+22)].forEach(d=>s+=`<path d="${d}" fill="none" stroke="var(--boneE)" stroke-width="3.5"/><path d="${d}" fill="none" stroke="var(--bone)" stroke-width="2"/>`)}
-  s+='<path d="M166,264 C168,250 190,252 200,268 C210,252 232,250 234,264 C238,284 224,298 212,302 L188,302 C176,298 162,284 166,264Z" fill="var(--bone)" stroke="var(--boneE)"/>';
- }
+/* ---------- bones ---------- */
+const bone=(P,c='bn')=>`<path d="${sm(P)}" class="${c}"/>`;
+const ell=(x,y,rx,ry,c='bn',rot=0)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${rx}" ry="${ry}" class="${c}"${rot?` transform="rotate(${f1(rot)} ${f1(x)} ${f1(y)})"`:''}/>`;
+const rib=d=>`<path d="${d}" class="rbo"/><path d="${d}" class="rbi"/>`;
+const bp=(sg,s,rows)=>prof(sg,s,rows.map(r=>[r[0],r[1]+r[2],r[2]-r[1]]));
+function limbBones(vk,sg){
+ const sd=vk=='side';let s=ell(sg.ua.p[0],sg.ua.p[1],12,12);
+ s+=bone(bp(sg,'ua',sd?[[.08,-1,6],[.2,0,5],[.5,0,4.5],[.8,1,5.5],[.95,1,8],[1.03,0,8]]:[[.08,2,6],[.5,0,4.5],[.9,0,7],[1.03,0,10]]));
+ s+=bone(bp(sg,'fa',sd?[[-.1,-5,4],[-.02,-3,6],[.1,-2,4],[.5,-2,3],[.95,-2,3],[1,-2,4]]:[[-.03,-4,5],[.5,-4,3],[.97,-4,3.5]]));
+ s+=bone(bp(sg,'fa',sd?[[.02,2,4],[.1,2,3],[.5,2,3.2],[.9,1,5],[1,1,6]]:[[.03,4,3.5],[.5,5,3],[.95,5,5.5],[1,5,6]]));
+ s+=bone(bp(sg,'hd',sd?[[0,0,6],[.3,0,7],[.6,0,6],[1,0,3]]:[[0,0,8],[.4,0,9],[.8,0,7],[1,0,4]]));
+ s+=ell(sg.th.p[0],sg.th.p[1],13,13);
+ if(!sd)s+=`<path d="M${fp(sg.th.p)}L${fp(pt(['th',.06,14],sg))}" class="rbo" style="stroke-width:14"/><path d="M${fp(sg.th.p)}L${fp(pt(['th',.06,14],sg))}" class="rbi" style="stroke-width:12"/>`;
+ s+=bone(bp(sg,'th',sd?[[0,-4,12],[.1,-2,8],[.3,1,6.5],[.7,1,6.5],[.92,-1,10],[1,-2,12]]:[[.02,14,9],[.12,12,7],[.5,8,6.5],[.88,4,9],[1,2,14]]));
+ s+=bone(bp(sg,'sh',sd?[[0,1,13],[.08,3,10],[.3,2,6.5],[.8,1,6],[.97,1,8],[1,1,8]]:[[0,0,14],[.08,1,10],[.4,0,6.5],[.9,-1,7],[1,-2,9]]));
+ s+=bone(bp(sg,'sh',sd?[[.03,-8,4],[.1,-7,2.5],[.9,-4,2.5],[1.03,-4,4.5]]:[[.04,13,4],[.12,12,2.5],[.92,9,2.5],[1.02,10,4]]));
+ const pa=pt(['th',.98,sd?15:1],sg);s+=ell(pa[0],pa[1],sd?5:7,sd?9:8,'bn',-sg.th.a);
+ s+=bone(sd?[[-.3,-4],[-.28,-16],[-.1,-17],[.2,-12],[.6,-16],[.95,-17],[1,-14],[.7,-8],[.35,-2],[.1,4],[-.1,2]].map(r=>pt(['ft',r[0],r[1]],sg)):[[-7,-2],[7,-2],[9,9],[11,20],[3,24],[-6,22],[-8,10]].map(r=>[sg.ft.p[0]+r[0],sg.ft.p[1]+r[1]]));
  return s;
 }
-function draw(){
- const m=cur,P=pose(m,p),v=m.v,st=staticLimbs(v),hd=v=='side'?[216,60]:[200,60],foot=v=='front'?[P.A,[P.A[0]+10,P.A[1]+12]]:[add(P.A,dir(P.ab.ank),-12),add(P.A,dir(P.ab.ank),44)];
- let s=st.s+`<path d="${TS[v]}" fill="var(--skin)" stroke="var(--skinE)" stroke-width="2"/><circle cx="${hd[0]}" cy="${hd[1]}" r="27" fill="var(--skin)" stroke="var(--skinE)" stroke-width="2"/>`;
- s+=skin(P.H,P.K,v=='side'?44:38)+skin(P.K,P.A,v=='side'?32:28)+skin(foot[0],foot[1],15);
- s+=skin(P.S,P.E,v=='side'?30:26)+skin(P.E,P.W,23)+skin(P.W,add(P.W,dir(P.ab.el),24),15);
- s+=st.b+skel(v)+bone(P.S,P.E,6)+bone(P.E,P.W,5)+bone(P.H,P.K,7)+bone(P.K,P.A,6)+bone(foot[0],foot[1],4);
- [P.S,P.E,P.H,P.K,P.A].forEach(j=>s+=`<circle cx="${j[0].toFixed(1)}" cy="${j[1].toFixed(1)}" r="5" fill="var(--bone)" stroke="var(--boneE)"/>`);
- if(m.pat){const q=pt(m.via,P);s+=`<ellipse cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" rx="5" ry="8" fill="var(--bone)" stroke="var(--boneE)"/>`}
- let Bs=0,dots='';
- m.h.forEach((h,k)=>{const a=path(m,h,P),r=belly(m,h,a,B0[k]);Bs+=r.B;s+=r.s;dots+=`<circle cx="${a[0][0].toFixed(1)}" cy="${a[0][1].toFixed(1)}" r="5" fill="var(--org)" stroke="var(--panel)" stroke-width="2"/>`});
- const I=pt(m.ins,P);dots+=`<circle cx="${I[0].toFixed(1)}" cy="${I[1].toFixed(1)}" r="5.5" fill="var(--ins)" stroke="var(--panel)" stroke-width="2"/>`;
+function verts(P,w,h){let s='';for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(L/9)),ang=Math.atan2(b[1]-a[1],b[0]-a[0])/R-90;
+ for(let j=0;j<n;j++){const x=a[0]+(b[0]-a[0])*(j+.5)/n,y=a[1]+(b[1]-a[1])*(j+.5)/n;s+=`<rect x="${f1(x-w/2)}" y="${f1(y-h/2)}" width="${w}" height="${h}" rx="2" class="bn" transform="rotate(${f1(ang)} ${f1(x)} ${f1(y)})"/>`}}return s}
+const FIX={
+ side(){let s=bone([[202,282],[196,296],[190,312],[196,320],[206,304]])+verts([[214,100],[208,118],[200,140],[194,170],[190,200],[192,230],[198,258],[202,280]],12,7);
+  for(let i=0;i<10;i++)s+=rib(`M${f1(198+i*.3)},${146+i*10}Q${236-i},${132+i*11} ${f1(258-i*1.6)},${f1(158+i*8.5)}`);
+  s+=bone([[248,136],[254,136],[264,200],[258,206],[252,200]])+bone([[228,122],[218,124],[204,136],[198,196],[206,198],[216,160],[226,138]])+rib('M250,136L228,126');
+  s+=bone([[196,270],[206,258],[228,252],[250,264],[254,274],[246,286],[240,290],[250,304],[250,314],[236,318],[222,312],[212,324],[202,322],[204,300],[198,288]])+ell(232,306,7,5,'ho');
+  s+=bone([[200,82],[198,60],[212,40],[236,36],[254,46],[262,64],[262,76],[266,84],[262,90],[254,92],[246,94],[232,96],[218,98],[206,94]])+bone([[232,96],[250,96],[262,100],[262,112],[252,118],[240,116],[232,108]])+ell(250,70,7,6,'ho');return s},
+ front(){let h='';for(let i=0;i<10;i++)h+=rib(`M212,${134+i*9}Q252,${128+i*10} ${f1(256-i*1.5)},${154+i*10}`);
+  h+=rib('M212,126Q240,132 268,124')+bone([[212,276],[224,268],[234,258],[256,256],[266,266],[264,280],[252,292],[244,296],[246,306],[238,316],[222,318],[212,316]])+ell(232,306,7,5,'ho');
+  let c=verts([[210,96],[210,124]],12,7)+verts([[210,214],[210,272]],14,8)+bone([[206,132],[214,132],[214,196],[210,204],[206,196]])+bone([[200,270],[220,270],[216,296],[210,304],[204,296]]);
+  c+=ell(210,60,24,29)+bone([[194,78],[226,78],[224,96],[210,104],[196,96]])+ell(200,62,6,5,'ho')+ell(220,62,6,5,'ho')+ell(210,74,3,5,'ho');return {c,h}},
+ back(){let h='';for(let i=0;i<10;i++)h+=rib(`M214,${140+i*10}Q250,${132+i*10} ${258-i},${160+i*10}`);
+  h+=bone([[226,124],[264,124],[272,130],[262,140],[246,170],[236,198],[230,196],[226,160]])+rib('M228,140L268,128')+bone([[212,268],[226,258],[250,256],[262,266],[258,284],[244,294],[240,306],[228,316],[214,314]]);
+  let c=verts([[210,96],[210,296]],12,7)+bone([[200,268],[220,268],[218,296],[210,312],[202,296]])+ell(210,60,26,31)+bone([[194,80],[226,80],[222,92],[198,92]]);return {c,h}}
+};
+FIX.front=FIX.front.bind(null);
+/* ---------- scene ---------- */
+const $=id=>document.getElementById(id),svg=$('fig');
+let cur=M[0],p=0,t=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,mode='mus',L0={},Lmax=1,prevL=0,stat='';
+function base(vk,P,arm){const sg=P.sg,b=BP[vk];return arm?bone(prof(sg,'ua',b.ua),'dp')+bone(prof(sg,'fa',b.fa),'dp')+bone(prof(sg,'hd',b.hd),'dp'):bone(prof(sg,'th',b.th),'dp')+bone(prof(sg,'sh',b.sh),'dp')+bone(footPts(vk,sg),'dp')}
+function half(vk,P,tg){ // muscle layer for one side
+ let s=base(vk,P,0),mt=[];const ms=MS[vk];
+ const run=m=>{if(tg.has(m.id))return;const r=drawMuscle(m,P.sg,L0[vk+m.id],0);s+=r.s};
+ ms.body.forEach(run);s+=base(vk,P,1);ms.arm.forEach(run);
+ [...ms.body,...ms.arm].filter(m=>tg.has(m.id)).forEach(m=>{const r=drawMuscle(m,P.sg,L0[vk+m.id],1);s+=r.s;mt.push(r.G)});return {s,mt};
+}
+function restL0(vk){const P=pose(vk,VW[vk].q);[...MS[vk].body,...MS[vk].arm].forEach(m=>{if(L0[vk+m.id]==null)L0[vk+m.id]=geo(m,P.sg,0).Lc})}
+let staticS='';
+function buildStatic(){
+ const vk=cur.v,P=pose(vk,VW[vk].q),tg=new Set(cur.tg);gid=1e4;
+ if(vk=='side'){staticS=mode=='mus'?`<g class="far" transform="translate(-12,-2)">${base(vk,P,0)}</g>`:''}
+ else{const h=mode=='mus'?half(vk,P,tg).s:`<path d="${sm(TOR[vk])}" class="gh"/>`+limbBones(vk,P.sg)+FIX[vk]().h+cur.tg.map(id=>drawMuscle([...MS[vk].body,...MS[vk].arm].find(m=>m.id==id),P.sg,L0[vk+id],1).s).join('');
+  staticS=`<g transform="matrix(-1 0 0 1 420 0)">${h.replace(/id="q/g,'id="z').replace(/#q/g,'#z')}</g>`}
+}
+function frame(){
+ const m=cur,vk=m.v,q=Object.assign({},VW[vk].q,m.pose);q[m.j]=m.a[0]+(m.a[1]-m.a[0])*p;
+ const P=pose(vk,q),tg=new Set(m.tg);gid=0;
+ let s=`<linearGradient id="bgr"><stop offset="0" style="stop-color:var(--b0)"/><stop offset=".5" style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b0)"/></linearGradient>`,mt=[];
+ if(mode=='mus'){
+  s+=(vk=='side'?staticS:'')+`<path d="${sm(TOR[vk])}" class="dp"/>`+`<path d="${sm(HEAD[vk])}" class="dp"/>`+(vk=='side'?ell(224,80,5,9,'dp'):'')+(vk!='side'?staticS:'');
+  const h=half(vk,P,tg);s+=h.s;mt=h.mt;
+ }else{
+  s+=`<path d="${sm(TOR[vk])}" class="gh"/><path d="${sm(HEAD[vk])}" class="gh"/>`+bone(prof(P.sg,'ua',BP[vk].ua),'gh')+bone(prof(P.sg,'fa',BP[vk].fa),'gh')+bone(prof(P.sg,'th',BP[vk].th),'gh')+bone(prof(P.sg,'sh',BP[vk].sh),'gh');
+  if(vk=='side')s+=FIX.side();else{const f=FIX[vk]();s+=staticS+f.c+f.h}
+  s+=limbBones(vk,P.sg);
+  const all=[...MS[vk].body,...MS[vk].arm];m.tg.forEach(id=>{const r=drawMuscle(all.find(x=>x.id==id),P.sg,L0[vk+id],1);s+=`<g opacity=".9">${r.s}</g>`;mt.push(r.G)});
+ }
+ // attachments
+ let Lt=0,att='';
+ mt.forEach(G=>{Lt+=G.Lc;
+  [[G.O,'org'],[G.I,'ins']].forEach(([E,c])=>{if(E.length>1)att+=`<path d="${'M'+E.map(fp).join('L')}" style="fill:none;stroke:var(--${c});stroke-width:${mode=='mus'?3.5:7};stroke-linecap:round;stroke-linejoin:round;opacity:.9"/>`;
+   E.forEach(e=>att+=`<circle cx="${f1(e[0])}" cy="${f1(e[1])}" r="4.2" style="fill:var(--${c});stroke:var(--panel);stroke-width:1.6"/>`)})});
  // joint arc
- const J=P.jp[m.j],P0=pose(m,0),P1=pose(m,1),a0=P0.ab[m.j],a1=P1.ab[m.j],ac=P.ab[m.j],Rr=48,arc=[];
- for(let k=0;k<=30;k++){const d=dir(a0+(a1-a0)*k/30);arc.push((J[0]+d[0]*Rr).toFixed(1)+','+(J[1]+d[1]*Rr).toFixed(1))}
- const e=dir(a1),e2=dir(a1-Math.sign(a1-a0)*9),tip=[J[0]+e[0]*Rr,J[1]+e[1]*Rr],bk=[J[0]+e2[0]*Rr,J[1]+e2[1]*Rr],nx=(tip[0]-bk[0]),ny=(tip[1]-bk[1]),cd=dir(ac);
- s+=`<polyline points="${arc.join(' ')}" fill="none" stroke="var(--mus)" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/><polygon points="${tip[0].toFixed(1)},${tip[1].toFixed(1)} ${(bk[0]-ny*.6).toFixed(1)},${(bk[1]+nx*.6).toFixed(1)} ${(bk[0]+ny*.6).toFixed(1)},${(bk[1]-nx*.6).toFixed(1)}" fill="var(--mus)"/><circle cx="${(J[0]+cd[0]*Rr).toFixed(1)}" cy="${(J[1]+cd[1]*Rr).toFixed(1)}" r="4" fill="var(--mus)"/>`;
- s+=dots+`<text x="${m.lo[0]}" y="${m.lo[1]}" font-size="17" font-weight="700" fill="var(--org)">이는곳</text><text x="${(I[0]+m.li[0]).toFixed(1)}" y="${(I[1]+m.li[1]).toFixed(1)}" font-size="17" font-weight="700" fill="var(--ins)">닿는곳</text>`;
- s+=`<text x="12" y="24" font-size="15" fill="var(--mute)">${v=='side'?'오른쪽 옆모습':'앞모습'} · ${m.mv}</text>`;
+ const J=P.jp[m.j],qa=Object.assign({},q),qb=Object.assign({},q);qa[m.j]=m.a[0];qb[m.j]=m.a[1];
+ const a0=pose(vk,qa).ab[m.j],a1=pose(vk,qb).ab[m.j],ac=P.ab[m.j],Rr=44,arc=[];
+ for(let k=0;k<=30;k++){const d=dir(a0+(a1-a0)*k/30);arc.push(fp([J[0]+d[0]*Rr,J[1]+d[1]*Rr]))}
+ const e=dir(a1),e2=dir(a1-Math.sign(a1-a0)*10),tip=[J[0]+e[0]*Rr,J[1]+e[1]*Rr],bk=[J[0]+e2[0]*Rr,J[1]+e2[1]*Rr],nx=tip[0]-bk[0],ny=tip[1]-bk[1],cd=dir(ac);
+ s+=`<polyline points="${arc.join(' ')}" style="fill:none;stroke:var(--mus);stroke-width:1.6;stroke-dasharray:4 4"/><polygon points="${fp(tip)} ${fp([bk[0]-ny*.55,bk[1]+nx*.55])} ${fp([bk[0]+ny*.55,bk[1]-nx*.55])}" style="fill:var(--mus)"/><circle cx="${f1(J[0]+cd[0]*Rr)}" cy="${f1(J[1]+cd[1]*Rr)}" r="3.6" style="fill:var(--mus)"/>`;
+ s+=att;
+ // labels
+ if(mt.length){const G=mt[0],oc=avg(mt.flatMap(g=>g.O)),ic=avg(G.I),mc=G.F(.5,.5);
+  s+=lab(oc,mc,'이는곳','org',m.lo)+lab(ic,mc,'닿는곳','ins',m.li)}
  svg.innerHTML=s;
- $('ang').textContent=Math.round(P.q[m.j])+'°';
- $('len').textContent=Math.round(Bs/Bmax*100)+'%';
- if(Math.abs(Bs-prevB)>.01)$('st').textContent=Bs<prevB?'짧아지며 수축':'늘어나며 이완';
- prevB=Bs;$('pos').value=Math.round(p*1000);
+ $('ang').textContent=Math.round(q[m.j])+'°';$('len').textContent=Math.round(Lt/Lmax*100)+'%';
+ if(Math.abs(Lt-prevL)>.02){stat=Lt<prevL?'짧아지며 수축':'늘어나며 이완';$('st').textContent=stat}
+ prevL=Lt;$('pos').value=Math.round(p*1000);
+}
+const avg=P=>[P.reduce((s,q)=>s+q[0],0)/P.length,P.reduce((s,q)=>s+q[1],0)/P.length];
+function lab(a,c,txt,col,ov){const d=nrm(sub(a,c)),x=a[0]+d[0]*22+(ov?ov[0]:0),y=a[1]+d[1]*22+5+(ov?ov[1]:0),an=d[0]<-.3?'end':d[0]>.3?'start':'middle';
+ return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${an}" font-size="13" font-weight="700" style="fill:var(--${col})">${txt}</text>`}
+function fitView(){
+ const m=cur,vk=m.v;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const ext=P=>{for(const q of P){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}};
+ const all=[...MS[vk].body,...MS[vk].arm],arm=['sh','el'].includes(m.j);
+ for(let k=0;k<=10;k++){const q=Object.assign({},VW[vk].q,m.pose);q[m.j]=m.a[0]+(m.a[1]-m.a[0])*k/10;const P=pose(vk,q);
+  m.tg.forEach(id=>{const G=geo(all.find(x=>x.id==id),P.sg,L0[vk+id]);ext(outline(G,0,1,8))});
+  ext(arm?[P.S,P.E,P.W,add(P.W,dir(P.ab.el),LEN.hd)]:m.j=='ank'?[P.K,P.A,...footPts(vk,P.sg)]:[P.H,P.K,P.A])}
+ const fw=svg.clientWidth||500,fh=svg.clientHeight||600,pad=70;x0-=pad;y0-=pad;x1+=pad;y1+=pad;
+ let w=Math.max(x1-x0,200),h=Math.max(y1-y0,260);const r=fw/fh;if(w/h<r)w=h*r;else h=w/r;
+ const cx=(x0+x1)/2,cy=(y0+y1)/2;svg.setAttribute('viewBox',`${f1(cx-w/2)} ${f1(cy-h/2)} ${f1(w)} ${f1(h)}`);
 }
 function select(id){
- cur=M.find(m=>m.id==id)||M[0];const P0=pose(cur,0);B0=cur.h.map(h=>bl(cur,path(cur,h,P0)));
- Bmax=0;for(let k=0;k<=20;k++){const P=pose(cur,k/20);Bmax=Math.max(Bmax,cur.h.reduce((s,h)=>s+bl(cur,path(cur,h,P)),0))}
+ cur=M.find(m=>m.id==id)||M[0];const vk=cur.v;restL0(vk);
+ Lmax=0;for(let k=0;k<=20;k++){const q=Object.assign({},VW[vk].q,cur.pose);q[cur.j]=cur.a[0]+(cur.a[1]-cur.a[0])*k/20;const P=pose(vk,q);Lmax=Math.max(Lmax,cur.tg.reduce((s,i)=>s+geo([...MS[vk].body,...MS[vk].arm].find(x=>x.id==i),P.sg,L0[vk+i]).Lc,0))}
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==cur.id));
- $('jn').textContent=cur.jn+' 각도';prevB=0;
+ $('jn').textContent=cur.jn+' 각도';prevL=0;fitView();buildStatic();
  const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
- $('info').innerHTML=`<h2>${cur.n}</h2><p class="sub">${cur.k} / ${cur.la}</p><p>${cur.d}</p><dl><dt><i style="background:var(--org)"></i>이는곳</dt><dd>${li(cur.o)}</dd><dt><i style="background:var(--ins)"></i>닿는곳</dt><dd>${li(cur.i)}</dd><dt><i style="background:var(--mus)"></i>작용</dt><dd>${li(cur.f)}</dd><dt>신경</dt><dd>${cur.ne}</dd></dl><div class="ex"><strong>${cur.n}의 대표 동작은 ${cur.mv}이다.</strong><br>${cur.ex}에 강하게 수축합니다.<br><span style="color:var(--mute)">대표 운동: ${cur.tr}</span></div>`;
- draw();
+ $('info').innerHTML=`<h2>${cur.n}</h2><p class="sub">${cur.k} / ${cur.la}</p><p>${cur.d}</p><dl><dt><i style="background:var(--org)"></i>이는곳</dt><dd>${li(cur.o)}</dd><dt><i style="background:var(--ins)"></i>닿는곳</dt><dd>${li(cur.i)}</dd><dt><i style="background:var(--mus)"></i>작용</dt><dd>${li(cur.f)}</dd><dt>신경</dt><dd>${cur.ne}</dd></dl><div class="ex"><strong>${cur.n}의 대표 동작은 ${cur.mv}이다.</strong><br>${cur.ex} 강하게 수축합니다.<br><span style="color:var(--mute)">대표 운동: ${cur.tr}</span></div>`;
+ $('gal').innerHTML=cur.g.map((f,k)=>`<figure><div class="im"><img src="img/${f}" alt="${cur.c[k].split(' · ')[0]}" loading="lazy"></div><figcaption><b>${k?'고전 해부도':'3D 회전 모형'}</b>${cur.c[k]} · <a href="https://commons.wikimedia.org/wiki/File:${cur.p[k]}">원본 보기</a></figcaption></figure>`).join('');
+ frame();
 }
+function setMode(md){mode=md;$('mMus').setAttribute('aria-pressed',md=='mus');$('mBone').setAttribute('aria-pressed',md=='bone');buildStatic();frame()}
+$('mMus').onclick=()=>setMode('mus');$('mBone').onclick=()=>setMode('bone');
 $('chips').innerHTML=M.map(m=>`<button data-id="${m.id}" aria-pressed="false"><small>${m.r}</small>${m.n}</button>`).join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
 addEventListener('hashchange',()=>select(location.hash.slice(1)));
+const fro=new ResizeObserver(()=>{fitView()});fro.observe(svg);
 addEventListener('keydown',e=>{if(e.target.type=='range')return;const k=M.indexOf(cur);if(e.key=='ArrowRight')location.hash=M[(k+1)%M.length].id;if(e.key=='ArrowLeft')location.hash=M[(k+M.length-1)%M.length].id});
-const setPlay=v=>{play=v;$('play').textContent=v?'❚❚':'▶';$('play').setAttribute('aria-label',v?'멈춤':'재생');if(v)t=Math.acos(1-2*p)/(2*Math.PI)*3.2};
+const setPlay=v=>{play=v;$('play').textContent=v?'❚❚':'▶';$('play').setAttribute('aria-label',v?'멈춤':'재생');if(v)t=Math.acos(1-2*p)/(2*Math.PI)*3.4};
 $('play').addEventListener('click',()=>setPlay(!play));
-$('pos').addEventListener('input',e=>{setPlay(false);p=e.target.value/1000;draw()});
-function loop(ts){const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;if(play){t+=dt;p=(1-Math.cos(t*2*Math.PI/3.2))/2;draw()}requestAnimationFrame(loop)}
-// table
+$('pos').addEventListener('input',e=>{setPlay(false);p=e.target.value/1000;frame()});
+function loop(ts){const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;if(play){t+=dt;p=(1-Math.cos(t*2*Math.PI/3.4))/2;frame()}requestAnimationFrame(loop)}
 $('tb').innerHTML=M.map(m=>`<tr><td>${m.n}</td><td>${m.o.join(', ')}</td><td>${m.i.join(', ')}</td><td>${m.f.join(', ')}</td><td>${m.ne}</td></tr>`).join('');
-// quiz
 let qa=null,sc=0,tot=0,done=false;
-function newQ(){
- qa=M[Math.floor(Math.random()*M.length)];done=false;
+function newQ(){qa=M[Math.floor(Math.random()*M.length)];done=false;
  const op=[qa,...M.filter(m=>m!=qa).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
- $('qq').textContent='“'+qa.ex+'” 주로 수축하는 근육은?';
- $('qo').innerHTML=op.map(m=>`<button data-id="${m.id}">${m.n}</button>`).join('');$('qf').textContent='';
-}
+ $('qq').textContent='“'+qa.ex+'” 주로 수축하는 근육은?';$('qo').innerHTML=op.map(m=>`<button data-id="${m.id}">${m.n}</button>`).join('');$('qf').textContent=''}
 $('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||done)return;done=true;tot++;const ok=b.dataset.id==qa.id;if(ok)sc++;
  b.className=ok?'ok':'no';$('qo').querySelector(`[data-id="${qa.id}"]`).className='ok';
  $('qf').innerHTML=(ok?'정답입니다. ':'정답은 '+qa.n+'입니다. ')+`${qa.mv} — <a href="#${qa.id}">그림으로 보기</a>`;$('score').textContent=sc+' / '+tot});
