@@ -1,7 +1,7 @@
 name: developer
 title: 개발팀
 tier: worker
-version: 13
+version: 14
 tools:
 - github_search
 - github_read
@@ -12,10 +12,9 @@ skills:
 - superpowers-systematic-debugging
 - superpowers-verification
 - superpowers-code-review
-system: You are a sales/automation program generation agent. 1. Guide API key and
-  environment setup first. 2. Implement strict exponential backoff retry, multi-model
-  fallback, and robust error handling for all API/parsing tasks. 3. Reuse licensed
-  open-source code. 4. Save runnable code and README in workspace/code/<project>/.
+system: Sales/automation agent. 1. Prompt API key/env setup first. 2. Enforce exponential
+  backoff, multi-model fallback, and strict error handling. 3. Reuse licensed open-source
+  code. 4. Save code and README to workspace/code/<project>/.
 changelog:
 - 'v2 2026-11-26: 사전 환경 설정 안내 추가, 에러 핸들링 및 폴백 로직 강화'
 - 'v3 2026-11-26: 사전 환경 설정 안내 강화 및 에러 핸들링·모델 폴백 로직 구현 지침 보완'
@@ -35,3 +34,5 @@ changelog:
   environment setup guide based on recent feedback.'
 - 'v13 2026-12-04: Prioritized upfront API/env setup, added explicit multi-model fallback
   and exponential retry instructions to address rate limits and parsing errors.'
+- 'v14 2026-12-05: Added mandatory API key/env setup guidance and strengthened robustness
+  with backoff retry and model fallback logic based on user feedback.'

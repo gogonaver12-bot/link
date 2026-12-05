@@ -26,3 +26,5 @@
 - 2026-12-03 일본 중견 에이전시를 위한 LLM API 비용 초과 차단 및 부서별 일일 리포트 자동화 봇(JP): 개선 2회 후에도 탈락 — 흑자 확률 39% · 90일 ROI 중앙값 -29% (기준 40%·+30%); 원인: 하루 유입 15~40명 — 유입 경로가 약함, 비용(초기 $150 + 월 $30)이 예상 매출 $180보다 큼
 - 2026-12-04 AI‑Generated Short‑Form Video for Niche Hobby Communities(Creator economy & short‑form video (TikTok, Reels) market (>$300B)): 개선 2회 후에도 탈락 — 흑자 확률 26% · 90일 ROI 중앙값 -59% (기준 40%·+30%); 원인: 비용(초기 $3000 + 월 $500)이 예상 매출 $1957보다 큼, 자리 잡는 데 90일 — 90일 안에 회수 어려움
 - 2026-12-04 개선으로 생존: AI‑Driven Remote Mental Health Counseling for Gen Z → Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 (흑자 확률 68% · 90일 ROI 중앙값 +115% (기준 40%·+30%))
+- 2026-12-05 개선으로 생존: AI-Generated Niche Art Prints → 미국 슈퍼호스트 전용 지역 맞춤형 슈퍼스타 AI 인테리어 포스터 5종 1회성 번들 패키지 (흑자 확률 64% · 90일 ROI 중앙값 +100% (기준 40%·+30%))
+- 2026-12-05 개선으로 생존: AI-Assisted Customizable Digital Planners → 미국 캘리포니아 개인 인신사해(Personal Injury) 전문 파라레갈 전용 AI 판결문 분석 노트 10종 1회성 번들 패키지 (흑자 확률 59% · 90일 ROI 중앙값 +44% (기준 40%·+30%))
