@@ -43,7 +43,7 @@ def lens(text):
     return "Shot on ARRI Alexa 65, 35mm anamorphic lens, shallow depth of field, hyper-realistic skin texture, natural film grain"
 
 
-def compose(shot, setting="", default_size="Medium shot"):
+def compose(shot, setting="", default_size="Medium shot", lens_spec=True):
     """AI가 쓴 장면 묘사를 5단계 공식 순서로 정리: 샷·무빙이 없으면 맨 앞에 보충, 렌즈 스펙은 맨 끝에."""
     s = clean(shot)
     low = s.lower()
@@ -54,4 +54,4 @@ def compose(shot, setting="", default_size="Medium shot"):
         head.append("slow push in" if "close" in low or not head else "subtle handheld movement")
     lead = (", ".join(head) + ". ") if head else ""
     env = f" Setting: {clean(setting)}." if setting else ""  # ③ 배경은 렌즈 스펙 앞에
-    return f"{lead}{s}.{env} {lens(s)}"
+    return f"{lead}{s}.{env} {lens(s)}" if lens_spec else f"{lead}{s}.{env}"  # 애니 화풍은 실제 카메라 렌즈 표기 안 붙임
