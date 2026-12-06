@@ -73,7 +73,7 @@ def mix(cues, total, seed="", first_input=2, story=False, amb=None):
         f[0] = "[1:a]asplit=3[vo][vk][vk2]"
         f.append(f"[{n}:a]volume=0.55[a0];[a0][vk2]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[amb]")
         mix_in.append("[amb]"); n += 1
-    starts = [c[0] for c in cues[1:]][:12]  # 장면 바뀔 때마다 톡
+    starts = [c[0] for c in cues[1:]][:30]  # 장면 바뀔 때마다 톡
     fx = () if story else (("whoosh", [0.0], 0.55), ("pop", starts, 0.30), ("ding", [max(total - 0.9, 0)], 0.35))
     for kind, times, vol in fx:  # 드라마는 효과음 없이(장면마다 '톡' 소리는 몰입을 깸) — 음악만 작게, 소리는 영상·목소리 그대로
         if not times:
