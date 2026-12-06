@@ -81,6 +81,10 @@ dd ul{margin:0;padding-left:18px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:7px 14px;font-size:15px}
 .jump a:hover{border-color:var(--or)}
+.pgs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.pgs button{min-height:38px;padding:2px 14px;border:0;border-radius:9px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pgs button[aria-pressed=true]{background:var(--or);color:#000}
+body[data-pg=ana] [data-p=tool],body[data-pg=tool] [data-p=ana]{display:none!important}
 .sec{padding:clamp(28px,4vw,48px) 0 8px;border-top:1px solid var(--line)}
 .sec h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.15}
 .sec h2 em{font-style:normal;color:var(--or)}
@@ -105,7 +109,7 @@ dd ul{margin:0;padding-left:18px}
 .fi button{margin-top:6px;min-height:36px;padding:2px 12px;border-radius:9px;border:1px solid #1a1a1a;background:none;font:inherit;font-size:14px;cursor:pointer;color:#1a1a1a}
 .sheet .dis{color:#777;font-size:13px;margin:12px 0 0}
 .sheet .empty2{color:#777}
-.stamps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
+.stamps{max-width:560px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
 .st{aspect-ratio:1;border-radius:50%;border:2px dashed #3a3f48;display:grid;place-items:center;color:#555;font-size:14px;font-variant-numeric:tabular-nums}
 .st.on{border:0;background:radial-gradient(circle at 40% 35%,var(--or2),var(--or) 60%,#c2410c);color:#000;font-weight:700}
 .today{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -124,18 +128,24 @@ body.present .info h3{font-size:38px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
-<body>
+<body data-pg="ana">
 <header class="top band"><div class="wrap">
  <div class="logo"><b>LINK</b> 해부학</div>
- <label class="search"><input id="q" type="search" placeholder="근육·동작 검색 (예: 무릎, 이두)" aria-label="근육이나 동작 검색"></label>
- <nav class="tabs" id="tabs" aria-label="부위"><button data-r="all" aria-pressed="true">전체</button><button data-r="up" aria-pressed="false">상체</button><button data-r="lo" aria-pressed="false">하체</button></nav>
+ <nav class="pgs" aria-label="분류"><button data-pg="ana" aria-pressed="true">해부학</button><button data-pg="tool" aria-pressed="false">트레이너 도구</button></nav>
+ <label class="search" data-p="ana"><input id="q" type="search" placeholder="근육·동작 검색 (예: 무릎, 이두)" aria-label="근육이나 동작 검색"></label>
+ <nav class="tabs" data-p="ana" id="tabs" aria-label="부위"><button data-r="all" aria-pressed="true">전체</button><button data-r="up" aria-pressed="false">상체</button><button data-r="lo" aria-pressed="false">하체</button></nav>
 </div></header>
-<section class="band"><div class="wrap hero">
+<section class="band" data-p="ana"><div class="wrap hero">
  <h1>움직임 해부학</h1>
  <p><span class="beta">BETA</span>회원에게 근육을 말로만 설명하지 마세요. 실제 해부 데이터로 만든 3D 모델에서 뼈와 근육이 함께 움직이고, 일하는 근육이 빨갛게 부풀어 오릅니다. 태블릿을 회원에게 보여 주며 설명하세요.</p>
- <nav class="jump" aria-label="바로가기"><a href="#grid">▶ 움직임 8</a><a href="#dictS">해부학 사전 80</a><a href="#checkS">체형 체크 결과지</a><a href="#stampS">습관 도장판</a></nav>
+ <nav class="jump" aria-label="바로가기"><a href="#grid">▶ 움직임 8</a><a href="#dictS">해부학 사전 80</a></nav>
 </div></section>
-<main class="band"><div class="wrap main">
+<section class="band" data-p="tool"><div class="wrap hero">
+ <h1>트레이너 도구</h1>
+ <p>회원 관리에 쓰는 도구 모음입니다. 체형 체크 결과지를 만들어 건네고, 습관 도장판으로 꾸준함을 챙기세요.</p>
+ <nav class="jump" aria-label="바로가기"><a href="#checkS">체형 체크 결과지</a><a href="#stampS">습관 도장판</a><a href="#" data-go="ana">← 해부학으로</a></nav>
+</div></section>
+<main class="band" data-p="ana"><div class="wrap main">
  <section class="player" aria-label="3D 플레이어">
   <div class="stage" id="stage">
    <div class="load" id="load"><div><b>3D 해부 모델 불러오는 중</b><span id="lp">0 MB / 9.6 MB</span></div></div>
@@ -154,13 +164,13 @@ body.present .info h3{font-size:38px}
  </section>
  <article class="info" id="info" aria-live="polite"></article>
 </div></main>
-<section class="band"><div class="wrap"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>검색 결과가 없습니다.</p>
+<section class="band" data-p="ana"><div class="wrap"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>검색 결과가 없습니다.</p>
 </div></section>
-<section class="band" id="dictS"><div class="wrap sec"><h2>해부학 사전 <em id="dn">80</em></h2><p>근육 이름을 누르면 위 3D 화면에서 그 근육만 빨갛게 보여 주고 천천히 돌려 줍니다. 위 검색창으로 찾을 수도 있습니다.</p><div id="dict"></div></div></section>
-<section class="band" id="checkS"><div class="wrap sec"><h2>체형 체크 <em>결과지</em></h2><p>회원에게서 보이는 자세를 고르면, 짧아지기 쉬운 근육(빨강)과 약해지기 쉬운 근육(파랑)을 한 장으로 정리합니다. 인쇄하거나 PDF로 저장해 건네세요.</p>
+<section class="band" data-p="ana" id="dictS"><div class="wrap sec"><h2>해부학 사전 <em id="dn">80</em></h2><p>근육 이름을 누르면 위 3D 화면에서 그 근육만 빨갛게 보여 주고 천천히 돌려 줍니다. 위 검색창으로 찾을 수도 있습니다.</p><div id="dict"></div></div></section>
+<section class="band" data-p="tool" id="checkS"><div class="wrap sec" style="border-top:0"><h2>체형 체크 <em>결과지</em></h2><p>회원에게서 보이는 자세를 고르면, 짧아지기 쉬운 근육(빨강)과 약해지기 쉬운 근육(파랑)을 한 장으로 정리합니다. ‘3D로 보기’를 누르면 해부학 화면에서 위치를 보여 줍니다.</p>
 <div class="two"><div class="box"><label class="field">회원 이름 (선택)<input id="cname" autocomplete="off" placeholder="예: 김회원"></label><div id="cks"></div><button class="go" id="mk" style="margin-top:12px">결과지 만들기</button></div>
 <div class="sheet" id="sheet"><p class="empty2">왼쪽에서 자세를 고르고 ‘결과지 만들기’를 누르세요.</p></div></div></div></section>
-<section class="band" id="stampS"><div class="wrap sec"><h2>습관 <em>도장판</em></h2><p>하루에 식단 기록 3번과 개인 운동을 마치면 도장 1개. 14개를 모으면 트레이너와 미리 정한 보상을 받습니다. 기록은 이 기기에만 저장됩니다.</p>
+<section class="band" data-p="tool" id="stampS"><div class="wrap sec"><h2>습관 <em>도장판</em></h2><p>하루에 식단 기록 3번과 개인 운동을 마치면 도장 1개. 14개를 모으면 트레이너와 미리 정한 보상을 받습니다. 기록은 이 기기에만 저장됩니다.</p>
 <div class="box"><div class="today" id="today"></div><div class="stamps" id="stamps"></div><p class="msg" id="smsg"></p><button class="lnk" id="sreset">도장판 처음부터</button></div></div></section>
 <section class="band"><div class="wrap"><p class="note">3D 모델: BodyParts3D 4.0 © Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Mitsuhashi et al., 2009). 메시 변환·단순화는 오픈소스 human-atlas(MIT)를 바탕으로 했고, 관절 움직임과 근육 부풀림은 교육용으로 단순화한 것입니다.</p></div></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -417,7 +427,10 @@ const esc=t=>t.replace(/[<>&"]/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&q
 $('mk').onclick=()=>{const sel=[...document.querySelectorAll('#cks input:checked')].map(i=>CK.find(c=>c.id==i.value)),n=esc($('cname').value.trim()),dt=new Date().toLocaleDateString('ko-KR');
  $('sheet').innerHTML=sel.length?`<h3>체형 체크 결과지${n?' · '+n+' 님':''}</h3><p class="meta">${dt} · LINK 움직임 해부학</p>${sel.map(c=>`<div class="fi"><b>${c.t}</b><p class="r">짧아지기 쉬운 근육 → 늘려 주기: ${c.R.map(x=>x.n).join(', ')}</p><p class="bl">약해지기 쉬운 근육 → 강화하기: ${c.B.map(x=>x.n).join(', ')}</p><p>추천 운동: ${c.tip}</p><button data-c="${c.id}">3D로 보기</button></div>`).join('')}<p class="dis">진단이 아닌 교육용 참고 자료입니다. 통증이 있으면 전문가 진료를 권합니다.</p><button class="go" id="pr" style="margin-top:12px">인쇄 / PDF 저장</button>`:'<p class="empty2">자세를 하나 이상 고르세요.</p>';
  const pr=$('pr');if(pr)pr.onclick=()=>print()};
-$('sheet').onclick=e=>{const b=e.target.closest('[data-c]');if(b){location.hash=b.dataset.c;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
+function page(v){document.body.dataset.pg=v;document.querySelectorAll('[data-pg]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.pg==v));scrollTo(0,0);if(v=='ana')size()}
+document.querySelector('.pgs').onclick=e=>{const b=e.target.closest('button');if(b)page(b.dataset.pg)};
+document.querySelector('[data-go]').onclick=e=>{e.preventDefault();page('ana')};
+$('sheet').onclick=e=>{const b=e.target.closest('[data-c]');if(b){page('ana');location.hash=b.dataset.c;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
 {const K='link-stamp-v1',today=()=>new Date().toLocaleDateString('sv');let S={days:{},stamps:[]};
  const ld=()=>{try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}},sv=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
  function draw(){const d=S.days[today()]||(S.days[today()]={meal:0,work:false});
