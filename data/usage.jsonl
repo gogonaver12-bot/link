@@ -1331,3 +1331,10 @@
 {"ts": "2026-12-06T19:19:37+00:00", "agent": "estimator", "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b", "in": 869, "out": 4357, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-06T19:19:38+00:00", "agent": "pipeline_architect", "model": "gemini:gemini-flash-lite-latest", "in": 956, "out": 284, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-06T19:22:12+00:00", "agent": "motion", "model": "gemini:gemini-flash-lite-latest", "in": 7294, "out": 2272, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:25:32+00:00", "agent": "story_writer_json", "model": "gemini:gemini-flash-lite-latest", "in": 514, "out": 884, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:28:05+00:00", "agent": "story_lock", "model": "gemini:gemini-flash-lite-latest", "in": 205, "out": 75, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:28:05+00:00", "agent": "story_lock", "model": "gemini:gemini-flash-lite-latest", "in": 210, "out": 82, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:28:06+00:00", "agent": "story_lock", "model": "gemini:gemini-flash-lite-latest", "in": 196, "out": 68, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:28:11+00:00", "agent": "story_writer_json", "model": "gemini:gemini-flash-lite-latest", "in": 2607, "out": 1315, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:28:11+00:00", "agent": "story_check", "model": "gemini:gemini-flash-lite-latest", "in": 1824, "out": 14, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:46:31+00:00", "agent": "story_continuity", "model": "gemini:gemini-flash-lite-latest", "in": 1109, "out": 306, "cache_read": 0, "usd": 0.0}
