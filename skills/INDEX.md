@@ -17,6 +17,7 @@
 Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media-caption-generator-claude-skill.md`)
 - **storytelling-skills-storytelling-hooks** — Use when writing any short-form video script, hook, opening line, or scroll-stopping content (TikTok, Reels, Shorts) for any niche or busine (`skills/storytelling-skills-storytelling-hooks.md`)
 - **style-scp-실사-드라마** — SCP 실사 드라마 레퍼런스 스타일 바이블 — 대본·장면·Flow 프롬프트 쓸 때 (`skills/style-scp-실사-드라마.md`)
+- **style-애니-코미디-쇼츠** — 애니 코미디 쇼츠 레퍼런스 스타일 바이블 — 대본·장면·Flow 프롬프트 쓸 때 (`skills/style-애니-코미디-쇼츠.md`)
 - **superpowers-code-review** — Use when completing tasks, implementing major features, or before merging to verify work meets requirements (`skills/superpowers-code-review.md`)
 - **superpowers-systematic-debugging** — Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes (`skills/superpowers-systematic-debugging.md`)
 - **superpowers-tdd** — Use when implementing any feature or bugfix, before writing implementation code (`skills/superpowers-tdd.md`)
