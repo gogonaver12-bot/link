@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINK 움직임 해부학</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a dark, cinematic training library a trainer opens on a tablet in front of a member
+   IDEA a streaming-style library of movement clips, except every clip is a live 3D anatomy model
+   PICTURE the player: real BodyParts3D bones and muscles bending at the joint, the working muscle glowing red and swelling
+   COLOUR near-black stage, ivory bone, red-brown muscle, one hot orange accent for titles and play buttons
+   TYPE Black Han Sans for the big title, Noto Sans KR for everything else
+   LAYOUT top bar, title band, player 16:9 with facts beside it, card grid below; phone stacks player, controls, facts, cards */
+:root{color-scheme:dark;--bg:#07080a;--bg2:#111317;--line:#23262d;--ink:#f2f1ee;--mute:#9aa0aa;--or:#ff6a1a;--or2:#ffb020;--red:#ff3b3b;--org:#7f9bff;--ins:#8fd16a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:0 max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;background:rgba(7,8,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:14px;align-items:center;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.logo{font-family:"Black Han Sans",sans-serif;font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.logo b{color:var(--or)}
+.search{flex:1 1 220px;display:flex;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;min-height:42px;outline:none}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#000}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hero{padding:clamp(24px,4vw,48px) 0 clamp(16px,2vw,24px)}
+.hero h1{margin:0;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.01em;background:linear-gradient(180deg,var(--or2),var(--or) 55%,#d8380a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.beta{display:inline-block;font-size:12px;font-weight:700;color:#000;background:var(--or);border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:3px}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.player{background:radial-gradient(120% 90% at 50% 40%,#1b1d22 0%,#07080a 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.stage{position:relative;aspect-ratio:16/10;max-height:72vh;width:100%}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+.ov{position:absolute;left:16px;top:14px;right:16px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.ov h2{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.15;text-shadow:0 2px 10px #000}
+.ov small{display:block;color:var(--mute);font-size:14px}
+.tag{align-self:flex-start;background:rgba(255,59,59,.16);border:1px solid rgba(255,59,59,.5);color:#ffb3b3;border-radius:999px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:20px}
+.load b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:10px 14px 14px;border-top:1px solid var(--line);background:#0c0d10}
+.pl{width:48px;height:48px;border-radius:50%;border:0;background:var(--or);color:#000;font-size:18px;cursor:pointer;flex:none}
+.bar input[type=range]{flex:1 1 160px;accent-color:var(--or);height:44px}
+.seg{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg button{min-height:38px;padding:2px 11px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#000}
+.ic{min-height:40px;padding:2px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.read{display:flex;gap:18px;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;width:100%}
+.read b{color:var(--ink);font-size:18px;margin-left:4px}
+.info{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.info h3{margin:0;font-size:28px;line-height:1.1}
+.info .sub{color:var(--mute);margin:4px 0 12px}
+.info p{margin:0 0 12px;color:#d9d7d2}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;border-top:1px solid var(--line);padding-top:12px}
+dt{font-weight:700;font-size:15px;white-space:nowrap}
+dt i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+dd{margin:0;color:#d9d7d2}
+dd ul{margin:0;padding-left:18px}
+.ex{margin-top:14px;background:#1a1112;border:1px solid #3a1d1d;border-radius:12px;padding:10px 14px}
+.ex strong{color:#ff8b8b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:clamp(22px,3vw,36px) 0}
+.card{all:unset;cursor:pointer;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#3a3f48}
+.card[aria-current=true]{border-color:var(--or)}
+.th{position:relative;aspect-ratio:4/3;background:radial-gradient(100% 90% at 50% 40%,#1b1d22,#050607)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .pb{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--or);display:grid;place-items:center;color:#000;font-size:13px;box-shadow:0 2px 10px #000}
+.cb{padding:10px 12px 12px}
+.cb b{display:block;font-size:16px}
+.cb span{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:20px 0}
+.note{color:var(--mute);font-size:13px;padding:0 0 36px}
+.note a{color:var(--mute)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.read{gap:12px}.hero h1{font-size:48px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+ <div class="logo"><b>LINK</b> 해부학</div>
+ <label class="search"><input id="q" type="search" placeholder="근육·동작 검색 (예: 무릎, 이두)" aria-label="근육이나 동작 검색"></label>
+ <nav class="tabs" id="tabs" aria-label="부위"><button data-r="all" aria-pressed="true">전체</button><button data-r="up" aria-pressed="false">상체</button><button data-r="lo" aria-pressed="false">하체</button></nav>
+</div></header>
+<section class="band"><div class="wrap hero">
+ <h1>움직임 해부학</h1>
+ <p><span class="beta">BETA</span>회원에게 근육을 말로만 설명하지 마세요. 실제 해부 데이터로 만든 3D 모델에서 뼈와 근육이 함께 움직이고, 일하는 근육이 빨갛게 부풀어 오릅니다. 드래그하면 돌려 볼 수 있습니다.</p>
+</div></section>
+<main class="band"><div class="wrap main">
+ <section class="player" aria-label="3D 플레이어">
+  <div class="stage" id="stage">
+   <div class="load" id="load"><div><b>3D 해부 모델 불러오는 중</b><span id="lp">0 MB / 9.6 MB</span></div></div>
+   <div class="ov"><div><h2 id="ttl">팔꿈치 굽히기</h2><small id="tsub">위팔두갈래근</small></div><span class="tag" id="tag">수축</span></div>
+  </div>
+  <div class="bar">
+   <button class="pl" id="play" aria-label="멈춤">❚❚</button>
+   <input type="range" id="pos" min="0" max="1000" value="0" aria-label="동작 진행">
+   <div class="seg" role="group" aria-label="보기 방향"><button data-v="front">앞</button><button data-v="side">옆</button><button data-v="back">뒤</button></div>
+   <div class="seg" role="group" aria-label="표시"><button data-m="all" aria-pressed="true">전체 근육</button><button data-m="tg" aria-pressed="false">뼈+대상</button></div>
+   <button class="ic" id="spd">속도 1×</button>
+   <button class="ic" id="fs">전체 화면</button>
+   <div class="read"><span>관절 각도<b id="ang">0°</b></span><span>근육 길이<b id="len">100%</b></span></div>
+  </div>
+ </section>
+ <article class="info" id="info" aria-live="polite"></article>
+</div></main>
+<section class="band"><div class="wrap"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>검색 결과가 없습니다.</p>
+<p class="note">3D 모델: BodyParts3D 4.0 © Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Mitsuhashi et al., 2009). 메시 변환·단순화는 오픈소스 human-atlas(MIT)를 바탕으로 했고, 관절 움직임과 근육 부풀림은 교육용으로 단순화한 것입니다.</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const M=[
+{id:'trap',n:'등세모근',k:'승모근',la:'Trapezius',r:'등·목',v:'back',tg:['trap'],j:'sh',a:[0,160],jn:'어깨관절',
+ d:'목 뒤부터 등 가운데까지 덮는 마름모꼴의 넓은 근육입니다. 위·중간·아래 세 부분이 어깨뼈를 서로 다른 방향으로 당겨, 팔을 머리 위로 들 때 어깨뼈를 위쪽으로 돌려 줍니다.',
+ o:['뒤통수뼈(위목덜미선)','목덜미인대','C7–T12 가시돌기'],i:['빗장뼈 바깥 1/3','봉우리','어깨뼈가시'],
+ f:['어깨뼈 올림(위부분)','어깨뼈 모음(중간부분)','어깨뼈 위쪽돌림'],mv:'팔 머리 위로 들기',ex:'선반 위 물건을 잡으려 팔을 높이 들 때',tr:'슈러그, 페이스풀, Y-레이즈',ne:'더부신경(XI)·C3–C4'},
+{id:'pec',n:'큰가슴근',k:'대흉근',la:'Pectoralis major',r:'가슴',v:'front',tg:['pec'],j:'sh',a:[100,12],jn:'어깨관절',
+ d:'가슴 앞면을 덮는 부채꼴 근육입니다. 빗장뼈와 복장뼈에서 넓게 시작해 겨드랑 앞벽을 이루며 위팔뼈에 붙습니다.',
+ o:['빗장뼈 안쪽 절반 (빗장갈래)','복장뼈 앞면·1–6번 갈비연골 (복장갈비갈래)','배곧은근집 앞층'],i:['위팔뼈 큰결절능선'],
+ f:['어깨관절 모음','어깨관절 안쪽돌림','어깨관절 굽힘 (빗장갈래)'],mv:'어깨관절 모음',ex:'팔로 무언가를 끌어안거나 앞으로 밀어낼 때',tr:'벤치프레스, 푸시업, 케이블 플라이',ne:'안쪽·가쪽가슴신경(C5–T1)',
+ g:['pec-3d.gif','pec-plate.png'],c:['큰가슴근 3D 모형 · DrJanaOfficial · CC BY-SA 4.0','가슴·어깨 근육 해부도 (Gray 410) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['PectoralisMajor.gif','Gray410.png']},
+{id:'delt',n:'어깨세모근',k:'삼각근',la:'Deltoid',r:'어깨',v:'front',tg:['delt'],j:'sh',a:[5,100],jn:'어깨관절',
+ d:'어깨를 둥글게 덮는 세모꼴 근육입니다. 앞·중간·뒤 세 부분이 각각 다른 방향으로 팔을 움직이고, 중간부분이 팔을 옆으로 들어 올립니다.',
+ o:['빗장뼈 가쪽 1/3 (앞부분)','어깨뼈 봉우리 (중간부분)','어깨뼈가시 (뒤부분)'],i:['위팔뼈 세모근거친면'],
+ f:['어깨관절 벌림 (중간)','굽힘·안쪽돌림 (앞)','폄·가쪽돌림 (뒤)'],mv:'어깨관절 벌림',ex:'팔을 옆으로 들어 선반 위 물건을 꺼낼 때',tr:'사이드 레터럴 레이즈, 숄더 프레스',ne:'겨드랑신경(C5–C6)',
+ g:['delt-3d.gif','delt-plate.jpg'],c:['어깨세모근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','어깨세모근 이는곳·닿는곳 도해 · Vishram Singh · CC0'],p:['Deltoid_muscle_animation4.gif','Deltoid_muscle_origin_and_insertion.jpg']},
+{id:'bic',n:'위팔두갈래근',k:'상완이두근',la:'Biceps brachii',r:'위팔',v:'side',tg:['bic'],j:'el',a:[5,140],jn:'팔꿉관절',pose:{sh:5},
+ d:'위팔 앞면의 두 갈래 근육입니다. 어깨뼈에서 긴갈래와 짧은갈래로 시작해 하나로 합쳐진 뒤 노뼈에 붙어 팔꿈치를 굽힙니다.',
+ o:['긴갈래: 어깨뼈 관절위결절','짧은갈래: 어깨뼈 부리돌기'],i:['노뼈거친면','두갈래근널힘줄'],
+ f:['팔꿉관절 굽힘','아래팔 뒤침','어깨관절 굽힘 보조'],mv:'팔꿉관절 굽힘',ex:'장바구니를 들어 올리거나 병뚜껑을 돌려 열 때',tr:'덤벨 컬, 친업',ne:'근육피부신경(C5–C6)',
+ g:['bic-3d.gif','bic-plate.png'],c:['위팔두갈래근·세갈래근 수축 애니메이션 · Niwadare · CC BY-SA 4.0','위팔두갈래근 위치 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP'],p:['Animation_triceps_biceps.gif','Biceps_brachii_muscle06.png']},
+{id:'tri',n:'위팔세갈래근',k:'상완삼두근',la:'Triceps brachii',r:'위팔',v:'side',tg:['tri'],j:'el',a:[140,5],jn:'팔꿉관절',pose:{sh:5},
+ d:'위팔 뒷면 전체를 차지하는 세 갈래 근육입니다. 세 갈래가 모여 자뼈 팔꿈치머리에 붙어 팔꿈치를 폅니다.',
+ o:['긴갈래: 어깨뼈 관절아래결절','가쪽갈래: 위팔뼈 뒤면 (노신경고랑 위)','안쪽갈래: 위팔뼈 뒤면 (노신경고랑 아래)'],i:['자뼈 팔꿈치머리'],
+ f:['팔꿉관절 폄','어깨관절 폄·모음 보조 (긴갈래)'],mv:'팔꿉관절 폄',ex:'바닥을 밀고 일어나거나 팔을 쭉 뻗어 공을 던질 때',tr:'푸시업, 딥스, 트라이셉스 익스텐션',ne:'노신경(C6–C8)',
+ g:['tri-3d.gif','tri-plate.png'],c:['위팔세갈래근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','위팔 뒤 근육 해부도 (Gray 412) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['Triceps_brachii_muscle_-_animation02.gif','Gray412.png']},
+{id:'glu',n:'큰볼기근',k:'대둔근',la:'Gluteus maximus',r:'엉덩이',v:'side',tg:['gmax'],j:'hip',a:[80,-20],jn:'엉덩관절',
+ d:'엉덩이의 둥근 모양을 만드는 몸에서 가장 무거운 근육입니다. 골반 뒤에서 시작해 넙다리뼈와 엉덩정강띠에 붙어 몸을 일으켜 세웁니다.',
+ o:['엉덩뼈 뒤면 (뒤볼기근선 뒤)','엉치뼈·꼬리뼈 뒷면','엉치결절인대·등허리근막'],i:['넙다리뼈 볼기근거친면','엉덩정강띠'],
+ f:['엉덩관절 폄','엉덩관절 가쪽돌림','벌림 (위쪽 섬유)'],mv:'엉덩관절 폄',ex:'계단을 오르거나 앉았다가 일어설 때',tr:'스쿼트, 힙 쓰러스트, 런지',ne:'아래볼기신경(L5–S2)',
+ g:['glu-3d.gif','glu-plate.png'],c:['큰볼기근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','큰볼기근 위치 · Mikael Häggström · 퍼블릭 도메인'],p:['Gluteus_maximus_3D.gif','Gluteus_maximus_muscle.PNG']},
+{id:'quad',n:'넙다리네갈래근',k:'대퇴사두근',la:'Quadriceps femoris',r:'넓적다리',v:'side',tg:['rf','vl'],j:'kn',a:[100,0],jn:'무릎관절',pose:{hip:30},
+ d:'넓적다리 앞면의 네 갈래 근육입니다. 네 갈래가 무릎뼈로 모이고, 무릎인대를 거쳐 정강뼈에 붙어 무릎을 폅니다.',
+ o:['넙다리곧은근: 아래앞엉덩뼈가시','가쪽·안쪽·중간넓은근: 넙다리뼈 몸통'],i:['무릎뼈 → 무릎인대 → 정강뼈거친면'],
+ f:['무릎관절 폄','엉덩관절 굽힘 (넙다리곧은근)'],mv:'무릎관절 폄',ex:'공을 차거나 의자에서 일어설 때',tr:'스쿼트, 레그 익스텐션, 레그 프레스',ne:'넙다리신경(L2–L4)',
+ g:['quad-3d.gif','quad-plate.png'],c:['넙다리네갈래근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','넓적다리 앞 근육 해부도 (Gray 430) · Henry Vandyke Carter · 퍼블릭 도메인'],p:['Quadriceps_3D.gif','Gray430.png']},
+{id:'gas',n:'장딴지근',k:'비복근',la:'Gastrocnemius',r:'종아리',v:'side',tg:['gas'],j:'ank',a:[-15,40],jn:'발목관절',pose:{kn:4},
+ d:'종아리의 볼록한 모양을 만드는 두 갈래 근육입니다. 무릎 뒤에서 시작해 아킬레스힘줄로 이어져 발꿈치뼈에 붙습니다.',
+ o:['안쪽갈래: 넙다리뼈 안쪽관절융기 뒤','가쪽갈래: 넙다리뼈 가쪽관절융기 뒤'],i:['발꿈치힘줄(아킬레스힘줄) → 발꿈치뼈'],
+ f:['발목 발바닥굽힘','무릎관절 굽힘 보조'],mv:'발목 발바닥굽힘',ex:'까치발을 들거나 달릴 때 땅을 박차고 나갈 때',tr:'카프 레이즈, 줄넘기',ne:'정강신경(S1–S2)',
+ g:['gas-3d.gif','gas-plate.png'],c:['장딴지근 3D 회전 모형 · BodyParts3D/Anatomography · CC BY-SA 2.1 JP','장딴지근 해부도 · Johannes Sobotta (1909) · 퍼블릭 도메인'],p:['Gastrocnemius_muscle_-_animation.gif','Sobo_1909_303_-_Gastrocnemius_muscle.png']}
+];
+// motions: file, highlighted groups, joint angle tracks [jointIndex, from, to], camera view, target
+const MV=[
+ {id:'bic',t:'팔꿈치 굽히기',f:'upper',g:['bic'],r:'up',tr:[[1,0,-135]],v:'side',c:[-.2,1.16,.02],d:.62,ln:'팔꿉관절'},
+ {id:'tri',t:'팔꿈치 펴기',f:'upper',g:['tri'],r:'up',tr:[[1,-135,0]],v:'back',c:[-.2,1.18,.0],d:1.0,ln:'팔꿉관절'},
+ {id:'delt',t:'팔 옆으로 들기',f:'upper',g:['delt'],r:'up',tr:[[0,0,-95],[1,-8,-8]],v:'front',c:[-.22,1.24,0],d:.95,ln:'어깨관절'},
+ {id:'trap',t:'팔 머리 위로 들기',f:'upper',g:['trap'],r:'up',tr:[[0,0,-120],[1,-8,-8]],v:'back',c:[-.15,1.34,-.06],d:1.6,ln:'어깨관절'},
+ {id:'pec',t:'팔 몸쪽으로 모으기',f:'upper',g:['pec'],r:'up',tr:[[0,-95,-5],[1,-10,-10]],v:'front',c:[-.16,1.24,.05],d:.95,ln:'어깨관절'},
+ {id:'glu',t:'엉덩관절 펴기',f:'lower',g:['glu'],r:'lo',tr:[[0,-45,10],[1,30,5]],v:'side',c:[-.08,.62,-.02],d:1.6,ln:'엉덩관절'},
+ {id:'quad',t:'무릎 펴기 (킥)',f:'lower',g:['quad'],r:'lo',tr:[[0,-35,-35],[1,105,0]],v:'side',c:[-.08,.55,.06],d:1.4,ln:'무릎관절'},
+ {id:'gas',t:'까치발 들기',f:'lower',g:['gas'],r:'lo',tr:[[1,4,4],[2,-15,40]],v:'back',c:[-.07,.25,-.04],d:.9,ln:'발목관절'}
+];
+const $=id=>document.getElementById(id),stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1.6,.01,20);
+scene.add(new THREE.HemisphereLight(0xbfc8d8,0x1a0c08,.55));
+const key=new THREE.DirectionalLight(0xfff1e0,1.5);key.position.set(1.2,2.2,2);scene.add(key);
+const rim=new THREE.DirectionalLight(0x9fb6ff,1.1);rim.position.set(-1.5,1.2,-2.2);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffd2b0,.45);fill.position.set(-2,.4,1.5);scene.add(fill);
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=.25;ctl.maxDistance=3;
+const U={uPiv:{value:[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()]},uAx:{value:[new THREE.Vector3(1,0,0),new THREE.Vector3(1,0,0),new THREE.Vector3(1,0,0)]},uAng:{value:[0,0,0]},uBul:{value:0}};
+const ROT=`mat3 rotM(vec3 a,float t){float c=cos(t),s=sin(t),k=1.-c;return mat3(c+a.x*a.x*k,a.y*a.x*k+a.z*s,a.z*a.x*k-a.y*s, a.x*a.y*k-a.z*s,c+a.y*a.y*k,a.z*a.y*k+a.x*s, a.x*a.z*k+a.y*s,a.y*a.z*k-a.x*s,c+a.z*a.z*k);}`;
+const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.02});
+mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+ sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+attribute float aW0;attribute float aW1;attribute float aW2;attribute float aB;attribute float aU;attribute float aHi;attribute float aVis;attribute float aK;
+uniform vec3 uPiv[3];uniform vec3 uAx[3];uniform float uAng[3];uniform float uBul;varying float vU;varying float vK;varying float vHi;${ROT}`)
+ .replace('#include <beginnormal_vertex>',`vec3 objectNormal=vec3(normal);
+ objectNormal=rotM(uAx[2],uAng[2]*aW2)*objectNormal;objectNormal=rotM(uAx[1],uAng[1]*aW1)*objectNormal;objectNormal=rotM(uAx[0],uAng[0]*aW0)*objectNormal;`)
+ .replace('#include <begin_vertex>',`vec3 transformed=position+normalize(normal)*aB*aHi*uBul*.009;
+ transformed=rotM(uAx[2],uAng[2]*aW2)*(transformed-uPiv[2])+uPiv[2];transformed=rotM(uAx[1],uAng[1]*aW1)*(transformed-uPiv[1])+uPiv[1];transformed=rotM(uAx[0],uAng[0]*aW0)*(transformed-uPiv[0])+uPiv[0];
+ transformed*=aVis;vU=aU;vK=aK;vHi=aHi;`);
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vU;varying float vK;varying float vHi;')
+ .replace('#include <color_fragment>',`#include <color_fragment>
+ if(vK>.5&&vK<1.5){float st=.93+.05*sin(vU*6.2832*23.)+.03*sin(vU*6.2832*67.);diffuseColor.rgb*=st;}`)
+ .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+ totalEmissiveRadiance+=vec3(.22,.0,.0)*vHi;`)};
+const FILES={},files=['upper','lower'];let mesh={},cur=null,p=0,t=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,mode='all',last=0,ready=false,prevB=0;
+const KC={b:[.80,.74,.62],t:[.82,.78,.70],m:[.36,.075,.06]};
+async function getFile(f,onp){const r=await fetch('data/'+f+'.b64.txt');const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;onp(n)}const b=new Uint8Array(n);let o=0;for(const c of ch){b.set(c,o);o+=c.length}
+ const t=atob(new TextDecoder().decode(b)),u=new Uint8Array(t.length);for(let k=0;k<t.length;k++)u[k]=t.charCodeAt(k);return u.buffer}
+async function boot(){
+ const got={upper:0,lower:0},sh=()=>$('lp').textContent=((got.upper+got.lower)/1048576).toFixed(1)+' MB / 9.6 MB';
+ await Promise.all(files.map(async f=>{const meta=await (await fetch('data/'+f+'.json')).json();const buf=await getFile(f,n=>{got[f]=n;sh()});FILES[f]={meta,buf}}));
+ for(const f of files){const{meta:m,buf}=FILES[f],g=new THREE.BufferGeometry(),arr=(k,T)=>new T(buf,m[k][0],m[k][2]);
+  const q=arr('pos',Uint16Array),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++){const a=i%3;pos[i]=m.lo[a]+q[i]/65535*(m.hi[a]-m.lo[a])}
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(arr('nor',Int16Array),3,true));g.setIndex(new THREE.BufferAttribute(arr('idx',Uint32Array),1));
+  g.setAttribute('aB',new THREE.BufferAttribute(arr('ab',Uint8Array),1,true));g.setAttribute('aU',new THREE.BufferAttribute(arr('au',Uint8Array),1,true));
+  const z=new Uint8Array(m.vc);m.joints.forEach((j,i)=>g.setAttribute('aW'+i,new THREE.BufferAttribute(arr('w_'+j.id,Uint8Array),1,true)));for(let i=m.joints.length;i<3;i++)g.setAttribute('aW'+i,new THREE.BufferAttribute(z,1,true));
+  const K=new Float32Array(m.vc);m.parts.forEach(pt=>K.fill(pt.k=='b'?0:pt.k=='m'?1:2,pt.v0,pt.v0+pt.vc));g.setAttribute('aK',new THREE.BufferAttribute(K,1));
+  ['aHi','aVis'].forEach(k=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(m.vc),1)));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(m.vc*3),3));
+  const me=new THREE.Mesh(g,mat);me.frustumCulled=false;me.visible=false;scene.add(me);mesh[f]=me}
+ $('load').remove();ready=true;await thumbs();select(location.hash.slice(1));
+}
+function hiParts(mv){const m=FILES[mv.f].meta;return m.parts.filter(pt=>mv.g.some(gk=>m.groups[gk].some(s=>pt.n.toLowerCase().includes(s))))}
+function setup(mv){
+ for(const f of files)mesh[f].visible=f==mv.f;
+ const m=FILES[mv.f].meta,g=mesh[mv.f].geometry,hi=new Set(hiParts(mv)),H=g.attributes.aHi.array,Vs=g.attributes.aVis.array,C=g.attributes.color.array;
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ m.parts.forEach(pt=>{const h=hi.has(pt),c=h?[.85,.06,.05]:KC[pt.k].map(x=>x*(pt.k=='m'?.85+rnd()*.3:1)),vis=mode=='all'||h||pt.k=='b'?1:0;
+  H.fill(h?1:0,pt.v0,pt.v0+pt.vc);Vs.fill(vis,pt.v0,pt.v0+pt.vc);for(let i=pt.v0;i<pt.v0+pt.vc;i++){C[3*i]=c[0];C[3*i+1]=c[1];C[3*i+2]=c[2]}});
+ ['aHi','aVis','color'].forEach(k=>g.attributes[k].needsUpdate=true);
+ m.joints.forEach((j,i)=>{U.uPiv.value[i].fromArray(j.pivot);U.uAx.value[i].fromArray(j.axis)});
+}
+function pose(mv,pp){U.uAng.value=[0,0,0];mv.tr.forEach(([j,a,b])=>U.uAng.value[j]=(a+(b-a)*pp)*Math.PI/180)}
+function view(mv,v){const c=new THREE.Vector3(...mv.c),d=mv.d,dirs={front:[0,.15,1],side:[-1,.15,.05],back:[0,.18,-1]},o=new THREE.Vector3(...dirs[v]).normalize().multiplyScalar(d*1.7);
+ ctl.target.copy(c);cam.position.copy(c).add(o);ctl.update();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);
+async function thumbs(){const W=480,H=360;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+ for(const mv of MV){setup(mv);pose(mv,.6);U.uBul.value=.6;view(mv,mv.v);renderer.render(scene,cam);mv.img=renderer.domElement.toDataURL('image/jpeg',.82);await new Promise(r=>setTimeout(r,0))}
+ size();grid()}
+function grid(){const q=$('q').value.trim(),r=document.querySelector('#tabs [aria-pressed=true]').dataset.r;
+ const list=MV.filter(mv=>{const mm=M.find(x=>x.id==mv.id);return (r=='all'||mv.r==r)&&(!q||(mv.t+mm.n+mm.k+mm.la+mv.ln).toLowerCase().includes(q.toLowerCase()))});
+ $('grid').innerHTML=list.map(mv=>{const mm=M.find(x=>x.id==mv.id);return `<button class="card" data-id="${mv.id}" aria-current="${cur&&cur.id==mv.id}"><div class="th">${mv.img?`<img src="${mv.img}" alt="">`:''}<span class="pb">▶</span></div><div class="cb"><b>${mv.t}</b><span>${mm.n} · ${mv.ln}</span></div></button>`}).join('');
+ $('empty').hidden=list.length>0}
+function select(id){if(!ready)return;cur=MV.find(m=>m.id==id)||MV[0];setup(cur);view(cur,cur.v);prevB=0;
+ const mm=M.find(x=>x.id==cur.id),li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ $('ttl').textContent=cur.t;$('tsub').textContent=mm.n+' ('+mm.k+') · '+mm.la;
+ $('info').innerHTML=`<h3>${mm.n}</h3><p class="sub">${mm.k} / ${mm.la}</p><p>${mm.d}</p><dl><dt><i style="background:var(--org)"></i>이는곳</dt><dd>${li(mm.o)}</dd><dt><i style="background:var(--ins)"></i>닿는곳</dt><dd>${li(mm.i)}</dd><dt><i style="background:var(--red)"></i>작용</dt><dd>${li(mm.f)}</dd><dt>신경</dt><dd>${mm.ne}</dd></dl><div class="ex"><strong>${mm.ex}</strong> 강하게 수축합니다.<br><span style="color:var(--mute)">대표 운동: ${mm.tr}</span></div>`;
+ grid()}
+function loop(ts){const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;
+ if(ready&&cur){if(play){t+=dt*speed;p=(1-Math.cos(t*2*Math.PI/3.6))/2;$('pos').value=Math.round(p*1000)}
+  pose(cur,p);const main=cur.tr[cur.tr.length-1],ang=main[1]+(main[2]-main[1])*p,flex=Math.abs(ang-main[1])/Math.abs(main[2]-main[1]||1);U.uBul.value=flex;
+  $('ang').textContent=Math.round(Math.abs(ang))+'°';$('len').textContent=Math.round(100-flex*22)+'%';
+  if(Math.abs(flex-prevB)>.002){$('tag').textContent=flex>prevB?'짧아지며 수축':'늘어나며 이완'}prevB=flex;
+  ctl.update();renderer.render(scene,cam)}
+ requestAnimationFrame(loop)}
+const setPlay=v=>{play=v;$('play').textContent=v?'❚❚':'▶';$('play').setAttribute('aria-label',v?'멈춤':'재생');if(v)t=Math.acos(1-2*p)/(2*Math.PI)*3.6};
+$('play').onclick=()=>setPlay(!play);
+$('pos').oninput=e=>{setPlay(false);p=e.target.value/1000};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>cur&&view(cur,b.dataset.v));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x==b));cur&&setup(cur)});
+$('spd').onclick=()=>{speed=speed==1?.5:speed==.5?2:1;$('spd').textContent='속도 '+speed+'×'};
+$('fs').onclick=()=>{const el=document.querySelector('.player');(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})};
+$('grid').onclick=e=>{const b=e.target.closest('.card');if(b){location.hash=b.dataset.id;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
+addEventListener('hashchange',()=>select(location.hash.slice(1)));
+$('q').oninput=grid;$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid()};
+setPlay(play);if(!play)p=.5;size();requestAnimationFrame(loop);
+boot().catch(e=>{const l=$('load');if(l)l.innerHTML='<div><b>3D 모델을 불러오지 못했습니다</b>'+String(e.message).replace(/[<>&]/g,'')+'</div>'});
+}
+</script>
+</body>
+</html>
