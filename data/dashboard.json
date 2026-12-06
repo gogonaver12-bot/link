@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:18:17+00:00",
+ "updated": "2026-12-06T19:19:37+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
@@ -4562,7 +4562,8 @@
    ],
    "model": "auto",
    "skills": [
-    "reels_team_prompts"
+    "reels_team_prompts",
+    "social-media-caption-generator-claude-skill"
    ],
    "avg": 9.0,
    "evals": 1,
@@ -4697,222 +4698,210 @@
   {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-04.md",
    "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-06.md",
    "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-05.md",
    "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-03.md",
    "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-11-29.md",
    "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-11-30.md",
    "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-02.md",
    "title": "🩺 자동 진단 2026-12-02 — 최근 2일 에러 5건 · 종류 3개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-01.md",
    "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-12-05.md",
    "title": "일일 리포트 2026-12-05",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-04.md",
-   "title": "일일 리포트 2026-12-04",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-03.md",
-   "title": "일일 리포트 2026-12-03",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-06.md",
-   "title": "일일 리포트 2026-12-06",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-02.md",
-   "title": "일일 리포트 2026-12-02",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-01.md",
-   "title": "일일 리포트 2026-12-01",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-27.md",
-   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261204-1058-상품-I0034.md",
-   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261127-0349-상품-I0020.md",
-   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-27.md",
    "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
-   "file": "reports/20261206-0249-상품-I0042.md",
-   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
-   "date": "2026-12-06T19:16+00:00"
+   "file": "reports/daily-2026-11-30.md",
+   "title": "일일 리포트 2026-11-30",
+   "date": "2026-12-06T19:17+00:00"
   },
   {
-   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
-   "title": "매일 업데이트및 영상확인",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261123-1243-상품-I0003.md",
-   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
-   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-06T19:16+00:00"
+   "file": "reports/daily-2026-12-04.md",
+   "title": "일일 리포트 2026-12-04",
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
-   "file": "reports/20261203-2135-상품-I0031.md",
-   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261205-0317-상품-I0037.md",
-   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
-   "date": "2026-12-06T19:16+00:00"
+   "file": "reports/daily-2026-12-03.md",
+   "title": "일일 리포트 2026-12-03",
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-25.md",
    "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-29.md",
    "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
-   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
-   "title": "이번 주 수익 개선 계획",
-   "date": "2026-12-06T19:16+00:00"
+   "file": "reports/daily-2026-12-06.md",
+   "title": "일일 리포트 2026-12-06",
+   "date": "2026-12-06T19:17+00:00"
   },
   {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-06T19:16+00:00"
+   "file": "reports/daily-2026-12-02.md",
+   "title": "일일 리포트 2026-12-02",
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-24.md",
    "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
   },
   {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261130-0300-상품-I0025.md",
-   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261128-0333-상품-I0023.md",
-   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-12-06T19:16+00:00"
-  },
-  {
-   "file": "reports/20261123-1109-상품-I0001.md",
-   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-06T19:16+00:00"
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-06T19:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-28.md",
    "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-06T19:16+00:00"
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-27.md",
+   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261126-0712-상품-I0019.md",
+   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261204-1058-상품-I0034.md",
+   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261127-0349-상품-I0020.md",
+   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261206-0249-상품-I0042.md",
+   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
+   "title": "매일 업데이트및 영상확인",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261123-1243-상품-I0003.md",
+   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
+   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261203-2135-상품-I0031.md",
+   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261205-0317-상품-I0037.md",
+   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
+   "title": "이번 주 수익 개선 계획",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-23.md",
+   "title": "일일 리포트 2026-11-23",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261130-0300-상품-I0025.md",
+   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261128-0333-상품-I0023.md",
+   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
+   "date": "2026-12-06T19:17+00:00"
+  },
+  {
+   "file": "reports/20261123-1109-상품-I0001.md",
+   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
+   "date": "2026-12-06T19:17+00:00"
   }
  ],
  "runs": [
   {
-   "ts": "2026-12-06T19:17:42+00:00",
+   "ts": "2026-12-06T19:17:59+00:00",
    "agent": "researcher",
-   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 미국 개인 인신사해(Personal Injury) 전문 로펌 전용 LLM API 비용 초과 차단 및 3대 클라우드 자동 폴백 10종 1회성 번들 패키지 (US/Gumroad & 직접 이메일 아웃바운드, 개당 $299 1회성 영구 라이선스 번들 (초기 비용 $100, 월 유지비 $0))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-06T19:16:39+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 무료 오픈소스 LLM(Ollama/HuggingFace) 기반 API 자동 폴백(Fallback) 미들웨어 (AI 개발자 및 에이전트 빌더/SaaS / GitHub, 구독)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-06T19:16:34+00:00",
-   "agent": "researcher",
-   "model": null,
-   "task": "GLOBAL 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Product Hunt, AppSumo, Upwork, Lemon Squeezy. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n투 맵 및 아크릴 미니어처 3D 프린팅 파일(STL) 월간 번들 패키지(US): 개선 2회 후에도 탈락 — 흑자 확률 46% · 90일 ROI 중앙값 -24% (기준 40%·+30%); 원인: 비용(초기 $600 + 월 $200)이 예상 매출 $988보다 큼"
+   "model": "groq:qwen/qwen3.8-27b",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 자동화 파이프라인: 매일 숏츠 제작 및 성과 기반 대본 개선 자동화 — 매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선 / 수익 모델:  / 단계: viral_analyst, content_creator, shorts\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
    "ts": "2026-12-06T02:47:47+00:00",
@@ -4967,6 +4956,18 @@
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 미국 홈스테이 및 에어비앤비 호스트 전용 지역 문화·소품 AI 일러스트 포스터 정기 구독 패키지 (US/Etsy 및 Gumroad, 미국 에어비앤비 호스트 대상 공간 인테리어용 AI 큐레이션 포스터 3종 + 프레임 가이드 PDF 디지털 파일 월간 구독 팩 월 $19에 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-05T03:08:12+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI-Generated Niche Art Prints (US Digital Art Market/Gumroad, 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-05T03:07:08+00:00",
+   "agent": "researcher",
+   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "task": "US 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Gumroad, Etsy, Fiverr, YouTube, Amazon KDP. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n0일 ROI 중앙값 +62% (기준 40%·+30%))\n- 2026-12-01 오픈소스 LLM 기반 멀티 API 자동 폴백 라우터 SaaS(개발자 및 AI 에이전트 운영 기업): 개선 2회 후에도 탈락 — 흑자 확률 48% · 90일 ROI 중앙값 -9% (기준 40%"
   }
  ],
  "errors": [],
@@ -5279,10 +5280,10 @@
  ],
  "commands": [
   {
-   "ts": "2026-12-06T19:18:15+00:00",
-   "cmd": "biz scout --market GLOBAL",
+   "ts": "2026-12-06T19:19:36+00:00",
+   "cmd": "pipeline new \"매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선\"",
    "ok": true,
-   "output": "I0043 79.0점 [active] US/Gumroad & 직접 이메일 아웃바운드 미국 개인 인신사해(Personal Injury) 전문 로펌 전용 LLM API 비용 초과 차단 및 3대 클라우드 자동 폴백 10종 1회성 번들 패키지\n   → OpenAI/Anthropic API 에러(크레딧 부족, Rate Limit) 발생 시 로컬 실행 중인 Ollama나 무료 API로 자동 라우팅해주는 Node.js/Python 오픈소스 라이브러리(미들웨어) 프로토타입 작성 후 GitHub에 업로드"
+   "output": "⚙️ 파이프라인 생성: 매일 숏츠 제작 및 성과 기반 대본 개선 자동화 [daily] · 3단계\n장착 스킬: viral_analyst←social-media-caption-generator-claude-skill\n바로 실행: pipeline run daily_shorts_pipeline"
   },
   {
    "ts": "2026-12-06T02:57:19+00:00",
@@ -5340,6 +5341,36 @@
   }
  ],
  "pipelines": [
+  {
+   "name": "daily_shorts_pipeline",
+   "title": "매일 숏츠 제작 및 성과 기반 대본 개선 자동화",
+   "schedule": "daily",
+   "enabled": true,
+   "steps": [
+    {
+     "agent": "viral_analyst",
+     "task": "전일 업로드된 숏츠의 성과 데이터를 분석하고 다음 날 대본 개선 방향을 도출한다."
+    },
+    {
+     "agent": "content_creator",
+     "task": "바이럴 분석팀의 피드백을 반영하여 새로운 숏츠 대본을 작성한다."
+    },
+    {
+     "command": "shorts"
+    }
+   ],
+   "agents_created": [],
+   "skills_equipped": [
+    "viral_analyst←social-media-caption-generator-claude-skill"
+   ],
+   "created": "2026-12-06",
+   "viability": null,
+   "disabled_reason": null,
+   "upgraded_from": null,
+   "upgrades": [],
+   "runs": 0,
+   "last": {}
+  },
   {
    "name": "daily_trend_blog_and_report",
    "title": "매일 트렌드 블로그 게시 및 주간 성과 보고",

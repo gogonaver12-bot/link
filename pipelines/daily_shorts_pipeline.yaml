@@ -1,0 +1,16 @@
+name: daily_shorts_pipeline
+title: 매일 숏츠 제작 및 성과 기반 대본 개선 자동화
+description: 매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선
+schedule: daily
+enabled: true
+created: '2026-12-06'
+steps:
+- agent: viral_analyst
+  task: 전일 업로드된 숏츠의 성과 데이터를 분석하고 다음 날 대본 개선 방향을 도출한다.
+- agent: content_creator
+  task: 바이럴 분석팀의 피드백을 반영하여 새로운 숏츠 대본을 작성한다.
+- command: shorts
+agents_created: []
+skills_equipped:
+- viral_analyst←social-media-caption-generator-claude-skill
+runs: []

@@ -1273,3 +1273,15 @@
 {"ts": "2026-12-06T19:17:43+00:00", "agent": "estimator", "model": "gemini:gemini-flash-lite-latest", "in": 1049, "out": 228, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-06T19:17:45+00:00", "agent": "estimator", "model": "groq:openai/gpt-oss-120b", "in": 1044, "out": 1051, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-06T19:18:13+00:00", "agent": "estimator", "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b", "in": 1033, "out": 4173, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:51+00:00", "agent": "pipeline_architect", "model": "gemini:gemini-flash-lite-latest", "in": 736, "out": 238, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:53+00:00", "agent": "skill_judge", "model": "gemini:gemini-flash-lite-latest", "in": 146, "out": 1, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:53+00:00", "agent": "researcher", "model": "gemini:gemini-flash-lite-latest", "in": 550, "out": 45, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:54+00:00", "agent": "researcher", "model": "groq:openai/gpt-oss-120b", "in": 574, "out": 224, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:55+00:00", "agent": "researcher", "model": "groq:openai/gpt-oss-120b", "in": 635, "out": 103, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:56+00:00", "agent": "researcher", "model": "groq:qwen/qwen3.8-27b", "in": 788, "out": 131, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:57+00:00", "agent": "researcher", "model": "groq:qwen/qwen3.8-27b", "in": 981, "out": 173, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:57+00:00", "agent": "researcher", "model": "groq:qwen/qwen3.8-27b", "in": 1241, "out": 79, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:17:59+00:00", "agent": "researcher", "model": "groq:qwen/qwen3.8-27b", "in": 1368, "out": 681, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:18:00+00:00", "agent": "estimator", "model": "gemini:gemini-flash-lite-latest", "in": 1214, "out": 257, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:19:24+00:00", "agent": "estimator", "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b", "in": 1235, "out": 9784, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-06T19:19:34+00:00", "agent": "estimator", "model": "groq:qwen/qwen3.8-27b", "in": 1174, "out": 563, "cache_read": 0, "usd": 0.0}
