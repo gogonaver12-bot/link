@@ -177,6 +177,7 @@ def main(argv=None):
     st.add_argument("action", choices=["new", "next", "list", "plan", "render"]); st.add_argument("arg", nargs="?", default="")
     st.add_argument("--genre", default=""); st.add_argument("--private", action="store_true")
     st.add_argument("--minutes", type=float, default=0, help="이번 화 길이(분) — 예: --minutes 5")
+    st.add_argument("--visual", default="", help="화풍: anime(3D 애니) — 기본은 실사 드라마")
     od = sp.add_parser("order", help="크몽·숨고 주문 처리: order <blog|review|detail|translate|ppt> \"고객 요청\"")
     od.add_argument("service"); od.add_argument("request")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
@@ -359,8 +360,10 @@ def main(argv=None):
         if x.action == "list":
             p("\n".join(f"- {b['slug']}: {b['title']} ({len(b['made'])}화)" for b in story.all_series()) or "시리즈 없음")
         elif x.action == "new":
-            b, log = story.new_series(x.arg, x.genre)
+            b, log = story.new_series(x.arg, x.genre, x.visual)
             p("\n".join(log))
+            if x.minutes:
+                story.plan_episode(b["slug"], x.minutes)
             p(story.episode(b["slug"], x.private))
         else:
             slug = x.arg or (story.all_series() or [{}])[-1].get("slug", "")
