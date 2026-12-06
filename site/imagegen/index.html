@@ -56,7 +56,7 @@ h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);c
     <div class="row chips" id="style" aria-label="스타일"></div>
     <div class="row chips" id="ratio" aria-label="비율"></div>
     <div class="row">
-      <label>장수 <select id="n"><option>1</option><option>2</option><option selected>4</option></select></label>
+      <label>장수 <select id="n"><option selected>1</option><option>2</option><option>4</option></select></label>
       <label>모델 <select id="m"><option value="flux">Flux (기본)</option><option value="turbo">Turbo (빠름)</option></select></label>
       <label>시드 <input type="number" id="seed" placeholder="랜덤"></label>
       <label><input type="checkbox" id="tr" checked> 영어로 자동 번역</label>
@@ -71,7 +71,7 @@ h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);c
   <h2>기록 <button type="button" id="clr">기록 지우기</button></h2>
   <div class="grid" id="hist"></div>
 
-  <p class="note">무료 서버를 차례로 씁니다: Pollinations(Flux → Turbo) → 안 되면 예비 서버 AI Horde. 한 장씩 만들며 보통 5~20초, 예비 서버는 몇 분(붐비면 10분 이상) 걸릴 수 있어요. 각 서버의 이용 규칙(불법·실존 인물 성적 이미지 금지 등)은 그대로 적용돼요.</p>
+  <p class="note">무료 서버를 차례로 씁니다: Pollinations(Flux → Turbo) → 안 되면 예비 서버 AI Horde. 키 없는 무료 서버는 45초에 1장만 허용해서 여러 장은 자동으로 간격을 두고 만들어요. 1장은 보통 5~20초, 예비 서버는 몇 분(붐비면 10분 이상) 걸릴 수 있어요. 각 서버의 이용 규칙(불법·실존 인물 성적 이미지 금지 등)은 그대로 적용돼요.</p>
 </main>
 <script>
 {
@@ -84,8 +84,8 @@ chips($('style'),STYLES,()=>st,v=>st=v);
 chips($('ratio'),RATIOS,()=>ra,v=>ra=v);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const load=()=>{try{return JSON.parse(localStorage.getItem('imggen2')||'[]')}catch{return[]}};
-const save=h=>{try{localStorage.setItem('imggen2',JSON.stringify(h.slice(0,40)))}catch{}};
+const load=()=>{try{return JSON.parse(localStorage.getItem('imggen3')||'[]')}catch{return[]}};
+const save=h=>{h=h.filter(o=>o.thumb).slice(0,24);for(;h.length;h.pop()){try{localStorage.setItem('imggen3',JSON.stringify(h));return}catch{}}try{localStorage.removeItem('imggen3')}catch{}};
 const polUrl=(o,m)=>`https://image.pollinations.ai/prompt/${encodeURIComponent(o.prompt.slice(0,1500))}?width=${o.w}&height=${o.h}&seed=${o.seed}&model=${m}&nologo=true`;
 const loadImg=(img,src,ms=90000)=>new Promise((ok,no)=>{const t=setTimeout(()=>no('timeout'),ms);img.onload=()=>{clearTimeout(t);ok()};img.onerror=()=>{clearTimeout(t);no('err')};img.src=src});
 const getJ=async(u,opt)=>{const r=await fetch(u,{...opt,signal:AbortSignal.timeout(30000)});return r.json()};
@@ -112,22 +112,30 @@ async function horde(o,say){
   throw new Error('timeout');
 }
 
+let nextAt=0;try{nextAt=+(localStorage.getItem('polNext')||0)}catch{}
+const mark=ms=>{nextAt=Date.now()+ms;try{localStorage.setItem('polNext',nextAt)}catch{}};
+async function waitTurn(say){for(;;){const left=Math.ceil((nextAt-Date.now())/1000);if(left<=0)return;say(`무료 서버 규칙: 45초에 1장이라 ${left}초 뒤 시작해요`);await sleep(1000)}}
+async function pol(o,m,say){
+  await waitTurn(say);say('그리는 중…');mark(47000);
+  const r=await fetch(polUrl(o,m),{signal:AbortSignal.timeout(120000)});
+  if(r.status!==200||r.headers.get('Payment-Required')){const ra=+r.headers.get('Retry-After');mark((ra||47)*1000+1000);throw new Error('limit')}
+  const bl=await r.blob();mark(47000);if(!bl.type.startsWith('image/')||bl.size<3000)throw new Error('bad');return bl;
+}
+const thumb=src=>new Promise(ok=>{const im=new Image();im.onload=()=>{try{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))}catch{ok('')}};im.onerror=()=>ok('');im.src=src});
+
 async function run(o,el){
   const img=el.querySelector('img'),s=el.querySelector('.st'),a=el.querySelector('a');
-  const say=t=>s.textContent=t;
-  const plan=[[o.model,3],[o.model==='flux'?'turbo':'flux',2]];
-  for(const[m,k]of plan)for(let i=0;i<k;i++){
-    say(m===o.model&&!i?'그리는 중…':`서버가 바빠요. 다시 시도 중… (${m})`);
-    const u=polUrl(o,m)+(i?'&r='+Date.now():'');
-    try{await loadImg(img,u);o.url=u;break}catch{await sleep(3000*(i+1))}
-    if(o.url)break;
-  }
-  if(!o.url){try{say('예비 서버로 전환 중…');const u=await horde(o,say);await loadImg(img,u);o.url=u}catch{}}
-  if(!o.url){say('지금은 모든 서버가 바빠요. 잠시 뒤 "다시"를 눌러주세요.');return false}
-  img.classList.add('on');s.remove();a.href=o.url;a.hidden=false;return true;
+  const say=t=>s.textContent=t;let src='';
+  const plan=[o.model,o.model,o.model==='flux'?'turbo':'flux'];
+  for(let i=0;i<plan.length&&!src;i++){try{src=URL.createObjectURL(await pol(o,plan[i],say))}catch{say('서버가 바빠요. 순서를 기다렸다 다시 시도해요…')}}
+  if(!src){try{say('예비 서버로 전환 중…');const u=await horde(o,say);try{const r=await fetch(u);src=URL.createObjectURL(await r.blob())}catch{src=u}}catch{}}
+  if(!src){say('지금은 모든 서버가 바빠요. 잠시 뒤 "다시"를 눌러주세요.');return false}
+  try{await loadImg(img,src)}catch{say('이미지를 열지 못했어요. "다시"를 눌러주세요.');return false}
+  img.classList.add('on');s.remove();
+  o.thumb=await thumb(src);a.href=src;a.hidden=false;return true;
 }
 
-const card=(o,done)=>`<div class="card"><div class="ph" style="aspect-ratio:${o.w}/${o.h}">${done?'':'<div class="st">순서 기다리는 중…</div>'}<img alt="${esc(o.text)}" ${done?`src="${esc(o.url)}" class="on" onerror="this.parentNode.insertAdjacentHTML('beforeend','<div class=st>만료된 이미지예요. 다시를 눌러주세요.</div>')"`:''}></div><div class="meta"><span title="${esc(o.prompt)}">${esc(o.text)}</span><button type="button" data-re="${esc(JSON.stringify({...o,url:''}))}">다시</button><a ${done?`href="${esc(o.url)}"`:'hidden'} target="_blank" rel="noopener">원본</a></div></div>`;
+const card=(o,done)=>`<div class="card"><div class="ph" style="aspect-ratio:${o.w}/${o.h}">${done?'':'<div class="st">순서 기다리는 중…</div>'}<img alt="${esc(o.text)}" ${done?`src="${esc(o.thumb)}" class="on"`:''}></div><div class="meta"><span title="${esc(o.prompt)}">${esc(o.text)}</span><button type="button" data-re="${esc(JSON.stringify({...o,thumb:''}))}">다시</button><a ${done?`href="${esc(o.thumb)}"`:'hidden'} download="ai-image-${o.seed}.jpg">저장</a></div></div>`;
 const renderHist=()=>{const h=load();$('hist').innerHTML=h.length?h.map(o=>card(o,true)).join(''):'<div class="empty">기록이 비어 있어요.</div>'};
 const busy=(t)=>{$('go').disabled=!!t;$('go').textContent=t||'만들기'};
 
@@ -151,7 +159,7 @@ $('f').onsubmit=async e=>{
   busy('');
   gen(Array.from({length:+$('n').value},(_,i)=>({text,prompt,w,h,hw,hh,model:$('m').value,seed:base+i})));
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b||running)return;const o=JSON.parse(b.dataset.re);o.seed=Math.floor(Math.random()*1e9);o.url='';gen([o]);scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b||running)return;const o=JSON.parse(b.dataset.re);o.seed=Math.floor(Math.random()*1e9);gen([o]);scrollTo({top:0,behavior:'smooth'})});
 $('clr').onclick=()=>{save([]);renderHist()};
 renderHist();
 }
