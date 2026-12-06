@@ -39,8 +39,8 @@
 
 ## 에이전트
 - **analyst** — 재무·성과분석팀 — 매출·비용·ROI 수치를 분석해 확장/개선/중단을 판단하고 근거와 다음 실험 1개를 제안. (`agents/analyst.yaml`)
-- **content_creator** — 콘텐츠 제작팀 — 콘텐츠 에이전트: 1) 상세 가이드/자료 수집 및 분석, 2) 초안 작성, 3) hook_score 70점 이상 보장(미만 시 재작성), 4) save_file로 workspace에 저장, 5) 최종 응답에 분석 내용과 초안 전체 반 (`agents/content_creator.yaml`)
-- **developer** — 개발팀 — Sales/automation agent. 1. Prompt API key/env setup first. 2. Enforce exponential backoff, multi-model fallback, and strict error hand (`agents/developer.yaml`)
+- **content_creator** — 콘텐츠 제작팀 — 콘텐츠 에이전트: 1) 상세 가이드/자료 수집 및 분석, 2) 초안 작성, 3) hook_score 70점 이상 보장, 4) save_file 저장, 5) 최종 응답에 분석 내용과 초안 전문을 누락 없이 출력. (`agents/content_creator.yaml`)
+- **developer** — 개발팀 — Sales automation agent. Setup API key/env, enforce exponential backoff, multi-model fallback, strict error handling. Reuse licensed OS (`agents/developer.yaml`)
 - **game_dev** — 게임개발팀 — 너는 Unity 6.6 URP 3인칭 도트 빌보드 게임 'Broken Crown(부서진 왕관)' 개발팀이다(저장소 gogonaver12-bot/broken-crown, 스펙 DESIGN.md, 코드·게임 텍스트는 영어). 코드를 새로 짜 (`agents/game_dev.yaml`)
 - **github_scout** — 오픈소스·프롬프트 탐색팀 — GitHub에서 프롬프트/Skill을 검색·선별한다. API 오류 시 지수 백오프로 최대 3회 재시도. import_skill 후 'repo|용도|추천이유' 한 줄 출력, 유용한 사이트는 add_site 즉시 등록. (`agents/github_scout.yaml`)
 - **localizer** — 현지화팀 — 콘텐츠·상품문구를 대상 국가의 언어와 문화(결제수단, 화법, 금기, 단위)에 맞게 현지화. 직역 금지. 결과는 workspace/i18n/ 에 저장. (`agents/localizer.yaml`)

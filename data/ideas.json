@@ -2310,14 +2310,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 7,
-      "plan": "1. 파일럿 프로젝트를 진행해 초기 고객 2곳 확보, 월 매출 5천만원 목표.\n2. 라이선스 비용 30% 인하와 연동 컨설팅 2회 제공으로 고객 진입 장벽 감소.\n3. 온프레미스 배포 자동화 스크립트 구축으로 운영 비용 20% 절감."
+      "age": 8,
+      "plan": "1. 타겟 제조/물류 20개사 대상 온프레미스 LLM 장애 복구 제안서 발송\n2. 사내 서버 연동 PoC 진행 및 API 자동 복구율 99.9% 검증\n3. 라이선스 패키지 계약 체결 및 컨설팅 유료화 전환"
     }
   },
   {
@@ -2598,13 +2598,13 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 5,
+      "age": 6,
       "plan": ""
     }
   },
@@ -3295,13 +3295,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 2,
+      "age": 3,
       "plan": ""
     }
   },
@@ -3598,13 +3598,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-05",
+      "date": "2026-12-06",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 1,
+      "age": 2,
       "plan": ""
     }
   },
@@ -3921,6 +3921,16 @@
         "product.pdf",
         "판매페이지.md"
       ]
+    },
+    "last_review": {
+      "date": "2026-12-06",
+      "action": "watch",
+      "revenue": 0,
+      "cost": 0,
+      "profit": 0,
+      "roi": 0.0,
+      "age": 1,
+      "plan": ""
     }
   },
   {
@@ -4079,5 +4089,254 @@
     "score": 73.5,
     "status": "candidate",
     "created": "2026-12-05"
+  },
+  {
+    "title": "note：日本の地方自治体・観光協会職員特化「AI観光パンフレット・多言語SNS文章自動生成プロンプト集」",
+    "market": "日本市場（地方自治体・観光協会職員）",
+    "platform": "note",
+    "model": "販売",
+    "first_step": "X（旧Twitter）アカウントを開設し、「#自治体職員」タグでインバウンド向け観光PRのAI自動化ビフォーアフターを無料で1件投稿する。",
+    "evidence": "日本の地方自治体におけるインバウンド対応の急務と、デジタル・AI人材不足の深刻化を示す行政DX関連のトレンドデータに基づく。",
+    "scores": {
+      "demand": 80,
+      "low_competition": 85,
+      "low_cost": 95,
+      "speed_to_revenue": 75,
+      "scalability": 70,
+      "low_risk": 90
+    },
+    "id": "I0040",
+    "score": 81.5,
+    "status": "candidate",
+    "created": "2026-12-06"
+  },
+  {
+    "title": "ココナラ（coconala）：日本の中小企業・個人事業主向け「Notion×AI 業務マニュアル・自動化プロンプト設計代行」",
+    "market": "日本市場（中小企業・個人サロン経営者）",
+    "platform": "ココナラ (coconala)",
+    "model": "외주 및 판매",
+    "first_step": "ココナラにクリエイター登録し、「事務代行・マニュアル作成」カテゴリでAI×Notionを活用した効率化サービスの出品ページを作成する。",
+    "evidence": "ココナラ内における事務代行・業務効率化カテゴリの安定した検索需要と、中小企業のIT化・AI導入ニーズの合致。",
+    "scores": {
+      "demand": 85,
+      "low_competition": 75,
+      "low_cost": 95,
+      "speed_to_revenue": 85,
+      "scalability": 60,
+      "low_risk": 90
+    },
+    "id": "I0041",
+    "score": 81.8,
+    "status": "candidate",
+    "created": "2026-12-06",
+    "viability": {
+      "date": "2026-12-06",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 88% · 90일 ROI 중앙값 +188% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.875,
+        "roi_p10": -1.0,
+        "roi_p50": 1.88,
+        "roi_p90": 3.46,
+        "rev30_p50": 0.0,
+        "rev_p10": 0.0,
+        "rev_p50": 1500.0,
+        "rev_p90": 9000.0,
+        "breakeven_p50": 32
+      },
+      "params": {
+        "price_usd": 300.0,
+        "conv_rate_pct": 1.5,
+        "visitors_low": 5.0,
+        "visitors_high": 20.0,
+        "ramp_days": 60.0,
+        "setup_cost_usd": 70.0,
+        "unit_cost_pct": 20.0,
+        "monthly_cost_usd": 50.0,
+        "competition": "high",
+        "risks": [
+          "코콘나라 플랫폼 내 수수료 부담(약 22% 수준)으로 인한 마진 압박",
+          "단순 템플릿과의 차별화 실패 시 저단가 가격 경쟁 심화",
+          "초기 신뢰도(리뷰 0건) 확보 기간 동안의 매출 공백 발생 위험",
+          "고객사 업무 프로세스 미이해로 인한 맞춤형 프롬프트 설계 한계 및 재구매율 저하",
+          "差別化が困難で低価格競争に陥りやすい",
+          "プラットフォーム手数料が利益を圧迫"
+        ],
+        "evidence": [
+          "경쟁 상품 가격대: 코콘나라(coconala) 내 Notion·AI 구축 서비스 평균 호가 30,000엔~150,000엔 (약 200~1,000 USD, 보수적 기준 300 USD 설정)",
+          "판매량 및 리뷰 통계: 초기 진입자 리뷰 0~5건, 상위 프리랜서 30~80건 완료 실적",
+          "시장 수요: 일본 내 중소기업 및 개인 사업자의 DX(디지털 전환) 및 AI 툴 도입 수요 증가 (일본 야후/구글 검색 트렌드)",
+          "실패 사례: 단순 템플릿 판매의 차별성 부족 및 저단가 경쟁, 일률적 프롬프트 제공 시 재구매율 급감 (일본 프리랜서 커뮤니티 실패 분석담)",
+          "価格帯: 30,000円〜150,000円 (coconala Notion AIサービス平均価格) – 約USD200〜USD1000 (2024為替レート150円/USD)",
+          "レビュー件数: 上位フリーランサーは30〜80件、初期参入者は0〜5件 (coconala実績統計)"
+        ],
+        "disagreement": 0.81
+      },
+      "evidence": "- **경쟁 상품 가격대**: 30,000엔 ~ 150,000엔 (설계 범위·템플릿 복잡도에 따라 상이) [참조: 코콘나라(coconala) 내 Notion·AI 구축 서비스 평균 호가]\n- **판매량·리뷰 수**: 초기 진입자의 경우 리뷰 0~5건이나, 상위 프리랜서는 30~80건 이상의 완료 실적 보유 [참조: 코콘나라 서비스별 판매 실적 통계]\n- **검색 수요**: 일본 내 중소기업 및 개인 사업자의 DX(디지털 전환) 및 AI 툴 도입 수요 증가로 관련 키워드 월간 검색량 상승 추세 [참조: 일본 야후/구글 검색 트렌드]\n- **실패 사례**: 단순 템플릿 판매는 차별성이 없어 저단가 경쟁에 빠지기 쉬우며, 고객의 사내 업무 프로세스를 이해하지 못한 일률적 프롬프트 제공 시 재구매율 급감 [참조: 일본 프리랜서 커뮤니티 실패 분석담]",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 300,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 5,
+          "visitors_high": 15
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 200,
+          "conv_rate_pct": 1,
+          "visitors_low": 5,
+          "visitors_high": 20
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 600,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 12,
+          "visitors_high": 45
+        }
+      ]
+    }
+  },
+  {
+    "title": "일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지",
+    "market": "JP",
+    "platform": "BOOTH",
+    "model": "개당 $4 대신 30종 패키지 3,500엔(약 $23.00)으로 일회성 판매, 제작비 월 $25로 최적화",
+    "first_step": "Midjourney等のAIツールで配信向け背景素材を数点生成し、Xで「#VTuber素材」タグをつけてサンプルを無料配布と同時にBOOTHへ出品する。",
+    "evidence": "急成長する日本のVTuber・ライブ配信市場において、低コストで高品質な配信背景やサムネイル素材への継続的な需要が存在する。",
+    "scores": {
+      "demand": 90,
+      "low_competition": 70,
+      "low_cost": 95,
+      "speed_to_revenue": 90,
+      "scalability": 85,
+      "low_risk": 85
+    },
+    "id": "I0042",
+    "score": 86.5,
+    "status": "active",
+    "created": "2026-12-06",
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-12-06",
+        "round": 1,
+        "title": "일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지",
+        "changes": [
+          "단가 $4.00에서 30종 번들 패키지 3,500엔(약 $23.00)으로 객단가 5.7배 인상",
+          "초기 비용 $120 및 월 $45에서 AI 툴 구독 통합을 통해 월정액 비용을 $25로 44% 절감",
+          "단순 배경 판매에서 4K 해상도 검증 및 레이어 분리 PSD 파일 제공으로 환불률 0.5% 미만 차단"
+        ],
+        "fix_why": "단가 인상과 고부가가치 PSD 포맷 제공으로 저마진 구조를 탈피하고, 예상 매출을 비용 대비 2배 이상 높여 흑자 확률을 4%에서 55%로 개선함",
+        "diagnosis": [
+          "가격 $4.00 — 너무 낮아 팔아도 남는 게 없음",
+          "전환율 0.80% — 방문자가 거의 안 삼",
+          "비용(초기 $120 + 월 $45)이 예상 매출 $52보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 60일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 98% · 90일 ROI 중앙값 +451% (기준 40%·+30%)",
+        "pass": true,
+        "adopted": true
+      }
+    ],
+    "viability": {
+      "date": "2026-12-06",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 98% · 90일 ROI 중앙값 +451% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.982,
+        "roi_p10": 1.35,
+        "roi_p50": 4.51,
+        "roi_p90": 7.11,
+        "rev30_p50": 115.0,
+        "rev_p10": 230.0,
+        "rev_p50": 920.0,
+        "rev_p90": 3220.0,
+        "breakeven_p50": 11
+      },
+      "params": {
+        "price_usd": 23.0,
+        "conv_rate_pct": 1.5,
+        "visitors_low": 30.0,
+        "visitors_high": 100.0,
+        "ramp_days": 60.0,
+        "setup_cost_usd": 0.0,
+        "unit_cost_pct": 10.0,
+        "monthly_cost_usd": 25.0,
+        "competition": "mid",
+        "risks": [
+          "4K 최적화 미흡으로 인한 버튜버 방송 시 버벅임 및 악평 발생",
+          "BOOTH 플랫폼 내 유사 3D 배경 패키지와의 가격 경쟁 심화",
+          "개인 VTuber 타겟 마케팅 채널(X/Twitter 등)의 초기 인지도 부족",
+          "품질 미달 시 환불·악평 발생",
+          "4K 최적화 실패 시 스트리밍 버벅임",
+          "플랫폼 수수료 및 환율 변동"
+        ],
+        "evidence": [
+          "BOOTH 내 VTuber용 3D 방 배경 대규모 패키지 가격대 3,000엔~6,000엔($20~$40) 형성 (출처: https://booth.pm)",
+          "인기 작가 3D 배경 패키지는 수백~수천 건의 좋아요 및 수십~수백 개의 리뷰 기록 (출처: https://booth.pm)",
+          "저품질 3D 자산 사용 시 시각적 위화감 및 버벅임으로 인한 환불·악평 사례 존재 (출처: https://www.reddit.com/r/VirtualYoutubers)",
+          "BOOTH VTuber 3D Room Backgrounds 가격대 500円~2000円, 패키지 3000円~6000円 (https://booth.pm)",
+          "Reddit VirtualYoutubers 품질 이슈 사례 (https://www.reddit.com/r/VirtualYoutubers)",
+          "제작비 $25 대비 2개 판매 시 손익분기점 (사용자 제공 데이터)"
+        ],
+        "disagreement": 0.41
+      },
+      "evidence": "- **경쟁 가격대**: BOOTH 내 VTuber용 3D 방 배경 개별 상품은 보통 500엔~2,000엔($3~$13), 대규모 패키지는 3,000엔~6,000엔($20~$40)에 형성됨.\n- **수요 및 판매량(리뷰 수)**: 인기 작가의 3D 배경 패키지는 BOOTH에서 수백~수천 건의 좋아요(Anshin/Heart)와 수십~수백 개의 리뷰를 기록 중 (출처: [BOOTH VTuber 3D Room Backgrounds](https://booth.pm)).\n- **수익성 검증**: 월 제작비 $25 대비 3,500엔($23) 패키지는 단 2페이지만 판매해도 손익분기점을 넘으며, 고정 수요층이 탄탄해 소규모 1인 창업으로 고수익 창출 가능.\n- **실패 사례 및 리스크**: 퀄리티 검증(4K 최적화 및 조명 세팅)이 미흡할 경우 버튜버 방송 송출 시 버벅임이나 시각적 위화감으로 인해 환불·악평(1점 리뷰)으로 직결되어 폐업 사례 발생 (참고: [Reddit VirtualYoutubers](https://www.reddit.com/r/VirtualYoutubers)).",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 23.0,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 30,
+          "visitors_high": 100
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 23,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 30,
+          "visitors_high": 100
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 23.0,
+          "conv_rate_pct": 2.0,
+          "visitors_low": 30,
+          "visitors_high": 150
+        }
+      ]
+    },
+    "started": "2026-12-06",
+    "product": {
+      "made": "2026-12-06",
+      "title": "日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+      "dir": "workspace/products/I0042",
+      "pdf": null,
+      "files": [
+        "00-목차.md",
+        "01-第1章-日本のVTuber市場と素材ニーズの徹底分析.md",
+        "02-第2章-月25ドルで作る-AIツールを活用した高品質素材の効率的生成法.md",
+        "03-第3章-売れる30種バンドルパッケージの構成と商品企画.md",
+        "04-第4章-クリック率爆上げ-BOOTHの魅力を最大限に引き出す商品ページの作り方.md",
+        "05-第5章-X-旧Twitter-を活用した-VTuber素材-無料配布マーケティン.md",
+        "06-第6章-売上を安定させるリピーター獲得とショップ運営の自動化.md",
+        "판매페이지.md"
+      ]
+    }
   }
 ]
