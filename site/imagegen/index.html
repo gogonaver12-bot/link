@@ -69,7 +69,7 @@ h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);c
   <h2>기록 <button type="button" id="clr">기록 지우기</button></h2>
   <div class="grid" id="hist"></div>
 
-  <p class="note">이미지는 Pollinations.ai 무료 API로 만들어집니다. 1장에 보통 5~20초 걸려요. 한국어 프롬프트도 되지만 영어가 더 정확해요.</p>
+  <p class="note">한 장씩 차례로 만들어요(무료 서버 규칙). 이미지는 Pollinations.ai 무료 API로 만들어집니다. 1장에 보통 5~20초 걸려요. 한국어 프롬프트도 되지만 영어가 더 정확해요.</p>
 </main>
 <script>
 {
@@ -85,11 +85,19 @@ const load=()=>{try{return JSON.parse(localStorage.getItem('imggen')||'[]')}catc
 const save=h=>{try{localStorage.setItem('imggen',JSON.stringify(h.slice(0,40)))}catch{}};
 const url=o=>`https://image.pollinations.ai/prompt/${encodeURIComponent(o.prompt)}?width=${o.w}&height=${o.h}&seed=${o.seed}&model=${o.model}&nologo=true`;
 const card=o=>`<div class="card"><div class="ph" style="aspect-ratio:${o.w}/${o.h}"><div class="st">그리는 중…</div><img alt="${esc(o.text)}" data-src="${esc(url(o))}"></div><div class="meta"><span title="${esc(o.text)}">${esc(o.text)}</span><button type="button" data-re="${esc(JSON.stringify(o))}">다시</button><a href="${esc(url(o))}" target="_blank" rel="noopener">원본</a></div></div>`;
-const wire=root=>root.querySelectorAll('img[data-src]').forEach(img=>{const s=img.previousElementSibling;let tries=0;img.onload=()=>{img.classList.add('on');s.remove()};img.onerror=()=>{if(tries++<2){s.textContent='다시 시도 중…';setTimeout(()=>img.src=img.dataset.src+'&r='+tries,2500*tries)}else s.textContent='실패했어요. 다시 눌러보세요.'};img.src=img.dataset.src;img.removeAttribute('data-src')});
+const Q=[];let busy=false,cur=null;
+const pump=()=>{if(busy)return;const img=Q.shift();if(!img)return;busy=true;cur=img;const s=img.previousElementSibling;const src=img.dataset.src;img.removeAttribute('data-src');let tries=0;
+s.textContent='그리는 중…';
+const next=()=>{busy=false;cur=null;if(!Q.some(i=>$('out').contains(i)))idle();pump()};
+img.onload=()=>{img.classList.add('on');s.remove();next()};
+img.onerror=()=>{if(++tries<=5){s.textContent=`서버가 바빠요. 다시 시도 ${tries}/5…`;setTimeout(()=>img.src=src+'&r='+Date.now(),3000*tries)}else{s.textContent='실패했어요. 잠시 뒤 "다시"를 눌러주세요.';next()}};
+img.src=src};
+const wire=(root,front)=>{const a=[...root.querySelectorAll('img[data-src]')];a.forEach(img=>img.previousElementSibling.textContent='순서 기다리는 중…');front?Q.unshift(...a):Q.push(...a);pump()};
+const idle=()=>{$('go').disabled=false;$('go').textContent='만들기'};
 const renderHist=()=>{const h=load();$('hist').innerHTML=h.length?h.map(card).join(''):'<div class="empty">기록이 비어 있어요.</div>';wire($('hist'))};
-const make=list=>{$('out').innerHTML=list.map(card).join('');wire($('out'));const imgs=[...$('out').querySelectorAll('img')];$('go').disabled=true;$('go').textContent='만드는 중…';let left=imgs.length;const done=()=>{if(--left<=0){$('go').disabled=false;$('go').textContent='만들기'}};imgs.forEach(i=>{i.addEventListener('load',done,{once:true});i.addEventListener('error',()=>{},{once:true})});setTimeout(()=>{$('go').disabled=false;$('go').textContent='만들기'},60000);save([...list,...load()]);};
-$('f').onsubmit=e=>{e.preventDefault();const text=$('p').value.trim();if(!text)return;const [,w,h]=RATIOS[ra];const prompt=[text,STYLES[st][1]].filter(Boolean).join(', ');const base=+$('seed').value||Math.floor(Math.random()*1e9);const n=+$('n').value;make(Array.from({length:n},(_,i)=>({text,prompt,w,h,model:$('m').value,seed:base+i})));renderHist()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b)return;const o=JSON.parse(b.dataset.re);o.seed=Math.floor(Math.random()*1e9);make([o]);renderHist();scrollTo({top:0,behavior:'smooth'})});
+const make=list=>{$('go').disabled=true;$('go').textContent='만드는 중…';$('out').innerHTML=list.map(card).join('');wire($('out'),true);save([...list,...load()])};
+$('f').onsubmit=e=>{e.preventDefault();const text=$('p').value.trim();if(!text)return;const [,w,h]=RATIOS[ra];const prompt=[text,STYLES[st][1]].filter(Boolean).join(', ');const base=+$('seed').value||Math.floor(Math.random()*1e9);const n=+$('n').value;make(Array.from({length:n},(_,i)=>({text,prompt,w,h,model:$('m').value,seed:base+i})))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b)return;const o=JSON.parse(b.dataset.re);o.seed=Math.floor(Math.random()*1e9);make([o]);scrollTo({top:0,behavior:'smooth'})});
 $('clr').onclick=()=>{save([]);try{localStorage.removeItem('imggen')}catch{}renderHist()};
 renderHist();
 }
