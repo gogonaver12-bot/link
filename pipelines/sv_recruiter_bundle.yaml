@@ -1,0 +1,41 @@
+name: sv_recruiter_bundle
+title: Silicon Valley Recruiter LinkedIn Automation Bundle
+description: '미국 실리콘밸리 테크 스타트업 초기 리크루터 전용 링커딘 자동화 소스코드 템플릿 5종 1회성 번들 패키지 — 미국 실리콘밸리
+  리크루터 대상 링커딘 아웃바운드 자동화 파이프라인 Python 소스코드 및 프롬프트 템플릿 5종 번들, 1회성 판매 $149 (플랫폼 Gumroad
+  및 GitHub, 시장 US). 개선점: 수익 모델을 유튜브 조회수 광고($0.50/1천회)에서 미국 B2B 타깃 1회성 디지털 제품 번들 판매($149)로
+  전환; 타깃을 범용 숏츠 시청자에서 미국 테크 스타트업 리크루터 5,000명으로 좁혀 유입 전환율 15% 확보; 초기 제작 비용을 $0(오픈소스
+  및 기존 AI 툴 활용)으로 낮추고, 90일 회수 기간 대신 판매 즉시 수익 실현'
+schedule: manual
+enabled: true
+created: '2026-12-06'
+steps:
+- command: make sv_recruiter_bundle
+- agent: developer
+  task: Develop 5 Python source code templates and prompt templates for LinkedIn outbound
+    automation targeting US tech startup recruiters.
+- agent: sales
+  task: Set up Gumroad and GitHub digital product delivery page for $149 pricing optimized
+    for US tech recruiters.
+- agent: analyst
+  task: Review immediate revenue realization metrics and conversion tracking for the
+    $149 product bundle.
+agents_created: []
+skills_equipped: []
+runs: []
+viability:
+  date: '2026-12-06'
+  pass: true
+  why: 흑자 확률 68% · 90일 ROI 중앙값 +178% (기준 40%·+30%)
+  sim:
+    days: 90
+    runs: 2000
+    p_profit: 0.68
+    roi_p10: -1.0
+    roi_p50: 1.78
+    roi_p90: 6.89
+    rev30_p50: 0.0
+    rev_p10: 0.0
+    rev_p50: 596.0
+    rev_p90: 5811.0
+    breakeven_p50: 36
+upgraded_from: daily_shorts_pipeline

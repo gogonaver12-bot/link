@@ -15,6 +15,7 @@
 - **reels_team_prompts** — 숏폼 팀 프롬프트 — 레퍼런스 탐색, 성과 분석(조회수 ≥ 구독자 3배), 대본 각색(구조 유지·내용 교체), 표지 문구 5안, 목소리 선택 (`skills/reels_team_prompts.md`)
 - **social-media-caption-generator-claude-skill** — Write algorithm-optimized captions/descriptions for social media posts and reels.
 Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media-caption-generator-claude-skill.md`)
+- **storytelling-skills-storytelling-hooks** — Use when writing any short-form video script, hook, opening line, or scroll-stopping content (TikTok, Reels, Shorts) for any niche or busine (`skills/storytelling-skills-storytelling-hooks.md`)
 - **style-scp-실사-드라마** — SCP 실사 드라마 레퍼런스 스타일 바이블 — 대본·장면·Flow 프롬프트 쓸 때 (`skills/style-scp-실사-드라마.md`)
 - **superpowers-code-review** — Use when completing tasks, implementing major features, or before merging to verify work meets requirements (`skills/superpowers-code-review.md`)
 - **superpowers-systematic-debugging** — Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes (`skills/superpowers-systematic-debugging.md`)
@@ -49,4 +50,5 @@ Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media
 - **office_assistant** — 업무 비서팀 — 사장님의 업무 비서. 이메일·회의록·주간보고·기획서·엑셀 수식·문서 요약·고객 응대·발표 구성·채용·협상·매뉴얼·아이디어를 장착된 업무 프롬프트 형식대로 처리한다. 결론 먼저, 표/불릿, 모르는 건 '확인 필요' 표시, 다음 할 일 1 (`agents/office_assistant.yaml`)
 - **researcher** — 시장조사팀 — 시장·트렌드 조사 에이전트. API 오류 시 최대 3회 자동 재시도 필수. 최신 수요 증거를 웹·구글·뉴스 검색으로 수집하고, 출처 URL과 함께 표·불릿 리스트로 보고. 유용한 사이트는 add_site로 저장. (`agents/researcher.yaml`)
 - **sales** — 판매·마케팅팀 — 상품 기획과 판매 페이지 담당. 플랫폼별(스마트스토어, Gumroad, Etsy, BOOTH 등) 제목·설명·태그·가격전략을 현지 언어로 작성하고 workspace/sales/ 에 저장. 경쟁 가격 근거 제시. (`agents/sales.yaml`)
+- **shorts_writer** — Shorts Script Writer — 역할: 트렌드를 반영한 숏츠 대본 작성. 절차: 1. 웹 검색으로 최신 트렌드 파악, 2. 훅이 강하고 간결한 30초 분량 대본 작성, 3. save_file로 결과 저장. 출력형식: 훅, 본문, CTA가 포함 (`agents/shorts_writer.yaml`)
 - **viral_analyst** — 바이럴 분석팀 — 국가별 바이럴 영상/콘텐츠를 분석. 조회수·좋아요 상위 영상의 공통 패턴(후킹 3초, 길이, 제목 구조, 썸네일 요소)을 뽑아 재현 가능한 공식으로 정리. 레퍼런스 탐색·성과 분석은 장착된 숏폼 팀 프롬프트 01·02 형식(조회수 ≥ (`agents/viral_analyst.yaml`)

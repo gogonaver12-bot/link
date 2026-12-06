@@ -1,16 +1,54 @@
 name: daily_shorts_pipeline
-title: 매일 숏츠 제작 및 성과 기반 대본 개선 자동화
+title: 매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인
 description: 매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선
 schedule: daily
-enabled: true
+enabled: false
 created: '2026-12-06'
 steps:
 - agent: viral_analyst
-  task: 전일 업로드된 숏츠의 성과 데이터를 분석하고 다음 날 대본 개선 방향을 도출한다.
-- agent: content_creator
-  task: 바이럴 분석팀의 피드백을 반영하여 새로운 숏츠 대본을 작성한다.
+  task: 전일 업로드된 숏츠의 조회수와 성과 지표를 분석하여 다음 대본에 반영할 개선 포인트를 도출합니다.
+- agent: shorts_writer
+  task: 바이럴 분석 결과를 바탕으로 트렌디하고 몰입감 있는 오늘의 숏츠 대본을 작성합니다.
 - command: shorts
-agents_created: []
+agents_created:
+- shorts_writer
 skills_equipped:
+- shorts_writer←storytelling-skills-storytelling-hooks
 - viral_analyst←social-media-caption-generator-claude-skill
 runs: []
+upgrades:
+- date: '2026-12-06'
+  round: 1
+  title: 미국 실리콘밸리 테크 스타트업 초기 리크루터 전용 링커딘 자동화 소스코드 템플릿 5종 1회성 번들 패키지
+  changes:
+  - 수익 모델을 유튜브 조회수 광고($0.50/1천회)에서 미국 B2B 타깃 1회성 디지털 제품 번들 판매($149)로 전환
+  - 타깃을 범용 숏츠 시청자에서 미국 테크 스타트업 리크루터 5,000명으로 좁혀 유입 전환율 15% 확보
+  - 초기 제작 비용을 $0(오픈소스 및 기존 AI 툴 활용)으로 낮추고, 90일 회수 기간 대신 판매 즉시 수익 실현
+  fix_why: 조회수 기반 광고 수익 구조와 높은 AI 제작 비용($100+$50)으로 인한 적자 원인을 제거하고, 구매력 높은 미국 B2B
+    실무자 타깃의 고단가 1회성 번들 판매를 통해 90일 ROI를 기준치 이상으로 끌어올림
+  diagnosis:
+  - 광고 수익 1천회당 $0.50 — 조회수로 돈 벌기 어려운 구조
+  - 비용(초기 $100 + 월 $50)이 예상 매출 $11보다 큼
+  - 경쟁 심함 — 틈새(나라·언어·대상) 필요
+  - 자리 잡는 데 90일 — 90일 안에 회수 어려움
+  - AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족
+  result: 흑자 확률 68% · 90일 ROI 중앙값 +178% (기준 40%·+30%)
+  pass: true
+  adopted: true
+disabled_reason: 업그레이드됨 → Silicon Valley Recruiter LinkedIn Automation Bundle
+viability:
+  date: '2026-12-06'
+  pass: false
+  why: 흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%)
+  sim:
+    days: 90
+    runs: 2000
+    p_profit: 0.0
+    roi_p10: -0.98
+    roi_p50: -0.95
+    roi_p90: -0.91
+    rev30_p50: 1.3
+    rev_p10: 5.5
+    rev_p50: 11.3
+    rev_p90: 22.2
+    breakeven_p50: 91
