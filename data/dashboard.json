@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:57:20+00:00",
+ "updated": "2026-12-06T19:17:25+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
@@ -4578,204 +4578,204 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-12-06.md",
-   "title": "일일 리포트 2026-12-06",
-   "date": "2026-12-06T02:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-06.md",
-   "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T02:57+00:00"
-  },
-  {
-   "file": "reports/20261206-0249-상품-I0042.md",
-   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
-   "date": "2026-12-06T02:49+00:00"
-  },
-  {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-03.md",
-   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-30.md",
-   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-01.md",
-   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-29.md",
-   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/doctor/2026-12-04.md",
    "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
   },
   {
-   "file": "reports/doctor/2026-11-28.md",
-   "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-06T02:44+00:00"
+   "file": "reports/doctor/2026-12-06.md",
+   "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/doctor/2026-12-05.md",
    "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-03.md",
+   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-29.md",
+   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-30.md",
+   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/doctor/2026-12-02.md",
    "title": "🩺 자동 진단 2026-12-02 — 최근 2일 에러 5건 · 종류 3개",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
   },
   {
-   "file": "reports/daily-2026-12-04.md",
-   "title": "일일 리포트 2026-12-04",
-   "date": "2026-12-06T02:44+00:00"
+   "file": "reports/doctor/2026-12-01.md",
+   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
-   "file": "reports/daily-2026-12-03.md",
-   "title": "일일 리포트 2026-12-03",
-   "date": "2026-12-06T02:44+00:00"
+   "file": "reports/doctor/2026-11-28.md",
+   "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/daily-2026-12-05.md",
    "title": "일일 리포트 2026-12-05",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-27.md",
-   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-26.md",
-   "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261123-1109-상품-I0001.md",
-   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261123-1243-상품-I0003.md",
-   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-01.md",
-   "title": "일일 리포트 2026-12-01",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-02.md",
-   "title": "일일 리포트 2026-12-02",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261203-2135-상품-I0031.md",
-   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
-   "title": "매일 업데이트및 영상확인",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-24.md",
-   "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-29.md",
-   "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261204-1058-상품-I0034.md",
-   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261205-0317-상품-I0037.md",
-   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261128-0333-상품-I0023.md",
-   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-28.md",
-   "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-06T02:44+00:00"
-  },
-  {
-   "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
-   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/daily-2026-11-27.md",
    "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
   },
   {
-   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
-   "title": "이번 주 수익 개선 계획",
-   "date": "2026-12-06T02:44+00:00"
+   "file": "reports/daily-2026-11-30.md",
+   "title": "일일 리포트 2026-11-30",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-06T02:44+00:00"
+   "file": "reports/daily-2026-12-04.md",
+   "title": "일일 리포트 2026-12-04",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-26.md",
+   "title": "일일 리포트 2026-11-26",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-03.md",
+   "title": "일일 리포트 2026-12-03",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-29.md",
+   "title": "일일 리포트 2026-11-29",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-06.md",
+   "title": "일일 리포트 2026-12-06",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-02.md",
+   "title": "일일 리포트 2026-12-02",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-28.md",
+   "title": "일일 리포트 2026-11-28",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-27.md",
+   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261126-0712-상품-I0019.md",
+   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261204-1058-상품-I0034.md",
+   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/20261127-0349-상품-I0020.md",
    "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261206-0249-상품-I0042.md",
+   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
+   "title": "매일 업데이트및 영상확인",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261123-1243-상품-I0003.md",
+   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
+   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261203-2135-상품-I0031.md",
+   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261205-0317-상품-I0037.md",
+   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
+   "title": "이번 주 수익 개선 계획",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-24.md",
+   "title": "일일 리포트 2026-11-24",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-23.md",
+   "title": "일일 리포트 2026-11-23",
+   "date": "2026-12-06T19:16+00:00"
   },
   {
    "file": "reports/20261130-0300-상품-I0025.md",
    "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-12-06T02:44+00:00"
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261128-0333-상품-I0023.md",
+   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
+   "date": "2026-12-06T19:16+00:00"
+  },
+  {
+   "file": "reports/20261123-1109-상품-I0001.md",
+   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
+   "date": "2026-12-06T19:16+00:00"
   }
  ],
  "runs": [
@@ -4862,76 +4862,76 @@
  ],
  "news": [
   {
-   "source": "구글 트렌드 JP",
-   "category": "trend",
-   "title": "パンサー向井",
-   "url": "https://www.google.com/search?q=%E3%83%91%E3%83%B3%E3%82%B5%E3%83%BC%E5%90%91%E4%BA%95"
-  },
-  {
-   "source": "구글 트렌드 US",
-   "category": "trend",
-   "title": "mark ingram",
-   "url": "https://www.google.com/search?q=mark%20ingram"
-  },
-  {
-   "source": "구글 트렌드 KR",
-   "category": "trend",
-   "title": "은마아파트",
-   "url": "https://www.google.com/search?q=%EC%9D%80%EB%A7%88%EC%95%84%ED%8C%8C%ED%8A%B8"
+   "source": "Product Hunt",
+   "category": "product",
+   "title": "PandaProbe",
+   "url": "https://www.producthunt.com/products/pandaprobe"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Burrow for Mac",
-   "url": "https://www.producthunt.com/products/burrow-for-mac-2"
+   "title": "Ultramock",
+   "url": "https://www.producthunt.com/products/ultramock"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "ccdeck",
-   "url": "https://www.producthunt.com/products/ccdeck"
-  },
-  {
-   "source": "Product Hunt",
-   "category": "product",
-   "title": "Quantum Guard for Mac",
-   "url": "https://www.producthunt.com/products/quantum-guard-for-mac"
-  },
-  {
-   "source": "blog.github.com",
-   "category": "tech",
-   "title": "GitHub availability report: October 2026",
-   "url": "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/"
-  },
-  {
-   "source": "blog.github.com",
-   "category": "tech",
-   "title": "Building the Agent Host Protocol for sessions that continue across devices",
-   "url": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/"
-  },
-  {
-   "source": "blog.github.com",
-   "category": "tech",
-   "title": "Maintainers don’t need more AI bug reports. They need fixes.",
-   "url": "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes/"
+   "title": "Qwen4-35B-A3B",
+   "url": "https://www.producthunt.com/products/qwen3"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "AIスマートグラス×3Dデジタルツインで道路保守を革新、ホロラボが首都高とローカル5G技術検証",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/30/news083.html"
+   "title": "飯豊まりえと満島真之介がAI家づくりを体験 Nano Banana 2とSUUMOの知見を融合した「おうちメーカー」",
+   "url": "https://built.itmedia.co.jp/bt/articles/2611/30/news082.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "AIが建設現場のKY活動支援、危険ポイントや対策候補提示 「Buildee 電子KY」新機能",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/30/news062.html"
+   "title": "竹中土木、デジタルツインで「見ながら考えるKY活動」 3DGSで現場周辺も写実的に再現",
+   "url": "https://built.itmedia.co.jp/bt/articles/2612/04/news068.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "32階建て大規模オフィス「梅田センタービル」にAI警備システム 既設カメラで異常行動を検知、巡回業務効率化へ",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/30/news070.html"
+   "title": "電気計算書の作成／確認時間を最大8割削減、図研と東光電気工事が「転記をなくす」自動化ツール",
+   "url": "https://built.itmedia.co.jp/bt/articles/2612/04/news059.html"
+  },
+  {
+   "source": "qsantos.fr",
+   "category": "tech",
+   "title": "Arduino’s Automatic Reset",
+   "url": "https://qsantos.fr/2025/05/01/arduino-automatic-reset/"
+  },
+  {
+   "source": "qsantos.fr",
+   "category": "tech",
+   "title": "Linux always toggles DTR & RTS",
+   "url": "https://qsantos.fr/2025/05/03/linux-always-toggles-dtr-rts/"
+  },
+  {
+   "source": "qsantos.fr",
+   "category": "tech",
+   "title": "Espressif’s Automatic Reset",
+   "url": "https://qsantos.fr/2025/05/09/espressifs-automatic-reset/"
+  },
+  {
+   "source": "GIGAZINE",
+   "category": "tech",
+   "title": "YouTubeの煽りすぎのタイトルとサムネイル画像を自動的に置き換えるブラウザ拡張機能「DeArrow」",
+   "url": "https://gigazine.net/news/20261206-dearrow/"
+  },
+  {
+   "source": "GIGAZINE",
+   "category": "tech",
+   "title": "病院がPCの起動やログインに費やされた職員の未払賃金約1.5億円を補償",
+   "url": "https://gigazine.net/news/20261206-mayo-clinic-pay-unpaid/"
+  },
+  {
+   "source": "GIGAZINE",
+   "category": "tech",
+   "title": "無料でAIコーディングエージェント向けに配色・書体・余白・構図を題材から決める日本語のフロントエンドデザインスキル「Anything Frontend Art Direction」、247作品の調査データと単体HTMLの映画祭作例を収録",
+   "url": "https://gigazine.net/news/20261206-anything-frontend-art-direction/"
   }
  ],
  "sources": [
@@ -5162,6 +5162,12 @@
  ],
  "commands": [
   {
+   "ts": "2026-12-06T19:17:23+00:00",
+   "cmd": "news",
+   "ok": true,
+   "output": "새 소식 203건 수집"
+  },
+  {
    "ts": "2026-12-06T02:57:19+00:00",
    "cmd": "schedule",
    "ok": true,
@@ -5214,12 +5220,6 @@
    "cmd": "story plan site-thirteen-chronicler",
    "ok": true,
    "output": "📝 제13구역의 기록자 3화 '제13구역의 기록자 - 3화' 대본 준비 — 장면 21개 · 앱에서 장면마다 Google Flow(또는 Gemini 앱)로 영상을 만들어 올린 뒤 '완성하기' (대사 장면은 인물이 직접 말하게 프롬프트에 대사 포함)"
-  },
-  {
-   "ts": "2026-12-01T05:32:20+00:00",
-   "cmd": "benchmark",
-   "ok": true,
-   "output": "최근 10개 인기 AI 숏츠(하루 조회수 순, 중앙 길이 57초):\n- ⭐구독자의 13.8배 · 하루 321,695회 · 56초 · Netflix's Steps is actually Hilarious #shorts #netflix #netflixmovies #animation #netflixoriginal · 태그: \n- ⭐구독자의 58.6배 · 하루 398,755회 · 62초 · How Observation Haki Works in Real Life · 태그: \n- ⭐구독자의 596.1배 · 하루 448,453회 · 65초 · So You Built a Mechanical Watch ⌚ · 태그: \n- ⭐구독자의 324.4배 · 하루 537,007회 · 34초 · AI로 딸을 다시 만난 유가족, 강아지 반응은… #shorts · 태그: \n- ⭐구독자의 316.0배 · 하루 451,644회 · 57초 · 90s Raat ko Aam Chori🥭rakhwale ne pakda toh dada ji ne kya kiya? ।Ghibli style #shorts #viralshorts · 태그: 90s nostalgia, trending, explore, viral shorts\n- ⭐구독자의 58.1배 · 하루 229,629회 · 63초 · Her Small Act of Kindness Led to a Gift She Never Expected #shorts  #kindness  #emotionalstory · 태그: emotional story, kindness story, heartwarming story, young woman helps elderly man\n- ⭐구독자의 35.9배 · 하루 223,389회 · 57초 · How Does the Kamehameha Actually Work? · 태그: \n- ⭐구독자의 14.2배 · 하루 81,681회 · 53초 · What Makes Isagi's Flow State Work · 태그: \n- ⭐구독자의 274.8배 · 하루 107,079회 · 27초 · Goodbye GTA V 🫡\n \nGenerated with Seedance 2.5 on mujoai.com — AI crea... #Shorts · 태그: \n- ⭐구독자의 9.9배 · 하루 338,905회 · 29초 · When the Red Scarf Heroine Meets the Umbrella Gentleman.#shorts #animation · 태그: shorts, animation, cartoon"
   }
  ],
  "pipelines": [
