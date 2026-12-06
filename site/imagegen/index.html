@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 이미지 공방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업실처럼 차분하고 바로 쓰는 도구
+   IDEA: 암실 인화대 — 프롬프트를 넣으면 인화지 위에 사진이 떠오름
+   PICTURE: 생성된 이미지 그리드 자체가 주인공
+   COLOUR/TYPE: 암실 먹색 + 안전등 레드 포인트, Black Han Sans 제목 + Gowun Dodum 본문
+   LAYOUT: 위 입력 패널, 아래 결과·기록 갤러리, 600px 이하 한 줄 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#14110f);--card:light-dark(#fff,#1f1a17);--ink:light-dark(#1b1613,#f1ebe4);--mute:light-dark(#6b625b,#a99f96);--line:light-dark(#e2dbd2,#332b26);--acc:#d93a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:auto}
+h1{font:400 clamp(32px,5vw,48px)/1.05 "Black Han Sans",sans-serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips button,select,input[type=number]{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+input[type=number]{width:110px;border-radius:12px}
+.go{font:400 20px "Black Han Sans",sans-serif;min-height:52px;padding:0 28px;border:0;border-radius:14px;background:var(--acc);color:#fff;cursor:pointer;margin-left:auto}
+.go:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h2{font:400 26px/1.1 "Black Han Sans",sans-serif;margin:28px 0 12px;display:flex;justify-content:space-between;align-items:center}
+h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;background:repeating-linear-gradient(45deg,var(--line) 0 10px,transparent 10px 20px)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.ph img.on{opacity:1}
+.ph .st{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:10px}
+.meta{padding:10px 12px;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.meta span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta a,.meta button{color:var(--ink);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;text-decoration:none;background:none;cursor:pointer;white-space:nowrap}
+.empty{color:var(--mute);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--mute);margin-top:30px}
+@media(max-width:600px){.go{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>AI 이미지 공방</h1>
+  <p class="sub">원하는 장면을 적고 만들기를 누르세요. 무료, 가입·키 필요 없음.</p>
+
+  <form class="panel" id="f">
+    <textarea id="p" placeholder="예: 비 오는 밤 네온사인 아래 우산 쓴 고양이, 영화 같은 조명" required></textarea>
+    <div class="row chips" id="style" aria-label="스타일"></div>
+    <div class="row chips" id="ratio" aria-label="비율"></div>
+    <div class="row">
+      <label>장수 <select id="n"><option>1</option><option>2</option><option selected>4</option></select></label>
+      <label>모델 <select id="m"><option value="flux">Flux (기본)</option><option value="turbo">Turbo (빠름)</option></select></label>
+      <label>시드 <input type="number" id="seed" placeholder="랜덤"></label>
+      <button class="go" id="go">만들기</button>
+    </div>
+  </form>
+
+  <h2>결과</h2>
+  <div class="grid" id="out"><div class="empty">아직 만든 이미지가 없어요.</div></div>
+
+  <h2>기록 <button type="button" id="clr">기록 지우기</button></h2>
+  <div class="grid" id="hist"></div>
+
+  <p class="note">이미지는 Pollinations.ai 무료 API로 만들어집니다. 1장에 보통 5~20초 걸려요. 한국어 프롬프트도 되지만 영어가 더 정확해요.</p>
+</main>
+<script>
+{
+const STYLES=[["없음",""],["실사 사진","photorealistic photo, natural light, sharp focus, high detail"],["애니","anime style, vibrant colors, clean line art"],["일러스트","flat modern illustration, soft colors"],["유화","oil painting, visible brush strokes"],["3D","3D render, octane, soft studio lighting"],["픽셀아트","pixel art, 16-bit"],["수채화","watercolor painting, soft edges"]];
+const RATIOS=[["1:1",1024,1024],["16:9",1344,768],["9:16",768,1344],["4:3",1152,864]];
+const $=id=>document.getElementById(id);
+let st=1,ra=0;
+const chips=(el,arr,get,set)=>{el.innerHTML=arr.map((a,i)=>`<button type="button" aria-pressed="${i===get()}" data-i="${i}">${a[0]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.i);[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b))}};
+chips($('style'),STYLES,()=>st,v=>st=v);
+chips($('ratio'),RATIOS,()=>ra,v=>ra=v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=()=>{try{return JSON.parse(localStorage.getItem('imggen')||'[]')}catch{return[]}};
+const save=h=>{try{localStorage.setItem('imggen',JSON.stringify(h.slice(0,40)))}catch{}};
+const url=o=>`https://image.pollinations.ai/prompt/${encodeURIComponent(o.prompt)}?width=${o.w}&height=${o.h}&seed=${o.seed}&model=${o.model}&nologo=true`;
+const card=o=>`<div class="card"><div class="ph" style="aspect-ratio:${o.w}/${o.h}"><div class="st">그리는 중…</div><img alt="${esc(o.text)}" data-src="${esc(url(o))}"></div><div class="meta"><span title="${esc(o.text)}">${esc(o.text)}</span><button type="button" data-re="${esc(JSON.stringify(o))}">다시</button><a href="${esc(url(o))}" target="_blank" rel="noopener">원본</a></div></div>`;
+const wire=root=>root.querySelectorAll('img[data-src]').forEach(img=>{const s=img.previousElementSibling;let tries=0;img.onload=()=>{img.classList.add('on');s.remove()};img.onerror=()=>{if(tries++<2){s.textContent='다시 시도 중…';setTimeout(()=>img.src=img.dataset.src+'&r='+tries,2500*tries)}else s.textContent='실패했어요. 다시 눌러보세요.'};img.src=img.dataset.src;img.removeAttribute('data-src')});
+const renderHist=()=>{const h=load();$('hist').innerHTML=h.length?h.map(card).join(''):'<div class="empty">기록이 비어 있어요.</div>';wire($('hist'))};
+const make=list=>{$('out').innerHTML=list.map(card).join('');wire($('out'));const imgs=[...$('out').querySelectorAll('img')];$('go').disabled=true;$('go').textContent='만드는 중…';let left=imgs.length;const done=()=>{if(--left<=0){$('go').disabled=false;$('go').textContent='만들기'}};imgs.forEach(i=>{i.addEventListener('load',done,{once:true});i.addEventListener('error',()=>{},{once:true})});setTimeout(()=>{$('go').disabled=false;$('go').textContent='만들기'},60000);save([...list,...load()]);};
+$('f').onsubmit=e=>{e.preventDefault();const text=$('p').value.trim();if(!text)return;const [,w,h]=RATIOS[ra];const prompt=[text,STYLES[st][1]].filter(Boolean).join(', ');const base=+$('seed').value||Math.floor(Math.random()*1e9);const n=+$('n').value;make(Array.from({length:n},(_,i)=>({text,prompt,w,h,model:$('m').value,seed:base+i})));renderHist()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b)return;const o=JSON.parse(b.dataset.re);o.seed=Math.floor(Math.random()*1e9);make([o]);renderHist();scrollTo({top:0,behavior:'smooth'})});
+$('clr').onclick=()=>{save([]);try{localStorage.removeItem('imggen')}catch{}renderHist()};
+renderHist();
+}
+</script>
+</body>
+</html>
