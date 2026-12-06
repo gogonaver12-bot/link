@@ -81,3 +81,4 @@
 {"ts": "2026-12-06T19:17:49+00:00", "cmd": "claude", "error": "AuthenticationError: 401 invalid x-api-key (request_id: req_011Chm1ZT2oEWTxtFZ3BGFib, path: /v1/messages, type: authentication_error)", "trace": "", "attempt": 1}
 {"ts": "2026-12-06T19:16:34+00:00", "cmd": "claude", "error": "AuthenticationError: 401 invalid x-api-key (request_id: req_011Chm1TuUbP58mbTSsmsQ9A, path: /v1/messages, type: authentication_error)", "trace": "", "attempt": 1}
 {"ts": "2026-12-06T19:17:49+00:00", "cmd": "claude", "error": "AuthenticationError: 401 invalid x-api-key (request_id: req_011Chm1ZTzLM8U15rRXaYBnf, path: /v1/messages, type: authentication_error)", "trace": "", "attempt": 1}
+{"ts": "2026-12-06T19:17:04+00:00", "cmd": "claude", "error": "AuthenticationError: 401 invalid x-api-key (request_id: req_011Chm1W6qXC6QtNNgNuhSHt, path: /v1/messages, type: authentication_error)", "trace": "", "attempt": 1}
