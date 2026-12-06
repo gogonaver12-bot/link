@@ -173,7 +173,7 @@ def background(total, colors, work, cues, keywords, subject="", scene_clips=None
     # 자막 줄마다 컷 전환 + 천천히 줌인 (시선 유지)
     segs, bounds = [], [c[0] for c in cues[1:]] + [total]
     start = 0.0
-    story = bool(scene_clips)
+    story = bool(scene_clips) and XFK != "cut"  # cut: 코미디 하드 컷(겹침·디졸브 없음)
     for i, end in enumerate(bounds):
         d = max(0.5, end - start) + (XF if story and i < len(bounds) - 1 else 0)  # 다음 장면과 겹칠 만큼 더 길게
         c = clips[i % len(clips)]
@@ -253,7 +253,11 @@ def main():
     for i, line in enumerate(lines):
         p = work / f"l{i:02d}.mp3"
         pre = (s.get("audio") or [])[i] if i < len(s.get("audio") or []) else ""
-        if pre and (ROOT / pre).exists():  # 스토리: 말하는 영상 만들 때 쓴 바로 그 목소리(입 모양과 정확히 맞음)
+        if s.get("silent"):  # 무언극 코미디: 목소리 없이 장면 길이만큼 무음(음악·효과음·영상 소리로)
+            secs = s.get("durations") or []
+            d0 = float(secs[i]) if i < len(secs) and secs[i] else 1.8
+            sh(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{d0:.2f}", "-c:a", "libmp3lame", "-b:a", "48k", p])
+        elif pre and (ROOT / pre).exists():  # 스토리: 말하는 영상 만들 때 쓴 바로 그 목소리(입 모양과 정확히 맞음)
             shutil.copy(ROOT / pre, p)
         else:
             say(line, voices[i] if i < len(voices) and voices[i] else voice, rate, p)
@@ -270,7 +274,7 @@ def main():
             s["clips"] = [s["clips"][i] for i, *_ in segs if i < len(s["clips"])]
     for j, (_, line, p, d) in enumerate(segs):
         g = 0.0
-        if s.get("story") and j < len(segs) - 1:  # 스토리: 대사 사이 숨 쉬는 틈 + 장면 최소 길이 → 전환이 빠르지 않게
+        if s.get("story") and not s.get("silent") and j < len(segs) - 1:  # 스토리: 대사 사이 숨 쉬는 틈 + 장면 최소 길이 → 전환이 빠르지 않게
             g = round(max(GAP, float(s.get("min_scene") or MIN_SCENE) - d), 2)  # 긴 회차(5분)는 장면을 더 길게 → Flow 8초 영상을 충분히 보여줌
             gp = work / f"g{j:02d}.mp3"
             sh(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{g}", "-c:a", "libmp3lame", "-b:a", "48k", gp])
@@ -293,7 +297,7 @@ def main():
     out = Path(a.out) / f"{sp.stem}.mp4"
     cmd = ["ffmpeg", "-y", "-i", bg, "-i", voice_mp3]
     amb = ambience(s.get("clips"), cues, total, work) if s.get("story") else None  # Flow 영상 속 실제 현장 소리
-    extra, afilter = sound.mix(cues, total, seed=sp.stem, story=bool(s.get("story")), amb=amb)  # 배경음악(목소리 나오면 자동으로 작아짐) + 효과음
+    extra, afilter = sound.mix(cues, total, seed=sp.stem, story=bool(s.get("story")) and not s.get("sfx"), amb=amb)  # 코미디는 효과음 켬  # 배경음악(목소리 나오면 자동으로 작아짐) + 효과음
     cmd += extra
     vf = "[0:v]null[v]" if s.get("no_subtitles") else f"[0:v]ass={ass}:fontsdir={FONT.parent}[v]"
     if s.get("letterbox"):  # 영화 같은 위아래 검은 띠 (예: 2.35:1)

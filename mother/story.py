@@ -201,7 +201,11 @@ def _write(b, n):
         f"지난 회차:\n{prev}\n{continuity.brief(b['slug'])}\n이번 {n}화 계획: {plan[n - 1] if n <= len(plan) else '이야기를 자연스럽게 이어감'}\n\n"
         f"{n}화 대본 JSON: " '{"title":"","summary":"한 줄","scenes":[{"speaker":"narrator 또는 인물 id","line":"한국어 대사/내레이션 18자 안팎",'
         '"shot":"영어 장면 묘사(등장 인물은 [id]로 표기)"}],"cta":"다음 화가 궁금하게 + 구독",'
-        '"description":"","tags":[""]}. ' + f"장면 {_cfg()['scenes']}개(합쳐 약 {_cfg()['minutes']}분), 첫 장면은 3초 안에 궁금증. "
+        '"description":"","tags":[""]}. ' + (
+            "무언극 코미디 쇼츠: 장면 12~18개, 장면마다 \"sec\": 1.2~2.5 (합쳐 20~40초). speaker 는 전부 narrator, line 은 대사가 아니라 "
+            "'이 장면에서 일어나는 일' 한국어 한 줄(영상엔 안 나옴). 제목은 이모지 + 짧은 영어 감탄·질문형(예: \"✂️ Grandma's Haircut Goes Way Too Far!\"), "
+            "첫 장면 0~3초에 비현실적 결과나 극단적 대비, 마지막은 반전 뒤 바로 끊거나 첫 장면과 이어지게(루프). " if _is_comedy(b) else
+            f"장면 {_cfg()['scenes']}개(합쳐 약 {_cfg()['minutes']}분), 첫 장면은 3초 안에 궁금증. ")
         + (("코미디 한 편 완결: 첫 2초에 상황(무엇을 하려는지) → 기대 쌓기(실패·과장 2~3번) → 마지막 2초 예상 못 한 반전 펀치라인 + 인물 리액션. "
             "대사는 최소, 표정·몸짓·소품으로 웃기기(말을 몰라도 이해되게), 한 장면에 행동 1개, 불쾌·선정적 개그 금지. ") if _is_comedy(b) else
            ("한 화에 다 밝히지 말 것: 이번 화 계획 범위만 다루고, 질문 하나에 답하면 더 큰 질문 하나를 남김. 중간쯤 작은 반전 1개, "
@@ -236,7 +240,7 @@ def plan_episode(slug, minutes=None):
     minutes: 이번 화만 길이 지정(예: 5분 → 장면 36~42개·장면 최소 6.5초로 Flow 8초 영상을 충분히 보여줌)."""
     if minutes:
         m = float(minutes)
-        _OVR.update({"minutes": m, "scenes": f"{int(m * 7)}~{int(m * 8.5)}" if m >= 1.5 else "6~10", "max_scenes": max(10, int(m * 9)),
+        _OVR.update({"minutes": m, "scenes": f"{int(m * 7)}~{int(m * 8.5)}" if m >= 1.5 else "6~10", "max_scenes": max(20, int(m * 9)),
                      "max_sec": int(m * 60 + 25) if m >= 1.5 else int(m * 60 + 10), "min_scene": 6.5 if m >= 3 else 3.2})
     try:
         return _plan(slug)
@@ -411,7 +415,9 @@ def render_episode(slug, private=False):
         "speakers": [names.get(s.get("speaker"), "") for s in scenes] + [""],
         "clips": imgs + [imgs[-1] if imgs else ""],
         "audio": audios + [""],  # 줄마다 미리 만든 목소리(말하는 영상과 같은 파일)
-        "no_subtitles": not _cfg()["subtitles"],  # 실사 스토리: 자막 없이 움직임과 말로
+        "no_subtitles": not _cfg()["subtitles"],
+        **({"silent": True, "sfx": True, "xfade": "cut", "max_sec": 59,  # 무언극 코미디: 목소리 없이 빠른 하드 컷 + 효과음 + 음악
+            "durations": [float(s.get("sec") or 1.8) for s in scenes] + [1.5]} if _is_comedy(b) else {}),  # 실사 스토리: 자막 없이 움직임과 말로
         "keywords": [" ".join(re.sub(r"\[\w+\]", "person", s.get("shot", "cinematic")).split()[:5]) for s in scenes] + ["cinematic"],
         "cover": f"{b['title']}\n{n}화", "colors": ["0x0b0b12", "0x2a1f3d"],
         "description": f"{ep.get('description', '')}\n\nAI로 만든 오리지널 숏드라마 (실존 인물 아님){attrib}",
