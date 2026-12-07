@@ -84,7 +84,21 @@ dd ul{margin:0;padding-left:18px}
 .pgs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
 .pgs button{min-height:38px;padding:2px 14px;border:0;border-radius:9px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pgs button[aria-pressed=true]{background:var(--or);color:#000}
-body[data-pg=ana] [data-p=tool],body[data-pg=tool] [data-p=ana]{display:none!important}
+body:not([data-pg=ana]) [data-p=ana],body:not([data-pg=tool]) [data-p=tool],body:not([data-pg=atlas]) [data-p=atlas]{display:none!important}
+.atl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:28px}
+.atl .stage{aspect-ratio:auto;height:min(76vh,760px)}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.lay button[data-st]:not([data-st=""])::after{content:' · ' attr(data-st);color:var(--mute);font-size:12px}
+.lay button i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .search{flex:none}
+.alist{max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.ai{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.35}
+.ai:hover{background:#1b1e24}.ai[aria-current=true]{background:#3a2208;color:#ffcf99}
+.ai i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.ai small{color:var(--mute);margin-left:6px;font-size:12px}
+.hint{position:absolute;left:14px;bottom:12px;color:var(--mute);font-size:13px;pointer-events:none}
+@media(max-width:900px){.atl{grid-template-columns:minmax(0,1fr)}.atl .stage{height:62vh}}
 .sec{padding:clamp(28px,4vw,48px) 0 8px;border-top:1px solid var(--line)}
 .sec h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.15}
 .sec h2 em{font-style:normal;color:var(--or)}
@@ -131,7 +145,7 @@ body.present .info h3{font-size:38px}
 <body data-pg="ana">
 <header class="top band"><div class="wrap">
  <div class="logo"><b>LINK</b> 해부학</div>
- <nav class="pgs" aria-label="분류"><button data-pg="ana" aria-pressed="true">해부학</button><button data-pg="tool" aria-pressed="false">트레이너 도구</button></nav>
+ <nav class="pgs" aria-label="분류"><button data-pg="ana" aria-pressed="true">해부학</button><button data-pg="atlas" aria-pressed="false">전신 아틀라스</button><button data-pg="tool" aria-pressed="false">트레이너 도구</button></nav>
  <label class="search" data-p="ana"><input id="q" type="search" placeholder="근육·동작 검색 (예: 무릎, 이두)" aria-label="근육이나 동작 검색"></label>
  <nav class="tabs" data-p="ana" id="tabs" aria-label="부위"><button data-r="all" aria-pressed="true">전체</button><button data-r="up" aria-pressed="false">상체</button><button data-r="lo" aria-pressed="false">하체</button></nav>
 </div></header>
@@ -139,6 +153,24 @@ body.present .info h3{font-size:38px}
  <h1>움직임 해부학</h1>
  <p><span class="beta">BETA</span>회원에게 근육을 말로만 설명하지 마세요. 실제 해부 데이터로 만든 3D 모델에서 뼈와 근육이 함께 움직이고, 일하는 근육이 빨갛게 부풀어 오릅니다. 태블릿을 회원에게 보여 주며 설명하세요.</p>
  <nav class="jump" aria-label="바로가기"><a href="#grid">▶ 움직임 8</a><a href="#dictS">해부학 사전 80</a></nav>
+</div></section>
+<section class="band" data-p="atlas"><div class="wrap hero">
+ <h1>전신 아틀라스</h1>
+ <p>몸 전체의 뼈·근육·신경계·동맥·정맥·장기를 계통별로 켜고 끄며, 부위별로 나눠 볼 수 있습니다. 구조를 누르면 이름이 나옵니다. 근육을 반투명하게 하면 속의 혈관과 장기가 보입니다.</p>
+</div></section>
+<section class="band" data-p="atlas"><div class="wrap atl">
+ <div>
+  <div class="ctr"><div class="seg lay" id="alay" role="group" aria-label="계통">
+   <button data-l="bone" id="al-bone" aria-pressed="true"><i style="background:#dbcfb3"></i>뼈</button><button data-l="muscle" id="al-muscle" aria-pressed="true"><i style="background:#9e211a"></i>근육</button><button data-l="nerve" id="al-nerve" aria-pressed="false"><i style="background:#f9cc40"></i>신경계</button><button data-l="artery" id="al-artery" aria-pressed="false"><i style="background:#e01f1f"></i>동맥</button><button data-l="vein" id="al-vein" aria-pressed="false"><i style="background:#3366eb"></i>정맥</button><button data-l="organ" id="al-organ" aria-pressed="false"><i style="background:#d9857a"></i>장기</button></div>
+   <button class="ic" id="axr" aria-pressed="false">근육 반투명</button><button class="ic" id="ahome">시점 초기화</button></div>
+  <div class="ctr"><div class="seg" id="areg" role="group" aria-label="부위"><button data-g="all" aria-pressed="true">전체</button><button data-g="hn">머리·목</button><button data-g="th">가슴·등</button><button data-g="ab">배·골반</button><button data-g="ar">어깨·팔</button><button data-g="lg">다리</button></div></div>
+  <div class="player"><div class="stage" id="astage"><span class="hint">드래그 회전 · 휠/핀치 확대 · 오른쪽 드래그 이동</span></div></div>
+ </div>
+ <div class="side">
+  <article class="info" id="ainfo" aria-live="polite"><p class="sub">3D에서 구조를 누르거나 목록에서 고르세요.</p></article>
+  <div class="box"><label class="search"><input id="aq" type="search" placeholder="이름 검색 (예: 동맥, 큰볼기근, femoral)" aria-label="구조 이름 검색"></label>
+   <p class="sub" style="margin:8px 0 0;color:var(--mute);font-size:14px">보이는 구조 <b id="acount">0개</b></p><div class="alist" id="alist"></div></div>
+ </div>
 </div></section>
 <section class="band" data-p="tool"><div class="wrap hero">
  <h1>트레이너 도구</h1>
@@ -172,7 +204,7 @@ body.present .info h3{font-size:38px}
 <div class="sheet" id="sheet"><p class="empty2">왼쪽에서 자세를 고르고 ‘결과지 만들기’를 누르세요.</p></div></div></div></section>
 <section class="band" data-p="tool" id="stampS"><div class="wrap sec"><h2>습관 <em>도장판</em></h2><p>하루에 식단 기록 3번과 개인 운동을 마치면 도장 1개. 14개를 모으면 트레이너와 미리 정한 보상을 받습니다. 기록은 이 기기에만 저장됩니다.</p>
 <div class="box"><div class="today" id="today"></div><div class="stamps" id="stamps"></div><p class="msg" id="smsg"></p><button class="lnk" id="sreset">도장판 처음부터</button></div></div></section>
-<section class="band"><div class="wrap"><p class="note">3D 모델: BodyParts3D 4.0 © Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Mitsuhashi et al., 2009). 메시 변환·단순화는 오픈소스 human-atlas(MIT)를 바탕으로 했고, 관절 움직임과 근육 부풀림은 교육용으로 단순화한 것입니다.</p></div></section>
+<section class="band"><div class="wrap"><p class="note">신경계는 원본 데이터에 있는 뇌·척수관·눈 주변 뇌신경까지 담았습니다(팔다리 말초신경은 원본에 없음). 3D 모델: BodyParts3D 4.0 © Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (Mitsuhashi et al., 2009). 메시 변환·단순화는 오픈소스 human-atlas(MIT)를 바탕으로 했고, 관절 움직임과 근육 부풀림은 교육용으로 단순화한 것입니다.</p></div></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -427,7 +459,7 @@ const esc=t=>t.replace(/[<>&"]/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&q
 $('mk').onclick=()=>{const sel=[...document.querySelectorAll('#cks input:checked')].map(i=>CK.find(c=>c.id==i.value)),n=esc($('cname').value.trim()),dt=new Date().toLocaleDateString('ko-KR');
  $('sheet').innerHTML=sel.length?`<h3>체형 체크 결과지${n?' · '+n+' 님':''}</h3><p class="meta">${dt} · LINK 움직임 해부학</p>${sel.map(c=>`<div class="fi"><b>${c.t}</b><p class="r">짧아지기 쉬운 근육 → 늘려 주기: ${c.R.map(x=>x.n).join(', ')}</p><p class="bl">약해지기 쉬운 근육 → 강화하기: ${c.B.map(x=>x.n).join(', ')}</p><p>추천 운동: ${c.tip}</p><button data-c="${c.id}">3D로 보기</button></div>`).join('')}<p class="dis">진단이 아닌 교육용 참고 자료입니다. 통증이 있으면 전문가 진료를 권합니다.</p><button class="go" id="pr" style="margin-top:12px">인쇄 / PDF 저장</button>`:'<p class="empty2">자세를 하나 이상 고르세요.</p>';
  const pr=$('pr');if(pr)pr.onclick=()=>print()};
-function page(v){document.body.dataset.pg=v;document.querySelectorAll('[data-pg]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.pg==v));scrollTo(0,0);if(v=='ana')size()}
+function page(v){document.body.dataset.pg=v;if(v=='atlas'&&window.__atlasInit)__atlasInit();document.querySelectorAll('[data-pg]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.pg==v));scrollTo(0,0);if(v=='ana')size()}
 document.querySelector('.pgs').onclick=e=>{const b=e.target.closest('button');if(b)page(b.dataset.pg)};
 document.querySelector('[data-go]').onclick=e=>{e.preventDefault();page('ana')};
 $('sheet').onclick=e=>{const b=e.target.closest('[data-c]');if(b){page('ana');location.hash=b.dataset.c;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
@@ -449,5 +481,6 @@ setPlay(play);if(!play)p=.5;size();requestAnimationFrame(loop);
 boot().catch(e=>{const l=$('load');if(l)l.innerHTML='<div><b>3D 모델을 불러오지 못했습니다</b>'+String(e.message).replace(/[<>&]/g,'')+'</div>'});
 }
 </script>
+<script src="atlas.js"></script>
 </body>
 </html>
