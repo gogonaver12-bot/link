@@ -1,10 +1,13 @@
 """API 키 없이 돌아가는 검증 테스트:  python -m pytest -q"""
 import json
+import os
 import shutil
 import types
 from pathlib import Path
 
 import pytest
+
+os.environ.setdefault("STORY_ALLOW_STILLS", "1")  # 오프라인 테스트: 움직임 AI 없이 렌더 흐름만 검사
 
 from mother import agents, business, llm, mother, store, tools
 
@@ -867,3 +870,32 @@ def test_flow_auto_priority_within_budget(monkeypatch, tmp_path):
     monkeypatch.setenv("GEMINI_API_KEY", "x")
     monkeypatch.setitem(aivideo._veo, "down", False)
     assert aivideo.scene_clip("p", [], tmp_path / "o.mp4", seconds=8) is None and aivideo._veo["down"]  # $1 < 8초 비용 → 예산 초과로 건너뜀
+
+
+
+def test_story_waits_instead_of_still_only_video(monkeypatch, tmp_path):
+    """움직이는 영상이 없는 장면이 있으면 완성·업로드하지 않고 다음 실행으로 미룸."""
+    from mother import story, publish, providers as pv, store
+    monkeypatch.setenv("STORY_ALLOW_STILLS", "0")
+    monkeypatch.setattr(story, "DIR", tmp_path / "stories")
+    monkeypatch.setattr(story, "SHORTS", tmp_path / "sf")
+    monkeypatch.setattr(store, "DATA", tmp_path)
+    (tmp_path / "sf" / "scripts").mkdir(parents=True)
+    replies = iter([
+        json.dumps({"title": "T", "title_en": "Wait T", "genre": "판타지", "logline": "x", "tone": "", "setting": "s", "episodes": ["1화"],
+                    "characters": [{"id": "a", "name": "아", "role": "", "voice": "girl", "look": "girl"}]}),
+        json.dumps({"title": "1화", "summary": "s", "cta": "c", "scenes": [{"speaker": "narrator", "line": "하나", "shot": "wide"},
+                                                                           {"speaker": "a", "line": "둘", "shot": "[a] close-up"}]}),
+    ])
+    monkeypatch.setattr(pv, "complete", lambda *a, **k: (next(replies), "groq:test"))
+    monkeypatch.setenv("FREE_VIDEO", "0")  # 무료 영상 AI 사용량 끝난 상황
+    monkeypatch.setenv("FREE_TALK", "0")
+    monkeypatch.setenv("GEMINI_VIDEO", "0")
+    still = tmp_path / "sf" / "still.jpg"
+    still.write_bytes(b"x")
+    monkeypatch.setattr(story, "_img", lambda: types.SimpleNamespace(generate=lambda *a, **k: still))
+    called = {}
+    monkeypatch.setattr(publish, "produce", lambda *a, **k: called.setdefault("p", True))
+    story.new_series("x", "판타지")
+    out = story.episode("wait-t", private=True)
+    assert "⏸" in out and "p" not in called and (tmp_path / "stories" / "wait-t" / "plan.json").exists()  # 계획은 남겨 다음 실행 때 이어서

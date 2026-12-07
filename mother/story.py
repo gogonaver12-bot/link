@@ -33,6 +33,12 @@ def _style(b):
     return ANIME_STYLE if b.get("visual") == "anime" else STYLE
 
 
+def _need_motion():
+    """사장님 지시(2026-12-07): 사진만 나오는 장면 금지. (오프라인 테스트만 STORY_ALLOW_STILLS=1 로 끔)"""
+    import os
+    return _cfg().get("require_motion", True) and os.getenv("STORY_ALLOW_STILLS") != "1"
+
+
 def _is_comedy(b):
     return bool(re.search(r"코미디|개그|comedy|sitcom|시트콤", (b.get("genre", "") + b.get("tone", "")), re.I))
 
@@ -202,7 +208,7 @@ def _write(b, n):
         f"{n}화 대본 JSON: " '{"title":"","summary":"한 줄","scenes":[{"speaker":"narrator 또는 인물 id","line":"한국어 대사/내레이션 18자 안팎",'
         '"shot":"영어 장면 묘사(등장 인물은 [id]로 표기)"}],"cta":"다음 화가 궁금하게 + 구독",'
         '"description":"","tags":[""]}. ' + (
-            "무언극 코미디 쇼츠: 장면 12~18개, 장면마다 \"sec\": 1.2~2.5 (합쳐 20~40초). speaker 는 전부 narrator, line 은 대사가 아니라 "
+            "무언극 코미디 쇼츠: 장면 8~12개, 장면마다 \"sec\": 3~5 (합쳐 30~50초, 사장님 지시: 화면 전환 너무 빠르지 않게). speaker 는 전부 narrator, line 은 대사가 아니라 "
             "'이 장면에서 일어나는 일' 한국어 한 줄(영상엔 안 나옴). 제목은 이모지 + 짧은 영어 감탄·질문형(예: \"✂️ Grandma's Haircut Goes Way Too Far!\"), "
             "첫 장면 0~3초에 비현실적 결과나 극단적 대비, 마지막은 반전 뒤 바로 끊거나 첫 장면과 이어지게(루프). " if _is_comedy(b) else
             f"장면 {_cfg()['scenes']}개(합쳐 약 {_cfg()['minutes']}분), 첫 장면은 3초 안에 궁금증. ")
@@ -402,8 +408,18 @@ def render_episode(slug, private=False):
                 motion, talks = t, talks + 1
             elif i < _cfg()["motion_scenes"] and not reuse:
                 motion = hfvideo.animate(p, f"{sc.get('shot', '')}. {sc.get('line', '')}", p.with_suffix(".mp4"))
+        if still and not motion and _need_motion():  # 사진만 나오는 장면 금지 → 장면마다 움직이는 영상 시도(오늘 못 하면 다음 실행 때 이어서)
+            motion = hfvideo.animate(still, f"{sc.get('shot', '')}. {sc.get('line', '')}", cache / f"ep{n:02d}-{i:02d}-mv.mp4")
         p = motion or still
         imgs.append(str(p.relative_to(SHORTS)) if p else "")
+    stills = [i for i, x in enumerate(imgs) if not str(x).endswith(".mp4")]
+    if stills and _need_motion():
+        moving = len(imgs) - len(stills)
+        log.append(f"⏸ 움직이는 장면 {moving}/{len(imgs)} — 사진만 나오는 영상은 만들지 않아요. 무료 영상 AI 사용량이 생기면 다음 실행 때 "
+                   f"남은 {len(stills)}장면부터 이어서 만들어요 (빨리 끝내려면: HF_TOKEN 또는 Flow 영상 올리기·결제 연결)")
+        store.save_json(f"story_wait_{slug}.json", {"n": n, "moving": moving, "total": len(imgs), "date": store.today()})
+        return "\n".join(log)
+    (store.DATA / f"story_wait_{slug}.json").unlink(missing_ok=True)
     names = {c["id"]: c["name"] for c in b["characters"]}
     attrib = "\n\n출처: SCP 재단(SCP Foundation) — CC BY-SA 3.0" if "scp" in (b.get("genre", "") + b.get("logline", "")).lower() else ""
     script = {
@@ -416,8 +432,8 @@ def render_episode(slug, private=False):
         "clips": imgs + [imgs[-1] if imgs else ""],
         "audio": audios + [""],  # 줄마다 미리 만든 목소리(말하는 영상과 같은 파일)
         "no_subtitles": not _cfg()["subtitles"],
-        **({"silent": True, "sfx": True, "xfade": "cut", "max_sec": 59,  # 무언극 코미디: 목소리 없이 빠른 하드 컷 + 효과음 + 음악
-            "durations": [float(s.get("sec") or 1.8) for s in scenes] + [1.5]} if _is_comedy(b) else {}),  # 실사 스토리: 자막 없이 움직임과 말로
+        **({"silent": True, "sfx": True, "xfade": "fade", "xfade_dur": 0.4, "max_sec": 59,  # 무언극 코미디: 목소리 없이 빠른 하드 컷 + 효과음 + 음악
+            "durations": [max(3.0, float(s.get("sec") or 3.5)) for s in scenes] + [2.0]} if _is_comedy(b) else {}),  # 실사 스토리: 자막 없이 움직임과 말로
         "keywords": [" ".join(re.sub(r"\[\w+\]", "person", s.get("shot", "cinematic")).split()[:5]) for s in scenes] + ["cinematic"],
         "cover": f"{b['title']}\n{n}화", "colors": ["0x0b0b12", "0x2a1f3d"],
         "description": f"{ep.get('description', '')}\n\nAI로 만든 오리지널 숏드라마 (실존 인물 아님){attrib}",

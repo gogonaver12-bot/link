@@ -255,7 +255,7 @@ def main():
         pre = (s.get("audio") or [])[i] if i < len(s.get("audio") or []) else ""
         if s.get("silent"):  # 무언극 코미디: 목소리 없이 장면 길이만큼 무음(음악·효과음·영상 소리로)
             secs = s.get("durations") or []
-            d0 = float(secs[i]) if i < len(secs) and secs[i] else 1.8
+            d0 = max(3.0, float(secs[i]) if i < len(secs) and secs[i] else 3.5)  # 사장님 지시: 장면 최소 3초(전환 너무 빠르지 않게)
             sh(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{d0:.2f}", "-c:a", "libmp3lame", "-b:a", "48k", p])
         elif pre and (ROOT / pre).exists():  # 스토리: 말하는 영상 만들 때 쓴 바로 그 목소리(입 모양과 정확히 맞음)
             shutil.copy(ROOT / pre, p)
