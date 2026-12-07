@@ -92,7 +92,7 @@ const getJ=async(u,opt)=>{const r=await fetch(u,{...opt,signal:AbortSignal.timeo
 
 async function translate(t){
     const ask='Translate this image request into one precise English image prompt. Keep exactly the same subjects, number of people or things, actions, clothing, colors, positions, text and style. Do not add, remove or soften anything; explain slang by what it looks like. Then append: high quality, detailed, sharp focus. Output only the prompt: '+t;
-  for(let i=0;i<2;i++){try{const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ask),{signal:AbortSignal.timeout(30000)});if(r.ok){const x=(await r.text()).trim().replace(/^["']|["']$/g,'');if(x&&x.length<1500&&!/[가-힣]/.test(x))return x}}catch{}await sleep(1500)}
+  for(let i=0;i<2;i++){try{const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ask),{signal:AbortSignal.timeout(30000)});if(r.ok){const x=(await r.text()).trim().replace(/^["']|["']$/g,'');if(x&&x.length<1500&&!/[가-힣]/.test(x)&&!/\b(I can't|I cannot|I'm sorry|I am sorry|unable to|not able to|can't help|cannot help|as an AI)\b/i.test(x))return x}}catch{}await sleep(1500)}
   return t;
 }
 
