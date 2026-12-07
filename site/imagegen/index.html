@@ -57,10 +57,11 @@ h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);c
     <div class="row chips" id="ratio" aria-label="비율"></div>
     <div class="row">
       <label>장수 <select id="n"><option selected>1</option><option>2</option><option>4</option></select></label>
-      <label>모델 <select id="m"><option value="flux">Flux (기본)</option><option value="turbo">Turbo (빠름)</option></select></label>
+      <label>모델 <select id="m"><option value="puter:black-forest-labs/flux-2-pro">FLUX.2 Pro (최고 품질)</option><option value="puter:black-forest-labs/flux-2-dev">FLUX.2 Dev</option><option value="puter:black-forest-labs/flux-schnell">FLUX Schnell (빠름)</option><option value="flux">무료 기본 (로그인 없음)</option></select></label>
       <label>시드 <input type="number" id="seed" placeholder="랜덤"></label>
       <label><input type="checkbox" id="tr" checked> 자동 번역</label>
-      <button class="go" id="go">만들기</button>
+      <button type="button" id="login" class="go" style="background:var(--ink);color:var(--bg)">FLUX 로그인</button>
+      <button class="go" id="go" style="margin-left:0">만들기</button>
     </div>
   </form>
   <p class="sub" id="en" style="margin-top:10px"></p>
@@ -71,7 +72,7 @@ h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);c
   <h2>기록 <button type="button" id="clr">기록 지우기</button></h2>
   <div class="grid" id="hist"></div>
 
-  <p class="note">무료 서버를 차례로 씁니다: Pollinations(Flux → Turbo) → 안 되면 예비 서버 AI Horde. 키 없는 무료 서버는 45초에 1장만 허용해서 여러 장은 자동으로 간격을 두고 만들어요. 1장은 보통 5~20초, 예비 서버는 몇 분(붐비면 10분 이상) 걸릴 수 있어요. 각 서버의 이용 규칙(불법·실존 인물 성적 이미지 금지 등)은 그대로 적용돼요.</p>
+  <p class="note">기본은 FLUX.2 Pro(Puter.js, 처음 한 번 Puter 무료 로그인)로 말한 대로 가장 정확하게 그려요. 실패하면 Pollinations 무료 → 예비 서버 AI Horde 순서로 자동 전환해요. 키 없는 무료 서버는 45초에 1장만 허용해서 여러 장은 자동으로 간격을 두고 만들어요. 1장은 보통 5~20초, 예비 서버는 몇 분(붐비면 10분 이상) 걸릴 수 있어요. 각 서버의 이용 규칙(불법·실존 인물 성적 이미지 금지 등)은 그대로 적용돼요.</p>
 </main>
 <script>
 {
@@ -113,6 +114,7 @@ async function horde(o,say){
 
 let nextAt=0;try{nextAt=+(localStorage.getItem('polNext')||0)}catch{}
 const mark=ms=>{nextAt=Date.now()+ms;try{localStorage.setItem('polNext',nextAt)}catch{}};
+let PL=null;const puterLib=()=>PL||(PL=new Promise((ok,no)=>{if(window.puter)return ok(window.puter);const sc=document.createElement('script');sc.src='https://js.puter.com/v2/';sc.onload=()=>ok(window.puter);sc.onerror=()=>{PL=null;no(new Error('Puter 불러오기 실패'))};document.head.appendChild(sc)}));
 async function waitTurn(say){for(;;){const left=Math.ceil((nextAt-Date.now())/1000);if(left<=0)return;say(`무료 서버 규칙: 45초에 1장이라 ${left}초 뒤 시작해요`);await sleep(1000)}}
 async function pol(o,m,say){
   await waitTurn(say);say('그리는 중…');mark(47000);
@@ -125,7 +127,8 @@ const thumb=src=>new Promise(ok=>{const im=new Image();im.onload=()=>{try{const 
 async function run(o,el){
   const img=el.querySelector('img'),s=el.querySelector('.st'),a=el.querySelector('a');
   const say=t=>s.textContent=t;let src='';
-  const plan=[o.model,o.model,o.model==='flux'?'turbo':'flux'];
+  if(o.model.startsWith('puter:')){try{say('FLUX로 그리는 중… (처음 1번은 Puter 무료 로그인 창이 떠요)');const P=window.puter;if(!P||!P.auth.isSignedIn())throw new Error('먼저 FLUX 로그인 버튼을 눌러주세요');const im=await Promise.race([P.ai.txt2img(o.prompt,{model:o.model.slice(6),width:o.w,height:o.h,seed:o.seed%2147483647}),sleep(240000).then(()=>{throw new Error('timeout')})]);if(im&&im.src)src=im.src}catch(e){say('FLUX 실패 → 무료 서버로 전환… ('+(e&&(e.message||e.error?.message||e.error||JSON.stringify(e))||'').toString().slice(0,80)+')');await sleep(1500)}}
+  const pm=o.model.startsWith('puter:')?'flux':o.model;const plan=[pm,pm,'turbo'];
   for(let i=0;i<plan.length&&!src;i++){try{src=URL.createObjectURL(await pol(o,plan[i],say))}catch{say('서버가 바빠요. 순서를 기다렸다 다시 시도해요…')}}
   if(!src){try{say('예비 서버로 전환 중…');const u=await horde(o,say);try{const r=await fetch(u);src=URL.createObjectURL(await r.blob())}catch{src=u}}catch{}}
   if(!src){say('지금은 모든 서버가 바빠요. 잠시 뒤 "다시"를 눌러주세요.');return false}
@@ -160,6 +163,9 @@ $('f').onsubmit=async e=>{
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b||running)return;const o=JSON.parse(b.dataset.re);o.seed=Math.floor(Math.random()*1e9);gen([o]);scrollTo({top:0,behavior:'smooth'})});
 $('clr').onclick=()=>{save([]);renderHist()};
+const lg=async()=>{try{const P=await puterLib();if(P.auth.isSignedIn()){$('login').textContent='FLUX 연결됨';$('login').disabled=true}}catch{}};
+$('login').onclick=async()=>{try{const P=window.puter||await puterLib();await P.auth.signIn()}catch(e){$('en').textContent='로그인 실패: '+((e&&(e.message||e.error))||e)}lg()};
+try{if(localStorage.getItem('puter.auth.token'))lg()}catch{}
 renderHist();
 }
 </script>
