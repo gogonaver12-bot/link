@@ -59,7 +59,7 @@ h2 button{font:15px "Gowun Dodum";background:none;border:1px solid var(--line);c
       <label>장수 <select id="n"><option selected>1</option><option>2</option><option>4</option></select></label>
       <label>모델 <select id="m"><option value="flux">Flux (기본)</option><option value="turbo">Turbo (빠름)</option></select></label>
       <label>시드 <input type="number" id="seed" placeholder="랜덤"></label>
-      <label><input type="checkbox" id="tr" checked> 자동 번역·고급화</label>
+      <label><input type="checkbox" id="tr" checked> 자동 번역</label>
       <button class="go" id="go">만들기</button>
     </div>
   </form>
@@ -86,12 +86,12 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const load=()=>{try{return JSON.parse(localStorage.getItem('imggen3')||'[]')}catch{return[]}};
 const save=h=>{h=h.filter(o=>o.thumb).slice(0,24);for(;h.length;h.pop()){try{localStorage.setItem('imggen3',JSON.stringify(h));return}catch{}}try{localStorage.removeItem('imggen3')}catch{}};
-const polUrl=(o,m)=>`https://image.pollinations.ai/prompt/${encodeURIComponent(o.prompt.slice(0,1500))}?width=${o.w}&height=${o.h}&seed=${o.seed}&model=${m}&nologo=true&enhance=true`;
+const polUrl=(o,m)=>`https://image.pollinations.ai/prompt/${encodeURIComponent(o.prompt.slice(0,1500))}?width=${o.w}&height=${o.h}&seed=${o.seed}&model=${m}&nologo=true`;
 const loadImg=(img,src,ms=90000)=>new Promise((ok,no)=>{const t=setTimeout(()=>no('timeout'),ms);img.onload=()=>{clearTimeout(t);ok()};img.onerror=()=>{clearTimeout(t);no('err')};img.src=src});
 const getJ=async(u,opt)=>{const r=await fetch(u,{...opt,signal:AbortSignal.timeout(30000)});return r.json()};
 
 async function translate(t){
-    const ask='Rewrite the following as one rich English image-generation prompt for a top-quality image: keep every detail of the request, then add subject detail, composition, lighting, lens or art medium, color palette, and the words masterpiece, highly detailed, sharp focus, 8k. Under 120 words, no commentary. Output only the prompt: '+t;
+    const ask='Translate this image request into one precise English image prompt. Keep exactly the same subjects, number of people or things, actions, clothing, colors, positions, text and style. Do not add, remove or soften anything; explain slang by what it looks like. Then append: high quality, detailed, sharp focus. Output only the prompt: '+t;
   for(let i=0;i<2;i++){try{const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ask),{signal:AbortSignal.timeout(30000)});if(r.ok){const x=(await r.text()).trim().replace(/^["']|["']$/g,'');if(x&&x.length<1500&&!/[가-힣]/.test(x))return x}}catch{}await sleep(1500)}
   return t;
 }
