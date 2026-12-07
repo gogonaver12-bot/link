@@ -93,6 +93,14 @@ def cmd_daily():
                 raise
             except Exception as e:
                 log += [f"## {name}", f"- 실패: {type(e).__name__}: {str(e)[:150]}"]
+        try:  # 움직이는 장면이 모자라 멈춘 회차: 매일 무료 영상 AI 사용량으로 이어서 만들고, 다 움직이면 완성·업로드
+            from . import story
+            waiting = [b for b in story.all_series() if (story.DIR / b["slug"] / "plan.json").exists()
+                       and (store.DATA / f"story_wait_{b['slug']}.json").exists()]
+            if waiting:
+                log += ["## ⏸ 움직이는 장면 이어서 만들기", story.render_episode(waiting[0]["slug"])[-600:]]
+        except Exception as e:
+            log += ["## ⏸ 움직이는 장면 이어서 만들기", f"- 실패: {str(e)[:150]}"]
         try:  # 드라마 계정이 연결됐으면 보관함에 쌓인 AI 실사 드라마부터 그 계정에 업로드
             from . import backlog
             done_bl = backlog.flush()
