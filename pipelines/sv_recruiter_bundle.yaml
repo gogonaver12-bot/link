@@ -23,19 +23,19 @@ agents_created: []
 skills_equipped: []
 runs: []
 viability:
-  date: '2026-12-06'
+  date: '2026-12-07'
   pass: true
-  why: 흑자 확률 68% · 90일 ROI 중앙값 +178% (기준 40%·+30%)
+  why: 흑자 확률 99% · 90일 ROI 중앙값 +886% (기준 40%·+30%)
   sim:
     days: 90
     runs: 2000
-    p_profit: 0.68
-    roi_p10: -1.0
-    roi_p50: 1.78
-    roi_p90: 6.89
-    rev30_p50: 0.0
-    rev_p10: 0.0
-    rev_p50: 596.0
-    rev_p90: 5811.0
-    breakeven_p50: 36
+    p_profit: 0.989
+    roi_p10: 6.28
+    roi_p50: 8.86
+    roi_p90: 9.0
+    rev30_p50: 19221.0
+    rev_p10: 4023.0
+    rev_p50: 102363.0
+    rev_p90: 3356523.0
+    breakeven_p50: 2
 upgraded_from: daily_shorts_pipeline
