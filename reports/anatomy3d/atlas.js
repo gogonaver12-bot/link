@@ -56,7 +56,7 @@ function mk(L){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughne
  m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aVis;').replace('#include <begin_vertex>','vec3 transformed=vec3(position)*aVis;')};return m}
 const on=id=>$('al-'+id).getAttribute('aria-pressed')=='true';
 async function load(L){if(D[L.id])return D[L.id].p;const b=$('al-'+L.id);b.dataset.st='로딩';
- const p=(async()=>{try{const meta=await (await fetch('atlas/'+L.id+'.json')).json(),txt=await (await fetch('atlas/'+L.id+'.b64.txt')).text();
+ $('aload').hidden=false;const p=(async()=>{try{const meta=await (await fetch('atlas/'+L.id+'.json')).json(),txt=await (await fetch('atlas/'+L.id+'.b64.txt')).text();
   const s=atob(txt),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
   const nv=meta.nv,q=new Uint16Array(u.buffer,0,nv*3),pos=new Float32Array(nv*3);for(let i=0;i<pos.length;i++){const a=i%3;pos[i]=meta.lo[a]+q[i]/65535*(meta.hi[a]-meta.lo[a])}
   const i16=new Uint16Array(u.buffer,nv*6,meta.nt*3),idx=new Uint32Array(meta.nt*3);let v0=0,t0=0;const P=[];
@@ -66,8 +66,9 @@ async function load(L){if(D[L.id])return D[L.id].p;const b=$('al-'+L.id);b.datas
   P.forEach(p=>{const c=L.c.map(x=>Math.min(1,x*(.85+rnd()*.3)));p.c=c;for(let i=p.v0;i<p.v0+p.vc;i++)col.set(c,i*3)});
   g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aVis',new THREE.BufferAttribute(new Float32Array(nv).fill(1),1));
   const me=new THREE.Mesh(g,mk(L));me.frustumCulled=false;me.visible=on(L.id);scene.add(me);
-  D[L.id].mesh=me;D[L.id].P=P;parts.push(...P);b.dataset.st='';applyVis();xr();tree()}
- catch(e){b.dataset.st='실패';console.warn(e)}})();D[L.id]={p};return p}
+  D[L.id].mesh=me;D[L.id].P=P;parts.push(...P);b.dataset.st='';applyVis();xr();tree();sub()}
+ catch(e){b.dataset.st='실패';console.warn(e)}
+ if(!LAYERS.some(x=>D[x.id]&&!D[x.id].mesh&&$('al-'+x.id).dataset.st=='로딩'))$('aload').hidden=true})();D[L.id]={p};return p}
 function applyVis(){for(const id in D){const d=D[id];if(!d.mesh)continue;const a=d.mesh.geometry.attributes.aVis;d.P.forEach(p=>a.array.fill(reg=='all'||p.rg==reg?1:0,p.v0,p.v0+p.vc));a.needsUpdate=true}}
 function xr(){const m=D.muscle&&D.muscle.mesh;if(!m)return;m.material.transparent=xray;m.material.opacity=xray?.16:1;m.material.depthWrite=!xray;m.material.needsUpdate=true}
 function paint(p,hi){const a=D[p.L].mesh.geometry.attributes.color;const c=hi?[1,.55,.05]:p.c;for(let i=p.v0;i<p.v0+p.vc;i++)a.array.set(c,i*3);a.needsUpdate=true}
@@ -76,7 +77,7 @@ function choose(list,label,focus){sel.forEach(p=>paint(p,false));sel=list||[];se
   const c=bb.getCenter(new THREE.Vector3()),r=Math.max(bb.getSize(new THREE.Vector3()).length(),.06);const dir=cam.position.clone().sub(ctl.target).normalize();ctl.target.copy(c);cam.position.copy(c).add(dir.multiplyScalar(r*1.9+.08));ctl.update()}
  info(label)}
 const path=p=>(GROUPS[p.g]||[]).map(gk);
-function info(label){const el=$('ainfo');if(!sel.length){el.innerHTML='<p class="sub">3D에서 구조를 누르거나 오른쪽 분류에서 고르세요.</p>';return}
+function info(label){const el=$('ainfo');if(!sel.length){el.innerHTML='<p class="sub">3D에서 구조를 누르거나 아래 분류에서 고르세요.</p>';return}
  const p=sel[0],L=LAYERS.find(x=>x.id==p.L),pt=path(p);
  if(label){el.innerHTML=`<h3>${label}</h3><p class="sub">${L.n} · ${sel.length}개 구조</p><dl><dt>분류</dt><dd>${pt.join(' › ')||L.n}</dd></dl>`;return}
  el.innerHTML=`<h3>${p.ko||p.n}</h3><p class="sub">${p.n}${p.ko?'':' (한글 표기 준비 중)'}</p><dl><dt>계통</dt><dd>${L.n}</dd><dt>분류</dt><dd>${pt.join(' › ')||'–'}</dd><dt>부위</dt><dd>${REG[p.rg][0]}${p.sd?' · '+p.sd:''}</dd></dl>`}
@@ -94,14 +95,16 @@ function pick(e){const rc=new THREE.Raycaster(),r=R.domElement.getBoundingClient
  const d=Object.values(D).find(d=>d.mesh==h.object);const p=d.P.find(p=>h.faceIndex>=p.t0&&h.faceIndex<p.t0+p.tc);if(p&&(reg=='all'||p.rg==reg)){choose([p]);tree()}}
 function loop(){requestAnimationFrame(loop);if(document.body.dataset.pg!='atlas'||!R)return;ctl.update();R.render(scene,cam)}
 function setLayer(id,v){$('al-'+id).setAttribute('aria-pressed',v);if(v)load(LAYERS.find(x=>x.id==id));if(D[id]&&D[id].mesh)D[id].mesh.visible=v;if(!v)choose(sel.filter(p=>p.L!=id))}
+function sub(){$('asub').textContent=LAYERS.filter(L=>on(L.id)).map(L=>L.n).join(' · ')+(reg!='all'?' — '+REG[reg][0]:'')}
 function setSess(s){sess=s;document.querySelectorAll('#asess button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));const want=SESS[s][1];LAYERS.forEach(L=>setLayer(L.id,want.includes(L.id)));
- xray=false;$('axr').setAttribute('aria-pressed',false);xr();$('atitle').textContent=SESS[s][0];tree()}
+ xray=false;$('axr').setAttribute('aria-pressed',false);xr();$('atitle').textContent=SESS[s][0];sub();tree()}
 $('asess').onclick=e=>{const b=e.target.closest('[data-s]');if(b)setSess(b.dataset.s)};
-$('alay').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;setLayer(b.dataset.l,b.getAttribute('aria-pressed')!='true');xr();tree()};
-$('areg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;reg=b.dataset.g;document.querySelectorAll('#areg button').forEach(x=>x.setAttribute('aria-pressed',x==b));applyVis();frame(reg);choose(sel.filter(p=>reg=='all'||p.rg==reg));tree()};
+$('alay').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;setLayer(b.dataset.l,b.getAttribute('aria-pressed')!='true');xr();sub();tree()};
+$('areg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;reg=b.dataset.g;document.querySelectorAll('#areg button').forEach(x=>x.setAttribute('aria-pressed',x==b));applyVis();frame(reg);sub();choose(sel.filter(p=>reg=='all'||p.rg==reg));tree()};
 $('axr').onclick=()=>{xray=!xray;$('axr').setAttribute('aria-pressed',xray);xr()};
 $('aq').oninput=tree;
 $('atree').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;if(b.classList.contains('tg'))e.preventDefault();const[ps,lab]=__aT[b.dataset.t];choose(ps,lab,true);document.querySelectorAll('#atree [aria-current=true]').forEach(x=>x.setAttribute('aria-current',false));if(!lab)b.setAttribute('aria-current',true)};
 $('ahome').onclick=()=>frame(reg);
+$('afs').onclick=()=>{const el=$('astage').parentElement;(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})};
 window.__atlasInit=()=>{init();setTimeout(size,0)};
 })();
