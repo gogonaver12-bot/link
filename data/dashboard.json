@@ -1,15 +1,11 @@
 {
- "updated": "2026-12-06T19:46:33+00:00",
+ "updated": "2026-12-07T02:37:10+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
   "daily": 3.0,
   "today": 0.0,
   "days": [
-   {
-    "d": "2026-11-23",
-    "usd": 0.0
-   },
    {
     "d": "2026-11-24",
     "usd": 0.0
@@ -60,6 +56,10 @@
    },
    {
     "d": "2026-12-06",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-07",
     "usd": 0.0
    }
   ],
@@ -174,7 +174,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -250,7 +250,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -352,7 +352,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -437,7 +437,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -594,7 +594,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -670,7 +670,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -828,7 +828,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -1774,7 +1774,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 10
+    "age": 11
    }
   },
   {
@@ -1937,7 +1937,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 9
+    "age": 10
    }
   },
   {
@@ -2305,7 +2305,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 8
+    "age": 9
    }
   },
   {
@@ -2581,7 +2581,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -3254,7 +3254,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 3
+    "age": 4
    }
   },
   {
@@ -3553,7 +3553,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2
+    "age": 3
    }
   },
   {
@@ -3875,7 +3875,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1
+    "age": 2
    }
   },
   {
@@ -4282,7 +4282,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 0
+    "age": 1
    }
   },
   {
@@ -4397,7 +4397,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 0
+    "age": 1
    }
   }
  ],
@@ -4710,207 +4710,219 @@
  ],
  "reports": [
   {
+   "file": "reports/20261207-0237-파이프라인-daily_shorts_pipeline.md",
+   "title": "파이프라인: 매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인",
+   "date": "2026-12-07T02:37+00:00"
+  },
+  {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-12-04.md",
    "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-12-06.md",
    "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-12-05.md",
    "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-12-03.md",
    "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-11-29.md",
    "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-11-30.md",
    "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-12-02.md",
    "title": "🩺 자동 진단 2026-12-02 — 최근 2일 에러 5건 · 종류 3개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-12-01.md",
    "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261204-1058-상품-I0034.md",
-   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-12-05.md",
    "title": "일일 리포트 2026-12-05",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261127-0349-상품-I0020.md",
-   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-27.md",
-   "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-11-30.md",
    "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261206-0249-상품-I0042.md",
-   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-12-04.md",
    "title": "일일 리포트 2026-12-04",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
-   "title": "매일 업데이트및 영상확인",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261123-1243-상품-I0003.md",
-   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261206-1918-파이프라인-daily_trend_blog_and_report.md",
-   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
-   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-26.md",
-   "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261203-2135-상품-I0031.md",
-   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-12-03.md",
    "title": "일일 리포트 2026-12-03",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261205-0317-상품-I0037.md",
-   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-11-29.md",
    "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
-   "title": "이번 주 수익 개선 계획",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-12-06.md",
    "title": "일일 리포트 2026-12-06",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-12-02.md",
    "title": "일일 리포트 2026-12-02",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-24.md",
-   "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-12-01.md",
    "title": "일일 리포트 2026-12-01",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261130-0300-상품-I0025.md",
-   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261128-0333-상품-I0023.md",
-   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-12-06T19:24+00:00"
-  },
-  {
-   "file": "reports/20261123-1109-상품-I0001.md",
-   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
   },
   {
    "file": "reports/daily-2026-11-28.md",
    "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-06T19:24+00:00"
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-27.md",
+   "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261126-0712-상품-I0019.md",
+   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261204-1058-상품-I0034.md",
+   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261127-0349-상품-I0020.md",
+   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-27.md",
+   "title": "일일 리포트 2026-11-27",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261206-0249-상품-I0042.md",
+   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
+   "title": "매일 업데이트및 영상확인",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261123-1243-상품-I0003.md",
+   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261206-1918-파이프라인-daily_trend_blog_and_report.md",
+   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-26.md",
+   "title": "일일 리포트 2026-11-26",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261203-2135-상품-I0031.md",
+   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261205-0317-상품-I0037.md",
+   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
+   "title": "이번 주 수익 개선 계획",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
+   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-24.md",
+   "title": "일일 리포트 2026-11-24",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-23.md",
+   "title": "일일 리포트 2026-11-23",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261130-0300-상품-I0025.md",
+   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
+   "date": "2026-12-07T02:29+00:00"
+  },
+  {
+   "file": "reports/20261128-0333-상품-I0023.md",
+   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
+   "date": "2026-12-07T02:29+00:00"
   }
  ],
  "runs": [
+  {
+   "ts": "2026-12-07T02:31:23+00:00",
+   "agent": "shorts_writer",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "바이럴 분석 결과를 바탕으로 트렌디하고 몰입감 있는 오늘의 숏츠 대본을 작성합니다."
+  },
+  {
+   "ts": "2026-12-07T02:31:20+00:00",
+   "agent": "viral_analyst",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "전일 업로드된 숏츠의 조회수와 성과 지표를 분석하여 다음 대본에 반영할 개선 포인트를 도출합니다."
+  },
   {
    "ts": "2026-12-06T19:18:58+00:00",
    "agent": "researcher",
@@ -4970,18 +4982,6 @@
    "agent": "analyst",
    "model": "groq:openai/gpt-oss-120b",
    "task": "주간 블로그 성과와 트렌드 대응 결과를 분석하여 보고서를 작성하세요."
-  },
-  {
-   "ts": "2026-12-06T19:17:55+00:00",
-   "agent": "content_creator",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "선택된 트렌드 주제로 SEO가 적용된 블로그 게시물 초안을 작성하세요."
-  },
-  {
-   "ts": "2026-12-06T19:17:49+00:00",
-   "agent": "researcher",
-   "model": null,
-   "task": "수집된 트렌드 중 블로그 주제로 적합한 항목을 선정하여 요약하세요."
   }
  ],
  "errors": [],
@@ -5294,6 +5294,12 @@
  ],
  "commands": [
   {
+   "ts": "2026-12-07T02:37:08+00:00",
+   "cmd": "pipeline run daily_shorts_pipeline",
+   "ok": true,
+   "output": "▶ viral_analyst: 전일 업로드된 숏츠의 조회수와 성과 지표를 분석하여 다음 대본에 반영할 개선 포인트를 도출합니다.\n전일 업로드된 숏츠의 **조회수, 지속시간(Retention), 이탈 구간, 좋아요/댓글/공유 수** 등 주요 성과 지표 데이터를 입력해 주시면, 아래 프레임워크에 맞춰 즉시 개선 포인트를 도출하고 다음 대본에 반영할 수정안을 제시해 드리겠습니다.\n\n---\n\n### 📋 분석 요청 양식 (복사해서 채워주세요)\n\n1. **전일 업로드 영상 주제/제목:**\n2. **조회수 & 구독자 수:** (예: 조회수 1.5만 / 구독자 3,000명 → 구독자의 5배 달성 여부 확인)\n3. **평균 시청 지속시간 & 조회율(AVD / VTR):** (예: 50초 영상 중 평균 32초 시청, 조회율 64%)\n4. **유의미한 지표:** (좋아요 몇 개, 댓글 몇 개, 공유 몇 개, 보관/저장 몇 개)\n5. **유튜브 스튜디오 '시청자 유지' 그래프 특징:** (예: 3초 만에 40% 이탈 / 특정 구간에서 급격한 상승 등)\n6. **다음에 쓸 다음 대본 초안:**\n\n---\n\n데이터를 남겨주시면 **[02 성과 분석]**과 **[04 대본 각색]** 원칙에 따라 즉시 피드백을 시작합니다.\n\n▶ shorts_writer: 바이럴 분석 결과를 바탕으로 트렌디하고 몰입감 있는 오늘의 숏츠 대본을 작성합니다.\n트렌디한 숏츠 심리 레버(호기심 갭, 감정적 거울, 갈등 엔진)를 결합하여 스크롤을 멈추게 하는 30초 분량의 바이럴 대본을 작성하고 `workspace/viral_short_script.md`에 저장했습니다.\n\n결론 중심의 숏츠 대본 구성은 위 마크다운 파일을 확인해 주세요.\n\n▶ shorts\n🔒 새 채널(F ai-LAB) 연결 전 → 비공개로 업로드 (google_login_youtube.bat 실행하면 새 채널 공개)\nTraceback (most recent call last):\n  File \"/home/runner/work/link/link/shorts_factory/upload.py\", line 99, in <module>\n    stats() if a.stats else upload(a.video, a.private) if a.video else ap.print_help()\n    ^^^^^^^\n  File \"/home/runner/work/link/link/shorts_factory/upload.py\", line 77, in stats\n    api, rows = yt(), []\n                ^^^^\n  File \"/home/runner/work/link/link/shorts_factory/upload.py\", line 28, in yt\n    creds.refresh(Request())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/auth/credentials.py\", line 547, in refresh\n    self._perform_refresh_token(request)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/credentials.py\","
+  },
+  {
    "ts": "2026-12-06T19:46:32+00:00",
    "cmd": "story new \"패션에 진심인 Z세대 손녀 루미(분홍·민트 투톤 머리)와 뭐든 옛날 방식으로 해결하는 백발 할머니 순자, 그리고 늘 사고를 키우는 통통한 고양이 모찌의 한 지붕 대결 — 매번 할머니의 엉뚱한 한 수가 마지막에 이긴다\" --genre \"애니 코미디\" --visual anime --minutes 0.6",
    "ok": true,
@@ -5346,12 +5352,6 @@
    "cmd": "schedule",
    "ok": true,
    "output": "lash-lite-latest\n\n🤖 AI 분석:\n기존 데이터에서 수면 및 우주 관련 콘텐츠는 조회수가 높았으나(예: '침대에 누워도 잠이 안 오는 진짜 이유' 408회), 애니메이션 스토리물이나 단순 수면 사운드는 성과가 저조했습니다. 반면 벤치마크 데이터를 보면 AI 음성 변환, 일상 속 재미있는 AI 활용, 'AI에게 OO 시켜봤더니' 류의 호기심을 자극하는 콘텐츠가 높은 조회수와 구독자 대비 성과를 보이고 있습니다. 이에 따라 F ai-LAB 채널 콘셉트인 'AI로 직접 해보는 실험실'을 살려, AI를 일상에 유익하거나 신기한 방식으로 활용해본 실험형 주제를 선정했습니다. 이미 사용된 제목들과 중복되지 않으며, 훅-본문-마무리 구조를 엄격히 지켜 40초 이내의 몰입도 높은 대본을 구성했습니다.\n📝 026.json: AI에게 1초 만에 외국인 친구 사귀는 법을 물어봤더니 생긴 일\n026.json: 훅 34→60점으로 개선\n026.json: 표지 문구 → 언어 장벽 없애주는 / AI 번역기 추천 TOP 3\n🔎 무료 실사 영상 검색: ['AI robot', 'smartphone app', 'translation', 'friends talking', 'global map', 'futuristic tech', 'smile']\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 AI robot: ai_768f1533ebb2.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 smartphone app: ai_5fc0bdb0138f.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 translation: ai_8209d22a5e47.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  🎨 AI 이미지 friends talking: ai_6e20ae31f1c6.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  🎨 AI 이미지 global map: ai_ab6637c5e4f0.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 futuristic tech: ai_16cb289cad62.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 32초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎨 AI 이미지 smile: ai_dd8433de0bfa.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/026.mp4 (36.5초)\ne_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 75, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 3편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v15\n- developer → v15\n- github_scout → v15\n- researcher → v15\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 3건(종류 3개) 진단 → reports/doctor/2026-12-06.md (AI 진단 3건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 42개 · 진행중 6 · 탈락 25\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 8일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 6일차\n  I0031 AI 크레딧 관리 SaaS [AI API 사용 기업 및 개발자] 매출 $0 ROI +0% 3일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 2일차\n  I0037 미국 슈퍼호스트 전용 지역 맞춤형 슈퍼스타 AI 인테리어 포스터 5종 1회성 번들 패키지 [US] 매출 $0 ROI +0% 1일차\n  I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지 [JP] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
-  },
-  {
-   "ts": "2026-12-05T03:26:07+00:00",
-   "cmd": "schedule",
-   "ok": true,
-   "output": "베스트: '침대에 누워도 잠이 안 오는 진짜 이유' 스타일 반복 / 워스트: '제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화' 주제 중단\n🤖 사용 AI: gemini:gemini-flash-lite-latest\n\n🤖 AI 분석:\n기존 채널은 수면, SF 스토리 등 다양한 주제를 시도했으나 조회수가 낮았고, 특히 0~4회 미만에 그친 영상들이 많습니다. 반면 벤치마크 데이터에서는 AI 도구 활용, 일상 속 공감형 AI 실험, 혹은 호기심을 자극하는 실험적 주제(예: 'AI에게 OO 시켜봤더니', 'ChatGPT 처음 썼을 때')가 폭발적인 조회수와 구독자 대비 높은 성과를 기록했습니다. 채널 콘셉트인 'F ai-LAB(AI로 직접 해보는 실험실)'에 맞춰, 일상에서 AI를 색다르게 활용해본 흥미로운 실험 주제를 선정했습니다. 문장 구조는 짧고 직관적으로 구성하여 이탈률을 낮추고 완주율을 높이도록 설계했습니다.\n📝 025.json: AI에게 내 목소리로 외국어 노래를 부르게 해봤더니 생긴 일\n025.json: 훅 32→61점으로 개선\n025.json: 표지 문구 → 평범한 내 목소리 / 팝스타처럼 바꾸는 / 3단계 꿀팁 대공개\n🔎 무료 실사 영상 검색: ['microphone recording', 'ai voice changer', 'sound wave', 'singing pop song', 'surprised face', 'futuristic studio', 'laptop screen']\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 microphone recording: ai_4bb8d79c63e9.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 ai voice changer: ai_7fe46b584dc0.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 sound wave: ai_e866cb70fd8e.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  🎨 AI 이미지 singing pop song: ai_7ce43a6bc6a4.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 surprised face: ai_37c32f0bf0e7.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 futuristic studio: ai_aedd3e9036cd.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 laptop screen: ai_96dfd99750b5.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/025.mp4 (38.4초)\ne_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 75, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 3편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v14\n- developer → v14\n- github_scout → v14\n- researcher → v14\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 3건(종류 3개) 진단 → reports/doctor/2026-12-05.md (AI 진단 3건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 39개 · 진행중 5 · 탈락 25\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 7일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 5일차\n  I0031 AI 크레딧 관리 SaaS [AI API 사용 기업 및 개발자] 매출 $0 ROI +0% 2일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 1일차\n  I0037 미국 슈퍼호스트 전용 지역 맞춤형 슈퍼스타 AI 인테리어 포스터 5종 1회성 번들 패키지 [US] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
   }
  ],
  "pipelines": [
@@ -5424,8 +5424,11 @@
      "adopted": true
     }
    ],
-   "runs": 0,
-   "last": {}
+   "runs": 1,
+   "last": {
+    "date": "2026-12-07",
+    "ok": true
+   }
   },
   {
    "name": "daily_trend_blog_and_report",
@@ -5762,6 +5765,11 @@
  ],
  "previews": [
   {
+   "file": "027.mp4",
+   "title": "AI에게 100년 뒤 미래의 서울 교통체계를 시뮬레이션해달라 해봤더니",
+   "date": "2026-12-07"
+  },
+  {
    "file": "story-grandmas-pink-recipe-ep01.mp4",
    "title": "할머니의 핑크빛 레시피 1화 | 🧹 Grandma's Broom Controls Reality!",
    "date": "2026-12-06"
@@ -5775,11 +5783,6 @@
    "file": "025.mp4",
    "title": "AI에게 내 목소리로 외국어 노래를 부르게 해봤더니 생긴 일",
    "date": "2026-12-05"
-  },
-  {
-   "file": "024.mp4",
-   "title": "AI에게 완벽한 하루 계획을 맡겨봤더니 생긴 일",
-   "date": "2026-12-04"
   }
  ],
  "studio": {
@@ -5797,6 +5800,13 @@
   "ai_images": true,
   "per_day": 1,
   "queue": [
+   {
+    "id": "027",
+    "title": "AI에게 100년 뒤 미래의 서울 교통체계를 시뮬레이션해달라 해봤더니",
+    "hook": "여러분은 100년 뒤 서울 도로가 어떻게 바뀔지 아시나요?",
+    "score": 56,
+    "lines": 7
+   },
    {
     "id": "026",
     "title": "AI에게 1초 만에 외국인 친구 사귀는 법을 물어봤더니 생긴 일",
@@ -5845,16 +5855,9 @@
     "hook": "10년 전 흔들린 사진, AI한테 맡겨봤습니다",
     "score": 39,
     "lines": 7
-   },
-   {
-    "id": "019",
-    "title": "AI로 옛날 우리 집을 3D로 복원해봤더니, 소름 돋는 결과",
-    "hook": "낡은 옛날 사진 한 장으로 3D 공간을 만들 수 있을까?",
-    "score": 42,
-    "lines": 6
    }
   ],
-  "queue_total": 17,
+  "queue_total": 18,
   "last": {
    "ts": "2026-11-25T17:24:49+00:00",
    "cmd": "shorts --private --topic \"Ai가 과연 얼마나 사람처럼 영상을만들수있을까?\"",

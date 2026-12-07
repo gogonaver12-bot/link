@@ -1338,3 +1338,9 @@
 {"ts": "2026-12-06T19:28:11+00:00", "agent": "story_writer_json", "model": "gemini:gemini-flash-lite-latest", "in": 2607, "out": 1315, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-06T19:28:11+00:00", "agent": "story_check", "model": "gemini:gemini-flash-lite-latest", "in": 1824, "out": 14, "cache_read": 0, "usd": 0.0}
 {"ts": "2026-12-06T19:46:31+00:00", "agent": "story_continuity", "model": "gemini:gemini-flash-lite-latest", "in": 1109, "out": 306, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-07T02:31:20+00:00", "agent": "viral_analyst", "model": "gemini:gemini-flash-lite-latest", "in": 2773, "out": 322, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-07T02:31:23+00:00", "agent": "shorts_writer", "model": "gemini:gemini-flash-lite-latest", "in": 2110, "out": 504, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-07T02:31:23+00:00", "agent": "shorts_writer", "model": "gemini:gemini-flash-lite-latest", "in": 2648, "out": 91, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-07T02:31:31+00:00", "agent": "shorts_feedback", "model": "gemini:gemini-flash-lite-latest", "in": 3919, "out": 594, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-07T02:31:32+00:00", "agent": "hook_writer", "model": "gemini:gemini-flash-lite-latest", "in": 249, "out": 146, "cache_read": 0, "usd": 0.0}
+{"ts": "2026-12-07T02:31:33+00:00", "agent": "cover_copywriter", "model": "gemini:gemini-flash-lite-latest", "in": 277, "out": 102, "cache_read": 0, "usd": 0.0}
