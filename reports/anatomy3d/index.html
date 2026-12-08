@@ -41,6 +41,10 @@ button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid v
 .subnav .sess button[aria-pressed=true]{color:#000;background:var(--or)}
 [id$=S]{scroll-margin-top:130px}
 .sechd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:clamp(22px,3vw,36px)}
+.ktabs{display:flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.ktabs button{min-height:44px;padding:4px 18px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.ktabs button em{font-style:normal;font-size:13px;margin-left:4px;color:var(--mute)}
+.ktabs button[aria-pressed=true]{background:var(--or);color:#000}.ktabs button[aria-pressed=true] em{color:#4a1d00}
 .sechd h2{margin:0;font-size:clamp(24px,3vw,32px)}.sechd h2 em{font-style:normal;color:var(--or)}
 .logo{color:var(--ink);text-decoration:none}
 .pgs .ico{display:inline-block;width:1.2em;opacity:.8;margin-right:4px;font-size:13px}
@@ -201,7 +205,7 @@ body.present .info h3{font-size:38px}
  <label class="search" data-p="ana"><input id="q" type="search" placeholder="근육·동작 검색 (예: 무릎, 이두)" aria-label="근육이나 동작 검색"></label>
 </div>
 <div class="subnav"><div class="wrap">
- <nav data-p="ana" aria-label="움직임 해부학 메뉴"><a href="#playS">3D 플레이어</a><a href="#gridS">움직임 8</a><a href="#dictS">해부학 사전 80</a></nav>
+ <nav data-p="ana" aria-label="움직임 해부학 메뉴"><a href="#playS">3D 플레이어</a><a href="#gridS" data-k="mov">관절 움직임</a><a href="#gridS" data-k="mus">근육별 움직임</a><a href="#dictS">해부학 사전 80</a></nav>
  <nav data-p="atlas" class="sess" id="asess" aria-label="계통 세션"><button data-s="all" aria-pressed="true">전체 몸</button><button data-s="muscle">근육</button><button data-s="skel">뼈·관절</button><button data-s="nerve">신경</button><button data-s="vessel">혈관</button><button data-s="organ">장기·림프</button></nav>
  <nav data-p="tool" aria-label="트레이너 도구 메뉴"><a href="#checkS">체형 체크 결과지</a><a href="#stampS">습관 도장판</a></nav>
 </div></div></header>
@@ -245,7 +249,7 @@ body.present .info h3{font-size:38px}
  </section>
  <article class="info" id="info" aria-live="polite"></article>
 </div></main>
-<section class="band" data-p="ana" id="gridS"><div class="wrap"><div class="sechd"><h2>움직임 <em>8</em></h2><nav class="tabs" id="tabs" aria-label="부위"><button data-r="all" aria-pressed="true">전체</button><button data-r="up" aria-pressed="false">상체</button><button data-r="lo" aria-pressed="false">하체</button></nav></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>검색 결과가 없습니다.</p>
+<section class="band" data-p="ana" id="gridS"><div class="wrap"><div class="sechd"><nav class="ktabs" id="ktabs" aria-label="종류"><button data-k="mov" aria-pressed="true">관절 움직임 <em id="kc-mov">26</em></button><button data-k="mus" aria-pressed="false">근육별 움직임 <em id="kc-mus">80</em></button></nav><nav class="tabs" id="tabs" aria-label="부위"><button data-r="all" aria-pressed="true">전체</button><button data-r="up" aria-pressed="false">상체</button><button data-r="lo" aria-pressed="false">하체</button></nav></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>검색 결과가 없습니다.</p>
 </div></section>
 <section class="band" data-p="ana" id="dictS"><div class="wrap sec"><h2>해부학 사전 <em id="dn">80</em></h2><p>근육 이름을 누르면 위 3D 화면에서 그 근육만 빨갛게 보여 주고 천천히 돌려 줍니다. 위 검색창으로 찾을 수도 있습니다.</p><div id="dict"></div></div></section>
 <section class="band" data-p="tool" id="checkS"><div class="wrap sec" style="border-top:0"><h2>체형 체크 <em>결과지</em></h2><p>회원에게서 보이는 자세를 고르면, 짧아지기 쉬운 근육(빨강)과 약해지기 쉬운 근육(파랑)을 한 장으로 정리합니다. ‘3D로 보기’를 누르면 해부학 화면에서 위치를 보여 줍니다.</p>
@@ -391,17 +395,49 @@ const CK=[
  {id:'c-kv',t:'무릎이 안쪽으로 모임',f:'lower',v:'front',c:[-.08,.72,0],d:1.2,red:['al','ab','am'],blue:['gmd','gmx'],tip:'모음근 스트레칭, 밴드 사이드 스텝, 클램셸'},
  {id:'c-ff',t:'발 안쪽 아치 무너짐 (평발 경향)',f:'lower',v:'back',c:[-.07,.2,0],d:.8,red:['gas','sol','fbv'],blue:['tp','ta'],tip:'종아리 스트레칭, 짧은 발 운동(쇼트풋), 한 발 까치발'}
 ].map(x=>{const L=a=>a.map(i=>typeof i=='string'?dk(i):i);return{...x,st:1,R:L(x.red),B:L(x.blue),s:L(x.red).flatMap(m=>m.s),sB:L(x.blue).flatMap(m=>m.s)}});
-// motions: file, highlighted groups, joint angle tracks [jointIndex, from, to], camera view, target
-const MV=[
- {id:'bic',t:'팔꿈치 굽히기',f:'upper',g:['bic'],r:'up',tr:[[1,0,-135]],v:'side',c:[-.2,1.16,.02],d:.62,ln:'팔꿉관절'},
- {id:'tri',t:'팔꿈치 펴기',f:'upper',g:['tri'],r:'up',tr:[[1,-135,0]],v:'back',c:[-.2,1.18,.0],d:1.0,ln:'팔꿉관절'},
- {id:'delt',t:'팔 옆으로 들기',f:'upper',g:['delt'],r:'up',tr:[[0,0,-95],[1,-8,-8]],v:'front',c:[-.22,1.24,0],d:.95,ln:'어깨관절'},
- {id:'trap',t:'팔 머리 위로 들기',f:'upper',g:['trap'],r:'up',tr:[[0,0,-120],[1,-8,-8]],v:'back',c:[-.15,1.34,-.06],d:1.6,ln:'어깨관절'},
- {id:'pec',t:'팔 몸쪽으로 모으기',f:'upper',g:['pec'],r:'up',tr:[[0,-95,-5],[1,-10,-10]],v:'front',c:[-.16,1.24,.05],d:.95,ln:'어깨관절'},
- {id:'glu',t:'엉덩관절 펴기',f:'lower',g:['glu'],r:'lo',tr:[[0,-45,10],[1,30,5]],v:'side',c:[-.08,.62,-.02],d:1.6,ln:'엉덩관절'},
- {id:'quad',t:'무릎 펴기 (킥)',f:'lower',g:['quad'],r:'lo',tr:[[0,-35,-35],[1,105,0]],v:'side',c:[-.08,.55,.06],d:1.4,ln:'무릎관절'},
- {id:'gas',t:'까치발 들기',f:'lower',g:['gas'],r:'lo',tr:[[1,4,4],[2,-15,40]],v:'back',c:[-.07,.25,-.04],d:.9,ln:'발목관절'}
+// 관절 움직임: tr = [관절 id, 시작 각도, 끝 각도]
+const ILP={n:'엉덩근',s:['iliacus'],id:'d-ilp'};
+const MOV=[
+ {id:'j-shflex',t:'어깨 굽힘',sb:'팔을 앞으로 들기',f:'upper',r:'up',tr:[['sh_flex',0,-150]],v:'side',c:[-.2,1.26,.04],d:1.05,ln:'어깨관절',pl:'시상면',rg:'0–180°',m:['dA','pC','cb','bS'],ex:'프런트 레이즈, 오버헤드 프레스'},
+ {id:'j-shext',t:'어깨 폄',sb:'팔을 뒤로 보내기',f:'upper',r:'up',tr:[['sh_flex',0,50]],v:'side',c:[-.2,1.2,-.04],d:.9,ln:'어깨관절',pl:'시상면',rg:'0–60°',m:['dP','tma','tL'],ex:'로우, 풀다운, 딥스'},
+ {id:'j-shabd',t:'어깨 벌림',sb:'팔을 옆으로 들기',f:'upper',r:'up',tr:[['sh_abd',0,-120]],v:'front',c:[-.24,1.28,0],d:1.05,ln:'어깨관절',pl:'이마면',rg:'0–180°',m:['dM','ssp'],ex:'사이드 레터럴 레이즈'},
+ {id:'j-shadd',t:'어깨 모음',sb:'든 팔을 몸쪽으로 내리기',f:'upper',r:'up',tr:[['sh_abd',-110,0]],v:'front',c:[-.24,1.28,0],d:1.05,ln:'어깨관절',pl:'이마면',rg:'180–0°',m:['pS','pA','tma','tL'],ex:'풀업, 랫풀다운, 케이블 크로스오버'},
+ {id:'j-shir',t:'어깨 안쪽돌림',sb:'팔꿈치 90°에서 손을 배 쪽으로',f:'upper',r:'up',tr:[['el',-90,-90],['sh_rot',35,-55]],v:'front',c:[-.2,1.18,.1],d:.85,ln:'어깨관절',pl:'가로면',rg:'0–70°',m:['sbs','pS','tma','dA'],ex:'밴드 안쪽돌림'},
+ {id:'j-sher',t:'어깨 가쪽돌림',sb:'팔꿈치 90°에서 손을 바깥으로',f:'upper',r:'up',tr:[['el',-90,-90],['sh_rot',-45,45]],v:'front',c:[-.2,1.18,.1],d:.85,ln:'어깨관절',pl:'가로면',rg:'0–90°',m:['isp','tmi','dP'],ex:'밴드 바깥돌림, 페이스풀'},
+ {id:'j-elflex',t:'팔꿈치 굽힘',sb:'아래팔을 위로 당기기',f:'upper',r:'up',tr:[['el',0,-140]],v:'side',c:[-.2,1.12,.04],d:.66,ln:'팔꿉관절',pl:'시상면',rg:'0–145°',m:['bL','bS','br','brd'],ex:'덤벨 컬, 해머 컬, 친업'},
+ {id:'j-elext',t:'팔꿈치 폄',sb:'굽힌 팔을 펴기',f:'upper',r:'up',tr:[['el',-140,0]],v:'back',c:[-.2,1.14,0],d:.8,ln:'팔꿉관절',pl:'시상면',rg:'145–0°',m:['tL','tLa','tM','anc'],ex:'푸시다운, 딥스, 벤치프레스'},
+ {id:'j-pro',t:'아래팔 엎침',sb:'손바닥을 아래로 돌리기',f:'upper',r:'up',tr:[['el',-90,-90],['pro',0,-80]],v:'front',c:[-.22,1.04,.12],d:.62,ln:'노자관절',pl:'가로면',rg:'0–80°',m:['prt','pq'],ex:'드라이버 돌리기, 리스트 로테이션'},
+ {id:'j-sup',t:'아래팔 뒤침',sb:'손바닥을 위로 돌리기',f:'upper',r:'up',tr:[['el',-90,-90],['pro',-80,0]],v:'front',c:[-.22,1.04,.12],d:.62,ln:'노자관절',pl:'가로면',rg:'0–80°',m:['sup','bL','bS'],ex:'서피네이션 컬'},
+ {id:'j-wrflex',t:'손목 굽힘',sb:'손바닥 쪽으로 꺾기',f:'upper',r:'up',tr:[['wr_flex',0,-70]],v:'side',c:[-.25,.82,.03],d:.48,ln:'손목관절',pl:'시상면',rg:'0–80°',m:['fcr','fcu','pl','fds'],ex:'리스트 컬'},
+ {id:'j-wrext',t:'손목 폄',sb:'손등 쪽으로 젖히기',f:'upper',r:'up',tr:[['wr_flex',0,60]],v:'side',c:[-.25,.82,0],d:.48,ln:'손목관절',pl:'시상면',rg:'0–70°',m:['ecl','ecb','ecu','ed'],ex:'리버스 리스트 컬'},
+ {id:'j-wrrad',t:'손목 노쪽굽힘',sb:'엄지 쪽으로 꺾기',f:'upper',r:'up',tr:[['wr_dev',0,-20]],v:'front',c:[-.26,.8,0],d:.5,ln:'손목관절',pl:'이마면',rg:'0–20°',m:['fcr','ecl','apl'],ex:'해머 리스트 레이즈'},
+ {id:'j-wruln',t:'손목 자쪽굽힘',sb:'새끼 쪽으로 꺾기',f:'upper',r:'up',tr:[['wr_dev',0,30]],v:'front',c:[-.26,.8,0],d:.5,ln:'손목관절',pl:'이마면',rg:'0–30°',m:['fcu','ecu'],ex:'해머 리스트 레이즈(반대 방향)'},
+ {id:'j-hipflex',t:'엉덩관절 굽힘',sb:'무릎을 가슴 쪽으로 들기',f:'lower',r:'lo',tr:[['hip_flex',0,-100],['kn',0,95]],v:'side',c:[-.08,.68,.08],d:1.35,ln:'엉덩관절',pl:'시상면',rg:'0–120°',m:[ILP,'rf','sar','pct'],ex:'니 레이즈, 행잉 레그 레이즈'},
+ {id:'j-hipext',t:'엉덩관절 폄',sb:'다리를 뒤로 보내기',f:'lower',r:'lo',tr:[['hip_flex',-20,25]],v:'side',c:[-.08,.62,-.02],d:1.4,ln:'엉덩관절',pl:'시상면',rg:'0–30°',m:['gmx','bf','smt','smm'],ex:'힙 쓰러스트, 데드리프트'},
+ {id:'j-hipabd',t:'엉덩관절 벌림',sb:'다리를 옆으로 들기',f:'lower',r:'lo',tr:[['hip_abd',0,-30]],v:'front',c:[-.12,.62,0],d:1.4,ln:'엉덩관절',pl:'이마면',rg:'0–45°',m:['gmd','gmn'],ex:'사이드 라잉 레그 레이즈, 밴드 사이드 스텝'},
+ {id:'j-hipadd',t:'엉덩관절 모음',sb:'벌린 다리를 모으기',f:'lower',r:'lo',tr:[['hip_abd',-30,5]],v:'front',c:[-.1,.62,0],d:1.4,ln:'엉덩관절',pl:'이마면',rg:'45–0°',m:['al','ab','am','gr','pct'],ex:'애덕션 머신, 코펜하겐 플랭크'},
+ {id:'j-hipir',t:'엉덩관절 안쪽돌림',sb:'앉은 자세에서 발을 바깥으로',f:'lower',r:'lo',tr:[['hip_flex',-90,-90],['kn',90,90],['hip_rot',30,-35]],v:'front',c:[-.08,.7,.25],d:1.1,ln:'엉덩관절',pl:'가로면',rg:'0–40°',m:['gmn','gmd'],ex:'앉아서 안쪽돌림 밴드'},
+ {id:'j-hiper',t:'엉덩관절 가쪽돌림',sb:'앉은 자세에서 발을 안쪽으로',f:'lower',r:'lo',tr:[['hip_flex',-90,-90],['kn',90,90],['hip_rot',-35,40]],v:'front',c:[-.08,.7,.25],d:1.1,ln:'엉덩관절',pl:'가로면',rg:'0–45°',m:['pir','gem','oi','qf','gmx'],ex:'클램셸, 피전 스트레칭'},
+ {id:'j-knflex',t:'무릎 굽힘',sb:'발꿈치를 엉덩이 쪽으로',f:'lower',r:'lo',tr:[['kn',0,120]],v:'side',c:[-.08,.45,-.05],d:1.2,ln:'무릎관절',pl:'시상면',rg:'0–135°',m:['bf','smt','smm','gas'],ex:'레그 컬, 노르딕 컬'},
+ {id:'j-knext',t:'무릎 폄',sb:'굽힌 무릎을 펴기 (킥)',f:'lower',r:'lo',tr:[['hip_flex',-35,-35],['kn',100,0]],v:'side',c:[-.08,.55,.08],d:1.35,ln:'무릎관절',pl:'시상면',rg:'135–0°',m:['rf','vl','vm','vi'],ex:'레그 익스텐션, 스쿼트'},
+ {id:'j-dorsi',t:'발목 발등굽힘',sb:'발끝을 정강이 쪽으로',f:'lower',r:'lo',tr:[['an',0,-20]],v:'side',c:[-.07,.12,.04],d:.55,ln:'발목관절',pl:'시상면',rg:'0–20°',m:['ta','edl','ehl'],ex:'토 레이즈'},
+ {id:'j-plant',t:'발목 발바닥굽힘',sb:'까치발 들기',f:'lower',r:'lo',tr:[['an',0,40]],v:'side',c:[-.07,.25,-.04],d:.9,ln:'발목관절',pl:'시상면',rg:'0–50°',m:['gas','sol','plt'],ex:'카프 레이즈'},
+ {id:'j-inv',t:'발 안쪽번짐',sb:'발바닥을 안쪽으로 돌리기',f:'lower',r:'lo',tr:[['inv',0,30]],v:'back',c:[-.07,.08,0],d:.5,ln:'발목밑관절',pl:'이마면',rg:'0–30°',m:['tp','ta'],ex:'밴드 인버전'},
+ {id:'j-ev',t:'발 가쪽번짐',sb:'발바닥을 바깥으로 돌리기',f:'lower',r:'lo',tr:[['inv',0,-20]],v:'back',c:[-.07,.08,0],d:.5,ln:'발목밑관절',pl:'이마면',rg:'0–20°',m:['fl','fbv'],ex:'밴드 이버전'}
 ];
+MOV.forEach(mv=>{mv.kind='mov';mv.M=mv.m.map(x=>typeof x=='string'?dk(x):x);mv.s=mv.M.flatMap(x=>x.s)});
+// 근육별 움직임: 사전 80 근육 → 대표 움직임
+const MUSMAP={ssp:'j-shabd',isp:'j-sher',tmi:'j-sher',tma:'j-shext',sbs:'j-shir',dA:'j-shflex',dM:'j-shabd',dP:'j-shext',pC:'j-shflex',pS:'j-shadd',pA:'j-shadd',ilp:'j-hipflex',
+ bL:'j-elflex',bS:'j-elflex',br:'j-elflex',cb:'j-shflex',tL:'j-elext',tLa:'j-elext',tM:'j-elext',anc:'j-elext',brd:'j-elflex',prt:'j-pro',pq:'j-pro',sup:'j-sup',
+ fcr:'j-wrflex',pl:'j-wrflex',fcu:'j-wrflex',fds:'j-wrflex',fdp:'j-wrflex',fpl:'j-wrflex',ecl:'j-wrext',ecb:'j-wrext',ed:'j-wrext',ecu:'j-wrext',apl:'j-wrrad',epb:'j-wrext',epl:'j-wrext',
+ gmx:'j-hipext',gmd:'j-hipabd',gmn:'j-hipabd',pir:'j-hiper',gem:'j-hiper',oi:'j-hiper',qf:'j-hiper',rf:'j-knext',vl:'j-knext',vm:'j-knext',vi:'j-knext',sar:'j-hipflex',pct:'j-hipadd',
+ al:'j-hipadd',ab:'j-hipadd',am:'j-hipadd',gr:'j-hipadd',bf:'j-knflex',smt:'j-knflex',smm:'j-knflex',gas:'j-plant',sol:'j-plant',plt:'j-plant',pop:'j-knflex',ta:'j-dorsi',tp:'j-inv',fl:'j-ev',fbv:'j-ev',edl:'j-dorsi',ehl:'j-dorsi'};
+const RICH={dA:'delt',dM:'delt',dP:'delt',pC:'pec',pS:'pec',pA:'pec',bL:'bic',bS:'bic',tL:'tri',tLa:'tri',tM:'tri',trU:'trap',trM:'trap',trL:'trap',gmx:'glu',rf:'quad',vl:'quad',vm:'quad',vi:'quad',gas:'gas'};
+const MUS=D.map(d=>{const k=d.id.slice(2),j=MOV.find(x=>x.id==MUSMAP[k]),o={...d,id:'m-'+k,kind:'mus',dRef:d,rich:RICH[k]};
+ if(!j)return o;Object.assign(o,{st:0,f:j.f,r:j.r,tr:j.tr,v:j.v,c:j.c,d:j.d,ln:j.ln,mvRef:j,s:d.f==j.f?d.s:k=='ilp'?['iliacus']:d.s});o.deep=false;return o});
+MUS.forEach(o=>{if(o.st)o.rr=['ua','fa','sb','ch'].includes(o.dRef.r)||o.dRef.f=='upper'?'up':'lo'});
+const MV=[...MOV,...MUS];
+
 const $=id=>document.getElementById(id),stage=$('stage');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
@@ -412,17 +448,17 @@ const key=new THREE.DirectionalLight(0xfff1e0,1.5);key.position.set(1.2,2.2,2);s
 const rim=new THREE.DirectionalLight(0x9fb6ff,1.1);rim.position.set(-1.5,1.2,-2.2);scene.add(rim);
 const fill=new THREE.DirectionalLight(0xffd2b0,.45);fill.position.set(-2,.4,1.5);scene.add(fill);
 const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=.25;ctl.maxDistance=3;
-const U={uPiv:{value:[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()]},uAx:{value:[new THREE.Vector3(1,0,0),new THREE.Vector3(1,0,0),new THREE.Vector3(1,0,0)]},uAng:{value:[0,0,0]},uBul:{value:0}};
+const NJ=8,U={uPiv:{value:Array.from({length:NJ},()=>new THREE.Vector3())},uAx:{value:Array.from({length:NJ},()=>new THREE.Vector3(1,0,0))},uAng:{value:new Array(NJ).fill(0)},uBul:{value:0}};
 const ROT=`mat3 rotM(vec3 a,float t){float c=cos(t),s=sin(t),k=1.-c;return mat3(c+a.x*a.x*k,a.y*a.x*k+a.z*s,a.z*a.x*k-a.y*s, a.x*a.y*k-a.z*s,c+a.y*a.y*k,a.z*a.y*k+a.x*s, a.x*a.z*k+a.y*s,a.y*a.z*k-a.x*s,c+a.z*a.z*k);}`;
 const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.02});
 mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
-attribute float aW0;attribute float aW1;attribute float aW2;attribute float aB;attribute float aU;attribute float aHi;attribute float aVis;attribute float aK;
-uniform vec3 uPiv[3];uniform vec3 uAx[3];uniform float uAng[3];uniform float uBul;varying float vU;varying float vK;varying float vHi;${ROT}`)
+attribute vec4 aWa;attribute vec4 aWb;attribute float aB;attribute float aU;attribute float aHi;attribute float aVis;attribute float aK;
+uniform vec3 uPiv[8];uniform vec3 uAx[8];uniform float uAng[8];uniform float uBul;varying float vU;varying float vK;varying float vHi;${ROT}`)
  .replace('#include <beginnormal_vertex>',`vec3 objectNormal=vec3(normal);
- objectNormal=rotM(uAx[2],uAng[2]*aW2)*objectNormal;objectNormal=rotM(uAx[1],uAng[1]*aW1)*objectNormal;objectNormal=rotM(uAx[0],uAng[0]*aW0)*objectNormal;`)
+ objectNormal=rotM(uAx[7],uAng[7]*aWb.w)*objectNormal;objectNormal=rotM(uAx[6],uAng[6]*aWb.z)*objectNormal;objectNormal=rotM(uAx[5],uAng[5]*aWb.y)*objectNormal;objectNormal=rotM(uAx[4],uAng[4]*aWb.x)*objectNormal;objectNormal=rotM(uAx[3],uAng[3]*aWa.w)*objectNormal;objectNormal=rotM(uAx[2],uAng[2]*aWa.z)*objectNormal;objectNormal=rotM(uAx[1],uAng[1]*aWa.y)*objectNormal;objectNormal=rotM(uAx[0],uAng[0]*aWa.x)*objectNormal;`)
  .replace('#include <begin_vertex>',`vec3 transformed=position+normalize(normal)*aB*aHi*uBul*.009;
- transformed=rotM(uAx[2],uAng[2]*aW2)*(transformed-uPiv[2])+uPiv[2];transformed=rotM(uAx[1],uAng[1]*aW1)*(transformed-uPiv[1])+uPiv[1];transformed=rotM(uAx[0],uAng[0]*aW0)*(transformed-uPiv[0])+uPiv[0];
+ transformed=rotM(uAx[7],uAng[7]*aWb.w)*(transformed-uPiv[7])+uPiv[7];transformed=rotM(uAx[6],uAng[6]*aWb.z)*(transformed-uPiv[6])+uPiv[6];transformed=rotM(uAx[5],uAng[5]*aWb.y)*(transformed-uPiv[5])+uPiv[5];transformed=rotM(uAx[4],uAng[4]*aWb.x)*(transformed-uPiv[4])+uPiv[4];transformed=rotM(uAx[3],uAng[3]*aWa.w)*(transformed-uPiv[3])+uPiv[3];transformed=rotM(uAx[2],uAng[2]*aWa.z)*(transformed-uPiv[2])+uPiv[2];transformed=rotM(uAx[1],uAng[1]*aWa.y)*(transformed-uPiv[1])+uPiv[1];transformed=rotM(uAx[0],uAng[0]*aWa.x)*(transformed-uPiv[0])+uPiv[0];
  transformed*=aVis;vU=aU;vK=aK;vHi=aHi;`);
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vU;varying float vK;varying float vHi;')
  .replace('#include <color_fragment>',`#include <color_fragment>
@@ -441,7 +477,7 @@ async function boot(){
   const q=arr('pos',Uint16Array),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++){const a=i%3;pos[i]=m.lo[a]+q[i]/65535*(m.hi[a]-m.lo[a])}
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(arr('nor',Int16Array),3,true));g.setIndex(new THREE.BufferAttribute(arr('idx',Uint32Array),1));
   g.setAttribute('aB',new THREE.BufferAttribute(arr('ab',Uint8Array),1,true));g.setAttribute('aU',new THREE.BufferAttribute(arr('au',Uint8Array),1,true));
-  const z=new Uint8Array(m.vc);m.joints.forEach((j,i)=>g.setAttribute('aW'+i,new THREE.BufferAttribute(arr('w_'+j.id,Uint8Array),1,true)));for(let i=m.joints.length;i<3;i++)g.setAttribute('aW'+i,new THREE.BufferAttribute(z,1,true));
+  const WA=new Uint8Array(m.vc*4),WBb=new Uint8Array(m.vc*4),WC={};FILES[f].ji={};m.joints.forEach((j,i)=>{FILES[f].ji[j.id]=i;const k=j.w||j.id,w=WC[k]=WC[k]||arr('w_'+k,Uint8Array),T=i<4?WA:WBb,o=i%4;for(let v=0;v<m.vc;v++)T[v*4+o]=w[v]});g.setAttribute('aWa',new THREE.BufferAttribute(WA,4,true));g.setAttribute('aWb',new THREE.BufferAttribute(WBb,4,true));
   const K=new Float32Array(m.vc);m.parts.forEach(pt=>K.fill(pt.k=='b'?0:pt.k=='m'?1:2,pt.v0,pt.v0+pt.vc));g.setAttribute('aK',new THREE.BufferAttribute(K,1));
   ['aHi','aVis'].forEach(k=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(m.vc),1)));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(m.vc*3),3));
   const me=new THREE.Mesh(g,mat);me.frustumCulled=false;me.visible=false;scene.add(me);mesh[f]=me}
@@ -456,43 +492,63 @@ function setup(mv){
  m.parts.forEach(pt=>{const b=hb.has(pt),h=hi.has(pt)||b,c=b?[.1,.32,.95]:h?[.85,.06,.05]:KC[pt.k].map(x=>x*(pt.k=='m'?.85+rnd()*.3:1)),vis=mode=='all'||h||pt.k=='b'?1:0;
   H.fill(h?1:0,pt.v0,pt.v0+pt.vc);Vs.fill(vis,pt.v0,pt.v0+pt.vc);for(let i=pt.v0;i<pt.v0+pt.vc;i++){C[3*i]=c[0];C[3*i+1]=c[1];C[3*i+2]=c[2]}});
  ['aHi','aVis','color'].forEach(k=>g.attributes[k].needsUpdate=true);
- m.joints.forEach((j,i)=>{U.uPiv.value[i].fromArray(j.pivot);U.uAx.value[i].fromArray(j.axis)});
+ m.joints.forEach((j,i)=>{U.uPiv.value[i].fromArray(j.pivot);U.uAx.value[i].fromArray(j.axis).normalize()});
 }
-function pose(mv,pp){U.uAng.value=[0,0,0];mv.tr.forEach(([j,a,b])=>U.uAng.value[j]=(a+(b-a)*pp)*Math.PI/180)}
-function view(mv,v){const c=new THREE.Vector3(...mv.c),d=mv.d,dirs={front:[0,.15,1],side:[-1,.15,.05],back:[0,.18,-1]},o=new THREE.Vector3(...dirs[v]).normalize().multiplyScalar(d*1.7);
- ctl.target.copy(c);cam.position.copy(c).add(o);ctl.update();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}
+function pose(mv,pp){U.uAng.value=new Array(NJ).fill(0);const ji=FILES[mv.f].ji;(mv.tr||[]).forEach(([j,a,b])=>{const i=typeof j=='number'?j:ji[j];if(i!=null)U.uAng.value[i]=(a+(b-a)*pp)*Math.PI/180})}
+function fit(mv){const f=mv.f,g=mesh[f].geometry,P=g.attributes.position.array,A=g.attributes.aWa.array,B=g.attributes.aWb.array,H=g.attributes.aHi.array,ji=FILES[f].ji,n=P.length/3;
+ const act=[...new Set(mv.tr.filter(t=>t[1]!=t[2]).map(t=>ji[t[0]]))],bb=new THREE.Box3(),v=new THREE.Vector3(),q=new THREE.Quaternion();
+ const angs=[0,.5,1].map(pp=>{const a=new Array(NJ).fill(0);mv.tr.forEach(([j,x,y])=>a[ji[j]]=(x+(y-x)*pp)*Math.PI/180);return a});
+ const w=(i,k)=>(k<4?A[i*4+k]:B[i*4+k-4])/255;
+ for(let i=0;i<n;i+=5){let use=H[i]>.5;for(const k of act)if(w(i,k)>.5)use=true;if(!use)continue;
+  for(const a of angs){v.fromArray(P,i*3);for(let k=NJ-1;k>=0;k--){if(!a[k])continue;const wk=w(i,k);if(!wk)continue;const pv=U.uPiv.value[k];v.sub(pv).applyQuaternion(q.setFromAxisAngle(U.uAx.value[k],a[k]*wk)).add(pv)}bb.expandByPoint(v)}}
+ return bb.isEmpty()?null:bb}
+function view(mv,v){const dirs={front:[0,.15,1],side:[-1,.15,.05],back:[0,.18,-1]},dir=new THREE.Vector3(...dirs[v]).normalize();let c=new THREE.Vector3(...mv.c),dist=mv.d*1.7;
+ const bb=mv.tr&&!mv.st&&fit(mv);if(bb){const sz=bb.getSize(new THREE.Vector3());bb.getCenter(c);const t=Math.tan(cam.fov*Math.PI/360),wd=Math.max(.1,v=='side'?sz.z:sz.x),ht=Math.max(.1,sz.y);dist=Math.max(ht/2/t,wd/2/(t*cam.aspect))*1.18+(v=='side'?sz.x:sz.z)/2}
+ ctl.target.copy(c);cam.position.copy(c).add(dir.multiplyScalar(dist));ctl.update();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}
 function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(stage);
-async function thumbs(){const W=480,H=360;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
- for(const mv of MV){setup(mv);pose(mv,.6);U.uBul.value=.6;view(mv,mv.v);renderer.render(scene,cam);mv.img=renderer.domElement.toDataURL('image/jpeg',.82);await new Promise(r=>setTimeout(r,0))}
- size();grid()}
-function grid(){const q=$('q').value.trim(),r=document.querySelector('#tabs [aria-pressed=true]').dataset.r;
- const list=MV.filter(mv=>{const mm=M.find(x=>x.id==mv.id);return (r=='all'||mv.r==r)&&(!q||(mv.t+mm.n+mm.k+mm.la+mv.ln).toLowerCase().includes(q.toLowerCase()))});
- $('grid').innerHTML=list.map(mv=>{const mm=M.find(x=>x.id==mv.id);return `<button class="card" data-id="${mv.id}" aria-current="${cur&&cur.id==mv.id}"><div class="th">${mv.img?`<img src="${mv.img}" alt="">`:''}<span class="pb">▶</span></div><div class="cb"><b>${mv.t}</b><span>${mm.n} · ${mv.ln}</span></div></button>`}).join('');
- $('empty').hidden=list.length>0}
+let TQ=[],TB=false;
+function qThumbs(list){list.forEach(mv=>{if(!mv.img&&!TQ.includes(mv))TQ.push(mv)});if(!TB)runT()}
+async function runT(){TB=true;while(TQ.length){const mv=TQ.shift();if(mv.img)continue;const W=360,H=270;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+ const keep=[ctl.target.clone(),cam.position.clone()];setup(mv);pose(mv,mv.st?0:.65);U.uBul.value=mv.st?.2:.65;view(mv,mv.v);renderer.render(scene,cam);mv.img=renderer.domElement.toDataURL('image/jpeg',.8);
+ size();if(cur){setup(cur)}ctl.target.copy(keep[0]);cam.position.copy(keep[1]);ctl.update();
+ const im=document.querySelector(`#grid [data-id="${mv.id}"] .th`);if(im&&!im.querySelector('img'))im.insertAdjacentHTML('afterbegin',`<img src="${mv.img}" alt="">`);await new Promise(r=>setTimeout(r,16))}TB=false}
+async function thumbs(){grid()}
+let kindSel='mov';
+function grid(){const q=$('q').value.trim().toLowerCase(),r=document.querySelector('#tabs [aria-pressed=true]').dataset.r;
+ const src=kindSel=='mov'?MOV:MUS,txt=mv=>(mv.t+(mv.sb||'')+(mv.k||'')+(mv.la||'')+(mv.ln||'')+(mv.M?mv.M.map(x=>x.n).join(''):'')+(mv.mvRef?mv.mvRef.t:'')).toLowerCase();
+ const list=src.filter(mv=>(r=='all'||(mv.rr||mv.r)==r)&&(!q||txt(mv).includes(q)));
+ $('kc-mov').textContent=MOV.length;$('kc-mus').textContent=MUS.length;
+ $('grid').innerHTML=list.map(mv=>`<button class="card" data-id="${mv.id}" aria-current="${cur&&cur.id==mv.id}"><div class="th">${mv.img?`<img src="${mv.img}" alt="">`:''}<span class="pb">${mv.st?'◎':'▶'}</span></div><div class="cb"><b>${mv.t}</b><span>${mv.kind=='mov'?mv.ln+' · '+mv.sb:mv.mvRef?mv.mvRef.t:'위치 보기'}</span></div></button>`).join('');
+ $('empty').hidden=list.length>0;qThumbs(list)}
+function richHTML(o){const mm=o.rich&&M.find(x=>x.id==o.rich);if(!mm)return '';const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+ return `<p class="sub" style="margin:14px 0 6px">${mm.n} 전체 정보</p><dl><dt><i style="background:var(--org)"></i>이는곳</dt><dd>${li(mm.o)}</dd><dt><i style="background:var(--ins)"></i>닿는곳</dt><dd>${li(mm.i)}</dd><dt>신경</dt><dd>${mm.ne}</dd></dl><div class="ex"><strong>${mm.ex}</strong> 강하게 수축합니다.<br><span style="color:var(--mute)">대표 운동: ${mm.tr}</span></div>`}
+function syncK(){document.querySelectorAll('#ktabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==kindSel))}
 function setMode(v){mode=v;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m==v))}
-const nm=a=>a.map(x=>x.id?`<a href="#${x.id}">${x.n}</a>`:x.n).join(', ');
+const nm=a=>a.map(x=>x.id?`<a href="#m-${x.id.slice(2)}">${x.n}</a>`:x.n).join(', ');
 function select(id){if(!ready)return;const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
- cur=D.find(x=>x.id==id)||CK.find(x=>x.id==id)||MV.find(m=>m.id==id)||MV[0];ctl.autoRotate=false;
+ if(id&&id.startsWith('d-'))id='m-'+id.slice(2);
+ cur=CK.find(x=>x.id==id)||MV.find(m=>m.id==id)||MV[0];ctl.autoRotate=false;if(cur.kind&&cur.kind!=kindSel){kindSel=cur.kind;syncK()}
  if(cur.st){if(cur.deep||cur.R)setMode('tg');setup(cur);view(cur,cur.v);ctl.autoRotate=play;ctl.autoRotateSpeed=.9;$('ang').textContent='–';$('len').textContent='–';
   if(cur.R){$('ttl').textContent=cur.t;$('tsub').textContent='체형 체크 · 빨강 짧아지기 쉬움 / 파랑 약해지기 쉬움';$('tag').textContent='체형 체크';
    $('info').innerHTML=`<h3>${cur.t}</h3><p class="sub">체형 체크 · 설명용 참고</p><dl><dt><i style="background:var(--red)"></i>짧아지기 쉬운</dt><dd>${nm(cur.R)}</dd><dt><i style="background:#3b6bff"></i>약해지기 쉬운</dt><dd>${nm(cur.B)}</dd><dt>추천</dt><dd>${cur.tip}</dd></dl><p class="sub" style="margin-top:12px">진단이 아닌 교육용 참고입니다. 통증이 있으면 전문가 진료를 권합니다.</p>`}
-  else{$('ttl').textContent=cur.n;$('tsub').textContent=cur.k+' · '+cur.la;$('tag').textContent='위치 보기';const sib=D.filter(x=>x.r==cur.r&&x!=cur);
-   $('info').innerHTML=`<h3>${cur.n}</h3><p class="sub">${cur.k} / ${cur.la}</p><dl><dt>부위</dt><dd>${DREG[cur.r][0]}</dd><dt><i style="background:var(--red)"></i>작용</dt><dd>${cur.fn}</dd></dl><p class="sub" style="margin:14px 0 6px">같은 부위 근육</p><div class="chips">${sib.map(x=>`<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#${x.id}">${x.n}</a>`).join('')}</div>`}
+  else{$('ttl').textContent=cur.n;$('tsub').textContent=cur.k+' · '+cur.la;$('tag').textContent='위치 보기';const extra=richHTML(cur);const sib=D.filter(x=>x.r==cur.r&&x!=cur.dRef);
+   $('info').innerHTML=`<h3>${cur.n}</h3><p class="sub">${cur.k} / ${cur.la}</p><dl><dt>부위</dt><dd>${DREG[cur.r][0]}</dd><dt><i style="background:var(--red)"></i>작용</dt><dd>${cur.fn}</dd></dl><p class="sub" style="margin:10px 0 0">어깨뼈·몸통·목·손가락 움직임은 아직 모델에 없어 위치만 보여 줍니다.</p>${extra}<p class="sub" style="margin:14px 0 6px">같은 부위 근육</p><div class="chips">${sib.map(x=>`<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#m-${x.id.slice(2)}">${x.n}</a>`).join('')}</div>`}
   grid();dict();return}
  if(mode=='tg'&&!cur._keep)setMode('all');setup(cur);view(cur,cur.v);prevB=0;
- const mm=M.find(x=>x.id==cur.id);
- $('ttl').textContent=cur.t;$('tsub').textContent=mm.n+' ('+mm.k+') · '+mm.la;
- $('info').innerHTML=`<h3>${mm.n}</h3><p class="sub">${mm.k} / ${mm.la}</p><p>${mm.d}</p><dl><dt><i style="background:var(--org)"></i>이는곳</dt><dd>${li(mm.o)}</dd><dt><i style="background:var(--ins)"></i>닿는곳</dt><dd>${li(mm.i)}</dd><dt><i style="background:var(--red)"></i>작용</dt><dd>${li(mm.f)}</dd><dt>신경</dt><dd>${mm.ne}</dd></dl><div class="ex"><strong>${mm.ex}</strong> 강하게 수축합니다.<br><span style="color:var(--mute)">대표 운동: ${mm.tr}</span></div>`;
+ if(cur.kind=='mov'){$('ttl').textContent=cur.t;$('tsub').textContent=cur.ln+' · '+cur.sb;
+  $('info').innerHTML=`<h3>${cur.t}</h3><p class="sub">${cur.ln} · ${cur.pl} · 정상 범위 ${cur.rg}</p><p>${cur.sb}. 빨갛게 표시된 근육이 이 움직임을 주로 만듭니다(주동근). 뼈와 관절이 함께 움직입니다.</p><dl><dt><i style="background:var(--red)"></i>주동근</dt><dd>${cur.M.map(x=>`<a href="#m-${x.id.slice(2)}">${x.n}</a>`).join(', ')}</dd><dt>대표 운동</dt><dd>${cur.ex}</dd></dl>`}
+ else{const d=cur.dRef,j=cur.mvRef;$('ttl').textContent=d.n;$('tsub').textContent=(j?j.t+' · ':'')+d.k+' · '+d.la;
+  $('info').innerHTML=`<h3>${d.n}</h3><p class="sub">${d.k} / ${d.la}</p><dl><dt><i style="background:var(--red)"></i>작용</dt><dd>${d.fn}</dd><dt>보여 주는 움직임</dt><dd><a href="#${j.id}">${j.t}</a> (${j.ln})</dd></dl>${richHTML(cur)}`}
  grid();dict()}
 function dict(){const q=$('q').value.trim().toLowerCase(),L=D.filter(x=>!q||(x.n+x.k+x.la+x.fn).toLowerCase().includes(q));$('dn').textContent=q?L.length+' / 80':'80';
- $('dict').innerHTML=Object.keys(DREG).map(r=>{const a=L.filter(x=>x.r==r);return a.length?`<div class="rg"><h3>${DREG[r][0]} <small>${a.length}</small></h3><div class="chips">${a.map(x=>`<button class="chip" data-d="${x.id}" aria-current="${cur==x}">${x.n}<small>${x.k}</small></button>`).join('')}</div></div>`:''}).join('')||'<p class="empty">검색 결과가 없습니다.</p>'}
+ $('dict').innerHTML=Object.keys(DREG).map(r=>{const a=L.filter(x=>x.r==r);return a.length?`<div class="rg"><h3>${DREG[r][0]} <small>${a.length}</small></h3><div class="chips">${a.map(x=>`<button class="chip" data-d="${x.id}" aria-current="${cur&&cur.dRef==x}">${x.n}<small>${x.k}</small></button>`).join('')}</div></div>`:''}).join('')||'<p class="empty">검색 결과가 없습니다.</p>'}
 function loop(ts){const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;
- if(ready&&cur&&cur.st){U.uAng.value=[0,0,0];U.uBul.value=.25;ctl.update();renderer.render(scene,cam)}
+ if(ready&&cur&&cur.st){U.uAng.value=new Array(NJ).fill(0);U.uBul.value=.25;ctl.update();renderer.render(scene,cam)}
  else if(ready&&cur){if(play){t+=dt*speed;p=(1-Math.cos(t*2*Math.PI/3.6))/2;$('pos').value=Math.round(p*1000)}
-  pose(cur,p);const main=cur.tr[cur.tr.length-1],ang=main[1]+(main[2]-main[1])*p,flex=Math.abs(ang-main[1])/Math.abs(main[2]-main[1]||1);U.uBul.value=flex;
+  pose(cur,p);const main=cur.tr.filter(t=>t[1]!=t[2]).pop()||cur.tr[cur.tr.length-1],ang=main[1]+(main[2]-main[1])*p,flex=Math.abs(ang-main[1])/Math.abs(main[2]-main[1]||1);U.uBul.value=flex;
   $('ang').textContent=Math.round(Math.abs(ang))+'°';$('len').textContent=Math.round(100-flex*22)+'%';
-  if(Math.abs(flex-prevB)>.002){$('tag').textContent=flex>prevB?'짧아지며 수축':'늘어나며 이완'}prevB=flex;
+  if(Math.abs(flex-prevB)>.002){$('tag').textContent=cur.kind=='mov'?(flex>prevB?'주동근 수축 ▶':'◀ 되돌아가기'):(flex>prevB?'짧아지며 수축':'늘어나며 이완')}prevB=flex;
   ctl.update();renderer.render(scene,cam)}
  requestAnimationFrame(loop)}
 const setPlay=v=>{play=v;if(cur&&cur.st)ctl.autoRotate=v;$('play').textContent=v?'❚❚':'▶';$('play').setAttribute('aria-label',v?'멈춤':'재생');if(v)t=Math.acos(1-2*p)/(2*Math.PI)*3.6};
@@ -502,7 +558,7 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>cur&&view(cur,b.d
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);if(cur){cur._keep=b.dataset.m=='tg';setup(cur)}});
 $('pm').onclick=()=>{const on=document.body.classList.toggle('present');$('pm').textContent=on?'설명 모드 끝':'설명 모드';scrollTo(0,0)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('present'))$('pm').click()});
-$('dict').onclick=e=>{const b=e.target.closest('[data-d]');if(b){location.hash=b.dataset.d;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
+$('dict').onclick=e=>{const b=e.target.closest('[data-d]');if(b){location.hash='m-'+b.dataset.d.slice(2);document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
 $('cks').innerHTML=CK.map(c=>`<label class="ck"><input type="checkbox" value="${c.id}"><span>${c.t}</span></label>`).join('');
 const esc=t=>t.replace(/[<>&"]/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
 $('mk').onclick=()=>{const sel=[...document.querySelectorAll('#cks input:checked')].map(i=>CK.find(c=>c.id==i.value)),n=esc($('cname').value.trim()),dt=new Date().toLocaleDateString('ko-KR');
@@ -526,7 +582,9 @@ $('spd').onclick=()=>{speed=speed==1?.5:speed==.5?2:1;$('spd').textContent='속�
 $('fs').onclick=()=>{const el=document.querySelector('.player');(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})};
 $('grid').onclick=e=>{const b=e.target.closest('.card');if(b){location.hash=b.dataset.id;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
 addEventListener('hashchange',()=>select(location.hash.slice(1)));
-$('q').oninput=()=>{grid();dict()};$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid()};
+$('q').oninput=()=>{grid();dict()};
+$('ktabs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kindSel=b.dataset.k;syncK();grid()};
+document.querySelectorAll('.subnav a[data-k]').forEach(a=>a.addEventListener('click',()=>{kindSel=a.dataset.k;syncK();grid()}));$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid()};
 setPlay(play);if(!play)p=.5;size();requestAnimationFrame(loop);
 boot().catch(e=>{const l=$('load');if(l)l.innerHTML='<div><b>3D 모델을 불러오지 못했습니다</b>'+String(e.message).replace(/[<>&]/g,'')+'</div>'});
 }
