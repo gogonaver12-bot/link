@@ -7,3 +7,4 @@
 | claude.jipsa (Dgo_OADINJ8) | earshot (Leonxlnx/earshot, MIT) | 기능만 반영 — 효과음 시각(소리 지도)을 직접 구현. 효과음 생성 프로그램·MCP 설치는 승인 필요(PyPI 같은 이름 다른 프로젝트 주의) |
 | claude.jipsa (Dgo_OADINJ8) | Agent Reach (Panniantong/Agent-Reach, MIT) | 승인 필요 — 인스타·X·레딧은 로그인 쿠키·전용 브라우저 필요(계정 위험), 유튜브 검색·자막만 무로그인 |
 | claude.jipsa (Dgo_OADINJ8) | OpenMontage (OpenMontageInc/OpenMontage, AGPL-3.0) | 승인 필요 — AGPL, AI 영상·음성 유료 API 연결 시 영상마다 비용 |
+| claude.jipsa (Dgo_OADINJ8) 2차 | watch·earshot·Agent Reach 설치 시도 | 설치 차단 — 이 클라우드 세션 보안 검사가 외부 프로그램 설치(git·PyPI)를 막음. 대신 장면 자동 선별·시각 표시·장면/소리/자막 시간표를 직접 구현. 내 PC 세션에서는 설치 가능 |

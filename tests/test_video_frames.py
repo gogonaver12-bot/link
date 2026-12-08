@@ -19,7 +19,9 @@ def test_scene_and_sound(tmp_path):
     r = subprocess.run([sys.executable, str(TOOL), str(v), "--out", str(out)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     info = json.loads(next(out.glob("*/index.json")).read_text(encoding="utf-8"))
-    assert info["mode"] == "scene" and info["frames"] >= 6
-    assert [round(t) for t in info["times_s"][:3]] == [0, 2, 3]
+    assert info["mode"] == "smart" and 7 <= info["frames"] <= 9  # 색이 8번 바뀜, 같은 화면 반복은 버림
+    assert all(abs(t - 1.5 * k) <= 0.5 for k, t in enumerate(info["times_s"]))
+    tl = (next(out.glob("*/timeline.md"))).read_text(encoding="utf-8")
+    assert tl.count("\n") >= info["frames"] + 2 and "dB" in tl
     hits = [h["t"] for h in info["sound_hits"]]
     assert any(abs(h - 1.0) < .25 for h in hits) and any(abs(h - 4.0) < .25 for h in hits)

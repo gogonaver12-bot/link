@@ -1,9 +1,10 @@
 """게임 영상 분석 준비: 영상(유튜브·Steam 트레일러·파일) → 장면 사진 + 한 장 요약(콘택트 시트) + 자막.
 
-사용: python tools/game/video_frames.py <URL|파일> [--scene 0.3] [--every 4] [--max 36] [--out research/video]
-  --audio(기본 켜짐): 효과음·쿵 소리가 터지는 시각(초)을 index.json sound_hits에 기록. --no-audio로 끔.
-  --scene: 장면이 바뀌는 순간만 뽑는다(같은 화면 반복 제거, 각 장면 시각 기록). 0이면 일정 간격.
-  (장면 전환 방식 아이디어: bradautomates/claude-video, MIT — 코드는 직접 작성)
+사용: python tools/game/video_frames.py <URL|파일> [--max 36] [--mode smart|interval] [--thr 7] [--out research/video]
+  smart(기본): 화면이 실제로 바뀐 순간만 골라 같은 화면 반복을 버림(컷·느린 전환 모두).
+  --audio(기본 켜짐): 효과음·쿵 소리 시각을 sound_hits에 기록, 시트에 SOUND 표시. --no-audio로 끔.
+  결과: sheet_*.jpg(번호·시각 표시), timeline.md(장면·소리·자막 시간표), index.json.
+  (아이디어: bradautomates/claude-video·Leonxlnx/earshot, MIT — 코드는 ffmpeg·Pillow로 직접 작성)
 결과 폴더의 sheet.jpg를 Claude가 보고 skills/game-video-analysis.md 형식으로 분석한다.
 """
 import argparse, hashlib, json, re, shutil, subprocess, sys
@@ -62,57 +63,118 @@ def sound_hits(src, top=20):
     return sorted(hits[:top]), (round(sum(lv) / len(lv), 1) if lv else None)
 
 
+def smart_frames(src, d, dur, mx, thr):
+    """장면 고르기: 촘촘히 뽑은 후보 사진을 서로 비교해 화면이 실제로 바뀐 순간만 남긴다.
+    컷 전환뿐 아니라 천천히 바뀌는 화면(자막·UI 애니메이션)도 잡고, 같은 화면 반복은 버린다."""
+    import numpy as np
+    from PIL import Image
+    cand = d / "cand"
+    shutil.rmtree(cand, ignore_errors=True); cand.mkdir()
+    fps = min(4.0, max(0.5, 240 / dur)) if dur else 1.0
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"fps={fps:.3f},scale=640:-2", "-q:v", "3",
+         str(cand / "c%04d.jpg")])
+    files = sorted(cand.glob("*.jpg"))
+    if not files:
+        return [], []
+    sig = lambda f: np.asarray(Image.open(f).convert("L").resize((36, 64)), dtype=np.float32)
+    keep, scores, last = [0], [255.0], sig(files[0])
+    gap = max(0.6, dur / (mx * 3)) if dur else 0.6
+    for k in range(1, len(files)):
+        cur = sig(files[k])
+        diff = float(np.abs(cur - last).mean())
+        if diff >= thr and (k - keep[-1]) / fps >= gap:
+            keep.append(k); scores.append(diff); last = cur
+    if len(keep) > mx:  # 너무 많으면 변화가 큰 순서로 남기되 첫 장면은 유지
+        best = sorted(sorted(range(1, len(keep)), key=lambda q: -scores[q])[:mx - 1])
+        keep = [keep[0]] + [keep[q] for q in best]
+    out = []
+    for n, k in enumerate(keep, 1):
+        f = d / "frames" / f"f{n:03d}.jpg"
+        shutil.copy(files[k], f); out.append(f)
+    shutil.rmtree(cand, ignore_errors=True)
+    return out, [round((k + .5) / fps, 1) for k in keep]
+
+
+def parse_srt(text):
+    cues = []
+    for m in re.finditer(r"(\d+):(\d+):(\d+)[,.](\d+) --> (\d+):(\d+):(\d+)[,.](\d+)\s*\n(.*?)(?:\n\n|\Z)", text, re.S):
+        g = [int(x) for x in m.groups()[:8]]
+        cues.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000,
+                     re.sub(r"<[^>]+>|\s+", " ", m.group(9)).strip()))
+    return cues
+
+
+def sheets(d, frames, times, hits):
+    """콘택트 시트: 6장(3x2)씩, 각 장면에 번호·시각·소리 표시(♪)를 찍는다."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.load_default(size=26)
+    hit_t = [h[0] for h in hits]
+    for s in d.glob("sheet_*.jpg"):
+        s.unlink()
+    for i in range(0, len(frames), 6):
+        part = [Image.open(f).convert("RGB") for f in frames[i:i + 6]]
+        w, h = part[0].size
+        cols = min(3, len(part)); rows = (len(part) + 2) // 3
+        sh = Image.new("RGB", (w * cols, h * rows))
+        for k, im in enumerate(part):
+            im = im.resize((w, h)); dr = ImageDraw.Draw(im)
+            t = times[i + k]
+            snd = any(abs(t - x) <= 1.0 for x in hit_t)
+            label = f"#{i + k + 1}  {int(t // 60)}:{t % 60:04.1f}" + ("  SOUND" if snd else "")
+            dr.rectangle([0, 0, 22 + 15 * len(label), 40], fill=(200, 40, 30) if snd else (0, 0, 0))
+            dr.text((10, 6), label, fill=(255, 255, 255), font=font)
+            sh.paste(im, ((k % 3) * w, (k // 3) * h))
+        sh.save(d / f"sheet_{i // 6 + 1:02d}.jpg", quality=88)
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("src"); p.add_argument("--every", type=float, default=4)
-    p.add_argument("--max", type=int, default=36); p.add_argument("--scene", type=float, default=0.3); p.add_argument("--audio", action=argparse.BooleanOptionalAction, default=True); p.add_argument("--out", default="research/video")
+    p.add_argument("src"); p.add_argument("--max", type=int, default=36)
+    p.add_argument("--mode", choices=["smart", "interval"], default="smart")
+    p.add_argument("--every", type=float, default=4, help="interval 모드 간격(초)")
+    p.add_argument("--thr", type=float, default=7.0, help="smart 모드 화면 변화 기준(0~255, 낮을수록 많이)")
+    p.add_argument("--audio", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--out", default="research/video")
     a = p.parse_args()
     d = Path(a.out) / hashlib.md5(a.src.encode()).hexdigest()[:10]
+    shutil.rmtree(d / "frames", ignore_errors=True)
     (d / "frames").mkdir(parents=True, exist_ok=True)
     src, subs = fetch(a.src, d)
     dur = duration(src)
-    step = max(a.every, dur / a.max) if dur else a.every
-    times = []
-    if a.scene > 0:  # 장면 전환 + 최소 간격(같은 장면 반복 방지)
-        gap = max(0.8, dur / (a.max * 2)) if dur else 0.8
-        r = run(["ffmpeg", "-y", "-i", src, "-vf",
-                 f"select='eq(n\\,0)+gt(scene\\,{a.scene})*gte(t-prev_selected_t\\,{gap:.2f})',showinfo,scale=640:-2",
-                 "-fps_mode", "vfr", "-frames:v", str(a.max), str(d / "frames" / "f%03d.jpg")])
-        times = [round(float(t), 1) for t in re.findall(r"pts_time:([\d.]+)", r.stderr)]
-        if len(times) < 6:  # 장면 전환이 거의 없는 영상은 일정 간격으로
-            for f in (d / "frames").glob("*.jpg"):
+    frames, times, mode = [], [], a.mode
+    if a.mode == "smart":
+        frames, times = smart_frames(src, d, dur, a.max, a.thr)
+        if len(frames) < 4:  # 화면이 거의 안 바뀌는 영상
+            for f in frames:
                 f.unlink()
-            times = []
-    if not times:
+            frames, mode = [], "interval"
+    if not frames:
+        step = max(a.every, dur / a.max) if dur else a.every
         r = run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vf", f"fps=1/{step:.2f},scale=640:-2",
                  "-frames:v", str(a.max), str(d / "frames" / "f%03d.jpg")])
-    frames = sorted((d / "frames").glob("*.jpg"))
-    if not times:
+        frames = sorted((d / "frames").glob("*.jpg"))
         times = [round(step * (k + .5), 1) for k in range(len(frames))]
-    if not frames:
-        sys.exit("장면 추출 실패: " + r.stderr[-300:])
-    # 콘택트 시트: 6장씩 한 장(3x2)
-    for i in range(0, len(frames), 6):
-        part = frames[i:i + 6]
-        n = len(part)
-        if n == 1:
-            shutil.copy(part[0], d / f"sheet_{i // 6 + 1:02d}.jpg")
-            continue
-        ins = sum([["-i", str(f)] for f in part], [])
-        layout = "|".join(f"{'0' if k % 3 == 0 else '+'.join(['w0'] * (k % 3))}_{'0' if k // 3 == 0 else 'h0'}" for k in range(n))
-        run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex",
-             f"{''.join(f'[{k}:v]' for k in range(n))}xstack=inputs={n}:layout={layout}:fill=black",
-             str(d / f"sheet_{i // 6 + 1:02d}.jpg")])
+        if not frames:
+            sys.exit("장면 추출 실패: " + r.stderr[-300:])
     hits, avg = sound_hits(src) if a.audio else ([], None)
+    sheets(d, frames, times, hits)
+    cues = parse_srt(subs) if subs else []
     if subs:
-        text = re.sub(r"\d+\n[\d:,]+ --> [\d:,]+\n", "", subs)
-        (d / "subs.txt").write_text(re.sub(r"\n{2,}", "\n", text)[:20000], encoding="utf-8")
-    info = {"src": a.src, "duration_s": round(dur, 1), "mode": "scene" if a.scene > 0 and len(times) == len(frames) and times[:1] == [0.0] else "interval",
-            "times_s": times[:len(frames)], "frames": len(frames),
+        (d / "subs.txt").write_text("\n".join(c[2] for c in cues)[:20000] or subs[:20000], encoding="utf-8")
+    # 타임라인: 장면·자막·소리를 한 줄 시간표로 (Claude가 장면마다 무슨 말·소리인지 같이 봄)
+    lines = ["| # | 시각 | 소리 | 자막 |", "|---|---|---|---|"]
+    for k, t in enumerate(times):
+        nxt = times[k + 1] if k + 1 < len(times) else dur or t + 4
+        sd = " ".join(f"{h[0]}s(+{h[1]:.0f}dB)" for h in hits if t - .5 <= h[0] < nxt - .5)
+        tx = " / ".join(c[2] for c in cues if c[1] > t and c[0] < nxt)[:160]
+        lines.append(f"| {k + 1} | {int(t // 60)}:{t % 60:04.1f} | {sd} | {tx} |")
+    (d / "timeline.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    info = {"src": a.src, "duration_s": round(dur, 1), "mode": mode, "times_s": times, "frames": len(frames),
+            "cuts_per_10s": round(len(frames) / dur * 10, 1) if dur else None,
             "sound_hits": [{"t": h[0], "jump_db": h[1], "level_db": h[2]} for h in hits], "avg_level_db": avg,
-            "sheets": sorted(p.name for p in d.glob("sheet_*.jpg")), "subs": bool(subs)}
+            "sheets": sorted(p.name for p in d.glob("sheet_*.jpg")), "subs": bool(subs), "timeline": "timeline.md"}
     (d / "index.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"✅ 장면 {len(frames)}장 ({info['mode']}), 요약 {len(info['sheets'])}장, 소리 포인트 {len(hits)}개 → {d}")
+    print(f"✅ 장면 {len(frames)}장 ({mode}), 요약 {len(info['sheets'])}장, 소리 포인트 {len(hits)}개 → {d}")
     if hits:
         print("🔊 " + " · ".join(f"{h[0]}초(+{h[1]}dB)" for h in hits))
 

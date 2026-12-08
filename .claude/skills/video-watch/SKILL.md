@@ -10,9 +10,11 @@ description: "Use when the user shares any video or reel link (Instagram, YouTub
 ## 절차
 1. 캡션·계정: 인스타는 `https://www.instagram.com/reel/<코드>/embed/captioned/`를 브라우저(Playwright)로 열어 본문을 읽는다.
 2. `python tools/game/video_frames.py "<링크|파일>" --out research/video`
-   - `sheet_*.jpg`: 장면 6장씩 묶은 요약 → Read로 본다. 장면 전환이 많으면 전환 순간만, 없으면 일정 간격.
-   - `index.json`: `times_s`(각 장면 시각), `sound_hits`(효과음·쿵 소리가 터진 초), `avg_level_db`.
-   - `subs.txt`: 자막(있을 때). `meta.json`: 조회수·길이.
+   - 장면은 **화면이 실제로 바뀐 순간만** 골라진다(컷·천천히 바뀌는 자막/UI 모두, 같은 화면 반복 제거, 최대 36장).
+   - `sheet_*.jpg`: 6장씩 묶음, 각 장면에 `#번호 분:초`, 효과음이 겹치면 빨간 `SOUND` 표시 → Read로 본다.
+   - `timeline.md`: 장면·소리(+dB)·자막을 한 줄 시간표로 → 장면마다 무슨 말·소리인지 같이 본다.
+   - `index.json`: `cuts_per_10s`(편집 속도), `sound_hits`, `avg_level_db`. `meta.json`: 조회수·길이.
+   - 화면 변화가 적은 영상은 `--thr 4`(더 많이), 많은 영상은 `--thr 12`(더 적게).
 3. 분석 순서: 첫 3초 훅 → 장면 수·컷 간격(속도) → 화면 글자·구성 → 효과음 타이밍(`sound_hits`와 장면 시각 대조) → 마무리·행동 유도.
 4. 숏폼 재현이 목적이면 `reels-team-prompts`(구조 유지·내용 교체) 형식으로 넘긴다. 게임 영상은 `game-video-analysis`.
 
