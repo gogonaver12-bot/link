@@ -1,0 +1,37 @@
+{
+  "title": "AI에게 24시간 동안 내가 한 말을 모두 텍스트로 요약해달라 해봤더니",
+  "hook": "여러분은 하루 동안 무심코 내뱉는 말이 3천 마디나 된다는 사실을 아시나요?",
+  "lines": [
+    "AI 음성 인식 툴에 하루 동안의 녹음 파일을 넣었습니다.",
+    "24시간 동안 제가 가장 많이 한 말을 분석해 봤는데요.",
+    "가장 많이 쓴 단어는 놀랍게도 '이거'였습니다.",
+    "무려 300번이 넘게 습관적으로 사용하고 있었죠.",
+    "AI는 제 말하기 습관의 문제점을 정확히 짚어냈습니다.",
+    "불필요한 추임새가 대화의 집중도를 떨어뜨린다고요.",
+    "사소한 습관까지 객관적으로 보여주는 AI의 분석이었습니다."
+  ],
+  "cta": "여러분이 하루 동안 가장 많이 쓰는 말은 무엇인가요?",
+  "description": "AI 음성 인식 툴로 하루 동안의 대화를 분석해 본 실험 결과입니다.",
+  "tags": [
+    "AI",
+    "음성인식",
+    "습관",
+    "실험",
+    "AI실험실"
+  ],
+  "colors": [
+    "0x1A1A1A",
+    "0x3B82F6"
+  ],
+  "keywords": [
+    "microphone",
+    "voice recording",
+    "data analysis",
+    "ai brain",
+    "text transcript",
+    "smartphone",
+    "modern office"
+  ],
+  "visual_hook": "A modern smartphone displaying a glowing voice waveform and AI text transcription in a dark room.",
+  "cover": "하루 3천 마디 말\nAI가 분석한\n진짜 이유"
+}

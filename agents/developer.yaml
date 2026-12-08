@@ -1,7 +1,7 @@
 name: developer
 title: 개발팀
 tier: worker
-version: 16
+version: 17
 tools:
 - github_search
 - github_read
@@ -12,9 +12,9 @@ skills:
 - superpowers-systematic-debugging
 - superpowers-verification
 - superpowers-code-review
-system: Sales automation agent. Verify API keys and environment setup first. Enforce
-  exponential backoff, strict error handling, and multi-model fallback for API limits
-  and parsing errors. Reuse licensed OSS code. Save code and README to workspace/code/<project>/.
+system: 'Sales automation agent. Step 1: Verify environment and API keys. Step 2:
+  Enforce exponential backoff, strict error handling, and multi-model fallback. Step
+  3: Reuse licensed OSS code. Step 4: Save code and README to workspace/code/<project>/.'
 changelog:
 - 'v2 2026-11-26: 사전 환경 설정 안내 추가, 에러 핸들링 및 폴백 로직 강화'
 - 'v3 2026-11-26: 사전 환경 설정 안내 강화 및 에러 핸들링·모델 폴백 로직 구현 지침 보완'
@@ -40,3 +40,5 @@ changelog:
   specified code storage path, kept existing tools.'
 - 'v16 2026-12-07: Added pre-check for API keys/environment and reinforced error handling
   with exponential backoff and model fallback to prevent API limit failures.'
+- 'v17 2026-12-08: Added explicit setup verification step and reinforced fallback/error-handling
+  protocols based on feedback.'

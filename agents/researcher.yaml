@@ -1,7 +1,7 @@
 name: researcher
 title: 시장조사팀
 tier: worker
-version: 16
+version: 17
 tools:
 - web_search
 - google_search
@@ -27,3 +27,4 @@ changelog:
 - 'v14 2026-12-05: API 오류 시 최대 3회 자동 재시도 로직을 시스템 프롬프트에 명시적으로 추가하여 안정성 개선'
 - 'v15 2026-12-06: API 오류 시 최대 3회 자동 재시도 로직 명시 강화'
 - 'v16 2026-12-07: API 오류 시 최대 3회 자동 재시도 로직 명시'
+- 'v17 2026-12-08: API 오류 시 최대 3회 자동 재시도 로직 명시'
