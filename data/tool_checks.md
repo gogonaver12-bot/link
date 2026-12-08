@@ -1,0 +1,9 @@
+# 도구 검증 기록 (skills/tool-verification.md 형식)
+
+| 계정(게시물) | 찾은 것 | 판정 |
+|---|---|---|
+| claude.jipsa (Dgo_OADINJ8) | yt-dlp (yt-dlp/yt-dlp, Unlicense) | 이미 있음 — 설치돼 있고 tools/game/video_frames.py가 사용 |
+| claude.jipsa (Dgo_OADINJ8) | watch (bradautomates/claude-video, MIT) | 기능만 반영 — 장면 전환 추출을 video_frames.py에 직접 구현. 플러그인 설치는 승인 필요(세션 시작 훅, Gemini 엔진은 영상이 구글로 전송·키 필요) |
+| claude.jipsa (Dgo_OADINJ8) | earshot (Leonxlnx/earshot, MIT) | 기능만 반영 — 효과음 시각(소리 지도)을 직접 구현. 효과음 생성 프로그램·MCP 설치는 승인 필요(PyPI 같은 이름 다른 프로젝트 주의) |
+| claude.jipsa (Dgo_OADINJ8) | Agent Reach (Panniantong/Agent-Reach, MIT) | 승인 필요 — 인스타·X·레딧은 로그인 쿠키·전용 브라우저 필요(계정 위험), 유튜브 검색·자막만 무로그인 |
+| claude.jipsa (Dgo_OADINJ8) | OpenMontage (OpenMontageInc/OpenMontage, AGPL-3.0) | 승인 필요 — AGPL, AI 영상·음성 유료 API 연결 시 영상마다 비용 |

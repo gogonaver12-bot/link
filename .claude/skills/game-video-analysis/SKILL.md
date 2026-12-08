@@ -6,7 +6,7 @@ description: "Use when the user shares a game video (YouTube, Steam trailer, gam
 # 게임 영상 분석
 
 ## 절차
-1. `python tools/game/video_frames.py "<유튜브·Steam 트레일러 주소·파일>" --every 4 --max 36`
+1. `python tools/game/video_frames.py "<유튜브·Steam 트레일러 주소·파일>" --max 36` (장면 전환 자동, 효과음 시각은 index.json `sound_hits`)
    → `research/video/<id>/sheet_*.jpg`(6장씩 묶은 요약), `frames/`, `subs.txt`(자막), `meta.json`(조회수 등)
 2. sheet를 Read로 보고(필요하면 frames 개별 확인) `prompts/game/prompts.md` 7번 형식으로 분석.
 3. 결과를 같은 폴더 `analysis.md`에 저장, 쓸 만한 것은 `benchmark.md`에 합친다.
