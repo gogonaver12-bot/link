@@ -3,14 +3,21 @@ import re,json,base64,collections,sys
 B=Blend('za/Z-Anatomy/Startup.blend');C=collections_(B)
 OUT='/home/user/link/reports/anatomy3d/atlas/'
 SYSMAP={'1':'bone','3':'joint','4':'muscle','5':'vessel','6':'lymph','7':'nerve','8':'organ'}
-CELL={'bone':.0035,'joint':.003,'muscle':.0052,'artery':.0022,'vein':.0022,'lymph':.003,'nerve':.0025,'organ':.0035}
+CELL={'bone':.0032,'joint':.0028,'muscle':.0036,'artery':.002,'vein':.002,'lymph':.0028,'nerve':.002,'organ':.003}
 ROOTS=re.compile(r'^(Nervous system & Sense organs|Muscular system|Skeletal system|Cardiovascular system|Visceral systems|Lymphoid organs|Lymphoid system|Joints|Arthrology)$')
 def clean(n):return re.sub(r'\.(g|[lr]|[eo]\d*[lr])$','',n).strip()
+def vnorm(pos,tri):
+    fn=np.cross(pos[tri[:,1]]-pos[tri[:,0]],pos[tri[:,2]]-pos[tri[:,0]])
+    n=np.zeros_like(pos);np.add.at(n,tri[:,0],fn);np.add.at(n,tri[:,1],fn);np.add.at(n,tri[:,2],fn)
+    return n/(np.linalg.norm(n,axis=1,keepdims=True)+1e-12)
 def simp(pos,tri,cell):
-    q=np.floor(pos/cell).astype(np.int64);_,inv,cnt=np.unique(q,axis=0,return_inverse=True,return_counts=True);inv=inv.ravel()
+    n=vnorm(pos,tri);ax=np.abs(n).argmax(1);bn=ax*2+(n[np.arange(len(n)),ax]>0)
+    q=np.concatenate([np.floor(pos/cell).astype(np.int64),bn[:,None]],1)
+    _,inv,cnt=np.unique(q,axis=0,return_inverse=True,return_counts=True);inv=inv.ravel()
     npos=np.zeros((len(cnt),3));np.add.at(npos,inv,pos);npos/=cnt[:,None]
     t=inv[tri];ok=(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2]);t=t[ok]
     if len(t)==0:return None
+    t=np.unique(np.sort(t,1),axis=0,return_index=True)[1];t=inv[tri][ok][np.sort(t)]
     used=np.unique(t);rm=-np.ones(len(npos),np.int64);rm[used]=np.arange(len(used));return npos[used],rm[t]
 def region(c,chain,name):
     x,y,z=c;ax=abs(x);s=' '.join(chain+[name]).lower()

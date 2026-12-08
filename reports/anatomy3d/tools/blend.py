@@ -154,7 +154,7 @@ def curve_geo(B,cp,sides=6,res=4):
             for k in range(n):
                 o=bp+k*psz;pts.append(np.array(B.get(o,'BPoint','vec'))[None,:3]);rad.append(np.array([B.get(o,'BPoint','radius')]))
         if not pts:continue
-        P=np.concatenate(pts);R=np.concatenate(rad)*r0
+        P=np.concatenate(pts);R=np.maximum(np.concatenate(rad)*r0,.0008)
         if len(P)<2:continue
         tg=np.gradient(P,axis=0);tg/=np.linalg.norm(tg,axis=1,keepdims=True)+1e-12
         up=np.array([0,0,1.]);nrm=[]

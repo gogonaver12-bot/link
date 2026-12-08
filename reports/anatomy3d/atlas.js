@@ -2,12 +2,12 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const LAYERS=[
- {id:'bone',n:'뼈',c:[.86,.81,.70]},{id:'joint',n:'관절·인대',c:[.70,.78,.80]},{id:'muscle',n:'근육·근막',c:[.62,.13,.10]},
+ {id:'bone',n:'뼈',c:[.86,.81,.70]},{id:'joint',n:'관절·인대',c:[.70,.78,.80]},{id:'muscle',n:'근육',c:[.56,.11,.09]},
  {id:'nerve',n:'신경',c:[.98,.80,.25]},{id:'artery',n:'동맥',c:[.88,.12,.12]},{id:'vein',n:'정맥',c:[.20,.40,.92]},
  {id:'lymph',n:'림프',c:[.55,.85,.45]},{id:'organ',n:'장기',c:[.85,.52,.48]}];
 const SESS={all:['전체 몸',['bone','muscle']],muscle:['근육',['bone','muscle']],skel:['뼈·관절',['bone','joint']],nerve:['신경',['bone','nerve']],vessel:['혈관',['bone','artery','vein']],organ:['장기·림프',['bone','organ','lymph']]};
 const SESS_TREE={all:null,muscle:['muscle'],skel:['bone','joint'],nerve:['nerve'],vessel:['artery','vein'],organ:['organ','lymph']};
-const REG={all:['전체',[0,.88,0],2.3],hd:['머리',[0,1.6,0],.42],nk:['목',[0,1.45,0],.4],ch:['가슴',[0,1.27,.02],.75],bk:['등',[0,1.22,-.04],.85],ab:['배·골반',[0,.96,0],.7],ua:['어깨·위팔',[-.22,1.28,0],.7],fa:['아래팔·손',[-.27,.92,0],.7],th:['엉덩이·넙다리',[-.09,.74,0],.85],lg:['종아리·발',[-.09,.27,0],.8]};
+const REG={all:['전체',[0,.86,0],2.25],hd:['머리',[0,1.6,.01],.38],nk:['목',[0,1.46,0],.36],ch:['가슴',[0,1.27,.02],.7],bk:['등',[0,1.22,-.04],.8],ab:['배·골반',[0,.97,0],.7],ua:['어깨·위팔',[0,1.27,0],.95],fa:['아래팔·손',[0,.9,0],.95],th:['엉덩이·넙다리',[0,.72,0],.95],lg:['종아리·발',[0,.27,0],.85]};
 const KO={m:[[/descending part of (right|left) trapezius/,'등세모근 윗부분'],[/transverse part of (right|left) trapezius/,'등세모근 중간부분'],[/ascending part of (right|left) trapezius/,'등세모근 아랫부분'],
 [/rhomboid major/,'큰마름근'],[/rhomboid minor/,'작은마름근'],[/supraspinatus/,'가시위근'],[/infraspinatus/,'가시아래근'],[/teres minor/,'작은원근'],[/teres major/,'큰원근'],[/subscapularis/,'어깨밑근'],
 [/clavicular part of (right|left) deltoid/,'어깨세모근 앞부분'],[/acromial part of (right|left) deltoid/,'어깨세모근 중간부분'],[/spinal part of (right|left) deltoid/,'어깨세모근 뒷부분'],
@@ -40,9 +40,9 @@ let GKO={},GROUPS=[];
 const gk=n=>GKO[n]||n;
 let R,scene,cam,ctl,ready=false,reg='all',sess='all',sel=[],xray=false,inited=false;const D={},parts=[];
 function init(){if(inited)return;inited=true;const st=$('astage');
- R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;st.appendChild(R.domElement);
+ R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;st.appendChild(R.domElement);
  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1.6,.005,20);
- scene.add(new THREE.HemisphereLight(0xc8d0e0,0x1a0c08,.6));const k=new THREE.DirectionalLight(0xfff1e0,1.4);k.position.set(1.2,2.2,2);scene.add(k);
+ scene.add(new THREE.HemisphereLight(0xd8dde8,0x2a1610,.85));const k=new THREE.DirectionalLight(0xfff1e0,1.4);k.position.set(1.2,2.2,2);scene.add(k);
  const r=new THREE.DirectionalLight(0x9fb6ff,1);r.position.set(-1.5,1.2,-2.2);scene.add(r);const f=new THREE.DirectionalLight(0xffd2b0,.5);f.position.set(-2,.4,1.5);scene.add(f);
  ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.minDistance=.05;ctl.maxDistance=5;ctl.screenSpacePanning=true;
  new ResizeObserver(size).observe(st);size();frame('all');
@@ -51,7 +51,7 @@ function init(){if(inited)return;inited=true;const st=$('astage');
  Promise.all([fetch('atlas/groups.json').then(r=>r.json()),fetch('atlas/ko_groups.json').then(r=>r.json())]).then(([g,k])=>{GROUPS=g;GKO=k;setSess('all')});loop()}
 let down=null;
 function size(){const st=$('astage'),w=st.clientWidth,h=st.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-function frame(r){const[ ,c,d]=REG[r];ctl.target.set(...c);cam.position.set(c[0]+d*.25,c[1]+d*.15,c[2]+d*1.6);ctl.update()}
+function frame(r){const[ ,c,d]=REG[r];ctl.target.set(...c);const back=r=='bk';cam.position.set(c[0]+d*.12,c[1]+d*.08,c[2]+(back?-1:1)*d*1.7);ctl.update()}
 function mk(L){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:L.id=='bone'?.7:.5,metalness:.02});
  m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aVis;').replace('#include <begin_vertex>','vec3 transformed=vec3(position)*aVis;')};return m}
 const on=id=>$('al-'+id).getAttribute('aria-pressed')=='true';
@@ -63,7 +63,7 @@ async function load(L){if(D[L.id])return D[L.id].p;const b=$('al-'+L.id);b.datas
   meta.parts.forEach(([n,sd,g,rg,vc,tc])=>{for(let j=0;j<tc*3;j++)idx[t0*3+j]=i16[t0*3+j]+v0;P.push({n,sd:sd=='r'?'오른쪽':sd=='l'?'왼쪽':'',g,rg,v0,vc,t0,tc,L:L.id,ko:ko(n,L.id)});v0+=vc;t0+=tc});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
   const col=new Float32Array(nv*3);let s2=11;const rnd=()=>(s2=s2*16807%2147483647)/2147483647;
-  P.forEach(p=>{const c=L.c.map(x=>Math.min(1,x*(.85+rnd()*.3)));p.c=c;for(let i=p.v0;i<p.v0+p.vc;i++)col.set(c,i*3)});
+  P.forEach(p=>{const c=L.c.map(x=>Math.min(1,x*(.92+rnd()*.16)));p.c=c;for(let i=p.v0;i<p.v0+p.vc;i++)col.set(c,i*3)});
   g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aVis',new THREE.BufferAttribute(new Float32Array(nv).fill(1),1));
   const me=new THREE.Mesh(g,mk(L));me.frustumCulled=false;me.visible=on(L.id);scene.add(me);
   D[L.id].mesh=me;D[L.id].P=P;parts.push(...P);b.dataset.st='';applyVis();xr();tree();sub()}
