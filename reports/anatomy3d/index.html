@@ -116,7 +116,7 @@ dd ul{margin:0;padding-left:18px}
 .ex strong{color:#ff8b8b}
 .info dd a{color:var(--ink);text-decoration-color:#555}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:clamp(22px,3vw,36px) 0}
-.card{all:unset;cursor:pointer;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-3px);border-color:#3a3f48}
 .card[aria-current=true]{border-color:var(--or)}
 .th{position:relative;aspect-ratio:4/3;background:radial-gradient(100% 90% at 50% 40%,#1b1d22,#050607)}
@@ -398,6 +398,13 @@ const CK=[
 // 관절 움직임: tr = [관절 id, 시작 각도, 끝 각도]
 const ILP={n:'엉덩근',s:['iliacus'],id:'d-ilp'};
 const MOV=[
+ {id:'j-scelev',t:'어깨뼈 올림',sb:'어깨를 귀 쪽으로 으쓱',f:'upper',r:'up',tr:[['sh_abd',0,14],['sc_elev',0,-14]],v:'back',c:[-.1,1.35,-.05],d:.8,ln:'복장빗장관절',pl:'이마면',rg:'0–40°',m:['trU'],ex:'슈러그'},
+ {id:'j-scdep',t:'어깨뼈 내림',sb:'올린 어깨를 아래로 누르기',f:'upper',r:'up',tr:[['sh_abd',12,-5],['sc_elev',-12,5]],v:'back',c:[-.1,1.3,-.05],d:.8,ln:'복장빗장관절',pl:'이마면',rg:'0–10°',m:['trL'],ex:'딥스 하강, 풀업 시작 자세'},
+ {id:'j-scret',t:'어깨뼈 모음',sb:'날개뼈를 등 가운데로 모으기',f:'upper',r:'up',tr:[['sc_pro',8,-16]],v:'back',c:[-.08,1.32,-.08],d:.75,ln:'복장빗장관절',pl:'가로면',rg:'0–25°',m:['trM','rbM','rbm'],ex:'시티드 로우, 밴드 풀어파트'},
+ {id:'j-scpro',t:'어깨뼈 내밈',sb:'팔을 앞으로 쭉 밀기',f:'upper',r:'up',tr:[['sh_flex',-90,-90],['sc_pro',-10,18]],v:'side',c:[-.2,1.3,.12],d:1,ln:'복장빗장관절',pl:'가로면',rg:'0–30°',m:['sa','pS'],ex:'푸시업 플러스, 펀치'},
+ {id:'j-trflex',t:'몸통 굽힘',sb:'상체를 앞으로 숙이기',f:'upper',r:'up',tr:[['tr_flex',0,40]],v:'side',c:[-.05,1.2,.02],d:1.2,ln:'허리뼈',pl:'시상면',rg:'0–80°',m:['eo'],ex:'크런치, 행잉 레그 레이즈'},
+ {id:'j-trrot',t:'몸통 돌림',sb:'상체를 반대쪽으로 비틀기',f:'upper',r:'up',tr:[['tr_rot',0,35]],v:'front',c:[-.05,1.2,.02],d:1.2,ln:'허리뼈',pl:'가로면',rg:'0–45°',m:['eo'],ex:'러시안 트위스트, 우드찹'},
+ {id:'j-fgflex',t:'손가락 굽힘',sb:'주먹 쥐기',f:'upper',r:'up',tr:[['fing',0,-95]],fo:1,v:'side',c:[-.26,.8,.04],d:.4,ln:'손허리손가락관절',pl:'시상면',rg:'0–90°',m:['fds','fdp','lum','io'],ex:'그립 트레이닝, 데드행'},
  {id:'j-shflex',t:'어깨 굽힘',sb:'팔을 앞으로 들기',f:'upper',r:'up',tr:[['sh_flex',0,-150]],v:'side',c:[-.2,1.26,.04],d:1.05,ln:'어깨관절',pl:'시상면',rg:'0–180°',m:['dA','pC','cb','bS'],ex:'프런트 레이즈, 오버헤드 프레스'},
  {id:'j-shext',t:'어깨 폄',sb:'팔을 뒤로 보내기',f:'upper',r:'up',tr:[['sh_flex',0,50]],v:'side',c:[-.2,1.2,-.04],d:.9,ln:'어깨관절',pl:'시상면',rg:'0–60°',m:['dP','tma','tL'],ex:'로우, 풀다운, 딥스'},
  {id:'j-shabd',t:'어깨 벌림',sb:'팔을 옆으로 들기',f:'upper',r:'up',tr:[['sh_abd',0,-120]],v:'front',c:[-.24,1.28,0],d:1.05,ln:'어깨관절',pl:'이마면',rg:'0–180°',m:['dM','ssp'],ex:'사이드 레터럴 레이즈'},
@@ -414,7 +421,7 @@ const MOV=[
  {id:'j-wruln',t:'손목 자쪽굽힘',sb:'새끼 쪽으로 꺾기',f:'upper',r:'up',tr:[['wr_dev',0,30]],v:'front',c:[-.26,.8,0],d:.5,ln:'손목관절',pl:'이마면',rg:'0–30°',m:['fcu','ecu'],ex:'해머 리스트 레이즈(반대 방향)'},
  {id:'j-hipflex',t:'엉덩관절 굽힘',sb:'무릎을 가슴 쪽으로 들기',f:'lower',r:'lo',tr:[['hip_flex',0,-100],['kn',0,95]],v:'side',c:[-.08,.68,.08],d:1.35,ln:'엉덩관절',pl:'시상면',rg:'0–120°',m:[ILP,'rf','sar','pct'],ex:'니 레이즈, 행잉 레그 레이즈'},
  {id:'j-hipext',t:'엉덩관절 폄',sb:'다리를 뒤로 보내기',f:'lower',r:'lo',tr:[['hip_flex',-20,25]],v:'side',c:[-.08,.62,-.02],d:1.4,ln:'엉덩관절',pl:'시상면',rg:'0–30°',m:['gmx','bf','smt','smm'],ex:'힙 쓰러스트, 데드리프트'},
- {id:'j-hipabd',t:'엉덩관절 벌림',sb:'다리를 옆으로 들기',f:'lower',r:'lo',tr:[['hip_abd',0,-30]],v:'front',c:[-.12,.62,0],d:1.4,ln:'엉덩관절',pl:'이마면',rg:'0–45°',m:['gmd','gmn'],ex:'사이드 라잉 레그 레이즈, 밴드 사이드 스텝'},
+ {id:'j-hipabd',t:'엉덩관절 벌림',sb:'다리를 옆으로 들기',f:'lower',r:'lo',tr:[['hip_abd',0,-30]],v:'back',c:[-.12,.62,0],d:1.4,ln:'엉덩관절',pl:'이마면',rg:'0–45°',m:['gmd','gmn'],ex:'사이드 라잉 레그 레이즈, 밴드 사이드 스텝'},
  {id:'j-hipadd',t:'엉덩관절 모음',sb:'벌린 다리를 모으기',f:'lower',r:'lo',tr:[['hip_abd',-30,5]],v:'front',c:[-.1,.62,0],d:1.4,ln:'엉덩관절',pl:'이마면',rg:'45–0°',m:['al','ab','am','gr','pct'],ex:'애덕션 머신, 코펜하겐 플랭크'},
  {id:'j-hipir',t:'엉덩관절 안쪽돌림',sb:'앉은 자세에서 발을 바깥으로',f:'lower',r:'lo',tr:[['hip_flex',-90,-90],['kn',90,90],['hip_rot',30,-35]],v:'front',c:[-.08,.7,.25],d:1.1,ln:'엉덩관절',pl:'가로면',rg:'0–40°',m:['gmn','gmd'],ex:'앉아서 안쪽돌림 밴드'},
  {id:'j-hiper',t:'엉덩관절 가쪽돌림',sb:'앉은 자세에서 발을 안쪽으로',f:'lower',r:'lo',tr:[['hip_flex',-90,-90],['kn',90,90],['hip_rot',-35,40]],v:'front',c:[-.08,.7,.25],d:1.1,ln:'엉덩관절',pl:'가로면',rg:'0–45°',m:['pir','gem','oi','qf','gmx'],ex:'클램셸, 피전 스트레칭'},
@@ -427,14 +434,14 @@ const MOV=[
 ];
 MOV.forEach(mv=>{mv.kind='mov';mv.M=mv.m.map(x=>typeof x=='string'?dk(x):x);mv.s=mv.M.flatMap(x=>x.s)});
 // 근육별 움직임: 사전 80 근육 → 대표 움직임
-const MUSMAP={ssp:'j-shabd',isp:'j-sher',tmi:'j-sher',tma:'j-shext',sbs:'j-shir',dA:'j-shflex',dM:'j-shabd',dP:'j-shext',pC:'j-shflex',pS:'j-shadd',pA:'j-shadd',ilp:'j-hipflex',
+const MUSMAP={trU:'j-scelev',trM:'j-scret',trL:'j-scdep',rbM:'j-scret',rbm:'j-scret',sa:'j-scpro',eo:'j-trrot',lum:'j-fgflex',io:'j-fgflex',ssp:'j-shabd',isp:'j-sher',tmi:'j-sher',tma:'j-shext',sbs:'j-shir',dA:'j-shflex',dM:'j-shabd',dP:'j-shext',pC:'j-shflex',pS:'j-shadd',pA:'j-shadd',ilp:'j-hipflex',
  bL:'j-elflex',bS:'j-elflex',br:'j-elflex',cb:'j-shflex',tL:'j-elext',tLa:'j-elext',tM:'j-elext',anc:'j-elext',brd:'j-elflex',prt:'j-pro',pq:'j-pro',sup:'j-sup',
- fcr:'j-wrflex',pl:'j-wrflex',fcu:'j-wrflex',fds:'j-wrflex',fdp:'j-wrflex',fpl:'j-wrflex',ecl:'j-wrext',ecb:'j-wrext',ed:'j-wrext',ecu:'j-wrext',apl:'j-wrrad',epb:'j-wrext',epl:'j-wrext',
+ fcr:'j-wrflex',pl:'j-wrflex',fcu:'j-wrflex',fds:'j-fgflex',fdp:'j-fgflex',fpl:'j-wrflex',ecl:'j-wrext',ecb:'j-wrext',ed:'j-wrext',ecu:'j-wrext',apl:'j-wrrad',epb:'j-wrext',epl:'j-wrext',
  gmx:'j-hipext',gmd:'j-hipabd',gmn:'j-hipabd',pir:'j-hiper',gem:'j-hiper',oi:'j-hiper',qf:'j-hiper',rf:'j-knext',vl:'j-knext',vm:'j-knext',vi:'j-knext',sar:'j-hipflex',pct:'j-hipadd',
  al:'j-hipadd',ab:'j-hipadd',am:'j-hipadd',gr:'j-hipadd',bf:'j-knflex',smt:'j-knflex',smm:'j-knflex',gas:'j-plant',sol:'j-plant',plt:'j-plant',pop:'j-knflex',ta:'j-dorsi',tp:'j-inv',fl:'j-ev',fbv:'j-ev',edl:'j-dorsi',ehl:'j-dorsi'};
 const RICH={dA:'delt',dM:'delt',dP:'delt',pC:'pec',pS:'pec',pA:'pec',bL:'bic',bS:'bic',tL:'tri',tLa:'tri',tM:'tri',trU:'trap',trM:'trap',trL:'trap',gmx:'glu',rf:'quad',vl:'quad',vm:'quad',vi:'quad',gas:'gas'};
 const MUS=D.map(d=>{const k=d.id.slice(2),j=MOV.find(x=>x.id==MUSMAP[k]),o={...d,id:'m-'+k,kind:'mus',dRef:d,rich:RICH[k]};
- if(!j)return o;Object.assign(o,{st:0,f:j.f,r:j.r,tr:j.tr,v:j.v,c:j.c,d:j.d,ln:j.ln,mvRef:j,s:d.f==j.f?d.s:k=='ilp'?['iliacus']:d.s});o.deep=false;return o});
+ if(!j)return o;Object.assign(o,{st:0,f:j.f,r:j.r,tr:j.tr,v:j.pl=='시상면'?'side':d.v&&d.v!='side'?d.v:j.pl=='이마면'?'back':j.v,c:j.c,d:j.d,ln:j.ln,mvRef:j,s:d.f==j.f?d.s:k=='ilp'?['iliacus']:d.s});o.deep=false;return o});
 MUS.forEach(o=>{if(o.st)o.rr=['ua','fa','sb','ch'].includes(o.dRef.r)||o.dRef.f=='upper'?'up':'lo'});
 const MV=[...MOV,...MUS];
 
@@ -448,23 +455,32 @@ const key=new THREE.DirectionalLight(0xfff1e0,1.5);key.position.set(1.2,2.2,2);s
 const rim=new THREE.DirectionalLight(0x9fb6ff,1.1);rim.position.set(-1.5,1.2,-2.2);scene.add(rim);
 const fill=new THREE.DirectionalLight(0xffd2b0,.45);fill.position.set(-2,.4,1.5);scene.add(fill);
 const ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=.25;ctl.maxDistance=3;
-const NJ=8,U={uPiv:{value:Array.from({length:NJ},()=>new THREE.Vector3())},uAx:{value:Array.from({length:NJ},()=>new THREE.Vector3(1,0,0))},uAng:{value:new Array(NJ).fill(0)},uBul:{value:0}};
+const NJ=12,U={uPiv:{value:Array.from({length:NJ},()=>new THREE.Vector3())},uAx:{value:Array.from({length:NJ},()=>new THREE.Vector3(1,0,0))},uAng:{value:new Array(NJ).fill(0)},uBul:{value:0}};
 const ROT=`mat3 rotM(vec3 a,float t){float c=cos(t),s=sin(t),k=1.-c;return mat3(c+a.x*a.x*k,a.y*a.x*k+a.z*s,a.z*a.x*k-a.y*s, a.x*a.y*k-a.z*s,c+a.y*a.y*k,a.z*a.y*k+a.x*s, a.x*a.z*k+a.y*s,a.y*a.z*k-a.x*s,c+a.z*a.z*k);}`;
 const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.02});
 mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
  sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
-attribute vec4 aWa;attribute vec4 aWb;attribute float aB;attribute float aU;attribute float aHi;attribute float aVis;attribute float aK;
-uniform vec3 uPiv[8];uniform vec3 uAx[8];uniform float uAng[8];uniform float uBul;varying float vU;varying float vK;varying float vHi;${ROT}`)
+attribute vec4 aWa;attribute vec4 aWb;attribute vec4 aWc;attribute float aB;attribute float aU;attribute float aHi;attribute float aVis;attribute float aK;
+uniform vec3 uPiv[12];uniform vec3 uAx[12];uniform float uAng[12];uniform float uBul;varying float vU;varying float vK;varying float vHi;${ROT}`)
  .replace('#include <beginnormal_vertex>',`vec3 objectNormal=vec3(normal);
- objectNormal=rotM(uAx[7],uAng[7]*aWb.w)*objectNormal;objectNormal=rotM(uAx[6],uAng[6]*aWb.z)*objectNormal;objectNormal=rotM(uAx[5],uAng[5]*aWb.y)*objectNormal;objectNormal=rotM(uAx[4],uAng[4]*aWb.x)*objectNormal;objectNormal=rotM(uAx[3],uAng[3]*aWa.w)*objectNormal;objectNormal=rotM(uAx[2],uAng[2]*aWa.z)*objectNormal;objectNormal=rotM(uAx[1],uAng[1]*aWa.y)*objectNormal;objectNormal=rotM(uAx[0],uAng[0]*aWa.x)*objectNormal;`)
+ objectNormal=rotM(uAx[11],uAng[11]*aWc.w)*objectNormal;objectNormal=rotM(uAx[10],uAng[10]*aWc.z)*objectNormal;objectNormal=rotM(uAx[9],uAng[9]*aWc.y)*objectNormal;objectNormal=rotM(uAx[8],uAng[8]*aWc.x)*objectNormal;objectNormal=rotM(uAx[7],uAng[7]*aWb.w)*objectNormal;objectNormal=rotM(uAx[6],uAng[6]*aWb.z)*objectNormal;objectNormal=rotM(uAx[5],uAng[5]*aWb.y)*objectNormal;objectNormal=rotM(uAx[4],uAng[4]*aWb.x)*objectNormal;objectNormal=rotM(uAx[3],uAng[3]*aWa.w)*objectNormal;objectNormal=rotM(uAx[2],uAng[2]*aWa.z)*objectNormal;objectNormal=rotM(uAx[1],uAng[1]*aWa.y)*objectNormal;objectNormal=rotM(uAx[0],uAng[0]*aWa.x)*objectNormal;`)
  .replace('#include <begin_vertex>',`vec3 transformed=position+normalize(normal)*aB*aHi*uBul*.009;
- transformed=rotM(uAx[7],uAng[7]*aWb.w)*(transformed-uPiv[7])+uPiv[7];transformed=rotM(uAx[6],uAng[6]*aWb.z)*(transformed-uPiv[6])+uPiv[6];transformed=rotM(uAx[5],uAng[5]*aWb.y)*(transformed-uPiv[5])+uPiv[5];transformed=rotM(uAx[4],uAng[4]*aWb.x)*(transformed-uPiv[4])+uPiv[4];transformed=rotM(uAx[3],uAng[3]*aWa.w)*(transformed-uPiv[3])+uPiv[3];transformed=rotM(uAx[2],uAng[2]*aWa.z)*(transformed-uPiv[2])+uPiv[2];transformed=rotM(uAx[1],uAng[1]*aWa.y)*(transformed-uPiv[1])+uPiv[1];transformed=rotM(uAx[0],uAng[0]*aWa.x)*(transformed-uPiv[0])+uPiv[0];
+ transformed=rotM(uAx[11],uAng[11]*aWc.w)*(transformed-uPiv[11])+uPiv[11];transformed=rotM(uAx[10],uAng[10]*aWc.z)*(transformed-uPiv[10])+uPiv[10];transformed=rotM(uAx[9],uAng[9]*aWc.y)*(transformed-uPiv[9])+uPiv[9];transformed=rotM(uAx[8],uAng[8]*aWc.x)*(transformed-uPiv[8])+uPiv[8];transformed=rotM(uAx[7],uAng[7]*aWb.w)*(transformed-uPiv[7])+uPiv[7];transformed=rotM(uAx[6],uAng[6]*aWb.z)*(transformed-uPiv[6])+uPiv[6];transformed=rotM(uAx[5],uAng[5]*aWb.y)*(transformed-uPiv[5])+uPiv[5];transformed=rotM(uAx[4],uAng[4]*aWb.x)*(transformed-uPiv[4])+uPiv[4];transformed=rotM(uAx[3],uAng[3]*aWa.w)*(transformed-uPiv[3])+uPiv[3];transformed=rotM(uAx[2],uAng[2]*aWa.z)*(transformed-uPiv[2])+uPiv[2];transformed=rotM(uAx[1],uAng[1]*aWa.y)*(transformed-uPiv[1])+uPiv[1];transformed=rotM(uAx[0],uAng[0]*aWa.x)*(transformed-uPiv[0])+uPiv[0];
  transformed*=aVis;vU=aU;vK=aK;vHi=aHi;`);
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vU;varying float vK;varying float vHi;')
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vU;varying float vK;varying float vHi;uniform float uBul;')
  .replace('#include <color_fragment>',`#include <color_fragment>
  if(vK>.5&&vK<1.5){float st=.93+.05*sin(vU*6.2832*23.)+.03*sin(vU*6.2832*67.);diffuseColor.rgb*=st;}`)
  .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
- totalEmissiveRadiance+=diffuseColor.rgb*.3*vHi;`)};
+ totalEmissiveRadiance+=diffuseColor.rgb*(.18+.55*uBul)*vHi;`)};
+function ghostMat(mirror){const u={uHide:{value:0},uMir:{value:mirror?1:0},uMus:{value:1},gPiv:{value:[new THREE.Vector3(),new THREE.Vector3()]},gAx:{value:[new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0)]},gAng:{value:[0,0]}},g=new THREE.MeshStandardMaterial({roughness:.75,metalness:0});
+ g.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aK;attribute float aDup;attribute float aMid;attribute vec4 aWa;uniform float uHide;uniform float uMir;uniform float uMus;uniform vec3 gPiv[2];uniform vec3 gAx[2];uniform float gAng[2];varying float vK;'+ROT)
+   .replace('#include <beginnormal_vertex>','vec3 objectNormal=rotM(gAx[0],gAng[0]*aWa.x)*rotM(gAx[1],gAng[1]*aWa.y)*normal;')
+   .replace('#include <begin_vertex>','vec3 transformed=rotM(gAx[1],gAng[1]*aWa.y)*(position-gPiv[1])+gPiv[1];transformed=rotM(gAx[0],gAng[0]*aWa.x)*(transformed-gPiv[0])+gPiv[0];transformed*=(1.-aDup*uHide)*(1.-aMid*uMir)*(aK>.5&&aK<1.5?uMus:1.);vK=aK;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vK;')
+   .replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=vK<.5?vec3(.5,.47,.42):vK<1.5?vec3(.17,.055,.05):vec3(.36,.34,.31);')};
+ g.userData.u=u;return g}
+const ghost={same:{},mir:{}};
 const FILES={},files=['upper','lower'];let mesh={},cur=null,p=0,t=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,mode='all',last=0,ready=false,prevB=0;
 const KC={b:[.80,.74,.62],t:[.82,.78,.70],m:[.36,.075,.06]};
 async function getFile(f,onp){const r=await fetch('data/'+f+'.b64.txt');const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let n=0;
@@ -477,41 +493,53 @@ async function boot(){
   const q=arr('pos',Uint16Array),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++){const a=i%3;pos[i]=m.lo[a]+q[i]/65535*(m.hi[a]-m.lo[a])}
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(arr('nor',Int16Array),3,true));g.setIndex(new THREE.BufferAttribute(arr('idx',Uint32Array),1));
   g.setAttribute('aB',new THREE.BufferAttribute(arr('ab',Uint8Array),1,true));g.setAttribute('aU',new THREE.BufferAttribute(arr('au',Uint8Array),1,true));
-  const WA=new Uint8Array(m.vc*4),WBb=new Uint8Array(m.vc*4),WC={};FILES[f].ji={};m.joints.forEach((j,i)=>{FILES[f].ji[j.id]=i;const k=j.w||j.id,w=WC[k]=WC[k]||arr('w_'+k,Uint8Array),T=i<4?WA:WBb,o=i%4;for(let v=0;v<m.vc;v++)T[v*4+o]=w[v]});g.setAttribute('aWa',new THREE.BufferAttribute(WA,4,true));g.setAttribute('aWb',new THREE.BufferAttribute(WBb,4,true));
+  const WA=new Uint8Array(m.vc*4),WBb=new Uint8Array(m.vc*4),WCc=new Uint8Array(m.vc*4),WC={};FILES[f].ji={};m.joints.forEach((j,i)=>{FILES[f].ji[j.id]=i;const k=j.w||j.id,w=WC[k]=WC[k]||arr('w_'+k,Uint8Array),T=i<4?WA:i<8?WBb:WCc,o=i%4;for(let v=0;v<m.vc;v++)T[v*4+o]=w[v]});g.setAttribute('aWa',new THREE.BufferAttribute(WA,4,true));g.setAttribute('aWb',new THREE.BufferAttribute(WBb,4,true));g.setAttribute('aWc',new THREE.BufferAttribute(WCc,4,true));
   const K=new Float32Array(m.vc);m.parts.forEach(pt=>K.fill(pt.k=='b'?0:pt.k=='m'?1:2,pt.v0,pt.v0+pt.vc));g.setAttribute('aK',new THREE.BufferAttribute(K,1));
   ['aHi','aVis'].forEach(k=>g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(m.vc),1)));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(m.vc*3),3));
   const me=new THREE.Mesh(g,mat);me.frustumCulled=false;me.visible=false;scene.add(me);mesh[f]=me}
+ // 몸 전체 맥락: 반대쪽(거울)과 나머지 부위를 어둡게 함께 보여 줘 잘린 느낌을 없앰
+ const names={};files.forEach(f=>FILES[f].meta.parts.forEach(pt=>names[pt.n]=(names[pt.n]||0)+1));
+ for(const f of files){const g=mesh[f].geometry,P=g.attributes.position.array,m=FILES[f].meta,Dp=new Float32Array(m.vc),Md=new Float32Array(m.vc);
+  m.parts.forEach(pt=>{let lo=1e9,hi=-1e9;for(let i=pt.v0;i<pt.v0+pt.vc;i++){const x=P[3*i];if(x<lo)lo=x;if(x>hi)hi=x}
+   if(names[pt.n]>1)Dp.fill(1,pt.v0,pt.v0+pt.vc);if(Math.abs((lo+hi)/2)<.012||hi>.004)Md.fill(1,pt.v0,pt.v0+pt.vc)});
+  g.setAttribute('aDup',new THREE.BufferAttribute(Dp,1));g.setAttribute('aMid',new THREE.BufferAttribute(Md,1));
+  const a=new THREE.Mesh(g,ghostMat(false)),b=new THREE.Mesh(g,ghostMat(true));b.scale.x=-1;
+  [a,b].forEach(x=>{x.frustumCulled=false;x.visible=false;scene.add(x)});ghost.same[f]=a;ghost.mir[f]=b}
  $('load').remove();ready=true;await thumbs();select(location.hash.slice(1));
 }
 function partsBy(f,subs){return FILES[f].meta.parts.filter(pt=>pt.k=='m'&&subs.some(s=>pt.n.toLowerCase().includes(s)))}
 function hiParts(mv){return mv.s?partsBy(mv.f,mv.s):FILES[mv.f].meta.parts.filter(pt=>mv.g.some(gk=>FILES[mv.f].meta.groups[gk].some(s=>pt.n.toLowerCase().includes(s))))}
 function setup(mv){
- for(const f of files)mesh[f].visible=f==mv.f;
+ for(const f of files){mesh[f].visible=f==mv.f;const a=ghost.same[f],b=ghost.mir[f];if(!a)continue;
+  a.visible=f!=mv.f;b.visible=true;a.material.userData.u.uHide.value=1;b.material.userData.u.uHide.value=f!=mv.f?1:0;
+  a.material.userData.u.uMus.value=b.material.userData.u.uMus.value=mode=='all'?1:0}
  const m=FILES[mv.f].meta,g=mesh[mv.f].geometry,hi=new Set(hiParts(mv)),hb=new Set(mv.sB?partsBy(mv.f,mv.sB):[]),H=g.attributes.aHi.array,Vs=g.attributes.aVis.array,C=g.attributes.color.array;
  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
- m.parts.forEach(pt=>{const b=hb.has(pt),h=hi.has(pt)||b,c=b?[.1,.32,.95]:h?[.85,.06,.05]:KC[pt.k].map(x=>x*(pt.k=='m'?.85+rnd()*.3:1)),vis=mode=='all'||h||pt.k=='b'?1:0;
+ m.parts.forEach(pt=>{const b=hb.has(pt),h=hi.has(pt)||b,c=b?[.1,.32,.95]:h?[.9,.07,.04]:KC[pt.k].map(x=>x*(pt.k=='m'?(.85+rnd()*.3)*(hi.size?.78:1):1)),vis=mode=='all'||h||pt.k=='b'?1:0;
   H.fill(h?1:0,pt.v0,pt.v0+pt.vc);Vs.fill(vis,pt.v0,pt.v0+pt.vc);for(let i=pt.v0;i<pt.v0+pt.vc;i++){C[3*i]=c[0];C[3*i+1]=c[1];C[3*i+2]=c[2]}});
  ['aHi','aVis','color'].forEach(k=>g.attributes[k].needsUpdate=true);
  m.joints.forEach((j,i)=>{U.uPiv.value[i].fromArray(j.pivot);U.uAx.value[i].fromArray(j.axis).normalize()});
 }
-function pose(mv,pp){U.uAng.value=new Array(NJ).fill(0);const ji=FILES[mv.f].ji;(mv.tr||[]).forEach(([j,a,b])=>{const i=typeof j=='number'?j:ji[j];if(i!=null)U.uAng.value[i]=(a+(b-a)*pp)*Math.PI/180})}
-function fit(mv){const f=mv.f,g=mesh[f].geometry,P=g.attributes.position.array,A=g.attributes.aWa.array,B=g.attributes.aWb.array,H=g.attributes.aHi.array,ji=FILES[f].ji,n=P.length/3;
+function pose(mv,pp){U.uAng.value=new Array(NJ).fill(0);const ji=FILES[mv.f].ji;(mv.tr||[]).forEach(([j,a,b])=>{const i=typeof j=='number'?j:ji[j];if(i!=null)U.uAng.value[i]=(a+(b-a)*pp)*Math.PI/180});
+ const gm=ghost.mir.upper;if(gm){const u=gm.material.userData.u,on=mv.f=='upper';u.gAng.value=on?[U.uAng.value[0],U.uAng.value[1]]:[0,0];
+  if(on)[0,1].forEach(i=>{const pv=U.uPiv.value[i],ax=U.uAx.value[i];u.gPiv.value[i].set(-pv.x,pv.y,pv.z);u.gAx.value[i].set(ax.x,-ax.y,-ax.z)})}}
+function fit(mv){const f=mv.f,g=mesh[f].geometry,P=g.attributes.position.array,A=g.attributes.aWa.array,B=g.attributes.aWb.array,C3=g.attributes.aWc.array,H=g.attributes.aHi.array,ji=FILES[f].ji,n=P.length/3;
  const act=[...new Set(mv.tr.filter(t=>t[1]!=t[2]).map(t=>ji[t[0]]))],bb=new THREE.Box3(),v=new THREE.Vector3(),q=new THREE.Quaternion();
  const angs=[0,.5,1].map(pp=>{const a=new Array(NJ).fill(0);mv.tr.forEach(([j,x,y])=>a[ji[j]]=(x+(y-x)*pp)*Math.PI/180);return a});
- const w=(i,k)=>(k<4?A[i*4+k]:B[i*4+k-4])/255;
- for(let i=0;i<n;i+=5){let use=H[i]>.5;for(const k of act)if(w(i,k)>.5)use=true;if(!use)continue;
+ const w=(i,k)=>(k<4?A[i*4+k]:k<8?B[i*4+k-4]:C3[i*4+k-8])/255;
+ for(let i=0;i<n;i+=5){let use=!mv.fo&&H[i]>.5;for(const k of act)if(w(i,k)>.5)use=true;if(!use)continue;
   for(const a of angs){v.fromArray(P,i*3);for(let k=NJ-1;k>=0;k--){if(!a[k])continue;const wk=w(i,k);if(!wk)continue;const pv=U.uPiv.value[k];v.sub(pv).applyQuaternion(q.setFromAxisAngle(U.uAx.value[k],a[k]*wk)).add(pv)}bb.expandByPoint(v)}}
  return bb.isEmpty()?null:bb}
 function view(mv,v){const dirs={front:[0,.15,1],side:[-1,.15,.05],back:[0,.18,-1]},dir=new THREE.Vector3(...dirs[v]).normalize();let c=new THREE.Vector3(...mv.c),dist=mv.d*1.7;
- const bb=mv.tr&&!mv.st&&fit(mv);if(bb){const sz=bb.getSize(new THREE.Vector3());bb.getCenter(c);const t=Math.tan(cam.fov*Math.PI/360),wd=Math.max(.1,v=='side'?sz.z:sz.x),ht=Math.max(.1,sz.y);dist=Math.max(ht/2/t,wd/2/(t*cam.aspect))*1.18+(v=='side'?sz.x:sz.z)/2}
+ const bb=mv.tr&&!mv.st&&fit(mv);if(bb){const sz=bb.getSize(new THREE.Vector3());bb.getCenter(c);const t=Math.tan(cam.fov*Math.PI/360),wd=Math.max(.2,v=='side'?sz.z:sz.x),ht=Math.max(.2,sz.y);dist=Math.max(ht/2/t,wd/2/(t*cam.aspect))*1.18+(v=='side'?sz.x:sz.z)/2}
  ctl.target.copy(c);cam.position.copy(c).add(dir.multiplyScalar(dist));ctl.update();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))}
 function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(stage);
 let TQ=[],TB=false;
 function qThumbs(list){list.forEach(mv=>{if(!mv.img&&!TQ.includes(mv))TQ.push(mv)});if(!TB)runT()}
 async function runT(){TB=true;while(TQ.length){const mv=TQ.shift();if(mv.img)continue;const W=360,H=270;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
- const keep=[ctl.target.clone(),cam.position.clone()];setup(mv);pose(mv,mv.st?0:.65);U.uBul.value=mv.st?.2:.65;view(mv,mv.v);renderer.render(scene,cam);mv.img=renderer.domElement.toDataURL('image/jpeg',.8);
- size();if(cur){setup(cur)}ctl.target.copy(keep[0]);cam.position.copy(keep[1]);ctl.update();
+ const keep=[ctl.target.clone(),cam.position.clone()],pv=(document.querySelector('[data-v][aria-pressed=true]')||{}).dataset;setup(mv);pose(mv,mv.st?0:.65);U.uBul.value=mv.st?.2:.65;view(mv,mv.v);renderer.render(scene,cam);mv.img=renderer.domElement.toDataURL('image/jpeg',.8);
+ size();if(cur){setup(cur)}ctl.target.copy(keep[0]);cam.position.copy(keep[1]);ctl.update();if(pv)document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==pv.v));
  const im=document.querySelector(`#grid [data-id="${mv.id}"] .th`);if(im&&!im.querySelector('img'))im.insertAdjacentHTML('afterbegin',`<img src="${mv.img}" alt="">`);await new Promise(r=>setTimeout(r,16))}TB=false}
 async function thumbs(){grid()}
 let kindSel='mov';
@@ -528,12 +556,12 @@ function setMode(v){mode=v;document.querySelectorAll('[data-m]').forEach(x=>x.se
 const nm=a=>a.map(x=>x.id?`<a href="#m-${x.id.slice(2)}">${x.n}</a>`:x.n).join(', ');
 function select(id){if(!ready)return;const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
  if(id&&id.startsWith('d-'))id='m-'+id.slice(2);
- cur=CK.find(x=>x.id==id)||MV.find(m=>m.id==id)||MV[0];ctl.autoRotate=false;if(cur.kind&&cur.kind!=kindSel){kindSel=cur.kind;syncK()}
+ cur=CK.find(x=>x.id==id)||MV.find(m=>m.id==id)||MV.find(m=>m.id=='j-elflex');ctl.autoRotate=false;if(cur.kind&&cur.kind!=kindSel){kindSel=cur.kind;syncK()}
  if(cur.st){if(cur.deep||cur.R)setMode('tg');setup(cur);view(cur,cur.v);ctl.autoRotate=play;ctl.autoRotateSpeed=.9;$('ang').textContent='–';$('len').textContent='–';
   if(cur.R){$('ttl').textContent=cur.t;$('tsub').textContent='체형 체크 · 빨강 짧아지기 쉬움 / 파랑 약해지기 쉬움';$('tag').textContent='체형 체크';
    $('info').innerHTML=`<h3>${cur.t}</h3><p class="sub">체형 체크 · 설명용 참고</p><dl><dt><i style="background:var(--red)"></i>짧아지기 쉬운</dt><dd>${nm(cur.R)}</dd><dt><i style="background:#3b6bff"></i>약해지기 쉬운</dt><dd>${nm(cur.B)}</dd><dt>추천</dt><dd>${cur.tip}</dd></dl><p class="sub" style="margin-top:12px">진단이 아닌 교육용 참고입니다. 통증이 있으면 전문가 진료를 권합니다.</p>`}
   else{$('ttl').textContent=cur.n;$('tsub').textContent=cur.k+' · '+cur.la;$('tag').textContent='위치 보기';const extra=richHTML(cur);const sib=D.filter(x=>x.r==cur.r&&x!=cur.dRef);
-   $('info').innerHTML=`<h3>${cur.n}</h3><p class="sub">${cur.k} / ${cur.la}</p><dl><dt>부위</dt><dd>${DREG[cur.r][0]}</dd><dt><i style="background:var(--red)"></i>작용</dt><dd>${cur.fn}</dd></dl><p class="sub" style="margin:10px 0 0">어깨뼈·몸통·목·손가락 움직임은 아직 모델에 없어 위치만 보여 줍니다.</p>${extra}<p class="sub" style="margin:14px 0 6px">같은 부위 근육</p><div class="chips">${sib.map(x=>`<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#m-${x.id.slice(2)}">${x.n}</a>`).join('')}</div>`}
+   $('info').innerHTML=`<h3>${cur.n}</h3><p class="sub">${cur.k} / ${cur.la}</p><dl><dt>부위</dt><dd>${DREG[cur.r][0]}</dd><dt><i style="background:var(--red)"></i>작용</dt><dd>${cur.fn}</dd></dl><p class="sub" style="margin:10px 0 0">엄지·목 움직임은 아직 모델에 없어 위치만 보여 줍니다.</p>${extra}<p class="sub" style="margin:14px 0 6px">같은 부위 근육</p><div class="chips">${sib.map(x=>`<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#m-${x.id.slice(2)}">${x.n}</a>`).join('')}</div>`}
   grid();dict();return}
  if(mode=='tg'&&!cur._keep)setMode('all');setup(cur);view(cur,cur.v);prevB=0;
  if(cur.kind=='mov'){$('ttl').textContent=cur.t;$('tsub').textContent=cur.ln+' · '+cur.sb;
@@ -544,7 +572,7 @@ function select(id){if(!ready)return;const li=a=>'<ul>'+a.map(x=>`<li>${x}</li>`
 function dict(){const q=$('q').value.trim().toLowerCase(),L=D.filter(x=>!q||(x.n+x.k+x.la+x.fn).toLowerCase().includes(q));$('dn').textContent=q?L.length+' / 80':'80';
  $('dict').innerHTML=Object.keys(DREG).map(r=>{const a=L.filter(x=>x.r==r);return a.length?`<div class="rg"><h3>${DREG[r][0]} <small>${a.length}</small></h3><div class="chips">${a.map(x=>`<button class="chip" data-d="${x.id}" aria-current="${cur&&cur.dRef==x}">${x.n}<small>${x.k}</small></button>`).join('')}</div></div>`:''}).join('')||'<p class="empty">검색 결과가 없습니다.</p>'}
 function loop(ts){const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;
- if(ready&&cur&&cur.st){U.uAng.value=new Array(NJ).fill(0);U.uBul.value=.25;ctl.update();renderer.render(scene,cam)}
+ if(ready&&cur&&cur.st){U.uAng.value=new Array(NJ).fill(0);if(ghost.mir.upper)ghost.mir.upper.material.userData.u.gAng.value=[0,0];U.uBul.value=.25;ctl.update();renderer.render(scene,cam)}
  else if(ready&&cur){if(play){t+=dt*speed;p=(1-Math.cos(t*2*Math.PI/3.6))/2;$('pos').value=Math.round(p*1000)}
   pose(cur,p);const main=cur.tr.filter(t=>t[1]!=t[2]).pop()||cur.tr[cur.tr.length-1],ang=main[1]+(main[2]-main[1])*p,flex=Math.abs(ang-main[1])/Math.abs(main[2]-main[1]||1);U.uBul.value=flex;
   $('ang').textContent=Math.round(Math.abs(ang))+'°';$('len').textContent=Math.round(100-flex*22)+'%';
