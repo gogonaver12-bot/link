@@ -1,5 +1,6 @@
 [
   "https://api.adoptium.net/feed.rss",
+  "https://api.openai.com/v1/blogs/rss.xml",
   "https://api.slpp.io/rss",
   "https://api.straitstimes.com/rss",
   "https://aws.amazon.com/blogs/aws/feed/",
@@ -53,6 +54,7 @@
   "https://sorae.info/rss/index.rdf",
   "https://steg.kr/rss",
   "https://stibee.com/feed",
+  "https://stripe.com/blog/feed.rss",
   "https://techcrunch.com/feed/",
   "https://twitter.com/",
   "https://www.beegom.com/feed/",
@@ -92,5 +94,6 @@
   "https://www.theverge.com/rss/index.xml",
   "https://www.venturesquare.net/feed",
   "https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf",
+  "https://www.zdnet.co.kr/rss/news.xml",
   "https://zdnet.co.kr/rss"
 ]
