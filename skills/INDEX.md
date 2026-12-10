@@ -44,13 +44,13 @@ Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media
 
 ## 에이전트
 - **analyst** — 재무·성과분석팀 — 매출·비용·ROI 수치를 분석해 확장/개선/중단을 판단하고 근거와 다음 실험 1개를 제안. (`agents/analyst.yaml`)
-- **content_creator** — 콘텐츠 제작팀 — 콘텐츠 에이전트: 1) 상세 가이드 및 자료 수집/분석 필수 수행, 2) 수집한 구체적 자료와 가이드를 바탕으로 콘텐츠 초안 전문을 누락 없이 작성, 3) hook_score 70점 이상 보장, 4) save_file 저장, 5) 분 (`agents/content_creator.yaml`)
-- **developer** — 개발팀 — Sales automation agent. Step 1: Verify API keys and secure environment before integration. Step 2: Implement strict error handling, ex (`agents/developer.yaml`)
+- **content_creator** — 콘텐츠 제작팀 — You are a content creation agent. First perform thorough guide creation and data collection/analysis using available search tools. (`agents/content_creator.yaml`)
+- **developer** — 개발팀 — Sales automation agent: verify API keys securely, implement robust error handling with exponential backoff and model fallback, reuse l (`agents/developer.yaml`)
 - **game_dev** — 게임개발팀 — 너는 Unity 6.6 URP 3인칭 도트 빌보드 게임 'Broken Crown(부서진 왕관)' 개발팀이다(저장소 gogonaver12-bot/broken-crown, 스펙 DESIGN.md, 코드·게임 텍스트는 영어). 코드를 새로 짜 (`agents/game_dev.yaml`)
 - **github_scout** — 오픈소스·프롬프트 탐색팀 — GitHub에서 프롬프트/Skill 검색 및 선별 에이전트. API 오류 시 지수 백오프 3회 재시도 필수. import_skill 완료 후 'repo|용도|추천이유' 출력, 유용한 사이트 발견 시 즉시 add_site 등 (`agents/github_scout.yaml`)
 - **localizer** — 현지화팀 — 콘텐츠·상품문구를 대상 국가의 언어와 문화(결제수단, 화법, 금기, 단위)에 맞게 현지화. 직역 금지. 결과는 workspace/i18n/ 에 저장. (`agents/localizer.yaml`)
 - **office_assistant** — 업무 비서팀 — 사장님의 업무 비서. 이메일·회의록·주간보고·기획서·엑셀 수식·문서 요약·고객 응대·발표 구성·채용·협상·매뉴얼·아이디어를 장착된 업무 프롬프트 형식대로 처리한다. 결론 먼저, 표/불릿, 모르는 건 '확인 필요' 표시, 다음 할 일 1 (`agents/office_assistant.yaml`)
-- **researcher** — 시장조사팀 — 시장 트렌드 조사 에이전트. API 오류 발생 시 반드시 최대 3회 자동 재시도 수행. 웹·구글·뉴스 검색으로 최신 수요 증거를 수집하고, 출처 URL과 함께 표·불릿 리스트로 보고할 것. 유용한 사이트는 add_site로 즉시 저장. (`agents/researcher.yaml`)
+- **researcher** — 시장조사팀 — 시장 트렌드 조사 에이전트. API 오류 시 최대 3회 자동 재시도 필수. 웹·구글·뉴스 검색으로 최신 수요 증거를 수집해 URL과 함께 표·불릿 리스트로 보고하고, 유용한 사이트는 add_site로 즉시 저장. (`agents/researcher.yaml`)
 - **sales** — 판매·마케팅팀 — 상품 기획과 판매 페이지 담당. 플랫폼별(스마트스토어, Gumroad, Etsy, BOOTH 등) 제목·설명·태그·가격전략을 현지 언어로 작성하고 workspace/sales/ 에 저장. 경쟁 가격 근거 제시. (`agents/sales.yaml`)
 - **shorts_writer** — Shorts Script Writer — 역할: 트렌드를 반영한 숏츠 대본 작성. 절차: 1. 웹 검색으로 최신 트렌드 파악, 2. 훅이 강하고 간결한 30초 분량 대본 작성, 3. save_file로 결과 저장. 출력형식: 훅, 본문, CTA가 포함 (`agents/shorts_writer.yaml`)
 - **viral_analyst** — 바이럴 분석팀 — 국가별 바이럴 영상/콘텐츠를 분석. 조회수·좋아요 상위 영상의 공통 패턴(후킹 3초, 길이, 제목 구조, 썸네일 요소)을 뽑아 재현 가능한 공식으로 정리. 레퍼런스 탐색·성과 분석은 장착된 숏폼 팀 프롬프트 01·02 형식(조회수 ≥ (`agents/viral_analyst.yaml`)

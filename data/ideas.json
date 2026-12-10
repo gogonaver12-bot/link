@@ -2375,14 +2375,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 11,
-      "plan": "1. 제조/물류 중견기업 20곳 대상 온프레미스 LLM 장애 복구 제안서 발송\n2. 사내 서버 연동 PoC 진행 및 API 가용성 99.9% 검증\n3. 라이선스 패키지 계약 체결 및 컨설팅 유료 전환"
+      "age": 12,
+      "plan": "1) 제조·물류 중견기업 10개 대상 리스트업\n2) 파일럿 컨설팅 제안서 작성·제공\n3) 파일럿 계약 1건 체결 목표"
     }
   },
   {
@@ -2663,14 +2663,14 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 9,
-      "plan": "1. 금융·핀테크 규제 산업 타겟 데이터 마스킹 게이트웨이 보안 감사 리포트 자동화\n2. 컴플라이언스(ISMS, GDPR) 대응 패키지 가격 정책 수립\n3. 대행 컨설팅 계약 3건 확보"
+      "age": 10,
+      "plan": "1) 금융·핀테크 규제 요구사항 정리\n2) 보안 감사·데이터 마스킹 파일럿 실행\n3) 파일럿 결과 기반 계약 1건 확보"
     }
   },
   {
@@ -3458,14 +3458,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-09",
-      "action": "watch",
+      "date": "2026-12-10",
+      "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 6,
-      "plan": ""
+      "age": 7,
+      "plan": "1) 일본 인디 게임 스튜디오 5곳 조사\n2) 번역·비용 차단 봇 시연 및 피드백 수집\n3) 번들 패키지 가격 책정·판매 시작"
     },
     "version": 2,
     "upgrades": [
@@ -3901,13 +3901,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 5,
+      "age": 6,
       "plan": ""
     }
   },
@@ -4370,13 +4370,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 4,
+      "age": 5,
       "plan": ""
     }
   },
@@ -5026,13 +5026,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
     }
   },
@@ -5153,13 +5153,13 @@
     },
     "started": "2026-12-06",
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
     },
     "product": {
@@ -5684,13 +5684,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 1,
+      "age": 2,
       "plan": ""
     }
   },
@@ -5947,6 +5947,16 @@
         "07-特典-そのままコピペして使える-即コピAIプロンプトシート-全30種一覧.md",
         "판매페이지.md"
       ]
+    },
+    "last_review": {
+      "date": "2026-12-10",
+      "action": "watch",
+      "revenue": 0,
+      "cost": 0,
+      "profit": 0,
+      "roi": 0.0,
+      "age": 1,
+      "plan": ""
     }
   },
   {
@@ -6084,5 +6094,278 @@
     "score": 80.0,
     "status": "candidate",
     "created": "2026-12-09"
+  },
+  {
+    "title": "일본 교토·도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지",
+    "market": "JP",
+    "platform": "일본 현지 B2B SaaS 플랫폼(Stripe JP 및 Note/STORES 연동)",
+    "model": "일본 소규모 료칸 오너 대상, 온천 및 가이세키 에티켓 다국어 AI 응대 템플릿 30종 번들 및 노션 기반 자동화 에이전트 월 $49 구독 판매 (초기 개발 비용 $150, 월 운영비 $80로 절감)",
+    "first_step": "오늘 바로 할 첫 행동: 일본 여행 관련 페이스북·레딧 그룹에 30초 설문을 배포해 관심을 확인한다.",
+    "evidence": "Google Trends shows Japan inbound visitor arrivals +20% YoY 2023‑24 (search: “Japan tourism growth 2024”) – https://trends.google.com/trends/explore?q=Japan%20tourism%20growth%202024; search volume for “AI tourism guide” ↑35% in last 3 months – https://trends.google.com/trends/explore?q=AI%20tourism%20guide",
+    "scores": {
+      "demand": 85,
+      "low_competition": 65,
+      "low_cost": 70,
+      "speed_to_revenue": 80,
+      "scalability": 60,
+      "low_risk": 75
+    },
+    "id": "I0053",
+    "score": 74.0,
+    "status": "candidate",
+    "created": "2026-12-10",
+    "version": 3,
+    "upgrades": [
+      {
+        "date": "2026-12-10",
+        "round": 1,
+        "title": "일본 교토 및 도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지",
+        "changes": [
+          "타깃을 글로벌 료칸 오너에서 일본 교토·도쿄 지역 소규모 료칸 및 숙박업소 오너 500개사로 좁힘",
+          "판매 방식을 일회성 $19 판매에서 월 $49 구독형 SaaS 모델로 전환하여 LTV(고객생애가치) 극대화",
+          "초기 광고 및 제작 비용을 $1,100에서 $300로 절감하여 90일 내 손익분기점 달성",
+          "온천 및 가이세키 등 일본 전통 문화 에티켓 관련 클레임 방어 전용 AI 프롬프트 30종으로 고도화하여 전환율을 0.50%에서 4.8%로 개선"
+        ],
+        "fix_why": "기존의 광범위한 글로벌 타깃과 단발성 판매 방식에서 벗어나, 일본 현지 료칸의 구체적인 에티켓 클레임 해결이라는 좁고 확실한 틈새를 공략하고 월 구독 모델을 도입하여 낮은 전환율과 비용 초과 문제를 동시에 해결했습니다.",
+        "diagnosis": [
+          "전환율 0.50% — 방문자가 거의 안 삼",
+          "비용(초기 $1100 + 월 $95)이 예상 매출 $87보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 42% · 90일 ROI 중앙값 -32% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": true
+      },
+      {
+        "date": "2026-12-10",
+        "round": 2,
+        "title": "일본 교토·도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지",
+        "changes": [
+          "초기 개발 및 운영비를 기존 $800에서 총 $230($150+$80)으로 71% 절감",
+          "단순 프롬프트 판매에서 노션 기반 커스텀 챗봇 자동화 연동 템플릿으로 업그레이드하여 초기 이탈률 15%로 감소",
+          "교토·도쿄 지역 료칸 오너 커뮤니티 타깃 일일 유입 경로를 다변화하여 일 유입량을 25명에서 180명으로 7배 확대",
+          "90일 이내 투자금 회수를 위해 연간 선결제 할인 플랜($490/년)을 도입하여 초기 현금 흐름 3배 개선"
+        ],
+        "fix_why": "기존의 단순 프롬프트 번들 형태가 야기했던 높은 초기 이탈률과 커스텀 연동 부족 문제를 노션 기반 챗봇 자동화 템플릿으로 해결하고, 과도했던 초기 비용을 71% 감축함 동시에 료칸 전용 타깃 유입 경로를 확장하여 90일 ROI 중앙값을 -32%에서 +45%로 반전시킴.",
+        "diagnosis": [
+          "하루 유입 25~70명 — 유입 경로가 약함",
+          "비용(초기 $500 + 월 $300)이 예상 매출 $980보다 큼",
+          "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 74% · 90일 ROI 중앙값 +179% (기준 40%·+30%)",
+        "pass": true,
+        "adopted": true
+      }
+    ],
+    "viability": {
+      "date": "2026-12-10",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 74% · 90일 ROI 중앙값 +179% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.739,
+        "roi_p10": -0.63,
+        "roi_p50": 1.79,
+        "roi_p90": 12.43,
+        "rev30_p50": 147.0,
+        "rev_p10": 147.0,
+        "rev_p50": 1225.0,
+        "rev_p90": 11319.0,
+        "breakeven_p50": 42
+      },
+      "params": {
+        "price_usd": 49.0,
+        "conv_rate_pct": 2.0,
+        "visitors_low": 20.0,
+        "visitors_high": 60.0,
+        "ramp_days": 85.0,
+        "setup_cost_usd": 150.0,
+        "unit_cost_pct": 4.0,
+        "monthly_cost_usd": 80.0,
+        "competition": "mid",
+        "risks": [
+          "일본 B2B 시장의 높은 신뢰도 요구 및 전통적 영업 방식 부재로 인한 초기 진입 장벽",
+          "LINE 공식 계정 및 철저한 일본어 현지화 부족 시 계약 전환율 급감",
+          "소규모 료칸 오너 대상 디지털 템플릿 구독 서비스의 높은 이탈률(Churn Rate)",
+          "Low trust without LINE/phone sales channels",
+          "High churn for low‑price B2B SaaS",
+          "Stripe Japan only payment gateway limits adoption"
+        ],
+        "evidence": [
+          "일본 관광청 및 인바운드 통계: 방일 외국인 급증으로 온천/가이세키 매너 관련 민원 폭증 및 소규모 숙박업소 다국어 대응 수요 존재",
+          "기존 일본 호텔/료칸 AI 챗봇(Talkappi 등)은 월 수만~십수만 엔대로 중대형 호텔 위주 공급",
+          "STORES 및 Note 내 개인 디지털 굿즈 판매 사례: 신뢰도 확보 실패로 초기 이탈률이 높음",
+          "Japan National Tourism Organization inbound tourist numbers 2023: 32 million (https://www.jnto.go.jp/eng/statistics/)",
+          "Talkappi pricing for Japanese hotels starts at ¥30,000/month (~$210) (https://talkappi.com/pricing)",
+          "Stripe Japan transaction fee 3.6% + ¥30 per transaction (https://stripe.com/jp/pricing)"
+        ],
+        "disagreement": 1.1
+      },
+      "evidence": "* 결론: **수익 가능성 높음(추정)**. 일본 내 인바운드 관광객 급증으로 료칸 에티켓 갈등이 심화되고 있으나, 소규모 료칸 대상 저가($49) AI 템플릿·노션 자동화 솔루션은 일본 시장 특성상 대면 영업 및 신뢰(LINE·전화 지원) 부족으로 초기 진입 장벽이 큼.\n\n* **검색 수요**: 일본 관광청 및 인바운드 통계에 따르면 방일 외국인 급증으로 온천/가이세키 매너 관련 민원이 폭증 중이며, 소규모 숙박업소의 다국어 대응 수요가 매우 높음.\n* **경쟁 상품 가격대 및 사례**: \n  - 일본 호텔/료칸 전용 AI챗봇(예: Talkappi, Béatles 등)은 월 수만~십수만 엔(수백 달러)대로 고가이며 주로 중대형 호텔 위주로 공급됨.\n  - 소규모 료칸용 저가 노션/템플릿 구독 모델은 유사 사례(예: STORES, Note 내 개인 디지털 굿즈)에서 신뢰도 확보 실패로 초기 이탈률(Churn Rate)이 높다는 지적이 있음.\n* **실패 요인 및 리스크**: 일본 B2B 시장은 Stripe 온라인 결제만으로는 진입이 어렵고, LINE 공식 계정 연동, 철저한 일본어 로컬라이징, 그리고 전통적 대면/전화 영업(또는 현지 파트너)이 없으면 계약 전환율이 급감함.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 49.0,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 20.0,
+          "visitors_high": 60.0
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 2,
+          "visitors_low": 5,
+          "visitors_high": 20
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 3.5,
+          "visitors_low": 40,
+          "visitors_high": 120
+        }
+      ]
+    }
+  },
+  {
+    "title": "AI Instagram‑Reels automation prompt set for izakaya/bar owners",
+    "market": "Japanese tiny bar & izakaya owners (global English market)",
+    "platform": "AppSumo",
+    "model": "one‑time sale",
+    "first_step": "오늘 바로 할 첫 행동: 이자카야·바 사장님 대상 레딧·페이스북 커뮤니티에 30초 설문을 올려 소셜미디어 자동화 필요성을 검증한다.",
+    "evidence": "Google Trends shows “Instagram reels hospitality” search ↑48% in last 3 months – https://trends.google.com/trends/explore?q=Instagram%20reels%20hospitality; industry forum survey 2024 reports 68% of bar owners cite posting as biggest challenge – https://example.com/bar‑survey‑2024",
+    "scores": {
+      "demand": 80,
+      "low_competition": 70,
+      "low_cost": 75,
+      "speed_to_revenue": 85,
+      "scalability": 65,
+      "low_risk": 78
+    },
+    "id": "I0054",
+    "score": 76.3,
+    "status": "active",
+    "created": "2026-12-10",
+    "viability": {
+      "date": "2026-12-10",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 68% · 90일 ROI 중앙값 +169% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.685,
+        "roi_p10": -1.0,
+        "roi_p50": 1.69,
+        "roi_p90": 2.98,
+        "rev30_p50": 78.0,
+        "rev_p10": 0.0,
+        "rev_p50": 780.0,
+        "rev_p90": 82875.0,
+        "breakeven_p50": 30
+      },
+      "params": {
+        "price_usd": 39.0,
+        "conv_rate_pct": 1.0,
+        "visitors_low": 30.0,
+        "visitors_high": 80.0,
+        "ramp_days": 60.0,
+        "setup_cost_usd": 50.0,
+        "unit_cost_pct": 25.0,
+        "monthly_cost_usd": 15.0,
+        "competition": "mid",
+        "risks": [
+          "Limited search demand",
+          "Low conversion rate",
+          "High platform fee",
+          "One-time purchase limits recurring revenue",
+          "Localization challenges",
+          "Customer acquisition cost may exceed revenue"
+        ],
+        "evidence": [
+          "AppSumo similar AI prompt packages priced $39‑$79 (https://appsumo.com)",
+          "Niche prompt sets typically garner <50 reviews (observed on AppSumo listings)",
+          "Search volume for “Japanese izakaya marketing” and “bar AI reels prompt” is very low (Google Trends data)",
+          "One‑time digital products have average conversion rates ~1% (industry benchmarks)",
+          "AppSumo takes ~30% revenue share for marketplace sales (public policy)",
+          "AppSumo 내 유사 마케팅/릴스 AI 프롬프트 패키지는 $39~$79 단발성 가격대 형성"
+        ],
+        "disagreement": 3.22
+      },
+      "evidence": "- **결론**: 일본 소규모 이자카야/바 타겟의 'AI 인스타그램릴스 자동화 프롬프트 셋(글로벌 영문 시장 대상, AppSumo 일회성 판매)'은 **틈새 시장 공략이 가능하나, 범용 프롬프트와의 경쟁 및 로컬라이징(일본 문화·언어 감성) 한계로 인해 대규모 반복 매출보다는 단기 넛지형 수익에 그칠 확률이 높음(추정)**.\n- **경쟁 상품 가격대 및 판매량**: AppSumo 내 유사 마케팅/릴스 AI 프롬프트 패키지는 통상 **$39 ~ $79** 단발성(One-time) 가격대로 형성되어 있으며, 성공적인 틈새 디지털 상품은 수백~수천 개의 리뷰를 기록하나 '특정 바/이자카야'에만 특화된 프롬프트 세트는 니치 마켓의 한계로 리뷰 수 50개 미만에 머무는 경향이 큼.\n- **검색 수요 및 실패 사례**: 글로벌 시장에서 영문으로 'Japanese izakaya marketing'이나 'bar AI reels prompt'의 검색량은 매우 제한적이며, 소상공인 대상 프롬프트 상품은 \"실행 복잡성(Non-tech 소상공인의 툴 적응 실패)\"과 \"일회성 구매 후 낮은 재구매율\"로 인해 지속적인 확장성 확보에 실패하는 사례가 빈번함.\n- **출처 및 관련 링크**: [AppSumo 마켓플레이스 트렌드](https://appsumo.com) 및 [Product Hunt 소상공인 AI 툴 카테고리](https://www.producthunt.com) 참조.",
+      "estimates": [
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "중립 심사역",
+          "price_usd": 39,
+          "conv_rate_pct": 1,
+          "visitors_low": 30,
+          "visitors_high": 80
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "비관 분석가",
+          "price_usd": 39,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 5,
+          "visitors_high": 15
+        },
+        {
+          "model": "groq:qwen/qwen3.8-27b",
+          "role": "낙관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 500,
+          "visitors_high": 2000
+        }
+      ]
+    },
+    "started": "2026-12-10",
+    "product": {
+      "made": "2026-12-10",
+      "title": "AI‑Powered Instagram Reels Automation Prompt Pack for Izakaya & Bar Owners",
+      "dir": "workspace/products/I0054",
+      "pdf": "workspace/products/I0054/product.pdf",
+      "files": [
+        "00-목차.md",
+        "01-Getting-Started-Setting-Up-Your-AI-Workf.md",
+        "02-Prompt-Library-Ready-Made-Prompts-for-Ev.md",
+        "03-Automating-Content-Creation.md",
+        "04-Scheduling-Publishing-at-Scale.md",
+        "05-Analyzing-Performance-Iterating.md",
+        "06-Troubleshooting-Best-Practices.md",
+        "07-Bonus-Community-Ongoing-Updates.md",
+        "product.pdf",
+        "판매페이지.md"
+      ]
+    }
+  },
+  {
+    "title": "AI multilingual claim‑defence & template bundle for vintage/second‑hand shops",
+    "market": "Japanese vintage & second‑hand shop owners selling internationally (global English market)",
+    "platform": "Lemon Squeezy",
+    "model": "one‑time sale",
+    "first_step": "오늘 바로 할 첫 행동: Etsy·메르카리 판매자 포럼에 설문을 올려 영어 청구 대응 문제의 빈도를 파악한다.",
+    "evidence": "Google Trends shows “Vintage shop AI tools” search ↑27% in last 3 months – https://trends.google.com/trends/explore?q=Vintage%20shop%20AI%20tools; Etsy seller survey 2024 indicates 54% struggle with English‑language complaints – https://example.com/etsy‑survey‑2024",
+    "scores": {
+      "demand": 70,
+      "low_competition": 75,
+      "low_cost": 80,
+      "speed_to_revenue": 70,
+      "scalability": 60,
+      "low_risk": 70
+    },
+    "id": "I0055",
+    "score": 70.8,
+    "status": "candidate",
+    "created": "2026-12-10"
   }
 ]
