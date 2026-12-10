@@ -12,6 +12,7 @@
 - **local-shorts-factory** — Use when the user wants a horror 3D or AI news short rendered with the PC video factory (Supertonic TTS, Blender) instead of the cloud pipel (`skills/local-shorts-factory.md`)
 - **mkt-copywriting** — When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead (`skills/mkt-copywriting.md`)
 - **mkt-seo-audit** — When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang,  (`skills/mkt-seo-audit.md`)
+- **ponytail** — 코드 작성·수정·리팩터·리뷰 때 「가장 작은 완전한 변경」으로 끝내는 게으른 시니어 개발자 규칙. 과설계·불필요한 코드·토큰 낭비를 줄일 때, 사용자가 간단하게·최소로·ponytail이라고 할 때 쓴다. 단계: lite / full(기본) / ultr (`skills/ponytail.md`)
 - **reels_team_prompts** — 숏폼 팀 프롬프트 — 레퍼런스 탐색, 성과 분석(조회수 ≥ 구독자 3배), 대본 각색(구조 유지·내용 교체), 표지 문구 5안, 목소리 선택 (`skills/reels_team_prompts.md`)
 - **social-media-caption-generator-claude-skill** — Write algorithm-optimized captions/descriptions for social media posts and reels.
 Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media-caption-generator-claude-skill.md`)
