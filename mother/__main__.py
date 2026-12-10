@@ -188,6 +188,9 @@ def main(argv=None):
     st.add_argument("--visual", default="", help="화풍: anime(3D 애니) — 기본은 실사 드라마")
     od = sp.add_parser("order", help="크몽·숨고 주문 처리: order <blog|review|detail|translate|ppt> \"고객 요청\"")
     od.add_argument("service"); od.add_argument("request")
+    fm = sp.add_parser("film", help='시네마틱 다큐 영상: film "주제" [--aspect 9:16] [--sec 60] [--look studio|charcoal|blueprint|night|paper]')
+    fm.add_argument("topic"); fm.add_argument("--aspect", default="16:9"); fm.add_argument("--sec", type=int, default=60)
+    fm.add_argument("--look", default="studio")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
     sp.add_parser("bisa", help='AI 비서: bisa "오더"(PPT 강의·조사자료·이미지 자동) / list / add / plugin / feedback / upgrade / sessions / absorb'
                   ).add_argument("words", nargs="*")
@@ -360,6 +363,9 @@ def main(argv=None):
     elif x.cmd == "shorts":
         from . import publish
         p(publish.skip(x.skip) if x.skip else publish.shorts(private=x.private, topic=x.topic))
+    elif x.cmd == "film":
+        from . import film
+        p(film.run(x.topic, x.aspect, x.sec, x.look))
     elif x.cmd == "motion":
         from . import motion
         p(motion.learn(x.genre, x.links, x.kind))
