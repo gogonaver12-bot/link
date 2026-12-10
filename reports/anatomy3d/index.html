@@ -134,7 +134,7 @@ dd ul{margin:0;padding-left:18px}
 .pgs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px}
 .pgs button{min-height:38px;padding:2px 14px;border:0;border-radius:9px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pgs button[aria-pressed=true]{background:var(--or);color:#000}
-body:not([data-pg=ana]) [data-p=ana],body:not([data-pg=tool]) [data-p=tool],body:not([data-pg=atlas]) [data-p=atlas]{display:none!important}
+body:not([data-pg=ana]) [data-p=ana],body:not([data-pg=tool]) [data-p=tool],body:not([data-pg=atlas]) [data-p=atlas],body:not([data-pg=book]):not([data-pg=ex]) [data-p=book]{display:none!important}
 .atl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start;padding-bottom:28px}
 .atl .stage{aspect-ratio:auto;height:min(76vh,760px)}
 .ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
@@ -194,7 +194,7 @@ body.present .info{font-size:19px;max-height:calc(100vh - 24px);overflow:auto}
 body.present .info h3{font-size:38px}
 @media print{body>*:not(#checkS){display:none!important}#checkS .two>:first-child,#checkS .sec>p,#checkS h2,.fi button{display:none!important}#checkS .two{display:block}.sheet{border-radius:0}body{background:#fff}}
 @media(max-width:900px){.main,.two,body.present .main{grid-template-columns:minmax(0,1fr)}body.present .stage{height:62vh}}
-@media(max-width:600px){.pgs{width:100%}.pgs button{flex:1;padding:2px 6px;font-size:14px}.pgs .ico{display:none}.top .wrap{gap:8px}.hero.sm{padding:14px 0 8px}.hero.sm p{display:none}.stage{aspect-ratio:4/5}.read{gap:12px}.hero h1{font-size:48px}}
+@media(max-width:600px){.pgs{width:100%;overflow-x:auto;scrollbar-width:none}.pgs button{flex:0 0 auto;padding:2px 10px;font-size:14px}.pgs .ico{display:none}.top .wrap{gap:8px}.hero.sm{padding:14px 0 8px}.hero.sm p{display:none}.stage{aspect-ratio:4/5}.read{gap:12px}.hero h1{font-size:48px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 /* 근육 교육집 */
 .bkw{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:22px 0 40px;align-items:start}
@@ -212,6 +212,12 @@ body.present .info h3{font-size:38px}
 .att dt{margin:0}.att dd{margin:0;color:#1d1b18}
 .bdg{display:inline-block;padding:3px 9px;border-radius:6px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
 .bdg.o{background:#3a4fd6}.bdg.i{background:#4f9a3a}.bdg.n{background:#8a6d3b}.bdg.f{background:#c2412f}
+.bdg.s{background:#d9831f}.bdg.t{background:#1f8f8f}.bdg.g{background:#6b655c}
+.mli a,.mli span{display:inline-block;margin:0 6px 4px 0;padding:1px 8px;border-radius:99px;background:#ece6db;color:#1d1b18;text-decoration:none;font-size:14.5px}
+.mli a:hover{background:#ddd3c3}.mli span{color:#8a8378;background:none;border:1px dashed #cfc6b7}
+.pbox ol{margin:6px 0 10px;padding-left:20px;font-size:14.5px;line-height:1.6}.pbox .bio{font-size:14px;line-height:1.55;color:#3b3731;margin:4px 0}
+.mk{margin:0 0 10px;font-size:14.5px;line-height:1.5}.mk s{text-decoration:none;color:#b3362a;display:block}.mk s:before{content:'✕ '}.mk b{color:#2f7a2f;font-weight:600;display:block}.mk b:before{content:'○ '}
+.cue{background:#1d1b18;color:#f4f1ea;border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:8px}.enote{font-size:13px;color:#7a7368;margin:8px 0 0}
 .bstage{position:relative;aspect-ratio:4/3.4;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#e3dfd7,#c9c3b8)}
 .bstage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .lbl{position:absolute;left:0;top:0;pointer-events:none;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;transition:opacity .2s}
@@ -232,14 +238,14 @@ body.present .info h3{font-size:38px}
 .pnav button,.pnav a{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px;background:#1d1b18;color:#fff;font-size:15px;font-weight:600}
 .pnav .lt{background:#e7e2d8;color:#1d1b18}
 @media (max-width:900px){.bkw{grid-template-columns:1fr}.blist{position:static;flex-direction:row;overflow:auto;max-height:none}.blist button{flex:none}.pgrid,.prow{grid-template-columns:1fr}}
-@media print{body[data-pg=book] header,body[data-pg=book] .subnav,body[data-pg=book] .blist,body[data-pg=book] .bctl,body[data-pg=book] .pnav,body[data-pg=book] .note,body[data-pg=book] .hero{display:none!important}
- body[data-pg=book]{background:#fff}.paper{box-shadow:none}.bkw{display:block}}
+@media print{:is(body[data-pg=book],body[data-pg=ex]) :is(header,.subnav,.blist,.bctl,.pnav,.note,.hero){display:none!important}
+ body:is([data-pg=book],[data-pg=ex]){background:#fff}.paper{box-shadow:none}.bkw{display:block}}
 </style>
 </head>
 <body data-pg="ana">
 <header class="top band"><div class="wrap">
  <a class="logo" href="#" data-home><b>LINK</b> 해부학</a>
- <nav class="pgs" aria-label="메뉴"><button data-pg="ana" aria-pressed="true"><span class="ico">▶</span>움직임 해부학</button><button data-pg="atlas" aria-pressed="false"><span class="ico">◎</span>전신 아틀라스</button><button data-pg="book" aria-pressed="false"><span class="ico">▤</span>근육 교육집</button><button data-pg="tool" aria-pressed="false"><span class="ico">✎</span>트레이너 도구</button></nav>
+ <nav class="pgs" aria-label="메뉴"><button data-pg="ana" aria-pressed="true"><span class="ico">▶</span>움직임 해부학</button><button data-pg="atlas" aria-pressed="false"><span class="ico">◎</span>전신 아틀라스</button><button data-pg="ex" aria-pressed="false"><span class="ico">◆</span>운동 카드</button><button data-pg="book" aria-pressed="false"><span class="ico">▤</span>근육 교육집</button><button data-pg="tool" aria-pressed="false"><span class="ico">✎</span>트레이너 도구</button></nav>
  <label class="search" data-p="ana"><input id="q" type="search" placeholder="근육·동작 검색 (예: 무릎, 이두)" aria-label="근육이나 동작 검색"></label>
 </div>
 <div class="subnav"><div class="wrap">
@@ -271,11 +277,11 @@ body.present .info h3{font-size:38px}
   <div class="ptop"><span id="bchn"></span><span id="bno"></span></div>
   <div class="pgrid">
    <div><h2 id="bn"></h2><p class="pk" id="bk"></p><p class="pd" id="bd"></p>
-    <dl class="att"><dt><span class="bdg o">이는곳</span></dt><dd id="bo"></dd><dt><span class="bdg i">닿는곳</span></dt><dd id="bi"></dd><dt><span class="bdg f">작용</span></dt><dd id="bf"></dd><dt><span class="bdg n">신경</span></dt><dd id="bne"></dd></dl></div>
+    <dl class="att" id="batt"><dt><span class="bdg o">이는곳</span></dt><dd id="bo"></dd><dt><span class="bdg i">닿는곳</span></dt><dd id="bi"></dd><dt><span class="bdg f">작용</span></dt><dd id="bf"></dd><dt><span class="bdg n">신경</span></dt><dd id="bne"></dd></dl></div>
    <figure style="margin:0"><div class="bstage" id="bstage"><div class="lbl o" id="lo"><b>이는곳</b><i></i><s></s></div><div class="lbl i" id="li"><b>닿는곳</b><i></i><s></s></div>
     <div class="bctl"><button id="bplay" aria-label="멈춤">❚❚</button><input type="range" id="bpos" min="0" max="1000" value="0" aria-label="움직임 위치"><span id="btag"></span></div></div></figure>
   </div>
-  <div class="prow">
+  <div class="prow" id="bprow">
    <div class="pbox"><h4>근육 모양</h4><div id="bsh"></div><p id="bshd"></p></div>
    <div class="pbox"><h4>보여 주는 움직임</h4><p id="bmv"></p><p id="bex" style="color:#5b564e"></p></div>
    <div class="pbox"><h4 id="bv3h">앞면 · 빗면 · 옆면</h4><div class="v3i" id="bv3"></div></div>
@@ -561,7 +567,7 @@ async function boot(){
   g.setAttribute('aDup',new THREE.BufferAttribute(Dp,1));g.setAttribute('aMid',new THREE.BufferAttribute(Md,1));
   const a=new THREE.Mesh(g,ghostMat(false)),b=new THREE.Mesh(g,ghostMat(true));b.scale.x=-1;
   [a,b].forEach(x=>{x.frustumCulled=false;x.visible=false;scene.add(x)});ghost.same[f]=a;ghost.mir[f]=b}
- $('load').remove();ready=true;await thumbs();select(location.hash.slice(1));if(location.hash.startsWith('#b-')||document.body.dataset.pg=='book')page('book');
+ $('load').remove();ready=true;await thumbs();select(location.hash.slice(1));if(location.hash.startsWith('#e-')||document.body.dataset.pg=='ex')page('ex');else if(location.hash.startsWith('#b-')||document.body.dataset.pg=='book')page('book');
 }
 function partsBy(f,subs){return FILES[f].meta.parts.filter(pt=>pt.k=='m'&&subs.some(s=>pt.n.toLowerCase().includes(s)))}
 function hiParts(mv){return mv.s?partsBy(mv.f,mv.s):FILES[mv.f].meta.parts.filter(pt=>mv.g.some(gk=>FILES[mv.f].meta.groups[gk].some(s=>pt.n.toLowerCase().includes(s))))}
@@ -569,11 +575,11 @@ function setup(mv){
  for(const f of files){mesh[f].visible=f==mv.f;const a=ghost.same[f],b=ghost.mir[f];if(!a)continue;
   a.visible=f!=mv.f;b.visible=true;a.material.userData.u.uHide.value=1;b.material.userData.u.uHide.value=f!=mv.f?1:0;
   a.material.userData.u.uMus.value=b.material.userData.u.uMus.value=mode=='all'?1:0}
- const m=FILES[mv.f].meta,g=mesh[mv.f].geometry,hi=new Set(hiParts(mv)),hb=new Set(mv.sB?partsBy(mv.f,mv.sB):[]),H=g.attributes.aHi.array,Vs=g.attributes.aVis.array,C=g.attributes.color.array;
+ const m=FILES[mv.f].meta,g=mesh[mv.f].geometry,hi=new Set(hiParts(mv)),hb=new Set(mv.sB?partsBy(mv.f,mv.sB):[]),hS=new Set(mv.sS?partsBy(mv.f,mv.sS):[]),hT=new Set(mv.sT?partsBy(mv.f,mv.sT):[]),H=g.attributes.aHi.array,Vs=g.attributes.aVis.array,C=g.attributes.color.array;
  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
- m.parts.forEach(pt=>{const b=hb.has(pt),h=hi.has(pt)||b,c=b?[.1,.32,.95]:h?[.9,.07,.04]:KC[pt.k].map(x=>x*(pt.k=='m'?(.85+rnd()*.3)*(hi.size?.78:1):1)),vis=mode=='all'||h||pt.k=='b'?1:0;
+ m.parts.forEach(pt=>{const b=hb.has(pt),h=hi.has(pt)||b,c=b?[.1,.32,.95]:hS.has(pt)?[.95,.55,.1]:hT.has(pt)?[.1,.62,.62]:h?[.9,.07,.04]:KC[pt.k].map(x=>x*(pt.k=='m'?(.85+rnd()*.3)*(hi.size?.78:1):1)),vis=mode=='all'||h||pt.k=='b'?1:0;
   H.fill(h?1:0,pt.v0,pt.v0+pt.vc);Vs.fill(vis,pt.v0,pt.v0+pt.vc);for(let i=pt.v0;i<pt.v0+pt.vc;i++){C[3*i]=c[0];C[3*i+1]=c[1];C[3*i+2]=c[2]}});
- if(bookOn&&mv===cur)cardColor(mv,hi,C);
+ if(bookOn&&mv===cur&&mv.kind!='ex')cardColor(mv,hi,C);
  ['aHi','aVis','color'].forEach(k=>g.attributes[k].needsUpdate=true);
  m.joints.forEach((j,i)=>{U.uPiv.value[i].fromArray(j.pivot);U.uAx.value[i].fromArray(j.axis).normalize()});
 }
@@ -634,7 +640,7 @@ function loop(ts){const dt=last?Math.min((ts-last)/1000,.05):0;last=ts;
   pose(cur,p);const main=cur.tr.filter(t=>t[1]!=t[2]).pop()||cur.tr[cur.tr.length-1],ang=main[1]+(main[2]-main[1])*p,flex=Math.abs(ang-main[1])/Math.abs(main[2]-main[1]||1);U.uBul.value=flex;
   $('ang').textContent=Math.round(Math.abs(ang))+'°';$('len').textContent=Math.round(100-flex*22)+'%';
   if(Math.abs(flex-prevB)>.002){$('tag').textContent=cur.kind=='mov'?(flex>prevB?'주동근 수축 ▶':'◀ 되돌아가기'):(flex>prevB?'짧아지며 수축':'늘어나며 이완')}prevB=flex;
-  if(bookOn){$('bpos').value=Math.round(p*1000);$('btag').textContent=cur.mvRef?(Math.round(Math.abs(ang))+'° · '+(flex>.5?'수축':'이완')):''}
+  if(bookOn){$('bpos').value=Math.round(p*1000);if(cur.kind=='ex'){if(Math.abs(p-bP)>1e-4)$('btag').textContent=p>bP?cur.ph[0]:cur.ph[1];bP=p}else $('btag').textContent=cur.mvRef?(Math.round(Math.abs(ang))+'° · '+(flex>.5?'수축':'이완')):''}
   ctl.update();renderer.render(scene,cam)}
  if(bookOn&&ready)bookLabels();
  requestAnimationFrame(loop)}
@@ -782,23 +788,44 @@ async function bookViews(mv){const g=mesh[mv.f].geometry,P=g.attributes.position
 function bookList(){const r=BORD[bIdx].r;
  $('bch').innerHTML=Object.keys(DREG).map(k=>`<button data-r="${k}" aria-pressed="${k==r}">${DREG[k][0]}</button>`).join('');
  $('blist').innerHTML=BORD.map((d,i)=>d.r==r?`<button data-i="${i}" aria-current="${i==bIdx}">${d.n}<small>${d.k} · ${d.la}</small></button>`:'').join('')}
-function bookSel(i){if(!ready)return;bIdx=(i+BORD.length)%BORD.length;const d=BORD[bIdx],k=d.id.slice(2),b=BOOK[k],mv=MV.find(x=>x.id=='m-'+k);
+
+let bkM='mus',eIdx=0,bP=0;const ATT0=$('batt').innerHTML,ROW0=$('bprow').innerHTML;
+const EXC={push:'상체 밀기',pull:'상체 당기기',arm:'팔',leg:'하체·엉덩이',core:'몸통'};
+const EX=[{"k":"bench","p":"push","t":"벤치 프레스","en":"Barbell bench press","f":"upper","tr":[["sh_flex",25,-85],["el",-120,-5],["sc_pro",-8,6]],"v":"side","c":[-0.2,1.2,0.08],"d":1.1,"ph":["밀어 올리기 · 단축성","내리기 · 신장성"],"P":["pS","pC"],"S":["dA","tL","tLa","tM"],"T":["sa","sbs","isp"],"d0":"가슴·앞어깨·위팔 뒤를 함께 쓰는 대표 상체 밀기 운동이에요.","s0":"벤치에 누워 어깨뼈를 모으고, 바를 가슴 위에서 팔을 편 채 듦","ed":"바를 가슴 아래쪽까지 내려 팔꿈치가 몸통과 약 45° 벌어진 자세","steps":["어깨뼈를 모아 내리고 발로 바닥을 밀어 버팀","숨을 마시며 바를 가슴 아래쪽으로 천천히 내림","가슴에 닿기 직전 잠깐 멈춤","숨을 내쉬며 처음 자리로 밀어 올림"],"jt":"어깨 수평모음 · 팔꿈치 폄 · 어깨뼈 고정","cc":"밀어 올릴 때 — 큰가슴근·세갈래근이 짧아지며 힘을 냄","ec":"내릴 때 — 같은 근육이 늘어나며 무게를 버팀(2~3초)","mk":[["팔꿈치를 90°로 활짝 벌림 → 어깨 앞쪽 부담","팔꿈치를 몸통과 약 45°로 모으기"],["엉덩이가 벤치에서 뜸","발로 바닥을 밀되 엉덩이는 벤치에 붙이기"]],"q":"가슴을 가장 무겁게 훈련할 수 있는 기본 밀기 운동.","note":"3D는 누운 자세를 세워서 팔 움직임만 보여 줘요."},{"k":"ohp","p":"push","t":"오버헤드 프레스","en":"Overhead press","f":"upper","tr":[["sh_abd",-75,-170],["el",-115,-5]],"v":"front","c":[-0.22,1.35,0],"d":1.2,"ph":["밀어 올리기 · 단축성","내리기 · 신장성"],"P":["dA","dM"],"S":["tL","tLa","tM","trU","sa"],"T":["ssp","isp","eo"],"d0":"선 채로 무게를 머리 위로 밀어 올리는 어깨 중심 운동이에요.","s0":"바(덤벨)를 어깨 높이에 두고 팔꿈치는 손목 바로 아래","ed":"팔을 머리 위로 다 펴서 귀 옆에 둔 자세","steps":["배와 엉덩이에 힘을 줘 몸통을 단단히","바가 얼굴 앞을 지나가게 수직으로 밀어 올림","머리 위에서 팔을 다 폄","천천히 어깨 높이로 내림"],"jt":"어깨 벌림·굽힘 · 팔꿈치 폄 · 어깨뼈 위쪽돌림","cc":"밀어 올릴 때 — 어깨세모근·세갈래근 단축","ec":"내릴 때 — 같은 근육이 늘어나며 제동","mk":[["허리를 뒤로 과하게 젖힘","갈비뼈를 내리고 엉덩이에 힘 주기"],["바가 앞으로 멀리 돎","바를 얼굴 가까이 수직으로"]],"q":"어깨 전체와 몸통 버팀 힘을 함께 기르는 운동."},{"k":"lat","p":"push","t":"사이드 레터럴 레이즈","en":"Lateral raise","f":"upper","tr":[["sh_abd",-5,-85],["el",-15,-15]],"v":"front","c":[-0.24,1.28,0],"d":1.05,"ph":["올리기 · 단축성","내리기 · 신장성"],"P":["dM"],"S":["ssp","dA","trU"],"T":["trM","sa"],"d0":"어깨 옆쪽(중간 어깨세모근)을 따로 키우는 고립 운동이에요.","s0":"덤벨을 몸 옆에 들고 팔꿈치를 살짝 굽힘","ed":"팔이 어깨 높이(약 80~90°)까지 옆으로 올라온 자세","steps":["가슴을 펴고 어깨를 내림","팔꿈치가 손보다 먼저 올라가게 옆으로 들기","어깨 높이에서 1초 멈춤","천천히 내리기"],"jt":"어깨 벌림(이마면)","cc":"올릴 때 — 중간 어깨세모근 단축","ec":"내릴 때 — 늘어나며 버팀","mk":[["반동으로 휘두름","무게를 낮추고 2초 올리고 3초 내리기"],["어깨를 귀 쪽으로 으쓱","어깨를 내린 채 시작해 등세모근 개입 줄이기"]],"q":"어깨 폭을 넓히는 데 가장 직접적인 운동."},{"k":"row","p":"pull","t":"원암 덤벨 로우","en":"One-arm dumbbell row","f":"upper","tr":[["tr_flex",45,45],["sh_flex",-45,20],["el",-5,-100],["sc_pro",8,-14]],"v":"side","c":[-0.2,1.1,0.1],"d":1.2,"ph":["당기기 · 단축성","내리기 · 신장성"],"P":["~넓은등근","trM","rbM","tma"],"S":["dP","bL","bS","br","brd"],"T":["trL","eo","~척추세움근"],"d0":"등을 펴고 숙인 채 덤벨을 허리 쪽으로 당기는 등 운동이에요.","s0":"한 손·한 무릎을 벤치에 대고 등을 평평하게, 팔은 아래로 쭉","ed":"팔꿈치가 몸통 뒤로 지나가고 덤벨이 허리 옆에 온 자세","steps":["등을 평평하게 하고 배에 힘","어깨뼈를 먼저 뒤로 모음","팔꿈치를 허리 쪽으로 당겨 올림","팔을 펴며 천천히 내리기"],"jt":"어깨 폄 · 팔꿈치 굽힘 · 어깨뼈 모음","cc":"당길 때 — 넓은등근·마름근·큰원근 단축","ec":"내릴 때 — 등이 늘어나며 버팀","mk":[["몸통을 비틀어 당김","골반과 어깨를 바닥과 평행하게 고정"],["손(팔)으로만 당김","팔꿈치를 엉덩이 쪽으로 보낸다고 생각"]],"q":"한쪽씩 해서 좌우 차이를 잡기 좋은 등 운동.","note":"넓은등근·척추세움근은 3D 모델에 없어 글로만 표시해요."},{"k":"pulldown","p":"pull","t":"랫 풀다운","en":"Lat pulldown","f":"upper","tr":[["sh_abd",-165,-35],["sh_rot",85,85],["el",-10,-140]],"v":"back","c":[-0.2,1.35,-0.02],"d":1.3,"ph":["당기기 · 단축성","올려 보내기 · 신장성"],"P":["~넓은등근","tma","trL"],"S":["rbM","dP","bL","bS","br"],"T":["eo","~척추세움근"],"d0":"위에서 바를 끌어내려 등 넓이를 만드는 운동이에요.","s0":"바를 어깨보다 넓게 잡고 팔을 위로 쭉 편 자세","ed":"바가 윗가슴 높이, 팔꿈치는 옆구리 아래","steps":["허벅지를 패드에 고정하고 가슴을 듦","어깨를 먼저 아래로 내림","팔꿈치를 옆구리로 끌어내리듯 당김","팔이 다 펴질 때까지 천천히 올려 보냄"],"jt":"어깨 모음 · 팔꿈치 굽힘 · 어깨뼈 내림","cc":"당길 때 — 넓은등근·큰원근·아래 등세모근 단축","ec":"올려 보낼 때 — 늘어나며 버팀","mk":[["몸을 뒤로 크게 젖혀 반동","상체는 10~20°만 기울이고 고정"],["바를 목 뒤로 당김","항상 얼굴 앞, 윗가슴 쪽으로"]],"q":"턱걸이가 어려워도 등 넓이를 키울 수 있는 운동.","note":"넓은등근은 3D 모델에 없어 글로만 표시해요."},{"k":"shrug","p":"pull","t":"슈러그","en":"Shrug","f":"upper","tr":[["sh_abd",0,14],["sc_elev",0,-14]],"v":"back","c":[-0.1,1.35,-0.05],"d":0.8,"ph":["올리기 · 단축성","내리기 · 신장성"],"P":["trU"],"S":["~어깨올림근","rbM"],"T":["fds","fdp"],"d0":"어깨를 귀 쪽으로 으쓱해 위 등세모근을 키우는 운동이에요.","s0":"덤벨을 몸 옆에 들고 팔은 편 채","ed":"어깨가 귀 쪽으로 최대한 올라간 자세","steps":["팔은 펴고 힘을 빼기","어깨를 귀 쪽으로 곧게 올림","위에서 1초 멈춤","천천히 내리기"],"jt":"어깨뼈 올림","cc":"올릴 때 — 위 등세모근·어깨올림근 단축","ec":"내릴 때 — 늘어나며 버팀","mk":[["어깨를 앞뒤로 돌림","위아래 직선으로만"],["팔꿈치를 굽혀 당김","팔은 끈처럼 늘어뜨리기"]],"q":"목과 어깨 윗선을 두껍게 만드는 간단한 운동.","note":"안정근은 무게를 쥐는 손가락 굽힘근이에요."},{"k":"curl","p":"arm","t":"덤벨 컬","en":"Dumbbell curl","f":"upper","tr":[["el",-5,-140]],"v":"side","c":[-0.2,1.12,0.04],"d":0.75,"ph":["올리기 · 단축성","내리기 · 신장성"],"P":["bL","bS","br"],"S":["brd"],"T":["dA","fcr","fcu"],"d0":"팔꿈치를 굽혀 위팔 앞쪽(이두)을 키우는 대표 팔 운동이에요.","s0":"손바닥이 앞을 보게 덤벨을 들고 팔을 편 채","ed":"덤벨이 어깨 앞까지 올라온 자세","steps":["팔꿈치를 옆구리에 붙임","손바닥을 위로 한 채 덤벨을 들어 올림","위에서 1초 조임","천천히 팔을 끝까지 폄"],"jt":"팔꿈치 굽힘 · 아래팔 뒤침 유지","cc":"올릴 때 — 위팔두갈래근·위팔근 단축","ec":"내릴 때 — 늘어나며 버팀","mk":[["몸을 흔들어 반동","벽에 등을 대고 해 보기"],["팔꿈치가 앞으로 나옴","팔꿈치를 옆구리에 고정"]],"q":"팔 앞쪽 근육을 가장 쉽게 키우는 운동."},{"k":"pushdown","p":"arm","t":"케이블 푸시다운","en":"Cable pushdown","f":"upper","tr":[["sh_flex",10,10],["el",-110,-5]],"v":"side","c":[-0.2,1.12,0],"d":0.8,"ph":["누르기 · 단축성","올리기 · 신장성"],"P":["tL","tLa","tM"],"S":["anc"],"T":["trL","eo"],"d0":"케이블을 아래로 눌러 위팔 뒤(삼두)를 키우는 운동이에요.","s0":"손잡이를 잡고 팔꿈치를 90~110° 굽혀 옆구리에 붙인 자세","ed":"팔꿈치를 끝까지 편 자세","steps":["팔꿈치를 옆구리에 고정","손을 아래로 눌러 팔을 끝까지 폄","아래에서 1초 조임","팔꿈치 위치를 지키며 천천히 올림"],"jt":"팔꿈치 폄","cc":"누를 때 — 위팔세갈래근 단축","ec":"올릴 때 — 늘어나며 버팀","mk":[["팔꿈치가 앞뒤로 움직임","팔꿈치는 경첩처럼 고정"],["상체를 숙여 체중으로 누름","몸통은 거의 세운 채"]],"q":"팔 뒤쪽을 탄탄하게 만드는 안전한 고립 운동."},{"k":"squat","p":"leg","t":"바벨 백 스쿼트","en":"Barbell back squat","f":"lower","tr":[["hip_flex",0,-95],["kn",0,110],["an",0,-25]],"v":"side","c":[-0.08,0.55,0.05],"d":1.35,"ph":["앉기 · 신장성","일어서기 · 단축성"],"P":["gmx","vl","vm","vi","rf"],"S":["am","bf","smt","smm","sol"],"T":["gmd","gmn","~척추세움근","~배곧은근"],"d0":"바를 등에 메고 앉았다 일어서는 하체 기본 운동이에요.","s0":"바를 등 위쪽에 메고 발은 어깨너비, 발끝은 살짝 바깥","ed":"허벅지가 바닥과 평행할 만큼 앉은 자세","steps":["숨을 크게 마시고 배에 힘","엉덩이를 뒤로 빼며 무릎을 발끝 방향으로 굽힘","허벅지가 평행이 될 때까지 앉기","발바닥 전체로 밀며 일어서기"],"jt":"엉덩관절 굽힘 · 무릎 굽힘 · 발목 발등굽힘","cc":"일어설 때 — 큰볼기근·넙다리네갈래근 단축","ec":"앉을 때 — 같은 근육이 늘어나며 제동","mk":[["무릎이 안쪽으로 모임","무릎을 발끝 방향으로 밀어내기"],["허리가 둥글게 말림","가슴을 들고, 앉는 깊이를 줄이기"]],"q":"하체와 몸통 힘을 한 번에 기르는 기본 운동.","note":"3D는 골반을 고정해 관절 각도만 보여 줘요(실제로는 몸이 내려가요)."},{"k":"rdl","p":"leg","t":"루마니안 데드리프트","en":"Romanian deadlift","f":"lower","tr":[["hip_flex",0,-80],["kn",15,15]],"v":"side","c":[-0.08,0.6,0.05],"d":1.4,"ph":["내리기 · 신장성","올라오기 · 단축성"],"P":["gmx","bf","smt","smm"],"S":["am"],"T":["gmd","~척추세움근","~배곧은근"],"d0":"무릎을 살짝 굽힌 채 엉덩이를 접어 허벅지 뒤를 늘리는 운동이에요.","s0":"바를 허벅지 앞에 들고 선 자세, 무릎은 살짝 굽힘","ed":"바가 정강이 중간까지 내려가고 상체를 숙인 자세","steps":["무릎은 살짝만 굽히고 그대로 고정","엉덩이를 뒤로 빼며 상체를 숙임","허벅지 뒤가 당길 때까지 바를 다리에 붙여 내림","엉덩이를 앞으로 밀며 일어서기"],"jt":"엉덩관절 굽힘·폄 · 무릎 거의 고정","cc":"올라올 때 — 큰볼기근·햄스트링 단축","ec":"내릴 때 — 햄스트링이 늘어나며 버팀","mk":[["허리를 굽혀 내려감","등은 평평하게, 엉덩이를 뒤로"],["스쿼트처럼 무릎을 많이 굽힘","무릎 각도는 처음 그대로"]],"q":"엉덩이와 햄스트링을 늘리면서 강하게 만드는 운동.","note":"3D는 골반 고정 기준이라 다리가 앞으로 올라오는 모습으로 보여요."},{"k":"thrust","p":"leg","t":"힙 쓰러스트","en":"Hip thrust","f":"lower","tr":[["hip_flex",-75,0],["kn",90,90]],"v":"side","c":[-0.08,0.6,0.08],"d":1.3,"ph":["들어 올리기 · 단축성","내리기 · 신장성"],"P":["gmx"],"S":["bf","smt","smm","am"],"T":["gmd","gmn","vl","vm"],"d0":"등을 벤치에 기대고 엉덩이를 들어 올리는 둔근 집중 운동이에요.","s0":"등 윗부분을 벤치에 대고 바를 골반 위에, 엉덩이는 바닥 가까이","ed":"몸통과 허벅지가 일직선, 무릎 90°","steps":["발을 엉덩이 너비로, 무릎 90°가 되게 놓기","턱을 당기고 갈비뼈를 내림","발뒤꿈치로 밀어 엉덩이를 들어 올림","위에서 엉덩이를 조인 뒤 천천히 내림"],"jt":"엉덩관절 폄 · 무릎 고정(90°)","cc":"올릴 때 — 큰볼기근 단축","ec":"내릴 때 — 늘어나며 버팀","mk":[["허리를 젖혀 높이 듦","골반을 말아 넣고 엉덩이로 마무리"],["발이 너무 멀어 햄스트링만 씀","위에서 정강이가 수직이 되게 발 위치 조정"]],"q":"엉덩이 근육을 가장 강하게 수축시키는 운동."},{"k":"legext","p":"leg","t":"레그 익스텐션","en":"Leg extension","f":"lower","tr":[["hip_flex",-85,-85],["kn",95,0]],"v":"side","c":[-0.08,0.55,0.08],"d":1.35,"ph":["펴기 · 단축성","내리기 · 신장성"],"P":["rf","vl","vm","vi"],"S":[],"T":[],"d0":"앉아서 무릎을 펴 허벅지 앞(넙다리네갈래근)을 고립하는 기구 운동이에요.","s0":"기구에 앉아 무릎 약 90°, 패드는 발목 위","ed":"무릎을 끝까지 편 자세","steps":["무릎을 기구 회전축에 맞춤","손잡이를 잡고 엉덩이를 고정","무릎을 끝까지 펴고 1초 조임","천천히 내리기"],"jt":"무릎 폄","cc":"펼 때 — 넙다리네갈래근 단축","ec":"내릴 때 — 늘어나며 버팀","mk":[["엉덩이가 들리며 반동","손잡이를 당겨 엉덩이 고정"],["무게를 툭 떨어뜨림","3초 동안 내리기"]],"q":"허벅지 앞쪽만 집중해서 키울 수 있는 운동.","note":"기구가 몸을 잡아 줘 협력근·안정근 역할이 적어요."},{"k":"legcurl","p":"leg","t":"레그 컬","en":"Leg curl","f":"lower","tr":[["kn",0,115]],"v":"side","c":[-0.08,0.45,-0.05],"d":1.2,"ph":["굽히기 · 단축성","펴기 · 신장성"],"P":["bf","smt","smm"],"S":["gas","gr","sar","pop"],"T":["gmx"],"d0":"무릎을 굽혀 허벅지 뒤(햄스트링)를 고립하는 기구 운동이에요.","s0":"엎드리거나 앉아 무릎을 편 자세, 패드는 발목 뒤","ed":"무릎을 약 110~130° 굽힌 자세","steps":["골반을 패드에 붙임","발뒤꿈치를 엉덩이 쪽으로 당김","끝에서 1초 조임","천천히 무릎을 폄"],"jt":"무릎 굽힘","cc":"굽힐 때 — 넙다리두갈래근·반힘줄근·반막근 단축","ec":"펼 때 — 늘어나며 버팀","mk":[["엉덩이가 들림","골반을 패드에 눌러 고정"],["발끝을 세게 펴 종아리로 당김","발목은 자연스럽게 직각"]],"q":"햄스트링을 따로 강화하는 기본 고립 운동."},{"k":"calf","p":"leg","t":"카프 레이즈","en":"Calf raise","f":"lower","tr":[["an",-10,40]],"v":"side","c":[-0.07,0.25,-0.04],"d":0.9,"ph":["올리기 · 단축성","내리기 · 신장성"],"P":["gas","sol"],"S":["plt","tp","fl","fbv"],"T":["ta","gmd"],"d0":"까치발을 들어 종아리를 키우는 운동이에요.","s0":"발 앞꿈치를 발판 끝에 올리고 뒤꿈치를 살짝 내린 자세","ed":"뒤꿈치를 최대한 들어 올린 자세","steps":["무릎은 펴고 몸을 곧게","엄지발가락 쪽으로 밀며 뒤꿈치를 들기","위에서 1~2초 멈춤","뒤꿈치를 천천히 끝까지 내림"],"jt":"발목 발바닥굽힘","cc":"올릴 때 — 장딴지근·가자미근 단축","ec":"내릴 때 — 아킬레스힘줄과 함께 늘어나며 버팀","mk":[["반동으로 통통 튐","위·아래에서 잠깐씩 멈추기"],["발목이 바깥으로 꺾임","엄지발가락 쪽에 체중"]],"q":"걷기·뛰기 힘의 바탕이 되는 종아리를 키우는 운동."},{"k":"abd","p":"leg","t":"힙 어브덕션","en":"Hip abduction","f":"lower","tr":[["hip_abd",0,-30]],"v":"back","c":[-0.12,0.62,0],"d":1.4,"ph":["벌리기 · 단축성","모으기 · 신장성"],"P":["gmd","gmn"],"S":["~넙다리근막긴장근","pir"],"T":["~배빗근"],"d0":"다리를 옆으로 벌려 엉덩이 옆쪽(중간볼기근)을 키우는 운동이에요.","s0":"옆으로 눕거나 기구에 앉아 다리를 모은 자세","ed":"다리가 약 30~45° 벌어진 자세","steps":["골반을 바르게 세우고 고정","발끝은 앞이나 살짝 아래로","다리를 옆으로 벌림","천천히 모으기"],"jt":"엉덩관절 벌림","cc":"벌릴 때 — 중간·작은볼기근 단축","ec":"모을 때 — 늘어나며 버팀","mk":[["몸통을 기울여 높이 듦","골반을 고정하고 들 수 있는 만큼만"],["발끝이 위로 향함","발끝을 앞이나 살짝 아래로"]],"q":"무릎이 안으로 모이는 습관을 잡아 주는 골반 안정 운동."},{"k":"crunch","p":"core","t":"크런치","en":"Crunch","f":"upper","tr":[["tr_flex",0,35]],"v":"side","c":[-0.05,1.2,0.02],"d":1.2,"ph":["말아 올리기 · 단축성","내리기 · 신장성"],"P":["~배곧은근","eo"],"S":["~배속빗근"],"T":["~배가로근"],"d0":"상체를 둥글게 말아 배 근육을 쓰는 기본 복근 운동이에요.","s0":"누워 무릎을 굽히고 손은 가슴이나 귀 옆","ed":"어깨뼈가 바닥에서 뜰 만큼 상체를 말아 올린 자세","steps":["허리를 바닥에 붙임","숨을 내쉬며 갈비뼈를 골반 쪽으로 당김","어깨뼈가 뜰 때까지 말아 올림","천천히 내려놓기"],"jt":"몸통 굽힘(척추)","cc":"말아 올릴 때 — 배곧은근·배빗근 단축","ec":"내릴 때 — 늘어나며 버팀","mk":[["손으로 목을 당김","손은 가볍게 대기만, 턱과 가슴 사이 주먹 하나"],["반동으로 일어남","숨을 내쉬며 천천히"]],"q":"허리 부담 없이 배 근육 쓰는 법을 익히는 첫 운동.","note":"배곧은근은 3D 모델에 없어 배바깥빗근만 칠했어요."}].map(e=>{const sub=a=>a.filter(x=>x[0]!='~').flatMap(x=>dk(x).s);return Object.assign(e,{id:'e-'+e.k,kind:'ex',s:sub([...e.P,...e.S,...e.T]),sS:sub(e.S),sT:sub(e.T)})});
+EX.sort((a,b)=>Object.keys(EXC).indexOf(a.p)-Object.keys(EXC).indexOf(b.p));
+const curI=()=>bkM=='ex'?eIdx:bIdx,bSel=i=>bkM=='ex'?exSel(i):bookSel(i);
+function bMark(m){const a=$('batt');if(a.dataset.m==m)return;a.dataset.m=m;if(m=='mus'){a.innerHTML=ATT0;$('bprow').innerHTML=ROW0}
+ $('bprev').textContent=m=='ex'?'◀ 이전 운동':'◀ 이전 근육';$('bnext').textContent=m=='ex'?'다음 운동 ▶':'다음 근육 ▶';$('bbig').style.display=m=='ex'?'none':'';$('blist').setAttribute('aria-label',m=='ex'?'운동 목록':'근육 목록')}
+function mli(a){if(!a.length)return '<span>기구가 대신 잡아 줌</span>';return '<div class="mli">'+a.map(x=>x[0]=='~'?`<span title="3D 모델에 없는 근육">${x.slice(1)}</span>`:`<a href="#b-${x}">${dk(x).n}</a>`).join('')+'</div>'}
+function exList(){const r=EX[eIdx].p;
+ $('bch').innerHTML=Object.keys(EXC).map(k=>`<button data-r="${k}" aria-pressed="${k==r}">${EXC[k]}</button>`).join('');
+ $('blist').innerHTML=EX.map((e,i)=>e.p==r?`<button data-i="${i}" aria-current="${i==eIdx}">${e.t}<small>${e.en}</small></button>`:'').join('')}
+function exSel(i){if(!ready)return;bMark('ex');eIdx=(i+EX.length)%EX.length;const e=EX[eIdx];
+ cur=e;setMode('tg');setup(e);view(e,e.v);p=0;t=0;bP=0;ctl.autoRotate=false;CARD=null;
+ $('bchn').textContent='PART '+String(Object.keys(EXC).indexOf(e.p)+1).padStart(2,'0')+' · '+EXC[e.p];$('bno').textContent=String(eIdx+1).padStart(2,'0')+' / '+EX.length;
+ $('bn').textContent=e.t;$('bk').textContent=e.en+' · '+e.jt;$('bd').textContent=e.d0;
+ $('batt').innerHTML=`<dt><span class="bdg f">주동근</span></dt><dd>${mli(e.P)}</dd><dt><span class="bdg s">협력근</span></dt><dd>${mli(e.S)}</dd><dt><span class="bdg t">안정근</span></dt><dd>${mli(e.T)}</dd><dt><span class="bdg g">시작</span></dt><dd>${e.s0}</dd><dt><span class="bdg g">끝</span></dt><dd>${e.ed}</dd>`;
+ $('bprow').innerHTML=`<div class="pbox"><h4>동작과 생체역학</h4><ol>${e.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="bio"><b>단축성</b> ${e.cc}</p><p class="bio"><b>신장성</b> ${e.ec}</p></div>
+  <div class="pbox"><h4>실수와 교정</h4>${e.mk.map(([a,b])=>`<p class="mk"><s>${a}</s><b>${b}</b></p>`).join('')}<p class="cue">${e.q}</p>${e.note?`<p class="enote">※ ${e.note}</p>`:''}</div>
+  <div class="pbox"><h4 id="bv3h">앞면 · 빗면 · 옆면</h4><div class="v3i" id="bv3"></div><p class="enote"><span class="bdg f">주동근</span> <span class="bdg s">협력근</span> <span class="bdg t">안정근</span></p></div>`;
+ exList();try{history.replaceState(null,'','#'+e.id)}catch(err){}setTimeout(()=>bookViews(e),60)}
+function bookSel(i){if(!ready)return;bMark('mus');bIdx=(i+BORD.length)%BORD.length;const d=BORD[bIdx],k=d.id.slice(2),b=BOOK[k],mv=MV.find(x=>x.id=='m-'+k);
  cur=mv;setMode('tg');setup(mv);view(mv,mv.v||'front');if(!mv.st){p=0;t=0}ctl.autoRotate=!!mv.st&&play;
  $('bchn').textContent='단원 '+(Object.keys(DREG).indexOf(d.r)+1)+' · '+DREG[d.r][0];$('bno').textContent=String(bIdx+1).padStart(2,'0')+' / '+BORD.length;
  $('bn').textContent=d.n;$('bk').textContent=d.k+' / '+d.la;$('bd').textContent=b.d;$('bo').textContent=b.o;$('bi').textContent=b.i;$('bf').textContent=d.fn;$('bne').textContent=b.ne;
  $('bsh').innerHTML=shapeSVG(b.sh);$('bshd').innerHTML=`<b>${SHN[b.sh][0]}</b> — ${SHN[b.sh][1]} 화살표 방향(닿는곳→이는곳)으로 당깁니다.`;
- const j=mv.mvRef;$('bmv').innerHTML=j?`<b>${j.t}</b> · ${j.ln}<br>${j.sb}`:'<b>위치 보기</b><br>이 근육의 움직임은 아직 모델에 없어 천천히 돌려 보여 줍니다.';$('bex').textContent=j?'대표 운동: '+j.ex:'';
+ const j=mv.mvRef;$('bmv').innerHTML=j?`<b>${j.t}</b> · ${j.ln}<br>${j.sb}`:'<b>위치 보기</b><br>이 근육의 움직임은 아직 모델에 없어 천천히 돌려 보여 줍니다.';$('bex').textContent=j?'대표 운동: '+j.ex:'';{const rel=EX.filter(e=>e.P.includes(k)||e.S.includes(k));if(rel.length)$('bex').insertAdjacentHTML('beforeend','<br>운동 카드: '+rel.map(e=>`<a href="#${e.id}">${e.t}</a>`).join(', '))}
  bookList();try{history.replaceState(null,'','#b-'+k)}catch(e){}setTimeout(()=>bookViews(mv),60)}
 function bookInit(){if(!ready)return;const st=$('bstage');if(renderer.domElement.parentElement!==st){st.insertBefore(renderer.domElement,st.firstChild)}
- if(!bookOn)prevMode=mode;bookOn=true;size();const h=location.hash.slice(1),k=h.startsWith('b-')?h.slice(2):null,i=k?BORD.findIndex(d=>d.id=='d-'+k):bIdx;bookSel(i<0?0:i)}
-function bookExit(){if(!bookOn)return;bookOn=false;CARD=null;stage.insertBefore(renderer.domElement,stage.firstChild);setMode(prevMode);size();if(cur)select(cur.id)}
-$('blist').onclick=e=>{const b=e.target.closest('[data-i]');if(b)bookSel(+b.dataset.i)};
-$('bch').onclick=e=>{const b=e.target.closest('[data-r]');if(b)bookSel(BORD.findIndex(d=>d.r==b.dataset.r))};
-$('bprev').onclick=()=>bookSel(bIdx-1);$('bnext').onclick=()=>bookSel(bIdx+1);$('bprint').onclick=()=>print();
+ if(!bookOn)prevMode=mode;bookOn=true;size();const h=location.hash.slice(1);if(bkM=='ex'){const q=h.startsWith('e-')?EX.findIndex(e=>e.id==h):eIdx;exSel(q<0?0:q);return}const k=h.startsWith('b-')?h.slice(2):null,i=k?BORD.findIndex(d=>d.id=='d-'+k):bIdx;bookSel(i<0?0:i)}
+function bookExit(){if(!bookOn)return;bookOn=false;CARD=null;stage.insertBefore(renderer.domElement,stage.firstChild);setMode(prevMode);size();select(cur&&cur.kind!='ex'?cur.id:'j-elflex')}
+$('blist').onclick=e=>{const b=e.target.closest('[data-i]');if(b)bSel(+b.dataset.i)};
+$('bch').onclick=e=>{const b=e.target.closest('[data-r]');if(b)bkM=='ex'?exSel(EX.findIndex(x=>x.p==b.dataset.r)):bookSel(BORD.findIndex(d=>d.r==b.dataset.r))};
+$('bprev').onclick=()=>bSel(curI()-1);$('bnext').onclick=()=>bSel(curI()+1);$('bprint').onclick=()=>print();
 $('bbig').onclick=()=>{const k=BORD[bIdx].id.slice(2);page('ana');location.hash='m-'+k};
 $('bplay').onclick=()=>setPlay(!play);$('bpos').oninput=e=>{setPlay(false);p=e.target.value/1000};
-addEventListener('keydown',e=>{if(!bookOn||e.target.closest('input'))return;if(e.key=='ArrowRight')bookSel(bIdx+1);if(e.key=='ArrowLeft')bookSel(bIdx-1)});
-function page(v){if(v!='book')bookExit();document.body.dataset.pg=v;try{localStorage.setItem('link-pg',v)}catch(e){}if(v=='atlas'&&window.__atlasInit)__atlasInit();if(v=='book')bookInit();document.querySelectorAll('[data-pg]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.pg==v));scrollTo(0,0);if(v=='ana')size()}
+addEventListener('keydown',e=>{if(!bookOn||e.target.closest('input'))return;if(e.key=='ArrowRight')bSel(curI()+1);if(e.key=='ArrowLeft')bSel(curI()-1)});
+function page(v){if(v!='book'&&v!='ex')bookExit();document.body.dataset.pg=v;try{localStorage.setItem('link-pg',v)}catch(e){}if(v=='atlas'&&window.__atlasInit)__atlasInit();if(v=='book'||v=='ex'){bkM=v=='ex'?'ex':'mus';bookInit()}document.querySelectorAll('[data-pg]').forEach(b=>b.tagName=='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.pg==v));scrollTo(0,0);if(v=='ana')size()}
 document.querySelector('.pgs').onclick=e=>{const b=e.target.closest('button');if(b)page(b.dataset.pg)};
 try{const lp=localStorage.getItem('link-pg');if(lp&&lp!='ana'&&!location.hash)page(lp)}catch(e){}
 document.querySelector('[data-home]').onclick=e=>{e.preventDefault();page('ana')};
@@ -815,7 +842,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('[data-c]');if(b){page('ana');lo
 $('spd').onclick=()=>{speed=speed==1?.5:speed==.5?2:1;$('spd').textContent='속도 '+speed+'×'};
 $('fs').onclick=()=>{const el=document.querySelector('.player');(document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.())?.catch?.(()=>{})};
 $('grid').onclick=e=>{const b=e.target.closest('.card');if(b){location.hash=b.dataset.id;document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'})}};
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('b-')){if(document.body.dataset.pg!='book')page('book');else bookInit()}else{if(bookOn)page('ana');select(h)}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('b-')||h.startsWith('e-')){const w=h[0]=='e'?'ex':'book';if(document.body.dataset.pg!=w)page(w);else bookInit()}else{if(bookOn)page('ana');select(h)}});
 $('q').oninput=()=>{grid();dict()};
 $('ktabs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;kindSel=b.dataset.k;syncK();grid()};
 document.querySelectorAll('.subnav a[data-k]').forEach(a=>a.addEventListener('click',()=>{kindSel=a.dataset.k;syncK();grid()}));$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));grid()};
