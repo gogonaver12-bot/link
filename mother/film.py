@@ -5,6 +5,8 @@
 """
 import asyncio
 import json
+import os
+import shutil
 import re
 import subprocess
 import sys
@@ -173,7 +175,15 @@ def voice(proj, s, spec="ko-KR-InJoonNeural", rate="+5%"):
     segs, engine = [], "edge"
     for i, x in enumerate(s["lines"], 1):
         raw, wav = lines_dir / f"seg{i:02d}.raw", lines_dir / f"seg{i:02d}.wav"
-        if engine == "edge":
+        cmd = os.environ.get("FILM_TTS_CMD", "")  # PC 영상 공장 음성(Supertonic 등): "{txt}" 파일을 읽어 "{out}"에 저장하는 명령
+        if cmd:
+            txt = lines_dir / f"seg{i:02d}.txt"
+            txt.write_text(x["text"], encoding="utf-8")
+            r = subprocess.run(cmd.replace("{txt}", str(txt)).replace("{out}", str(raw)), shell=True, capture_output=True, text=True)
+            txt.unlink(missing_ok=True)
+            if r.returncode or not raw.exists():
+                raise RuntimeError(f"FILM_TTS_CMD 실패: {(r.stderr or r.stdout)[-300:]}")
+        elif engine == "edge":
             try:
                 import edge_tts
                 asyncio.run(edge_tts.Communicate(x["text"], spec, rate=rate).save(str(raw)))
@@ -199,7 +209,6 @@ def make(topic, aspect="16:9", sec=60, look="studio", script=None, log=print):
     name = slug(s["title"])
     proj = WORK / name
     if proj.exists():
-        import shutil
         shutil.rmtree(proj)
     py = sys.executable
     _run([py, SKILL / "new_project.py", name], cwd=WORK)
@@ -225,10 +234,17 @@ def make(topic, aspect="16:9", sec=60, look="studio", script=None, log=print):
     return out, meta
 
 
-def run(topic, aspect="16:9", sec=60, look="studio"):
-    """CLI/앱 진입점: 만들고 앱 '영상확인'에 미리보기로 올림 (유튜브 업로드는 안 함)."""
+def run(topic, aspect="16:9", sec=60, look="studio", plan="", output=""):
+    """CLI/앱 진입점: 만들고 앱 '영상확인'에 미리보기로 올림 (유튜브 업로드는 안 함).
+    plan(JSON 대본 파일)을 주면 AI 대본 없이 그 대본으로, output을 주면 결과 mp4만 그 폴더에 복사(PC 영상 공장 대기열용)."""
     msgs = []
-    out, meta = make(topic, aspect, sec, look, log=msgs.append)  # 실패는 __main__ 이 errors.jsonl 에 기록
+    p = json.loads(Path(plan).read_text(encoding="utf-8")) if plan else {}
+    aspect, look = p.get("aspect", aspect), p.get("look", look)
+    out, meta = make(topic or p.get("topic", ""), aspect, sec, look, script=p.get("film"), log=msgs.append)  # 실패는 __main__ 이 errors.jsonl 에 기록
+    if output:
+        Path(output).mkdir(parents=True, exist_ok=True)
+        shutil.copy(out, Path(output) / f"{slug(meta['title'])}.mp4")
+        return "\n".join(msgs + [f"🎞 '{meta['title']}' → {output}"])
     from .publish import preview
     pv = preview(out, meta)
     msgs.append(f"🎞 '{meta['title']}' 완성 ({aspect}) → " + ("앱 '영상확인'에서 보세요" if pv else f"미리보기 실패, 원본: {out}"))

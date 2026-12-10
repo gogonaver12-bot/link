@@ -27,3 +27,16 @@ def test_scene_compiles(aspect):
     code = film.scene_py(film.clean(RAW), aspect, "night")
     compile(code, "scene.py", "exec")
     assert "build_film" in code
+
+
+def test_film_plan_queues_pc_job(tmp_path, monkeypatch):
+    import json
+    from mother import localshorts
+    monkeypatch.setattr(localshorts, "PLANS", tmp_path / "plans")
+    monkeypatch.setattr(localshorts, "JOBS", tmp_path / "jobs.json")
+    monkeypatch.setattr(film, "write_script", lambda topic, sec=60: film.clean(RAW))
+    out = localshorts.plan("film", "커피", aspect="9:16", look="night")
+    job = localshorts.jobs()[-1]
+    assert job["kind"] == "film" and job["status"] == "pending" and "PC 대기열" in out
+    p = json.loads((tmp_path / "plans" / (job["id"] + ".json")).read_text(encoding="utf-8"))
+    assert p["aspect"] == "9:16" and p["film"]["title"] == RAW["title"]

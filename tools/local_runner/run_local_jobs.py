@@ -1,8 +1,9 @@
-"""PC 렌더러: 앱/클라우드가 jarvis/local_jobs.json 에 넣은 쇼츠(호러 3D·AI 뉴스)를 이 PC에서 렌더해 폰 앱으로 보냄.
+"""PC 렌더러: 앱/클라우드가 jarvis/local_jobs.json 에 넣은 쇼츠(호러 3D·AI 뉴스·시네마틱 다큐)를 이 PC에서 렌더해 폰 앱으로 보냄.
 JARVIS-VIDEO-FACTORY(feat/video-unified) 작업 폴더의 Supertonic TTS·폰트·ffmpeg 를 그대로 씀. 비밀키 없음.
 처음 실행 때 local_config.json(이 PC 전용, 저장소에 안 올라감)을 만들어 경로를 물어봄.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -16,6 +17,7 @@ DEFAULT = {
     "factory_dir": r"C:\Users\gogo8\Documents\Codex\2026-11-04\referenced-chatgpt-conversation-this-is-an\work",
     "assets": "assets", "ko_model": "models/supertonic-3", "tts_python": r".venv-ko-tts\Scripts\python.exe",
     "python": "python", "bitrate": "4.5M", "glitch": False,
+    "film_tts_cmd": "",  # 다큐 음성 명령(비우면 edge-tts). 예: Supertonic 파이썬으로 "{txt}" 읽어 "{out}" wav 저장
 }
 MODULE = {"horror": "jarvis.shorts_horror3d", "ainews": "jarvis.shorts_ainews"}
 
@@ -62,12 +64,18 @@ def main():
     for j in todo:
         out_dir = fd / "out" / j["id"]
         out_dir.mkdir(parents=True, exist_ok=True)
-        cmd = [c["python"], "-m", MODULE[j["kind"]], "--assets", c["assets"], "--ko-model", c["ko_model"],
-               "--tts-python", c["tts_python"], "--output", str(out_dir), "--plan", str(LINK / j["plan"])]
-        if j.get("speed"):
-            cmd += ["--speed", str(j["speed"])]
+        env = None
+        if j["kind"] == "film":  # 시네마틱 다큐: LINK 저장소의 cinematic-film 엔진으로 렌더(skia-python·ffmpeg 필요)
+            cmd, cwd = [c["python"], "-m", "mother", "film", "", "--plan", str(LINK / j["plan"]), "--output", str(out_dir)], LINK
+            if c.get("film_tts_cmd"):
+                env = {**os.environ, "FILM_TTS_CMD": c["film_tts_cmd"]}
+        else:
+            cmd, cwd = [c["python"], "-m", MODULE[j["kind"]], "--assets", c["assets"], "--ko-model", c["ko_model"],
+                        "--tts-python", c["tts_python"], "--output", str(out_dir), "--plan", str(LINK / j["plan"])], fd
+            if j.get("speed"):
+                cmd += ["--speed", str(j["speed"])]
         print("🎬 렌더:", j["title"], flush=True)
-        r = subprocess.run(cmd, cwd=fd, capture_output=True, text=True)
+        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env)
         mp4s = sorted(out_dir.glob("*.mp4"), key=lambda p: p.stat().st_mtime)
         if r.returncode or not mp4s:
             j["status"], j["error"] = "failed", (r.stderr or r.stdout)[-600:]

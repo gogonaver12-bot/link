@@ -190,13 +190,15 @@ def main(argv=None):
     od.add_argument("service"); od.add_argument("request")
     fm = sp.add_parser("film", help='시네마틱 다큐 영상: film "주제" [--aspect 9:16] [--sec 60] [--look studio|charcoal|blueprint|night|paper]')
     fm.add_argument("topic"); fm.add_argument("--aspect", default="16:9"); fm.add_argument("--sec", type=int, default=60)
-    fm.add_argument("--look", default="studio")
+    fm.add_argument("--look", default="studio"); fm.add_argument("--plan", default="", help="(PC용) 대본 JSON 파일")
+    fm.add_argument("--output", default="", help="(PC용) 결과 mp4를 둘 폴더")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
     sp.add_parser("bisa", help='AI 비서: bisa "오더"(PPT 강의·조사자료·이미지 자동) / list / add / plugin / feedback / upgrade / sessions / absorb'
                   ).add_argument("words", nargs="*")
-    lc = sp.add_parser("local", help="PC 렌더 쇼츠: local plan <horror|ainews> \"브리프\" [--speed 0.85] / local list")
+    lc = sp.add_parser("local", help="PC 렌더 쇼츠: local plan <horror|ainews|film> \"브리프\" [--speed 0.85] / local list")
     lc.add_argument("action", choices=["plan", "list"]); lc.add_argument("kind", nargs="?", default="horror")
     lc.add_argument("brief", nargs="?", default=""); lc.add_argument("--speed", type=float)
+    lc.add_argument("--aspect", default="9:16"); lc.add_argument("--look", default="studio")
     fb = sp.add_parser("feedback", help="영상 피드백 핀: feedback add <파일> <초> <x> <y> \"메모\" / feedback rules")
     fb.add_argument("action", choices=["add", "rules"]); fb.add_argument("file", nargs="?", default="")
     fb.add_argument("t", nargs="?", default="0"); fb.add_argument("x", nargs="?", default="0.5"); fb.add_argument("y", nargs="?", default="0.5")
@@ -365,7 +367,7 @@ def main(argv=None):
         p(publish.skip(x.skip) if x.skip else publish.shorts(private=x.private, topic=x.topic))
     elif x.cmd == "film":
         from . import film
-        p(film.run(x.topic, x.aspect, x.sec, x.look))
+        p(film.run(x.topic, x.aspect, x.sec, x.look, x.plan, x.output))
     elif x.cmd == "motion":
         from . import motion
         p(motion.learn(x.genre, x.links, x.kind))
@@ -393,7 +395,7 @@ def main(argv=None):
         if x.action == "list":
             p("\n".join(f"- [{j['status']}] {j['title']} ({j['kind']})" for j in localshorts.jobs()) or "대기열 없음")
         else:
-            p(localshorts.plan(x.kind, x.brief or "요즘 화제가 될 만한 주제", x.speed))
+            p(localshorts.plan(x.kind, x.brief or "요즘 화제가 될 만한 주제", x.speed, x.aspect, x.look))
     elif x.cmd == "feedback":
         from . import vfeedback
         if x.action == "add":
