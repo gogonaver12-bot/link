@@ -206,6 +206,7 @@ def make(topic, aspect="16:9", sec=60, look="studio", script=None, log=print):
     (proj / "script.json").write_text(json.dumps(script_json(s), ensure_ascii=False, indent=1), encoding="utf-8")
     (proj / "scene.py").write_text(scene_py(s, aspect, look), encoding="utf-8")
     fonts(proj)
+    _run([py, SKILL / "prep_assets.py", "--project", proj])  # 보드 질감(없으면 렌더 워커가 멈춤)
     voice(proj, s)
     _run([py, SKILL / "build_narration.py", "--project", proj])
     log("🎙 음성 완료")

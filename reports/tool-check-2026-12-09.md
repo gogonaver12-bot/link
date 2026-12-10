@@ -9,7 +9,7 @@
 ## 2026-12-10 추가 (유튜브 15 · 인스타 11 · 웹 1)
 | 계정(게시물) | 찾은 것 | 판정 |
 |---|---|---|
-| 사장님은 말만 합니다(fuNsKrTZTEQ) | 깃허브 인기 클로드 스킬 13개 실측(효과 큼 8) | ponytail 텍스트 규칙만 `skills/ponytail.md`로 설치함(훅 제외) · frontend-design·superpowers 이미 있음 · blender-skills·threejs-game-skills·logo-design-skill 승인 필요(프로그램) · godot-ai·mcp-for-blender·chrome-devtools-mcp 제외(사용 통계 기본 켜짐) · sprite-gen 제외(유료 계정) |
+| 사장님은 말만 합니다(fuNsKrTZTEQ) | 깃허브 인기 클로드 스킬 13개 실측(효과 큼 8) | ponytail 텍스트 규칙만 `skills/ponytail.md`로 설치함(훅 제외) · frontend-design·superpowers 이미 있음 · blender 6개·threejs 7개·logo-design 설치함(2026-12-10 사용자 승인, 유료 생성기 3개 제외) · godot-ai·mcp-for-blender·chrome-devtools-mcp 제외(사용 통계 기본 켜짐) · sprite-gen 제외(유료 계정) |
 | devsnack.kr(Dgo2kuwNYJL) | xikhar/pixelcore (MIT, 도트 아트 엔진) | 설치함 — 훅·외부 전송 없음, `.claude/skills/pixelcore/` |
 | Todaycoding(YywX3ubXG-c) | Unity 7 알파 변경점 | 반영함 — `skills/game-broken-crown.md` 'Unity 7 대비' |
 | scalingwithsoltane(DgpilZ3CqbF) | Jolt·Terrain3D·Effekseer·Voxel Tools·Recast | 게임 스킬에 참고로 기록(무료, 지금 설치 안 함) |
