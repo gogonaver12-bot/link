@@ -137,8 +137,8 @@ def build_film(doc):
     if D["close"]:
         film.add(BigText(D["close"], mx, my + (2300 if not D["vertical"] else 0) + (0 if not D["vertical"] else last[1] / 2 + 2300),
                          520, L(D["n"]) + 0.3, rgb=ACCENT, shadow=False, grunge=False))
-    z_card, z_wide = (0.62, 0.34) if not D["vertical"] else (0.45, 0.3)
-    film.shot(0.0, mx if not D["vertical"] else 0, ty + 50, 0.5)
+    z_card, z_wide = (0.62, 0.34) if not D["vertical"] else (0.62, 0.4)
+    film.shot(0.0, mx if not D["vertical"] else 0, ty + 50, 0.85 if D["vertical"] else 0.5)
     film.shot(E(1) + 0.3, mx, (ty + 1200) if not D["vertical"] else ty + 1800, z_wide)
     for i, c in enumerate(D["cards"]):
         x, y = pos(i)

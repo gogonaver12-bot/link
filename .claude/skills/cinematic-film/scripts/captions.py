@@ -56,7 +56,7 @@ def chunks_for(timing, style):
 class Captions:
     def __init__(self, style, width, height, timing, fonts_dir=None):
         self.style, self.W, self.H = style, width, height
-        self.k = width / 1920.0
+        self.k = width / 1920.0 if width >= height else width / 1080.0 * 1.25  # LINK 패치: 세로 영상 자막 크기
         self.res = Res(width / 3840.0, None, fonts_dir)
         self.chunks = chunks_for(timing, style)
         self.surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(width, height, skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType))
