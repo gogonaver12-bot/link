@@ -1,15 +1,11 @@
 {
- "updated": "2026-12-10T10:14:22+00:00",
+ "updated": "2026-12-11T05:40:30+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
   "daily": 3.0,
   "today": 0.0,
   "days": [
-   {
-    "d": "2026-11-27",
-    "usd": 0.0
-   },
    {
     "d": "2026-11-28",
     "usd": 0.0
@@ -60,6 +56,10 @@
    },
    {
     "d": "2026-12-10",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-11",
     "usd": 0.0
    }
   ],
@@ -174,7 +174,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -250,7 +250,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -352,7 +352,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -437,7 +437,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -594,7 +594,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -670,7 +670,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -828,7 +828,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 17
+    "age": 18
    }
   },
   {
@@ -1797,7 +1797,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 14
+    "age": 15
    }
   },
   {
@@ -1960,7 +1960,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 13
+    "age": 14
    }
   },
   {
@@ -2368,7 +2368,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 12
+    "age": 13
    }
   },
   {
@@ -2644,7 +2644,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 10
+    "age": 11
    }
   },
   {
@@ -3440,7 +3440,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 7
+    "age": 8
    }
   },
   {
@@ -3822,7 +3822,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -4272,7 +4272,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -4897,7 +4897,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 4
+    "age": 5
    }
   },
   {
@@ -5037,7 +5037,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 4
+    "age": 5
    }
   },
   {
@@ -5394,7 +5394,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 3
+    "age": 4
    }
   },
   {
@@ -5542,7 +5542,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2
+    "age": 3
    }
   },
   {
@@ -5796,7 +5796,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1
+    "age": 2
    }
   },
   {
@@ -6178,7 +6178,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 0
+    "age": 1
    }
   },
   {
@@ -6519,207 +6519,225 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-12-10.md",
-   "title": "일일 리포트 2026-12-10",
-   "date": "2026-12-10T10:14+00:00"
+   "file": "reports/20261211-0540-파이프라인-sv_recruiter_bundle.md",
+   "title": "파이프라인: Silicon Valley Recruiter LinkedIn Automation Bundle",
+   "date": "2026-12-11T05:40+00:00"
   },
   {
-   "file": "reports/doctor/2026-12-10.md",
-   "title": "🩺 자동 진단 2026-12-10 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-10T10:14+00:00"
-  },
-  {
-   "file": "reports/20261210-1005-상품-I0054.md",
-   "title": "상품 완성: AI‑Powered Instagram Reels Automation Prompt Pack for Izakaya & Bar Owner",
-   "date": "2026-12-10T10:05+00:00"
-  },
-  {
-   "file": "reports/jobs/connection-test-002.md",
-   "title": "connection-test-002",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-04.md",
-   "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-09.md",
-   "title": "🩺 자동 진단 2026-12-09 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-08.md",
-   "title": "🩺 자동 진단 2026-12-08 — 최근 2일 에러 6건 · 종류 6개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-06.md",
-   "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-05.md",
-   "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-03.md",
-   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-29.md",
-   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-30.md",
-   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/tool-check-2026-12-09.md",
+   "title": "도구 검증 기록 (2026-12-09)",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/doctor/2026-12-02.md",
    "title": "🩺 자동 진단 2026-12-02 — 최근 2일 에러 5건 · 종류 3개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-07.md",
-   "title": "🩺 자동 진단 2026-12-07 — 최근 2일 에러 6건 · 종류 6개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-01.md",
-   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
-   "date": "2026-12-10T09:57+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-10T09:57+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-12-09.md",
-   "title": "일일 리포트 2026-12-09",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/doctor/2026-12-07.md",
+   "title": "🩺 자동 진단 2026-12-07 — 최근 2일 에러 6건 · 종류 6개",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-12-07.md",
-   "title": "일일 리포트 2026-12-07",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/doctor/2026-12-08.md",
+   "title": "🩺 자동 진단 2026-12-08 — 최근 2일 에러 6건 · 종류 6개",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-12-08.md",
-   "title": "일일 리포트 2026-12-08",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/doctor/2026-11-30.md",
+   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-06.md",
+   "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-05.md",
+   "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-09.md",
+   "title": "🩺 자동 진단 2026-12-09 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-01.md",
+   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-29.md",
+   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-03.md",
+   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-04.md",
+   "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-10.md",
+   "title": "🩺 자동 진단 2026-12-10 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/jobs/connection-test-002.md",
+   "title": "connection-test-002",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-10.md",
+   "title": "일일 리포트 2026-12-10",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/20261204-1058-상품-I0034.md",
-   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-05.md",
-   "title": "일일 리포트 2026-12-05",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-27.md",
-   "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/20261206-0249-상품-I0042.md",
-   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/20261209-0615-상품-I0050.md",
-   "title": "상품 완성: 【東京・大阪の飲食店必見】売上倍増！AIで作るインスタリール自動化プロンプト30選",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-04.md",
-   "title": "일일 리포트 2026-12-04",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/20261208-0724-상품-I0048.md",
-   "title": "상품 완성: 미국 세무사무소 AI API 비용 통제 및 자동 과금 봇 30종 패키지",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/20261206-1918-파이프라인-daily_trend_blog_and_report.md",
-   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-10T09:57+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-10T09:57+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-12-03.md",
-   "title": "일일 리포트 2026-12-03",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/daily-2026-12-08.md",
+   "title": "일일 리포트 2026-12-08",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/20261205-0317-상품-I0037.md",
-   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-29.md",
-   "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/20261207-0237-파이프라인-daily_shorts_pipeline.md",
-   "title": "파이프라인: 매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-06.md",
-   "title": "일일 리포트 2026-12-06",
-   "date": "2026-12-10T09:57+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-02.md",
-   "title": "일일 리포트 2026-12-02",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/20261208-0724-상품-I0048.md",
+   "title": "상품 완성: 미국 세무사무소 AI API 비용 통제 및 자동 과금 봇 30종 패키지",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/20261207-0256-상품-I0043.md",
    "title": "상품 완성: EA AI Cost Control & Slack Automation Blueprint",
-   "date": "2026-12-10T09:57+00:00"
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-04.md",
+   "title": "일일 리포트 2026-12-04",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-27.md",
+   "title": "일일 리포트 2026-11-27",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-29.md",
+   "title": "일일 리포트 2026-11-29",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-28.md",
+   "title": "일일 리포트 2026-11-28",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-07.md",
+   "title": "일일 리포트 2026-12-07",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/daily-2026-11-24.md",
    "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-10T09:57+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-10T09:57+00:00"
+   "file": "reports/daily-2026-12-06.md",
+   "title": "일일 리포트 2026-12-06",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261205-0317-상품-I0037.md",
+   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261207-0237-파이프라인-daily_shorts_pipeline.md",
+   "title": "파이프라인: 매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-02.md",
+   "title": "일일 리포트 2026-12-02",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261210-1005-상품-I0054.md",
+   "title": "상품 완성: AI‑Powered Instagram Reels Automation Prompt Pack for Izakaya & Bar Owner",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-09.md",
+   "title": "일일 리포트 2026-12-09",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261206-0249-상품-I0042.md",
+   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261206-1918-파이프라인-daily_trend_blog_and_report.md",
+   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261209-0615-상품-I0050.md",
+   "title": "상품 완성: 【東京・大阪の飲食店必見】売上倍増！AIで作るインスタリール自動化プロンプト30選",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-03.md",
+   "title": "일일 리포트 2026-12-03",
+   "date": "2026-12-11T05:39+00:00"
   }
  ],
  "runs": [
+  {
+   "ts": "2026-12-11T05:40:28+00:00",
+   "agent": "analyst",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "Review immediate revenue realization metrics and conversion tracking for the $149 product bundle."
+  },
+  {
+   "ts": "2026-12-11T05:40:26+00:00",
+   "agent": "sales",
+   "model": null,
+   "task": "Set up Gumroad and GitHub digital product delivery page for $149 pricing optimized for US tech recruiters."
+  },
+  {
+   "ts": "2026-12-11T05:40:26+00:00",
+   "agent": "developer",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "Develop 5 Python source code templates and prompt templates for LinkedIn outbound automation targeting US tech startup recruiters."
+  },
   {
    "ts": "2026-12-10T10:03:10+00:00",
    "agent": "researcher",
@@ -6773,24 +6791,6 @@
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: Claude/ChatGPT 연간 마케팅 콘텐츠 자동화 프로ンプト 30선 (일본 부업 및 1인 창업 시장/note, 디지털 콘텐츠 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-09T06:10:16+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "JP 시장(ja)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: BOOTH, note, ココナラ, YouTube. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n% · 90일 ROI 중앙값 +286% (기준 40%·+30%))\n- 2026-12-07 개선으로 생존: 멀티 AI 자동 전환 플랫폼 → 미국 세무사(EA) 사무소 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇 (흑자 확률 93% · 90일 ROI 중앙값 +245% ("
-  },
-  {
-   "ts": "2026-12-08T07:21:31+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 미국 텍사스 및 플로리다 중소 규모 인디 게임 스튜디오 전용 LLM API 비용 실시간 차단 및 번역 최적화 스크립트 30종 패키지 (US/Gumroad 및 Itch.io, Gumroad 디지털 다운로드 형태의 1회성 라이선스 판매, 30종 번들 패키지 정가 $49 (초기 제작 비용 $0, 플랫폼 수수료 제외 마진율 90%))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-08T07:20:02+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 미국 인디 게임 개발 스튜디오 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 (미국 및 글로벌 인디 게임 개발자/Gumroad 또는 Fiverr, 디지털 솔루션 번들 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   }
  ],
  "errors": [],
@@ -7124,6 +7124,12 @@
  ],
  "commands": [
   {
+   "ts": "2026-12-11T05:40:29+00:00",
+   "cmd": "pipeline run sv_recruiter_bundle",
+   "ok": true,
+   "output": "▶ make sv_recruiter_bundle\n[실패] ValueError: 사업 sv_recruiter_bundle 없음 (biz list 로 확인)\n\n▶ developer: Develop 5 Python source code templates and prompt templates \n미국 실리콘밸리(US Tech Startup) 리크루터 타겟 LinkedIn 아웃바운드 자동화를 위한 **Python 소스 코드 템플릿 5종** 및 **AI 프롬프트 템플릿 5종** 번들 패키지를 완성하여 `workspace/code/sv_recruiter_bundle/` 디렉토리에 저장했습니다.\n\n---\n\n### 📦 번들 구성 요약 (`sv_recruiter_bundle`)\n\n1. **Python 소스 코드 (`workspace/code/sv_recruiter_bundle/templates/python/`)**\n   - `01_connection_request_personalizer.py`: 300자 제한 내 맞춤형 1차 커넥션 노트 생성기\n   - `02_inmail_value_pitch.py`: 가치 제안 및 ROI 중심의 InMail 제목/본문 생성기\n   - `03_followup_social_proof.py`: 유사 포트폴리오 성과를 활용한 신뢰도 중심 팔로업 메시지\n   - `04_interview_scheduling_sequence.py`: 일정 조율 및 캘린더 링크 연동 CTA 시퀀스\n   - `05_pipeline_analytics_logger.py`: 전송(Sent) - 수락(Connected) - 회신(Replied) - 미팅(Booked) 퍼널 데이터 로거\n\n2. **AI 프롬프트 템플릿 (`workspace/code/sv_recruiter_bundle/templates/prompts/`)**\n   - 위 각 단계에 대응하는 LLM(GPT/Claude) 최적화 프롬프트 5종\n\n3. **\n\n▶ sales: Set up Gumroad and GitHub digital product delivery page for \n[실패] anthropic: Claude 크레딧 부족·키 오류 → 무료 AI로 자동 전환\n\n▶ analyst: Review immediate revenue realization metrics and conversion \n**판단: 개선 (Improve)**\n\n**근거:**\n*   **매출·비용:** $149 제품 번들(`sv_recruiter_bundle`)의 현재 매출 및 결제 트래킹 데이터가 시스템 오류(사업 등록 실패, Gumroad/GitHub 배포 페이지 미완성, API 크레딧 부족)로 인해 **0(추정)**이며, 실질적인 매출 발생이 전무함.\n*   **ROI:** 투입된 개발 자원 대비 회수 수익이 없으므로 현재 ROI는 마이너스임. 단, 미국 실리콘밸리 Tech 리크루터 대상이라는 타겟팅과 Python/AI 자동화 템플릿이라는 상품성은 명확하므로 즉각적인 중단보다는 인프라 세팅 후 재개 필요.\n*   **전환 트래킹:** 결제 및 배포 파이프라인의 기술적 결함으로 인해 퍼널 분석 불가.\n\n**다음 실험 제안 (Next Experiment):**\n*   **실험명:** 무비용 디지털 배포 및 수동 결제 전환 테스트 (Manual Gumroad/GitHub Delivery Test)\n*   **실행 방법:** \n    1. 유료 API 대신 무료 LLM/로컬 환경을 활용해 제품 소스 코드와 프롬프트 검증을 완료함.\n    2. Gumroad 무료 플랜을 수동으로 재설정하고, 결제 완료 시 GitHub 개인 Repository 수동 초대 또는 ZIP 파일 직접 다운로드 방식으로 배포 자동화 결함을 우회함.\n    3. 실리콘밸리 리크루터 커뮤니티(LinkedIn, Indie Hackers 등)에 타겟 랜딩 페이지 링크를 공유하여 최초 3건의 유입 및 전환 테스트를 진행함."
+  },
+  {
    "ts": "2026-12-10T10:14:20+00:00",
    "cmd": "schedule",
    "ok": true,
@@ -7176,12 +7182,6 @@
    "cmd": "biz scout --market US",
    "ok": true,
    "output": "I0043 78.0점 [active] US/Web / Slack Bot 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇\n   → GitHub에서 무료 오픈소스 LLM(Llama 3, Mistral 등)을 활용해 유료 API 장애 시 자동 전환되는 라우팅 스크립트 작성 및 테스트"
-  },
-  {
-   "ts": "2026-12-06T19:19:36+00:00",
-   "cmd": "pipeline new \"매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선\"",
-   "ok": true,
-   "output": "⚙️ 파이프라인 생성: 매일 숏츠 제작 및 성과 기반 대본 개선 자동화 [daily] · 3단계\n장착 스킬: viral_analyst←social-media-caption-generator-claude-skill\n바로 실행: pipeline run daily_shorts_pipeline"
   }
  ],
  "pipelines": [
@@ -7361,8 +7361,11 @@
    "disabled_reason": null,
    "upgraded_from": "daily_shorts_pipeline",
    "upgrades": [],
-   "runs": 0,
-   "last": {}
+   "runs": 1,
+   "last": {
+    "date": "2026-12-11",
+    "ok": false
+   }
   }
  ],
  "channels": [
