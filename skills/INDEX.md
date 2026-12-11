@@ -26,6 +26,7 @@ Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media
 - **superpowers-writing-plans** — Use when you have a spec or requirements for a multi-step task, before touching code (`skills/superpowers-writing-plans.md`)
 - **superpowers-writing-skills** — Use when creating new skills, editing existing skills, or verifying skills work before deployment (`skills/superpowers-writing-skills.md`)
 - **tool-verification** — 릴스·유튜브·깃허브에서 본 AI 도구(스킬·프롬프트·에이전트·플러그인·MCP)를 무료·불이익 없음 기준으로 검증하고 적용 여부를 정할 때. 인스타 저장소 확인(bisa insta_scan) 결과를 판정할 때도 쓴다. (`skills/tool-verification.md`)
+- **video-hub** — 영상 만들 때 먼저 읽는 통합 안내 — 숏츠·시네마틱 다큐·PC 공포/뉴스·AI 실사 드라마·모션그래픽·도트 루프 중 무엇으로 만들지 고르고, 세션들에서 배운 영상 규칙(장면은 항상 움직임, 무료 소스, 목소리 라이선스)을 지킨다. (`skills/video-hub.md`)
 - **video_prompt_dna** — 영상 장면 프롬프트 규칙 (AI 영상·배경 생성용) (`skills/video_prompt_dna.md`)
 
 ## 프롬프트
@@ -39,8 +40,14 @@ Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media
 - **jarvis-ai-hub-codex-implementer** — Codex 실행 프롬프트 (복사해서 사용) (`prompts/jarvis-ai-hub/codex-implementer.md`)
 - **jarvis-ai-hub-prompt-slots** — JARVIS AI HUB 프롬프트 슬롯 (PC 버전에서 가져옴) (`prompts/jarvis-ai-hub/prompt-slots.md`)
 - **jarvis-video-factory-agents-rules** — JARVIS Codex instructions (`prompts/jarvis-video-factory/agents-rules.md`)
+- **jarvis-video-factory-creature-3d** — 창작 괴물 3D 제작: 청음실 (`prompts/jarvis-video-factory/creature-3d.md`)
 - **jarvis-video-factory-gemini-rules** — JARVIS — Gemini CLI project instructions (`prompts/jarvis-video-factory/gemini-rules.md`)
 - **jarvis-video-factory-prompt-dna** — JARVIS Production Prompt DNA (`prompts/jarvis-video-factory/prompt-dna.md`)
+- **jarvis-video-factory-prompt-research** — AI 프롬프트 자동 연구·개선 시스템 (`prompts/jarvis-video-factory/prompt-research.md`)
+- **jarvis-video-factory-reel-review** — 릴스 접근 확인 및 프롬프트 개선 (2026-11-06) (`prompts/jarvis-video-factory/reel-review.md`)
+- **jarvis-video-factory-reference-analysis** — 참고 쇼츠 분석과 v2 반영 기록 (2026-11-05) (`prompts/jarvis-video-factory/reference-analysis.md`)
+- **jarvis-video-factory-upgrade-v4** — 2026-11-06 수동 시작 개선 회차: 입체 위성 (`prompts/jarvis-video-factory/upgrade-v4.md`)
+- **jarvis-video-factory-zero-cost-shorts** — 로컬 쇼츠 제작 파이프라인 (`prompts/jarvis-video-factory/zero-cost-shorts.md`)
 
 ## 에이전트
 - **analyst** — 재무·성과분석팀 — 매출·비용·ROI 수치를 분석해 확장/개선/중단을 판단하고 근거와 다음 실험 1개를 제안. (`agents/analyst.yaml`)

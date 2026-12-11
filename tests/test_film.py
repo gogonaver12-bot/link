@@ -40,3 +40,14 @@ def test_film_plan_queues_pc_job(tmp_path, monkeypatch):
     assert job["kind"] == "film" and job["status"] == "pending" and "PC 대기열" in out
     p = json.loads((tmp_path / "plans" / (job["id"] + ".json")).read_text(encoding="utf-8"))
     assert p["aspect"] == "9:16" and p["film"]["title"] == RAW["title"]
+
+
+def test_supertonic_batch(tmp_path):
+    import sys
+    worker = tmp_path / "worker.py"  # 영상 공장 ko_tts_worker.py 와 같은 입출력(JSON 작업 파일 → wav)
+    worker.write_text("import json,sys,wave\njob=json.load(open(sys.argv[1],encoding='utf-8'))\n"
+                      "for l in job['lines']:\n w=wave.open(l['out'],'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(44100);"
+                      "w.writeframes(b'\\0\\0'*4410);w.close()\n", encoding="utf-8")
+    outs = [tmp_path / "a.raw", tmp_path / "b.raw"]
+    film.supertonic({"python": sys.executable, "worker": str(worker), "model_dir": "m"}, ["하나", "둘"], outs)
+    assert all(o.exists() for o in outs)

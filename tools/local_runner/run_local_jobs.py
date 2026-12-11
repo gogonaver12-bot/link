@@ -17,7 +17,8 @@ DEFAULT = {
     "factory_dir": r"C:\Users\gogo8\Documents\Codex\2026-11-04\referenced-chatgpt-conversation-this-is-an\work",
     "assets": "assets", "ko_model": "models/supertonic-3", "tts_python": r".venv-ko-tts\Scripts\python.exe",
     "python": "python", "bitrate": "4.5M", "glitch": False,
-    "film_tts_cmd": "",  # 다큐 음성 명령(비우면 edge-tts). 예: Supertonic 파이썬으로 "{txt}" 읽어 "{out}" wav 저장
+    "film_tts_cmd": "",  # 다큐 음성 명령(비우면 영상 공장 Supertonic 자동, 없으면 edge-tts)
+    "film_voice": "M3",  # Supertonic 목소리 M1~M5·F1~F5
 }
 MODULE = {"horror": "jarvis.shorts_horror3d", "ainews": "jarvis.shorts_ainews"}
 
@@ -67,8 +68,12 @@ def main():
         env = None
         if j["kind"] == "film":  # 시네마틱 다큐: LINK 저장소의 cinematic-film 엔진으로 렌더(skia-python·ffmpeg 필요)
             cmd, cwd = [c["python"], "-m", "mother", "film", "", "--plan", str(LINK / j["plan"]), "--output", str(out_dir)], LINK
+            worker, tts_py, model = fd / "jarvis" / "ko_tts_worker.py", fd / c["tts_python"], fd / c["ko_model"]
             if c.get("film_tts_cmd"):
                 env = {**os.environ, "FILM_TTS_CMD": c["film_tts_cmd"]}
+            elif worker.is_file() and tts_py.is_file() and model.is_dir():  # 영상 공장 Supertonic 목소리 그대로
+                env = {**os.environ, "FILM_SUPERTONIC": json.dumps({"python": str(tts_py), "worker": str(worker),
+                                                                    "model_dir": str(model), "voice": c.get("film_voice", "M3")})}
         else:
             cmd, cwd = [c["python"], "-m", MODULE[j["kind"]], "--assets", c["assets"], "--ko-model", c["ko_model"],
                         "--tts-python", c["tts_python"], "--output", str(out_dir), "--plan", str(LINK / j["plan"])], fd

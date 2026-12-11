@@ -168,15 +168,32 @@ def fonts(proj):
         (d / f"{role}.ttf").write_bytes(FONT_BODY.read_bytes())
 
 
+def supertonic(cfg, texts, outs):
+    """영상 공장 ko_tts_worker.py(Supertonic 3, 로컬·OpenRAIL-M 상업 가능) 한 번 호출로 모든 줄 합성."""
+    job = {"model_dir": cfg["model_dir"], "voice": cfg.get("voice", "M3"), "speed": float(cfg.get("speed", 1.0)), "steps": 8,
+           "lines": [{"text": t, "out": str(o)} for t, o in zip(texts, outs)]}
+    jp = Path(outs[0]).with_name("tts_job.json")
+    jp.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+    r = subprocess.run([cfg["python"], "-I", cfg["worker"], str(jp)], capture_output=True, text=True, timeout=900)
+    if r.returncode or not all(Path(o).exists() for o in outs):
+        raise RuntimeError(f"Supertonic 실패: {(r.stderr or r.stdout)[-300:]}")
+
+
 def voice(proj, s, spec="ko-KR-InJoonNeural", rate="+5%"):
-    """줄마다 edge-tts → audio/lines/segNN.wav + segments.json (split_takes.py 출력 형식)."""
+    """줄마다 음성 → audio/lines/segNN.wav + segments.json (split_takes.py 출력 형식).
+    우선순위: FILM_SUPERTONIC(PC 영상 공장) → FILM_TTS_CMD(아무 명령, {txt}→{out}) → edge-tts → espeak-ng."""
     lines_dir = proj / "audio" / "lines"
     lines_dir.mkdir(parents=True, exist_ok=True)
     segs, engine = [], "edge"
+    st = json.loads(os.environ.get("FILM_SUPERTONIC") or "{}")
+    if st:
+        supertonic(st, [x["text"] for x in s["lines"]], [lines_dir / f"seg{i:02d}.raw" for i in range(1, len(s["lines"]) + 1)])
     for i, x in enumerate(s["lines"], 1):
         raw, wav = lines_dir / f"seg{i:02d}.raw", lines_dir / f"seg{i:02d}.wav"
-        cmd = os.environ.get("FILM_TTS_CMD", "")  # PC 영상 공장 음성(Supertonic 등): "{txt}" 파일을 읽어 "{out}"에 저장하는 명령
-        if cmd:
+        cmd = "" if st else os.environ.get("FILM_TTS_CMD", "")
+        if st:
+            pass  # supertonic() 가 이미 만듦
+        elif cmd:
             txt = lines_dir / f"seg{i:02d}.txt"
             txt.write_text(x["text"], encoding="utf-8")
             r = subprocess.run(cmd.replace("{txt}", str(txt)).replace("{out}", str(raw)), shell=True, capture_output=True, text=True)

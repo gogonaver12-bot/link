@@ -25,3 +25,11 @@
 | 피트니스도서관·해부학 광고·스트레칭·애니·게임 쇼츠 6개 | AI 도구 없음 | 해당 없음 |
 | z4L2zPo58Kg·NNA2CFMplcM·BQXfq95ck1E·m4lO8fd9AFc·ZzHRAvOF-PM·ffUD61ps4LY | — | 확인 불가 — 계정 삭제 또는 유튜브 봇 차단 |
 | 인스타 저장 컬렉션 1번 | — | 확인 불가 — 로그인 브라우저 필요, PC에서 `python -m mother bisa "인스타 저장소 확인"` |
+
+## 2026-12-11 영상 세션·깃허브 통합
+| 출처 | 찾은 것 | 판정 |
+|---|---|---|
+| 영상 세션 6곳(숏츠 수익화·스토리 일관성·AI 비서 자동화·영상 세션 통합·영상 채팅 통합·영상제작 일일) | 장면 항상 움직임·느린 전환, Flow 캐릭터 고정, NASA·Pixabay 무료 소스 | 이미 LINK에 병합됨 → `skills/video-hub.md`에 규칙으로 정리 (AI 비서 자동화 세션은 신뢰 기기 전용이라 직접 열람 불가) |
+| JARVIS-VIDEO-FACTORY feat/video-unified | Supertonic 3 음성 워커(ko_tts_worker.py, OpenRAIL-M 상업 가능) | 연동함 — PC 다큐가 영상공장 목소리 자동 사용(`film_voice`) |
+| 〃 docs | 참고 분석·릴스 검토·무료 파이프라인·v4·괴물 3D·프롬프트 연구 6개 | 통합함 — `prompts/jarvis-video-factory/` (키·계정 없음 확인) |
+| heygen-com/hyperframes (skills.sh 187만 설치) | HTML→영상 스킬 | 설치함(4개) — 사용 통계 기본 켜짐 → 패치로 끔 · reverse-any-video 제외(영상 복제) |
