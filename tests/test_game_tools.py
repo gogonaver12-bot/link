@@ -16,3 +16,12 @@ def test_parse_and_rank():
     ranked = rank(rows, min_reviews=1000)
     assert [g["name"] for g in ranked] == ["Good", "Mixed"]  # 리뷰 12개짜리는 제외
     assert "| 1 | [Good]" in to_md("Test", ranked)
+
+
+def test_copy_pack_collects_all():
+    from tools.game.copy_pack import collect, to_md
+    items = collect()
+    groups = {i["g"] for i in items}
+    assert groups == {"스킬", "프롬프트", "에이전트"}
+    assert sum(i["g"] == "프롬프트" for i in items) >= 9
+    assert "# 에이전트:" in to_md(items)
