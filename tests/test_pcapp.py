@@ -71,3 +71,21 @@ class _R:
 
 def _fake_run(*a, **k):
     return _R()
+
+
+def test_phone_to_pc_queue(tmp_path, monkeypatch):
+    monkeypatch.setattr(pcapp, "TASKS", tmp_path / "pc_tasks.json")
+    git_calls, ran = [], []
+    monkeypatch.setattr(pcapp, "_git", lambda *a: git_calls.append(a) or _R())
+    monkeypatch.setattr(pcapp, "execute", lambda args, label, jid: ran.append(args) or (True, "끝\n"))
+    assert "보냄" in pcapp.add_task("render")
+    assert "보냄" in pcapp.add_task("cmd", 'film "블랙홀" --aspect 9:16')
+    assert "실행할 수 없는" in pcapp.add_task("cmd", "rm -rf /")
+    assert "할 수 있는 일" in pcapp.add_task("hack")
+    assert "⏳" in pcapp.add_task("list")
+    assert pcapp.poll_once() == 2
+    assert ran[0] == pcapp.PC_ACTIONS["render"] and ran[1][-4:] == ["film", "블랙홀", "--aspect", "9:16"]
+    d = json.loads(pcapp.TASKS.read_text(encoding="utf-8"))
+    assert [t["status"] for t in d["tasks"]] == ["done", "done"] and d["seen"]
+    assert any(c[0] == "push" for c in git_calls)
+    assert pcapp.poll_once() == 0

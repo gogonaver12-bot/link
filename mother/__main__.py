@@ -192,6 +192,8 @@ def main(argv=None):
     fm.add_argument("topic"); fm.add_argument("--aspect", default="16:9"); fm.add_argument("--sec", type=int, default=60)
     fm.add_argument("--look", default="studio"); fm.add_argument("--plan", default="", help="(PC용) 대본 JSON 파일")
     fm.add_argument("--output", default="", help="(PC용) 결과 mp4를 둘 폴더")
+    pc = sp.add_parser("pc", help='폰 → PC 원격: pc <render|insta|update|list> / pc cmd "film 주제 --aspect 9:16"')
+    pc.add_argument("action"); pc.add_argument("command", nargs="?", default="")
     pa = sp.add_parser("app", help="JARVIS PC 프로그램: 내 PC에서 앱을 열고 명령을 이 PC에서 바로 실행 (JARVIS.bat)")
     pa.add_argument("--port", type=int, default=8765); pa.add_argument("--no-browser", action="store_true")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
@@ -367,6 +369,9 @@ def main(argv=None):
     elif x.cmd == "shorts":
         from . import publish
         p(publish.skip(x.skip) if x.skip else publish.shorts(private=x.private, topic=x.topic))
+    elif x.cmd == "pc":
+        from . import pcapp
+        p(pcapp.add_task(x.action, x.command))
     elif x.cmd == "app":
         from . import pcapp
         pcapp.serve(x.port, not x.no_browser)

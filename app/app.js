@@ -15,7 +15,7 @@ const guessRepo = () => {
 };
 let REPO = guessRepo();
 let D = null;          // dashboard.json
-let SERVICES = [];     // data/services.json — 더보기 '모든 서비스'
+let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
@@ -88,6 +88,7 @@ async function load(silent) {
     D = JSON.parse(await fetchText("data/dashboard.json"));
     if (D.repo) REPO = D.repo;
     try { SERVICES = JSON.parse(await fetchText("data/services.json")); } catch { /* 목록 없어도 앱은 동작 */ }
+    try { PCT = JSON.parse(await fetchText("jarvis/pc_tasks.json")); } catch { PCT = {}; }
     $("#company").textContent = D.company || "LINK AI Company";
     if (!silent) toast("최신 데이터로 갱신했어요");
   } catch {
@@ -630,10 +631,15 @@ function viewMore() {
     ${item('data-open="keys"', "🔑", "키 도우미", "API 키 이름 복사 · 발급 링크")}
     ${item('data-open="google"', "🔗", "구글 연결", "유튜브 · 블로그 1회 연결")}
     ${item('data-open="settings"', "⚙️", "설정", "토큰 · 테마")}</div>
-  ${PC() ? `<div class="section-title"><h2>🖥 PC 전용</h2></div><div class="card">
-    ${item('data-pc="render" data-label="PC 영상공장 렌더"', "🏭", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 이 PC에서 만들기")}
-    ${item('data-pc="insta" data-label="인스타 저장소 확인"', "📥", "인스타 저장소 확인", "로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
-    ${item('data-pc="update" data-label="자비스 업데이트"', "⬇️", "자비스 업데이트", "최신 버전 받기 (git pull)")}</div>` : ""}
+  <div class="section-title"><h2>🖥 PC 전용</h2><span class="m">${PC() ? "이 PC에서 바로 실행" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</span></div><div class="card">
+    ${item('data-pc="render" data-label="PC 영상공장 렌더"', "🏭", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
+    ${item('data-pc="insta" data-label="인스타 저장소 확인"', "📥", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
+    ${item('data-pc="update" data-label="자비스 업데이트"', "⬇️", "자비스 업데이트", "PC 자비스를 최신 버전으로")}
+    <div class="row"><input id="pcCmd" placeholder='PC에서 실행할 명령 (예: film "블랙홀" --aspect 9:16)' style="flex:1">
+      <button class="btn small" id="pcCmdBtn">보내기</button></div>
+    ${(PCT.tasks || []).slice(-5).reverse().map((t) => `<div class="row"><div class="score" style="font-size:16px">${t.status === "done" ? "✅" : t.status === "failed" ? "⚠️" : "⏳"}</div>
+      <div class="grow"><div class="t">${esc(t.label)}</div><div class="m">${esc((t.ts || "").slice(5, 16).replace("T", " "))} · ${t.status === "pending" ? "PC 대기 중" : t.status === "running" ? "PC 실행 중" : esc((t.result || "").trim().split("\n").pop().slice(0, 60))}</div></div></div>`).join("")}</div>
+  ${PC() ? "" : `<p class="note">📱 버튼을 누르면 PC의 JARVIS 프로그램(JARVIS.bat)이 1분 안에 받아 실행하고 결과가 여기 떠요. PC가 켜져 있어야 해요.</p>`}
   ${SERVICES.length ? `<div class="section-title"><h2>🧩 모든 서비스 ${SERVICES.length}개</h2></div>${[...new Set(SERVICES.map((x) => x.group))].map((g) => `
     <div class="m" style="margin:10px 4px 4px">${esc(g)}</div><div class="card">${SERVICES.filter((x) => x.group === g).map((x) =>
       x.go ? item(`data-go="${esc(x.go)}"`, x.ico, esc(x.name), esc(x.desc))
@@ -898,7 +904,12 @@ document.addEventListener("click", (e) => {
     return;
   }
   const pcb = e.target.closest("[data-pc]");
-  if (pcb) return pcRun("/api/pc", { action: pcb.dataset.pc }, pcb.dataset.label || "PC 작업");
+  if (pcb) return PC() ? pcRun("/api/pc", { action: pcb.dataset.pc }, pcb.dataset.label || "PC 작업")
+    : dispatch(`pc ${pcb.dataset.pc}`, "", `PC로 보냄: ${pcb.dataset.label || "PC 작업"}`);
+  if (e.target.id === "pcCmdBtn") {
+    const c = ($("#pcCmd").value || "").trim(); if (!c) return toast("명령을 적어 주세요");
+    return PC() ? pcRun("/api/run", { command: c }, c.slice(0, 30)) : dispatch(`pc cmd ${q(c)}`, "", `PC로 보냄: ${c.slice(0, 20)}`);
+  }
   const lk = e.target.closest("[data-lk]");
   if (lk) { lk.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === lk)); return; }
   const sv = e.target.closest("[data-svc]");
