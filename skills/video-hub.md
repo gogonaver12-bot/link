@@ -25,7 +25,7 @@ description: "영상 만들 때 먼저 읽는 통합 안내 — 숏츠·시네�
 - **목소리 라이선스**: Supertonic 3(OpenRAIL-M, 상업 가능, 로컬) 우선 → edge-tts는 비공식 서비스라 수익 채널엔 비권장 → espeak-ng는 시험용.
 - **원본 재업로드 금지**: 레퍼런스 영상은 분석용으로만(yt-dlp로 받아도 다시 올리지 않음). 남의 영상 복제 스킬(reverse-any-video 등)은 쓰지 않는다.
 - **수익화**: 같은 틀 찍어내기는 유튜브 재사용 콘텐츠로 막힐 수 있다 — 주제·대본·구성을 매번 바꾸고 사실 확인된 내용만.
-- **결과 확인**: 렌더 뒤 프레임 3~4장을 뽑아 글자 크기(세로 영상 자막·카드)와 빈 화면을 본다.
+- **결과 확인**: `mother film`은 렌더 뒤 자동 점검(프레임 4장 → `out/qa/`, 빈 화면·정지 화면을 `qa.json`과 앱 메시지로 알림). 글자 크기(세로 자막·카드)는 그 프레임으로 눈으로 본다.
 
 ## 3. 영상공장 참고 문서 (prompts/jarvis-video-factory/)
 `prompt-dna`(장면 DNA) · `reference-analysis`(참고 쇼츠 분석) · `reel-review`(릴스 검토) · `zero-cost-shorts`(로컬 무료 파이프라인) · `upgrade-v4`(입체 위성 회차) · `creature-3d`(창작 괴물 3D) · `prompt-research`(프롬프트 자동 연구)

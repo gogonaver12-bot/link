@@ -216,6 +216,34 @@ def voice(proj, s, spec="ko-KR-InJoonNeural", rate="+5%"):
     (proj / "audio" / "segments.json").write_text(json.dumps({"segments": segs}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def judge(frames, blank_std=4.0, still_diff=1.5):
+    """프레임(흑백 numpy 배열들) → 문제 목록. 빈 화면(밝기 변화 거의 없음)·정지 화면(연속 프레임이 거의 같음)을 잡는다."""
+    import numpy as np
+    bad = [f"{i + 1}번 프레임 빈 화면" for i, f in enumerate(frames) if float(np.std(f)) < blank_std]
+    diffs = [float(np.mean(np.abs(a.astype(float) - b.astype(float)))) for a, b in zip(frames, frames[1:])]
+    if diffs and max(diffs) < still_diff:
+        bad.append("장면이 움직이지 않음(정지 화면)")
+    return bad
+
+
+def qa(video, n=4):
+    """렌더 뒤 자동 점검(video-hub 규칙): 프레임 n장을 out/qa/ 에 저장하고 빈 화면·정지 화면을 qa.json 에 기록."""
+    import numpy as np
+    from PIL import Image
+    video = Path(video)
+    d = video.parent / "qa"
+    d.mkdir(exist_ok=True)
+    dur = float(_run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]).strip() or 0)
+    frames = []
+    for i in range(n):
+        f = d / f"f{i + 1}.jpg"
+        _run(["ffmpeg", "-y", "-v", "error", "-ss", f"{dur * (i + 0.5) / n:.2f}", "-i", video, "-frames:v", "1", f])
+        frames.append(np.asarray(Image.open(f).convert("L").resize((160, 160))))
+    res = {"duration": round(dur, 1), "problems": judge(frames), "frames": [f"qa/f{i + 1}.jpg" for i in range(n)]}
+    (d / "qa.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
 def make(topic, aspect="16:9", sec=60, look="studio", script=None, log=print):
     """영상 1편 제작 → 최종 mp4 경로. script를 주면 AI 대본 단계를 건너뜀."""
     aspect = aspect if aspect in SIZES else "16:9"
@@ -248,6 +276,12 @@ def make(topic, aspect="16:9", sec=60, look="studio", script=None, log=print):
     meta = {"title": s["title"], "topic": topic, "aspect": aspect, "look": look, "lines": [x["text"] for x in s["lines"]]}
     (proj / "film.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     log("✅ 효과음·자막 완료")
+    try:
+        r = qa(out)
+        meta["qa"] = r["problems"]
+        log("🔎 점검: " + ("문제 없음" if not r["problems"] else ", ".join(r["problems"])) + f" ({r['duration']}초, 프레임 out/qa/)")
+    except Exception as e:  # 점검 실패가 완성본을 막지 않게
+        log(f"🔎 점검 건너뜀: {e}")
     return out, meta
 
 

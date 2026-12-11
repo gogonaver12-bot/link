@@ -51,3 +51,13 @@ def test_supertonic_batch(tmp_path):
     outs = [tmp_path / "a.raw", tmp_path / "b.raw"]
     film.supertonic({"python": sys.executable, "worker": str(worker), "model_dir": "m"}, ["하나", "둘"], outs)
     assert all(o.exists() for o in outs)
+
+
+def test_judge_blank_and_still():
+    np = pytest.importorskip("numpy")
+    flat = np.zeros((16, 16))
+    rng = np.random.default_rng(0)
+    moving = [rng.integers(0, 255, (16, 16)) for _ in range(4)]
+    assert film.judge(moving) == []
+    probs = film.judge([flat, flat, flat])
+    assert "1번 프레임 빈 화면" in probs and any("정지" in p for p in probs)
