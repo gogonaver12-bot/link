@@ -22,6 +22,7 @@ def test_copy_pack_collects_all():
     from tools.game.copy_pack import collect, to_md
     items = collect()
     groups = {i["g"] for i in items}
-    assert groups == {"스킬", "프롬프트", "에이전트"}
-    assert sum(i["g"] == "프롬프트" for i in items) >= 9
+    assert {"공통 스킬", "공통 프롬프트", "새 게임 템플릿", "에이전트", "게임별 프로필"} <= groups
+    assert sum(i["g"] == "공통 프롬프트" for i in items) >= 9
+    assert not any("부서진 왕관" in i["x"] for i in items if i["g"] == "공통 프롬프트")
     assert "# 에이전트:" in to_md(items)

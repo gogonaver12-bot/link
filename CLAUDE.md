@@ -25,7 +25,7 @@
 - 다른 저장소(jarvis-ai-hub·영상 공장·AI 협업)의 프롬프트·규칙은 사용자 승인(2026-11-26)으로 `prompts/<저장소>/`에 공개 통합했다. 키·계정 정보는 옮기지 않는다(통합 전 검사함).
 
 ## 게임 제작 방식 (사용자 지정 2026-12-03)
-- 게임은 코드를 매번 새로 짜지 않고 **스킬·프롬프트·에이전트를 업그레이드하는 방식**으로 만든다: `skills/game-*.md`(제작 규칙) · `prompts/game/`(기획·레벨·밸런스 프롬프트) · `agents/game-*.yaml`(게임팀).
+- 게임은 코드를 매번 새로 짜지 않고 **스킬·프롬프트·에이전트를 업그레이드하는 방식**으로 만든다. 모든 게임 공통: `skills/game-dev-core.md` · `prompts/game/prompts.md` · `agents/game_dev.yaml`. 게임별: `skills/game-<프로젝트>.md` 프로필(새 게임은 `prompts/game/new-project-template.md`로 시작).
 - 개선점이 생기면 원본(스킬·프롬프트·에이전트)을 고치고 `python -m mother hub`로 묶는다. 나중에 게임 전용 세션에 이 묶음을 그대로 옮겨 업그레이드한다.
 - 공유·외부개발용 사본: `gogonaver12-bot/broken-crown-kit`(비공개). 게임 스킬·프롬프트·에이전트를 고치면 키트에도 같이 반영한다.
 - 자동 반영: main에 게임 파일이 바뀌거나 매일 08:17 KST에 `.github/workflows/game-kit-sync.yml`이 키트로 복사한다(`KIT_TOKEN` 시크릿 필요). 수동: `bash tools/game/sync_kit.sh <키트 폴더>`.
