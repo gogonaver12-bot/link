@@ -132,7 +132,55 @@ async function gh(path, opts = {}) {
     Accept: "application/vnd.github+json", Authorization: "Bearer " + token(), "X-GitHub-Api-Version": "2022-11-28",
     ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
   if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 100)}`);
-  return r.status === 204 ? null : r.json();
+  const t = r.status === 204 ? "" : await r.text();
+  return t ? JSON.parse(t) : null;
+}
+/* ───────── 폰에서 키(Secrets) 넣기: 폰에서 암호화(sealed box) → GitHub에 바로 저장. 저장소·채팅엔 안 남음 ───────── */
+let SECRETS = null;  // 등록된 Secret 이름 → 날짜 (값은 GitHub도 안 보여 줌)
+const loadJs = (src) => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok();
+  const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+async function refreshSecrets() {
+  if (!token()) return;
+  try { const j = await gh(`/repos/${REPO}/actions/secrets?per_page=100`); SECRETS = Object.fromEntries(j.secrets.map((x) => [x.name, x.updated_at])); }
+  catch { SECRETS = null; }
+}
+async function putSecret(name, value) {
+  await loadJs("vendor/nacl-fast.min.js"); await loadJs("vendor/blake2b.js");
+  const pk = await gh(`/repos/${REPO}/actions/secrets/public-key`);
+  const rpk = Uint8Array.from(atob(pk.key), (c) => c.charCodeAt(0)), eph = nacl.box.keyPair();
+  const nonce = blake2b(new Uint8Array([...eph.publicKey, ...rpk]), null, 24);
+  const box = nacl.box(new TextEncoder().encode(value), nonce, rpk, eph.secretKey);
+  const sealed = new Uint8Array([...eph.publicKey, ...box]);
+  let bin = ""; sealed.forEach((b) => { bin += String.fromCharCode(b); });
+  await gh(`/repos/${REPO}/actions/secrets/${name}`, { method: "PUT", body: JSON.stringify({ encrypted_value: btoa(bin), key_id: pk.key_id }) });
+}
+const secretSheet = (name) => `<h3>🔑 ${esc(name)} 넣기</h3><p class="sub" style="margin:0">발급받은 키를 붙여넣고 저장 — 폰에서 암호화돼 GitHub 금고(Secrets)에 바로 들어가요</p>
+  <div class="field"><input id="secVal" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 키 붙여넣기"></div>
+  <button class="btn" id="secBtn" data-name="${esc(name)}" style="width:100%">🔒 저장</button>
+  <p class="note">앞뒤 공백·줄바꿈은 자동으로 지워요. 키 값은 이 화면 밖(채팅·메모·저장소)에 남지 않아요.</p>`;
+const secretPermSheet = () => `<h3>토큰에 '키 넣기' 권한이 필요해요</h3><ol class="steps-ol">
+  <li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens">내 토큰 목록</a> → 앱에 넣은 토큰 → <b>Edit</b></li>
+  <li>Repository permissions → <b>Secrets</b> → <b>Read and write</b> → 저장</li>
+  <li>다시 🔑 저장 누르기 (토큰은 그대로 써도 돼요)</li></ol>
+  <p class="sub">또는 <a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">GitHub 화면에서 직접 넣기</a></p>`;
+async function saveSecret(name) {
+  const v = ($("#secVal").value || "").replace(/^\s+|\s+$/g, "").replace(/^["']|["']$/g, "");
+  if (v.length < 8) return toast("키가 너무 짧아요 — 다시 붙여넣어 주세요");
+  if (/\s/.test(v)) return toast("키 중간에 공백이 있어요 — 키만 다시 복사해 주세요");
+  if (!token()) return openSheet(noTokenSheet(""));
+  $("#secBtn").disabled = true; $("#secBtn").textContent = "암호화해서 저장 중…";
+  try {
+    await putSecret(name, v);
+    await refreshSecrets();
+    openSheet(`<h3>✅ ${esc(name)} 저장됨</h3><p class="sub">다음 실행부터 바로 써요. 제대로 되는지 바로 확인해 볼까요?</p>
+      <button class="btn" data-cmd="ai check" data-label="연결 점검" style="width:100%">🩺 연결 점검</button>
+      <button class="btn ghost" data-open="keys" style="width:100%;margin-top:8px">🔑 다른 키 넣기</button>`);
+  } catch (e) {
+    const c = String(e.message).slice(0, 3);
+    if (c === "403" || c === "404") return openSheet(secretPermSheet());
+    if (c === "401") return openSheet(tokenFixSheet("401"));
+    toast("⚠️ 저장 실패 — 잠시 후 다시 해 주세요"); $("#secBtn").disabled = false; $("#secBtn").textContent = "🔒 저장";
+  }
 }
 async function dispatch(command = "daily", goal = "", label = "") {
   const text = goal || command;
@@ -807,17 +855,17 @@ const KEYS = [
     ["GH_SEARCH_TOKEN", "스킬 자동 검색용 · Public repositories 읽기만", "https://github.com/settings/personal-access-tokens/new"]]],
 ];
 const keysSheet = () => {
-  const set = (D && D.keys_set) || {};
+  const set = { ...((D && D.keys_set) || {}) };
+  if (SECRETS) Object.keys(set).forEach((k) => { set[k] = !!SECRETS[k]; });
   const done = Object.values(set).filter(Boolean).length;
-  return `<h3>🔑 키 발급 도우미</h3><p class="sub" style="margin:0">키마다 ① 발급 → ② 이름 복사 → ③ Secrets에 붙여넣기. 등록됨 ${done}/${Object.keys(set).length || 12}</p>
+  return `<h3>🔑 키 넣기</h3><p class="sub" style="margin:0">키마다 ① 발급 → ② 폰에서 바로 넣기. 등록됨 ${done}/${Object.keys(set).length || 12}${SECRETS ? " (실시간)" : ""}</p>
   ${KEYS.map(([group, rows]) => `<div class="section-title"><h2>${group}</h2></div><div class="card">${rows.map(([name, how, url]) => `
     <div class="row" style="flex-wrap:wrap"><span class="dot ${set[name] ? "" : "off"}"></span>
-      <div class="grow"><div class="t" style="font-family:monospace;font-size:13px">${name}</div><div class="m wrap">${set[name] ? "✅ 등록됨" : esc(how)}</div></div>
-      ${set[name] ? "" : `<div style="display:flex;gap:6px;width:100%;margin-top:8px">
+      <div class="grow"><div class="t" style="font-family:monospace;font-size:13px">${name}</div><div class="m wrap">${set[name] ? `✅ 등록됨${SECRETS && SECRETS[name] ? " · " + ago(SECRETS[name]) : ""}` : esc(how)}</div></div>
+      ${set[name] ? `<button class="btn small ghost" data-sec="${name}">바꾸기</button>` : `<div style="display:flex;gap:6px;width:100%;margin-top:8px">
         ${url.startsWith("#") ? `<button class="btn small ghost kb" data-open="google">① 방법</button>` : `<a class="btn small ghost kb" target="_blank" rel="noopener" href="${url}">① 발급</a>`}
-        <button class="btn small ghost kb" data-copy="${name}">② 복사</button>
-        <a class="btn small kb" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">③ 넣기</a></div>`}</div>`).join("")}</div>`).join("")}
-  <p class="note">발급 화면의 키 값은 ③에서 Secret 칸에 붙여넣으세요. 키 값은 채팅·메모에 남기지 마세요.</p>`;
+        <button class="btn small kb" data-sec="${name}">② 폰에서 넣기</button></div>`}</div>`).join("")}</div>`).join("")}
+  <p class="note">키는 폰에서 암호화돼 GitHub 금고에 바로 들어가요(채팅·메모·저장소엔 안 남음). 안 되면 <a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">GitHub 화면에서 직접 넣기</a></p>`;
 };
 const noTokenSheet = (text) => `<h3>실행하려면 한 번만 연결해 주세요</h3>
   <p class="note">명령 <b>“${esc(text)}”</b> 을(를) 복사했어요. 지금은 깃허브 앱에서 <b>Run workflow</b>를 눌러 실행할 수 있어요.</p>
@@ -904,6 +952,9 @@ document.addEventListener("click", (e) => {
     if (note && note.trim()) dispatch(`feedback add ${q(pv.dataset.pvfile)} ${t.toFixed(1)} ${x.toFixed(3)} ${y.toFixed(3)} ${q(note.trim().slice(0, 200))}`, "", "영상 피드백");
     return;
   }
+  const sec = e.target.closest("[data-sec]");
+  if (sec) { openSheet(secretSheet(sec.dataset.sec)); setTimeout(() => $("#secVal") && $("#secVal").focus(), 50); return; }
+  if (e.target.id === "secBtn") return saveSecret(e.target.dataset.name);
   const pcb = e.target.closest("[data-pc]");
   if (pcb) return PC() ? pcRun("/api/pc", { action: pcb.dataset.pc }, pcb.dataset.label || "PC 작업")
     : dispatch(`pc ${pcb.dataset.pc}`, "", `PC로 보냄: ${pcb.dataset.label || "PC 작업"}`);
@@ -928,6 +979,7 @@ document.addEventListener("click", (e) => {
   if (ds.open === "kmong" || ds.open === "agensi") { openSheet("<h3>불러오는 중…</h3>");
     (ds.open === "agensi" ? kmongSheet("agensi", "🌐 Agensi 스킬 판매 (해외 · 달러)") : kmongSheet()).then((h) => { $("#sheetBody").innerHTML = h; }); return; }
   if (ds.open === "hubsearch") return openSheet(hubSheet());
+  if (ds.open === "keys") { openSheet(keysSheet()); refreshSecrets().then(() => { if (!$("#sheet").hidden && $("#sheetBody h3") && /키 넣기/.test($("#sheetBody h3").textContent)) $("#sheetBody").innerHTML = keysSheet(); }); return; }
   if (ds.open) { if (D && !D.empty) openSheet(SHEETS[ds.open](ds.id)); else if (ds.open === "settings") openSheet(settingsSheet()); return; }
   if (ds.idea) return openSheet(ideaSheet(ds.idea));
   if (ds.errlog !== undefined) { const r = D.errors[+ds.errlog];
