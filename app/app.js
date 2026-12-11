@@ -635,6 +635,7 @@ function viewMore() {
     ${item('data-pc="render" data-label="PC 영상공장 렌더"', "🏭", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
     ${item('data-pc="insta" data-label="인스타 저장소 확인"', "📥", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
     ${item('data-pc="update" data-label="자비스 업데이트"', "⬇️", "자비스 업데이트", "PC 자비스를 최신 버전으로")}
+    ${PC() ? item('data-pc="keys" data-label="PC 키 넣기"', "🔑", "PC 키 넣기", "이 PC 전용 키 파일(.env)을 메모장으로 열기 — 저장소엔 안 올라감") : ""}
     <div class="row"><input id="pcCmd" placeholder='PC에서 실행할 명령 (예: film "블랙홀" --aspect 9:16)' style="flex:1">
       <button class="btn small" id="pcCmdBtn">보내기</button></div>
     ${(PCT.tasks || []).slice(-5).reverse().map((t) => `<div class="row"><div class="score" style="font-size:16px">${t.status === "done" ? "✅" : t.status === "failed" ? "⚠️" : "⏳"}</div>

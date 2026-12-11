@@ -5,6 +5,8 @@ PC 전용: 영상공장 대기열 렌더(Supertonic), 인스타 저장소 확인
 안전: 127.0.0.1 에서만 열림 · 실행마다 시작 때 만든 키(헤더) + 같은 출처 확인 · `python -m mother <명령>` 만 실행(셸 없음).
 """
 import json
+import os
+import shutil
 import re
 import secrets
 import shlex
@@ -28,6 +30,32 @@ PC_ACTIONS = {  # 앱 'PC 전용' 버튼 → 실제 명령 (mother 밖의 것은
 }
 
 
+def load_env(override=True):
+    """PC의 .env(키 보관, 저장소엔 안 올라감)를 읽어 실행하는 명령에 넘김. 키 이름 개수만 돌려줌(값은 출력 안 함)."""
+    f = ROOT / ".env"
+    n = 0
+    if f.exists():
+        for line in f.read_text(encoding="utf-8-sig").splitlines():
+            k, sep, v = line.partition("=")
+            k, v = k.strip(), re.split(r"\s+#", v, maxsplit=1)[0].strip().strip('"').strip("'")
+            if sep and re.fullmatch(r"[A-Z][A-Z0-9_]*", k) and v:
+                if override or k not in os.environ:
+                    os.environ[k] = v
+                n += 1
+    return n
+
+
+def open_keys():
+    """🔑 PC 키 넣기: .env 가 없으면 .env.example 로 만들고 메모장으로 엶. 저장하면 다음 명령부터 바로 적용."""
+    f = ROOT / ".env"
+    if not f.exists() and (ROOT / ".env.example").exists():
+        shutil.copy(ROOT / ".env.example", f)
+    if sys.platform == "win32":
+        subprocess.Popen(["notepad.exe", str(f)])
+        return "📝 메모장에 키 파일(.env)을 열었어요 — '이름=값' 으로 넣고 저장하면 다음 명령부터 적용돼요"
+    return f"📝 이 파일에 키를 넣어 주세요: {f}"
+
+
 def commands():
     """mother 하위 명령 이름 목록 (__main__.py 의 add_parser 에서 읽음)."""
     src = (ROOT / "mother" / "__main__.py").read_text(encoding="utf-8")
@@ -47,6 +75,7 @@ def command_args(text):
 
 def execute(args, label, jid):
     """실행 → (성공?, 출력). 폰 앱과 같은 '최근 명령 결과'에도 남김."""
+    load_env()  # 방금 넣은 키도 바로 반영
     r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=3600)
     out = (r.stdout or "") + (("\n" + r.stderr[-1500:]) if r.returncode else "")
     tmp = ROOT / "data" / "cache" / f"pc-{jid}.txt"
@@ -197,6 +226,10 @@ class H(SimpleHTTPRequestHandler):
                     args, label = [sys.executable, "-m", "mother", "run", body["goal"]], body.get("label") or "목표"
                 else:
                     args, label = command_args(body.get("command") or "daily"), body.get("label") or body.get("command", "")[:40]
+            elif self.path == "/api/pc" and body.get("action") == "keys":
+                jid = secrets.token_hex(4)
+                JOBS[jid] = {"status": "done", "label": "PC 키 넣기", "result": open_keys(), "started": time.time()}
+                return self._json({"id": jid})
             elif self.path == "/api/pc" and body.get("action") in PC_ACTIONS:
                 args, label = PC_ACTIONS[body["action"]], body.get("label") or body["action"]
             else:
@@ -211,6 +244,8 @@ class H(SimpleHTTPRequestHandler):
 
 def serve(port=8765, open_browser=True):
     srv = ThreadingHTTPServer(("127.0.0.1", port), H)
+    n = load_env()
+    print(f"🔑 PC 키 {n}개 읽음 (.env)" if n else "🔑 PC 키가 아직 없어요 — 앱 더보기 → PC 전용 → 🔑 PC 키 넣기", flush=True)
     url = f"http://127.0.0.1:{port}/app/#pckey={KEY}"
     print(f"🤖 JARVIS PC 실행 중 → {url}\n   이 창을 닫으면 꺼져요.", flush=True)
     if (ROOT / ".git").exists():

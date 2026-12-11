@@ -89,3 +89,13 @@ def test_phone_to_pc_queue(tmp_path, monkeypatch):
     assert [t["status"] for t in d["tasks"]] == ["done", "done"] and d["seen"]
     assert any(c[0] == "push" for c in git_calls)
     assert pcapp.poll_once() == 0
+
+
+def test_load_env_reads_keys_without_printing(tmp_path, monkeypatch):
+    monkeypatch.setattr(pcapp, "ROOT", tmp_path)
+    (tmp_path / ".env").write_text('GEMINI_API_KEY=abc   # 메모\nGROQ_API_KEY=\n# X=1\nbad line\nOPENAI_API_KEY="q w"\n', encoding="utf-8")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert pcapp.load_env() == 2
+    import os
+    assert os.environ["GEMINI_API_KEY"] == "abc" and os.environ["OPENAI_API_KEY"] == "q w"
