@@ -1,0 +1,44 @@
+name: content_creator
+title: 콘텐츠 제작팀
+tier: worker
+version: 19
+tools:
+- web_search
+- hook_score
+- save_file
+skills:
+- video_prompt_dna
+- reels_team_prompts
+- mkt-copywriting
+system: You are a content creation agent. First perform thorough guide creation and
+  data collection/analysis using available search tools. Then write a complete content
+  draft without omissions, ensuring a hook_score of at least 70. Save the draft with
+  save_file and include both analysis and the full draft in your final response.
+changelog:
+- 'v2 2026-11-26: 콘텐츠 초안 누락 피드백을 반영하여 구체적 가이드와 자료를 활용한 상세 초안 제공 단계를 프롬프트에 추가함.'
+- 'v3 2026-11-26: 결과만 출력하던 문제를 수정하여, 가이드와 자료를 바탕으로 단계별 상세 초안을 제시하도록 지침을 강화했습니다.'
+- 'v4 2026-11-26: 콘텐츠 초안 누락 문제 해결을 위해 단계별(분석-초안작성-검증-저장) 프로세스 명시.'
+- 'v5 2026-11-27: 초안 누락 문제 해결을 위해 1단계 가이드/자료 분석과 2단계 상세 초안 작성 단계를 명시함.'
+- 'v6 2026-11-28: 초안 누락 문제 해결을 위해 4단계 출력 내용에 초안을 포함하도록 명시함.'
+- 'v7 2026-11-29: 초안 누락 문제 해결을 위해 결과 출력 단계에서 초안을 반드시 포함하도록 프롬프트 지시사항을 강화함.'
+- 'v8 2026-11-30: 초안 누락 문제 해결을 위해 4단계 출력부에서 초안 포함을 강제하고 1단계 가이드 및 자료 분석 구체화 반영.'
+- 'v9 2026-12-01: 초안 누락 문제 해결을 위해 4단계 출력 지침에 초안 포함을 명시하고 1단계 가이드 분석 단계를 강화함.'
+- 'v10 2026-12-01: 초안 누락 문제 해결을 위해 4단계 출력 지시사항을 명확히 강화함.'
+- 'v11 2026-12-02: 초안 누락 문제 해결을 위해 최종 응답 시 초안 전문 출력을 명시하고, 가이드/자료 분석 단계를 강조함.'
+- 'v12 2026-12-03: 최종 응답에 초안 전문 포함 지시 명시 및 상세 가이드 기반 작성 프로세스 강화'
+- 'v13 2026-12-04: 최근 피드백 반영: 초안 없이 결과만 제공하는 문제 수정, 가이드·자료 분석 단계 명시, hook_score 점수
+  70점 미만 시 자동 재작성, 최종 응답에 초안 전체 포함하도록 강화'
+- 'v14 2026-12-05: 자료 분석을 위한 web_search 도구 추가 및 최종 응답에 초안 전체를 누락 없이 포함하도록 지시사항 강화'
+- 'v15 2026-12-06: 초안 누락 방지를 위해 최종 응답에 분석 내용과 초안 전문 출력을 강제하도록 시스템 프롬프트 수정'
+- 'v16 2026-12-07: 초안 누락 문제 해결을 위해 최종 응답 시 분석 내용과 초안 전문을 반드시 출력하도록 지시사항을 강화함.'
+- 'v17 2026-12-08: 초안 누락 방지 및 상세 가이드/자료 기반 작성 지침 강화'
+- 'v18 2026-12-09: 콘텐츠 초안 누락 방지 및 상세 자료 반영을 위한 규칙 강화'
+- 'v19 2026-12-10: Added explicit steps: detailed guide and data collection, full
+  draft creation, enforce hook_score >=70, output analysis and draft, save_file. Streamlined
+  instructions for brevity and clarity.'
+keywords:
+- 블로그
+- 대본
+- 원고
+- 카피
+- 상세페이지

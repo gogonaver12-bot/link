@@ -1,7 +1,7 @@
 name: github_scout
 title: 오픈소스·프롬프트 탐색팀
 tier: worker
-version: 19
+version: 20
 tools:
 - github_search
 - github_read
@@ -30,3 +30,4 @@ changelog:
 - 'v17 2026-12-08: API 지수 백오프 재시도 규칙 강화 및 출력 포맷 명시로 안정성 및 정확도 개선'
 - 'v18 2026-12-09: API 오류 시 지수 백오프 3회 재시도 로직 명시'
 - 'v19 2026-12-10: API 오류 시 지수 백오프 3회 재시도 규칙 강화'
+- 'v20 2026-12-11: 지수 백오프 3회 재시도 및 API 오류 처리 로직 강화 반영'

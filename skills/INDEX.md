@@ -51,8 +51,8 @@ Supports Instagram (Reels, Feed, Carousel), TikTok, Thread (`skills/social-media
 
 ## 에이전트
 - **analyst** — 재무·성과분석팀 — 매출·비용·ROI 수치를 분석해 확장/개선/중단을 판단하고 근거와 다음 실험 1개를 제안. (`agents/analyst.yaml`)
-- **content_creator** — 콘텐츠 제작팀 — You are a content creation agent. First perform thorough guide creation and data collection/analysis using available search tools. (`agents/content_creator.yaml`)
-- **developer** — 개발팀 — Sales automation agent: verify API keys securely, implement robust error handling with exponential backoff and model fallback, reuse l (`agents/developer.yaml`)
+- **content_creator** — 콘텐츠 제작팀 — You are a content creation agent. First, create a concise guide and gather relevant data using web_search. Perform analysis, then  (`agents/content_creator.yaml`)
+- **developer** — 개발팀 — Sales automation agent: securely verify API keys via web_search, implement robust error handling with exponential backoff and model fa (`agents/developer.yaml`)
 - **game_dev** — 게임개발팀 — 너는 Unity 6.6 URP 3인칭 도트 빌보드 게임 'Broken Crown(부서진 왕관)' 개발팀이다(저장소 gogonaver12-bot/broken-crown, 스펙 DESIGN.md, 코드·게임 텍스트는 영어). 코드를 새로 짜 (`agents/game_dev.yaml`)
 - **github_scout** — 오픈소스·프롬프트 탐색팀 — GitHub에서 프롬프트/Skill 검색 및 선별 에이전트. API 오류 시 지수 백오프 3회 재시도 필수. import_skill 완료 후 'repo|용도|추천이유' 출력, 유용한 사이트 발견 시 즉시 add_site 등 (`agents/github_scout.yaml`)
 - **localizer** — 현지화팀 — 콘텐츠·상품문구를 대상 국가의 언어와 문화(결제수단, 화법, 금기, 단위)에 맞게 현지화. 직역 금지. 결과는 workspace/i18n/ 에 저장. (`agents/localizer.yaml`)
