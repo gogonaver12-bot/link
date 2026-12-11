@@ -15,7 +15,7 @@
 - 불법·약관위반 수단(가짜 계정 대량생성, 허위리뷰, 스팸, 무단 재업로드)은 쓰지 않는다.
 
 ## 구조
-- `mother/` 마더 에이전트(CEO·팀·사업·AI 16종 라우터) · `agents/*.yaml` 팀 · `config.yaml` 설정
+- `mother/` 마더 에이전트(CEO·팀·사업·AI 17종 라우터) · `agents/*.yaml` 팀 · `config.yaml` 설정
 - `shorts_factory/` 숏츠 자동 제작 · `jarvis/jobs.json` 작업큐 · `data/` 장부·평가·에러 · `reports/` 결과
 - 예정: PC 버전(`jarvis-ai-hub`, 윈도우 로컬 데이터)을 이 저장소로 통합. 데이터는 `data/` 형식으로 가져오고, 기능은 `mother/` 모듈로 합친다.
 

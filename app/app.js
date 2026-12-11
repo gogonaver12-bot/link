@@ -20,7 +20,7 @@ let bizFilter = "all";
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
   ollama: "Ollama", openai: "ChatGPT", deepseek: "DeepSeek", xai: "Grok", qwen: "Qwen", moonshot: "Kimi", together: "Together",
-  upstage: "Upstage Solar", clova: "HyperCLOVA X", perplexity: "Perplexity" };
+  upstage: "Upstage Solar", clova: "HyperCLOVA X", perplexity: "Perplexity", meta: "Meta AI (Llama)" };
 const STATUS = { active: "진행중", candidate: "후보", killed: "탈락" };
 const ACTION = { scale: "확장", upgrade: "개선", kill: "탈락", watch: "관찰" };
 const CRIT = { demand: "수요", low_competition: "낮은 경쟁", low_cost: "낮은 비용", speed_to_revenue: "수익 속도", scalability: "확장성", low_risk: "낮은 위험" };
@@ -851,6 +851,7 @@ const KEYS = [
   ["⭐ 품질·분석 (선택)", [
     ["ANTHROPIC_API_KEY", "Claude · 유료 · 계획·검수 품질↑ (CLAUDE_API_KEY 이름도 인식)", "https://console.anthropic.com/settings/keys"],
     ["OPENAI_API_KEY", "ChatGPT · 유료 (CHATGPT_API_KEY 이름도 인식)", "https://platform.openai.com/api-keys"],
+    ["LLAMA_API_KEY", "Meta AI 라마 공식 API · API Keys → Create", "https://llama.developer.meta.com/"],
     ["YOUTUBE_API_KEY", "YouTube Data API v3 사용 → 사용자 인증 정보 → API 키", "https://console.cloud.google.com/apis/credentials"],
     ["GH_SEARCH_TOKEN", "스킬 자동 검색용 · Public repositories 읽기만", "https://github.com/settings/personal-access-tokens/new"]]],
 ];
