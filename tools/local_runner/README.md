@@ -12,3 +12,8 @@
 - 앱 🎞 시네마틱 다큐 → 🖥 PC 영상공장, 또는 `python -m mother local plan film "주제"`
 - PC 준비: `pip install -r .claude/skills/cinematic-film/requirements.txt` + ffmpeg
 - 목소리: `local_config.json`에 `"film_tts_cmd"` 넣기(예: Supertonic 파이썬 명령, `{txt}` 텍스트 파일을 읽어 `{out}` wav로 저장). 비우면 edge-tts.
+
+## JARVIS PC 프로그램 (폰 앱과 같은 화면)
+- `C:\link\JARVIS.bat` 더블클릭 → 브라우저에 자비스 앱이 열리고, 버튼을 누르면 GitHub 대신 **이 PC에서 바로 실행**돼요(토큰 필요 없음).
+- 더보기 → 🖥 PC 전용: 영상공장 대기열 렌더 · 인스타 저장소 확인 · 자비스 업데이트. 🧩 모든 서비스: 사이트·아티팩트·저장소 한곳에.
+- 안전: 127.0.0.1 에서만 열리고, 실행할 때마다 새 키를 만들어 같은 창에서만 명령이 통해요. `python -m mother app` 과 같아요.

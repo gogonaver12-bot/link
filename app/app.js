@@ -15,6 +15,7 @@ const guessRepo = () => {
 };
 let REPO = guessRepo();
 let D = null;          // dashboard.json
+let SERVICES = [];     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
@@ -86,6 +87,7 @@ async function load(silent) {
   try {
     D = JSON.parse(await fetchText("data/dashboard.json"));
     if (D.repo) REPO = D.repo;
+    try { SERVICES = JSON.parse(await fetchText("data/services.json")); } catch { /* 목록 없어도 앱은 동작 */ }
     $("#company").textContent = D.company || "LINK AI Company";
     if (!silent) toast("최신 데이터로 갱신했어요");
   } catch {
@@ -95,8 +97,35 @@ async function load(silent) {
   render();
 }
 
-/* ───────── GitHub 실행 ───────── */
+/* ───────── GitHub 실행 (PC 프로그램에서 열면 이 PC에서 바로 실행) ───────── */
 const token = () => store.get("gh_token");
+if (location.hash.startsWith("#pckey=")) { try { sessionStorage.setItem("pckey", location.hash.slice(7)); } catch { /* 저장 불가 */ } history.replaceState(null, "", "#home"); }
+const pcKey = () => { try { return sessionStorage.getItem("pckey") || ""; } catch { return ""; } };
+const PC = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !!pcKey();
+async function pcApi(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "X-Jarvis-Key": pcKey(), "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error(`${r.status}`);
+  return r.json();
+}
+async function pcRun(path, body, label) {  // PC 실행: 진행 카드는 그대로, 끝나면 결과 시트
+  try {
+    const { id } = await pcApi(path, { ...body, label });
+    closeSheet();
+    RUN = { status: "in_progress", label, started: Date.now(), steps: [] }; render();
+    toast(`🖥 ${label} — 이 PC에서 실행 중`);
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const j = await pcApi(`/api/job?id=${id}`);
+      if (j.status === "done" || j.status === "error" || j.status === "unknown") {
+        RUN = { ...RUN, status: "completed", conclusion: j.status === "done" ? "success" : "failure", ended: Date.now() }; paintRun();
+        openSheet(`<h3>${j.status === "done" ? "✅" : "⚠️"} ${esc(label)}</h3><pre class="wrap" style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(j.result || "")}</pre>`);
+        setTimeout(() => load(true), 1500);
+        return;
+      }
+    }
+  } catch (e) { toast("⚠️ PC 실행 실패 — JARVIS.bat 창이 켜져 있는지 확인해 주세요"); }
+}
 async function gh(path, opts = {}) {
   const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
     Accept: "application/vnd.github+json", Authorization: "Bearer " + token(), "X-GitHub-Api-Version": "2022-11-28",
@@ -106,6 +135,7 @@ async function gh(path, opts = {}) {
 }
 async function dispatch(command = "daily", goal = "", label = "") {
   const text = goal || command;
+  if (PC()) return pcRun("/api/run", { command, goal }, label || cmdName(command));
   if (!token()) {
     try { await navigator.clipboard.writeText(text); } catch { /* 복사 불가 */ }
     openSheet(noTokenSheet(text));
@@ -599,7 +629,17 @@ function viewMore() {
     ${item('data-open="hubsearch"', "🔎", "통합 검색", "회사 스킬·프롬프트·에이전트 + skills.sh + 깃허브 + 웹을 한 번에")}
     ${item('data-open="keys"', "🔑", "키 도우미", "API 키 이름 복사 · 발급 링크")}
     ${item('data-open="google"', "🔗", "구글 연결", "유튜브 · 블로그 1회 연결")}
-    ${item('data-open="settings"', "⚙️", "설정", "토큰 · 테마")}</div>`;
+    ${item('data-open="settings"', "⚙️", "설정", "토큰 · 테마")}</div>
+  ${PC() ? `<div class="section-title"><h2>🖥 PC 전용</h2></div><div class="card">
+    ${item('data-pc="render" data-label="PC 영상공장 렌더"', "🏭", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 이 PC에서 만들기")}
+    ${item('data-pc="insta" data-label="인스타 저장소 확인"', "📥", "인스타 저장소 확인", "로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
+    ${item('data-pc="update" data-label="자비스 업데이트"', "⬇️", "자비스 업데이트", "최신 버전 받기 (git pull)")}</div>` : ""}
+  ${SERVICES.length ? `<div class="section-title"><h2>🧩 모든 서비스 ${SERVICES.length}개</h2></div>${[...new Set(SERVICES.map((x) => x.group))].map((g) => `
+    <div class="m" style="margin:10px 4px 4px">${esc(g)}</div><div class="card">${SERVICES.filter((x) => x.group === g).map((x) =>
+      x.go ? item(`data-go="${esc(x.go)}"`, x.ico, esc(x.name), esc(x.desc))
+      : x.report ? item(`data-go="#report=${encodeURIComponent(x.report)}"`, x.ico, esc(x.name), esc(x.desc))
+      : `<a class="row tap" href="${esc(x.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="score" style="font-size:20px">${x.ico}</div>
+        <div class="grow"><div class="t">${esc(x.name)}</div><div class="m">${esc(x.desc)}</div></div><span class="m">↗</span></a>`).join("")}</div>`).join("")}` : ""}`;
 }
 function videoSheet(k) {
   const v = (D.videos || [])[+k]; if (!v) return "";
@@ -857,6 +897,8 @@ document.addEventListener("click", (e) => {
     if (note && note.trim()) dispatch(`feedback add ${q(pv.dataset.pvfile)} ${t.toFixed(1)} ${x.toFixed(3)} ${y.toFixed(3)} ${q(note.trim().slice(0, 200))}`, "", "영상 피드백");
     return;
   }
+  const pcb = e.target.closest("[data-pc]");
+  if (pcb) return pcRun("/api/pc", { action: pcb.dataset.pc }, pcb.dataset.label || "PC 작업");
   const lk = e.target.closest("[data-lk]");
   if (lk) { lk.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === lk)); return; }
   const sv = e.target.closest("[data-svc]");

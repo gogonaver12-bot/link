@@ -192,6 +192,8 @@ def main(argv=None):
     fm.add_argument("topic"); fm.add_argument("--aspect", default="16:9"); fm.add_argument("--sec", type=int, default=60)
     fm.add_argument("--look", default="studio"); fm.add_argument("--plan", default="", help="(PC용) 대본 JSON 파일")
     fm.add_argument("--output", default="", help="(PC용) 결과 mp4를 둘 폴더")
+    pa = sp.add_parser("app", help="JARVIS PC 프로그램: 내 PC에서 앱을 열고 명령을 이 PC에서 바로 실행 (JARVIS.bat)")
+    pa.add_argument("--port", type=int, default=8765); pa.add_argument("--no-browser", action="store_true")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
     sp.add_parser("bisa", help='AI 비서: bisa "오더"(PPT 강의·조사자료·이미지 자동) / list / add / plugin / feedback / upgrade / sessions / absorb'
                   ).add_argument("words", nargs="*")
@@ -365,6 +367,9 @@ def main(argv=None):
     elif x.cmd == "shorts":
         from . import publish
         p(publish.skip(x.skip) if x.skip else publish.shorts(private=x.private, topic=x.topic))
+    elif x.cmd == "app":
+        from . import pcapp
+        pcapp.serve(x.port, not x.no_browser)
     elif x.cmd == "film":
         from . import film
         p(film.run(x.topic, x.aspect, x.sec, x.look, x.plan, x.output))

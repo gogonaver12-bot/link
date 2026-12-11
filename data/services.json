@@ -1,0 +1,17 @@
+[
+  {"group": "자비스", "ico": "🤖", "name": "JARVIS 앱 (이 화면)", "desc": "사업·영상·팀·AI·보고서·명령 — 폰·PC 홈 화면에 추가", "url": "https://gogonaver12-bot.github.io/link/app/"},
+  {"group": "자비스", "ico": "🖥", "name": "JARVIS PC 프로그램", "desc": "PC에서 JARVIS.bat 더블클릭 → 같은 앱이 열리고 명령이 내 PC에서 바로 실행 · PC 전용 버튼(영상공장·인스타·업데이트)", "url": "https://github.com/gogonaver12-bot/link/blob/main/JARVIS.bat"},
+  {"group": "영상", "ico": "🎬", "name": "영상 제작", "desc": "AI 숏츠 · 시네마틱 다큐 · PC 렌더(공포·뉴스·다큐)", "go": "#make"},
+  {"group": "영상", "ico": "▶️", "name": "영상 확인", "desc": "만든 영상 미리보기 · 유튜브 성과", "go": "#videos"},
+  {"group": "영상", "ico": "🎭", "name": "AI 스토리 드라마", "desc": "회차형 실사·애니 드라마 · Flow 캐릭터 고정", "go": "#story"},
+  {"group": "영상", "ico": "🏭", "name": "자비스 영상공장 (PC)", "desc": "Supertonic 목소리 · Blender 3D 쇼츠 저장소", "url": "https://github.com/gogonaver12-bot/JARVIS-VIDEO-FACTORY"},
+  {"group": "사업", "ico": "💼", "name": "사업·수익", "desc": "아이디어 발굴 · 생존 테스트 · 매출 기록", "go": "#biz"},
+  {"group": "사업", "ico": "🛒", "name": "판매 상품 (Agensi)", "desc": "숏츠 오토파일럿 · 훅 채점기 · AI 드라마 파이프라인 · 생존 테스트", "url": "https://gogonaver12-bot.github.io/link/app/agensi/listings.json"},
+  {"group": "사업", "ico": "⚙️", "name": "자동화 파이프라인", "desc": "하고 싶은 일 → 팀·스킬·일정 자동", "go": "#pipes"},
+  {"group": "생활·교육", "ico": "🏋️", "name": "회원 운동·식단 관리", "desc": "루틴·스케줄·식단·관리표 · 회원 공유 링크", "url": "https://gogonaver12-bot.github.io/link/fitness/"},
+  {"group": "생활·교육", "ico": "📚", "name": "교육집 · 운동 카드", "desc": "운동 카드 16개 · 3D 동작 (Claude 아티팩트)", "url": "https://claude.ai/artifact/TkDF3JwJuHFFzPMkPnqaFj"},
+  {"group": "생활·교육", "ico": "💆", "name": "마사지 부위 지도", "desc": "부위별 지도 · 논문 25편 (Claude 아티팩트)", "url": "https://claude.ai/artifact/KBLKvUE7tT4pkecNdRwQoB"},
+  {"group": "도구", "ico": "📋", "name": "ChatGPT·Claude 프롬프트 복사", "desc": "붙여넣기용 업무 프롬프트 (Claude 아티팩트)", "url": "https://claude.ai/artifact/XGXogR7fV2SeLpMpRJawCn"},
+  {"group": "도구", "ico": "🎮", "name": "부서진 왕관 게임 키트", "desc": "게임 스킬·프롬프트·에이전트 (비공개 저장소)", "url": "https://github.com/gogonaver12-bot/broken-crown-kit"},
+  {"group": "도구", "ico": "🧠", "name": "스킬·에이전트 목록", "desc": "모든 세션이 쓰는 회사 스킬 (skills/INDEX.md)", "report": "skills/INDEX.md"}
+]
