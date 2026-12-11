@@ -12,4 +12,5 @@ cp .claude/agents/game-*.md "$K/.claude/agents/"
 cp tools/game/*.py "$K/tools/game/"; touch "$K/tools/__init__.py"
 cp tests/test_game_tools.py "$K/tests/"
 sed -i 's#prompts/game/prompts.md#prompts/game-prompts.md#g' "$K"/skills/*.md "$K"/agents/*.yaml "$K"/.claude/agents/*.md "$K"/.claude/skills/*/SKILL.md
+python tools/game/copy_pack.py --out "$K/COPY.md" >/dev/null && sed -i "s|prompts/game/prompts.md|prompts/game-prompts.md|g" "$K/COPY.md"
 echo "✅ 키트 동기화 → $K"

@@ -14,7 +14,7 @@ SKILLS = [("game-broken-crown", "부서진 왕관 제작 규칙", "게임 정보
 def collect(root=Path(".")):
     items = [{"g": "스킬", "t": t, "d": d, "x": (root / f"skills/{n}.md").read_text(encoding="utf-8").strip()}
              for n, t, d in SKILLS if (root / f"skills/{n}.md").exists()]
-    p = (root / "prompts/game/prompts.md").read_text(encoding="utf-8")
+    p = (root / ("prompts/game/prompts.md" if (root / "prompts/game/prompts.md").exists() else "prompts/game-prompts.md")).read_text(encoding="utf-8")
     for m in re.finditer(r"## (\d+)\. ([^\n]+)\n(.*?)(?=\n## |\Z)", p, re.S):
         items.append({"g": "프롬프트", "t": f"{m.group(1)}. {m.group(2)}", "d": "",
                       "x": m.group(3).strip().strip('"')})
