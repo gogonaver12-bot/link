@@ -93,6 +93,14 @@ def cmd_daily():
                 raise
             except Exception as e:
                 log += [f"## {name}", f"- 실패: {type(e).__name__}: {str(e)[:150]}"]
+        try:  # 움직이는 장면이 모자라 멈춘 회차: 매일 무료 영상 AI 사용량으로 이어서 만들고, 다 움직이면 완성·업로드
+            from . import story
+            waiting = [b for b in story.all_series() if (story.DIR / b["slug"] / "plan.json").exists()
+                       and (store.DATA / f"story_wait_{b['slug']}.json").exists()]
+            if waiting:
+                log += ["## ⏸ 움직이는 장면 이어서 만들기", story.render_episode(waiting[0]["slug"])[-600:]]
+        except Exception as e:
+            log += ["## ⏸ 움직이는 장면 이어서 만들기", f"- 실패: {str(e)[:150]}"]
         try:  # 드라마 계정이 연결됐으면 보관함에 쌓인 AI 실사 드라마부터 그 계정에 업로드
             from . import backlog
             done_bl = backlog.flush()
@@ -177,14 +185,20 @@ def main(argv=None):
     st.add_argument("action", choices=["new", "next", "list", "plan", "render"]); st.add_argument("arg", nargs="?", default="")
     st.add_argument("--genre", default=""); st.add_argument("--private", action="store_true")
     st.add_argument("--minutes", type=float, default=0, help="이번 화 길이(분) — 예: --minutes 5")
+    st.add_argument("--visual", default="", help="화풍: anime(3D 애니) — 기본은 실사 드라마")
     od = sp.add_parser("order", help="크몽·숨고 주문 처리: order <blog|review|detail|translate|ppt> \"고객 요청\"")
     od.add_argument("service"); od.add_argument("request")
+    fm = sp.add_parser("film", help='시네마틱 다큐 영상: film "주제" [--aspect 9:16] [--sec 60] [--look studio|charcoal|blueprint|night|paper]')
+    fm.add_argument("topic"); fm.add_argument("--aspect", default="16:9"); fm.add_argument("--sec", type=int, default=60)
+    fm.add_argument("--look", default="studio"); fm.add_argument("--plan", default="", help="(PC용) 대본 JSON 파일")
+    fm.add_argument("--output", default="", help="(PC용) 결과 mp4를 둘 폴더")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
     sp.add_parser("bisa", help='AI 비서: bisa "오더"(PPT 강의·조사자료·이미지 자동) / list / add / plugin / feedback / upgrade / sessions / absorb'
                   ).add_argument("words", nargs="*")
-    lc = sp.add_parser("local", help="PC 렌더 쇼츠: local plan <horror|ainews> \"브리프\" [--speed 0.85] / local list")
+    lc = sp.add_parser("local", help="PC 렌더 쇼츠: local plan <horror|ainews|film> \"브리프\" [--speed 0.85] / local list")
     lc.add_argument("action", choices=["plan", "list"]); lc.add_argument("kind", nargs="?", default="horror")
     lc.add_argument("brief", nargs="?", default=""); lc.add_argument("--speed", type=float)
+    lc.add_argument("--aspect", default="9:16"); lc.add_argument("--look", default="studio")
     fb = sp.add_parser("feedback", help="영상 피드백 핀: feedback add <파일> <초> <x> <y> \"메모\" / feedback rules")
     fb.add_argument("action", choices=["add", "rules"]); fb.add_argument("file", nargs="?", default="")
     fb.add_argument("t", nargs="?", default="0"); fb.add_argument("x", nargs="?", default="0.5"); fb.add_argument("y", nargs="?", default="0.5")
@@ -351,6 +365,9 @@ def main(argv=None):
     elif x.cmd == "shorts":
         from . import publish
         p(publish.skip(x.skip) if x.skip else publish.shorts(private=x.private, topic=x.topic))
+    elif x.cmd == "film":
+        from . import film
+        p(film.run(x.topic, x.aspect, x.sec, x.look, x.plan, x.output))
     elif x.cmd == "motion":
         from . import motion
         p(motion.learn(x.genre, x.links, x.kind))
@@ -359,8 +376,10 @@ def main(argv=None):
         if x.action == "list":
             p("\n".join(f"- {b['slug']}: {b['title']} ({len(b['made'])}화)" for b in story.all_series()) or "시리즈 없음")
         elif x.action == "new":
-            b, log = story.new_series(x.arg, x.genre)
+            b, log = story.new_series(x.arg, x.genre, x.visual)
             p("\n".join(log))
+            if x.minutes:
+                story.plan_episode(b["slug"], x.minutes)
             p(story.episode(b["slug"], x.private))
         else:
             slug = x.arg or (story.all_series() or [{}])[-1].get("slug", "")
@@ -376,7 +395,7 @@ def main(argv=None):
         if x.action == "list":
             p("\n".join(f"- [{j['status']}] {j['title']} ({j['kind']})" for j in localshorts.jobs()) or "대기열 없음")
         else:
-            p(localshorts.plan(x.kind, x.brief or "요즘 화제가 될 만한 주제", x.speed))
+            p(localshorts.plan(x.kind, x.brief or "요즘 화제가 될 만한 주제", x.speed, x.aspect, x.look))
     elif x.cmd == "feedback":
         from . import vfeedback
         if x.action == "add":

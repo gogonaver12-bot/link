@@ -24,6 +24,25 @@ VOICES = {  # edge-tts 목소리|음높이|속도
 STYLE = ("photorealistic live-action K-drama film still, cinematic lighting with soft key light "
          "and rim light, sharp focus on the eyes, natural color grading, "
          "vertical 9:16 composition with the subject in the upper two-thirds, no text, no letters, no watermark, no cartoon, no 3d render")
+ANIME_STYLE = ("high-quality 3D anime style render, expressive cartoon faces with big eyes, soft colorful studio lighting, clean stylized "
+               "textures, bright cozy color palette, vertical 9:16 composition, no text, no letters, no watermark, not photorealistic")
+
+
+def _style(b):
+    """시리즈 화풍: visual=anime 이면 3D 애니, 아니면 실사 드라마."""
+    return ANIME_STYLE if b.get("visual") == "anime" else STYLE
+
+
+def _need_motion():
+    """사장님 지시(2026-12-07): 사진만 나오는 장면 금지. (오프라인 테스트만 STORY_ALLOW_STILLS=1 로 끔)"""
+    import os
+    return _cfg().get("require_motion", True) and os.getenv("STORY_ALLOW_STILLS") != "1"
+
+
+def _is_comedy(b):
+    return bool(re.search(r"코미디|개그|comedy|sitcom|시트콤", (b.get("genre", "") + b.get("tone", "")), re.I))
+
+
 RULES = ("규칙: 오리지널 캐릭터만 — 기존 작품·캐릭터의 이름·외모·설정을 쓰지 않는다(공공 영역 전설·신화는 가능, "
          "SCP 재단 소재는 CC BY-SA 출처 표기). 실존 인물·혐오·선정적 묘사 금지. 대사는 짧고 자연스러운 한국어.")
 
@@ -97,7 +116,7 @@ def _jpg(png, out, width=640):
     return out
 
 
-def new_series(logline, genre=""):
+def new_series(logline, genre="", visual=""):
     bible, used = _json(
         f"로그라인: {logline}\n장르: {genre or '알아서'}\n\n이 로그라인으로 세로 숏드라마 시리즈 바이블을 JSON으로: "
         '{"title":"한국어 제목","title_en":"english slug words","genre":"","logline":"","tone":"",'
@@ -109,6 +128,8 @@ def new_series(logline, genre=""):
         "핵심 비밀은 마지막 화 근처에서 공개. SCP 장르면 오리지널 SCP 개체(번호·등급·특수 격리 절차)를 새로 만들고 기존 SCP 문서 내용은 쓰지 않음. "
         + RULES, "story_writer")
     bible["slug"] = slugify(bible.get("title_en") or bible.get("title", ""))
+    if visual:
+        bible["visual"] = visual  # anime: 3D 애니 화풍
     if (DIR / bible["slug"]).exists():
         bible["slug"] += "-" + store.today()[5:].replace("-", "")
     bible.update({"created": store.today(), "made": [], "writer": used})
@@ -129,7 +150,7 @@ def character_sheets(b):
         try:
             png = ai.generate(f"Character reference photo of {c['look']}. Full body and face clearly visible, standing, front view, "
                               f"plain neutral studio background, soft even light. Setting hint: {b.get('setting', '')}",
-                              SHORTS / "assets" / "story" / b["slug"], style=STYLE, name=f"char-{c['id']}.png",
+                              SHORTS / "assets" / "story" / b["slug"], style=_style(b), name=f"char-{c['id']}.png",
                               seed=zlib.crc32((b["slug"] + c["id"]).encode()) % 100000)
             if png:
                 _jpg(png, d / f"{c['id']}.jpg")
@@ -150,7 +171,7 @@ def talk_portraits(b):
             continue
         try:
             png = ai.generate(f"Medium close-up portrait of {c['look']}, facing the camera, face and mouth clearly visible, natural expression, "
-                              f"in this place: {b.get('setting', '')}", SHORTS / "assets" / "story" / b["slug"], style=STYLE,
+                              f"in this place: {b.get('setting', '')}", SHORTS / "assets" / "story" / b["slug"], style=_style(b),
                               refs=[d / f"{c['id']}.jpg"], name=f"talk-{c['id']}.png", seed=zlib.crc32((b["slug"] + c["id"]).encode()) % 100000)
             if png:
                 _jpg(png, f, width=720)
@@ -168,7 +189,7 @@ def _shot_prompt(b, shot):
     text = re.sub(r"\[(\w+)\]", lambda m: f"{chars[m.group(1)]['name']} ({clean(chars[m.group(1)]['look'])})" if m.group(1) in chars else m.group(1),
                   clean(shot))
     refs = [DIR / b["slug"] / "chars" / f"{i}.jpg" for i in ids]
-    return continuity.lock_block(b, ids) + cinematic.compose(text, b.get("setting", "")), refs  # 고정 외모 잠금 + 5단계 황금 공식 순서(샷·무빙→피사체·동작→배경→조명→렌즈)
+    return continuity.lock_block(b, ids) + cinematic.compose(text, b.get("setting", ""), lens_spec=b.get("visual") != "anime"), refs  # 고정 외모 잠금 + 5단계 황금 공식 순서(샷·무빙→피사체·동작→배경→조명→렌즈)
 
 
 def _owner_rules():
@@ -186,9 +207,15 @@ def _write(b, n):
         f"지난 회차:\n{prev}\n{continuity.brief(b['slug'])}\n이번 {n}화 계획: {plan[n - 1] if n <= len(plan) else '이야기를 자연스럽게 이어감'}\n\n"
         f"{n}화 대본 JSON: " '{"title":"","summary":"한 줄","scenes":[{"speaker":"narrator 또는 인물 id","line":"한국어 대사/내레이션 18자 안팎",'
         '"shot":"영어 장면 묘사(등장 인물은 [id]로 표기)"}],"cta":"다음 화가 궁금하게 + 구독",'
-        '"description":"","tags":[""]}. ' + f"장면 {_cfg()['scenes']}개(합쳐 약 {_cfg()['minutes']}분), 첫 장면은 3초 안에 궁금증. "
-        "한 화에 다 밝히지 말 것: 이번 화 계획 범위만 다루고, 질문 하나에 답하면 더 큰 질문 하나를 남김. 중간쯤 작은 반전 1개, "
-        "마지막 장면은 결정적 순간 직전에 끊기(클리프행어). "
+        '"description":"","tags":[""]}. ' + (
+            "무언극 코미디 쇼츠: 장면 8~12개, 장면마다 \"sec\": 3~5 (합쳐 30~50초, 사장님 지시: 화면 전환 너무 빠르지 않게). speaker 는 전부 narrator, line 은 대사가 아니라 "
+            "'이 장면에서 일어나는 일' 한국어 한 줄(영상엔 안 나옴). 제목은 이모지 + 짧은 영어 감탄·질문형(예: \"✂️ Grandma's Haircut Goes Way Too Far!\"), "
+            "첫 장면 0~3초에 비현실적 결과나 극단적 대비, 마지막은 반전 뒤 바로 끊거나 첫 장면과 이어지게(루프). " if _is_comedy(b) else
+            f"장면 {_cfg()['scenes']}개(합쳐 약 {_cfg()['minutes']}분), 첫 장면은 3초 안에 궁금증. ")
+        + (("코미디 한 편 완결: 첫 2초에 상황(무엇을 하려는지) → 기대 쌓기(실패·과장 2~3번) → 마지막 2초 예상 못 한 반전 펀치라인 + 인물 리액션. "
+            "대사는 최소, 표정·몸짓·소품으로 웃기기(말을 몰라도 이해되게), 한 장면에 행동 1개, 불쾌·선정적 개그 금지. ") if _is_comedy(b) else
+           ("한 화에 다 밝히지 말 것: 이번 화 계획 범위만 다루고, 질문 하나에 답하면 더 큰 질문 하나를 남김. 중간쯤 작은 반전 1개, "
+            "마지막 장면은 결정적 순간 직전에 끊기(클리프행어). ")) +
         "감정 스토리보드: 시청자 감정을 건드릴 핵심 순간 하나(억울함·그리움·두려움·지키고 싶은 마음 중 하나)를 정하고, "
         "그 순간은 대사보다 표정·침묵·손짓 클로즈업으로 보여줌. "
         + cinematic.WRITER_RULE + " " + RULES
@@ -206,6 +233,9 @@ def _veo_prompt(b, sc, speak=None, aspect=None):
             f'Mood matches this narration: "{sc.get("line", "")}". No speech, no music.')
     frame = ("Cinematic widescreen 16:9 live-action shot framed for a 2.35:1 letterbox crop (keep faces and action in the middle band)"
              if aspect == "16:9" else "Vertical 9:16 live-action K-drama shot")
+    if b.get("visual") == "anime":  # 3D 애니 코미디 화풍
+        frame = ("Vertical 9:16 3D anime-style animated comedy shot, expressive cartoon acting, bright cozy colors"
+                 if aspect != "16:9" else "Widescreen 16:9 3D anime-style animated shot, expressive cartoon acting")
     return (f"{frame}, 8 seconds, one clear action. {text}. Natural breathing and blinking. "
             f"{talk} Keep every person exactly like the attached reference photos. "
             "No subtitles, no on-screen text."), refs
@@ -216,8 +246,8 @@ def plan_episode(slug, minutes=None):
     minutes: 이번 화만 길이 지정(예: 5분 → 장면 36~42개·장면 최소 6.5초로 Flow 8초 영상을 충분히 보여줌)."""
     if minutes:
         m = float(minutes)
-        _OVR.update({"minutes": m, "scenes": f"{int(m * 7)}~{int(m * 8.5)}", "max_scenes": int(m * 9), "max_sec": int(m * 60 + 25),
-                     "min_scene": 6.5 if m >= 3 else 3.2})
+        _OVR.update({"minutes": m, "scenes": f"{int(m * 7)}~{int(m * 8.5)}" if m >= 1.5 else "6~10", "max_scenes": max(20, int(m * 9)),
+                     "max_sec": int(m * 60 + 25) if m >= 1.5 else int(m * 60 + 10), "min_scene": 6.5 if m >= 3 else 3.2})
     try:
         return _plan(slug)
     finally:
@@ -351,7 +381,7 @@ def render_episode(slug, private=False):
         prompt, refs = _shot_prompt(b, sc.get("shot", ""))
         reuse = bool(i % step and last)
         try:
-            p = last if reuse else ai.generate(prompt, cache, refs=refs, style=STYLE, name=f"ep{n:02d}-{i:02d}.png",
+            p = last if reuse else ai.generate(prompt, cache, refs=refs, style=_style(b), name=f"ep{n:02d}-{i:02d}.png",
                             seed=zlib.crc32(slug.encode()) % 100000 + i) if fails < 2 else None
         except Exception as e:
             p, fails = None, fails + 1
@@ -378,8 +408,18 @@ def render_episode(slug, private=False):
                 motion, talks = t, talks + 1
             elif i < _cfg()["motion_scenes"] and not reuse:
                 motion = hfvideo.animate(p, f"{sc.get('shot', '')}. {sc.get('line', '')}", p.with_suffix(".mp4"))
+        if still and not motion and _need_motion():  # 사진만 나오는 장면 금지 → 장면마다 움직이는 영상 시도(오늘 못 하면 다음 실행 때 이어서)
+            motion = hfvideo.animate(still, f"{sc.get('shot', '')}. {sc.get('line', '')}", cache / f"ep{n:02d}-{i:02d}-mv.mp4")
         p = motion or still
         imgs.append(str(p.relative_to(SHORTS)) if p else "")
+    stills = [i for i, x in enumerate(imgs) if not str(x).endswith(".mp4")]
+    if stills and _need_motion():
+        moving = len(imgs) - len(stills)
+        log.append(f"⏸ 움직이는 장면 {moving}/{len(imgs)} — 사진만 나오는 영상은 만들지 않아요. 무료 영상 AI 사용량이 생기면 다음 실행 때 "
+                   f"남은 {len(stills)}장면부터 이어서 만들어요 (빨리 끝내려면: HF_TOKEN 또는 Flow 영상 올리기·결제 연결)")
+        store.save_json(f"story_wait_{slug}.json", {"n": n, "moving": moving, "total": len(imgs), "date": store.today()})
+        return "\n".join(log)
+    (store.DATA / f"story_wait_{slug}.json").unlink(missing_ok=True)
     names = {c["id"]: c["name"] for c in b["characters"]}
     attrib = "\n\n출처: SCP 재단(SCP Foundation) — CC BY-SA 3.0" if "scp" in (b.get("genre", "") + b.get("logline", "")).lower() else ""
     script = {
@@ -391,7 +431,9 @@ def render_episode(slug, private=False):
         "speakers": [names.get(s.get("speaker"), "") for s in scenes] + [""],
         "clips": imgs + [imgs[-1] if imgs else ""],
         "audio": audios + [""],  # 줄마다 미리 만든 목소리(말하는 영상과 같은 파일)
-        "no_subtitles": not _cfg()["subtitles"],  # 실사 스토리: 자막 없이 움직임과 말로
+        "no_subtitles": not _cfg()["subtitles"],
+        **({"silent": True, "sfx": True, "xfade": "fade", "xfade_dur": 0.4, "max_sec": 59,  # 무언극 코미디: 목소리 없이 빠른 하드 컷 + 효과음 + 음악
+            "durations": [max(3.0, float(s.get("sec") or 3.5)) for s in scenes] + [2.0]} if _is_comedy(b) else {}),  # 실사 스토리: 자막 없이 움직임과 말로
         "keywords": [" ".join(re.sub(r"\[\w+\]", "person", s.get("shot", "cinematic")).split()[:5]) for s in scenes] + ["cinematic"],
         "cover": f"{b['title']}\n{n}화", "colors": ["0x0b0b12", "0x2a1f3d"],
         "description": f"{ep.get('description', '')}\n\nAI로 만든 오리지널 숏드라마 (실존 인물 아님){attrib}",

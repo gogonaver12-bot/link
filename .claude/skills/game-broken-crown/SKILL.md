@@ -29,6 +29,19 @@ description: "Use when working on the Unity game '부서진 왕관' (Broken Crow
 5. 바꾸기 전후로 스모크 테스트(에디터 닫고 배치모드) → 결과·FPS를 `data/game/broken-crown.jsonl`에 한 줄 기록.
 6. 잘 된 방법은 이 스킬 '배운 점'에 1줄 추가 → `python -m mother hub`.
 
+## Unity 7 대비 (Todaycoding 영상, 2026-11-26 알파 기준 · 2026-12-10 정리)
+- 렌더 파이프라인: Built-in 제거, HDRP 사용 중단 예정 → **URP만 남음**. 우리는 이미 URP라 그대로 간다. HDRP 전용 에셋·셰이더는 들이지 않는다.
+- C# 9 → C# 14 (`field` 키워드, 확장 프로퍼티 `extension(...)`, 널 조건 대입 `a?.b = c`), Mono → CoreCLR.
+  Unity 6.6에서는 **C# 9 문법만** 쓴다(7 문법은 컴파일 안 됨). 7로 올릴 때 AI 규칙 파일에 C# 14 허용을 추가한다.
+- CoreCLR 전환 대비: 리플렉션·`System.Reflection.Emit`·Mono 전용 동작에 기대는 코드를 피한다.
+- 아직 알파라 지금 이전하지 않는다. 정식 출시 후 `unity:using-unity`로 마이그레이션 가이드를 먼저 확인.
+
+## 참고 도구 (2026-12-10 검증)
+- 도트 연출·스프라이트 아이디어: `pixelcore` 스킬(.claude/skills/pixelcore, MIT, 로컬 WebGL2 엔진, Node 22+·Chrome) — 조명·그림자·모션을 계산하는 방식이라 빌보드 캐릭터 조명 참고용. 실제 게임 에셋은 Unity에서 만든다.
+- 3D 배경 생성: blender-skills(EL4CTEO, MIT) "효과 큼" 평가 — Blender 5.2+ 필요, PC에서 설치 승인 후 사용.
+- 오픈소스 엔진 부품(무료, 참고만): Jolt Physics, Recast Navigation(내비메시), Effekseer(이펙트). Unity엔 내장 대체재가 있으니 필요할 때만 검토.
+- 3D 모델 생성 Tripo: 유료(Pro 구독·API 키) → 사용 안 함.
+
 ## 배운 점
 - 빌보드 도트 캐릭터는 카메라 각도·픽셀 크기를 고정해야 흔들림이 없다(필요하면 `unity:2d-pixel-perfect`).
 - 성능 측정은 Unity 에디터를 닫고 배치모드 스모크 테스트로 한다(에디터가 열려 있으면 테스트가 막힘).

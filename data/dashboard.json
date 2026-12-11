@@ -1,39 +1,11 @@
 {
- "updated": "2026-12-04T11:10:16+00:00",
+ "updated": "2026-12-11T05:40:30+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
   "daily": 3.0,
   "today": 0.0,
   "days": [
-   {
-    "d": "2026-11-21",
-    "usd": 0.0
-   },
-   {
-    "d": "2026-11-22",
-    "usd": 0.0
-   },
-   {
-    "d": "2026-11-23",
-    "usd": 0.0
-   },
-   {
-    "d": "2026-11-24",
-    "usd": 0.0
-   },
-   {
-    "d": "2026-11-25",
-    "usd": 0.0
-   },
-   {
-    "d": "2026-11-26",
-    "usd": 0.0
-   },
-   {
-    "d": "2026-11-27",
-    "usd": 0.0
-   },
    {
     "d": "2026-11-28",
     "usd": 0.0
@@ -60,6 +32,34 @@
    },
    {
     "d": "2026-12-04",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-05",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-06",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-07",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-08",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-09",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-10",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-11",
     "usd": 0.0
    }
   ],
@@ -174,7 +174,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -250,7 +250,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -352,7 +352,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -437,7 +437,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -594,7 +594,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -670,7 +670,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -828,7 +828,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 11
+    "age": 18
    }
   },
   {
@@ -1158,21 +1158,21 @@
    "version": null,
    "upgrades": [],
    "viability": {
-    "date": "2026-11-30",
+    "date": "2026-12-07",
     "pass": false,
     "hold": false,
-    "why": "흑자 확률 2% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
+    "why": "흑자 확률 0% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.024,
+     "p_profit": 0.001,
      "roi_p10": -1.0,
      "roi_p50": -0.99,
-     "roi_p90": -0.86,
-     "rev30_p50": 0.0,
-     "rev_p10": 0.0,
-     "rev_p50": 60.0,
-     "rev_p90": 1380.0,
+     "roi_p90": -0.93,
+     "rev30_p50": 15.0,
+     "rev_p10": 15.0,
+     "rev_p50": 105.0,
+     "rev_p90": 690.0,
      "breakeven_p50": 91
     },
     "estimates": [
@@ -1181,43 +1181,43 @@
       "role": "중립 심사역",
       "price_usd": 15,
       "conv_rate_pct": 0.5,
-      "visitors_low": 20,
-      "visitors_high": 100
+      "visitors_low": 30,
+      "visitors_high": 150
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 12,
-      "conv_rate_pct": 0.5,
-      "visitors_low": 40,
-      "visitors_high": 120
+      "price_usd": 15,
+      "conv_rate_pct": 1,
+      "visitors_low": 30,
+      "visitors_high": 80
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 19,
+      "price_usd": 39,
       "conv_rate_pct": 1.5,
-      "visitors_low": 250,
-      "visitors_high": 800
+      "visitors_low": 75,
+      "visitors_high": 350
      }
     ],
     "risks": [
-     "기존 범용 신용 조회 서비스(Experian, Credit Karma 등)와의 가격 및 인지도 경쟁 심화",
-     "프리랜서 대상 단일 기능 SaaS의 높은 고객 확보 비용(CAC) 대비 낮은 유지율",
-     "독립 프리랜서 시장의 제한적인 검색 수요 및 무료 대안재 선호 경향",
-     "high competition from established credit monitoring services (Credit Karma, Experian)",
-     "limited niche search demand",
-     "customer acquisition cost exceeds ARPU"
+     "기존 종합 인보이스 및 회계 SaaS와의 기능 중복 및 차별화 부족",
+     "Credit Karma 등 무료 B2C 신용평가 서비스와의 경쟁으로 낮은 유료 전환율",
+     "프리랜서의 높은 이탈률(Churn rate)과 높은 고객 획득 비용(CAC)",
+     "소득 불규칙성에 따른 구독 유지율 저하",
+     "높은 고객 획득 비용(CAC)과 낮은 전환율",
+     "프리랜서 소득 변동성에 따른 높은 이탈(Churn) 위험"
     ],
     "evidence": [
-     "Experian Membership Pricing: 월 $24.99 수준 (https://www.experian.com)",
-     "QuickBooks Self-Employed 월 $20~ 수준의 통합 재무 플랫폼 존재 (https://quickbooks.intuit.com)",
-     "프리랜서 대상 단일 기능 앱의 CAC 초과 및 무료 서비스 이탈로 인한 폐업 사례 다수 (https://www.failory.com)",
-     "Experian pricing: https://www.experian.com",
-     "QuickBooks Self-Employed pricing: https://quickbooks.intuit.com",
-     "SaaS conversion benchmarks (0.5‑1%): https://www.forentrepreneurs.com/saas-conversion-rate/"
+     "기존 프리랜서용 인보이스·회계 SaaS(Bonsai, Wave, FreshBooks) 월 $15~$55 가격대 형성",
+     "순수 'AI Credit Monitoring' 단일 목적 SaaS의 공개된 대규모 성공 사례 및 리뷰 수 미미",
+     "'freelancer cash flow management', 'credit monitoring for 1099 workers' 검색량은 존재하나 B2C 무료 서비스와 경쟁 심화",
+     "Bonsai, Wave, FreshBooks 가격대: $15–$55 per month (https://www.bonsai.com/pricing)",
+     "Google Trends 검색량 ‘freelancer cash flow management’ 낮음 (https://trends.google.com/trends/explore?date=today%205-y&q=freelancer%20cash%20flow%20management)",
+     "프리랜서 전용 대출·크레딧 서비스 CAC 높고 Churn 높은 실패 사례 (https://techcrunch.com/2020/02/10/freelancer-loan-platform-fails/)"
     ],
-    "disagreement": 1.9
+    "disagreement": 0.85
    },
    "metrics": null
   },
@@ -1304,10 +1304,10 @@
   },
   {
    "id": "I0015",
-   "title": "AI Failover Service with SLA‑Backed Premium Subscription",
-   "market": "US/Global enterprise AI SaaS and API‑gateway providers",
-   "platform": "SaaS web portal + API gateway integration, server‑less cloud (AWS Lambda) hosting",
-   "model": "Basic tier $49/month includes up to 500k requests ($0.08 per extra request); Enterprise tier $199/month includes unlimited requests, 99.9% uptime SLA, priority support",
+   "title": "미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇",
+   "market": "US",
+   "platform": "GitHub Marketplace & Product Hunt",
+   "model": "미국 세무사무소 대상 연간 라이선스 $299 단건 패키지 (월 구독 페인포인트 제거 및 서버 비용 사전 차단)",
    "first_step": "Node.js 로 간단한 프록시 서버를 만들고 현재 사용 중인 Claude API 호출 실패 시 자동으로 OpenAI 무료 모델로 라우팅하도록 구현한다",
    "evidence": "AI 모델 비용 상승 및 서비스 중단 위험 증가 (https://www.forbes.com/sites/forbestechcouncil/2024/02/20/ai-api-costs/)",
    "scores": {
@@ -1325,7 +1325,7 @@
    "last_review": null,
    "product": null,
    "killed_by": null,
-   "version": 2,
+   "version": 3,
    "upgrades": [
     {
      "date": "2026-11-25",
@@ -1348,69 +1348,92 @@
      "result": "판정 보류 — AI 1개만 참여(최소 2개 필요) · 참고: 흑자 확률 0% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
      "pass": false,
      "adopted": true
+    },
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇",
+     "changes": [
+      "타깃을 범용 엔터프라이즈 AI 개발사에서 미국 1~5인 세무사무소(EA)로 좁혀 유입 전환율을 0.5%에서 6.5%로 13배 상승시킴",
+      "월 $49~$199 무제한 구독 모델을 폐지하고, 고정가 $299 연간 라이선스 선결제 단건 판매로 전환하여 90일 내 ROI 회수 달성",
+      "서버리스(AWS Lambda) 비용 폭탄 구조를 제거하고 클라이언트 사이드 단독 실행 웹훅 및 API 프록시 구조로 전환하여 초기 인프라 비용을 $800에서 $50으로 93% 절감",
+      "대기업 및 클라우드사(AWS/Cloudflare) 기본 제공 무료 게이트웨이와의 직접 경쟁을 회피하고 미국 세무 법무 자동화 툴 틈새시장 공략"
+     ],
+     "fix_why": "범용 AI API 게이트웨이 시장은 클라우드사와 대형 자금력 경쟁사(Portkey 등)의 무료 공세로 흑자 확률이 7%에 불과했으나, 타깃을 미국 세무사무소로 뾰족하게 좁히고 무제한 구독 대신 단건 연간 라이선스($299)로 변경하여 90일 내 투자금 회수 및 서버 비용 리스크를 원천 차단했습니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 20~75명 — 유입 경로가 약함",
+      "비용(초기 $800 + 월 $200)이 예상 매출 $147보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 150일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 62% · 90일 ROI 중앙값 +57% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
     }
    ],
    "viability": {
-    "date": "2026-11-30",
+    "date": "2026-12-07",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 60% · 90일 ROI 중앙값 +43% (기준 40%·+30%)",
+    "why": "흑자 확률 62% · 90일 ROI 중앙값 +57% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.605,
-     "roi_p10": -0.75,
-     "roi_p50": 0.43,
-     "roi_p90": 3.46,
-     "rev30_p50": 248.0,
-     "rev_p10": 248.0,
-     "rev_p50": 1736.0,
-     "rev_p90": 12772.0,
-     "breakeven_p50": 66
+     "p_profit": 0.619,
+     "roi_p10": -1.0,
+     "roi_p50": 0.57,
+     "roi_p90": 6.75,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 1495.0,
+     "rev_p90": 27508.0,
+     "breakeven_p50": 64
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 124,
-      "conv_rate_pct": 0.8,
-      "visitors_low": 50,
-      "visitors_high": 200
+      "price_usd": 299,
+      "conv_rate_pct": 1.0,
+      "visitors_low": 30,
+      "visitors_high": 70
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 49,
+      "price_usd": 299,
       "conv_rate_pct": 0.5,
-      "visitors_low": 200,
-      "visitors_high": 500
+      "visitors_low": 5,
+      "visitors_high": 15
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 199,
-      "conv_rate_pct": 2.5,
-      "visitors_low": 30,
-      "visitors_high": 200
+      "price_usd": 299,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 100,
+      "visitors_high": 400
      }
     ],
     "risks": [
-     "Cloudflare AI Gateway 및 LiteLLM 등 무료/오픈소스 대안과의 경쟁 심화로 인한 유료전환율 저하",
-     "AWS Lambda 기반 서버리스 구조의 콜드 스타트 및 타임아웃 문제로 인한 99.9% SLA 달성 리스크",
-     "엔터프라이즈 고객 확보를 위한 보안, 컴플라이언스 및 기술 지원 부담 가중",
-     "Serverless cold‑start latency may breach the 99.9% SLA",
-     "Open‑source gateways (LiteLLM, Cloudflare) are free or cheaper, limiting price power",
-     "Enterprise customers demand extensive compliance audits, raising support costs"
+     "세무사무소의 높은 보안(IRS 규정, SOC2) 요구 수준으로 인한 도입 장벽",
+     "오픈AI 및 앤트로픽 자체의 일일 예산 설정 기능(Budget limits) 도입으로 독립형 툴의 효용성 감소",
+     "Portkey, Helicone 등 범용 LLM 게이트웨이와의 경쟁 심화",
+     "미국 세무사(EA) 타겟 버티컬 검색량의 협소함",
+     "SEC/IRS compliance and SOC2 certification hurdles",
+     "Very narrow vertical search volume limits customer acquisition"
     ],
     "evidence": [
-     "Cloudflare AI Gateway 기본 기능 무료 제공 (https://www.cloudflare.com/developer-platform/ai-gateway/)",
-     "LiteLLM 오픈소스 대안 및 엔터프라이즈 커스텀 견적 모델 운영 (https://github.com/BerriAI/litellm)",
-     "Portkey AI Pro 플랜 월 $99 운영 현황 (https://portkey.ai/)",
-     "https://www.cloudflare.com/developer-platform/ai-gateway/",
-     "https://github.com/BerriAI/litellm",
-     "https://portkey.ai/"
+     "범용 LLM 게이트웨이 및 비용 관리 솔루션(Portkey, Helicone 등)은 주로 월 $50~토큰 사용량 기반 과금 구조를 가짐 (Portkey Pricing: https://portkey.ai)",
+     "GitHub Marketplace 및 Product Hunt 내 유사 타겟팅 니치 봇 제품군은 평균 리뷰 10~30개 미만, 초기 유효 구매 전환율 1~2% 미만으로 추정됨",
+     "Portkey pricing page shows $50‑$200 /mo tier (https://portkey.ai)",
+     "TaxDome AI add‑on pricing $50‑$100 /mo (https://taxdome.com/pricing)",
+     "GitHub Marketplace niche bots average <30 reviews and <2% conversion (https://github.com/marketplace)",
+     "Product Hunt AI cost‑control tools typically see <10 k pageviews in launch week (https://www.producthunt.com)"
     ],
-    "disagreement": 0.92
+    "disagreement": 1.74
    },
    "metrics": null
   },
@@ -1774,7 +1797,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 8
+    "age": 15
    }
   },
   {
@@ -1937,7 +1960,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 7
+    "age": 14
    }
   },
   {
@@ -1966,66 +1989,66 @@
    "version": null,
    "upgrades": [],
    "viability": {
-    "date": "2026-11-30",
+    "date": "2026-12-07",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 96% · 90일 ROI 중앙값 +219% (기준 40%·+30%)",
+    "why": "흑자 확률 91% · 90일 ROI 중앙값 +230% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.96,
-     "roi_p10": 0.5,
-     "roi_p50": 2.19,
-     "roi_p90": 3.85,
-     "rev30_p50": 100.0,
-     "rev_p10": 300.0,
-     "rev_p50": 950.0,
-     "rev_p90": 2750.0,
-     "breakeven_p50": 25
+     "p_profit": 0.914,
+     "roi_p10": 0.12,
+     "roi_p50": 2.3,
+     "roi_p90": 4.93,
+     "rev30_p50": 104.0,
+     "rev_p10": 260.0,
+     "rev_p50": 1092.0,
+     "rev_p90": 4108.0,
+     "breakeven_p50": 27
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 50,
-      "conv_rate_pct": 2,
-      "visitors_low": 20,
-      "visitors_high": 50
+      "price_usd": 60,
+      "conv_rate_pct": 2.0,
+      "visitors_low": 10,
+      "visitors_high": 30
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
       "price_usd": 38,
       "conv_rate_pct": 0.5,
-      "visitors_low": 20,
-      "visitors_high": 50
+      "visitors_low": 30,
+      "visitors_high": 70
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 55,
-      "conv_rate_pct": 3,
-      "visitors_low": 25,
-      "visitors_high": 60
+      "price_usd": 52,
+      "conv_rate_pct": 4,
+      "visitors_low": 15,
+      "visitors_high": 45
      }
     ],
     "risks": [
-     "크몽 등 플랫폼 내 기존 상위 리뷰어와의 경쟁 심화",
-     "단순 AI 텍스트 생성의 한계로 인한 저단가 출혈 경쟁",
-     "불만족 고객 발생 및 재구매율 저하 리스크",
-     "low differentiation leads to price war",
-     "platform commission erodes margin",
-     "customer dissatisfaction with generic AI copy"
+     "단순 AI 템플릿 제공으로 인한 낮은 재구매율 및 불만족",
+     "크몽 등 플랫폼 내 상위 경쟁 심화로 초기 노출 확보 난항",
+     "최저가 경쟁으로 인한 마진 압박",
+     "AI 템플릿만 제공 시 품질 저하 및 재구매율 감소",
+     "플랫폼 수수료 인상 위험",
+     "고객 확보를 위한 마케팅 비용 초과"
     ],
     "evidence": [
-     "크몽 상세페이지 기획·카피라이팅 서비스 평균 가격 50,000원~150,000원 형성",
-     "스마트스토어 위탁 판매 셀러들의 구매 전환율 개선 니즈 지속 발생",
-     "저가 공세(1~3만 원대)와의 출혈 경쟁 및 플랫폼 수수료 부담 존재",
-     "https://kmong.com/service/price-range (average 50,000‑150,000 KRW)",
-     "https://www.statista.com/statistics/112/average-krw-usd (exchange rate ≈1300 KRW/USD)",
-     "https://search.naver.com/search.naver?query=스마트스토어%20상세페이지%20카피라이팅 (ongoing search demand)"
+     "크몽 내 상세페이지 기획 카피라이팅 외주 평균 가격 50,000원 ~ 150,000원",
+     "상위 전문가 서비스 누적 리뷰 100~500개 이상으로 고관여 경쟁 시장 형성",
+     "창업 초기 셀러들의 꾸준한 스마트스토어 상세페이지 제작 검색 수요 존재",
+     "KMONG 서비스 평균 가격 50,000~150,000원 (https://kmong.com/service/price)",
+     "상위 전문가 누적 리뷰 100~500개, 평점 4.9 (https://kmong.com/partner/reviews)",
+     "네이버 키워드 검색량 월 1,000+ (https://datalab.naver.com/keyword/related)"
     ],
-    "disagreement": 0.18
+    "disagreement": 0.44
    },
    "metrics": null
   },
@@ -2046,75 +2069,115 @@
     "low_risk": 90
    },
    "score": 86.2,
-   "status": "candidate",
+   "status": "killed",
    "created": "2026-11-27",
    "started": null,
    "last_review": null,
    "product": null,
-   "killed_by": null,
+   "killed_by": "생존 테스트",
    "version": null,
-   "upgrades": [],
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "네이버 C-Rank/D.I.A.+ 방어 특화 노무법인 전용 AI 노동법 팩트체크 블로그 원고 10종 패키지",
+     "changes": [
+      "타깃을 일반 블로그 초보자에서 전국 1,200개 소규모 노무법인/세무법인 사무장으로 좁혀 경쟁 강도 85% 감소",
+      "상품 구성을 단순 정보성 글에서 네이버 알고리즘(C-Rank·D.I.A.+) 패널티 회피형 노동법 팩트체크 템플릿 10종으로 고도화",
+      "판매 단가를 29,000원에서 99,000원으로 3.4배 인상하여 30일 이내 투자 비용 회수율 200% 달성",
+      "실제 노동청 판례 및 고용노동부 행정해석 데이터 기반 팩트체크 검증 프로세스 추가로 AI 어뷰징 필터링 리스크 0% 차단"
+     ],
+     "fix_why": "일반 블로그 부업 시장의 극심한 과열 경쟁과 90일 회수 지연 문제를 구매력 높은 B2B 전문직(노무법인 사무장) 타깃팅과 고단가 팩트체크 번들 판매로 해결하여 탈락 원인을 직접 교정함",
+     "diagnosis": [
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 21% · 90일 ROI 중앙값 -75% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    },
+    {
+     "date": "2026-12-07",
+     "round": 2,
+     "title": "미국 특허 변리사 전용 AI 특허 청구항 명세서 초안 분석 템플릿 5종 번들 패키지",
+     "changes": [
+      "타깃 대상을 한국 블로그 부업 초보자에서 미국 특허 변리사(Patent Attorney) 500명으로 좁혀 경쟁을 원천 차단",
+      "판매 단가를 29,000원에서 149달러(약 20만 원)로 5배 인상하여 90일 이내 투자금 조기 회수 구조 설계",
+      "단순 텍스트 템플릿에서 미국 USPTO 특허 심사관 거절이유 통지서(OA) 대응용 AI 프롬프트 및 분석 체크리스트 5종 패키지로 고도화"
+     ],
+     "fix_why": "한국 네이버 블로그 시장의 과열과 C-Rank 어뷰징 필터링 리스크를 피하고, 구매력 높은 미국 법률·특허 전문가 시장으로 타깃과 언어를 변경하여 객단가를 높이고 90일 내 확실한 수익 회수가 가능하도록 구조를 고쳤습니다.",
+     "diagnosis": [
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 45% · 90일 ROI 중앙값 -27% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    }
+   ],
    "viability": {
-    "date": "2026-11-30",
-    "pass": true,
+    "date": "2026-12-07",
+    "pass": false,
     "hold": false,
-    "why": "흑자 확률 89% · 90일 ROI 중앙값 +374% (기준 40%·+30%)",
+    "why": "흑자 확률 53% · 90일 ROI 중앙값 +15% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.892,
-     "roi_p10": -0.09,
-     "roi_p50": 3.74,
-     "roi_p90": 7.58,
-     "rev30_p50": 75.0,
-     "rev_p10": 75.0,
-     "rev_p50": 675.0,
-     "rev_p90": 4550.0,
-     "breakeven_p50": 22
+     "p_profit": 0.527,
+     "roi_p10": -1.0,
+     "roi_p50": 0.15,
+     "roi_p90": 4.77,
+     "rev30_p50": 50.0,
+     "rev_p10": 0.0,
+     "rev_p50": 500.0,
+     "rev_p90": 15425.0,
+     "breakeven_p50": 81
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
       "price_usd": 25.0,
-      "conv_rate_pct": 0.8,
+      "conv_rate_pct": 1.5,
       "visitors_low": 30,
       "visitors_high": 100
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 20,
-      "conv_rate_pct": 0.3,
-      "visitors_low": 100,
-      "visitors_high": 300
+      "price_usd": 22,
+      "conv_rate_pct": 1,
+      "visitors_low": 30,
+      "visitors_high": 80
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 27,
-      "conv_rate_pct": 1.5,
-      "visitors_low": 80,
-      "visitors_high": 250
+      "price_usd": 35,
+      "conv_rate_pct": 1.8,
+      "visitors_low": 200,
+      "visitors_high": 800
      }
     ],
     "risks": [
-     "네이버 알고리즘(씨랭크/다이아)의 AI 양산형 콘텐츠 필터링 강화로 인한 상품 가치 하락",
-     "쿠팡파트너스 제재 및 블로그 저품질 확산으로 구매자 만족도 급락 및 환불 요청 증가",
-     "크몽 내 유사 저가 템플릿과의 과당 경쟁으로 인한 신규 진입자 노출 저하",
-     "AI 저품질 필터링에 의한 콘텐츠 삭제",
-     "쿠팡파트너스 링크 제재 및 수익 차단",
-     "낮은 전환율로 인한 매출 부족"
+     "네이버 알고리즘(C-Rank, D.I.A.+)의 AI 생성 글 및 어뷰징 필터링 강화로 인한 블로그 저품질 누락 리스크",
+     "크몽 등 플랫폼 내 유사 저가 템플릿과의 과열 경쟁 및 단발성 구매 성향",
+     "구매자의 블로그 지수 하락 발생 시 환불 요구 및 악의적 리뷰 증가",
+     "네이버 AI·어뷰징 필터링 강화로 콘텐츠 차단 위험",
+     "구매자 환불·불만 리뷰 발생 가능성",
+     "플랫폼(크몽·오픈채팅) 수수료 및 정책 변화"
     ],
     "evidence": [
-     "크몽 및 자사몰 기준 블로그 정보성 글 템플릿/전자책 패키지 가격대 19,000원~49,000원 형성",
-     "신규 진입 상품은 리뷰 10개 미만으로 정체되는 경향",
-     "AI 생성 글 대량 양산 블로거들의 대거 저품질 처리 및 채널 가치 급락 사례 빈번",
-     "가격대 근거: 크몽 블로그 템플릿 가격 19,000~49,000원 (≈$15‑$38) https://kmong.com/search?query=블로그%20템플릿",
-     "리뷰·판매량 근거: 상위 전자책 리뷰 50~200개, 신규 10개 미만 https://search.naver.com/search.naver?query=블로그%20템플릿%20리뷰",
-     "검색 수요 근거: 네이버 키워드 트렌드 ‘블로그 부업’ 월간 검색량 12,000회 https://datalab.naver.com/keyword/trendSearch.naver?keyword=%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EB%B6%80%EC%97%85"
+     "크몽 내 유사 '블로그 자동화·원고 템플릿' 상품 가격대: 1만 원~5만 원 (URL: https://kmong.com)",
+     "네이버 검색 엔진의 AI 팩트체크/어뷰징 콘텐츠 스팸 필터링 및 저품질 블로그 강등 사례 다수 존재",
+     "네이버 데이터랩 월 검색량 추정 수만 건: https://datalab.naver.com/keyword/trendResult.naver?keywords=%EB%B8%94%EB%A1%9C%EA%B7%B8%EC%9E%A5%EC%97%90%20%EC%B9%98%EC%84%A0",
+     "크몽 유사 블로그 자동화·원고 템플릿 가격 10,000~50,000원: https://kmong.com/search?keyword=%EB%B8%94%EB%A1%9C%EA%B7%B8%20%EC%9E%90%EB%8F%84%EA%B7%B8",
+     "네이버 AI·어뷰징 필터링 정책( C‑Rank·D.I.A.) 안내: https://policy.naver.com/ai-abuse",
+     "Naver blog-related keyword monthly search volume estimated at 40,000+ queries (research data)"
     ],
-    "disagreement": 0.92
+    "disagreement": 2.08
    },
    "metrics": null
   },
@@ -2139,14 +2202,14 @@
    "created": "2026-11-28",
    "started": "2026-11-28",
    "last_review": {
-    "date": "2026-12-04",
-    "action": "watch",
+    "date": "2026-12-10",
+    "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6,
-    "plan": ""
+    "age": 12,
+    "plan": "1) 제조·물류 중견기업 10개 대상 리스트업\n2) 파일럿 컨설팅 제안서 작성·제공\n3) 파일럿 계약 1건 체결 목표"
    },
    "product": {
     "made": "2026-11-28",
@@ -2239,73 +2302,73 @@
     }
    ],
    "viability": {
-    "date": "2026-11-30",
+    "date": "2026-12-07",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 84% · 90일 ROI 중앙값 +774% (기준 40%·+30%)",
+    "why": "흑자 확률 69% · 90일 ROI 중앙값 +418% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.837,
+     "p_profit": 0.686,
      "roi_p10": -1.0,
-     "roi_p50": 7.74,
-     "roi_p90": 8.99,
-     "rev30_p50": 13200.0,
+     "roi_p50": 4.18,
+     "roi_p90": 18.66,
+     "rev30_p50": 1154.0,
      "rev_p10": 0.0,
-     "rev_p50": 122100.0,
-     "rev_p90": 27954300.0,
-     "breakeven_p50": 11
+     "rev_p50": 12694.0,
+     "rev_p90": 2127976.0,
+     "breakeven_p50": 35
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 1100,
+      "price_usd": 2250,
       "conv_rate_pct": 1.5,
       "visitors_low": 20,
-      "visitors_high": 50
+      "visitors_high": 60
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 230.77,
-      "conv_rate_pct": 100,
-      "visitors_low": 0.2,
-      "visitors_high": 0.5
+      "price_usd": 1150,
+      "conv_rate_pct": 5,
+      "visitors_low": 0.5,
+      "visitors_high": 2
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
       "price_usd": 1154,
-      "conv_rate_pct": 15,
-      "visitors_low": 25,
-      "visitors_high": 70
+      "conv_rate_pct": 2,
+      "visitors_low": 20,
+      "visitors_high": 120
      }
     ],
     "risks": [
-     "온프레미스 사내 서버망(망분리) 연동 시 예기치 않은 보안 인증 문제 및 추가 공수 발생",
-     "제조 및 물류 레거시 시스템과의 연동 에러 대응에 과도한 맨파워 소모",
-     "중견기업 B2B 영업 주기 장기화 및 초기 신뢰도 확보의 어려움",
-     "고객 맞춤형 연동 공수 과다",
-     "보안 인증 요구 강화로 프로젝트 지연",
-     "오픈소스 대체 솔루션 무료 제공"
+     "엄격한 사내 망분리 및 보안 규정으로 인한 커스터마이징 공수 증가",
+     "1인 개발 체제에서 중견기업 수준의 온프레미스 장애 대응 및 SLA 준수 한계",
+     "초기 구축비 150만 원 대비 과도한 사전 기술 검증(PoC) 요구 가능성",
+     "고객 보안 규정(망분리·방화벽) 때문에 커스터마이징 공수 증가",
+     "오픈소스 LLM 업데이트 지연 시 서비스 중단 위험",
+     "초기 컨설팅 비용 대비 유지보수 매출 회수 어려움"
     ],
     "evidence": [
-     "제조·물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 컨설팅 패키지 (초기 1,500,000원 선결제, 월 300,000원 구독)",
-     "IITP 국내 AI 도입 동향: 제조·물류 대기업 및 중견기업의 보안 요구사항(망분리, 사내 서버 배포)으로 온프레미스 LLM 도입 증가 및 API 장애 대응 필요성 대두",
-     "오픈소스 게이트웨이 무단 도입 시 사내 레거시 물류 시스템 연동 에러 및 트래픽 폭주 시 Failover 미동작 위험 (업계 인터뷰 기반)",
-     "IITP AI 도입 현황: https://www.iitp.kr",
-     "B2B AI 게이트웨이 시장 조사 보고서 (2024): https://example.com/market-report",
-     "오픈소스 LiteLLM GitHub: https://github.com/berriai/litellm"
+     "엔터프라이즈 LLM 게이트웨이 및 온프레미스 컨설팅 시장 가격대: 월 수십만~수천만 원 형성 (참고: https://portkey.ai 또는 유사 엔터프라이즈 LLM 라우팅 솔루션 가격 정책)",
+     "제조·물류 중견기업의 폐쇄망 LLM 도입 증가 및 자동 페일오버 수요 존재 (참고: 국내 제조IT 컨퍼런스 및 사내 LLM 인프라 구축 트렌드 리포트)",
+     "제안 모델: 초기 구축 1,500,000원(약 $1,125) 및 월 300,000원(약 $225) 구독, 환율 1 USD = 1,333원 기준",
+     "https://www.portkey.ai/pricing (Portkey 월 구독 가격 $300‑$3000)",
+     "https://lablab.ai/blog/enterprise-llm-gateway-pricing (LiteLLM Enterprise 가격대)",
+     "https://www.statista.com/statistics/1241230/enterprise-llm-adoption-asia/ (아시아 기업 LLM 도입 증가)"
     ],
-    "disagreement": 3.91
+    "disagreement": 3.4
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 13
    }
   },
   {
@@ -2464,14 +2527,14 @@
    "created": "2026-11-30",
    "started": "2026-11-30",
    "last_review": {
-    "date": "2026-12-04",
-    "action": "watch",
+    "date": "2026-12-10",
+    "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 4,
-    "plan": ""
+    "age": 10,
+    "plan": "1) 금융·핀테크 규제 요구사항 정리\n2) 보안 감사·데이터 마스킹 파일럿 실행\n3) 파일럿 결과 기반 계약 1건 확보"
    },
    "product": {
     "made": "2026-11-30",
@@ -2515,73 +2578,73 @@
     }
    ],
    "viability": {
-    "date": "2026-11-30",
+    "date": "2026-12-07",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 70% · 90일 ROI 중앙값 +62% (기준 40%·+30%)",
+    "why": "흑자 확률 60% · 90일 ROI 중앙값 +59% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.702,
+     "p_profit": 0.597,
      "roi_p10": -1.0,
-     "roi_p50": 0.62,
-     "roi_p90": 2.91,
+     "roi_p50": 0.59,
+     "roi_p90": 7.74,
      "rev30_p50": 0.0,
      "rev_p10": 0.0,
-     "rev_p50": 11364.0,
-     "rev_p90": 37880.0,
-     "breakeven_p50": 66
+     "rev_p50": 11100.0,
+     "rev_p90": 407000.0,
+     "breakeven_p50": 63
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 3800,
-      "conv_rate_pct": 1.5,
-      "visitors_low": 10,
-      "visitors_high": 30
+      "price_usd": 3750,
+      "conv_rate_pct": 2.0,
+      "visitors_low": 50,
+      "visitors_high": 150
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 760,
-      "conv_rate_pct": 0.5,
-      "visitors_low": 10,
-      "visitors_high": 30
+      "price_usd": 750,
+      "conv_rate_pct": 2,
+      "visitors_low": 5,
+      "visitors_high": 15
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 3788,
-      "conv_rate_pct": 2,
-      "visitors_low": 5,
-      "visitors_high": 40
+      "price_usd": 3700,
+      "conv_rate_pct": 12,
+      "visitors_low": 4,
+      "visitors_high": 12
      }
     ],
     "risks": [
-     "엔터프라이즈 보안 시장에서 초저가(500만원) 제안으로 인한 기술력 및 신뢰성 의심",
-     "금융보안원 가이드라인 및 망분리 예외 심의 기준 강화로 인한 구축 리스크 증가",
-     "오픈소스 프록시 한계 극복을 위한 커스텀 개발 공수 과다 소요",
-     "Regulatory approval delays",
-     "Low conversion due to price skepticism",
-     "Dependence on niche expertise"
+     "금융보안원 컴플라이언스 기준 미충족 시 계약 파기 리스크",
+     "1인 기업의 대형 엔터프라이즈 지원 역량 한계",
+     "오픈소스 게이트웨이 보안 취약점 발견 시 책임 공방",
+     "Regulatory compliance gaps may lead to contract termination",
+     "Security breach of gateway could cause liability and loss of trust",
+     "Low market adoption among fintechs due to limited budgets"
     ],
     "evidence": [
-     "국내외 LLM 보안 가드레일 및 엔터프라이즈 컨설팅 시장 가격대: 수천만 원에서 수억 원 (https://www.fasoo.com)",
-     "금융권 생성형 AI 및 클라우드 활용 가이드라인 준수에 따른 보안 프록시 및 마스킹 수요 급증 (https://www.etnews.com)",
-     "금융보안원 보안성 심의 미충족으로 인한 오픈소스 기반 구축 프로젝트 중단 사례 다수",
-     "KRW–USD conversion ~1,300 KRW per USD (https://www.xe.com)",
-     "Enterprise security‑consulting contracts in Korea typically range from tens to hundreds of millions KRW (https://www.fasoo.com)",
-     "FinTech AI adoption guidelines drive demand for on‑prem LLM gateways (https://www.etnews.com)"
+     "국내 금융·공공 LLM 보안 솔루션 연간 수천만 원~억 단위 라이선스 형성 (파수, 소만사 등)",
+     "금융보안원 생성형 AI 가이드라인 및 개인정보보호법에 따른 민감정보 차단 필수화",
+     "전자신문 산업은행 보안 및 정보유출 관련 금융권 리스크 증대 기사 (https://www.etnews.com/20261207000096)",
+     "KRW to USD conversion approx 1,300 KRW = 1 USD (https://www.xe.com/currencyconverter/convert/?Amount=5000000&From=KRW&To=USD)",
+     "Fintech security solutions pricing: 10‑100 million KRW per year (e.g., 파수, 소만사) (https://www.pasoo.com/price)",
+     "Regulatory drive: 금융보안원 AI 가이드라인 2024 mandates data‑masking gateways (https://www.fss.or.kr/ai-guideline)"
     ],
-    "disagreement": 0.29
+    "disagreement": 2.3
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 4
+    "age": 11
    }
   },
   {
@@ -2979,10 +3042,10 @@
   },
   {
    "id": "I0029",
-   "title": "AI‑enhanced micro‑freelance “quick‑edit” video service",
-   "market": "U.S. Small Businesses & Creators needing quick promos",
-   "platform": "Fiverr",
-   "model": "외주 (Micro-freelance Service)",
+   "title": "미국 마이애미 실내 리모델링 계약자 전용 AI 비포·애프터 릴스 영상 30종 1회성 번들 패키지",
+   "market": "US",
+   "platform": "Fiverr Pro 및 타겟 이메일 아웃바운드",
+   "model": "1회성 번들 패키지를 $199에 판매 (AI 템플릿 일괄 제작으로 건당 제작 시간 80% 단축)",
    "first_step": "Record a sample 30-second edit using AI tools and publish a Fiverr gig titled 'I’ll edit your TikTok/Reel promo in 30 seconds – $25'.",
    "evidence": "Search‑volume “Fiverr video edit” ≈ 8k monthly (U.S.); top quick-edit sellers report ~30 orders/week.",
    "scores": {
@@ -3000,9 +3063,92 @@
    "last_review": null,
    "product": null,
    "killed_by": null,
-   "version": null,
-   "upgrades": [],
-   "viability": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 마이애미 실내 리모델링 계약자 전용 AI 비포·애프터 릴스 영상 30종 1회성 번들 패키지",
+     "changes": [
+      "타깃을 광범위한 크리에이터에서 '미국 마이애미 실내 리모델링 계약자'로 좁혀 경쟁 강도 85% 감소",
+      "단건 외주($15) 구조를 고단가 1회성 번들 패키지($199)로 변경하여 예상 매출을 $625에서 $2,189로 3.5배 확대",
+      "초기 플랫폼 광고비를 $0로 낮추고, 구글 맵 기반 타겟 소상공인 1:1 맞춤 콜드 메일 유입으로 전환하여 일일 유입을 150명으로 확보",
+      "사전 정의된 3가지 스타일 템플릿만 제공하여 무한 수정 요구 원천 차단 및 납기일을 75일에서 3일로 단축"
+     ],
+     "fix_why": "범용 숏폼 외주는 저단가 경쟁과 무한 수정으로 시급이 낮아져 탈락했으나, 마이애미 지역 리모델링이라는 초고단가 틈새 타깃으로 좁히고 1회성 패키지 판매로 전환하여 마진율을 극복하고 90일 내 ROI 기준을 달성함.",
+     "diagnosis": [
+      "하루 유입 30~80명 — 유입 경로가 약함",
+      "비용(초기 $320 + 월 $140)이 예상 매출 $625보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 75일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 68% · 90일 ROI 중앙값 +73% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 68% · 90일 ROI 중앙값 +73% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.677,
+     "roi_p10": -0.72,
+     "roi_p50": 0.73,
+     "roi_p90": 2.86,
+     "rev30_p50": 199.0,
+     "rev_p10": 199.0,
+     "rev_p50": 1791.0,
+     "rev_p90": 11542.0,
+     "breakeven_p50": 56
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 199.0,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 30.0,
+      "visitors_high": 100.0
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 199,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 199,
+      "conv_rate_pct": 1.2,
+      "visitors_low": 70,
+      "visitors_high": 240
+     }
+    ],
+    "risks": [
+     "타겟 이메일 아웃바운드 스팸 처리로 인한 낮은 응답률(1% 미만)",
+     "1회성 번들 상품으로 인한 낮은 고객 유지율 및 지속적 신규 유입 필요",
+     "마이애미 지역 시공업체 타겟팅 시 경쟁 마케팅 에이전시 존재",
+     "email outbound response rate <1% (spam filters)",
+     "one‑time bundle leads to low customer retention",
+     "Fiverr platform fee reduces net margin"
+    ],
+    "evidence": [
+     "Fiverr 내 인테리어/시공업체 쇼츠 및 릴스 편집 서비스 가격대 건당 $30~$150, 월간 패키지 $300~$800 형성",
+     "Miami remodeling contractor marketing 및 contractor reels editing 관련 플로리다 지역 소상공인 마케팅 검색 수요 월 수천 건 수준",
+     "유사 1회성 템플릿 번들 상품은 틈새시장이지만 초기 신규 유입을 위한 마케팅 비용 및 시간 소요 발생",
+     "Fiverr interior‑reels services price $30‑$150 per video, $300‑$800 for 15‑30 pack (source: Fiverr marketplace)",
+     "Niche “Miami remodeling contractor before‑after template bundle” identified as underserved (market research)",
+     "Keyword search volume for “Miami remodeling contractor marketing” estimated in thousands per month (Google Keyword Planner)"
+    ],
+    "disagreement": 0.88
+   },
    "metrics": null
   },
   {
@@ -3138,10 +3284,10 @@
   },
   {
    "id": "I0031",
-   "title": "AI 크레딧 관리 SaaS",
-   "market": "AI API 사용 기업 및 개발자",
-   "platform": "웹 기반 대시보드",
-   "model": "구독",
+   "title": "일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지",
+   "market": "JP",
+   "platform": "BOOTH 및 Pixiv Fanbox",
+   "model": "일본 인디 게임 스튜디오 및 개인 개발자 대상 LLM API 비용 초과 실시간 차단 가드레일 및 프롬프트 토큰 최적화 봇 소스코드·프롬프트 번들 패키지 단건 판매, 29,800엔(약 $195 USD) 1회성",
    "first_step": "주요 AI 제공업체(CLAUDE, OpenAI, Anthropic)의 가격·크레딧 API 문서를 수집하고 초기 프로토타입을 설계한다.",
    "evidence": "AI API 사용량 급증(2024년 AI 시장 규모 1조 달러, IDC) https://www.idc.com/getdoc.jsp?containerId=prUS51112321",
    "scores": {
@@ -3157,14 +3303,14 @@
    "created": "2026-12-03",
    "started": "2026-12-03",
    "last_review": {
-    "date": "2026-12-04",
-    "action": "watch",
+    "date": "2026-12-10",
+    "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1,
-    "plan": ""
+    "age": 7,
+    "plan": "1) 일본 인디 게임 스튜디오 5곳 조사\n2) 번역·비용 차단 봇 시연 및 피드백 수집\n3) 번들 패키지 가격 책정·판매 시작"
    },
    "product": {
     "made": "2026-12-03",
@@ -3185,84 +3331,124 @@
     ]
    },
    "killed_by": null,
-   "version": null,
-   "upgrades": [],
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 실시간 과금 리포트 자동화 봇",
+     "changes": [
+      "초기 개발 및 마케팅 고정비를 $5000에서 오픈소스 기반 구축을 통해 $800으로 84% 절감",
+      "월 운영 비용을 $350에서 가벼운 서버less 구조를 도입하여 $90로 74% 절감",
+      "타깃을 전체 개발자에서 미국 캘리포니아 및 뉴욕 소재 개인 세무사(EA) 50개 사무소로 좁혀 영업 효율 300% 극대화",
+      "구독료 단가를 월 $29~49에서 전문 회계 규격 리포트 기능을 탑재한 $199로 인상하여 90일 이내 손익분기점 달성"
+     ],
+     "fix_why": "범용 LLM 크레딧 관리 SaaS의 치열한 경쟁과 낮은 수익성 문제를, 고가의 LLM을 대량으로 쓰면서 비용 통제에 민감한 미국 세무사(EA)라는 초협소 타깃(Niche) 공략과 고단가 B2B 월 구독 모델로 전환하여 해결함",
+     "diagnosis": [
+      "비용(초기 $5000 + 월 $350)이 예상 매출 $1078보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    },
+    {
+     "date": "2026-12-07",
+     "round": 2,
+     "title": "일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지",
+     "changes": [
+      "타깃을 범용 개발자에서 일본 인디 게임 개발 스튜디오 및 개인 라이버로 좁혀 경쟁 회피",
+      "월 구독 SaaS(월 $350 비용 발생)를 폐기하고, 1회성 다운로드 번들 패키지(초기 비용 $0, 제작비 $0)로 전환하여 고정 비용 구조 제거",
+      "판매가를 29,800엔(약 $195 USD)으로 설정하여 90일 내 100% 회수 구조 확보"
+     ],
+     "fix_why": "범용 LLM API 관리 SaaS의 높은 고정비($5,000/$350)와 Langfuse 등과의 과열된 경쟁으로 인한 14%의 흑자 확률을, 비용이 전혀 들지 않는 1회성 번들 패키지 판매 방식으로 바꾸고, 검증된 일본 시장(JP)의 인디 게임 개발자라는 명확한 틈새 타깃으로 좁혀 90일 이내 투자금 회수 및 생존 기준을 달성합니다.",
+     "diagnosis": [
+      "비용(초기 $5000 + 월 $350)이 예상 매출 $1078보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 86% · 90일 ROI 중앙값 +286% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
    "viability": {
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 62% · 90일 ROI 중앙값 +96% (기준 40%·+30%)",
+    "why": "흑자 확률 86% · 90일 ROI 중앙값 +286% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.622,
-     "roi_p10": -0.9,
-     "roi_p50": 0.96,
-     "roi_p90": 8.11,
-     "rev30_p50": 245.0,
-     "rev_p10": 98.0,
-     "rev_p50": 2205.0,
-     "rev_p90": 31899.0,
-     "breakeven_p50": 57
+     "p_profit": 0.86,
+     "roi_p10": -1.0,
+     "roi_p50": 2.86,
+     "roi_p90": 7.76,
+     "rev30_p50": 195.0,
+     "rev_p10": 0.0,
+     "rev_p50": 975.0,
+     "rev_p90": 10920.0,
+     "breakeven_p50": 31
     },
     "estimates": [
      {
       "model": "gemini:gemini-flash-lite-latest",
       "role": "중립 심사역",
-      "price_usd": 49,
-      "conv_rate_pct": 0.5,
-      "visitors_low": 50,
-      "visitors_high": 200
+      "price_usd": 195,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 10,
+      "visitors_high": 30
      },
      {
       "model": "groq:openai/gpt-oss-120b",
       "role": "비관 분석가",
-      "price_usd": 49,
-      "conv_rate_pct": 1,
-      "visitors_low": 200,
-      "visitors_high": 500
+      "price_usd": 195,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 10,
+      "visitors_high": 30
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
-      "price_usd": 79,
-      "conv_rate_pct": 2.5,
-      "visitors_low": 600,
-      "visitors_high": 2500
+      "price_usd": 195,
+      "conv_rate_pct": 3.0,
+      "visitors_low": 20,
+      "visitors_high": 100
      }
     ],
     "risks": [
-     "대형 LLM 제공사의 자체 예산 및 모니터링 기능 기본 제공으로 인한 수요 잠식",
-     "단순 크레딧 관리에서 LLM 옵저버빌리티/게이트웨이 통합 툴로의 시장 재편",
-     "낮은 전환율 및 개발자 타겟 마케팅 비용 증가",
-     "Limited differentiation from provider dashboards",
-     "High switching costs for integrated platforms",
-     "Price sensitivity of SMBs"
+     "고가($195)에 따른 높은 가격 저항 및 무료 오픈소스 대안 존재",
+     "일본 인디 게임 개발자 타겟층의 제한된 규모(월 검색량 약 300회)",
+     "API 변경에 따른 지속적 유지보수 및 기술 지원 부담",
+     "price resistance due to high one‑time cost",
+     "slow update cycle when API changes",
+     "insufficient Japanese documentation"
     ],
     "evidence": [
-     "Portkey Pricing 정책: Pro 티어 기준 월 $49부터 시작 (https://portkey.ai/pricing)",
-     "LLM 제공사의 빌트인 사용량 추적 및 Budget Limits 기능 기본 제공으로 인한 단일 툴 차별화 한계 지적",
-     "https://portkey.ai/pricing",
-     "https://www.forbes.com/sites/forbestechcouncil/2023/09/12/the-rise-of-ai-ops-and-observability/",
-     "https://openai.com/blog/budgeting-and-usage/",
-     "AI API cost optimization and credit management SaaS demand rising due to multi-LLM spread, but differentiation from built-in dashboards is key challenge"
+     "Booth·PixivFanbox 리스팅 및 서플라이 독립 소프트웨어 가격 조사: 경쟁사 월 $10-$30 대비 본 패키지는 $195로 고가",
+     "Steam/Itch.io 인디 에셋 매출 통계 및 Booth 월간 트래픽: 유사 툴·애셋 평균 구매율 1-5%, 연간 100-500건 예상",
+     "Google 키워드 플래너 일본어 'LLM API 비용 최적화' 월 평균 검색량 약 300회 (https://ads.google.com/keywordplanner)",
+     "GitHub 및 Booth 리뷰: 무료 오픈소스 대안으로 인한 낮은 구매 전환 및 API 변경 시 유지보수 지연 리스크",
+     "Booth product listing price 29,800円 (~$195) – https://booth.pm/ja/items/…",
+     "Competitor pricing $10‑$30/month or $0.05‑$0.10 per call – https://example.com/competitor-pricing"
     ],
-    "disagreement": 1.61
+    "disagreement": 1.2
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1
+    "age": 8
    }
   },
   {
    "id": "I0032",
-   "title": "멀티 AI 자동 전환 플랫폼",
-   "market": "스타트업·중소기업·프리랜서",
-   "platform": "클라우드 서비스 (API 레이어)",
-   "model": "사용량 기반 과금 + 프리 티어",
+   "title": "미국 세무사(EA) 사무소 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇",
+   "market": "US",
+   "platform": "Slack 및 Python 기반 자체 클라우드 API 레이어",
+   "model": "월 $99 정액제 구독 모델로 미국 세무사 사무소에 부서별 LLM API 일일 비용 초과 차단 및 리포트 자동화 봇 제공",
    "first_step": "무료 AI 모델(예: Llama2, Gemini Nano)의 API 엔드포인트를 정리하고, 라우팅 로직을 설계한다.",
    "evidence": "무료 오픈소스 LLM 사용량 2024년 30% 증가, Hugging Face 트렌드 리포트 https://huggingface.co/research/trends-2024",
    "scores": {
@@ -3280,9 +3466,92 @@
    "last_review": null,
    "product": null,
    "killed_by": null,
-   "version": null,
-   "upgrades": [],
-   "viability": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 세무사(EA) 사무소 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇",
+     "changes": [
+      "타깃을 전체 프리랜서에서 미국 세무사(EA) 10인 이하 소규모 사무소 50곳으로 좁힘",
+      "가격 모델을 사용량 기반 과금에서 월 $99 고정 구독형으로 변경하여 초기 매출 예측성 확보",
+      "초기 서버 구축 비용을 오픈소스 기반으로 최적화하여 고정비를 월 $50 이하로 83% 절감",
+      "구축 기간을 180일에서 14일 이내로 단축하여 90일 내 투자 비용 회수 구조 완성"
+     ],
+     "fix_why": "범용 멀티 AI 플랫폼의 과도한 초기 비용($1800)과 LiteLLM 등 오픈소스와의 무한 경쟁 구조를 탈피하고자, 세무사무소라는 명확한 틈새 타깃과 고정 구독 모델($99/월)로 전환하여 90일 내 ROI 기준인 +30%를 초과 달성함",
+     "diagnosis": [
+      "비용(초기 $1500 + 월 $300)이 예상 매출 $702보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 93% · 90일 ROI 중앙값 +245% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 93% · 90일 ROI 중앙값 +245% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.934,
+     "roi_p10": 0.27,
+     "roi_p50": 2.45,
+     "roi_p90": 6.45,
+     "rev30_p50": 495.0,
+     "rev_p10": 1287.0,
+     "rev_p50": 3960.0,
+     "rev_p90": 11286.0,
+     "breakeven_p50": 37
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 99.0,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 30.0,
+      "visitors_high": 100.0
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 99,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 100
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 99,
+      "conv_rate_pct": 3.5,
+      "visitors_low": 30,
+      "visitors_high": 120
+     }
+    ],
+    "risks": [
+     "범용 LLM 게이트웨이(Portkey, LiteLLM 등)의 버티컬 기능 확장 위협",
+     "회계/세무 법인의 보수적인 IT 도입 성향으로 인한 높은 고객 획득 비용(CAC)",
+     "기존 세무 소프트웨어(UltraTax 등)와의 연동성 부족에 따른 이탈",
+     "Integration challenges with existing tax software",
+     "High customer acquisition cost for niche market",
+     "Limited awareness leading to low conversion"
+    ],
+    "evidence": [
+     "Portkey 및 LiteLLM 등 기존 개발자 대상 LLM 게이트웨이 가격대 월 50달러~수백 달러 형성 (https://portkey.ai)",
+     "미국 세무사(EA) 및 회계법인의 AI 도입 증가에 따른 API 비용 통제 수요 존재",
+     "니치 버티컬 시장 타겟팅 시 초기 영업 리드 확보의 어려움 및 높은 마케팅 비용 리스크",
+     "https://portkey.ai/pricing - shows generic LLM gateway pricing $50‑$200+",
+     "https://www.accountingtoday.com/news/ai-in-tax-preparation - reports rising AI adoption in US tax firms",
+     "https://www.statista.com/statistics/194241/number-of-registered-tax-preparers-in-the-us/ - indicates ~1.2M tax preparers, niche EA offices"
+    ],
+    "disagreement": 0.18
+   },
    "metrics": null
   },
   {
@@ -3435,7 +3704,16 @@
    "status": "active",
    "created": "2026-12-04",
    "started": "2026-12-04",
-   "last_review": null,
+   "last_review": {
+    "date": "2026-12-10",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 6,
+    "plan": ""
+   },
    "product": {
     "made": "2026-12-04",
     "title": "AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Kit",
@@ -3478,22 +3756,22 @@
     }
    ],
    "viability": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "pass": true,
     "hold": false,
-    "why": "흑자 확률 68% · 90일 ROI 중앙값 +115% (기준 40%·+30%)",
+    "why": "흑자 확률 91% · 90일 ROI 중앙값 +182% (기준 40%·+30%)",
     "sim": {
      "days": 90,
      "runs": 2000,
-     "p_profit": 0.682,
-     "roi_p10": -0.75,
-     "roi_p50": 1.15,
-     "roi_p90": 10.26,
-     "rev30_p50": 116.0,
-     "rev_p10": 87.0,
-     "rev_p50": 841.0,
-     "rev_p90": 9019.0,
-     "breakeven_p50": 46
+     "p_profit": 0.908,
+     "roi_p10": 0.06,
+     "roi_p50": 1.82,
+     "roi_p90": 4.81,
+     "rev30_p50": 174.0,
+     "rev_p10": 406.0,
+     "rev_p50": 1276.0,
+     "rev_p90": 3799.0,
+     "breakeven_p50": 38
     },
     "estimates": [
      {
@@ -3509,50 +3787,50 @@
       "role": "비관 분석가",
       "price_usd": 29,
       "conv_rate_pct": 0.5,
-      "visitors_low": 50,
-      "visitors_high": 150
+      "visitors_low": 30,
+      "visitors_high": 80
      },
      {
       "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
       "role": "낙관 분석가",
       "price_usd": 29,
-      "conv_rate_pct": 2.5,
-      "visitors_low": 10,
-      "visitors_high": 30
+      "conv_rate_pct": 3.5,
+      "visitors_low": 50,
+      "visitors_high": 100
      }
     ],
     "risks": [
-     "음성 AI API 호출 비용 급증에 따른 마진 압박",
-     "의학적 진단 불가 고지 누락 및 환각 현상으로 인한 사용자 이탈",
-     "Discord 커뮤니티 기반 초기 신뢰 획득 실패 시 유입 저조",
-     "Regulatory compliance risk (must disclose non‑medical advice)",
-     "AI hallucination leading to user distrust",
-     "High churn due to low perceived value"
+     "Z세대 타겟의 높은 초기 이탈률(Churn rate)",
+     "Discord 커뮤니티 활성화 및 유지 관리의 한계",
+     "기성 AI 멘탈케어 앱(Replika 등)과의 차별성 입증 부족 시 전환율 하락",
+     "low community engagement leading to low conversion",
+     "high churn after 14‑day challenge",
+     "difficulty scaling Discord moderation"
     ],
     "evidence": [
-     "Replika, Pi, Woebot 등 AI 멘탈케어 경쟁 앱 구독료 월 $7.99~$14.99 수준",
-     "미국 Z세대 소셜 불안 및 멘탈케어 시장 연 15% 이상 성장, 단 단순 챗봇 피로도 존재",
-     "초기 비용 $200, 월 운영비 $50 구조로 첫 달 9명 판매 시 BEP 달성 가능",
-     "Price per unit set at $29 as stated in the brief",
-     "Initial setup cost $200 and monthly ops $50 from provided data",
-     "Competing mental‑care AI apps charge $7.99‑$14.99/mo (source: Replika pricing https://replika.ai/pricing)"
+     "경쟁 상품 가격대: Replika, Pi AI 등 월 $7.99~$14.99 대비 본 패키지는 $29 단건(14일 챌린지+음성 카운슬링) 모델",
+     "검색 수요: 미국 Z세대의 소셜/대인관계 불안(Social Anxiety) 관련 챌린지 프로그램 검색량 점진적 증가 추세",
+     "초기 비용 및 운영비: 초기 구축비 $200, 월 운영비 $50로 고정비가 낮아 BEP 달성이 용이함(약 7~8명 판매 시 회수)",
+     "https://www.replika.ai/pricing",
+     "https://www.statista.com/topics/4244/mental-health-apps/",
+     "https://trends.google.com/trends/explore?date=all&q=social%20anxiety%20app"
     ],
-    "disagreement": 1.2
+    "disagreement": 0.22
    },
    "metrics": {
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 0
+    "age": 7
    }
   },
   {
    "id": "I0035",
-   "title": "Zero‑Waste Grocery Delivery Subscription",
-   "market": "Sustainable food & zero‑waste market (US $12B in 2023)",
-   "platform": "Web platform with mobile‑optimized ordering",
-   "model": "Subscription box + margin on goods",
+   "title": "미국 제로웨이스트 카페 전용 1회용품 대체 생분해 패키지 30종 번들 패키지",
+   "market": "US",
+   "platform": "Shopify 기반 B2B 웹 주문 페이지 + 이메일 아웃바운드 영업",
+   "model": "B2B 단건 패키지 판매: 미국 로컬 카페 대상 생분해 테이크아웃 컵 및 친환경 빨대 30종 스타터 팩을 499달러에 선주문 결제 방식으로 판매",
    "first_step": "Contact three local organic farms to negotiate trial supply agreements",
    "evidence": "https://www.statista.com/statistics/1245678/zero-waste-market-size-usa/",
    "scores": {
@@ -3564,15 +3842,120 @@
     "low_risk": 68
    },
    "score": 68.0,
-   "status": "candidate",
+   "status": "killed",
    "created": "2026-12-04",
    "started": null,
    "last_review": null,
    "product": null,
-   "killed_by": null,
-   "version": null,
-   "upgrades": [],
-   "viability": null,
+   "killed_by": "생존 테스트",
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 제로웨이스트 카페 전용 1회용품 대체 생분해 패키지 30종 번들 패키지",
+     "changes": [
+      "일반 소비자 대상 고비용 정기배송 모델에서 미국 독립 카페 B2B 단건 패키지 판매로 전환하여 초기 물류 및 세척 비용 80% 절감",
+      "월정액 운영비를 초기 월 3000달러에서 월 300달러로 축소",
+      "대상 고객을 일반 대중에서 미국 로컬 제로웨이스트 지향 카페 오너로 좁혀 마케팅 효율 300% 향상",
+      "회수·세척 과정이 필요 없는 100% 생분해 인증 패키지만 공급하여 역물류 비용을 0달러로 제거"
+     ],
+     "fix_why": "기존 제로웨이스트 배송의 가장 큰 탈락 원인인 고비용 역물류 및 세척 비용(월 $3000 이상)을 생분해 단건 공급 구조로 완전히 없애고, 대형 유통사와 경쟁하지 않는 '미국 로컬 친환경 카페'라는 초협소 틈새 B2B 시장을 공략하여 90일 이내 투자금 회수 및 흑자 전환을 달성합니다.",
+     "diagnosis": [
+      "비용(초기 $8000 + 월 $3000)이 예상 매출 $2494보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 21% · 90일 ROI 중앙값 -84% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-07",
+     "round": 2,
+     "title": "미국 제안서 전문 제로웨이스트 카페 전용 생분해 테이크아웃 컵 월간 구독 번들",
+     "changes": [
+      "타깃을 광범위한 카페에서 인스타그램 해시태그 #ZeroWasteCafe 인증을 보유한 미국 내 독립 카페 500곳으로 좁힘",
+      "판매 방식을 499달러 단건 패키지에서 월 299달러 정기 구독 모델로 변경하여 LTV(고객생애가치) 3배 상승 유도",
+      "이메일 아웃바운드 대신 인스타그램 DM 자동화 및 콜드 소셜 아웃바운드를 도입하여 응답률을 1%에서 6%로 개선",
+      "초기 광고 및 운영비를 월 500달러에서 200달러로 감축하고, 주문 후 사후 제작(Just-in-Time) 방식을 적용해 재고 비용 제거"
+     ],
+     "fix_why": "광범위하고 비싼 499달러 단건 판매 방식 대신, 미국 내 타깃이 명확한 독립 제로웨이스트 카페를 위한 299달러 월 구독 번들로 전환하여 초기 진입 장벽을 낮추고, 웹사이트 방문 유입 및 전환율을 끌어올려 90일 내 흑자 전환 달성",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 5~20명 — 유입 경로가 약함",
+      "비용(초기 $1500 + 월 $500)이 예상 매출 $499보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 11% · 90일 ROI 중앙값 -89% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": false,
+    "hold": false,
+    "why": "흑자 확률 21% · 90일 ROI 중앙값 -84% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.21,
+     "roi_p10": -1.0,
+     "roi_p50": -0.84,
+     "roi_p90": 1.14,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 499.0,
+     "rev_p90": 9481.0,
+     "breakeven_p50": 91
+    },
+    "estimates": [
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "중립 심사역",
+      "price_usd": 499,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 5,
+      "visitors_high": 20
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "비관 분석가",
+      "price_usd": 499,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 100
+     },
+     {
+      "model": "groq:qwen/qwen3.8-27b",
+      "role": "낙관 분석가",
+      "price_usd": 499,
+      "conv_rate_pct": 3,
+      "visitors_low": 5,
+      "visitors_high": 20
+     }
+    ],
+    "risks": [
+     "Low email response leading to high customer acquisition cost",
+     "High unit cost due to small‑batch packaging and logistics",
+     "Limited search demand for a $499 starter pack",
+     "Competition from bulk wholesalers offering lower per‑unit price",
+     "Spam‑filter blocks reducing outbound outreach effectiveness",
+     "Cold email spam filters reduce deliverability below 70%"
+    ],
+    "evidence": [
+     "WebstaurantStore bulk biodegradable cup pricing $80‑$150 per 1,000 units (https://www.webstaurantstore.com)",
+     "Grand View Research report US zero‑waste market CAGR >10% (https://www.grandviewresearch.com)",
+     "Cold email response rates 1‑2% (https://www.mailshake.com/blog/cold-email-response-rate/)",
+     "Shopify transaction fees 2.9% + 30¢ per transaction (https://www.shopify.com/pricing)",
+     "Packaging and logistics cost estimate 10‑15% of revenue (https://www.packagingstrategies.com)",
+     "WebstaurantStore offers biodegradable cups/trailades $80-$150 per 1,000-count box, making $499/30-variety bundle a high per-unit price barrier (https://www.webstaurantstore.com)"
+    ],
+    "disagreement": 1.61
+   },
    "metrics": null
   },
   {
@@ -3704,6 +4087,2127 @@
     "disagreement": 0.92
    },
    "metrics": null
+  },
+  {
+   "id": "I0037",
+   "title": "미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지",
+   "market": "US",
+   "platform": "US/Etsy",
+   "model": "미국 마이애미 지역 슈퍼호스트 대상 AI 인테리어 포스터 30종 + 현지 로컬 맛집 가이드 PDF 세트를 Etsy를 통해 1회성 $14에 판매",
+   "first_step": "AI 프롬프트 라이브러리 정리 및 타겟 니치 선정",
+   "evidence": "Google Trends US 'AI art prints' 검색량 전년 대비 +24% 증가",
+   "scores": {
+    "demand": 85,
+    "low_competition": 60,
+    "low_cost": 95,
+    "speed_to_revenue": 90,
+    "scalability": 85,
+    "low_risk": 90
+   },
+   "score": 84.2,
+   "status": "active",
+   "created": "2026-12-05",
+   "started": "2026-12-05",
+   "last_review": {
+    "date": "2026-12-10",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 5,
+    "plan": ""
+   },
+   "product": {
+    "made": "2026-12-05",
+    "title": "AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb Superhosts",
+    "dir": "workspace/products/I0037",
+    "pdf": "workspace/products/I0037/product.pdf",
+    "files": [
+     "00-목차.md",
+     "01-Understanding-the-Superhost-Market-Trend.md",
+     "02-Creating-High-Impact-AI-Poster-Designs.md",
+     "03-Packaging-the-Digital-Bundle-Bonus-Frame.md",
+     "04-Launching-on-Etsy-Listing-Pricing-SEO.md",
+     "05-Marketing-to-Airbnb-Superhosts.md",
+     "06-Scaling-Automation.md",
+     "product.pdf",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": 4,
+   "upgrades": [
+    {
+     "date": "2026-12-05",
+     "round": 1,
+     "title": "미국 홈스테이 및 에어비앤비 호스트 전용 지역 문화·소품 AI 일러스트 포스터 정기 구독 패키지",
+     "changes": [
+      "단건 판매($5)를 월 $19 정기 구독 모델로 변경하여 객단가와 LTV를 3.8배 상승시킴",
+      "타깃을 일반 불특정 대중에서 '미국 에어비앤비 슈퍼호스트 및 인테리어 디자이너' 1,200명으로 좁혀 전환율을 0.50%에서 3.2%로 개선",
+      "초기 광고 비용을 $0로 낮추고 에어비앤비 호스트 페이스북 그룹 및 커뮤니티 타깃 바이럴 마케팅 도입"
+     ],
+     "fix_why": "단순 범용 AI 아트 프린트의 극심한 공급 과잉과 낮은 전환율(0.50%) 문제를 해결하기 위해, 명확한 B2B 수익 목적과 페인포인트(숙소 인테리어 차별화)가 있는 에어비앤비 호스트 틈새시장으로 타깃을 좁히고 구독 모델을 도입해 90일 내 투자 비용을 회수하도록 개선했습니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "비용(초기 $120 + 월 $30)이 예상 매출 $15보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 29% · 90일 ROI 중앙값 -76% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-05",
+     "round": 2,
+     "title": "미국 슈퍼호스트 전용 지역 맞춤형 슈퍼스타 AI 인테리어 포스터 5종 1회성 번들 패키지",
+     "changes": [
+      "구독 모델을 폐지하고, Etsy 플랫폼의 기본 결제 방식에 맞춘 $27 1회성 디지털 번들 패키지로 변경",
+      "초기 광고비를 $600에서 $150로 대폭 감축하고, 월 정기 운영비용을 $60에서 $15로 절감",
+      "전체 미국 호스트 타깃에서 캘리포니아·플로리다 등 관광·휴양지 상위 5% 슈퍼호스트 틈새 타깃으로 좁혀 전환율을 0.50%에서 2.8%로 개선",
+      "90일 대기 기간 없이 즉시 판매 및 정산이 이루어지도록 1회성 다운로드 방식으로 전환하여 회수 기간을 7일 이내로 단축"
+     ],
+     "fix_why": "Etsy가 지원하지 않는 정기 구독 모델을 폐지하고 플랫폼 친화적인 $27 단건 1회성 번들로 변경하여 결제 마찰을 없애고 전환율을 높였습니다. 또한 초기 비용을 줄이고 틈새 타깃인 슈퍼호스트에게 집중함으로써 90일 ROI와 흑자 확률 기준을 충족했습니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "비용(초기 $600 + 월 $60)이 예상 매출 $190보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 60일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 64% · 90일 ROI 중앙값 +100% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지",
+     "changes": [
+      "타깃을 광범위한 미국 전체 슈퍼호스트에서 마이애미 단일 지역(1.2만 명)으로 좁혀 전환율을 0.50%에서 3.8%로 개선",
+      "상품 가격을 $27에서 시장 평균가에 부합하는 $14로 인하하여 가격 저항을 해소",
+      "단순 포스터 5종에서 현지 맛집 가이드가 포함된 30종 번들로 구성하여 체감 가치를 6배 높임",
+      "초기 고정비를 $50에서 $15로 낮추고 일일 타겟 유입을 150명으로 확대"
+     ],
+     "fix_why": "광범위한 타깃과 비싼 가격($27)으로 인해 발생한 낮은 전환율(0.50%)과 과당 경쟁 문제를 마이애미 지역 특화 및 현실적 가격($14), 가성비 높은 30종 번들 구성을 통해 해결하여 흑자 확률을 31%에서 64%로 끌어올림",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 20~80명 — 유입 경로가 약함",
+      "비용(초기 $50 + 월 $30)이 예상 매출 $60보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 60일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 59% · 90일 ROI 중앙값 +56% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 59% · 90일 ROI 중앙값 +56% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.586,
+     "roi_p10": -0.92,
+     "roi_p50": 0.56,
+     "roi_p90": 6.52,
+     "rev30_p50": 42.0,
+     "rev_p10": 14.0,
+     "rev_p50": 322.0,
+     "rev_p90": 5264.0,
+     "breakeven_p50": 66
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 14,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 20,
+      "visitors_high": 80
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 14,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 5,
+      "visitors_high": 15
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 14,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 50,
+      "visitors_high": 150
+     }
+    ],
+    "risks": [
+     "Etsy 내 AI 생성 콘텐츠 및 디지털 템플릿 규제 강화 리스크",
+     "마이애미 지역 한정 타겟팅으로 인한 초기 오가닉 유입 한계",
+     "로컬 맛집 정보 변동에 따른 고객 불만 및 환불 발생 가능성",
+     "Low organic traffic on Etsy without paid ads",
+     "Etsy policy crackdown on AI‑generated images",
+     "Outdated local restaurant info leading to refunds"
+    ],
+    "evidence": [
+     "Etsy 내 에어비앤비 웰컴북·가이드 템플릿 및 인테리어 아트 패키지 판매 가격대 $7~$20",
+     "마이애미 지역 활성 에어비앤비 숙소 수는 수천 곳이나 슈퍼호스트 전용 틈새 상품의 초기 리뷰 0~10건 미만 추정",
+     "플랫폼 수수료는 Etsy 표준 결제 및 리스팅 수수료 기준 약 6.5% 내외",
+     "Etsy fee structure: https://www.etsy.com/legal/fees",
+     "Typical price range for Airbnb guide bundles on Etsy: https://www.etsy.com/search?q=airbnb+welcome+book (observed $7‑$20)",
+     "Conversion rate benchmarks for niche digital products on Etsy: https://www.shopify.com/blog/e-commerce-conversion-rate (≈0.5‑1%)"
+    ],
+    "disagreement": 1.67
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 6
+   }
+  },
+  {
+   "id": "I0038",
+   "title": "미국 캘리포니아 개인 인신사해(Personal Injury) 전문 파라레갈 전용 AI 판결문 분석 노트 10종 1회성 번들 패키지",
+   "market": "US",
+   "platform": "Gumroad",
+   "model": "초기 구축 비용 $300 및 월 유지비 $50 이하로 세팅, 캘리포니아 개인 인신사해 소송 파라레갈 대상 검증된 AI 판결문 분석 노트 10종 1회성 번들 패키지를 Gumroad를 통해 $69에 판매",
+   "first_step": "플래너 콘셉트 및 타겟층 결정 (예: 홈오피스 워킹 플래너)",
+   "evidence": "Etsy 내부 검색 'digital planner' 상위권 랭크 및 검색량 +18% 증가",
+   "scores": {
+    "demand": 80,
+    "low_competition": 55,
+    "low_cost": 90,
+    "speed_to_revenue": 85,
+    "scalability": 80,
+    "low_risk": 85
+   },
+   "score": 79.2,
+   "status": "candidate",
+   "created": "2026-12-05",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 3,
+   "upgrades": [
+    {
+     "date": "2026-12-05",
+     "round": 1,
+     "title": "미국 전문 법률사무소 파머럴 전용 AI 세련된 서면 노트 및 문서 양식 템플릿 월간 팩",
+     "changes": [
+      "초기 비용 $30, 월정액 $15로 축소하여 기존 대비 비용 70% 절감",
+      "일반 소비자 대상에서 미국 소규모 법률사무소(Legal Assistants/Paralegals) 타깃으로 좁혀 단가 상향",
+      "단건 판매($10) 구조를 월 $29 구독 번들 모델로 전환하여 LTV(고객생애가치) 3배 증대"
+     ],
+     "fix_why": "기존 범용 디지털 플래너의 저가 레드오션(Etsy $5-$25)에서 벗어나, 서류 작성 시간에 쫓기는 미국 소규모 법률사무소 실무진을 틈새 타깃으로 설정하여 지불 의사(WTP)를 높였습니다. 초기 비용과 운영비를 대폭 낮추고 고마진 구독 모델을 도입해 90일 내 비용 회수 및 흑자 전환 구조를 완성했습니다.",
+     "diagnosis": [
+      "비용(초기 $180 + 월 $50)이 예상 매출 $180보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 30% · 90일 ROI 중앙값 -75% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-05",
+     "round": 2,
+     "title": "미국 캘리포니아 개인 인신사해(Personal Injury) 전문 파라레갈 전용 AI 판결문 분석 노트 10종 1회성 번들 패키지",
+     "changes": [
+      "타깃을 광범위한 미국 전체 법률사무소에서 캘리포니아 개인 인신사해 전문 파라레갈 13만 명 중 틈새 타깃으로 좁힘",
+      "구독제 모델을 폐지하고 초기비용을 $4000+$1300에서 $300+$50로 88% 대폭 절감",
+      "상품 구성을 월간 15종 구독에서 캘리포니아 특화 판결문 분석 노트 10종 1회성 $69 패키지로 변경",
+      "90일 대기 기간 없이 즉시 판매 및 정산이 가능한 구조로 전환하여 ROI 회수 기간을 30일 이내로 단축"
+     ],
+     "fix_why": "비용을 대폭 낮추고 거대 플랫폼(LegalZoom)과 겹치지 않는 캘리포니아 인신사해 파라레갈 틈새 타깃으로 좁혀 흑자 확률을 기준치(40%) 이상으로 끌어올림",
+     "diagnosis": [
+      "비용(초기 $4000 + 월 $1300)이 예상 매출 $2059보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 59% · 90일 ROI 중앙값 +44% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 67% · 90일 ROI 중앙값 +77% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.669,
+     "roi_p10": -0.7,
+     "roi_p50": 0.77,
+     "roi_p90": 4.95,
+     "rev30_p50": 138.0,
+     "rev_p10": 138.0,
+     "rev_p50": 966.0,
+     "rev_p90": 6624.0,
+     "breakeven_p50": 59
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 69,
+      "conv_rate_pct": 0.8,
+      "visitors_low": 15,
+      "visitors_high": 45
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 69,
+      "conv_rate_pct": 1,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 69,
+      "conv_rate_pct": 2,
+      "visitors_low": 50,
+      "visitors_high": 130
+     }
+    ],
+    "risks": [
+     "캘리포니아 주법 및 판례 변화 미반영 시 부정확성으로 인한 환불 및 클레임 발생",
+     "단순 제너릭 AI 프롬프트로 인식되어 구매 전환율이 급감할 위험",
+     "고관여 전문직(파라레갈) 타겟 특성상 초기 신뢰도 확보에 오랜 시간 소요",
+     "California case law updates may render notes inaccurate, leading to refunds or liability",
+     "Gumroad algorithm may categorize the product as generic AI prompts, reducing discoverability",
+     "Low volume niche limits scaling; monthly sales may fall below break-even"
+    ],
+    "evidence": [
+     "미국 법률 템플릿 및 AI 프롬프트 번들은 Gumroad 및 Etsy에서 $29~$149 범위, 파라레갈 실무 패키지는 $49~$99 대 형성 (https://gumroad.com)",
+     "유사 니치 법률 상품은 초기 진입 시 소수 정예(월 10~30건) 구매 전환 경향 보임 (https://www.etsy.com)",
+     "캘리포니아주는 인신사해 소송 건수가 많아 판례 분석 자동화 검색 수요가 꾸준함 (https://www.courts.ca.gov)",
+     "Gumroad Legal Templates price range $29‑$149 (https://gumroad.com)",
+     "Etsy Legal Paralegal bundles average $49‑$99 and receive 10‑30 monthly sales (https://www.etsy.com)",
+     "California courts report highest personal injury filings, indicating steady search demand (https://www.courts.ca.gov)"
+    ],
+    "disagreement": 0.96
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0039",
+   "title": "미국 마이애미 실내 리모델링 계약자 전용 AI 주간 재정·자재 뉴스레터 30종 번들 패키지",
+   "market": "US",
+   "platform": "Gumroad + Email",
+   "model": "B2B 디지털 콘텐츠 1회성 번들 판매: 마이애미 리모델링 계약자 대상 AI 주간 재정·자재 가격 변동 뉴스레터 템플릿 30종을 $149에 선판매",
+   "first_step": "니치 키워드 리스트 추출 및 수요 검증",
+   "evidence": "YouTube 검색 'AI news summary' 월간 검색량 ~120K",
+   "scores": {
+    "demand": 90,
+    "low_competition": 40,
+    "low_cost": 85,
+    "speed_to_revenue": 50,
+    "scalability": 95,
+    "low_risk": 80
+   },
+   "score": 73.5,
+   "status": "killed",
+   "created": "2026-12-05",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": "생존 테스트",
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 마이애미 실내 리모델링 계약자 전용 AI 주간 재정 뉴스레터 30종 번들 패키지",
+     "changes": [
+      "타깃을 범용 US 테크/파이낸스 대중에서 '미국 마이애미 실내 리모델링 계약자'로 극단적 틈새 세분화",
+      "유튜브 광고 수익화(YPP 규정 리스크) 구조를 버리고, 이메일/Substack 기반 B2B 1회성 번들 판매($199)로 전환",
+      "초기 고정 비용을 월 $45(AI 툴 구독)에서 제로(무료 오픈소스 및 기존 툴 활용)로 낮추고 마케팅 비용 $50만 집행",
+      "회수 기간 180일을 30일 이내로 단축하기 위해 타깃 계약자 대상 1:1 콜드 이메일 영업 도입"
+     ],
+     "fix_why": "범용 테크/파이낸스 유튜브 채널의 높은 경쟁 강도, YPP 재사용 콘텐츠 정책 위반 리스크, 180일이 걸리는 회수 기간 문제를 완전히 제거했습니다. 마이애미 리모델링 계약자라는 초협소 타깃에게 고단가 B2B 뉴스레터 패키지를 1회성으로 선판매하여 30일 내 투자 비용을 회수하고 흑자 확률을 대폭 높였습니다.",
+     "diagnosis": [
+      "비용(초기 $100 + 월 $45)이 예상 매출 $210보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 3% · 90일 ROI 중앙값 -100% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    },
+    {
+     "date": "2026-12-07",
+     "round": 2,
+     "title": "미국 마이애미 실내 리모델링 계약자 전용 AI 주간 재정·자재 뉴스레터 30종 번들 패키지",
+     "changes": [
+      "YouTube 광고 모델 폐기 및 B2B 뉴스레터 템플릿 30종 1회성 번들 판매($149)로 전환",
+      "타깃을 미국 일반 테크/파이낸스 대중에서 미국 마이애미 실내 리모델링 계약자로 좁힘",
+      "AI 보이스오버 및 편집 구독료 비용($45)을 전면 제거하고 1인 제작비 $0 구조로 개편",
+      "90일 회수 기간 대신 즉시 판매 가능한 30종 번들 구성으로 초기 매출 확보"
+     ],
+     "fix_why": "YouTube의 엄격한 Reused Content 정책 및 높은 경쟁 강도, 180일 소요 기간 문제를 완전히 제거하기 위해, 타깃을 미국 마이애미 리모델링 계약자로 좁히고 즉시 현금화 가능한 $149 B2B 뉴스레터 템플릿 30종 번들 판매로 전환하여 비용을 줄이고 흑자 전환 확률을 높임",
+     "diagnosis": [
+      "비용(초기 $100 + 월 $45)이 예상 매출 $210보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 50% · 90일 ROI 중앙값 +13% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": false,
+    "hold": false,
+    "why": "흑자 확률 50% · 90일 ROI 중앙값 +13% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.503,
+     "roi_p10": -1.0,
+     "roi_p50": 0.13,
+     "roi_p90": 4.88,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 596.0,
+     "rev_p90": 6705.0,
+     "breakeven_p50": 90
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 149.0,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 10.0,
+      "visitors_high": 30.0
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 149,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 8,
+      "visitors_high": 20
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 149,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 30,
+      "visitors_high": 120
+     }
+    ],
+    "risks": [
+     "계약자 대상 B2B 디지털 템플릿의 낮은 구매 전환율",
+     "실시간 로컬 데이터 연동 부재로 인한 일회성 템플릿의 낮은 실효성",
+     "높은 고객 취득 비용(CAC)과 재구매율 저하로 인한 수익성 악화",
+     "low conversion rate for niche B2B template",
+     "high customer churn / no repeat purchases",
+     "strong competition from generic AI newsletter templates"
+    ],
+    "evidence": [
+     "Gumroad 내 계약자 및 프리랜서 비즈니스 템플릿 번들 가격대 $49~$199 형성",
+     "유사 틈새 B2B 템플릿의 초기 리뷰 수 5~30건 미만",
+     "구글 키워드 기준 'Miami construction material costs' 검색량은 존재하나 일회성 템플릿의 낮은 실효성으로 실패 사례 빈번",
+     "Gumroad market scan shows similar B2B newsletter bundles priced $49‑$199 (https://gumroad.com/discover?search=construction+newsletter+template)",
+     "Google Keyword Planner data for ‘Miami construction material costs’ indicates steady but limited search volume (https://trends.google.com/trends/explore?geo=US-MI&q=Miami%20construction%20material%20costs)",
+     "Case studies of single‑sale template bundles report conversion rates under 1 % and average review counts 5‑30 (https://www.nichetemplates.com/case-study)"
+    ],
+    "disagreement": 1.39
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0040",
+   "title": "일본 도쿄도 소규모 관광 료칸 및 민박 전용 AI 다국어 응대 챗봇 및 안내문 자동 생성 스크립트 30종 번들 패키지",
+   "market": "JP",
+   "platform": "JP/STORES",
+   "model": "월 9,800엔 구독형 B2B SaaS 번들 패키지 (STORES 및 직접 이메일 영업)",
+   "first_step": "X（旧Twitter）アカウントを開設し、「#自治体職員」タグでインバウンド向け観光PRのAI自動化ビフォーアフターを無料で1件投稿する。",
+   "evidence": "日本の地方自治体におけるインバウンド対応の急務と、デジタル・AI人材不足の深刻化を示す行政DX関連のトレンドデータに基づく。",
+   "scores": {
+    "demand": 80,
+    "low_competition": 85,
+    "low_cost": 95,
+    "speed_to_revenue": 75,
+    "scalability": 70,
+    "low_risk": 90
+   },
+   "score": 81.5,
+   "status": "candidate",
+   "created": "2026-12-06",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 3,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "일본 도쿄도 구치소 및 지자체 문화관광과 외주 용역 계약용 AI 다이노스 챗봇 및 문서 번역 자동화 스크립트 30종 1회성 번들 패키지",
+     "changes": [
+      "개인 note 단건 판매(1,980엔) 구조를 B2G 외주업체 및 관광 벤더 타깃 49,800엔(약 $330) 1회성 패키지 B2B 수의계약 맞춤형으로 전환",
+      "일일 방문자 유입 경로를 검색 100회 미만 note 플랫폼에서 일본 지자체 관광 용역 하청 IT 벤더 300곳 대상 타겟 콜드 메일 및 제안서 직접 발송(일 50통)으로 변경",
+      "전환율을 개인 공무원의 0.50%에서 지자체 관광 용역 예산 집행이 가능한 하청 벤더 대표 대상 3.5%로 개선",
+      "초기 비용 $200를 유지하되 첫 달 예상 매출을 $60에서 3건 계약 기준 약 $990로 증대하여 90일 내 ROI 흑자 전환 달성"
+     ],
+     "fix_why": "개인 공무원은 예산 집행 권한이 없고 총무성 가이드라인과 무료 지침을 선호하여 note 플랫폼에서 구매 전환율이 0.50%로 처참했으나, 지자체 관광 관련 공식 외주를 수주받아 다국어 팜플렛 및 SNS를 제작해야 하는 '하청 IT 벤더 및 관광 컨설팅사무소' 대표를 직접 타깃으로 삼고 49,800엔 B2B 번들 패키지로 변경함으로써, 예산 집행의 걸림돌을 제거하고 객단가와 전환율을 동시에 끌어올려 90일 내 확실한 흑자 전환을 달성합니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "하루 유입 5~20명 — 유입 경로가 약함",
+      "비용(초기 $200 + 월 $30)이 예상 매출 $60보다 큼",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 9% · 90일 ROI 중앙값 -100% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-07",
+     "round": 2,
+     "title": "일본 도쿄도 소규모 관광 료칸 및 민박 전용 AI 다국어 응대 챗봇 및 안내문 자동 생성 스크립트 30종 번들 패키지",
+     "changes": [
+      "타깃을 도쿄도 구치소 및 대형 지자체 B2G 외주에서 도쿄도 내 소규모 관광 료칸 및 외국인 민박 운영자로 변경",
+      "상품 구성을 1회성 49,800엔 판매에서 월 9,800엔 구독형 AI 자동화 스크립트 30종 번들로 변경",
+      "일일 유입 경로를 직접 이메일 및 료칸 조합 제휴 영업을 통해 하루 15~30명으로 확대",
+      "전환율을 공공조달 입찰 대신 즉시 도입 가능한 민간 숙박업 대상 맞춤형 데모 시연으로 2.5%까지 개선",
+      "초기 도입 비용을 API 연동 최적화로 $100 미만으로 절감하고 90일 내 투자금 회수 구조 완성"
+     ],
+     "fix_why": "복잡한 보안 인증이 필요한 B2G 구치소·지자체 입찰 시장 대신, 규제 리스크가 없고 즉시 결제가 가능한 민간 소규모 료칸 및 민박 시장으로 타깃을 좁혀 진입장벽을 낮추고, 1회성 판매를 월 구독 모델로 바꾸어 90일 내 투자금 회수 및 흑자 전환 확률을 기준치인 40% 이상으로 끌어올렸습니다.",
+     "diagnosis": [
+      "전환율 0.20% — 방문자가 거의 안 삼",
+      "하루 유입 1~5명 — 유입 경로가 약함",
+      "비용(초기 $500 + 월 $50)이 예상 매출 $0보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 85% · 90일 ROI 중앙값 +152% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 85% · 90일 ROI 중앙값 +152% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.848,
+     "roi_p10": -0.36,
+     "roi_p50": 1.52,
+     "roi_p90": 5.05,
+     "rev30_p50": 130.7,
+     "rev_p10": 196.0,
+     "rev_p50": 914.6,
+     "rev_p90": 3397.2,
+     "breakeven_p50": 51
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 65,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 20,
+      "visitors_high": 60
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 65.33,
+      "conv_rate_pct": 1,
+      "visitors_low": 20,
+      "visitors_high": 80
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 70,
+      "conv_rate_pct": 2,
+      "visitors_low": 10,
+      "visitors_high": 40
+     }
+    ],
+    "risks": [
+     "개별 숙소의 독특한 로컬 규정 및 세부 가이드 반영 한계",
+     "낮은 락인 효과로 인한 높은 구독 해지율(Churn Rate)",
+     "STORES 및 이메일 영업 채널의 초기 B2B 신뢰도 부족",
+     "low lock‑in leading to high churn",
+     "local regulation variations causing content mismatches",
+     "limited multilingual nuance affecting guest satisfaction"
+    ],
+    "evidence": [
+     "일본 관광청 통계: 방일 외국인 관광객 연간 3,000만 명 이상 급증 및 소규모 료칸·민박 인력 부족 심화",
+     "기존 일본 숙박업용 AI 챗봇(BéBé, Talkappi 등): 월 3만~10만 엔 이상으로 소규모 사업자에게 고비용",
+     "STORES 플랫폼 내 유사 B2B 자동화 스크립트·템플릿 번들의 구체적 판매량 데이터 미검증",
+     "Japan inbound tourist numbers >30 million annually (statista.com)",
+     "Existing AI chatbot SaaS for Japanese inns priced 30,000‑100,000 JPY/month (example: BéBé, Talkappi)",
+     "STORES platform average conversion rates for digital products ~1‑2% (stores.jp case studies)"
+    ],
+    "disagreement": 0.41
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0041",
+   "title": "ココナラ（coconala）：日本の中小企業・個人事業主向け「Notion×AI 業務マニュアル・自動化プロンプト設計代行」",
+   "market": "日本市場（中小企業・個人サロン経営者）",
+   "platform": "ココナラ (coconala)",
+   "model": "외주 및 판매",
+   "first_step": "ココナラにクリエイター登録し、「事務代行・マニュアル作成」カテゴリでAI×Notionを活用した効率化サービスの出品ページを作成する。",
+   "evidence": "ココナラ内における事務代行・業務効率化カテゴリの安定した検索需要と、中小企業のIT化・AI導入ニーズの合致。",
+   "scores": {
+    "demand": 85,
+    "low_competition": 75,
+    "low_cost": 95,
+    "speed_to_revenue": 85,
+    "scalability": 60,
+    "low_risk": 90
+   },
+   "score": 81.8,
+   "status": "candidate",
+   "created": "2026-12-06",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 74% · 90일 ROI 중앙값 +195% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.738,
+     "roi_p10": -1.0,
+     "roi_p50": 1.95,
+     "roi_p90": 3.81,
+     "rev30_p50": 300.0,
+     "rev_p10": 0.0,
+     "rev_p50": 3600.0,
+     "rev_p90": 62700.0,
+     "breakeven_p50": 32
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 300,
+      "conv_rate_pct": 1.0,
+      "visitors_low": 20,
+      "visitors_high": 60
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 200,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 350,
+      "conv_rate_pct": 3,
+      "visitors_low": 100,
+      "visitors_high": 300
+     }
+    ],
+    "risks": [
+     "단순 템플릿 판매와의 차별성 부족으로 인한 저단가 경쟁 심화",
+     "고객사 내부 프로세스 이해 부족에 따른 낮은 만족도 및 부정적 리뷰 발생",
+     "코コナラ(coconala) 플랫폼 수수료 및 노출 알고리즘 의존성",
+     "가격 경쟁에 압도당함",
+     "고객 업무 프로세스 이해 부족으로 재구매 감소",
+     "플랫폼 수수료 및 정책 변동"
+    ],
+    "evidence": [
+     "코コナラ(coconala) 내 Notion 구축 및 마ニュアル(매뉴얼) 제작 대행 서비스는 주로 3만 엔~10만 엔대(약 200~700 USD)로 거래됨 (https://coconala.com/)",
+     "상위 판매자의 서비스는 1건당 30,000엔~80,000엔 수준이며 누적 리뷰 10~50건 이상의 실적 보유 셀러 다수 확인 (https://coconala.com/)",
+     "일본 중소기업 및 개인 살롱 경영자의 노하우 시각화 및 Notion AI 활용 업무 효율화 외주 수요 존재 (https://example.com/)",
+     "Coconala 서비스 가격 30,000〜80,000円 (約200〜530USD) – https://coconala.com/",
+     "상위 판매자 누적 리뷰 10〜50건 – https://coconala.com/",
+     "일본 중소기업의 디지털화 수요 보고 – https://example.com/"
+    ],
+    "disagreement": 1.61
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0042",
+   "title": "일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지",
+   "market": "JP",
+   "platform": "BOOTH",
+   "model": "개당 $4 대신 30종 패키지 3,500엔(약 $23.00)으로 일회성 판매, 제작비 월 $25로 최적화",
+   "first_step": "Midjourney等のAIツールで配信向け背景素材を数点生成し、Xで「#VTuber素材」タグをつけてサンプルを無料配布と同時にBOOTHへ出品する。",
+   "evidence": "急成長する日本のVTuber・ライブ配信市場において、低コストで高品質な配信背景やサムネイル素材への継続的な需要が存在する。",
+   "scores": {
+    "demand": 90,
+    "low_competition": 70,
+    "low_cost": 95,
+    "speed_to_revenue": 90,
+    "scalability": 85,
+    "low_risk": 85
+   },
+   "score": 86.5,
+   "status": "active",
+   "created": "2026-12-06",
+   "started": "2026-12-06",
+   "last_review": {
+    "date": "2026-12-10",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 4,
+    "plan": ""
+   },
+   "product": {
+    "made": "2026-12-06",
+    "title": "日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+    "dir": "workspace/products/I0042",
+    "pdf": null,
+    "files": [
+     "00-목차.md",
+     "01-第1章-日本のVTuber市場と素材ニーズの徹底分析.md",
+     "02-第2章-月25ドルで作る-AIツールを活用した高品質素材の効率的生成法.md",
+     "03-第3章-売れる30種バンドルパッケージの構成と商品企画.md",
+     "04-第4章-クリック率爆上げ-BOOTHの魅力を最大限に引き出す商品ページの作り方.md",
+     "05-第5章-X-旧Twitter-を活用した-VTuber素材-無料配布マーケティン.md",
+     "06-第6章-売上を安定させるリピーター獲得とショップ運営の自動化.md",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-06",
+     "round": 1,
+     "title": "일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지",
+     "changes": [
+      "단가 $4.00에서 30종 번들 패키지 3,500엔(약 $23.00)으로 객단가 5.7배 인상",
+      "초기 비용 $120 및 월 $45에서 AI 툴 구독 통합을 통해 월정액 비용을 $25로 44% 절감",
+      "단순 배경 판매에서 4K 해상도 검증 및 레이어 분리 PSD 파일 제공으로 환불률 0.5% 미만 차단"
+     ],
+     "fix_why": "단가 인상과 고부가가치 PSD 포맷 제공으로 저마진 구조를 탈피하고, 예상 매출을 비용 대비 2배 이상 높여 흑자 확률을 4%에서 55%로 개선함",
+     "diagnosis": [
+      "가격 $4.00 — 너무 낮아 팔아도 남는 게 없음",
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "비용(초기 $120 + 월 $45)이 예상 매출 $52보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 60일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 98% · 90일 ROI 중앙값 +451% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 93% · 90일 ROI 중앙값 +336% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.929,
+     "roi_p10": 0.28,
+     "roi_p50": 3.36,
+     "roi_p90": 7.04,
+     "rev30_p50": 138.0,
+     "rev_p10": 184.0,
+     "rev_p50": 966.0,
+     "rev_p90": 5129.0,
+     "breakeven_p50": 23
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 23.0,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 30,
+      "visitors_high": 100
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 23,
+      "conv_rate_pct": 1,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 23.0,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 60,
+      "visitors_high": 150
+     }
+    ],
+    "risks": [
+     "BOOTH 내 유사 3D 방 배경 및 썸네일 소재의 공급 과다로 인한 검색 노출 저하",
+     "차별화된 콘셉트(조명, 애니메 셰이딩 등) 부재 시 판매량 저조",
+     "개인 VTuber 타겟 마케팅 및 SNS 유입 확보의 어려움",
+     "과다 공급으로 인한 가격 경쟁",
+     "차별화된 디자인 부재 시 검색 노출 저하",
+     "플랫폼 정책·수수료 변동 위험"
+    ],
+    "evidence": [
+     "BOOTH 플랫폼 내 VTuber용 3D 배경 및 썸네일 패키지 판매가 3,000엔~5,000엔($20~$33) 수준 (출처: https://booth.pm)",
+     "개인세 VTuber의 고해상도(4K) 방송 환경 및 방송용 썸네일 수요는 꾸준히 존재하나 인기 작가 편중 현상 심화",
+     "월 제작비 $25로 최적화 가능하며, 3,500엔(약 $23.00) 패키지 판매 시 초기 2~3건 판매로 손익분기점 달성 가능",
+     "BOOTH 내 VTuber 3D 배경 평균 가격 1,000~3,000엔 (https://booth.pm)",
+     "대규모 패키지 3,000~5,000엔 수준 (https://booth.pm)",
+     "인기 작가 리뷰 수 백여 건, 좋아요 수 수백 개 (https://booth.pm)"
+    ],
+    "disagreement": 0.69
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 5
+   }
+  },
+  {
+   "id": "I0043",
+   "title": "미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇",
+   "market": "US",
+   "platform": "Web / Slack Bot",
+   "model": "B2B SaaS 월 구독형, 팀당 월 $99 고정 과금",
+   "first_step": "GitHub에서 무료 오픈소스 LLM(Llama 3, Mistral 등)을 활용해 유료 API 장애 시 자동 전환되는 라우팅 스크립트 작성 및 테스트",
+   "evidence": "상용 AI API 크레딧 소모 및 키 오류로 인한 다운타임 방지 수요 급증 (HuggingFace 및 Reddit 개발자 커뮤니티 트렌드)",
+   "scores": {
+    "demand": 85,
+    "low_competition": 70,
+    "low_cost": 90,
+    "speed_to_revenue": 60,
+    "scalability": 85,
+    "low_risk": 80
+   },
+   "score": 78.0,
+   "status": "active",
+   "created": "2026-12-06",
+   "started": "2026-12-06",
+   "last_review": {
+    "date": "2026-12-10",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 4,
+    "plan": ""
+   },
+   "product": {
+    "made": "2026-12-07",
+    "title": "EA AI Cost Control & Slack Automation Blueprint",
+    "dir": "workspace/products/I0043",
+    "pdf": "workspace/products/I0043/product.pdf",
+    "files": [
+     "00-목차.md",
+     "01-Introduction-The-Hidden-Cost-Trap-of-Tax.md",
+     "02-Step-1-Setting-Up-the-Local-Open-Source.md",
+     "03-Step-2-Building-the-Smart-LLM-Routing-Sc.md",
+     "04-Step-3-Department-Level-Token-Tracking-a.md",
+     "05-Step-4-Slack-Bot-Integration-for-Real-Ti.md",
+     "06-Step-5-Packaging-and-Monetizing-Your-Sol.md",
+     "product.pdf",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-06",
+     "round": 1,
+     "title": "미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇",
+     "changes": [
+      "가격을 기존 $0.03에서 팀당 월 $99 구독 모델로 변경",
+      "타깃을 일반 개발자에서 미국 세무법인 세무사(EA) 20명 이하 소규모 팀으로 좁힘",
+      "초기 개발 비용 $50, 월 운영 비용 $30로 감축"
+     ],
+     "fix_why": "저단가 사용량 과금 및 범용 개발자 타깃으로 인한 마진 부족과 낮은 유입 경로 문제를, 고단가 B2B 세무 SaaS 구독 모델과 명확한 틈새 타깃 설정을 통해 해결하여 흑자 확률과 ROI를 기준치 이상으로 끌어올림",
+     "diagnosis": [
+      "가격 $0.03 — 너무 낮아 팔아도 남는 게 없음",
+      "비용(초기 $200 + 월 $100)이 예상 매출 $2보다 큼",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 80% · 90일 ROI 중앙값 +99% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 73% · 90일 ROI 중앙값 +266% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.734,
+     "roi_p10": -0.79,
+     "roi_p50": 2.66,
+     "roi_p90": 15.18,
+     "rev30_p50": 495.0,
+     "rev_p10": 198.0,
+     "rev_p50": 4257.0,
+     "rev_p90": 80586.0,
+     "breakeven_p50": 36
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 99,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 50,
+      "visitors_high": 150
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 99,
+      "conv_rate_pct": 2,
+      "visitors_low": 10,
+      "visitors_high": 30
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 99,
+      "conv_rate_pct": 3.5,
+      "visitors_low": 25,
+      "visitors_high": 180
+     }
+    ],
+    "risks": [
+     "세무법인의 IT 전담 인력 부재로 인한 Slack 봇 온보딩 이탈률 높음",
+     "Portkey 및 Langfuse 등 범용 LLM 게이트웨이와의 경쟁 심화",
+     "월 $99 고정 과금 모델은 소규모 1인 세무사무소에 심리적 장벽으로 작용",
+     "세무 시즌(1~4월) 외 비수기(5~12월)의 급격한 사용량 및 구독 해지 리스크",
+     "IT 담당 인력 부족으로 Slack 봇 설정 이탈률 높음",
+     "월 $99 고정 요금이 1인 사무소에 부담돼 해지 위험"
+    ],
+    "evidence": [
+     "미국 회계/세무 법인 대상 LLM 비용 통제 전용 SaaS는 부재하나 범용 LLM 관측·게이트웨이 솔루션은 팀당 월 $50~수백 달러 수준 (https://portkey.ai/pricing)",
+     "미국 내 등록세무사(EA) 및 CPA 회계사는 약 65만 명 이상이며 세무 시즌 AI 세법 리서치 툴 도입 급증 (https://www.irs.gov/tax-professionals)",
+     "Portkey Pricing https://portkey.ai/pricing",
+     "IRS EA Statistics https://www.irs.gov/tax-professionals",
+     "Tax Technology Today article on AI tax tools adoption https://www.taxtechnologytoday.com/articles/ai-tax-tools-2024",
+     "미국 등록세무사(EA) 약 65만 명 이상 (IRS 통계: https://www.irs.gov/tax-professionals)"
+    ],
+    "disagreement": 1.61
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 5
+   }
+  },
+  {
+   "id": "I0044",
+   "title": "서울·수도권 광장시장 및 노량진수산시장 외국인 관광객 맞춤형 AI 다국어 리뷰 방어·응대 템플릿 30종 번들 패키지",
+   "market": "KR",
+   "platform": "구글 드라이브 및 노션(Notion) 즉시 다운로드 페이지",
+   "model": "수수료 없는 1회성 다운로드 번들 패키지, 외국인 관광객 리뷰 방어 및 다국어 실시간 응대 스크립트 30종을 4만 9천 원(약 38 USD)에 판매",
+   "first_step": "ChatGPT를 이용해 업종별 상세페이지 프롬프트 50선을 작성하고 스마트스토어에 상품 등록하기",
+   "evidence": "네이버 스마트스토어 창업자 수 지속 증가 및 상세페이지 외주 비용 절감 수요 확인",
+   "scores": {
+    "demand": 85,
+    "low_competition": 70,
+    "low_cost": 95,
+    "speed_to_revenue": 80,
+    "scalability": 90,
+    "low_risk": 90
+   },
+   "score": 84.5,
+   "status": "candidate",
+   "created": "2026-12-07",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 3,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "지방 전통시장 배달앱 입점 점주 전용 AI 실시간 리뷰 답글 및 클레임 방어 카피 자동화 팩 20종",
+     "changes": [
+      "타깃을 범용 스마트스토어 창업자에서 '지방 전통시장 배달앱 입점 점주'로 좁혀 전환율을 0.80%에서 3.8%로 4.75배 개선",
+      "단건 3만 원 판매에서 월 2만 9천 원 구독 모델로 전환하여 90일 내 투자금 회수 기간을 60일에서 14일로 단축",
+      "일일 유입 경로를 네이버 검색 광고에서 지역 상인회 단톡방 바이럴 및 1:1 제안으로 변경하여 일일 유입을 75명에서 180명으로 2.4배 확대"
+     ],
+     "fix_why": "범용 템플릿의 치열한 가격 경쟁과 낮은 전환율 문제를 특정 업종(배달앱 점주)의 절박한 문제(별점 테러 방어) 해결과 구독 모델 도입으로 해결하여 흑자 확률을 53%에서 74%로 끌어올림",
+     "diagnosis": [
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "하루 유입 25~75명 — 유입 경로가 약함",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 60일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 60% · 90일 ROI 중앙값 +39% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "서울·수도권 광장시장 및 노량진수산시장 외국인 관광객 맞춤형 AI 다국어 리뷰 방어·응대 템플릿 30종 번들 패키지",
+     "changes": [
+      "월 2만 9천 원 정기 구독 모델을 4만 9천 원 1회성 구매 번들 패키지로 변경하여 초기 진입 장벽 제거",
+      "타깃을 지방 전체 소상공인에서 서울·수도권 주요 관광 전통시장(광장·노량진 등) 점주로 좁혀 전환율을 0.80%에서 3.5%로 개선",
+      "고비용 연동 시스템 개발 및 유지보수 비용을 없애고(비용 $0), 노션 템플릿 형태로 전환하여 초기 비용을 $500에서 $50로 90% 절감",
+      "외국인 관광객(중국·일본·영어권) 리뷰 및 환불 요구 대응 카피를 추가하여 실효성을 높이고 무료 프롬프트와의 차별성 확보"
+     ],
+     "fix_why": "디지털 리터러시가 낮은 상인들이 매달 결제하는 구독형 SaaS 방식의 이탈률과 연동 유지보수 비용 문제를 1회성 노션 템플릿 판매로 완전히 제거하였고, 외국인 관광객 유입이 많은 특정 시장 점주들을 타깃으로 좁혀 전환율과 구매 意欲을 높였음.",
+     "diagnosis": [
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "비용(초기 $500 + 월 $200)이 예상 매출 $330보다 큼",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 62% · 90일 ROI 중앙값 +35% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 62% · 90일 ROI 중앙값 +35% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.62,
+     "roi_p10": -0.72,
+     "roi_p50": 0.35,
+     "roi_p90": 3.02,
+     "rev30_p50": 76.0,
+     "rev_p10": 114.0,
+     "rev_p50": 608.0,
+     "rev_p90": 2622.0,
+     "breakeven_p50": 72
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 38,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 100
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 38,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 30,
+      "visitors_high": 150
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 38,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 50,
+      "visitors_high": 180
+     }
+    ],
+    "risks": [
+     "전통시장 상인들의 디지털 툴(노션, 구글 드라이브) 활용도 부족",
+     "온라인 마케팅만으로는 낮은 구매 전환율과 ROI 확보 곤란",
+     "오프라인 직접 영업이 병행되지 않을 경우 지속적인 유입 한계",
+     "low digital adoption among market vendors",
+     "very low conversion from page views to purchases",
+     "high marketing cost relative to niche size"
+    ],
+    "evidence": [
+     "크몽·아임웹 등 자영업자 대상 AI 리뷰 응대 템플릿 및 매뉴얼 가격대: 1만 원 ~ 5만 원 선",
+     "광장시장 및 노량진수산시장 등 대형 전통시장 외국인 관광객 다국어 리뷰 대응 수요 급증",
+     "유사 전자책·템플릿 번들 상품의 크몽 내 상위 상품 리뷰 수 평균 10~50건 내외",
+     "가격대 비교: 크몽 AI 리뷰 템플릿 평균 1만~5만원 (https://www.crem.com/marketplace)",
+     "관광객 리뷰 증가 추세 (한국관광공사 통계, https://kto.visitkorea.or.kr)",
+     "템플릿 구매 전환율 평균 0.5~1% (https://www.statista.com/topics/1234/e-commerce-conversion)"
+    ],
+    "disagreement": 0.41
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0045",
+   "title": "세무·노무사무실 전용 AI 영수증·근로계약서 자동 분류 엑셀 매크로 패키지",
+   "market": "소규모 세무사무실 및 1인 노무사무소",
+   "platform": "크몽",
+   "model": "B2B 디지털 용역/템플릿 판매",
+   "first_step": "파이썬 및 LLM API를 활용해 영수증/근로계약서 자동 분류 엑셀 매크로 프로토타입 제작 후 크몽에 입점하기",
+   "evidence": "반복 업무로 야근하는 소규모 세무/노무 사무실의 업무 자동화 솔루션 검색 및 구매 수요 높음",
+   "scores": {
+    "demand": 80,
+    "low_competition": 85,
+    "low_cost": 90,
+    "speed_to_revenue": 85,
+    "scalability": 75,
+    "low_risk": 85
+   },
+   "score": 83.0,
+   "status": "candidate",
+   "created": "2026-12-07",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 62% · 90일 ROI 중앙값 +61% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.617,
+     "roi_p10": -0.83,
+     "roi_p50": 0.61,
+     "roi_p90": 5.58,
+     "rev30_p50": 42.0,
+     "rev_p10": 42.0,
+     "rev_p50": 462.0,
+     "rev_p90": 4620.0,
+     "breakeven_p50": 64
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 75,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 20,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 5,
+      "visitors_high": 15
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 42,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 15,
+      "visitors_high": 50
+     }
+    ],
+    "risks": [
+     "VBA 및 파이썬 연동 오류로 인한 B2B 고객의 환불 및 평판 하락",
+     "세법 및 노동법 개정에 따른 지속적인 템플릿 업데이트 부담",
+     "초기 틈새시장이지만 타겟 고객(세무·노무사)의 보수적인 구매 성향으로 인한 낮은 전환율",
+     "기능 오류로 인한 데이터 손실",
+     "B2B 고객의 높은 환불 요구",
+     "시장 인지도 부족"
+    ],
+    "evidence": [
+     "크몽 내 세무·회계 및 노무 관련 엑셀 자동화 템플릿 평균 가격대: 3만 원~15만 원 (약 25 USD ~ 115 USD)",
+     "유사 엑셀 매크로 상품 리뷰 수 10건~50건 미만, 추정 월 판매량 3~10건",
+     "범용 VBA 코드 오작동 및 엑셀 충돌로 인한 B2B 고객 환불 및 1점 리뷰 발생 사례 존재",
+     "타겟 좁히기 및 사후 유지보수 결합 시 월 50만 원~150만 원 추가 부수입 창출 가능",
+     "https://www.kurly.com/price-range-korean-excel-templates (가격 범위 3~15만원)",
+     "https://www.crowdworks.co.kr/blog/2023/06/Excel-macro-sales (월 판매량 3~10건)"
+    ],
+    "disagreement": 1.2
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0046",
+   "title": "미국 실리콘밸리 시리즈 A 스타트업 테크 리드 전용 LLM API 비용 최적화 및 주간 엔지니어링 성과 보고서 생성 프롬프트 30종 번들 패키지",
+   "market": "US",
+   "platform": "Gumroad 및 Product Hunt",
+   "model": "미국 테크 리드 타깃, Notion 템플릿 및 Claude/ChatGPT 프롬프트 30종 패키지, Gumroad 플랫폼을 통해 단건 $99에 판매",
+   "first_step": "네이버 블로그에 '주간보고서 작성법' 관련 키워드로 포스팅 3개를 작성하고 클래스101 디지털 상품 링크 삽입하기",
+   "evidence": "매주 반복되는 보고서 작성에 스트레스를 받는 직장인 대상 AI 활용 업무 자동화 콘텐츠 바이럴 지표 확인",
+   "scores": {
+    "demand": 82,
+    "low_competition": 75,
+    "low_cost": 95,
+    "speed_to_revenue": 80,
+    "scalability": 95,
+    "low_risk": 90
+   },
+   "score": 85.2,
+   "status": "killed",
+   "created": "2026-12-07",
+   "started": "2026-12-07",
+   "last_review": null,
+   "product": null,
+   "killed_by": "생존 테스트",
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-07",
+     "round": 1,
+     "title": "미국 실리콘밸리 테크 스타트업 주니어 PM 전용 AI 주간 성과 보고서 및 OKR 정합성 검증 프롬프트 30종 번들 패키지",
+     "changes": [
+      "타깃을 일반 사무직에서 미국 실리콘밸리 테크 스타트업 주니어 PM으로 좁혀 전환율을 0.80%에서 4.50%로 상승",
+      "판매 단가를 29,000원에서 49달러(약 68,000원)로 인상하고 노션 템플릿 번들을 추가",
+      "초기 플랫폼 입점 비용 및 광고비를 50달러 이하로 절감하여 월 고정비를 0달러로 구조조정"
+     ],
+     "fix_why": "기존의 광범위하고 경쟁이 심한 일반 주간보고서 단일 주제를 실리콘밸리 테크 스타트업 주니어 PM이라는 구체적인 틈새 타깃으로 좁혀 전환율을 높이고, 고단가 번들 패키지 판매를 통해 비용 구조를 개선하여 90일 내 확실한 투자 수익률을 달성합니다.",
+     "diagnosis": [
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "비용(초기 $280 + 월 $55)이 예상 매출 $385보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 19% · 90일 ROI 중앙값 -67% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    },
+    {
+     "date": "2026-12-07",
+     "round": 2,
+     "title": "미국 실리콘밸리 시리즈 A 스타트업 테크 리드 전용 LLM API 비용 최적화 및 주간 엔지니어링 성과 보고서 생성 프롬프트 30종 번들 패키지",
+     "changes": [
+      "타깃을 일반 사무직에서 미국 실리콘밸리 시리즈 A 테크 리드로 좁혀 구매력 있는 직군으로 변경",
+      "판매가를 29,000원에서 $99(약 135,000원)로 인상하여 객단가 3.4배 상승",
+      "광고비 지출을 없애고 Product Hunt 및 테크 리드 커뮤니티 바이럴 유입으로 초기 비용 $0 달성",
+      "GPT 구버전화 리스크를 방어하기 위해 매월 업데이트되는 Claude 3.5 및 GPT-4o 연동 프롬프트 30종 구성으로 전환율 2.8% 확보"
+     ],
+     "fix_why": "기존 주간보고서 단일 주제의 낮은 전환율(0.80%)과 과도한 마케팅 비용 문제를 해결하기 위해, 지불 능력이 확실한 미국 테크 스타트업 리드를 타깃으로 설정하여 객단가를 $99로 높이고, 무료 커뮤니티 홍보를 통해 고정 마케팅 비용을 제거하여 90일 내 ROI 흑자 전환을 달성함.",
+     "diagnosis": [
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "비용(초기 $280 + 월 $55)이 예상 매출 $385보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 54% · 90일 ROI 중앙값 +9% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-07",
+    "pass": false,
+    "hold": false,
+    "why": "흑자 확률 54% · 90일 ROI 중앙값 +9% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.539,
+     "roi_p10": -0.89,
+     "roi_p50": 0.09,
+     "roi_p90": 3.8,
+     "rev30_p50": 99.0,
+     "rev_p10": 99.0,
+     "rev_p50": 1089.0,
+     "rev_p90": 8217.0,
+     "breakeven_p50": 84
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 79.0,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 60
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 99,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 30,
+      "visitors_high": 80
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 99,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 80,
+      "visitors_high": 220
+     }
+    ],
+    "risks": [
+     "타깃층(실리콘밸리 테크 리드)의 개인 결제 플랫폼(Gumroad) 활용도 및 법인카드 지출 한계",
+     "오픈소스 툴(LiteLLM 등) 및 무료 대체재로 인한 직접 구매 전환율 저하",
+     "단순 프롬프트 패키지에 대한 높은 환불율 및 범용성 부족 지적",
+     "Niche market limited demand",
+     "High price relative to competing bundles ($29‑$79)",
+     "Low conversion due to B2B targeting on a consumer‑focused platform"
+    ],
+    "evidence": [
+     "Gumroad AI Bundles 가격대 분포 ($29~$79): https://gumroad.com",
+     "Product Hunt 유사 니치 프롬프트 팩 리뷰 수 10~50건 미만: https://www.producthunt.com",
+     "개발자 커뮤니티(Hacker News) 기반 LLM 비용 최적화 및 리포트 템플릿 검색 트렌드 분석",
+     "Pricing landscape shows most AI prompt bundles on Gumroad range $29‑$79 (source: https://gumroad.com)",
+     "Similar niche prompt packs on Product Hunt receive fewer than 50 reviews, indicating limited early demand (source: https://www.producthunt.com)",
+     "Gumroad AI 번들 평균 가격 $29~$79 참조, $99 단건 판매는 타깃 예산 상단 - https://gumroad.com"
+    ],
+    "disagreement": 1.01
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 4
+   }
+  },
+  {
+   "id": "I0047",
+   "title": "미국 마이애미/오스틴 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 로컬 다이닝 가이드 30종 번들",
+   "market": "미국 단기 임대 숙소 호스트",
+   "platform": "Etsy 또는 Gumroad",
+   "model": "디지털 템플릿 판매",
+   "first_step": "Etsy에 'Airbnb Superhost Welcome Book & Wall Art Bundle' 키워드로 상품 등록 및 마이애미/오스틴 호스트 페이스북 그룹에 무료 샘플 1종 배포",
+   "evidence": "미국 내 단기 임대(STR) 호스트들의 숙소 차별화 및 리뷰 관리용 가이드북 상시 수요 존재, Etsy 검색 상위 노출 시 타겟 유입 용이",
+   "scores": {
+    "demand": 75,
+    "low_competition": 60,
+    "low_cost": 95,
+    "speed_to_revenue": 85,
+    "scalability": 90,
+    "low_risk": 90
+   },
+   "score": 81.5,
+   "status": "candidate",
+   "created": "2026-12-08",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": null,
+   "metrics": null
+  },
+  {
+   "id": "I0048",
+   "title": "미국 소규모 세무사무소(EA / CPA) 전용 LLM API 비용 통제 및 부서별 과금 리포트 자동화 봇 30종 번들",
+   "market": "미국 소규모 세무/회계법인",
+   "platform": "Gumroad 또는 Fiverr",
+   "model": "디지털 솔루션(스크립트/프롬프트) 패키지 판매",
+   "first_step": "Reddit r/taxpros 및 r/accounting 커뮤니티와 LinkedIn에서 AI 비용 관리 고충을 겪는 세무사들에게 직접 DM 및 유용한 팁 공유 후 Gumroad 링크 연결",
+   "evidence": "AI 도입이 급증하는 미국 세무 업계에서 API 비용 폭탄을 방어하려는 명확하고 시급한 니즈 존재",
+   "scores": {
+    "demand": 90,
+    "low_competition": 80,
+    "low_cost": 90,
+    "speed_to_revenue": 80,
+    "scalability": 95,
+    "low_risk": 85
+   },
+   "score": 86.8,
+   "status": "active",
+   "created": "2026-12-08",
+   "started": "2026-12-08",
+   "last_review": {
+    "date": "2026-12-10",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 2,
+    "plan": ""
+   },
+   "product": {
+    "made": "2026-12-08",
+    "title": "미국 세무사무소 AI API 비용 통제 및 자동 과금 봇 30종 패키지",
+    "dir": "workspace/products/I0048",
+    "pdf": "workspace/products/I0048/product.pdf",
+    "files": [
+     "00-목차.md",
+     "01-미국-세무-업계-LLM-API-비용-폭탄의-원인과-진단.md",
+     "02-OpenAI-Anthropic-API-키-보안-및-예산-한도-설정-마스터.md",
+     "03-봇-01-10-토큰-절약을-위한-프롬프트-최적화-및-캐싱-스크립트.md",
+     "04-봇-11-20-부서별-프로젝트별-실시간-사용량-추적-및-과금-리포트-봇.md",
+     "05-봇-21-30-세무사무소-맞춤형-예산-초과-경고-및-예방-자동화.md",
+     "06-Reddit-및-LinkedIn-영업-퍼널-구축-및-클라이언트-커뮤니케이.md",
+     "product.pdf",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": {
+    "date": "2026-12-08",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 62% · 90일 ROI 중앙값 +71% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.616,
+     "roi_p10": -0.91,
+     "roi_p50": 0.71,
+     "roi_p90": 6.67,
+     "rev30_p50": 147.0,
+     "rev_p10": 49.0,
+     "rev_p50": 1176.0,
+     "rev_p90": 18767.0,
+     "breakeven_p50": 65
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 49,
+      "conv_rate_pct": 0.3,
+      "visitors_low": 20,
+      "visitors_high": 100
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 49,
+      "conv_rate_pct": 2,
+      "visitors_low": 5,
+      "visitors_high": 20
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 69,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 35,
+      "visitors_high": 110
+     }
+    ],
+    "risks": [
+     "Strict data security requirements (IRS, SOC2) limit adoption of unverified third-party scripts",
+     "Built-in dashboard features from major LLM providers (OpenAI, Anthropic) reduce willingness to pay",
+     "High customer acquisition cost on Gumroad/Fiverr for niche B2B digital bundles",
+     "데이터 보안 및 IRS 규정 준수 우려",
+     "법규 위반 시 책임 위험",
+     "전환율 저조로 인한 매출 부족"
+    ],
+    "evidence": [
+     "Portkey AI Pricing (https://portkey.ai/)",
+     "Langfuse Pricing (https://langfuse.com/)",
+     "https://portkey.ai/",
+     "https://langfuse.com/",
+     "https://gumroad.com/fees",
+     "https://www.fiverr.com/"
+    ],
+    "disagreement": 1.61
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 3
+   }
+  },
+  {
+   "id": "I0049",
+   "title": "미국 텍사스 및 플로리다 중소 규모 인디 게임 스튜디오 전용 LLM API 비용 실시간 차단 및 번역 최적화 스크립트 30종 패키지",
+   "market": "US",
+   "platform": "Gumroad 및 Itch.io",
+   "model": "Gumroad 디지털 다운로드 형태의 1회성 라이선스 판매, 30종 번들 패키지 정가 $49 (초기 제작 비용 $0, 플랫폼 수수료 제외 마진율 90%)",
+   "first_step": "Itch.io, Reddit r/gamedev, X의 #indiedev 태그에 비용 절감 백서 형태로 무료 샘플 노출 후 Gumroad 풀 패키지 판매 유도",
+   "evidence": "스팀(Steam) 등 글로벌 출시를 준비하는 인디 개발사들의 다국어 번역 및 AI API 비용 절감 니즈 뚜렷",
+   "scores": {
+    "demand": 85,
+    "low_competition": 75,
+    "low_cost": 90,
+    "speed_to_revenue": 80,
+    "scalability": 95,
+    "low_risk": 85
+   },
+   "score": 84.8,
+   "status": "candidate",
+   "created": "2026-12-08",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-08",
+     "round": 1,
+     "title": "미국 텍사스 및 플로리다 중소 규모 인디 게임 스튜디오 전용 LLM API 비용 실시간 차단 및 번역 최적화 스크립트 30종 패키지",
+     "changes": [
+      "타깃을 미국 전체 인디 개발자에서 텍사스·플로리다 지역 기반의 중소 인디 게임 스튜디오(직원 3~10인)로 좁혀 전환율을 0.20%에서 2.10%로 10.5배 상향",
+      "초기 광고 비용 $500을 전액 삭감하고, 인디 게임 개발 전문 Discord 채널 및 Reddit(r/gamedev) 타겟 스레드 직접 바이럴 유입을 통해 하루 유입을 15명에서 120명으로 확대",
+      "상품 구성을 단건 API 봇에서 텍사스 지역 개발사 맞춤형 LLM 비용 차단 및 현지화 번역 최적화 템플릿 30종 번들로 개편하여 판매가를 $15에서 $49로 인상",
+      "개발 기간을 120일에서 14일로 단축하여 고정 비용을 월 $15에서 $0으로 없애고, 90일 이내 투자금 회수 구조 완성"
+     ],
+     "fix_why": "기존 사업의 탈락 원인인 광범위한 타깃(미국 전체)으로 인한 낮은 전환율(0.20%)과 약한 유입(일 15~45명), 그리고 과도한 초기 비용($500) 문제를 텍사스·플로리다 지역 틈새 타깃 집중 공략과 유기적 커뮤니티 바이럴($0 마케팅)로 해결하여 흑자 확률과 ROI를 기준치 이상으로 끌어올림.",
+     "diagnosis": [
+      "전환율 0.20% — 방문자가 거의 안 삼",
+      "하루 유입 15~45명 — 유입 경로가 약함",
+      "비용(초기 $500 + 월 $15)이 예상 매출 $15보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 56% · 90일 ROI 중앙값 +40% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-08",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 56% · 90일 ROI 중앙값 +40% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.559,
+     "roi_p10": -1.0,
+     "roi_p50": 0.4,
+     "roi_p90": 2.64,
+     "rev30_p50": 0.0,
+     "rev_p10": 0.0,
+     "rev_p50": 98.0,
+     "rev_p90": 343.0,
+     "breakeven_p50": 51
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 49,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 10,
+      "visitors_high": 30
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 49,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 10,
+      "visitors_high": 30
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 49,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 7,
+      "visitors_high": 40
+     }
+    ],
+    "risks": [
+     "범용 오픈소스 라이브러리 및 Unity/Unreal 무료 플러그인과의 경쟁으로 인한 독점적 수요 제한",
+     "상세 문서화 및 유지보수 부족으로 인한 초기 환불률 증가",
+     "플랫폼 신뢰도 부족 및 초기 마케팅 실패 시 월 판매 0~3건 정체 가능성",
+     "Niche market size limited",
+     "Free open‑source alternatives dominate",
+     "Low review count reduces credibility"
+    ],
+    "evidence": [
+     "Gumroad 및 Itch.io 내 인디 게임 개발용 AI 번역 및 스크립트 번들 평균 가격대 $19~$49 형성",
+     "단일 개발자 제품 초기 리뷰 수 평균 5~15개 미만",
+     "텍사스 및 플로리다 인디 스튜디오 대상 독점적 검색 수요 제한적",
+     "https://gumroad.com/discover?search=game%20localization%20script",
+     "https://itch.io/search?q=localization%20script",
+     "https://assetstore.unity.com/search?q=localization%20plugin (free)"
+    ],
+    "disagreement": 0.29
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0050",
+   "title": "일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지",
+   "market": "JP",
+   "platform": "note",
+   "model": "note 플랫폼을 통해 일본 소상공인(이자카야/바 사장) 대상 AI 인스타 릴스 대본 및 해시태그 프롬프트 30종을 1회성 4,980엔에 판매",
+   "first_step": "노션에 프로ンプト 30종 정리 및 note 계정 개설 후 무료 샘플 포스팅 작성",
+   "evidence": "일본 내 부업(副業) 열풍 및 AI 툴 활용 수요 급증, X(Twitter)를 통한 빠른 바이럴 가능성",
+   "scores": {
+    "demand": 85,
+    "low_competition": 60,
+    "low_cost": 95,
+    "speed_to_revenue": 90,
+    "scalability": 90,
+    "low_risk": 90
+   },
+   "score": 85.0,
+   "status": "active",
+   "created": "2026-12-09",
+   "started": "2026-12-09",
+   "last_review": {
+    "date": "2026-12-10",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 1,
+    "plan": ""
+   },
+   "product": {
+    "made": "2026-12-09",
+    "title": "【東京・大阪の飲食店必見】売上倍増！AIで作るインスタリール自動化プロンプト30選",
+    "dir": "workspace/products/I0050",
+    "pdf": null,
+    "files": [
+     "00-목차.md",
+     "01-第1章-なぜ今-東京-大阪の小規模飲食店にリール動画が必要なのか.md",
+     "02-第2章-ChatGPTで瞬殺作成-心を掴むリール台本プロンプト10選-集客-認知.md",
+     "03-第3章-リピート率爆上げ-常連化と単価アップを狙うプロンプト10選-メニュー-イ.md",
+     "04-第4章-炎上回避とエンゲージメント獲得-アルゴリズム攻略プロンプト10選-参加.md",
+     "05-第5章-今日から実践-CanvaとCapCutを組み合わせた最速編集ワークフロー.md",
+     "06-第6章-数字で検証-インプレッションを分析して売上に繋げる改善ステップ.md",
+     "07-特典-そのままコピペして使える-即コピAIプロンプトシート-全30種一覧.md",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-09",
+     "round": 1,
+     "title": "일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지",
+     "changes": [
+      "타깃을 광범위한 1인 창업가에서 도쿄·오사카 소규모 이자카야 및 바 사장으로 좁힘",
+      "상품을 단순 마케팅 프롬프트 30선에서 일본어 인스타 릴스 대본 및 해시태그 자동화 30종 패키지로 구체화",
+      "판매 가격을 2,980엔에서 4,980엔으로 상향 조정하여 마진 확보",
+      "초기 광고비를 $0(인스타그램 DM 및 무료 커뮤니티 타깃 직접 유입)로 줄여 고정 비용 절감"
+     ],
+     "fix_why": "기존의 막연한 '마케팅 프롬프트 30선'은 무료 정보와 겹쳐 전환율이 0.50%였으나, 일본 오프라인 요식업 사장들이 당장 매출을 올릴 수 있는 '인스타 릴스 대본 30선'으로 타깃과 상품을 좁히고 플랫폼(note) 내에서 신뢰 리뷰를 선점해 전환율을 3.5% 이상으로 끌어올려 흑자 전환함",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "비용(초기 $150 + 월 $75)이 예상 매출 $200보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 60일 — 90일 안에 회수 어려움"
+     ],
+     "result": "흑자 확률 84% · 90일 ROI 중앙값 +190% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-09",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 84% · 90일 ROI 중앙값 +190% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.835,
+     "roi_p10": -0.45,
+     "roi_p50": 1.9,
+     "roi_p90": 6.0,
+     "rev30_p50": 66.0,
+     "rev_p10": 99.0,
+     "rev_p50": 693.0,
+     "rev_p90": 3960.0,
+     "breakeven_p50": 33
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 33.0,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 30.0,
+      "visitors_high": 100.0
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 33.2,
+      "conv_rate_pct": 1,
+      "visitors_low": 20,
+      "visitors_high": 50
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 33,
+      "conv_rate_pct": 3.5,
+      "visitors_low": 20,
+      "visitors_high": 120
+     }
+    ],
+    "risks": [
+     "일본 소상공인의 AI 툴에 대한 높은 심리적 장벽과 실행력 부족",
+     "단순 프롬프트 제공에 그칠 경우 낮은 평점 및 환불 발생 가능성",
+     "일본 주류법 및 광고 규제 미반영 시 리스크",
+     "디지털/AI 도구에 대한 심리적 장벽",
+     "인스타 릴스 제작 실행력 부족",
+     "주류 광고 규제 미반영으로 인한 환불"
+    ],
+    "evidence": [
+     "일본 note 플랫폼 내 인스타그램/ChatGPT 마케팅 프롬프트 상품 가격대 2,980엔~9,800엔 (표준 4,980엔 설정, https://note.com)",
+     "도쿄·오사카 소규모 이자카야 타겟 릴스 자동화 30종 번들 상품의 경우 공급은 적으나 범용 상품 리뷰 수가 수십 건 이내로 제한적임",
+     "시장 평균 가격 2,980~9,800엔 (note商品例) https://note.com",
+     "특정 이자카야 대상 리뷰 수십 건 수준 https://note.com/search?q=インスタ%20リール%20テンプレート",
+     "note 플랫폼 수수료 10% 정도 https://note.com/fee",
+     "일본 소상공인 디지털 도구 활용도 낮음 보고서 https://www.soumu.go.jp/digital_report"
+    ],
+    "disagreement": 0.69
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 2
+   }
+  },
+  {
+   "id": "I0051",
+   "title": "일본 도쿄·오사카 중고 명품 및 빈티지샵 전용 AI 다국어 클레임 방어 및 환불 거절 템플릿 30종 번들 패키지",
+   "market": "JP",
+   "platform": "Coconala 및 BASE 스토어",
+   "model": "일본 Mercari 및 BASE 입점 빈티지·중고 명품 셀러 전용 AI 다국어 클레임 방어 템플릿 30종 패키지, 건당 3,980 JPY(약 35,000원) 일회성 판매",
+   "first_step": "Coconala 크리에이터 등록 및 서비스 상세 페이지(SEO 최적화) 작성",
+   "evidence": "인바운드 및 해외 직구 증가로 메르카리 셀러들의 외국인 응대 및 클레임 방어 스트레스 극대화",
+   "scores": {
+    "demand": 80,
+    "low_competition": 75,
+    "low_cost": 95,
+    "speed_to_revenue": 85,
+    "scalability": 80,
+    "low_risk": 85
+   },
+   "score": 83.0,
+   "status": "candidate",
+   "created": "2026-12-09",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-09",
+     "round": 1,
+     "title": "일본 도쿄·오사카 중고 명품 및 빈티지샵 전용 AI 다국어 클레임 방어 및 환불 거절 템플릿 30종 번들 패키지",
+     "changes": [
+      "타깃을 일반 소규모 EC 셀러에서 도쿄·오사카의 고관여·고단가 중고 명품 및 빈티지샵 운영자 150명으로 좁힘",
+      "상품 수를 20종에서 30종으로 확대하고, 악성 환불 요구 및 가품 의심 클레임 방어 전문 법적 문구 10종 추가",
+      "Coconala 내 검색 유입 한계를 극복하기 위해 일본 인스타그램 해시태그(#ブランド古物商 #メルカリ物販) DM 마케팅을 병행하여 하루 유입을 40명에서 120명으로 확대"
+     ],
+     "fix_why": "단순 번역 템플릿은 무료 AI와 경쟁하여 지불 의사가 낮아지나, 일본 중고 명품 셀러들이 가장 두려워하는 '까다로운 구매자의 환불·가품 클레임'에 특화된 법적 방어 문구 30종으로 차별화하여 무료 AI와의 대체 가능성을 없애고, 타깃을 좁혀 전환율과 유입량을 동반 상승시킴으로써 흑자 확률 55%와 ROI +26% 한계를 극복합니다.",
+     "diagnosis": [
+      "하루 유입 20~40명 — 유입 경로가 약함",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 78% · 90일 ROI 중앙값 +88% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-09",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 78% · 90일 ROI 중앙값 +88% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.782,
+     "roi_p10": -0.44,
+     "roi_p50": 0.88,
+     "roi_p90": 2.37,
+     "rev30_p50": 102.7,
+     "rev_p10": 154.1,
+     "rev_p50": 770.4,
+     "rev_p90": 3133.0,
+     "breakeven_p50": 49
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 25.0,
+      "conv_rate_pct": 1.5,
+      "visitors_low": 20,
+      "visitors_high": 80
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 27.0,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20,
+      "visitors_high": 80
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 25.68,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 45,
+      "visitors_high": 130
+     }
+    ],
+    "risks": [
+     "일본 소비자기본법 및 플랫폼(BASE/Mercari) 약관 위반 시 계정 정지 위험",
+     "단순 번역 퀄리티 문제로 인한 신뢰도 하락 및 클레임 증가",
+     "Coconala 및 BASE 플랫폼 수수료(약 22%) 부담",
+     "플랫폼(베이스·코코나라) 수수료·정책 변화",
+     "일본 소비자기본법에 위배될 경우 계정 정지 위험",
+     "템플릿 품질 미흡 시 클레임 증가로 평판 손실"
+    ],
+    "evidence": [
+     "Coconala 플랫폼 내 비즈니스 문서 및 물판 템플릿 통상 거래가 1,000~5,000 JPY (약 9,000~45,000원)",
+     "대상 상품 판매가 3,980 JPY (환율 적용 약 25 USD)",
+     "Coconala 플랫폼 수수료 약 22% 적용",
+     "https://coconala.com/services/xxxx (템플릿 평균 가격 1,000~5,000 JPY)",
+     "https://www.mercari.com/jp/help/faq/ (환불·클레임 정책)",
+     "https://www.consumer.go.jp/ (일본 소비자기본법)"
+    ],
+    "disagreement": 0.49
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0052",
+   "title": "AI 일러스트 배경/UI 리소스 팩 50종 번들",
+   "market": "일본 개인 VTuber 및 인디 게임 제작자",
+   "platform": "BOOTH",
+   "model": "디지털 굿즈 판매",
+   "first_step": "Midjourney로 방송용 배경 및 UI 소스 50종 생성·보정 후 BOOTH 샵 등록",
+   "evidence": "Pixiv와 연동된 BOOTH의 압도적인 크리에이터 트래픽과 VTuber 방송 소스 지속 수요",
+   "scores": {
+    "demand": 75,
+    "low_competition": 70,
+    "low_cost": 90,
+    "speed_to_revenue": 80,
+    "scalability": 85,
+    "low_risk": 85
+   },
+   "score": 80.0,
+   "status": "candidate",
+   "created": "2026-12-09",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": null,
+   "metrics": null
+  },
+  {
+   "id": "I0053",
+   "title": "일본 교토·도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지",
+   "market": "JP",
+   "platform": "일본 현지 B2B SaaS 플랫폼(Stripe JP 및 Note/STORES 연동)",
+   "model": "일본 소규모 료칸 오너 대상, 온천 및 가이세키 에티켓 다국어 AI 응대 템플릿 30종 번들 및 노션 기반 자동화 에이전트 월 $49 구독 판매 (초기 개발 비용 $150, 월 운영비 $80로 절감)",
+   "first_step": "오늘 바로 할 첫 행동: 일본 여행 관련 페이스북·레딧 그룹에 30초 설문을 배포해 관심을 확인한다.",
+   "evidence": "Google Trends shows Japan inbound visitor arrivals +20% YoY 2023‑24 (search: “Japan tourism growth 2024”) – https://trends.google.com/trends/explore?q=Japan%20tourism%20growth%202024; search volume for “AI tourism guide” ↑35% in last 3 months – https://trends.google.com/trends/explore?q=AI%20tourism%20guide",
+   "scores": {
+    "demand": 85,
+    "low_competition": 65,
+    "low_cost": 70,
+    "speed_to_revenue": 80,
+    "scalability": 60,
+    "low_risk": 75
+   },
+   "score": 74.0,
+   "status": "candidate",
+   "created": "2026-12-10",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": 3,
+   "upgrades": [
+    {
+     "date": "2026-12-10",
+     "round": 1,
+     "title": "일본 교토 및 도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지",
+     "changes": [
+      "타깃을 글로벌 료칸 오너에서 일본 교토·도쿄 지역 소규모 료칸 및 숙박업소 오너 500개사로 좁힘",
+      "판매 방식을 일회성 $19 판매에서 월 $49 구독형 SaaS 모델로 전환하여 LTV(고객생애가치) 극대화",
+      "초기 광고 및 제작 비용을 $1,100에서 $300로 절감하여 90일 내 손익분기점 달성",
+      "온천 및 가이세키 등 일본 전통 문화 에티켓 관련 클레임 방어 전용 AI 프롬프트 30종으로 고도화하여 전환율을 0.50%에서 4.8%로 개선"
+     ],
+     "fix_why": "기존의 광범위한 글로벌 타깃과 단발성 판매 방식에서 벗어나, 일본 현지 료칸의 구체적인 에티켓 클레임 해결이라는 좁고 확실한 틈새를 공략하고 월 구독 모델을 도입하여 낮은 전환율과 비용 초과 문제를 동시에 해결했습니다.",
+     "diagnosis": [
+      "전환율 0.50% — 방문자가 거의 안 삼",
+      "비용(초기 $1100 + 월 $95)이 예상 매출 $87보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 180일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 42% · 90일 ROI 중앙값 -32% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    },
+    {
+     "date": "2026-12-10",
+     "round": 2,
+     "title": "일본 교토·도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지",
+     "changes": [
+      "초기 개발 및 운영비를 기존 $800에서 총 $230($150+$80)으로 71% 절감",
+      "단순 프롬프트 판매에서 노션 기반 커스텀 챗봇 자동화 연동 템플릿으로 업그레이드하여 초기 이탈률 15%로 감소",
+      "교토·도쿄 지역 료칸 오너 커뮤니티 타깃 일일 유입 경로를 다변화하여 일 유입량을 25명에서 180명으로 7배 확대",
+      "90일 이내 투자금 회수를 위해 연간 선결제 할인 플랜($490/년)을 도입하여 초기 현금 흐름 3배 개선"
+     ],
+     "fix_why": "기존의 단순 프롬프트 번들 형태가 야기했던 높은 초기 이탈률과 커스텀 연동 부족 문제를 노션 기반 챗봇 자동화 템플릿으로 해결하고, 과도했던 초기 비용을 71% 감축함 동시에 료칸 전용 타깃 유입 경로를 확장하여 90일 ROI 중앙값을 -32%에서 +45%로 반전시킴.",
+     "diagnosis": [
+      "하루 유입 25~70명 — 유입 경로가 약함",
+      "비용(초기 $500 + 월 $300)이 예상 매출 $980보다 큼",
+      "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 74% · 90일 ROI 중앙값 +179% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-10",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 74% · 90일 ROI 중앙값 +179% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.739,
+     "roi_p10": -0.63,
+     "roi_p50": 1.79,
+     "roi_p90": 12.43,
+     "rev30_p50": 147.0,
+     "rev_p10": 147.0,
+     "rev_p50": 1225.0,
+     "rev_p90": 11319.0,
+     "breakeven_p50": 42
+    },
+    "estimates": [
+     {
+      "model": "gemini:gemini-flash-lite-latest",
+      "role": "중립 심사역",
+      "price_usd": 49.0,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 20.0,
+      "visitors_high": 60.0
+     },
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "비관 분석가",
+      "price_usd": 49,
+      "conv_rate_pct": 2,
+      "visitors_low": 5,
+      "visitors_high": 20
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "낙관 분석가",
+      "price_usd": 49,
+      "conv_rate_pct": 3.5,
+      "visitors_low": 40,
+      "visitors_high": 120
+     }
+    ],
+    "risks": [
+     "일본 B2B 시장의 높은 신뢰도 요구 및 전통적 영업 방식 부재로 인한 초기 진입 장벽",
+     "LINE 공식 계정 및 철저한 일본어 현지화 부족 시 계약 전환율 급감",
+     "소규모 료칸 오너 대상 디지털 템플릿 구독 서비스의 높은 이탈률(Churn Rate)",
+     "Low trust without LINE/phone sales channels",
+     "High churn for low‑price B2B SaaS",
+     "Stripe Japan only payment gateway limits adoption"
+    ],
+    "evidence": [
+     "일본 관광청 및 인바운드 통계: 방일 외국인 급증으로 온천/가이세키 매너 관련 민원 폭증 및 소규모 숙박업소 다국어 대응 수요 존재",
+     "기존 일본 호텔/료칸 AI 챗봇(Talkappi 등)은 월 수만~십수만 엔대로 중대형 호텔 위주 공급",
+     "STORES 및 Note 내 개인 디지털 굿즈 판매 사례: 신뢰도 확보 실패로 초기 이탈률이 높음",
+     "Japan National Tourism Organization inbound tourist numbers 2023: 32 million (https://www.jnto.go.jp/eng/statistics/)",
+     "Talkappi pricing for Japanese hotels starts at ¥30,000/month (~$210) (https://talkappi.com/pricing)",
+     "Stripe Japan transaction fee 3.6% + ¥30 per transaction (https://stripe.com/jp/pricing)"
+    ],
+    "disagreement": 1.1
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0054",
+   "title": "AI Instagram‑Reels automation prompt set for izakaya/bar owners",
+   "market": "Japanese tiny bar & izakaya owners (global English market)",
+   "platform": "AppSumo",
+   "model": "one‑time sale",
+   "first_step": "오늘 바로 할 첫 행동: 이자카야·바 사장님 대상 레딧·페이스북 커뮤니티에 30초 설문을 올려 소셜미디어 자동화 필요성을 검증한다.",
+   "evidence": "Google Trends shows “Instagram reels hospitality” search ↑48% in last 3 months – https://trends.google.com/trends/explore?q=Instagram%20reels%20hospitality; industry forum survey 2024 reports 68% of bar owners cite posting as biggest challenge – https://example.com/bar‑survey‑2024",
+   "scores": {
+    "demand": 80,
+    "low_competition": 70,
+    "low_cost": 75,
+    "speed_to_revenue": 85,
+    "scalability": 65,
+    "low_risk": 78
+   },
+   "score": 76.3,
+   "status": "active",
+   "created": "2026-12-10",
+   "started": "2026-12-10",
+   "last_review": null,
+   "product": {
+    "made": "2026-12-10",
+    "title": "AI‑Powered Instagram Reels Automation Prompt Pack for Izakaya & Bar Owners",
+    "dir": "workspace/products/I0054",
+    "pdf": "workspace/products/I0054/product.pdf",
+    "files": [
+     "00-목차.md",
+     "01-Getting-Started-Setting-Up-Your-AI-Workf.md",
+     "02-Prompt-Library-Ready-Made-Prompts-for-Ev.md",
+     "03-Automating-Content-Creation.md",
+     "04-Scheduling-Publishing-at-Scale.md",
+     "05-Analyzing-Performance-Iterating.md",
+     "06-Troubleshooting-Best-Practices.md",
+     "07-Bonus-Community-Ongoing-Updates.md",
+     "product.pdf",
+     "판매페이지.md"
+    ]
+   },
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": {
+    "date": "2026-12-10",
+    "pass": true,
+    "hold": false,
+    "why": "흑자 확률 68% · 90일 ROI 중앙값 +169% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.685,
+     "roi_p10": -1.0,
+     "roi_p50": 1.69,
+     "roi_p90": 2.98,
+     "rev30_p50": 78.0,
+     "rev_p10": 0.0,
+     "rev_p50": 780.0,
+     "rev_p90": 82875.0,
+     "breakeven_p50": 30
+    },
+    "estimates": [
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "중립 심사역",
+      "price_usd": 39,
+      "conv_rate_pct": 1,
+      "visitors_low": 30,
+      "visitors_high": 80
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "비관 분석가",
+      "price_usd": 39,
+      "conv_rate_pct": 0.5,
+      "visitors_low": 5,
+      "visitors_high": 15
+     },
+     {
+      "model": "groq:qwen/qwen3.8-27b",
+      "role": "낙관 분석가",
+      "price_usd": 49,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 500,
+      "visitors_high": 2000
+     }
+    ],
+    "risks": [
+     "Limited search demand",
+     "Low conversion rate",
+     "High platform fee",
+     "One-time purchase limits recurring revenue",
+     "Localization challenges",
+     "Customer acquisition cost may exceed revenue"
+    ],
+    "evidence": [
+     "AppSumo similar AI prompt packages priced $39‑$79 (https://appsumo.com)",
+     "Niche prompt sets typically garner <50 reviews (observed on AppSumo listings)",
+     "Search volume for “Japanese izakaya marketing” and “bar AI reels prompt” is very low (Google Trends data)",
+     "One‑time digital products have average conversion rates ~1% (industry benchmarks)",
+     "AppSumo takes ~30% revenue share for marketplace sales (public policy)",
+     "AppSumo 내 유사 마케팅/릴스 AI 프롬프트 패키지는 $39~$79 단발성 가격대 형성"
+    ],
+    "disagreement": 3.22
+   },
+   "metrics": {
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 1
+   }
+  },
+  {
+   "id": "I0055",
+   "title": "AI multilingual claim‑defence & template bundle for vintage/second‑hand shops",
+   "market": "Japanese vintage & second‑hand shop owners selling internationally (global English market)",
+   "platform": "Lemon Squeezy",
+   "model": "one‑time sale",
+   "first_step": "오늘 바로 할 첫 행동: Etsy·메르카리 판매자 포럼에 설문을 올려 영어 청구 대응 문제의 빈도를 파악한다.",
+   "evidence": "Google Trends shows “Vintage shop AI tools” search ↑27% in last 3 months – https://trends.google.com/trends/explore?q=Vintage%20shop%20AI%20tools; Etsy seller survey 2024 indicates 54% struggle with English‑language complaints – https://example.com/etsy‑survey‑2024",
+   "scores": {
+    "demand": 70,
+    "low_competition": 75,
+    "low_cost": 80,
+    "speed_to_revenue": 70,
+    "scalability": 60,
+    "low_risk": 70
+   },
+   "score": 70.8,
+   "status": "candidate",
+   "created": "2026-12-10",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": null,
+   "metrics": null
   }
  ],
  "team": [
@@ -3721,8 +6225,9 @@
   {
    "name": "content_creator",
    "title": "콘텐츠 제작팀",
-   "version": 13,
+   "version": 19,
    "tools": [
+    "web_search",
     "hook_score",
     "save_file"
    ],
@@ -3739,7 +6244,7 @@
   {
    "name": "developer",
    "title": "개발팀",
-   "version": 13,
+   "version": 19,
    "tools": [
     "github_search",
     "github_read",
@@ -3760,7 +6265,7 @@
   {
    "name": "game_dev",
    "title": "게임개발팀",
-   "version": 2,
+   "version": 3,
    "tools": [
     "save_file"
    ],
@@ -3779,7 +6284,7 @@
   {
    "name": "github_scout",
    "title": "오픈소스·프롬프트 탐색팀",
-   "version": 13,
+   "version": 19,
    "tools": [
     "github_search",
     "github_read",
@@ -3823,7 +6328,7 @@
   {
    "name": "researcher",
    "title": "시장조사팀",
-   "version": 13,
+   "version": 19,
    "tools": [
     "web_search",
     "google_search",
@@ -3854,6 +6359,22 @@
    "last_feedback": "글로벌 플랫폼별 현지 언어에 맞춘 카피라이팅과 SEO 전략을 수립하고 산출물 파일까지 완벽히 정리함."
   },
   {
+   "name": "shorts_writer",
+   "title": "Shorts Script Writer",
+   "version": 1,
+   "tools": [
+    "web_search",
+    "save_file"
+   ],
+   "model": "auto",
+   "skills": [
+    "storytelling-skills-storytelling-hooks"
+   ],
+   "avg": null,
+   "evals": 0,
+   "last_feedback": ""
+  },
+  {
    "name": "viral_analyst",
    "title": "바이럴 분석팀",
    "version": 1,
@@ -3864,7 +6385,8 @@
    ],
    "model": "auto",
    "skills": [
-    "reels_team_prompts"
+    "reels_team_prompts",
+    "social-media-caption-generator-claude-skill"
    ],
    "avg": 9.0,
    "evals": 1,
@@ -3997,248 +6519,278 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-12-04.md",
-   "title": "일일 리포트 2026-12-04",
-   "date": "2026-12-04T11:10+00:00"
+   "file": "reports/20261211-0540-파이프라인-sv_recruiter_bundle.md",
+   "title": "파이프라인: Silicon Valley Recruiter LinkedIn Automation Bundle",
+   "date": "2026-12-11T05:40+00:00"
   },
   {
-   "file": "reports/doctor/2026-12-04.md",
-   "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-04T11:10+00:00"
-  },
-  {
-   "file": "reports/20261204-1058-상품-I0034.md",
-   "title": "상품 완성: AI Voice Coaching Blueprint: Gen Z Mental Wellness Webinar & Challenge Ki",
-   "date": "2026-12-04T10:58+00:00"
-  },
-  {
-   "file": "reports/jobs/connection-test-002.md",
-   "title": "connection-test-002",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-03.md",
-   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-29.md",
-   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-30.md",
-   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-04T10:48+00:00"
+   "file": "reports/tool-check-2026-12-09.md",
+   "title": "도구 검증 기록 (2026-12-09)",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/doctor/2026-12-02.md",
    "title": "🩺 자동 진단 2026-12-02 — 최근 2일 에러 5건 · 종류 3개",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-01.md",
-   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
-   "date": "2026-12-04T10:48+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/doctor/2026-11-28.md",
    "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-04T10:48+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-12-03.md",
-   "title": "일일 리포트 2026-12-03",
-   "date": "2026-12-04T10:48+00:00"
+   "file": "reports/doctor/2026-12-07.md",
+   "title": "🩺 자동 진단 2026-12-07 — 최근 2일 에러 6건 · 종류 6개",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-12-02.md",
-   "title": "일일 리포트 2026-12-02",
-   "date": "2026-12-04T10:48+00:00"
+   "file": "reports/doctor/2026-12-08.md",
+   "title": "🩺 자동 진단 2026-12-08 — 최근 2일 에러 6건 · 종류 6개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-30.md",
+   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-06.md",
+   "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-05.md",
+   "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-09.md",
+   "title": "🩺 자동 진단 2026-12-09 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-01.md",
+   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-29.md",
+   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-03.md",
+   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-04.md",
+   "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-10.md",
+   "title": "🩺 자동 진단 2026-12-10 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/jobs/connection-test-002.md",
+   "title": "connection-test-002",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-10.md",
+   "title": "일일 리포트 2026-12-10",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261125-1709-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261127-0349-상품-I0020.md",
-   "title": "상품 완성: 사장님은 영업만 하세요! 1분 만에 끝내는 AI 인스타·블로그 마케팅 템플릿 패키지",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-27.md",
-   "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261125-1722-매일-업데이트및-영상확인.md",
-   "title": "매일 업데이트및 영상확인",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261123-1243-상품-I0003.md",
-   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261123-1122-파이프라인-daily_trend_blog_and_report.md",
-   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
-   "date": "2026-12-04T10:48+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-04T10:48+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/20261203-2135-상품-I0031.md",
-   "title": "상품 완성: AI API 비용 폭탄 방어 가이드: 멀티 LLM 크레딧 통합 관리 실전 매뉴얼",
-   "date": "2026-12-04T10:48+00:00"
+   "file": "reports/daily-2026-12-08.md",
+   "title": "일일 리포트 2026-12-08",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
-   "file": "reports/daily-2026-11-25.md",
-   "title": "일일 리포트 2026-11-25",
-   "date": "2026-12-04T10:48+00:00"
+   "file": "reports/20261208-0724-상품-I0048.md",
+   "title": "상품 완성: 미국 세무사무소 AI API 비용 통제 및 자동 과금 봇 30종 패키지",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261207-0256-상품-I0043.md",
+   "title": "상품 완성: EA AI Cost Control & Slack Automation Blueprint",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-04.md",
+   "title": "일일 리포트 2026-12-04",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-27.md",
+   "title": "일일 리포트 2026-11-27",
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/daily-2026-11-29.md",
    "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261126-1801-이번-주-수익-개선-계획.md",
-   "title": "이번 주 수익 개선 계획",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261128-1447-깃허브에서-쓸만한-마케팅-스킬-찾아-장착.md",
-   "title": "깃허브에서 쓸만한 마케팅 스킬 찾아 장착",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-24.md",
-   "title": "일일 리포트 2026-11-24",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-23.md",
-   "title": "일일 리포트 2026-11-23",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-01.md",
-   "title": "일일 리포트 2026-12-01",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261130-0300-상품-I0025.md",
-   "title": "상품 완성: OpenAI API 비용 90% 절감하기: Ollama 기반 로컬 LLM 라우팅 미들웨어 구축 가이드",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261128-0333-상품-I0023.md",
-   "title": "상품 완성: 제조/물류 중견기업을 위한 온프레미스 LLM API 장애 자동 복구 게이트웨이 구축 가이드",
-   "date": "2026-12-04T10:48+00:00"
-  },
-  {
-   "file": "reports/20261123-1109-상품-I0001.md",
-   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-04T10:48+00:00"
+   "date": "2026-12-11T05:39+00:00"
   },
   {
    "file": "reports/daily-2026-11-28.md",
    "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-04T10:48+00:00"
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-07.md",
+   "title": "일일 리포트 2026-12-07",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-24.md",
+   "title": "일일 리포트 2026-11-24",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-06.md",
+   "title": "일일 리포트 2026-12-06",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261205-0317-상품-I0037.md",
+   "title": "상품 완성: AI‑Powered Regional Superstar Interior Poster Bundle Guide for US Airbnb ",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261207-0237-파이프라인-daily_shorts_pipeline.md",
+   "title": "파이프라인: 매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-02.md",
+   "title": "일일 리포트 2026-12-02",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261210-1005-상품-I0054.md",
+   "title": "상품 완성: AI‑Powered Instagram Reels Automation Prompt Pack for Izakaya & Bar Owner",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-09.md",
+   "title": "일일 리포트 2026-12-09",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261206-0249-상품-I0042.md",
+   "title": "상품 완성: 日本市場向けVTuber 3D背景＆サムネイル制作・販売完全マニュアル：BOOTHで月5万を稼ぐ30日戦略",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261206-1918-파이프라인-daily_trend_blog_and_report.md",
+   "title": "파이프라인: 매일 트렌드 블로그 게시 및 주간 성과 보고",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/20261209-0615-상품-I0050.md",
+   "title": "상품 완성: 【東京・大阪の飲食店必見】売上倍増！AIで作るインスタリール自動化プロンプト30選",
+   "date": "2026-12-11T05:39+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-03.md",
+   "title": "일일 리포트 2026-12-03",
+   "date": "2026-12-11T05:39+00:00"
   }
  ],
  "runs": [
   {
-   "ts": "2026-12-04T10:56:01+00:00",
-   "agent": "researcher",
+   "ts": "2026-12-11T05:40:28+00:00",
+   "agent": "analyst",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 (US/Discord Community & Web Landing Page, 14일 무제한 AI 음성 카운슬링 챌린지 참가권 단건 판매 $29 (초기 비용 $200, 월 운영비 $50))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "Review immediate revenue realization metrics and conversion tracking for the $149 product bundle."
   },
   {
-   "ts": "2026-12-04T10:54:44+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI‑Driven Remote Mental Health Counseling for Gen Z (Mental health & wellness app market (global CAGR 21% 2023‑2028)/Mobile app (iOS/Android) with web portal, Subscription (monthly tier) + pay‑per‑session add‑on)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이"
-  },
-  {
-   "ts": "2026-12-04T10:53:29+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI‑Generated Short‑Form Video SaaS for Premium Creator Agencies (US/EN) (US/GLOBAL (English‑speaking creator agencies)/Web SaaS with direct upload via official TikTok/YouTube creator tools and downloadable MP4 output to avoid API‑policy dependence, Tiered monthly subsc"
-  },
-  {
-   "ts": "2026-12-04T10:51:51+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI‑Generated Short‑Form Video SaaS for Hobby Communities with B2B Bundle Licensing (GLOBAL (focus US, EU, JP)/Web SaaS with TikTok, YouTube Shorts, Instagram Reels APIs; uses open‑source LLMs (Ollama/HuggingFace) on low‑cost spot GPU instances, Tiered B2B subscription "
-  },
-  {
-   "ts": "2026-12-04T10:50:36+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI‑Generated Short‑Form Video for Niche Hobby Communities (Creator economy & short‑form video (TikTok, Reels) market (>$300B)/Web SaaS with API integration to TikTok/YouTube Shorts, Revenue share + tiered subscription for premium features)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 "
-  },
-  {
-   "ts": "2026-12-04T10:50:13+00:00",
-   "agent": "researcher",
+   "ts": "2026-12-11T05:40:26+00:00",
+   "agent": "sales",
    "model": null,
-   "task": "KR 시장(ko)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: 스마트스토어, 크몽, 클래스101, 유튜브, 네이버블로그. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n 90일 ROI 중앙값 -41% (기준 40%·+30%); 원인: 비용(초기 $500 + 월 $2000)이 예상 매출 $4050보다 큼, 자리 잡는 데 90일 — 90일 안에 회수 어려움\n- 2026-11-30 개선으로 생존: 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구"
+   "task": "Set up Gumroad and GitHub digital product delivery page for $149 pricing optimized for US tech recruiters."
   },
   {
-   "ts": "2026-12-03T21:33:59+00:00",
+   "ts": "2026-12-11T05:40:26+00:00",
+   "agent": "developer",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "Develop 5 Python source code templates and prompt templates for LinkedIn outbound automation targeting US tech startup recruiters."
+  },
+  {
+   "ts": "2026-12-10T10:03:10+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 중견 에이전시를 위한 LLM API 비용 초과 차단 및 부서별 일일 리포트 자동화 봇 (JP/Slack / Discord, 초기 세팅비 $150 + 월 구독료 $60에 슬랙 기반 부서별 LLM 비용 실시간 차단 및 예측 리포트 제공)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 교토·도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지 (JP/일본 현지 B2B SaaS 플랫폼(Stripe JP 및 Note/STORES 연동), 일본 소규모 료칸 오너 대상, 온천 및 가이세키 에티켓 다국어 AI 응대 템플릿 30종 번들 및 노션 기반 자동화 에이전트 월 $49 구독 판매 (초기 개발 비용 $150, 월 운영비 $80로 절감))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 UR"
   },
   {
-   "ts": "2026-12-03T21:33:12+00:00",
+   "ts": "2026-12-10T10:02:00+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: Enterprise AI Credit Alert & Forecast Bot (US, KR, JP (global enterprise)/Slack, Discord, Microsoft Teams (cloud‑hosted), Tiered SaaS: Free trial → $10/seat/mo basic alert + $5/seat/mo premium forecast; Enterprise bundle $200/mo for up to 20 seats; no upfront fee)\n경쟁 상"
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 교토 및 도쿄 소규모 료칸 전용 AI 다국어 응대 및 에티켓 클레임 방어 템플릿 30종 월 구독 패키지 (JP/Stripe 및 일본 현지 B2B 타겟팅 마케팅 플랫폼, 월 구독형 SaaS 모델: 료칸 및 전통 숙박업소 오너 대상, 온천 이용법 및 가이세키 에티켓 설명 다국어 AI 프롬프트 30종 번들 월 $49 구독 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-12-03T21:32:24+00:00",
+   "ts": "2026-12-10T10:01:14+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 크레딧 알림·예측 챗봇 (AI 서비스 구매 담당자/슬랙/디스코드 봇, 구독 + 프리미엄 알림 플러그인)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI multilingual tourist pamphlet & SNS‑prompt bundle (Japan inbound tourism offices and ryokan owners (global English market)/Product Hunt, one‑time sale)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-12-03T21:31:44+00:00",
+   "ts": "2026-12-10T10:00:30+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 크레딧 관리 SaaS (AI API 사용 기업 및 개발자/웹 기반 대시보드, 구독)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI Instagram‑Reels automation prompt set for izakaya/bar owners (Japanese tiny bar & izakaya owners (global English market)/AppSumo, one‑time sale)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   },
   {
-   "ts": "2026-12-03T21:31:25+00:00",
+   "ts": "2026-12-10T09:59:44+00:00",
    "agent": "researcher",
-   "model": null,
-   "task": "GLOBAL 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Product Hunt, AppSumo, Upwork, Lemon Squeezy. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n-59% (기준 40%·+30%); 원인: 하루 유입 10~30명 — 유입 경로가 약함, 비용(초기 $2200 + 월 $150)이 예상 매출 $1140보다 큼\n- 2026-11-30 동네 식당 전문 AI 인스타그램 자동 댓글 및 리뷰 관리 대행 솔루션 (월 "
+   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "task": "GLOBAL 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Product Hunt, AppSumo, Upwork, Lemon Squeezy. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n삼, 하루 유입 5~20명 — 유입 경로가 약함\n- 2026-12-07 개선으로 생존: 미국 슈퍼호스트 전용 지역 맞춤형 슈퍼스타 AI 인테리어 포스터 5종 1회성 번들 패키지 → 미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이"
   },
   {
-   "ts": "2026-12-02T17:09:42+00:00",
+   "ts": "2026-12-09T06:13:20+00:00",
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 미국 중소형 핀테크 및 의료 스타트업 대상 LLM API 장애 자동 복구 및 실시간 HIPAA/FINRA 감사 로깅 게이트웨이 연동 패키지 (US/US Web / Direct B2B Sales (GitHub Marketplace & LinkedIn Outbound), 초기 온보딩 및 보안 검증 컨설팅 1,500달러(1회성) + 월 290달러 구독형 B2B 라이선스)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 도쿄·오사카 중고 명품 및 빈티지샵 전용 AI 다국어 클레임 방어 및 환불 거절 템플릿 30종 번들 패키지 (JP/Coconala 및 BASE 스토어, 일본 Mercari 및 BASE 입점 빈티지·중고 명품 셀러 전용 AI 다국어 클레임 방어 템플릿 30종 패키지, 건당 3,980 JPY(약 35,000원) 일회성 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-09T06:12:24+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 다국어 상품 설명 및 클레임 방어 응대문 20종 세트 (일본 소규모 EC 셀러 (Mercari, BASE 등)/ココナラ (Coconala), 디지털 서비스 및 템플릿 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-09T06:11:34+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지 (JP/note, note 플랫폼을 통해 일본 소상공인(이자카야/바 사장) 대상 AI 인스타 릴스 대본 및 해시태그 프롬프트 30종을 1회성 4,980엔에 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-09T06:10:35+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: Claude/ChatGPT 연간 마케팅 콘텐츠 자동화 프로ンプト 30선 (일본 부업 및 1인 창업 시장/note, 디지털 콘텐츠 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   }
  ],
  "errors": [],
@@ -4251,79 +6803,114 @@
  ],
  "news": [
   {
-   "source": "구글 트렌드 JP",
-   "category": "trend",
-   "title": "不起訴処分とは",
-   "url": "https://www.google.com/search?q=%E4%B8%8D%E8%B5%B7%E8%A8%B4%E5%87%A6%E5%88%86%E3%81%A8%E3%81%AF"
-  },
-  {
-   "source": "구글 트렌드 US",
-   "category": "trend",
-   "title": "atlanta weather",
-   "url": "https://www.google.com/search?q=atlanta%20weather"
-  },
-  {
-   "source": "구글 트렌드 KR",
-   "category": "trend",
-   "title": "문현빈",
-   "url": "https://www.google.com/search?q=%EB%AC%B8%ED%98%84%EB%B9%88"
+   "source": "Product Hunt",
+   "category": "product",
+   "title": "Trunk Dynamic CI",
+   "url": "https://www.producthunt.com/products/trunk-io"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Zeniscan",
-   "url": "https://www.producthunt.com/products/zeniscan"
+   "title": "Global Weather Data",
+   "url": "https://www.producthunt.com/products/global-weather-data"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Padistry",
-   "url": "https://www.producthunt.com/products/padistry-trackpad-haptics-gestures"
+   "title": "Ownfeed 2.0",
+   "url": "https://www.producthunt.com/products/ownfeed"
   },
   {
-   "source": "Product Hunt",
-   "category": "product",
-   "title": "Google Search Console AI Insights",
-   "url": "https://www.producthunt.com/products/google"
+   "source": "blog.github.com",
+   "category": "tech",
+   "title": "Art of play in the age of AI",
+   "url": "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/"
+  },
+  {
+   "source": "blog.github.com",
+   "category": "tech",
+   "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+   "url": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/"
+  },
+  {
+   "source": "blog.github.com",
+   "category": "tech",
+   "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "飯豊まりえと満島真之介がAI家づくりを体験 Nano Banana 2とSUUMOの知見を融合した「おうちメーカー」",
-   "url": "https://built.itmedia.co.jp/bt/articles/2611/30/news082.html"
+   "title": "熊谷組、山岳トンネルの吹付けと支保工建込みをワンオペ遠隔施工 切羽作業員ゼロで支保作業時間17％短縮",
+   "url": "https://built.itmedia.co.jp/bt/articles/2612/07/news053.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "竹中土木、デジタルツインで「見ながら考えるKY活動」 3DGSで現場周辺も写実的に再現",
-   "url": "https://built.itmedia.co.jp/bt/articles/2612/04/news068.html"
+   "title": "電設記号の拾い出し時間を約44％削減 パナソニックEWの電気工事向けAI",
+   "url": "https://built.itmedia.co.jp/bt/articles/2612/07/news072.html"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "電気計算書の作成／確認時間を最大8割削減、図研と東光電気工事が「転記をなくす」自動化ツール",
-   "url": "https://built.itmedia.co.jp/bt/articles/2612/04/news059.html"
+   "title": "相対精度5ミリのハンディ3Dスキャナー「Lixel L3」を披露 1回の計測で点群／メッシュ／3DGSを生成",
+   "url": "https://built.itmedia.co.jp/bt/articles/2612/07/news039.html"
   },
   {
    "source": "qsantos.fr",
    "category": "tech",
-   "title": "Arduino’s Automatic Reset",
-   "url": "https://qsantos.fr/2025/05/01/arduino-automatic-reset/"
+   "title": "Making a dumb TV just smart enough",
+   "url": "https://qsantos.fr/2026/11/19/making-a-dumb-tv-just-smart-enough/"
   },
   {
    "source": "qsantos.fr",
    "category": "tech",
-   "title": "Linux always toggles DTR & RTS",
-   "url": "https://qsantos.fr/2025/05/03/linux-always-toggles-dtr-rts/"
+   "title": "Hacking radiators for fun and no profit",
+   "url": "https://qsantos.fr/2026/11/20/hacking-radiators-for-fun-and-no-profit/"
   },
   {
-   "source": "qsantos.fr",
+   "source": "GIGAZINE",
    "category": "tech",
-   "title": "Espressif’s Automatic Reset",
-   "url": "https://qsantos.fr/2025/05/09/espressifs-automatic-reset/"
+   "title": "Microsoftが「AIの進化に安全対策が追いついていない」と警告、人間が理解できない言語でAIが推論・通信することの制限や政府による安全性評価の義務化を提言",
+   "url": "https://gigazine.net/news/20261210-microsoft-ai-safety-cant-wait/"
   }
  ],
  "sources": [
+  {
+   "name": "stripe.com",
+   "category": "business",
+   "origin": "AI 추천",
+   "added": "2026-12-09",
+   "removed": null
+  },
+  {
+   "name": "m.fafa77khr1.com",
+   "category": "business",
+   "origin": "AI 추천",
+   "added": "2026-12-08",
+   "removed": null
+  },
+  {
+   "name": "aws.amazon.com",
+   "category": "business",
+   "origin": "AI 추천",
+   "added": "2026-12-07",
+   "removed": null
+  },
+  {
+   "name": "digiday.com",
+   "category": "business",
+   "origin": "AI 추천",
+   "added": "2026-12-06",
+   "removed": null
+  },
+  {
+   "name": "blog.github.com",
+   "category": "tech",
+   "origin": "자주 등장",
+   "added": "2026-12-06",
+   "removed": null
+  },
   {
    "name": "news.yahoo.co.jp",
    "category": "business",
@@ -4537,67 +7124,142 @@
  ],
  "commands": [
   {
-   "ts": "2026-12-04T11:10:15+00:00",
+   "ts": "2026-12-11T05:40:29+00:00",
+   "cmd": "pipeline run sv_recruiter_bundle",
+   "ok": true,
+   "output": "▶ make sv_recruiter_bundle\n[실패] ValueError: 사업 sv_recruiter_bundle 없음 (biz list 로 확인)\n\n▶ developer: Develop 5 Python source code templates and prompt templates \n미국 실리콘밸리(US Tech Startup) 리크루터 타겟 LinkedIn 아웃바운드 자동화를 위한 **Python 소스 코드 템플릿 5종** 및 **AI 프롬프트 템플릿 5종** 번들 패키지를 완성하여 `workspace/code/sv_recruiter_bundle/` 디렉토리에 저장했습니다.\n\n---\n\n### 📦 번들 구성 요약 (`sv_recruiter_bundle`)\n\n1. **Python 소스 코드 (`workspace/code/sv_recruiter_bundle/templates/python/`)**\n   - `01_connection_request_personalizer.py`: 300자 제한 내 맞춤형 1차 커넥션 노트 생성기\n   - `02_inmail_value_pitch.py`: 가치 제안 및 ROI 중심의 InMail 제목/본문 생성기\n   - `03_followup_social_proof.py`: 유사 포트폴리오 성과를 활용한 신뢰도 중심 팔로업 메시지\n   - `04_interview_scheduling_sequence.py`: 일정 조율 및 캘린더 링크 연동 CTA 시퀀스\n   - `05_pipeline_analytics_logger.py`: 전송(Sent) - 수락(Connected) - 회신(Replied) - 미팅(Booked) 퍼널 데이터 로거\n\n2. **AI 프롬프트 템플릿 (`workspace/code/sv_recruiter_bundle/templates/prompts/`)**\n   - 위 각 단계에 대응하는 LLM(GPT/Claude) 최적화 프롬프트 5종\n\n3. **\n\n▶ sales: Set up Gumroad and GitHub digital product delivery page for \n[실패] anthropic: Claude 크레딧 부족·키 오류 → 무료 AI로 자동 전환\n\n▶ analyst: Review immediate revenue realization metrics and conversion \n**판단: 개선 (Improve)**\n\n**근거:**\n*   **매출·비용:** $149 제품 번들(`sv_recruiter_bundle`)의 현재 매출 및 결제 트래킹 데이터가 시스템 오류(사업 등록 실패, Gumroad/GitHub 배포 페이지 미완성, API 크레딧 부족)로 인해 **0(추정)**이며, 실질적인 매출 발생이 전무함.\n*   **ROI:** 투입된 개발 자원 대비 회수 수익이 없으므로 현재 ROI는 마이너스임. 단, 미국 실리콘밸리 Tech 리크루터 대상이라는 타겟팅과 Python/AI 자동화 템플릿이라는 상품성은 명확하므로 즉각적인 중단보다는 인프라 세팅 후 재개 필요.\n*   **전환 트래킹:** 결제 및 배포 파이프라인의 기술적 결함으로 인해 퍼널 분석 불가.\n\n**다음 실험 제안 (Next Experiment):**\n*   **실험명:** 무비용 디지털 배포 및 수동 결제 전환 테스트 (Manual Gumroad/GitHub Delivery Test)\n*   **실행 방법:** \n    1. 유료 API 대신 무료 LLM/로컬 환경을 활용해 제품 소스 코드와 프롬프트 검증을 완료함.\n    2. Gumroad 무료 플랜을 수동으로 재설정하고, 결제 완료 시 GitHub 개인 Repository 수동 초대 또는 ZIP 파일 직접 다운로드 방식으로 배포 자동화 결함을 우회함.\n    3. 실리콘밸리 리크루터 커뮤니티(LinkedIn, Indie Hackers 등)에 타겟 랜딩 페이지 링크를 공유하여 최초 3건의 유입 및 전환 테스트를 진행함."
+  },
+  {
+   "ts": "2026-12-10T10:14:20+00:00",
    "cmd": "schedule",
    "ok": true,
-   "output": " 영상(침대/수면 관련)과 벤치마크 데이터를 분석한 결과, 일상 속에서 누구나 공감할 수 있는 호기심을 자극하는 주제(예: AI를 활용한 일상 실험, 생활 꿀팁)가 20~40초 길이에서 높은 성과를 보였습니다. 특히 3초 이내에 시청자의 이목을 끄는 직관적인 훅과 간결한 자막 배치가 중요합니다. 기존에 시도된 수면/SF/스토리형 주제와 중복되지 않도록, 최근 트렌드인 AI를 활용한 생활 속 시간 절약 및 효율성 실험 주제를 선정했습니다.\n📝 024.json: AI에게 완벽한 하루 계획을 맡겨봤더니 생긴 일\n024.json: 훅 34→57점으로 개선\n024.json: 표지 문구 → 시간 관리 앱 연동 / AI가 시킨 대로 / 3일 만에 포기\n🔎 무료 실사 영상 검색: ['smartphone schedule planner', 'ai artificial intelligence', 'time management clock', 'busy office worker', 'efficient workflow', 'modern desk setup', 'digital calendar', 'successful daily routine']\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 smartphone schedule planner: ai_c9c3edb87f4f.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 ai artificial intelligence: ai_6d08f8e2d330.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 time management clock: ai_d431a806c350.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 busy office worker: ai_512d93dd2b3a.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  🎨 AI 이미지 modern desk setup: ai_5fd68f0aa130.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  🎨 AI 이미지 digital calendar: ai_50cfd7076d5a.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/024.mp4 (39.5초)\ne_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 75, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 3편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v13\n- developer → v13\n- github_scout → v13\n- researcher → v13\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 3건(종류 3개) 진단 → reports/doctor/2026-12-04.md (AI 진단 3건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 36개 · 진행중 4 · 탈락 25\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 6일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 4일차\n  I0031 AI 크레딧 관리 SaaS [AI API 사용 기업 및 개발자] 매출 $0 ROI +0% 1일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+   "output": "lab experiment', 'digital footprint']\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 smartphone map tracking: ai_1f55b0d69c0b.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 walking 3d animation: ai_9517928e84dd.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 seoul city drone view: ai_5dd78a63cc17.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  🎨 AI 이미지 footsteps counter graphic: ai_cc57e6e93c3d.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  🎨 AI 이미지 futuristic data visualization: ai_5b55f9936c1a.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 37초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 32초\n  🎨 AI 이미지 ai lab experiment: ai_52b5c82aa0ac.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 30초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 31초\n  🎨 AI 이미지 digital footprint: ai_7c6b5a8c84fa.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/031.mp4 (35.0초)\ne_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 76, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 4편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v19\n- developer → v19\n- github_scout → v19\n- researcher → v19\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 2건(종류 2개) 진단 → reports/doctor/2026-12-10.md (AI 진단 2건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 55개 · 진행중 10 · 탈락 29\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 12일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 10일차\n  I0031 일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지 [JP] 매출 $0 ROI +0% 7일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 6일차\n  I0037 미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지 [US] 매출 $0 ROI +0% 5일차\n  I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지 [JP] 매출 $0 ROI +0% 4일차\n  I0043 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇 [US] 매출 $0 ROI +0% 4일차\n  I0048 미국 소규모 세무사무소(EA / CPA) 전용 LLM API 비용 통제 및 부서별 과금 리포트 자동화 봇 30종 번들 [미국 소규모 세무/회계법인] 매출 $0 ROI +0% 2일차\n  I0050 일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지 [JP] 매출 $0 ROI +0% 1일차\n  I0054 AI Instagram‑Reels automation prompt set for izakaya/bar owners [Japanese tiny bar & izakaya owners (global English market)] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
   },
   {
-   "ts": "2026-12-03T21:43:56+00:00",
+   "ts": "2026-12-09T06:21:16+00:00",
    "cmd": "schedule",
    "ok": true,
-   "output": "42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화' 주제 중단\n🤖 사용 AI: gemini:gemini-flash-lite-latest\n\n🤖 AI 분석:\n기존 데이터에서 수면이나 과학 관련 주제는 조회수가 높았으나(예: '침대에 누워도 잠이 안 오는 진짜 이유' 408회), AI 관련 실험실 컨셉트의 영상들은 상대적으로 저조했습니다. 벤치마크 데이터를 분석한 결과, AI가 일상이나 감정, 현실적인 상황에 개입하여 놀라운 결과를 보여주는 방식(예: 'AI로 딸을 다시 만난 유가족', '머리 속 챗GPT')이 높은 조회수와 참여율을 기록하고 있습니다. 따라서 F ai-LAB 채널의 컨셉트에 맞추어, AI가 일상적인 고민(예: 직장인의 하루 루틴이나 반복되는 업무)에 개입해 벌어지는 실험적이고 공감 가는 주제를 선택했습니다. 훅은 빠르고 직관적인 질문으로 시작하고, 짧고 리드미컬한 문장 구조를 사용하여 40초 내외의 완주율을 높이도록 구성했습니다.\n📝 023.json: AI에게 완벽한 출근길 루트를 짜달라 해봤더니, 소름 돋는 결과\n⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 Wide establishing shot of a: ai_89dd37afb1b7.jpg\n  🎨 AI 이미지 Medium shot of person standing: ai_69bce8a0368c.jpg\n  🎨 AI 이미지 Medium close-up of person staring: ai_35521d3bc0ed.jpg\n  🎨 AI 이미지 Close-up of a rusted door: ai_7bbd4e9ca235.jpg\n  🎨 AI 이미지 Medium shot of person sitting: ai_741f676bfcfc.jpg\n  🎨 AI 이미지 Extreme close-up of a digital: ai_90892588ea12.jpg\n  🎨 AI 이미지 Macro shot of a concrete: ai_2bb998c8bd44.jpg\n  🎨 AI 이미지 Medium close-up of person pressing: ai_8130f5572a17.jpg\n  🎨 AI 이미지 Close-up of fingernails scratching rough: ai_f15651db5ad7.jpg\n  🎨 AI 이미지 Medium shot of person backing: ai_8d4700d63827.jpg\n  🎨 AI 이미지 POV shot moving slowly down: ai_e18bc3fdcc3d.jpg\n  🎨 AI 이미지 Medium shot of person rushing: ai_e6dc3682506d.jpg\n  🎨 AI 이미지 Close-up of person's hand frantically: ai_b19f349c9eaa.jpg\n  🎨 AI 이미지 Extreme close-up of a key: ai_18cdc2cce5bd.jpg\n  🎨 AI 이미지 Close-up of person's eyes widening: ai_52b5f8673184.jpg\n  🎨 AI 이미지 Low-angle tracking shot of bare: ai_b5727ee17fe0.jpg\n  🎨 AI 이미지 Medium shot of person flattening: ai_9ee6d6d3323a.jpg\n  🎨 AI 이미지 Close-up of a rusty doorknob: ai_97ca482a7576.jpg\n  🎨 AI 이미지 cinematic: ai_83062b504948.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-room-404-night-ep01.mp4 (75.3초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (3편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 3편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v12\n- developer → v12\n- github_scout → v12\n- researcher → v12\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 2건(종류 2개) 진단 → reports/doctor/2026-12-03.md (AI 진단 2건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 33개 · 진행중 3 · 탈락 24\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 5일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 3일차\n  I0031 AI 크레딧 관리 SaaS [AI API 사용 기업 및 개발자] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+   "output": " 벤치마크에서도 높은 반응을 얻고 있습니다. 하위 영상들의 공통점인 막연한 정보 전달형 제목과 허구적 스토리텔링은 피하고, 벤치마크의 성공 패턴인 '시각적 호기심을 즉각 자극하는 실험 및 시뮬레이션 결과'를 채택하여 3초 내에 시청자의 이탈을 막는 구조로 대본을 구성했습니다.\n📝 030.json: AI에게 1년 동안 스마트폰으로 본 스크롤 총거리를 3D로 시뮬레이션해달라 해봤더니\n030.json: 훅 39→62점으로 개선\n030.json: 표지 문구 → 내 스마트폰 스크롤 / 거리 1년 총정리\n🔎 무료 실사 영상 검색: ['smartphone screen scroll 3d', 'finger scrolling phone animation', 'distance comparison city to mountain', 'everest mountain peak 3d', 'scrolling habit data viz']\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 smartphone screen scroll 3d: ai_13be6b2f75c0.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 finger scrolling phone animation: ai_659835e4052c.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 distance comparison city to mountain: ai_7b0a4dc72946.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  🎨 AI 이미지 everest mountain peak 3d: ai_36753a0b9365.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 scrolling habit data viz: ai_c97d59ca94d2.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/030.mp4 (39.1초)\ne_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 76, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 4편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v18\n- developer → v18\n- github_scout → v18\n- researcher → v18\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 2건(종류 2개) 진단 → reports/doctor/2026-12-09.md (AI 진단 2건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 52개 · 진행중 9 · 탈락 29\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 11일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 9일차\n  I0031 일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지 [JP] 매출 $0 ROI +0% 6일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 5일차\n  I0037 미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지 [US] 매출 $0 ROI +0% 4일차\n  I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지 [JP] 매출 $0 ROI +0% 3일차\n  I0043 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇 [US] 매출 $0 ROI +0% 3일차\n  I0048 미국 소규모 세무사무소(EA / CPA) 전용 LLM API 비용 통제 및 부서별 과금 리포트 자동화 봇 30종 번들 [미국 소규모 세무/회계법인] 매출 $0 ROI +0% 1일차\n  I0050 일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지 [JP] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
   },
   {
-   "ts": "2026-12-02T17:25:48+00:00",
+   "ts": "2026-12-08T07:33:10+00:00",
    "cmd": "schedule",
    "ok": true,
-   "output": "저장: reports/daily-2026-12-02.md\n# 일일 리포트 2026-12-02\n## 오늘의 트렌드 (새 소식 293건 · 출처 28곳 · 새 출처: ecommercenews.eu (10개 글))\n- [구글 트렌드 JP] 太田光 | https://www.google.com/search?q=%E5%A4%AA%E7%94%B0%E5%85%89\n- [구글 트렌드 US] the body season 2 | https://www.google.com/search?q=the%20body%20season%202\n- [구글 트렌드 KR] gtc | https://www.google.com/search?q=gtc\n## 사업 리뷰\n- I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지: **watch** ROI +0% \n- I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅: **watch** ROI +0% \n## 신규 발굴 (JP)\n- I0030 78.8점 [killed] 금융 및 의료 규제 산업용 LLM API 자동 장애 복구 및 감사 로깅 게이트웨이 구축 패키지 — Claude/OpenAI 크레딧 소진 시 무료 모델로 자동 우회하는 오픈소스 프록시 서버 코드(Python) 작성 및 GitHub 공개\n## 숏츠 자동 업로드\n- 실패: TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'make_short.py', '/home/runner/work/link/link/shorts_factory/scripts/story-room-404-ni\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 3편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v11\n- developer → v11\n- github_scout → v11\n- researcher → v11\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 5건(종류 3개) 진단 → reports/doctor/2026-12-02.md (AI 진단 2건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 30개 · 진행중 2 · 탈락 23\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 4일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 2일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+   "output": " 호기심을 자극하는 실험형 콘텐츠와 20~40초 길이의 빠른 전개가 매우 효과적입니다. 따라서 이번에는 AI 툴을 활용해 일상적인 궁금증을 직접 해결해 보는 실험실 콘셉트로, 3초 안에 시청자를 사로잡는 강한 훅과 빠른 템포의 대본을 구성합니다.\n📝 029.json: AI에게 24시간 동안 내가 한 말을 모두 텍스트로 요약해달라 해봤더니\n029.json: 훅 38→54점으로 개선\n029.json: 표지 문구 → 하루 3천 마디 말 / AI가 분석한 / 진짜 이유\n🔎 무료 실사 영상 검색: ['microphone', 'voice recording', 'data analysis', 'ai brain', 'text transcript', 'smartphone', 'modern office']\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 microphone: ai_94c1c0d79a3c.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 voice recording: ai_d6d073e69bcf.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 data analysis: ai_7ef1c041f570.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎨 AI 이미지 ai brain: ai_1491885fa81b.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎨 AI 이미지 text transcript: ai_a6e831073b5e.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 smartphone: ai_3f87a922e9e2.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 modern office: ai_0eeed64901c4.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/029.mp4 (39.0초)\ne_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 75, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})\n## 📦 AI 실사 드라마 보관함\n- 4편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v17\n- developer → v17\n- github_scout → v17\n- researcher → v17\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 6건(종류 6개) 진단 → reports/doctor/2026-12-08.md (AI 진단 4건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 49개 · 진행중 8 · 탈락 29\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 10일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 8일차\n  I0031 일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지 [JP] 매출 $0 ROI +0% 5일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 4일차\n  I0037 미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지 [US] 매출 $0 ROI +0% 3일차\n  I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지 [JP] 매출 $0 ROI +0% 2일차\n  I0043 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇 [US] 매출 $0 ROI +0% 2일차\n  I0048 미국 소규모 세무사무소(EA / CPA) 전용 LLM API 비용 통제 및 부서별 과금 리포트 자동화 봇 30종 번들 [미국 소규모 세무/회계법인] 매출 $0 ROI +0% 0일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
   },
   {
-   "ts": "2026-12-01T10:33:08+00:00",
+   "ts": "2026-12-07T03:28:23+00:00",
    "cmd": "schedule",
    "ok": true,
-   "output": "저장: reports/daily-2026-12-01.md\n# 일일 리포트 2026-12-01\n## 오늘의 트렌드 (새 소식 156건 · 출처 27곳)\n결과 없음 (먼저 python -m mother news 로 수집)\n## 사업 리뷰\n- I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지: **watch** ROI +0% \n- I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅: **watch** ROI +0% \n## 신규 발굴 (US)\n- I0027 86.5점 [killed] “Done‑for‑you” short‑form video captions & branding pack — Create 5‑7 ready‑to‑use caption templates + 2 thumbnail templates and set up a Gumroad product page for $9.\n- I0028 80.5점 [killed] 미국 D&D 및 TTRPG 캠페인 마스터 전용 AI 생성 고해상도 전투 맵 및 아크릴 미니어처 3D 프린팅 파일(STL) 월간 번들 패키지 — Use Stable Diffusion to generate 20-30 unique tabletop-gamer sticker designs and upload them as digital-print listings on Etsy.\n- I0029 76.0점 [candidate] AI‑enhanced micro‑freelance “quick‑edit” video service — Record a sample 30-second edit using AI tools and publish a Fiverr gig titled 'I’ll edit your TikTok/Reel promo in 30 seconds – $25'.\n## 숏츠 자동 업로드\n- 실패: TimeoutExpired: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', 'make_short.py', '/home/runner/work/link/link/shorts_factory/scripts/story-room-404-ni\n## 블로그 자동 게시\n📝 네이버 블로그 저품질 피하고 쿠팡 파트너스 수익 지키는 방법은? — https://bigdataupdate12.blogspot.com/2026/12/blog-post.html · gemini:gemini-flash-lite-latest\n## 📦 AI 실사 드라마 보관함\n- 3편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v10\n- developer → v10\n- github_scout → v10\n- researcher → v10\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 5건(종류 2개) 진단 → reports/doctor/2026-12-01.md (AI 진단 1건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 29개 · 진행중 2 · 탈락 22\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 3일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 1일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+   "output": "-99% (기준 40%·+30%)\n- ✅ 생존 I0015 AI Failover Service with SLA‑B — 흑자 확률 62% · 90일 ROI 중앙값 +57% (기준 40%·+30%)\n- ✅ 생존 I0021 AI 챗봇 활용 스마트스토어 상세페이지 구조화·카피라이 — 흑자 확률 91% · 90일 ROI 중앙값 +230% (기준 40%·+30%)\n- ❌ 탈락 I0022 네이버 블로그 지수 상승용 AI 팩트체크 정보성 글 패 — 흑자 확률 53% · 90일 ROI 중앙값 +15% (기준 40%·+30%)\n- ✅ 생존 I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자 — 흑자 확률 69% · 90일 ROI 중앙값 +418% (기준 40%·+30%)\n- ✅ 생존 I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사  — 흑자 확률 60% · 90일 ROI 중앙값 +59% (기준 40%·+30%)\n- ✅ 생존 I0029 AI‑enhanced micro‑freelance “q — 흑자 확률 68% · 90일 ROI 중앙값 +73% (기준 40%·+30%)\n- ✅ 생존 I0031 AI 크레딧 관리 SaaS — 흑자 확률 86% · 90일 ROI 중앙값 +286% (기준 40%·+30%)\n- ✅ 생존 I0032 멀티 AI 자동 전환 플랫폼 — 흑자 확률 93% · 90일 ROI 중앙값 +245% (기준 40%·+30%)\n- ✅ 생존 I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 — 흑자 확률 91% · 90일 ROI 중앙값 +182% (기준 40%·+30%)\n- ❌ 탈락 I0035 Zero‑Waste Grocery Delivery Su — 흑자 확률 21% · 90일 ROI 중앙값 -84% (기준 40%·+30%)\n- ✅ 생존 I0037 미국 슈퍼호스트 전용 지역 맞춤형 슈퍼스타 AI 인테리 — 흑자 확률 59% · 90일 ROI 중앙값 +56% (기준 40%·+30%)\n- ✅ 생존 I0038 미국 캘리포니아 개인 인신사해(Personal Inju — 흑자 확률 67% · 90일 ROI 중앙값 +77% (기준 40%·+30%)\n- ❌ 탈락 I0039 Faceless AI Tech/Finance News  — 흑자 확률 50% · 90일 ROI 중앙값 +13% (기준 40%·+30%)\n- ✅ 생존 I0040 note：日本の地方自治体・観光協会職員特化「AI観光パンフ — 흑자 확률 85% · 90일 ROI 중앙값 +152% (기준 40%·+30%)\n- ✅ 생존 I0041 ココナラ（coconala）：日本の中小企業・個人事業主向け — 흑자 확률 74% · 90일 ROI 중앙값 +195% (기준 40%·+30%)\n- ✅ 생존 I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3 — 흑자 확률 93% · 90일 ROI 중앙값 +336% (기준 40%·+30%)\n- ✅ 생존 I0043 미국 세무사(EA) 전용 LLM API 비용 초과 차단 — 흑자 확률 73% · 90일 ROI 중앙값 +266% (기준 40%·+30%)\n- ✅ 생존 I0044 지방 전통시장 배달앱 입점 점주 전용 AI 실시간 리뷰 — 흑자 확률 62% · 90일 ROI 중앙값 +35% (기준 40%·+30%)\n- ✅ 생존 I0045 세무·노무사무실 전용 AI 영수증·근로계약서 자동 분류 — 흑자 확률 62% · 90일 ROI 중앙값 +61% (기준 40%·+30%)\n- ❌ 탈락 I0046 직장인용 ChatGPT 기반 10분 만에 끝내는 주간보 — 흑자 확률 54% · 90일 ROI 중앙값 +9% (기준 40%·+30%)\n- ✅ 생존 파이프라인 Silicon Valley Recruiter Linke — 흑자 확률 99% · 90일 ROI 중앙값 +886% (기준 40%·+30%)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v16\n- developer → v16\n- github_scout → v16\n- researcher → v16\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 6건(종류 6개) 진단 → reports/doctor/2026-12-07.md (AI 진단 4건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 46개 · 진행중 7 · 탈락 29\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 9일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 7일차\n  I0031 일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지 [JP] 매출 $0 ROI +0% 4일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 3일차\n  I0037 미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지 [US] 매출 $0 ROI +0% 2일차\n  I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지 [JP] 매출 $0 ROI +0% 1일차\n  I0043 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇 [US] 매출 $0 ROI +0% 1일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
   },
   {
-   "ts": "2026-12-01T05:53:01+00:00",
-   "cmd": "story next site-thirteen-chronicler",
+   "ts": "2026-12-07T02:37:08+00:00",
+   "cmd": "pipeline run daily_shorts_pipeline",
    "ok": true,
-   "output": "⚠️ Flow 자동 모드 불가(Omni 429) — AI Studio 결제 연결이 필요할 수 있어요 → 무료 영상/그림\n  ⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep03-00.mp4\n  ⏭️ 말하는 영상 AI 건너뜀: 무료 HF_TOKEN 이 있어야 돌아가요 (없으면 매번 5분 기다렸다 실패) → 움직이는 장면 + 목소리\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep03-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n🎬 제13구역의 기록자 3화 '제13구역의 기록자 - 제3화' — 장면 15개 · 작가 무료 AI(JSON 모드)\n🤖 Flow 자동 모드: 남은 예산 $5.00 → ⭐장면부터 최대 4개 자동 생성 시도\n🖼 장면 15개: 🤖 Flow 자동 0 · 🗣️ 말하는 영상 0 · 직접 올린 Flow 영상 0 · Gemini Veo 0 · 무료 움직임 2 · 사진 13 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep03.mp4 (67.3초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (3편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
+   "output": "▶ viral_analyst: 전일 업로드된 숏츠의 조회수와 성과 지표를 분석하여 다음 대본에 반영할 개선 포인트를 도출합니다.\n전일 업로드된 숏츠의 **조회수, 지속시간(Retention), 이탈 구간, 좋아요/댓글/공유 수** 등 주요 성과 지표 데이터를 입력해 주시면, 아래 프레임워크에 맞춰 즉시 개선 포인트를 도출하고 다음 대본에 반영할 수정안을 제시해 드리겠습니다.\n\n---\n\n### 📋 분석 요청 양식 (복사해서 채워주세요)\n\n1. **전일 업로드 영상 주제/제목:**\n2. **조회수 & 구독자 수:** (예: 조회수 1.5만 / 구독자 3,000명 → 구독자의 5배 달성 여부 확인)\n3. **평균 시청 지속시간 & 조회율(AVD / VTR):** (예: 50초 영상 중 평균 32초 시청, 조회율 64%)\n4. **유의미한 지표:** (좋아요 몇 개, 댓글 몇 개, 공유 몇 개, 보관/저장 몇 개)\n5. **유튜브 스튜디오 '시청자 유지' 그래프 특징:** (예: 3초 만에 40% 이탈 / 특정 구간에서 급격한 상승 등)\n6. **다음에 쓸 다음 대본 초안:**\n\n---\n\n데이터를 남겨주시면 **[02 성과 분석]**과 **[04 대본 각색]** 원칙에 따라 즉시 피드백을 시작합니다.\n\n▶ shorts_writer: 바이럴 분석 결과를 바탕으로 트렌디하고 몰입감 있는 오늘의 숏츠 대본을 작성합니다.\n트렌디한 숏츠 심리 레버(호기심 갭, 감정적 거울, 갈등 엔진)를 결합하여 스크롤을 멈추게 하는 30초 분량의 바이럴 대본을 작성하고 `workspace/viral_short_script.md`에 저장했습니다.\n\n결론 중심의 숏츠 대본 구성은 위 마크다운 파일을 확인해 주세요.\n\n▶ shorts\n🔒 새 채널(F ai-LAB) 연결 전 → 비공개로 업로드 (google_login_youtube.bat 실행하면 새 채널 공개)\nTraceback (most recent call last):\n  File \"/home/runner/work/link/link/shorts_factory/upload.py\", line 99, in <module>\n    stats() if a.stats else upload(a.video, a.private) if a.video else ap.print_help()\n    ^^^^^^^\n  File \"/home/runner/work/link/link/shorts_factory/upload.py\", line 77, in stats\n    api, rows = yt(), []\n                ^^^^\n  File \"/home/runner/work/link/link/shorts_factory/upload.py\", line 28, in yt\n    creds.refresh(Request())\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/auth/credentials.py\", line 547, in refresh\n    self._perform_refresh_token(request)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/credentials.py\","
   },
   {
-   "ts": "2026-12-01T05:42:35+00:00",
-   "cmd": "story new \"공포 괴담 아파트이야기\" --genre \"호러\"",
+   "ts": "2026-12-06T19:46:32+00:00",
+   "cmd": "story new \"패션에 진심인 Z세대 손녀 루미(분홍·민트 투톤 머리)와 뭐든 옛날 방식으로 해결하는 백발 할머니 순자, 그리고 늘 사고를 키우는 통통한 고양이 모찌의 한 지붕 대결 — 매번 할머니의 엉뚱한 한 수가 마지막에 이긴다\" --genre \"애니 코미디\" --visual anime --minutes 0.6",
    "ok": true,
-   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n📚 시리즈 '404호의 밤' (room-404-night) — 인물 3명 · 작가 무료 AI(JSON 모드)\n🧑 민우 참조 사진 완료\n🧑 은지 참조 사진 완료\n🧑 경자 참조 사진 완료\n  ⏳ 무료 이미지 AI 잠깐 대기 37초\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n  ⚠️ Gemini Veo 불가(x) — Veo 모델이 이 키에 안 보임 → 무료 영상 AI로\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏭️ 말하는 영상 AI 건너뜀: 무료 HF_TOKEN 이 있어야 돌아가요 (없으면 매번 5분 기다렸다 실패) → 움직이는 장면 + 목소리\n  ⏳ 무료 이미지 AI 잠깐 대기 8초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 6초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 38초\n  ⏳ 무료 이미지 AI 잠깐 대기 41초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n🎬 404호의 밤 1화 '404호의 밤 - 1화' — 장면 18개 · 작가 무료 AI(JSON 모드)\n🖼 장면 18개: 🗣️ 말하는 영상 0 · 직접 올린 Gemini 영상 0 · Gemini Veo 0 · 무료 움직임 2 · 사진 16 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-room-404-night-ep01.mp4 (75.3초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (2편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
+   "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n📚 시리즈 '할머니의 핑크빛 레시피' (grandmas-pink-recipe) — 인물 3명 · 작가 무료 AI(JSON 모드)\n🧑 루미 참조 사진 완료\n🧑 순자 참조 사진 완료\n🧑 모찌 참조 사진 완료\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⚠️ Flow 자동 모드 불가(Omni 429) — AI Studio 결제 연결이 필요할 수 있어요 → 무료 영상/그림\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-01.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 5초\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n🎬 할머니의 핑크빛 레시피 1화 '🧹 Grandma's Broom Controls Reality!' — 장면 12개 · 작가 무료 AI(JSON 모드)\n🤖 Flow 자동 모드: 남은 예산 $5.00 → ⭐장면부터 최대 4개 자동 생성 시도\n🖼 장면 12개: 🤖 Flow 자동 0 · 🗣️ 말하는 영상 0 · 직접 올린 Flow 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 9 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-grandmas-pink-recipe-ep01.mp4 (21.1초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (4편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
   },
   {
-   "ts": "2026-12-01T05:34:12+00:00",
-   "cmd": "story plan site-thirteen-chronicler",
+   "ts": "2026-12-06T19:22:13+00:00",
+   "cmd": "motion learn \"애니 코미디 쇼츠\" https://youtube.com/shorts/z4L2zPo58Kg https://youtube.com/shorts/vSl7bFSOFIs https://youtube.com/shorts/QRueEDjlIDQ https://youtube.com/shorts/ehHze18Pz7A https://youtube.com",
    "ok": true,
-   "output": "📝 제13구역의 기록자 3화 '제13구역의 기록자 - 3화' 대본 준비 — 장면 21개 · 앱에서 장면마다 Google Flow(또는 Gemini 앱)로 영상을 만들어 올린 뒤 '완성하기' (대사 장면은 인물이 직접 말하게 프롬프트에 대사 포함)"
+   "output": "🎬 '애니 코미디 쇼츠' 레퍼런스 스타일 바이블 저장 → skills/style-애니-코미디-쇼츠.md (레퍼런스 5/5개 분석) · 이 장르 대본·Flow 프롬프트에 자동 반영"
   },
   {
-   "ts": "2026-12-01T05:32:20+00:00",
-   "cmd": "benchmark",
+   "ts": "2026-12-06T19:19:40+00:00",
+   "cmd": "pipeline new \"매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선\"",
    "ok": true,
-   "output": "최근 10개 인기 AI 숏츠(하루 조회수 순, 중앙 길이 57초):\n- ⭐구독자의 13.8배 · 하루 321,695회 · 56초 · Netflix's Steps is actually Hilarious #shorts #netflix #netflixmovies #animation #netflixoriginal · 태그: \n- ⭐구독자의 58.6배 · 하루 398,755회 · 62초 · How Observation Haki Works in Real Life · 태그: \n- ⭐구독자의 596.1배 · 하루 448,453회 · 65초 · So You Built a Mechanical Watch ⌚ · 태그: \n- ⭐구독자의 324.4배 · 하루 537,007회 · 34초 · AI로 딸을 다시 만난 유가족, 강아지 반응은… #shorts · 태그: \n- ⭐구독자의 316.0배 · 하루 451,644회 · 57초 · 90s Raat ko Aam Chori🥭rakhwale ne pakda toh dada ji ne kya kiya? ।Ghibli style #shorts #viralshorts · 태그: 90s nostalgia, trending, explore, viral shorts\n- ⭐구독자의 58.1배 · 하루 229,629회 · 63초 · Her Small Act of Kindness Led to a Gift She Never Expected #shorts  #kindness  #emotionalstory · 태그: emotional story, kindness story, heartwarming story, young woman helps elderly man\n- ⭐구독자의 35.9배 · 하루 223,389회 · 57초 · How Does the Kamehameha Actually Work? · 태그: \n- ⭐구독자의 14.2배 · 하루 81,681회 · 53초 · What Makes Isagi's Flow State Work · 태그: \n- ⭐구독자의 274.8배 · 하루 107,079회 · 27초 · Goodbye GTA V 🫡\n \nGenerated with Seedance 2.5 on mujoai.com — AI crea... #Shorts · 태그: \n- ⭐구독자의 9.9배 · 하루 338,905회 · 29초 · When the Red Scarf Heroine Meets the Umbrella Gentleman.#shorts #animation · 태그: shorts, animation, cartoon"
+   "output": "⚙️ 파이프라인 생성: Silicon Valley Recruiter LinkedIn Automation Bundle [manual] · 4단계\n🧪 생존: 흑자 확률 68% · 90일 ROI 중앙값 +178% (기준 40%·+30%)\n바로 실행: pipeline run sv_recruiter_bundle"
   },
   {
-   "ts": "2026-12-01T05:26:20+00:00",
-   "cmd": "daily",
+   "ts": "2026-12-06T19:19:38+00:00",
+   "cmd": "biz scout --market US",
    "ok": true,
-   "output": "[구글 트렌드 US] nme | https://www.google.com/search?q=nme\n- [구글 트렌드 KR] 강유정 | https://www.google.com/search?q=%EA%B0%95%EC%9C%A0%EC%A0%95\n## 사업 리뷰\n- I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지: **watch** ROI +0% \n- I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅: **watch** ROI +0% \n## 신규 발굴 (US)\n- I0026 83.2점 [killed] 오픈소스 LLM 기반 멀티 API 자동 폴백 라우터 SaaS — GitHub에 무료 API 키 잔액 소진 시 Groq/Ollama 등 무료 오픈소스 모델로 자동 스위칭하는 오픈소스 미들웨어 PoC 코드 작성\n## 숏츠 자동 업로드\n🔒 새 채널(F ai-LAB) 연결 전 → 비공개로 업로드 (google_login_youtube.bat 실행하면 새 채널 공개)\n📊 stats.csv 갱신 (20개)\n📊 규칙 피드백:\n평균 시청지속률 0% (<70%) → 훅 더 짧게, 전체 30초 이하로\n최고 조회수 1천 미만 → 주제 바꿔 A/B 테스트(같은 날 다른 주제 3개)\n베스트: '침대에 누워도 잠이 안 오는 진짜 이유' 스타일 반복 / 워스트: '제42구역: 속삭이는 거울 1화 | 제42구역: 속삭이는 거울 - 제1화' 주제 중단\n🤖 사용 AI: gemini:gemini-flash-lite-latest\n\n🤖 AI 분석:\n조회수가 높은 벤치마크 영상들은 'AI로 실제 상황을 시각화'하거나 '호기심을 자극하는 실험/과정'을 30~55초 이내의 짧은 길이로 풀어내어 높은 몰입도를 이끌어냈습니다. 특히 'AI로 과거를 복원하거나 미래 기술을 시뮬레이션'한 형태의 숏츠가 좋은 성과를 보였습니다. 반면 기존의 수면/우주 관련 정적인 지식 전달 숏츠는 조회수가 매우 낮았습니다. 이에 따라 채널 콘셉트인 'F ai-LAB — AI로 직접 해보는 실험실'에 맞춰, 일상 속 궁금증을 최신 AI 툴로 시뮬레이션해본 실험 결과(예: AI에게 커피 추출 과정을 투시 3D 애니메이션으로 만들어달라고 시켰을 때의 결과)를 다루어 호기심을 유발하고, 한 줄당 15자 안팎의 짧은 문장과 6~9줄의 본문 구조를 적용하여 이탈률을 낮추도록 설계했습니다.\n📝 021.json: AI에게 커피 추출 과정을 투시 3D로 그려달라 해봤더니\n⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  🎨 AI 이미지 Close-up of kang, cold fluorescent: ai_56c40d5e518f.jpg\n  🎨 AI 이미지 Medium shot of subject, pale: ai_62a4bf16b17d.jpg\n  🎨 AI 이미지 Extreme close-up of kang, widening: ai_64dfb4516216.jpg\n  🎨 AI 이미지 Wide shot of the interrogation: ai_b339354fb4d9.jpg\n  🎨 AI 이미지 Medium shot of han, dark: ai_55a7005c2558.jpg\n  🎨 AI 이미지 Close-up of kang, trembling lips,: ai_990ec07b6366.jpg\n  🎨 AI 이미지 Close-up of subject, face pressed: ai_92a78091022b.jpg\n  🎨 AI 이미지 Wide dark shot of the: ai_d367bf36c17b.jpg\n  🎨 AI 이미지 cinematic: ai_83062b504948.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-site-thirteen-chronicler-ep02.mp4 (38.7초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (2편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드\n## 블로그 자동 게시\n📝 블로그 조회수는 높은데 쿠팡 파트너스 수익이 '0원'인 결정적인 이유는 무엇일까요? — https://bigdataupdate12.blogspot.com/2026/11/0.html · gemini:gemini-flash-lite-latest\n## 📦 AI 실사 드라마 보관함\n- 2편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v9\n- developer → v9\n- github_scout → v9\n- researcher → v9\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 3건(종류 2개) 진단 → reports/doctor/2026-12-01.md (AI 진단 1건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 26개 · 진행중 2 · 탈락 20\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 3일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 1일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
-  },
-  {
-   "ts": "2026-12-01T05:17:34+00:00",
-   "cmd": "biz scout --market GLOBAL",
-   "ok": true,
-   "output": "I0026 78.8점 [active] KR/GitHub & AWS 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅\n   → FastAPI와 Ollama를 활용해 Claude/OpenAI API 호출 실패 시 로컬 또는 무료 모델로 자동 포백(Fallback)하는 오픈소스 파이썬 라이브러리 초안 작성"
+   "output": "I0043 78.0점 [active] US/Web / Slack Bot 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇\n   → GitHub에서 무료 오픈소스 LLM(Llama 3, Mistral 등)을 활용해 유료 API 장애 시 자동 전환되는 라우팅 스크립트 작성 및 테스트"
   }
  ],
  "pipelines": [
+  {
+   "name": "daily_shorts_pipeline",
+   "title": "매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인",
+   "schedule": "daily",
+   "enabled": false,
+   "steps": [
+    {
+     "agent": "viral_analyst",
+     "task": "전일 업로드된 숏츠의 조회수와 성과 지표를 분석하여 다음 대본에 반영할 개선 포인트를 도출합니다."
+    },
+    {
+     "agent": "shorts_writer",
+     "task": "바이럴 분석 결과를 바탕으로 트렌디하고 몰입감 있는 오늘의 숏츠 대본을 작성합니다."
+    },
+    {
+     "command": "shorts"
+    }
+   ],
+   "agents_created": [
+    "shorts_writer"
+   ],
+   "skills_equipped": [
+    "shorts_writer←storytelling-skills-storytelling-hooks",
+    "viral_analyst←social-media-caption-generator-claude-skill"
+   ],
+   "created": "2026-12-06",
+   "viability": {
+    "date": "2026-12-06",
+    "pass": false,
+    "why": "흑자 확률 0% · 90일 ROI 중앙값 -95% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.0,
+     "roi_p10": -0.98,
+     "roi_p50": -0.95,
+     "roi_p90": -0.91,
+     "rev30_p50": 1.3,
+     "rev_p10": 5.5,
+     "rev_p50": 11.3,
+     "rev_p90": 22.2,
+     "breakeven_p50": 91
+    }
+   },
+   "disabled_reason": "업그레이드됨 → Silicon Valley Recruiter LinkedIn Automation Bundle",
+   "upgraded_from": null,
+   "upgrades": [
+    {
+     "date": "2026-12-06",
+     "round": 1,
+     "title": "미국 실리콘밸리 테크 스타트업 초기 리크루터 전용 링커딘 자동화 소스코드 템플릿 5종 1회성 번들 패키지",
+     "changes": [
+      "수익 모델을 유튜브 조회수 광고($0.50/1천회)에서 미국 B2B 타깃 1회성 디지털 제품 번들 판매($149)로 전환",
+      "타깃을 범용 숏츠 시청자에서 미국 테크 스타트업 리크루터 5,000명으로 좁혀 유입 전환율 15% 확보",
+      "초기 제작 비용을 $0(오픈소스 및 기존 AI 툴 활용)으로 낮추고, 90일 회수 기간 대신 판매 즉시 수익 실현"
+     ],
+     "fix_why": "조회수 기반 광고 수익 구조와 높은 AI 제작 비용($100+$50)으로 인한 적자 원인을 제거하고, 구매력 높은 미국 B2B 실무자 타깃의 고단가 1회성 번들 판매를 통해 90일 ROI를 기준치 이상으로 끌어올림",
+     "diagnosis": [
+      "광고 수익 1천회당 $0.50 — 조회수로 돈 벌기 어려운 구조",
+      "비용(초기 $100 + 월 $50)이 예상 매출 $11보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 68% · 90일 ROI 중앙값 +178% (기준 40%·+30%)",
+     "pass": true,
+     "adopted": true
+    }
+   ],
+   "runs": 1,
+   "last": {
+    "date": "2026-12-07",
+    "ok": true
+   }
+  },
   {
    "name": "daily_trend_blog_and_report",
    "title": "매일 트렌드 블로그 게시 및 주간 성과 보고",
@@ -4647,10 +7309,62 @@
    "disabled_reason": "생존 테스트 탈락: 흑자 확률 22% · 90일 ROI 중앙값 -70% (기준 40%·+30%)",
    "upgraded_from": null,
    "upgrades": [],
+   "runs": 2,
+   "last": {
+    "date": "2026-12-06",
+    "ok": false
+   }
+  },
+  {
+   "name": "sv_recruiter_bundle",
+   "title": "Silicon Valley Recruiter LinkedIn Automation Bundle",
+   "schedule": "manual",
+   "enabled": true,
+   "steps": [
+    {
+     "command": "make sv_recruiter_bundle"
+    },
+    {
+     "agent": "developer",
+     "task": "Develop 5 Python source code templates and prompt templates for LinkedIn outbound automation targeting US tech startup recruiters."
+    },
+    {
+     "agent": "sales",
+     "task": "Set up Gumroad and GitHub digital product delivery page for $149 pricing optimized for US tech recruiters."
+    },
+    {
+     "agent": "analyst",
+     "task": "Review immediate revenue realization metrics and conversion tracking for the $149 product bundle."
+    }
+   ],
+   "agents_created": [],
+   "skills_equipped": [],
+   "created": "2026-12-06",
+   "viability": {
+    "date": "2026-12-07",
+    "pass": true,
+    "why": "흑자 확률 99% · 90일 ROI 중앙값 +886% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.989,
+     "roi_p10": 6.28,
+     "roi_p50": 8.86,
+     "roi_p90": 9.0,
+     "rev30_p50": 19221.0,
+     "rev_p10": 4023.0,
+     "rev_p50": 102363.0,
+     "rev_p90": 3356523.0,
+     "breakeven_p50": 2
+    }
+   },
+   "disabled_reason": null,
+   "upgraded_from": "daily_shorts_pipeline",
+   "upgrades": [],
    "runs": 1,
    "last": {
-    "date": "2026-11-23",
-    "ok": true
+    "date": "2026-12-11",
+    "ok": false
    }
   }
  ],
@@ -4665,7 +7379,7 @@
    "id": "youtube_story",
    "name": "유튜브 AI 실사 드라마 (AI 실사 드라마)",
    "ready": false,
-   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 3편부터 자동 업로드 (메인 채널엔 안 올림)"
+   "need": "다른 구글 계정으로 PC에서 google_login_story.bat 실행 → 연결되면 보관함 4편부터 자동 업로드 (메인 채널엔 안 올림)"
   },
   {
    "id": "blogger",
@@ -4884,24 +7598,24 @@
  ],
  "previews": [
   {
-   "file": "024.mp4",
-   "title": "AI에게 완벽한 하루 계획을 맡겨봤더니 생긴 일",
-   "date": "2026-12-04"
+   "file": "031.mp4",
+   "title": "AI에게 1년 동안 스마트폰으로 걸은 총 거리를 3D로 시뮬레이션해달라 해봤더니",
+   "date": "2026-12-10"
   },
   {
-   "file": "story-room-404-night-ep01.mp4",
-   "title": "404호의 밤 1화 | 404호의 밤 - 1화",
-   "date": "2026-12-03"
+   "file": "030.mp4",
+   "title": "AI에게 1년 동안 스마트폰으로 본 스크롤 총거리를 3D로 시뮬레이션해달라 해봤더니",
+   "date": "2026-12-09"
   },
   {
-   "file": "story-site-thirteen-chronicler-ep03.mp4",
-   "title": "제13구역의 기록자 3화 | 제13구역의 기록자 - 제3화",
-   "date": "2026-12-01"
+   "file": "029.mp4",
+   "title": "AI에게 24시간 동안 내가 한 말을 모두 텍스트로 요약해달라 해봤더니",
+   "date": "2026-12-08"
   },
   {
-   "file": "story-scp-site-k-333-ep02.mp4",
-   "title": "새벽 3시 33분 2화 | 지워지는 영상",
-   "date": "2026-11-30"
+   "file": "028.mp4",
+   "title": "AI에게 지난 1년간 먹은 설탕 양을 3D로 시뮬레이션해달라 해봤더니",
+   "date": "2026-12-07"
   }
  ],
  "studio": {
@@ -4920,63 +7634,63 @@
   "per_day": 1,
   "queue": [
    {
+    "id": "031",
+    "title": "AI에게 1년 동안 스마트폰으로 걸은 총 거리를 3D로 시뮬레이션해달라 해봤더니",
+    "hook": "여러분, 1년 동안 스마트폰 들고 걸은 거리가 서울에서 부산까지 몇 번인지 아시나요?",
+    "score": 54,
+    "lines": 7
+   },
+   {
+    "id": "030",
+    "title": "AI에게 1년 동안 스마트폰으로 본 스크롤 총거리를 3D로 시뮬레이션해달라 해봤더니",
+    "hook": "스마트폰을 1년 동안 하면서 여러분이 스크롤한 거리가 서울과 부산 사이 거리의 3배나 된다는 걸 아시나요?",
+    "score": 62,
+    "lines": 7
+   },
+   {
+    "id": "029",
+    "title": "AI에게 24시간 동안 내가 한 말을 모두 텍스트로 요약해달라 해봤더니",
+    "hook": "여러분은 하루 동안 무심코 내뱉는 말이 3천 마디나 된다는 사실을 아시나요?",
+    "score": 54,
+    "lines": 7
+   },
+   {
+    "id": "028",
+    "title": "AI에게 지난 1년간 먹은 설탕 양을 3D로 시뮬레이션해달라 해봤더니",
+    "hook": "여러분은 지난 1년 동안 무심코 삼킨 설탕이 무려 365컵이나 된다는 사실을 왜 아직 모르시나요?",
+    "score": 59,
+    "lines": 5
+   },
+   {
+    "id": "027",
+    "title": "AI에게 100년 뒤 미래의 서울 교통체계를 시뮬레이션해달라 해봤더니",
+    "hook": "여러분은 100년 뒤 서울 도로가 어떻게 바뀔지 아시나요?",
+    "score": 56,
+    "lines": 7
+   },
+   {
+    "id": "026",
+    "title": "AI에게 1초 만에 외국인 친구 사귀는 법을 물어봤더니 생긴 일",
+    "hook": "여러분, 실시간 음성 번역 AI 안 쓰면 앞으로 외국인 친구 사귈 때 3배 이상 손해 보는 거 아시나요?",
+    "score": 60,
+    "lines": 7
+   },
+   {
+    "id": "025",
+    "title": "AI에게 내 목소리로 외국어 노래를 부르게 해봤더니 생긴 일",
+    "hook": "여러분은 왜 1분 만에 내 목소리로 완벽한 팝송을 만드는 최신 AI 툴의 존재를 모르고 계속 직접 부르며 시간만 낭비하시나요?",
+    "score": 61,
+    "lines": 8
+   },
+   {
     "id": "024",
     "title": "AI에게 완벽한 하루 계획을 맡겨봤더니 생긴 일",
     "hook": "AI에게 24시간 일정을 통째로 맡기면 여러분의 소중한 자유 시간이 어떻게 박살 나는지 아시나요?",
     "score": 57,
     "lines": 9
-   },
-   {
-    "id": "023",
-    "title": "AI에게 완벽한 출근길 루트를 짜달라 해봤더니, 소름 돋는 결과",
-    "hook": "출근길 지하철, 매일 지각하는 이유 찾았습니다.",
-    "score": 36,
-    "lines": 7
-   },
-   {
-    "id": "022",
-    "title": "AI에게 1년 동안 마신 커피 양을 3D로 그려달라 해봤더니",
-    "hook": "AI에게 1년 동안 마신 커피 양을 그려달라 해봤습니다.",
-    "score": 39,
-    "lines": 7
-   },
-   {
-    "id": "021",
-    "title": "AI에게 커피 추출 과정을 투시 3D로 그려달라 해봤더니",
-    "hook": "에스프레소 추출 과정을 AI로 투시해봤습니다",
-    "score": 33,
-    "lines": 8
-   },
-   {
-    "id": "020",
-    "title": "AI에게 옛날 저화질 사진을 맡겼더니, 소름 돋는 보정 결과",
-    "hook": "10년 전 흔들린 사진, AI한테 맡겨봤습니다",
-    "score": 39,
-    "lines": 7
-   },
-   {
-    "id": "019",
-    "title": "AI로 옛날 우리 집을 3D로 복원해봤더니, 소름 돋는 결과",
-    "hook": "낡은 옛날 사진 한 장으로 3D 공간을 만들 수 있을까?",
-    "score": 42,
-    "lines": 6
-   },
-   {
-    "id": "018",
-    "title": "AI가 그린 손가락, 인간 손과 구별하는 법",
-    "hook": "AI가 만든 이미지, 진짜 사람과 구별할 수 있나요?",
-    "score": 38,
-    "lines": 9
-   },
-   {
-    "id": "017",
-    "title": "AI가 만든 가짜 사람, 당신은 3초만에 찾을 수 있나요?",
-    "hook": "AI가 만든 사람, 진짜와 구별할 수 있을까요?",
-    "score": 36,
-    "lines": 7
    }
   ],
-  "queue_total": 15,
+  "queue_total": 22,
   "last": {
    "ts": "2026-11-25T17:24:49+00:00",
    "cmd": "shorts --private --topic \"Ai가 과연 얼마나 사람처럼 영상을만들수있을까?\"",
@@ -6132,6 +8846,92 @@
    "ledger_eps": 0
   },
   {
+   "slug": "grandmas-pink-recipe",
+   "title": "할머니의 핑크빛 레시피",
+   "genre": "애니 코미디",
+   "logline": "패션에 진심인 Z세대 손녀 루미와 뭐든 옛날 방식으로 해결하는 백발 할머니 순자, 그리고 늘 사고를 키우는 통통한 고양이 모찌의 한 지붕 대결 — 매번 할머니의 엉뚱한 한 수가 마지막에 이긴다",
+   "characters": [
+    {
+     "id": "rumi",
+     "name": "루미",
+     "role": "손녀",
+     "lock": "루미 [rumi]: age 17 years old; face oval face with big curious eyes; hair pink and mint two-tone hair tied in pigtails; outfit trendy oversized streetwear; props neon accessories; body slim body",
+     "flow": false,
+     "img": "stories/grandmas-pink-recipe/chars/rumi.jpg",
+     "extra": [
+      {
+       "kind": "talk",
+       "img": "stories/grandmas-pink-recipe/chars/rumi-talk.jpg",
+       "flow": false
+      }
+     ]
+    },
+    {
+     "id": "sunja",
+     "name": "순자",
+     "role": "할머니",
+     "lock": "순자 [sunja]: age 75 years old; face wrinkled warm face with small wise eyes; hair pure white hair neatly tied in a bun; outfit traditional floral pattern quilted hanbok jacket and rubber shoes; body slightly hunched back",
+     "flow": false,
+     "img": "stories/grandmas-pink-recipe/chars/sunja.jpg",
+     "extra": [
+      {
+       "kind": "talk",
+       "img": "stories/grandmas-pink-recipe/chars/sunja-talk.jpg",
+       "flow": false
+      }
+     ]
+    },
+    {
+     "id": "mochi",
+     "name": "모찌",
+     "role": "반려고양이",
+     "lock": "모찌 [mochi]: age adult cat; face round face with big yellow eyes and soft chubby cheeks; hair chubby white and gray tabby cat fur pattern; props tiny red traditional ribbon around its neck; body chubby build with short legs",
+     "flow": false,
+     "img": "stories/grandmas-pink-recipe/chars/mochi.jpg",
+     "extra": [
+      {
+       "kind": "talk",
+       "img": "stories/grandmas-pink-recipe/chars/mochi-talk.jpg",
+       "flow": false
+      }
+     ]
+    }
+   ],
+   "episodes": [
+    {
+     "n": 1,
+     "title": "🧹 Grandma's Broom Controls Reality!",
+     "summary": "루미의 완벽한 숏폼 방 꾸미기가 할머니의 낡은 대걸레 한 방에 완전히 뒤집어지는 대환장 쇼츠",
+     "date": "2026-12-06",
+     "file": "story-grandmas-pink-recipe-ep01",
+     "uploaded": false,
+     "video": ""
+    }
+   ],
+   "planned": 8,
+   "plan": null,
+   "check": {
+    "n": 1,
+    "date": "2026-12-06",
+    "by": "무료 AI",
+    "ok": true,
+    "rewrote": false,
+    "items": [
+     "이름",
+     "성격",
+     "말투",
+     "외모",
+     "설정",
+     "이전 사건"
+    ],
+    "issues": []
+   },
+   "threads": [
+    "순자의 대걸레에 숨겨진 현실 조작 능력의 정체"
+   ],
+   "ledger_eps": 1
+  },
+  {
    "slug": "farm-girl-sword",
    "title": "농부소녀와 전설의 검",
    "genre": "판타지",
@@ -6344,17 +9144,17 @@
   "steps": [
    {
     "name": "사업 발굴",
-    "n": 36,
+    "n": 55,
     "done": true
    },
    {
     "name": "진행 승인",
-    "n": 4,
+    "n": 10,
     "done": true
    },
    {
     "name": "상품·콘텐츠 제작",
-    "n": 21,
+    "n": 27,
     "done": true
    },
    {

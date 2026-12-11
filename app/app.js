@@ -377,6 +377,13 @@ function viewMake() {
     <input id="vTopic" maxlength="120" placeholder="예: AI한테 내 하루 일정 짜달라 했더니"></div>
     <div class="btns"><button class="btn ghost" id="vTest">🔒 테스트</button><button class="btn" id="vMake">🚀 만들기</button></div>
     <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘영상확인’에 떠요</div></div>
+  <div class="card"><div class="t">🎞 시네마틱 다큐 (얼굴 없는 채널)</div>
+    <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘영상확인’에 떠요(업로드는 안 함)</div>
+    <input id="fmTopic" maxlength="120" style="margin-top:8px;width:100%" placeholder="예: 커피 한 잔이 만들어지기까지">
+    <div class="chips" id="fmAsp" style="margin-top:8px"><button class="pill accent" data-lk="16:9">🖥 가로 16:9</button><button class="pill" data-lk="9:16">📱 세로 9:16</button></div>
+    <div class="chips" id="fmLook" style="margin-top:6px"><button class="pill accent" data-lk="studio">스튜디오</button><button class="pill" data-lk="night">밤</button><button class="pill" data-lk="blueprint">설계도</button><button class="pill" data-lk="paper">종이</button><button class="pill" data-lk="charcoal">차콜</button></div>
+    <div class="btns" style="margin-top:8px"><button class="btn ghost" id="fmPc">🖥 PC 영상공장</button><button class="btn" id="fmBtn">🎞 클라우드 제작</button></div>
+    <div class="m" style="margin-top:6px">PC 영상공장 = 대본은 여기서, 렌더·목소리(Supertonic)는 PC에서 → '방금 만든 영상'</div></div>
   <div class="card"><div class="t">🖥 PC 렌더 쇼츠 (호러 3D · AI 뉴스)</div>
     <div class="m">대본은 여기서 만들고, 렌더는 PC(영상 공장)에서 — PC에서 run_local_jobs.bat 실행하면 '방금 만든 영상'으로 와요</div>
     <div class="chips" id="lcKind"><button class="pill accent" data-lk="horror">👻 호러 3D</button><button class="pill" data-lk="ainews">📰 AI 뉴스</button></div>
@@ -896,6 +903,10 @@ document.addEventListener("click", async (e) => {
     if (!iid || !(amt > 0)) return toast("사업과 금액을 확인해 주세요");
     dispatch(`biz log ${iid} --${type} ${amt} --currency ${cur}${note ? " --note " + q(note) : ""}`, "", "매출 기록");
   }
+  if (id === "fmBtn" || id === "fmPc") { const t = $("#fmTopic").value.trim(); if (!t) return toast("주제를 적어 주세요");
+    const a = $("#fmAsp .accent")?.dataset.lk || "16:9", lk = $("#fmLook .accent")?.dataset.lk || "studio";
+    dispatch(id === "fmPc" ? `local plan film ${q(t)} --aspect ${a} --look ${lk}` : `film ${q(t)} --aspect ${a} --look ${lk}`, "",
+      id === "fmPc" ? "다큐 대본 → PC 영상공장" : "시네마틱 다큐 제작"); }
   if (id === "lcBtn") { const br = $("#lcBrief").value.trim(); const k = $("#lcKind .accent")?.dataset.lk || "horror";
     dispatch(`local plan ${k} ${q(br || (k === "ainews" ? "이번 주 AI 소식" : "아파트 복도 공포"))}`, "", "PC 렌더 쇼츠 대본"); }
   if (id === "hubBtn") { const v = $("#hubQ").value.trim(); if (!v) return toast("찾을 내용을 적어 주세요"); dispatch(`search all ${q(v)}`, "", "통합 검색"); }

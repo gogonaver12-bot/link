@@ -1,0 +1,80 @@
+{
+  "title": "할머니의 핑크빛 레시피",
+  "title_en": "grandmas_pink_recipe",
+  "genre": "애니 코미디",
+  "logline": "패션에 진심인 Z세대 손녀 루미와 뭐든 옛날 방식으로 해결하는 백발 할머니 순자, 그리고 늘 사고를 키우는 통통한 고양이 모찌의 한 지붕 대결 — 매번 할머니의 엉뚱한 한 수가 마지막에 이긴다",
+  "tone": "위트 있고 따뜻한 슬랩스틱 코미디",
+  "setting": "modern seoul rooftop house, messy vintage interior mixed with high-tech fashion items, vibrant and comical atmosphere",
+  "characters": [
+    {
+      "id": "rumi",
+      "name": "루미",
+      "role": "손녀",
+      "voice": "girl",
+      "look": "17 years old, oval face, pink and mint two-tone hair tied in pigtails, big curious eyes, slim body, wearing trendy oversized streetwear and neon accessories",
+      "fixed": {
+        "age": "17 years old",
+        "face": "oval face with big curious eyes",
+        "hair": "pink and mint two-tone hair tied in pigtails",
+        "outfit": "trendy oversized streetwear",
+        "props": "neon accessories",
+        "body": "slim body"
+      }
+    },
+    {
+      "id": "sunja",
+      "name": "순자",
+      "role": "할머니",
+      "voice": "old_female",
+      "look": "75 years old, wrinkled warm face, pure white hair neatly tied in a bun, small eyes with wise twinkle, slightly hunched back, wearing traditional floral pattern quilted hanbok jacket and rubber shoes",
+      "fixed": {
+        "age": "75 years old",
+        "face": "wrinkled warm face with small wise eyes",
+        "hair": "pure white hair neatly tied in a bun",
+        "outfit": "traditional floral pattern quilted hanbok jacket and rubber shoes",
+        "props": "none",
+        "body": "slightly hunched back"
+      }
+    },
+    {
+      "id": "mochi",
+      "name": "모찌",
+      "role": "반려고양이",
+      "voice": "male",
+      "look": "chubby white and gray tabby cat, round face, big yellow eyes, short legs, always wearing a tiny red traditional ribbon around its neck",
+      "fixed": {
+        "age": "adult cat",
+        "face": "round face with big yellow eyes and soft chubby cheeks",
+        "hair": "chubby white and gray tabby cat fur pattern",
+        "outfit": "none",
+        "props": "tiny red traditional ribbon around its neck",
+        "body": "chubby build with short legs"
+      }
+    }
+  ],
+  "mystery": "할머니 순자가 매번 엉뚱한 옛날 방식으로 해결하는 문제들 뒤에는 사실 수십 년간 숨겨온 초능력 수준의 생활의 달인 경력과 미스터리한 과거가 숨겨져 있다.",
+  "episodes": [
+    "1화: 루미가 최신 숏폼 알고리즘을 분석해 완벽한 방 꾸미기를 시도하지만, 할머니가 던진 낡은 대걸레 하나로 방 전체가 뒤집어지는 이상 현상 발생. 정체는 숨김.",
+    "2화: 단서 1 - 할머니의 방 장롱 속에서 1970년대 요리 대회 금메달 발견. 하지만 할머니는 요리 외에 다른 무언가를 숨기고 있는 듯함.",
+    "3화: 모찌가 고양이 전용 VR 헤드셋을 쓰고 집안을 난장판으로 만들자, 할머니가 콧등에 쓴 낡은 돋보기안경 하나로 모찌를 완벽히 제압함. 새로운 궁금증 유발.",
+    "4화: 단서 2 - 할머니가 낡은 빗자루로 허공을 쓸 때마다 날씨가 바뀌는 현상을 루미가 스마트폰 카메라에 포착함.",
+    "5화: 루미의 패션쇼 방송 도중 인터넷이 끊기는 위기 발생. 할머니가 김장 독에 장난감을 던져넣자 와이파이가 초고속으로 터지는 기적 발생.",
+    "6화: 단서 3 - 할머니의 옛 친구가 찾아와 '아직도 그 능력을 숨기고 사는 거냐'며 의미심장한 질문을 던짐.",
+    "7화: 루미와 할머니가 고양이 모찌를 찾기 위해 온 동네를 뒤지며 역대급 추격전을 벌임.",
+    "8화: 할머니 순자의 숨겨진 과거와 놀라운 정체가 밝혀지며, 엉뚱한 해결 방식의 진짜 비밀이 대공개됨."
+  ],
+  "slug": "grandmas-pink-recipe",
+  "visual": "anime",
+  "created": "2026-12-06",
+  "made": [
+    {
+      "n": 1,
+      "title": "🧹 Grandma's Broom Controls Reality!",
+      "summary": "루미의 완벽한 숏폼 방 꾸미기가 할머니의 낡은 대걸레 한 방에 완전히 뒤집어지는 대환장 쇼츠",
+      "date": "2026-12-06",
+      "file": "story-grandmas-pink-recipe-ep01",
+      "uploaded": false
+    }
+  ],
+  "writer": "무료 AI(JSON 모드)"
+}

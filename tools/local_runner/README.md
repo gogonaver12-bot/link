@@ -7,3 +7,8 @@
 - 처음 실행 때 경로(작업 폴더·assets·Supertonic 3 모델·TTS 파이썬)를 물어보고 `local_config.json`에 저장(저장소에 안 올라감)
 - 결과는 720p·4.5Mbps로 줄여 폰 전송 한도(30MB) 안으로. `local_config.json`에서 `"glitch": true`면 장면 전환 RGB 글리치
 - 자동 예약(30분마다): `schtasks /create /tn link-local-shorts /sc minute /mo 30 /tr "\"%CD%\run_local_jobs.bat\" auto"`
+
+## 시네마틱 다큐(film)
+- 앱 🎞 시네마틱 다큐 → 🖥 PC 영상공장, 또는 `python -m mother local plan film "주제"`
+- PC 준비: `pip install -r .claude/skills/cinematic-film/requirements.txt` + ffmpeg
+- 목소리: `local_config.json`에 `"film_tts_cmd"` 넣기(예: Supertonic 파이썬 명령, `{txt}` 텍스트 파일을 읽어 `{out}` wav로 저장). 비우면 edge-tts.

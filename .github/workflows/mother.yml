@@ -26,7 +26,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - name: install ffmpeg (숏츠 영상 제작용)
-        if: github.event_name == 'schedule' || contains(github.event.inputs.command, 'daily') || contains(github.event.inputs.command, 'shorts') || contains(github.event.inputs.command, 'pipeline') || contains(github.event.inputs.command, 'story')
+        if: github.event_name == 'schedule' || contains(github.event.inputs.command, 'daily') || contains(github.event.inputs.command, 'shorts') || contains(github.event.inputs.command, 'pipeline') || contains(github.event.inputs.command, 'story') || startsWith(github.event.inputs.command, 'film')
         run: |
           command -v ffmpeg >/dev/null && exit 0
           for i in 1 2 3; do   # 저장소 목록이 낡아 404 나면 새로 받고 재시도
@@ -34,6 +34,11 @@ jobs:
             sleep 10
           done
           echo "⚠️ ffmpeg 설치 실패 — 숏츠만 건너뛰고 나머지는 계속"
+      - name: install film deps (시네마틱 다큐 영상용)
+        if: startsWith(github.event.inputs.command, 'film')
+        run: |
+          sudo apt-get install -y -qq libegl1 libgl1 espeak-ng >/dev/null || echo "⚠️ 그래픽 라이브러리 설치 실패"
+          pip install -q -r .claude/skills/cinematic-film/requirements.txt
       - name: run
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY || secrets.CLAUDE_API }}   # 다른 이름으로 저장해도 인식

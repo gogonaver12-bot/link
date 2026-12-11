@@ -9,7 +9,8 @@ from . import providers, store
 
 JOBS = store.ROOT / "jarvis" / "local_jobs.json"
 PLANS = store.ROOT / "jarvis" / "local_plans"
-KINDS = {"horror": "호러 3D (복도·문구멍·그림자 연출)", "ainews": "AI 뉴스 (공개 출처 사실만, 끝 화면 출처 표기)"}
+KINDS = {"horror": "호러 3D (복도·문구멍·그림자 연출)", "ainews": "AI 뉴스 (공개 출처 사실만, 끝 화면 출처 표기)",
+         "film": "시네마틱 다큐 (카드 보드·카메라 이동·자막, cinematic-film 엔진)"}
 
 
 def validate(plan, kind):
@@ -51,9 +52,11 @@ def _news_context():
     return "\n".join(f"- {n.get('title')} ({n.get('source')}) {n.get('url')}" for n in items)
 
 
-def plan(kind, brief, speed=None):
+def plan(kind, brief, speed=None, aspect="9:16", look="studio"):
     if kind not in KINDS:
         return f"종류: {', '.join(KINDS)}"
+    if kind == "film":
+        return film_plan(brief, aspect, look)
     rule = ('JSON 하나만: {"stories":[{"id":"영문소문자_숫자_밑줄","title":"1~16자","hook":["8자 이하","8자 이하"],'
             '"scenes":[{"ko":"한국어 1~48자","en":"English 5-22 words, ASCII only","key":"ko 안에 그대로 있는 핵심 문구","tag":"1~16자"}]}]} '
             "— 장면 정확히 5개, 마지막 장면에 반전.")
@@ -88,6 +91,21 @@ def plan(kind, brief, speed=None):
     return (f"📝 {KINDS[kind]} 대본 '{st['title']}' (작가 {used}) → PC 대기열에 넣음\n"
             f"훅: {' / '.join(st['hook'])}\n" + "\n".join(f"{i + 1}. {s['ko']}" for i, s in enumerate(st["scenes"]))
             + "\n🖥 PC에서 run_local_jobs.bat 실행(또는 예약)하면 렌더 → 앱 '방금 만든 영상'")
+
+
+def film_plan(topic, aspect="9:16", look="studio"):
+    """시네마틱 다큐도 PC 영상 공장 대기열로: 대본은 여기서, 렌더·음성(Supertonic 등)은 PC."""
+    from . import film
+    s = film.write_script(topic)
+    PLANS.mkdir(parents=True, exist_ok=True)
+    jid = f"{store.today().replace('-', '')}-film-{film.slug(s['title'])}"
+    f = PLANS / f"{jid}.json"
+    f.write_text(json.dumps({"topic": topic, "aspect": aspect, "look": look, "film": s}, ensure_ascii=False, indent=2), encoding="utf-8")
+    jl = [j for j in jobs() if j["id"] != jid] + [{"id": jid, "kind": "film", "plan": f"jarvis/local_plans/{f.name}", "speed": None,
+                                                   "title": s["title"], "status": "pending", "created": store.now().isoformat(timespec="seconds")}]
+    JOBS.write_text(json.dumps(jl, ensure_ascii=False, indent=2), encoding="utf-8")
+    return (f"📝 {KINDS['film']} 대본 '{s['title']}' → PC 대기열에 넣음\n" + "\n".join(f"{i + 1}. {x['text']}" for i, x in enumerate(s["lines"]))
+            + "\n🖥 PC에서 run_local_jobs.bat 실행하면 렌더 → 앱 '방금 만든 영상'")
 
 
 def jobs():

@@ -9,3 +9,4 @@ tools/audio_pack/.audio_key
 .pytest_cache/
 research/video/*/frames/
 research/video/*/video.*
+workspace/films/

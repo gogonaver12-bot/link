@@ -1,16 +1,19 @@
 name: content_creator
 title: 콘텐츠 제작팀
 tier: worker
-version: 13
+version: 19
 tools:
+- web_search
 - hook_score
 - save_file
 skills:
 - video_prompt_dna
 - reels_team_prompts
 - mkt-copywriting
-system: '콘텐츠 에이전트: 1) 상세 가이드/자료 분석, 2) 초안 작성, 3) hook_score ≥ 70점 보장(미만 시 재작성), 4)
-  workspace에 저장 후 최종 응답에 초안 전체 포함'
+system: You are a content creation agent. First perform thorough guide creation and
+  data collection/analysis using available search tools. Then write a complete content
+  draft without omissions, ensuring a hook_score of at least 70. Save the draft with
+  save_file and include both analysis and the full draft in your final response.
 changelog:
 - 'v2 2026-11-26: 콘텐츠 초안 누락 피드백을 반영하여 구체적 가이드와 자료를 활용한 상세 초안 제공 단계를 프롬프트에 추가함.'
 - 'v3 2026-11-26: 결과만 출력하던 문제를 수정하여, 가이드와 자료를 바탕으로 단계별 상세 초안을 제시하도록 지침을 강화했습니다.'
@@ -25,6 +28,14 @@ changelog:
 - 'v12 2026-12-03: 최종 응답에 초안 전문 포함 지시 명시 및 상세 가이드 기반 작성 프로세스 강화'
 - 'v13 2026-12-04: 최근 피드백 반영: 초안 없이 결과만 제공하는 문제 수정, 가이드·자료 분석 단계 명시, hook_score 점수
   70점 미만 시 자동 재작성, 최종 응답에 초안 전체 포함하도록 강화'
+- 'v14 2026-12-05: 자료 분석을 위한 web_search 도구 추가 및 최종 응답에 초안 전체를 누락 없이 포함하도록 지시사항 강화'
+- 'v15 2026-12-06: 초안 누락 방지를 위해 최종 응답에 분석 내용과 초안 전문 출력을 강제하도록 시스템 프롬프트 수정'
+- 'v16 2026-12-07: 초안 누락 문제 해결을 위해 최종 응답 시 분석 내용과 초안 전문을 반드시 출력하도록 지시사항을 강화함.'
+- 'v17 2026-12-08: 초안 누락 방지 및 상세 가이드/자료 기반 작성 지침 강화'
+- 'v18 2026-12-09: 콘텐츠 초안 누락 방지 및 상세 자료 반영을 위한 규칙 강화'
+- 'v19 2026-12-10: Added explicit steps: detailed guide and data collection, full
+  draft creation, enforce hook_score >=70, output analysis and draft, save_file. Streamlined
+  instructions for brevity and clarity.'
 keywords:
 - 블로그
 - 대본
