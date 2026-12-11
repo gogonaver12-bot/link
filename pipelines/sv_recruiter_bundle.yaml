@@ -21,7 +21,9 @@ steps:
     $149 product bundle.
 agents_created: []
 skills_equipped: []
-runs: []
+runs:
+- date: '2026-12-11'
+  ok: false
 viability:
   date: '2026-12-07'
   pass: true
