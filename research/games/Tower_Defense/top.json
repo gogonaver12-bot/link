@@ -1,0 +1,510 @@
+[
+ {
+  "appid": 3590,
+  "name": "Plants vs. Zombies GOTY Edition",
+  "reviews": 43901,
+  "positive_rate": 98.0,
+  "score": 97.9,
+  "sales_rank": 68,
+  "short": "Bejeweled와 Peggle의 제작사인 PopCap의 신개념 액션-전략 게임! 좀비들이 당신의 집을 침략하려는 마당에, 그에 대한 유일한 방어책은 여러분의 식물 군단입니다! Peashooter와 Cherry Bomb 같은 좀비 패는 식물들로 무장하세요. 재빠르게 판단하고 식물을 심어 몰려오는 좀비를 막아내세요. 오싹한 안개, 지는 태양, 수영장 등의 방해 요소들과 게임에 전념할 수 있게 만드는 5개의 모드가 새로운 도전 요소로 추가됐습니다. 고로 재미는 절대 죽지 않을 것입니다!",
+  "genres": [
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "Steam 도전 과제",
+   "Remote Play 휴대전화",
+   "Remote Play 태블릿",
+   "가족 공유"
+  ],
+  "price": "$4.99",
+  "release": "2009년 5월 5일",
+  "developer": "PopCap Games, Inc.",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/3590/1872/82d45bb1a27d4352d0d0dc2c360c790e6d396b1e/1750483994/hls_264_master.m3u8?t=1584811605",
+   "https://video.akamai.steamstatic.com/store_trailers/3590/1810/143fdcc7f20f5848582c999f053ec62288fc3f28/1750483993/hls_264_master.m3u8?t=1584811611"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3590/0000008150.1920x1080.jpg?t=1777394124",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3590/0000008151.1920x1080.jpg?t=1777394124",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3590/0000008152.1920x1080.jpg?t=1777394124",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3590/0000008153.1920x1080.jpg?t=1777394124"
+  ],
+  "store": "https://store.steampowered.com/app/3590"
+ },
+ {
+  "appid": 960090,
+  "name": "Bloons TD 6",
+  "reviews": 235165,
+  "positive_rate": 97.0,
+  "score": 96.9,
+  "sales_rank": 21,
+  "short": "공전의 히트를 기록한 타워 디펜스 게임",
+  "genres": [
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "멀티플레이어",
+   "협동",
+   "온라인 협동",
+   "Steam 도전 과제",
+   "앱 내 구매",
+   "Remote Play 휴대전화",
+   "Remote Play 태블릿",
+   "가족 공유"
+  ],
+  "price": "$13.99",
+  "release": "2018년 12월 17일",
+  "developer": "Ninja Kiwi",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/960090/1670312461/10857a52f756c7a1f3d6be85f088beeb7873e3ec/1782122781/hls_264_master.m3u8?t=1782123771"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_a20e85177d96408281e0672927f8e9137c1f423a.1920x1080.jpg?t=1782123772",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_c8525f327db944b0c0b9cedeeeca15c5c55797a2.1920x1080.jpg?t=1782123772",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_4134980ce3fd32fa19b0cb9bc0ecd25674a92a90.1920x1080.jpg?t=1782123772",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/ss_4267806278ff810e3dd04a63b732b1b89019d57d.1920x1080.jpg?t=1782123772"
+  ],
+  "store": "https://store.steampowered.com/app/960090"
+ },
+ {
+  "appid": 2239150,
+  "name": "Thronefall",
+  "reviews": 11290,
+  "positive_rate": 95.0,
+  "score": 94.6,
+  "sales_rank": 28,
+  "short": "작은 왕국을 건설하고 방어하는 미니멀리스트 게임입니다.",
+  "genres": [
+   "액션",
+   "인디",
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "Steam 도전 과제",
+   "컨트롤러 완벽 지원",
+   "텍스트 크기 조정",
+   "색상 대체",
+   "음량 개별 조절",
+   "퀵타임 이벤트 없이 플레이 가능",
+   "DUALSHOCK 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "Steam Input API 지원",
+   "Steam Cloud",
+   "Steam 순위표",
+   "가족 공유"
+  ],
+  "price": "$12.99",
+  "release": "2024년 10월 11일",
+  "developer": "GrizzlyGames, Mythwright",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/2239150/1033196198/855cfe303145e167907aad81e2cc6eb05783c216/1794397132/hls_264_master.m3u8?t=1794405613",
+   "https://video.akamai.steamstatic.com/store_trailers/2239150/754662061/9367c32ab7e1e0abb6a6d199bf09340e37a283e0/1770043147/hls_264_master.m3u8?t=1794405616"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/ss_7755da74d905e510998b08d36eb9758869e2f768.1920x1080.jpg?t=1794930251",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/ss_77d787378686ca07d9d87a8879a804175738c339.1920x1080.jpg?t=1794930251",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/ss_1d836fc8d03b3333da83b455b0a7d2f7969f72a2.1920x1080.jpg?t=1794930251",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239150/ss_b11d1fc23cbf78bf154c7c3d8bed1be1859c2183.1920x1080.jpg?t=1794930251"
+  ],
+  "store": "https://store.steampowered.com/app/2239150"
+ },
+ {
+  "appid": 5185890,
+  "name": "Zombies Aren't Real",
+  "reviews": 3616,
+  "positive_rate": 95.0,
+  "score": 94.2,
+  "sales_rank": 5,
+  "short": "Zombies Aren't Real is a horde-defense, strategy game where you deploy military forces in an attempt to quell a quick-spreading zombie infection and save as many civilians as you can!",
+  "genres": [
+   "전략",
+   "앞서 해보기"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "멀티플레이어",
+   "협동",
+   "온라인 협동",
+   "Steam 도전 과제",
+   "Steam 창작마당",
+   "텍스트 크기 조정",
+   "카메라 움직임 조정",
+   "색상 대체",
+   "음량 개별 조절",
+   "난이도 조정",
+   "#category_playable_at_your_own_pace",
+   "퀵타임 이벤트 없이 플레이 가능",
+   "Steam Cloud",
+   "Steam 순위표",
+   "레벨 에디터 포함",
+   "가족 공유"
+  ],
+  "price": "$9.99",
+  "release": "2026년 11월 13일",
+  "developer": "Jogamedev",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/5185890/288129008/6929fe98ef7614dce5969f066ccf8f24a25fd45d/1793582395/hls_264_master.m3u8?t=1793587487",
+   "https://video.akamai.steamstatic.com/store_trailers/5185890/403060773/0906fb21f17fa63bc407d3b6936e4df31ce9286a/1790730859/hls_264_master.m3u8?t=1790735025"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5185890/35437ea95021b631804a33c54bb04ed9d0d01cfb/ss_35437ea95021b631804a33c54bb04ed9d0d01cfb.1920x1080.jpg?t=1797001446",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5185890/023e5c94d5d8279562b60d27f9b5dc198cbf75d1/ss_023e5c94d5d8279562b60d27f9b5dc198cbf75d1.1920x1080.jpg?t=1797001446",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5185890/41eb4733fd848b81fdbcccc760d11e754613be86/ss_41eb4733fd848b81fdbcccc760d11e754613be86.1920x1080.jpg?t=1797001446",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5185890/10678a780b89a3dd92d45580f51e1fe43582f5d4/ss_10678a780b89a3dd92d45580f51e1fe43582f5d4.1920x1080.jpg?t=1797001446"
+  ],
+  "store": "https://store.steampowered.com/app/5185890"
+ },
+ {
+  "appid": 1127400,
+  "name": "Mindustry",
+  "reviews": 9983,
+  "positive_rate": 94.0,
+  "score": 93.5,
+  "sales_rank": 39,
+  "short": "RTS와 타워 디펜스 요소를 갖춘 개방형 공장 관리 게임입니다.",
+  "genres": [
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "멀티플레이어",
+   "PvP",
+   "온라인 PvP",
+   "협동",
+   "온라인 협동",
+   "크로스 플랫폼 멀티플레이어",
+   "Steam 도전 과제",
+   "Steam 창작마당",
+   "Steam Cloud",
+   "통계",
+   "레벨 에디터 포함",
+   "가족 공유"
+  ],
+  "price": "$9.99",
+  "release": "2019년 9월 26일",
+  "developer": "AnukenDev",
+  "trailers": [],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_19dbb62a615fc63788cf499ab948947fe365a9d2.1920x1080.jpg?t=1784823019",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_e072ee95cfadac2674575814218137caaad2ee69.1920x1080.jpg?t=1784823019",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_d332d08a91caa2a8fe9504c3e11f15ec220d521c.1920x1080.jpg?t=1784823019",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_6dec4c801cd7ddca04a04ad97a0e85e4c315f9a2.1920x1080.jpg?t=1784823019"
+  ],
+  "store": "https://store.steampowered.com/app/1127400"
+ },
+ {
+  "appid": 1637320,
+  "name": "Dome Keeper",
+  "reviews": 12070,
+  "positive_rate": 93.0,
+  "score": 92.5,
+  "sales_rank": 58,
+  "short": "이 독특한 로그라이크 액션 채광 게임에서 외계 괴물들의 공세를 막아내세요. 자원을 채굴하고, 유용한 장치를 모으고, 장비를 업그레이드해서 생존 확률을 높이세요. 하지만 돔이 파괴되기 전에 서둘러 돌아와야 합니다!",
+  "genres": [
+   "액션",
+   "어드벤처",
+   "인디",
+   "시뮬레이션"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "멀티플레이어",
+   "PvP",
+   "온라인 PvP",
+   "LAN PvP",
+   "스크린 공유 및 분할 PvP",
+   "협동",
+   "온라인 협동",
+   "LAN 협동",
+   "스크린 공유 및 분할 협동",
+   "공유 및 분할 화면",
+   "크로스 플랫폼 멀티플레이어",
+   "Steam 도전 과제",
+   "컨트롤러 완벽 지원",
+   "Steam 트레이딩 카드",
+   "Steam 창작마당",
+   "DUALSHOCK 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "Steam Cloud",
+   "Steam 순위표",
+   "Remote Play Together",
+   "가족 공유"
+  ],
+  "price": "$17.99",
+  "release": "2022년 9월 27일",
+  "developer": "Bippinbits",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/1637320/213525232/6b9e09d757bab4981feb34127e603ba774f43fe9/1775830135/hls_264_master.m3u8?t=1776084996",
+   "https://video.akamai.steamstatic.com/store_trailers/1637320/674501930/9d05ffbfe5b0a12b55fd07f6845534fd5d5bd156/1775811565/hls_264_master.m3u8?t=1775811753"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/ss_f2a52537a6dc3458eadd0cfc40b3916b4eb70bae.1920x1080.jpg?t=1793963388",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/ss_b3718daa8a5e9bc8deddf5057a4723f36d73c83f.1920x1080.jpg?t=1793963388",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/ss_d14c44f2a7df43e8480439f2d7012beca919d586.1920x1080.jpg?t=1793963388",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/ss_99ea710d55820b4bc02a21edf291e8dff267426d.1920x1080.jpg?t=1793963388"
+  ],
+  "store": "https://store.steampowered.com/app/1637320"
+ },
+ {
+  "appid": 1105670,
+  "name": "The Last Spell",
+  "reviews": 6820,
+  "positive_rate": 92.0,
+  "score": 91.3,
+  "sales_rank": 33,
+  "short": "영웅 부대를 움직여 인류의 마지막 보루를 수호해야 합니다. 지금 바로 로그라이트 시스템이 가미된 전술 RPG를 시작하세요. 밤에는 마법과 완력으로 사악한 괴물들을 쓸어버리고, 낮에는 손상된 도시 방어 시설을 복구해야 합니다.",
+  "genres": [
+   "액션",
+   "인디",
+   "RPG",
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "Steam 도전 과제",
+   "Steam 트레이딩 카드",
+   "텍스트 크기 조정",
+   "카메라 움직임 조정",
+   "음량 개별 조절",
+   "난이도 조정",
+   "컨트롤러 일부 지원",
+   "Steam Cloud",
+   "가족 공유"
+  ],
+  "price": "$19.79",
+  "release": "2023년 3월 9일",
+  "developer": "Ishtar Games",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/1105670/545588/d662ed926a7a096c4a8d103da4c379b65494715e/1750620126/hls_264_master.m3u8?t=1678374033",
+   "https://video.akamai.steamstatic.com/store_trailers/1105670/541990/8071cc584558121b75270fe0682df06d0fb61444/1750620782/hls_264_master.m3u8?t=1677167024"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1105670/ss_997cf165b7ef317148e5c0835c4c0a831f3473f0.1920x1080.jpg?t=1795083084",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1105670/ss_9379ffc91f53bb564c96f78676ddd1f6044504f6.1920x1080.jpg?t=1795083084",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1105670/ss_f9f2f753294fdbbbe637e8b3060fd3272ed13d37.1920x1080.jpg?t=1795083084",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1105670/ss_9345e9879dbc6e4804d3d29566686c272b76de1e.1920x1080.jpg?t=1795083084"
+  ],
+  "store": "https://store.steampowered.com/app/1105670"
+ },
+ {
+  "appid": 4732690,
+  "name": "Arknights: Endfield",
+  "reviews": 3303,
+  "positive_rate": 91.0,
+  "score": 90.0,
+  "sales_rank": 7,
+  "short": "「명일방주: 엔드필드」는 Gryphline에서 출시한 3D 실시간 전략 RPG입니다. 엔드필드 공업의 관리자가 되어 탈로스 II를 탐색하며 이 행성에 숨겨진 비밀을 풀어내고, 인류 문명의 보존과 발전을 위해 활약하게 됩니다.",
+  "genres": [
+   "액션",
+   "어드벤처",
+   "RPG",
+   "무료 플레이"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "앱 내 구매",
+   "DualSense 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "컨트롤러 일부 지원",
+   "가족 공유"
+  ],
+  "price": "무료",
+  "release": "2026년 10월 14일",
+  "developer": "Hypergryph",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/4732690/639485319/130746edf7232074320a2a1807e33fd90b4553f5/1795506006/hls_264_master.m3u8?t=1795558794",
+   "https://video.akamai.steamstatic.com/store_trailers/4732690/214246440/9fddd614fb7cce75e86193c79b946f2d5de7edad/1792023146/hls_264_master.m3u8?t=1792035844"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/d18025503c0c7708413029bf38113c9175e816fd/ss_d18025503c0c7708413029bf38113c9175e816fd.1920x1080.jpg?t=1795558796",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/1fcdd69fd88e4c0bc588ec332d2db516f3d8579d/ss_1fcdd69fd88e4c0bc588ec332d2db516f3d8579d.1920x1080.jpg?t=1795558796",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/e6fd3ed94afdcad339b14af8cbcc4a6e8c9c4bad/ss_e6fd3ed94afdcad339b14af8cbcc4a6e8c9c4bad.1920x1080.jpg?t=1795558796",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/9e92da4f51c09cc22b92190716eed5fc002bcd5c/ss_9e92da4f51c09cc22b92190716eed5fc002bcd5c.1920x1080.jpg?t=1795558796"
+  ],
+  "store": "https://store.steampowered.com/app/4732690"
+ },
+ {
+  "appid": 780310,
+  "name": "The Riftbreaker",
+  "reviews": 9628,
+  "positive_rate": 90.0,
+  "score": 89.4,
+  "sales_rank": 9,
+  "short": "리프트브레이커는 솔로 및 최대 4인까지 즐길 수 있는 협동 게임으로 기지 건설, 생존, 액션 RPG 요소가 결합되어 있습니다. 핵 앤 슬래시로 끝도 없이 밀려오는 적들을 처리하세요. 생존을 위해 기지를 건설하고, 강력한 무기를 제작하고, 새로운 발명품을 연구하세요.",
+  "genres": [
+   "액션",
+   "어드벤처",
+   "인디",
+   "RPG",
+   "시뮬레이션",
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "멀티플레이어",
+   "협동",
+   "온라인 협동",
+   "LAN 협동",
+   "Steam 도전 과제",
+   "컨트롤러 완벽 지원",
+   "Steam 트레이딩 카드",
+   "Steam 창작마당",
+   "카메라 움직임 조정",
+   "음량 개별 조절",
+   "난이도 조정",
+   "퀵타임 이벤트 없이 플레이 가능",
+   "DUALSHOCK 컨트롤러 지원",
+   "DUALSHOCK 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "수시 저장",
+   "스테레오 사운드",
+   "서라운드 사운드",
+   "Steam Cloud",
+   "레벨 에디터 포함",
+   "Remote Play TV",
+   "가족 공유"
+  ],
+  "price": "$7.49",
+  "release": "2021년 10월 14일",
+  "developer": "EXOR Studios",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/780310/272734/8aabee5597da56624d467f4086562fefa21bae2e/1750583288/hls_264_master.m3u8?t=1685363769",
+   "https://video.akamai.steamstatic.com/store_trailers/780310/1504544466/e90a8f6c16510aea1256c4a9c111a9cdd4c03e6d/1755696787/hls_264_master.m3u8?t=1756124145"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/780310/38f891f3f322b121f4e132cdb692ab31bac47b2b/ss_38f891f3f322b121f4e132cdb692ab31bac47b2b.1920x1080.jpg?t=1796993923",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/780310/131200d5502de268835cc391bdb46ca482655ee2/ss_131200d5502de268835cc391bdb46ca482655ee2.1920x1080.jpg?t=1796993923",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/780310/96e0d83e687eaa3d988a3a5c314c916dc89018a7/ss_96e0d83e687eaa3d988a3a5c314c916dc89018a7.1920x1080.jpg?t=1796993923",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/780310/96f5220c9b19ed6de2d47a3084bc79dad243b8d1/ss_96f5220c9b19ed6de2d47a3084bc79dad243b8d1.1920x1080.jpg?t=1796993923"
+  ],
+  "store": "https://store.steampowered.com/app/780310"
+ },
+ {
+  "appid": 2753900,
+  "name": "The King is Watching",
+  "reviews": 3565,
+  "positive_rate": 90.0,
+  "score": 89.0,
+  "sales_rank": 6,
+  "short": "The King is Watching은 로그라이트 왕국 건설 게임입니다. 왕의 시선으로 통치하세요! 각 이벤트의 독특한 특성에 따라 자원 생산과 군대 훈련 둘 중 하나에 집중하거나 둘의 균형을 유지하는 등 선택을 내리세요.",
+  "genres": [
+   "인디",
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "Steam 도전 과제",
+   "컨트롤러 완벽 지원",
+   "DUALSHOCK 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "Steam Cloud",
+   "가족 공유"
+  ],
+  "price": "$7.49",
+  "release": "2025년 7월 21일",
+  "developer": "Hypnohead",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/2753900/843626992/d59c3eecea5aca4152bf78b059c910181ea3bc97/1796720307/hls_264_master.m3u8?t=1796813771",
+   "https://video.akamai.steamstatic.com/store_trailers/2753900/70088480/664701f8c545145b17f0ae59377f18ca7620b8eb/1781096040/hls_264_master.m3u8?t=1781175140"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753900/bcc1b6c146b2420210e72118fc33074db1e6bafd/ss_bcc1b6c146b2420210e72118fc33074db1e6bafd.1920x1080.jpg?t=1796814808",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753900/b066f4b8bfecc720beb6a477ad201027ad154155/ss_b066f4b8bfecc720beb6a477ad201027ad154155.1920x1080.jpg?t=1796814808",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753900/425ca3619b69f688aa127b382a2859695f14a3d0/ss_425ca3619b69f688aa127b382a2859695f14a3d0.1920x1080.jpg?t=1796814808",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2753900/7f94fd171e2427e85885e3cf45d6b171557e1145/ss_7f94fd171e2427e85885e3cf45d6b171557e1145.1920x1080.jpg?t=1796814808"
+  ],
+  "store": "https://store.steampowered.com/app/2753900"
+ },
+ {
+  "appid": 701160,
+  "name": "Kingdom Two Crowns",
+  "reviews": 10789,
+  "positive_rate": 89.0,
+  "score": 88.4,
+  "sales_rank": 12,
+  "short": "코인을 모으고, 방어선을 구축하고, 무너진 왕국을 되찾으세요. 탐험을 통해 비밀을 밝혀내고, 새로운 기술을 잠금 해제해서 그리드 괴물들의 파상 공격으로부터 왕관을 지키세요. Kingdom은 아름다운 픽셀 세계를 배경으로 펼쳐지는 협동 전략 및 타워 디펜스 게임입니다. ",
+  "genres": [
+   "어드벤처",
+   "인디",
+   "시뮬레이션",
+   "전략"
+  ],
+  "features": [
+   "싱글 플레이어",
+   "멀티플레이어",
+   "협동",
+   "온라인 협동",
+   "스크린 공유 및 분할 협동",
+   "공유 및 분할 화면",
+   "Steam 도전 과제",
+   "컨트롤러 완벽 지원",
+   "DUALSHOCK 컨트롤러 지원",
+   "DualSense 컨트롤러 지원",
+   "Steam Cloud",
+   "Remote Play 휴대전화",
+   "Remote Play 태블릿",
+   "Remote Play TV",
+   "Remote Play Together",
+   "가족 공유"
+  ],
+  "price": "$19.99",
+  "release": "2018년 12월 11일",
+  "developer": "Fury Studios, Coatsink",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/701160/2130729959/52cf2d8b42d6bfb7b7e1c993fcf8395184afbd27/1796200157/hls_264_master.m3u8?t=1796200662",
+   "https://video.akamai.steamstatic.com/store_trailers/701160/1283470261/56260c97eae8ad0496bc46fe695f9df725728012/1787744390/hls_264_master.m3u8?t=1787746446"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_ca9df45386d8ead4a0cf62a16c2524095a610f6c.1920x1080.jpg?t=1796200664",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_fb33eeb33590f492c39c714fd673e059599895a5.1920x1080.jpg?t=1796200664",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_7b16a9ab8f9498ec1a28507120ab3ae7eb7c7217.1920x1080.jpg?t=1796200664",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/ss_55d314b0e9f6f52a34d03a5851fedbf3f13b3ff8.1920x1080.jpg?t=1796200664"
+  ],
+  "store": "https://store.steampowered.com/app/701160"
+ },
+ {
+  "appid": 570,
+  "name": "Dota 2",
+  "reviews": 849773,
+  "positive_rate": 87.0,
+  "score": 86.9,
+  "sales_rank": 2,
+  "short": "매일, 전 세계 수백 만의 플레이어가 백여 명의 도타 영웅 중 하나가 되어 전장에 뛰어듭니다. 10시간을 했든, 1,000시간을 했든 언제나 새롭게 느껴지는 무언가가 있습니다. 정기적인 업데이트로 게임플레이, 기능, 영웅이 끊임없이 진화하는 도타 2는 그 자체의 생명력으로 살아 숨 쉬는 게임입니다.",
+  "genres": [
+   "액션",
+   "전략",
+   "무료 플레이"
+  ],
+  "features": [
+   "멀티플레이어",
+   "협동",
+   "Steam 트레이딩 카드",
+   "Steam 창작마당",
+   "SteamVR 수집품",
+   "앱 내 구매",
+   "카메라 움직임 조정",
+   "색상 대체",
+   "음량 개별 조절",
+   "Valve Anti-Cheat 사용",
+   "Steam 타임라인"
+  ],
+  "price": "무료",
+  "release": "2013년 7월 9일",
+  "developer": "Valve",
+  "trailers": [
+   "https://video.akamai.steamstatic.com/store_trailers/570/116737/313addee2092d0bd6f538d164610061ea8bbe79c/1749859757/hls_264_master.m3u8?t=1762820639",
+   "https://video.akamai.steamstatic.com/store_trailers/570/343440/a4bddad5bacce0e8395f7458ef4d8d9bad3efca9/1749859790/hls_264_master.m3u8?t=1762820641"
+  ],
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1796860592",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_7ab506679d42bfc0c0e40639887176494e0466d9.1920x1080.jpg?t=1796860592",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.1920x1080.jpg?t=1796860592",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494.1920x1080.jpg?t=1796860592"
+  ],
+  "store": "https://store.steampowered.com/app/570"
+ }
+]

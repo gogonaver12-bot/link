@@ -45,5 +45,7 @@ description: "Use when making ANY game (new or existing) — the shared upgrade-
 
 ## 공통 배운 점
 - 웹 프로토타입은 `#debug` 훅(step·buy·wave)을 넣어 Playwright 봇으로 수십 웨이브를 몇 초에 돌린다 → '조작 없음 봇 vs 잘하는 봇' 생존 웨이브 차이로 난이도·조작 의미를 잰다(예: `game-rail-shift`).
+- 상용(스팀) 목표 게임은 첫 결과물부터 상품 수준으로: 기획서·컨셉 아트를 체크리스트(맵 구성·HUD 배치·카드·캐릭터 도트·연출)로 뽑아 하나씩 대조한 뒤 보여준다. 사각형 그래픽 프로토타입은 내부 테스트용으로만 쓰고 사용자에게 완성본처럼 내놓지 않는다.
+- 웹 게임 스팀 출시 = Electron 포장 + steamworks.js(전례: Phaser+Electron으로 나온 인디 히트작). 도트는 내부 저해상도(예: 480×270) 정수배 확대로 그려 1080p·4K에서 선명하게.
 - 빌보드 도트 캐릭터는 카메라 각도·픽셀 크기를 고정해야 흔들림이 없다(`unity:2d-pixel-perfect`).
 - 성능 측정은 Unity 에디터를 닫고 배치모드 스모크 테스트로 한다(에디터가 열려 있으면 막힘).
