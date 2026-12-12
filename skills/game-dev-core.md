@@ -43,5 +43,6 @@ description: Use when making ANY game (new or existing) — the shared upgrade-s
 - 유료 도구(Tripo 등 구독·API 키 필요)는 쓰지 않는다.
 
 ## 공통 배운 점
+- 웹 프로토타입은 `#debug` 훅(step·buy·wave)을 넣어 Playwright 봇으로 수십 웨이브를 몇 초에 돌린다 → '조작 없음 봇 vs 잘하는 봇' 생존 웨이브 차이로 난이도·조작 의미를 잰다(예: `game-rail-shift`).
 - 빌보드 도트 캐릭터는 카메라 각도·픽셀 크기를 고정해야 흔들림이 없다(`unity:2d-pixel-perfect`).
 - 성능 측정은 Unity 에디터를 닫고 배치모드 스모크 테스트로 한다(에디터가 열려 있으면 막힘).

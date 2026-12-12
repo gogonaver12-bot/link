@@ -12,6 +12,7 @@ for d in .claude/skills/game-*; do rm -rf "$K/$d"; cp -r "$d" "$K/.claude/skills
 cp .claude/agents/game-*.md "$K/.claude/agents/"
 cp tools/game/*.py "$K/tools/game/"; touch "$K/tools/__init__.py"
 cp tests/test_game_tools.py "$K/tests/"
+mkdir -p "$K/games" && cp -r games/. "$K/games/"
 sed -i -e 's#prompts/game/prompts.md#prompts/game-prompts.md#g' -e 's#prompts/game/new-project-template.md#prompts/game-new-project-template.md#g' "$K"/skills/*.md "$K"/agents/*.yaml "$K"/.claude/agents/*.md "$K"/.claude/skills/*/SKILL.md
 python tools/game/copy_pack.py --out "$K/COPY.md" >/dev/null && sed -i -e "s|prompts/game/prompts.md|prompts/game-prompts.md|g" -e "s|prompts/game/new-project-template.md|prompts/game-new-project-template.md|g" "$K/COPY.md"
 echo "✅ 키트 동기화 → $K"

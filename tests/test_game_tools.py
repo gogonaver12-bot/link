@@ -26,3 +26,14 @@ def test_copy_pack_collects_all():
     assert sum(i["g"] == "공통 프롬프트" for i in items) >= 9
     assert not any("부서진 왕관" in i["x"] for i in items if i["g"] == "공통 프롬프트")
     assert "# 에이전트:" in to_md(items)
+
+
+def test_rail_shift_prototype_script_parses():
+    import shutil, subprocess, pathlib, pytest
+    if not shutil.which("node"):
+        pytest.skip("node 없음")
+    html = pathlib.Path("games/rail-shift/index.html").read_text(encoding="utf-8")
+    js = html.split("<script>")[-1].split("</script>")[0]
+    r = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=js,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-300:]
