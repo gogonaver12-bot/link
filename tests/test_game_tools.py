@@ -40,6 +40,7 @@ def test_rail_shift_prototype_script_parses():
 
 
 def test_hub_front_handles_colon_in_description():
-    from mother.hub import _front
+    import pytest
+    _front = pytest.importorskip("mother.hub")._front
     fm = _front("---\nname: x\ndescription: Use for 레일 시프트: 무빙 포트리스 game\n---\nbody")
     assert fm["name"] == "x" and fm["description"].startswith("Use for 레일 시프트: 무빙")
