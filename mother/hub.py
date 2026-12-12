@@ -27,7 +27,13 @@ def _front(text):
     try:
         return yaml.safe_load(m.group(1)) or {}
     except Exception:
-        return {}
+        # 따옴표 없는 값에 ": "가 들어 있으면 YAML이 실패한다 → 줄마다 첫 ":" 기준으로 읽는다
+        out = {}
+        for ln in m.group(1).splitlines():
+            k, sep, v = ln.partition(":")
+            if sep and k.strip() and not k.startswith((" ", "\t")):
+                out[k.strip()] = v.strip().strip('"\'')
+        return out
 
 
 def _first_line(text):

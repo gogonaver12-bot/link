@@ -37,3 +37,9 @@ def test_rail_shift_prototype_script_parses():
     r = subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=js,
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-300:]
+
+
+def test_hub_front_handles_colon_in_description():
+    from mother.hub import _front
+    fm = _front("---\nname: x\ndescription: Use for 레일 시프트: 무빙 포트리스 game\n---\nbody")
+    assert fm["name"] == "x" and fm["description"].startswith("Use for 레일 시프트: 무빙")

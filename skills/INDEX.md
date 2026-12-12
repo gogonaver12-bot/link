@@ -8,7 +8,7 @@
 - **game-broken-crown** — Use when working on the Unity game "부서진 왕관" (Broken Crown) — its game info, project rules, Act design and dot-motion prompts; load game-dev- (`skills/game-broken-crown.md`)
 - **game-dev-core** — Use when making ANY game (new or existing) — the shared upgrade-style workflow, roles, Unity rules and tools; start here, then load the game (`skills/game-dev-core.md`)
 - **game-genre-research** — Use when the user wants to find popular or well-made games in a genre they're making and borrow features, systems, themes, or UI ideas (benc (`skills/game-genre-research.md`)
-- **game-rail-shift** — name: game-rail-shift (`skills/game-rail-shift.md`)
+- **game-rail-shift** — Use when working on the web game "레일 시프트: 무빙 포트리스" (Rail-Shift Defense) — armed-train rail tower defense; its GDD, prototype, balance number (`skills/game-rail-shift.md`)
 - **game-video-analysis** — Use when the user shares a game video (YouTube, Steam trailer, gameplay file) or wants trailers analyzed for UI, HUD, systems, theme, pacing (`skills/game-video-analysis.md`)
 - **growth-marketing-os-funnel-decomposition** — Senior performance analyst skill that answers "why did sales drop (or jump)?" using rigorous funnel decomposition. Use whenever store metric (`skills/growth-marketing-os-funnel-decomposition.md`)
 - **local-shorts-factory** — Use when the user wants a horror 3D or AI news short rendered with the PC video factory (Supertonic TTS, Blender) instead of the cloud pipel (`skills/local-shorts-factory.md`)

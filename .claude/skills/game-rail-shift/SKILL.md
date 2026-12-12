@@ -1,6 +1,6 @@
 ---
 name: game-rail-shift
-description: "name: game-rail-shift"
+description: "Use when working on the web game '레일 시프트: 무빙 포트리스' (Rail-Shift Defense) — armed-train rail tower defense; its GDD, prototype, balance numbers and test bot; load game-dev-core first for the shared workflow"
 ---
 <!-- 자동 생성: skills/game-rail-shift.md 에서 (mother hub sync) -->
 # 레일 시프트: 무빙 포트리스 — 게임 프로필
