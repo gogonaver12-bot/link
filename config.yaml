@@ -71,11 +71,12 @@ providers:
   together:   {base: "https://api.together.xyz/v1", key: TOGETHER_API_KEY, prefer: [Llama-3.3-70B, Qwen], price: [0.6, 0.6], note: "오픈모델 다수"}
   upstage:    {base: "https://api.upstage.ai/v1", key: UPSTAGE_API_KEY, prefer: [solar-pro, solar-mini], price: [0.25, 0.25], note: "한국어 특화 Solar"}
   clova:      {base: "https://clovastudio.stream.ntruss.com/v1/openai", key: CLOVA_API_KEY, model: HCX-005, price: [1.0, 4.0], note: "네이버 HyperCLOVA X"}
+  meta:       {base: "https://api.llama.com/compat/v1", key: LLAMA_API_KEY, prefer: [Maverick, Scout, Llama-3.3-70B], price: [0.2, 0.6], note: "Meta AI 라마 공식 API (llama.developer.meta.com) — 무료로 라마만 쓰려면 groq·nvidia·openrouter에도 있음"}
   perplexity: {base: "https://api.perplexity.ai", key: PERPLEXITY_API_KEY, model: sonar, tools: false, price: [1.0, 1.0], note: "검색 내장 AI (도구 없는 작업만)"}
 
 routing:
   # 실무팀(worker) 시도 순서: 무료 → 저렴 → Claude. 키 없는 AI는 자동 건너뜀
-  worker_order: [gemini, groq, cerebras, nvidia, openrouter, mistral, ollama, deepseek, qwen, upstage, openai, xai, moonshot, together, clova]
+  worker_order: [gemini, groq, cerebras, nvidia, openrouter, mistral, ollama, deepseek, qwen, upstage, meta, openai, xai, moonshot, together, clova]
   models_per_provider: 2   # AI별로 모델 2개까지 시도 (한도 초과 시 같은 AI의 다른 모델로)
   min_model_score: 5.5     # 평균 점수 미만 모델은 자동 탈락
   min_samples: 3           # 최소 평가 횟수 이후 판정

@@ -15,11 +15,12 @@ const guessRepo = () => {
 };
 let REPO = guessRepo();
 let D = null;          // dashboard.json
+let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
   ollama: "Ollama", openai: "ChatGPT", deepseek: "DeepSeek", xai: "Grok", qwen: "Qwen", moonshot: "Kimi", together: "Together",
-  upstage: "Upstage Solar", clova: "HyperCLOVA X", perplexity: "Perplexity" };
+  upstage: "Upstage Solar", clova: "HyperCLOVA X", perplexity: "Perplexity", meta: "Meta AI (Llama)" };
 const STATUS = { active: "진행중", candidate: "후보", killed: "탈락" };
 const ACTION = { scale: "확장", upgrade: "개선", kill: "탈락", watch: "관찰" };
 const CRIT = { demand: "수요", low_competition: "낮은 경쟁", low_cost: "낮은 비용", speed_to_revenue: "수익 속도", scalability: "확장성", low_risk: "낮은 위험" };
@@ -86,6 +87,8 @@ async function load(silent) {
   try {
     D = JSON.parse(await fetchText("data/dashboard.json"));
     if (D.repo) REPO = D.repo;
+    try { SERVICES = JSON.parse(await fetchText("data/services.json")); } catch { /* 목록 없어도 앱은 동작 */ }
+    try { PCT = JSON.parse(await fetchText("jarvis/pc_tasks.json")); } catch { PCT = {}; }
     $("#company").textContent = D.company || "LINK AI Company";
     if (!silent) toast("최신 데이터로 갱신했어요");
   } catch {
@@ -95,17 +98,93 @@ async function load(silent) {
   render();
 }
 
-/* ───────── GitHub 실행 ───────── */
+/* ───────── GitHub 실행 (PC 프로그램에서 열면 이 PC에서 바로 실행) ───────── */
 const token = () => store.get("gh_token");
+if (location.hash.startsWith("#pckey=")) { try { sessionStorage.setItem("pckey", location.hash.slice(7)); } catch { /* 저장 불가 */ } history.replaceState(null, "", "#home"); }
+const pcKey = () => { try { return sessionStorage.getItem("pckey") || ""; } catch { return ""; } };
+const PC = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !!pcKey();
+async function pcApi(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "X-Jarvis-Key": pcKey(), "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error(`${r.status}`);
+  return r.json();
+}
+async function pcRun(path, body, label) {  // PC 실행: 진행 카드는 그대로, 끝나면 결과 시트
+  try {
+    const { id } = await pcApi(path, { ...body, label });
+    closeSheet();
+    RUN = { status: "in_progress", label, started: Date.now(), steps: [] }; render();
+    toast(`🖥 ${label} — 이 PC에서 실행 중`);
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 3000));
+      const j = await pcApi(`/api/job?id=${id}`);
+      if (j.status === "done" || j.status === "error" || j.status === "unknown") {
+        RUN = { ...RUN, status: "completed", conclusion: j.status === "done" ? "success" : "failure", ended: Date.now() }; paintRun();
+        openSheet(`<h3>${j.status === "done" ? "✅" : "⚠️"} ${esc(label)}</h3><pre class="wrap" style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(j.result || "")}</pre>`);
+        setTimeout(() => load(true), 1500);
+        return;
+      }
+    }
+  } catch (e) { toast("⚠️ PC 실행 실패 — JARVIS.bat 창이 켜져 있는지 확인해 주세요"); }
+}
 async function gh(path, opts = {}) {
   const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
     Accept: "application/vnd.github+json", Authorization: "Bearer " + token(), "X-GitHub-Api-Version": "2022-11-28",
     ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
   if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 100)}`);
-  return r.status === 204 ? null : r.json();
+  const t = r.status === 204 ? "" : await r.text();
+  return t ? JSON.parse(t) : null;
+}
+/* ───────── 폰에서 키(Secrets) 넣기: 폰에서 암호화(sealed box) → GitHub에 바로 저장. 저장소·채팅엔 안 남음 ───────── */
+let SECRETS = null;  // 등록된 Secret 이름 → 날짜 (값은 GitHub도 안 보여 줌)
+const loadJs = (src) => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok();
+  const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+async function refreshSecrets() {
+  if (!token()) return;
+  try { const j = await gh(`/repos/${REPO}/actions/secrets?per_page=100`); SECRETS = Object.fromEntries(j.secrets.map((x) => [x.name, x.updated_at])); }
+  catch { SECRETS = null; }
+}
+async function putSecret(name, value) {
+  await loadJs("vendor/nacl-fast.min.js"); await loadJs("vendor/blake2b.js");
+  const pk = await gh(`/repos/${REPO}/actions/secrets/public-key`);
+  const rpk = Uint8Array.from(atob(pk.key), (c) => c.charCodeAt(0)), eph = nacl.box.keyPair();
+  const nonce = blake2b(new Uint8Array([...eph.publicKey, ...rpk]), null, 24);
+  const box = nacl.box(new TextEncoder().encode(value), nonce, rpk, eph.secretKey);
+  const sealed = new Uint8Array([...eph.publicKey, ...box]);
+  let bin = ""; sealed.forEach((b) => { bin += String.fromCharCode(b); });
+  await gh(`/repos/${REPO}/actions/secrets/${name}`, { method: "PUT", body: JSON.stringify({ encrypted_value: btoa(bin), key_id: pk.key_id }) });
+}
+const secretSheet = (name) => `<h3>🔑 ${esc(name)} 넣기</h3><p class="sub" style="margin:0">발급받은 키를 붙여넣고 저장 — 폰에서 암호화돼 GitHub 금고(Secrets)에 바로 들어가요</p>
+  <div class="field"><input id="secVal" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 키 붙여넣기"></div>
+  <button class="btn" id="secBtn" data-name="${esc(name)}" style="width:100%">🔒 저장</button>
+  <p class="note">앞뒤 공백·줄바꿈은 자동으로 지워요. 키 값은 이 화면 밖(채팅·메모·저장소)에 남지 않아요.</p>`;
+const secretPermSheet = () => `<h3>토큰에 '키 넣기' 권한이 필요해요</h3><ol class="steps-ol">
+  <li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens">내 토큰 목록</a> → 앱에 넣은 토큰 → <b>Edit</b></li>
+  <li>Repository permissions → <b>Secrets</b> → <b>Read and write</b> → 저장</li>
+  <li>다시 🔑 저장 누르기 (토큰은 그대로 써도 돼요)</li></ol>
+  <p class="sub">또는 <a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">GitHub 화면에서 직접 넣기</a></p>`;
+async function saveSecret(name) {
+  const v = ($("#secVal").value || "").replace(/^\s+|\s+$/g, "").replace(/^["']|["']$/g, "");
+  if (v.length < 8) return toast("키가 너무 짧아요 — 다시 붙여넣어 주세요");
+  if (/\s/.test(v)) return toast("키 중간에 공백이 있어요 — 키만 다시 복사해 주세요");
+  if (!token()) return openSheet(noTokenSheet(""));
+  $("#secBtn").disabled = true; $("#secBtn").textContent = "암호화해서 저장 중…";
+  try {
+    await putSecret(name, v);
+    await refreshSecrets();
+    openSheet(`<h3>✅ ${esc(name)} 저장됨</h3><p class="sub">다음 실행부터 바로 써요. 제대로 되는지 바로 확인해 볼까요?</p>
+      <button class="btn" data-cmd="ai check" data-label="연결 점검" style="width:100%">🩺 연결 점검</button>
+      <button class="btn ghost" data-open="keys" style="width:100%;margin-top:8px">🔑 다른 키 넣기</button>`);
+  } catch (e) {
+    const c = String(e.message).slice(0, 3);
+    if (c === "403" || c === "404") return openSheet(secretPermSheet());
+    if (c === "401") return openSheet(tokenFixSheet("401"));
+    toast("⚠️ 저장 실패 — 잠시 후 다시 해 주세요"); $("#secBtn").disabled = false; $("#secBtn").textContent = "🔒 저장";
+  }
 }
 async function dispatch(command = "daily", goal = "", label = "") {
   const text = goal || command;
+  if (PC()) return pcRun("/api/run", { command, goal }, label || cmdName(command));
   if (!token()) {
     try { await navigator.clipboard.writeText(text); } catch { /* 복사 불가 */ }
     openSheet(noTokenSheet(text));
@@ -599,7 +678,23 @@ function viewMore() {
     ${item('data-open="hubsearch"', "🔎", "통합 검색", "회사 스킬·프롬프트·에이전트 + skills.sh + 깃허브 + 웹을 한 번에")}
     ${item('data-open="keys"', "🔑", "키 도우미", "API 키 이름 복사 · 발급 링크")}
     ${item('data-open="google"', "🔗", "구글 연결", "유튜브 · 블로그 1회 연결")}
-    ${item('data-open="settings"', "⚙️", "설정", "토큰 · 테마")}</div>`;
+    ${item('data-open="settings"', "⚙️", "설정", "토큰 · 테마")}</div>
+  <div class="section-title"><h2>🖥 PC 전용</h2><span class="m">${PC() ? "이 PC에서 바로 실행" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</span></div><div class="card">
+    ${item('data-pc="render" data-label="PC 영상공장 렌더"', "🏭", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
+    ${item('data-pc="insta" data-label="인스타 저장소 확인"', "📥", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
+    ${item('data-pc="update" data-label="자비스 업데이트"', "⬇️", "자비스 업데이트", "PC 자비스를 최신 버전으로")}
+    ${PC() ? item('data-pc="keys" data-label="PC 키 넣기"', "🔑", "PC 키 넣기", "이 PC 전용 키 파일(.env)을 메모장으로 열기 — 저장소엔 안 올라감") : ""}
+    <div class="row"><input id="pcCmd" placeholder='PC에서 실행할 명령 (예: film "블랙홀" --aspect 9:16)' style="flex:1">
+      <button class="btn small" id="pcCmdBtn">보내기</button></div>
+    ${(PCT.tasks || []).slice(-5).reverse().map((t) => `<div class="row"><div class="score" style="font-size:16px">${t.status === "done" ? "✅" : t.status === "failed" ? "⚠️" : "⏳"}</div>
+      <div class="grow"><div class="t">${esc(t.label)}</div><div class="m">${esc((t.ts || "").slice(5, 16).replace("T", " "))} · ${t.status === "pending" ? "PC 대기 중" : t.status === "running" ? "PC 실행 중" : esc((t.result || "").trim().split("\n").pop().slice(0, 60))}</div></div></div>`).join("")}</div>
+  ${PC() ? "" : `<p class="note">📱 버튼을 누르면 PC의 JARVIS 프로그램(JARVIS.bat)이 1분 안에 받아 실행하고 결과가 여기 떠요. PC가 켜져 있어야 해요.</p>`}
+  ${SERVICES.length ? `<div class="section-title"><h2>🧩 모든 서비스 ${SERVICES.length}개</h2></div>${[...new Set(SERVICES.map((x) => x.group))].map((g) => `
+    <div class="m" style="margin:10px 4px 4px">${esc(g)}</div><div class="card">${SERVICES.filter((x) => x.group === g).map((x) =>
+      x.go ? item(`data-go="${esc(x.go)}"`, x.ico, esc(x.name), esc(x.desc))
+      : x.report ? item(`data-go="#report=${encodeURIComponent(x.report)}"`, x.ico, esc(x.name), esc(x.desc))
+      : `<a class="row tap" href="${esc(x.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="score" style="font-size:20px">${x.ico}</div>
+        <div class="grow"><div class="t">${esc(x.name)}</div><div class="m">${esc(x.desc)}</div></div><span class="m">↗</span></a>`).join("")}</div>`).join("")}` : ""}`;
 }
 function videoSheet(k) {
   const v = (D.videos || [])[+k]; if (!v) return "";
@@ -756,21 +851,22 @@ const KEYS = [
   ["⭐ 품질·분석 (선택)", [
     ["ANTHROPIC_API_KEY", "Claude · 유료 · 계획·검수 품질↑ (CLAUDE_API_KEY 이름도 인식)", "https://console.anthropic.com/settings/keys"],
     ["OPENAI_API_KEY", "ChatGPT · 유료 (CHATGPT_API_KEY 이름도 인식)", "https://platform.openai.com/api-keys"],
+    ["LLAMA_API_KEY", "Meta AI 라마 공식 API · API Keys → Create", "https://llama.developer.meta.com/"],
     ["YOUTUBE_API_KEY", "YouTube Data API v3 사용 → 사용자 인증 정보 → API 키", "https://console.cloud.google.com/apis/credentials"],
     ["GH_SEARCH_TOKEN", "스킬 자동 검색용 · Public repositories 읽기만", "https://github.com/settings/personal-access-tokens/new"]]],
 ];
 const keysSheet = () => {
-  const set = (D && D.keys_set) || {};
+  const set = { ...((D && D.keys_set) || {}) };
+  if (SECRETS) Object.keys(set).forEach((k) => { set[k] = !!SECRETS[k]; });
   const done = Object.values(set).filter(Boolean).length;
-  return `<h3>🔑 키 발급 도우미</h3><p class="sub" style="margin:0">키마다 ① 발급 → ② 이름 복사 → ③ Secrets에 붙여넣기. 등록됨 ${done}/${Object.keys(set).length || 12}</p>
+  return `<h3>🔑 키 넣기</h3><p class="sub" style="margin:0">키마다 ① 발급 → ② 폰에서 바로 넣기. 등록됨 ${done}/${Object.keys(set).length || 12}${SECRETS ? " (실시간)" : ""}</p>
   ${KEYS.map(([group, rows]) => `<div class="section-title"><h2>${group}</h2></div><div class="card">${rows.map(([name, how, url]) => `
     <div class="row" style="flex-wrap:wrap"><span class="dot ${set[name] ? "" : "off"}"></span>
-      <div class="grow"><div class="t" style="font-family:monospace;font-size:13px">${name}</div><div class="m wrap">${set[name] ? "✅ 등록됨" : esc(how)}</div></div>
-      ${set[name] ? "" : `<div style="display:flex;gap:6px;width:100%;margin-top:8px">
+      <div class="grow"><div class="t" style="font-family:monospace;font-size:13px">${name}</div><div class="m wrap">${set[name] ? `✅ 등록됨${SECRETS && SECRETS[name] ? " · " + ago(SECRETS[name]) : ""}` : esc(how)}</div></div>
+      ${set[name] ? `<button class="btn small ghost" data-sec="${name}">바꾸기</button>` : `<div style="display:flex;gap:6px;width:100%;margin-top:8px">
         ${url.startsWith("#") ? `<button class="btn small ghost kb" data-open="google">① 방법</button>` : `<a class="btn small ghost kb" target="_blank" rel="noopener" href="${url}">① 발급</a>`}
-        <button class="btn small ghost kb" data-copy="${name}">② 복사</button>
-        <a class="btn small kb" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">③ 넣기</a></div>`}</div>`).join("")}</div>`).join("")}
-  <p class="note">발급 화면의 키 값은 ③에서 Secret 칸에 붙여넣으세요. 키 값은 채팅·메모에 남기지 마세요.</p>`;
+        <button class="btn small kb" data-sec="${name}">② 폰에서 넣기</button></div>`}</div>`).join("")}</div>`).join("")}
+  <p class="note">키는 폰에서 암호화돼 GitHub 금고에 바로 들어가요(채팅·메모·저장소엔 안 남음). 안 되면 <a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">GitHub 화면에서 직접 넣기</a></p>`;
 };
 const noTokenSheet = (text) => `<h3>실행하려면 한 번만 연결해 주세요</h3>
   <p class="note">명령 <b>“${esc(text)}”</b> 을(를) 복사했어요. 지금은 깃허브 앱에서 <b>Run workflow</b>를 눌러 실행할 수 있어요.</p>
@@ -857,6 +953,16 @@ document.addEventListener("click", (e) => {
     if (note && note.trim()) dispatch(`feedback add ${q(pv.dataset.pvfile)} ${t.toFixed(1)} ${x.toFixed(3)} ${y.toFixed(3)} ${q(note.trim().slice(0, 200))}`, "", "영상 피드백");
     return;
   }
+  const sec = e.target.closest("[data-sec]");
+  if (sec) { openSheet(secretSheet(sec.dataset.sec)); setTimeout(() => $("#secVal") && $("#secVal").focus(), 50); return; }
+  if (e.target.id === "secBtn") return saveSecret(e.target.dataset.name);
+  const pcb = e.target.closest("[data-pc]");
+  if (pcb) return PC() ? pcRun("/api/pc", { action: pcb.dataset.pc }, pcb.dataset.label || "PC 작업")
+    : dispatch(`pc ${pcb.dataset.pc}`, "", `PC로 보냄: ${pcb.dataset.label || "PC 작업"}`);
+  if (e.target.id === "pcCmdBtn") {
+    const c = ($("#pcCmd").value || "").trim(); if (!c) return toast("명령을 적어 주세요");
+    return PC() ? pcRun("/api/run", { command: c }, c.slice(0, 30)) : dispatch(`pc cmd ${q(c)}`, "", `PC로 보냄: ${c.slice(0, 20)}`);
+  }
   const lk = e.target.closest("[data-lk]");
   if (lk) { lk.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === lk)); return; }
   const sv = e.target.closest("[data-svc]");
@@ -874,6 +980,7 @@ document.addEventListener("click", (e) => {
   if (ds.open === "kmong" || ds.open === "agensi") { openSheet("<h3>불러오는 중…</h3>");
     (ds.open === "agensi" ? kmongSheet("agensi", "🌐 Agensi 스킬 판매 (해외 · 달러)") : kmongSheet()).then((h) => { $("#sheetBody").innerHTML = h; }); return; }
   if (ds.open === "hubsearch") return openSheet(hubSheet());
+  if (ds.open === "keys") { openSheet(keysSheet()); refreshSecrets().then(() => { if (!$("#sheet").hidden && $("#sheetBody h3") && /키 넣기/.test($("#sheetBody h3").textContent)) $("#sheetBody").innerHTML = keysSheet(); }); return; }
   if (ds.open) { if (D && !D.empty) openSheet(SHEETS[ds.open](ds.id)); else if (ds.open === "settings") openSheet(settingsSheet()); return; }
   if (ds.idea) return openSheet(ideaSheet(ds.idea));
   if (ds.errlog !== undefined) { const r = D.errors[+ds.errlog];

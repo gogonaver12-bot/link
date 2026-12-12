@@ -22,7 +22,7 @@
 - 맞는 기능·AI 팀원 자동 선택 → 자가 검수 점수 미달이면 스스로 고쳐 다시 → 반복 문제는 교훈으로 저장. 팀원 추가 `bisa add`, 기능 추가 `bisa plugin`, 다른 세션 작업 가져오기 `bisa sessions`
 - 자세히: [mother/bisa/README.md](mother/bisa/README.md)
 
-## 2. 모든 AI 통합 (16종)
+## 2. 모든 AI 통합 (17종)
 Claude · Gemini · Groq · Cerebras · OpenRouter · Mistral · Ollama(내 PC) · ChatGPT · DeepSeek · Grok · Qwen · Kimi · Together · Upstage Solar · 네이버 HyperCLOVA X · Perplexity
 - **키만 Secrets에 넣으면 자동 연결** (`.env.example` 참고). 새 AI는 `config.yaml → providers`에 한 줄 추가
 - 실무팀은 **무료 AI 먼저** → 한도 초과·장애면 다음 AI → 마지막 Claude (자동 전환)
