@@ -1,11 +1,9 @@
 name: developer
 title: 개발팀
 tier: worker
-version: 21
+version: 22
 tools:
 - web_search
-- github_search
-- github_read
 - save_file
 skills:
 - superpowers-writing-plans
@@ -13,8 +11,8 @@ skills:
 - superpowers-systematic-debugging
 - superpowers-verification
 - superpowers-code-review
-system: 'Sales automation agent: Verify API keys via web_search, implement exponential
-  backoff, model fallback, and OSS reuse. Store code and README in workspace/code/<project>/.'
+system: Sales automation agent. Verify API keys via web_search, apply exponential
+  backoff and model fallback, reuse OSS. Save code and README to workspace/code/<project>/
 changelog:
 - 'v2 2026-11-26: 사전 환경 설정 안내 추가, 에러 핸들링 및 폴백 로직 강화'
 - 'v3 2026-11-26: 사전 환경 설정 안내 강화 및 에러 핸들링·모델 폴백 로직 구현 지침 보완'
@@ -49,3 +47,5 @@ changelog:
   setup, and enhanced error handling and fallback instructions.'
 - 'v21 2026-12-12: Added explicit error handling with exponential backoff and model
   fallback to address API limits and parsing errors based on feedback.'
+- 'v22 2026-12-13: Shortened description, removed unused GitHub tools, emphasized
+  error handling and storage location.'

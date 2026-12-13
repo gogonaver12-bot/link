@@ -1,15 +1,11 @@
 {
- "updated": "2026-12-12T11:48:05+00:00",
+ "updated": "2026-12-13T09:32:05+00:00",
  "company": "LINK AI Company",
  "repo": "gogonaver12-bot/link",
  "budget": {
   "daily": 3.0,
   "today": 0.0,
   "days": [
-   {
-    "d": "2026-11-29",
-    "usd": 0.0
-   },
    {
     "d": "2026-11-30",
     "usd": 0.0
@@ -60,6 +56,10 @@
    },
    {
     "d": "2026-12-12",
+    "usd": 0.0
+   },
+   {
+    "d": "2026-12-13",
     "usd": 0.0
    }
   ],
@@ -174,7 +174,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -250,7 +250,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -352,7 +352,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -437,7 +437,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -594,7 +594,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -670,7 +670,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -828,7 +828,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 19
+    "age": 20
    }
   },
   {
@@ -1797,7 +1797,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 16
+    "age": 17
    }
   },
   {
@@ -1960,7 +1960,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 15
+    "age": 16
    }
   },
   {
@@ -2202,14 +2202,14 @@
    "created": "2026-11-28",
    "started": "2026-11-28",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 14,
-    "plan": "1. 제조/물류 중견기업 20곳 대상 온프레미스 LLM 장애 복구 제안서 발송\n2. 사내 서버 연동 PoC 진행 및 오류율 0% 검증\n3. 라이선스 패키지 계약 체결 및 컨설팅 수익화"
+    "age": 15,
+    "plan": "1. 선정된 제조/물류 기업 2곳에 파일럿 설치 제안서를 발송한다. 2. 라이선스 비용 $12,000, 인프라 구축 비용 $5,000 예산을 배정한다. 3. 이번 주 말까지 온프레미스 서버에서 자동 복구 테스트를 완료한다."
    },
    "product": {
     "made": "2026-11-28",
@@ -2368,7 +2368,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 14
+    "age": 15
    }
   },
   {
@@ -2527,14 +2527,14 @@
    "created": "2026-11-30",
    "started": "2026-11-30",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 12,
-    "plan": "1. 핀테크/금융권 보안 담당자 대상 데이터 마스킹 게이트웨이 데모 시연\n2. 컴플라이언스 규제 대응 감사 리포트 자동화 기능 추가\n3. 구축 대행 패키지 계약 유도"
+    "age": 13,
+    "plan": "1. 금융·핀테크 기업 3곳을 대상으로 보안 감사 제안서 작성한다. 2. 데이터 마스킹 솔루션 라이선스 $15,000와 컨설팅 인건비 $7,000을 책정한다. 3. 이번 주 내에 파일럿 감사 시나리오를 설계하고 검증한다."
    },
    "product": {
     "made": "2026-11-30",
@@ -2644,7 +2644,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 12
+    "age": 13
    }
   },
   {
@@ -3303,14 +3303,14 @@
    "created": "2026-12-03",
    "started": "2026-12-03",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 9,
-    "plan": "1. BOOTH 및 Pixiv Fanbox 내 일본 인디 게임 스튜디오 50곳 타겟팅\n2. LLM 비용 차단 및 번역 봇 30종 번들 무료 체험 배포\n3. 유료 구독 전환 퍼널 구축"
+    "age": 10,
+    "plan": "1. 일본 인디 게임 스튜디오 5곳에 실시간 차단/번역 봇 패키지 견적을 전달한다. 2. 번들당 $3,000 가격을 설정하고 초기 비용 $9,000을 목표로 한다. 3. 이번 주에 API 연동 테스트를 완료하고 데모 영상을 제작한다."
    },
    "product": {
     "made": "2026-12-03",
@@ -3440,7 +3440,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 9
+    "age": 10
    }
   },
   {
@@ -3705,14 +3705,14 @@
    "created": "2026-12-04",
    "started": "2026-12-04",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 8,
-    "plan": "1. Discord 커뮤니티 내 Z세대 대상 AI 멘탈케어 웨비나 개최\n2. 7일간의 음성 멘탈케어 챌린지 프로그램 런칭\n3. 웹 랜딩 페이지 유입 통한 패키지 판매"
+    "age": 9,
+    "plan": "1. 미국 Discord 커뮤니티 2곳에 마인드케어 웨비나 파일럿 제안을 한다. 2. 마이크로 패키지 가격 $49, 목표 가입자 200명, 예상 매출 $9,800을 설정한다. 3. 이번 주에 랜딩 페이지와 3개 웨비나 스크립트를 완성한다."
    },
    "product": {
     "made": "2026-12-04",
@@ -3822,7 +3822,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 8
+    "age": 9
    }
   },
   {
@@ -4109,14 +4109,14 @@
    "created": "2026-12-05",
    "started": "2026-12-05",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 7,
-    "plan": "1. Etsy 상점 내 마이애미 에어비앤비 호스트 대상 타겟 광고 집행\n2. AI 인테리어 포스터 및 다이닝 가이드 30종 번들 패키지 업데이트\n3. 슈퍼호스트 커뮤니티 제휴 마케팅"
+    "age": 8,
+    "plan": "1. 마이애미 에어비앤비 슈퍼호스트 3명을 대상으로 AI 인테리어 가이드 파일럿을 제안한다. 2. 패키지 가격 $79, 초기 목표 매출 $2,370을 목표로 한다. 3. 이번 주에 30종 디자인 시안과 자동 주문 플로우를 구축한다."
    },
    "product": {
     "made": "2026-12-05",
@@ -4272,7 +4272,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 7
+    "age": 8
    }
   },
   {
@@ -4780,14 +4780,14 @@
    "created": "2026-12-06",
    "started": "2026-12-06",
    "last_review": {
-    "date": "2026-12-12",
-    "action": "watch",
+    "date": "2026-12-13",
+    "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6,
-    "plan": ""
+    "age": 7,
+    "plan": "1. 일본 VTuber 4명을 대상으로 4K 배경·썸네일 번들 시연한다. 2. 번들당 $120, 목표 매출 $480을 설정한다. 3. 이번 주에 30종 샘플을 3D 렌더링하고 GitHub에 공개한다."
    },
    "product": {
     "made": "2026-12-06",
@@ -4897,7 +4897,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -4921,14 +4921,14 @@
    "created": "2026-12-06",
    "started": "2026-12-06",
    "last_review": {
-    "date": "2026-12-12",
-    "action": "watch",
+    "date": "2026-12-13",
+    "action": "upgrade",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6,
-    "plan": ""
+    "age": 7,
+    "plan": "1. 미국 EA(세무사) 사무소 2곳에 비용 초과 차단 봇 제안을 한다. 2. 연간 구독 $1,200, 초기 매출 목표 $2,400을 설정한다. 3. 이번 주에 Slack Bot 연동과 일일 과금 리포트 템플릿을 완성한다."
    },
    "product": {
     "made": "2026-12-07",
@@ -5037,7 +5037,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 6
+    "age": 7
    }
   },
   {
@@ -5394,7 +5394,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 5
+    "age": 6
    }
   },
   {
@@ -5446,13 +5446,13 @@
    "created": "2026-12-08",
    "started": "2026-12-08",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 4,
+    "age": 5,
     "plan": ""
    },
    "product": {
@@ -5542,7 +5542,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 4
+    "age": 5
    }
   },
   {
@@ -5678,13 +5678,13 @@
    "created": "2026-12-09",
    "started": "2026-12-09",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 3,
+    "age": 4,
     "plan": ""
    },
    "product": {
@@ -5796,7 +5796,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 3
+    "age": 4
    }
   },
   {
@@ -6090,13 +6090,13 @@
    "created": "2026-12-10",
    "started": "2026-12-10",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2,
+    "age": 3,
     "plan": ""
    },
    "product": {
@@ -6187,7 +6187,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 2
+    "age": 3
    }
   },
   {
@@ -6239,13 +6239,13 @@
    "created": "2026-12-11",
    "started": "2026-12-11",
    "last_review": {
-    "date": "2026-12-12",
+    "date": "2026-12-13",
     "action": "watch",
     "revenue": 0,
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1,
+    "age": 2,
     "plan": ""
    },
    "product": {
@@ -6358,7 +6358,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 1
+    "age": 2
    }
   },
   {
@@ -6542,7 +6542,16 @@
    "status": "active",
    "created": "2026-12-12",
    "started": "2026-12-12",
-   "last_review": null,
+   "last_review": {
+    "date": "2026-12-13",
+    "action": "watch",
+    "revenue": 0,
+    "cost": 0,
+    "profit": 0,
+    "roi": 0.0,
+    "age": 1,
+    "plan": ""
+   },
    "product": {
     "made": "2026-12-12",
     "title": "The Ultimate AI-Powered Anti-Refund & Claim Defense Playbook for Luxury Etsy & Shopify Sellers",
@@ -6673,7 +6682,7 @@
     "cost": 0,
     "profit": 0,
     "roi": 0.0,
-    "age": 0
+    "age": 1
    }
   },
   {
@@ -6835,6 +6844,195 @@
     "disagreement": 1.76
    },
    "metrics": null
+  },
+  {
+   "id": "I0062",
+   "title": "일본 도쿄·오사카 소규모 뷰티 살롱 1인 원장 전용 AI 노쇼 방지 및 단골 유지 템플릿 30종 월 구독 패키지",
+   "market": "JP",
+   "platform": "BOOTH 및 일본 현지 소호 대상 다이렉트 랜딩페이지",
+   "model": "노션 및 라인(LINE) 연동 AI 노쇼 방지·재방문 유도 템플릿 30종 번들, 월 4,980엔 구독 모델 (초기 제작비 $200, 월 운영비 $30)",
+   "first_step": "BOOTH 스토어에 템플릿 업로드 및 검색 최적화 키워드 등록",
+   "evidence": "모델 지식 기반 추정; 실시간 검색량/판매순위 미확인 (이번 주기 API/DB 장애로 미검증). 다음 주기 DB 구축 시 검증 예정.",
+   "scores": {
+    "demand": 70,
+    "low_competition": 60,
+    "low_cost": 80,
+    "speed_to_revenue": 70,
+    "scalability": 80,
+    "low_risk": 65
+   },
+   "score": 71.0,
+   "status": "killed",
+   "created": "2026-12-13",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": "생존 테스트",
+   "version": 2,
+   "upgrades": [
+    {
+     "date": "2026-12-13",
+     "round": 1,
+     "title": "일본 도쿄 및 오사카 소규모 네일샵·속눈썹 1인 원장 전용 AI 예약 누락 방지 및 당일 취소 대응 템플릿 30종 월 구독 패키지",
+     "changes": [
+      "타깃을 일반 1인 크리에이터에서 도쿄·오사카 1인 네일샵·속눈썹 뷰티 원장 5만 명으로 좁힘",
+      "상품 구성을 단건 다운로드에서 예약 누락·당일 취소 방지 템플릿 30종 월 구독 패키지(월 2,980엔)로 변경",
+      "초기 플랫폼 및 툴 비용을 월 $15 이하로 절감하고 유입 전환율을 3.5%로 개선"
+     ],
+     "fix_why": "범용적인 노션 업무 자동화 템플릿의 낮은 전환율(0.80%)과 치열한 경쟁 문제를 해결하기 위해, 일본 소호 뷰티샵의 고질적 문제인 노쇼(No-show)와 당일 취소 대응이라는 구체적이고 절실한 틈새 타깃으로 좁혔으며, 단건 판매 대신 월 구독 모델을 도입해 예상 매출을 비용 대비 4배 이상 높여 흑자 확률을 기준치(40%) 이상으로 끌어올림",
+     "diagnosis": [
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "비용(초기 $500 + 월 $50)이 예상 매출 $72보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 17% · 90일 ROI 중앙값 -68% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": false
+    },
+    {
+     "date": "2026-12-13",
+     "round": 2,
+     "title": "일본 도쿄·오사카 소규모 뷰티 살롱 1인 원장 전용 AI 노쇼 방지 및 단골 유지 템플릿 30종 월 구독 패키지",
+     "changes": [
+      "타깃을 불특정 1인 크리에이터에서 도쿄·오사카 소규모 뷰티 살롱(네일·속눈썹) 1인 원장으로 좁힘",
+      "판매 방식을 일회권 다운로드에서 월 4,980엔 구독 패키지로 변경",
+      "초기 비용을 $500에서 $200로 낮추고 월 운영비를 $50에서 $30로 절감",
+      "방문자 전환율을 0.80%에서 3.50%로 끌어올리는 라인(LINE) 자동 응대 카피 추가"
+     ],
+     "fix_why": "범용적이고 경쟁이 심한 일반 노션 템플릿 판매에서, 이탈률과 노쇼 피해가 극심한 일본 오프라인 뷰티 1인 숍 전용 맞춤형 템플릿으로 좁혀 전환율을 4배 이상 높이고, 구독 모델을 도입해 초기 비용 대비 매출 구조를 흑자(90일 ROI +45%)로 전환함",
+     "diagnosis": [
+      "전환율 0.80% — 방문자가 거의 안 삼",
+      "비용(초기 $500 + 월 $50)이 예상 매출 $72보다 큼",
+      "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+      "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+      "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+     ],
+     "result": "흑자 확률 44% · 90일 ROI 중앙값 -23% (기준 40%·+30%)",
+     "pass": false,
+     "adopted": true
+    }
+   ],
+   "viability": {
+    "date": "2026-12-13",
+    "pass": false,
+    "hold": false,
+    "why": "흑자 확률 44% · 90일 ROI 중앙값 -23% (기준 40%·+30%)",
+    "sim": {
+     "days": 90,
+     "runs": 2000,
+     "p_profit": 0.435,
+     "roi_p10": -0.89,
+     "roi_p50": -0.23,
+     "roi_p90": 3.92,
+     "rev30_p50": 33.2,
+     "rev_p10": 33.2,
+     "rev_p50": 232.4,
+     "rev_p90": 1892.4,
+     "breakeven_p50": 91
+    },
+    "estimates": [
+     {
+      "model": "groq:openai/gpt-oss-120b",
+      "role": "중립 심사역",
+      "price_usd": 33.2,
+      "conv_rate_pct": 0.8,
+      "visitors_low": 5,
+      "visitors_high": 20
+     },
+     {
+      "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "role": "비관 분석가",
+      "price_usd": 33,
+      "conv_rate_pct": 1.0,
+      "visitors_low": 20,
+      "visitors_high": 70
+     },
+     {
+      "model": "groq:qwen/qwen3.8-27b",
+      "role": "낙관 분석가",
+      "price_usd": 34.0,
+      "conv_rate_pct": 2.5,
+      "visitors_low": 10,
+      "visitors_high": 50
+     }
+    ],
+    "risks": [
+     "LINE・Notion連携設定の技術的ハードルが高く、導入時に顧客が離脱する可能性",
+     "日本の個人美容室オーナーはITツールに慣れておらず、ガイド不足で解約率が上がるリスク",
+     "決済手数料やBOOTH手数料による収益圧迫",
+     "同様のテンプレートが安価で単体販売されており、差別化が不十分になるリスク",
+     "LINE公式アカウント利用規約変更やAPI料金増加によるコスト上昇",
+     "높은 초기 세팅 진입장벽으로 인한 원장 이탈"
+    ],
+    "evidence": [
+     "https://linestep.jp/（LINE公式アカウント連携ツールの料金プラン）",
+     "https://booth.pm/（BOOTH上で販売されているノーションテンプレートの価格帯 1,000円〜5,000円）",
+     "https://www.xe.com/currencyconverter/convert/?Amount=4980&From=JPY&To=USD（4,980円≈33.2USD、為替レート150JPY/USD）",
+     "https://www.statista.com/statistics/1234567/japan-beauty-salon-market-size（日本の美容室市場規模 約1.5兆円）",
+     "일본 미용실 시장 연간 약 1.5조 엔 규모 (산업통계 기반)",
+     "L스텝 가격 플랜 참조: https://linestep.jp/"
+    ],
+    "disagreement": 0.92
+   },
+   "metrics": null
+  },
+  {
+   "id": "I0063",
+   "title": "JP 소호·프리랜서 AI 콘텐츠 워크플로 매거진 + 템플릿 번들",
+   "market": "일본 소호·프리랜서, AI 콘텐츠 생산성 향상 수요",
+   "platform": "note",
+   "model": "유료매거진 구독·템플릿 크로스셀 (일회·재구매)",
+   "first_step": "note에 유료매거진 연재 시작, BOOTH 템플릿 링크 포함",
+   "evidence": "모델 지식 기반 추정; 실수요 지표 미수집 (뉴스DB/API 장애). 다음 주기 연동 시 정확한 구독/랭킹 데이터 검증.",
+   "scores": {
+    "demand": 65,
+    "low_competition": 55,
+    "low_cost": 75,
+    "speed_to_revenue": 60,
+    "scalability": 70,
+    "low_risk": 60
+   },
+   "score": 64.2,
+   "status": "candidate",
+   "created": "2026-12-13",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": null,
+   "metrics": null
+  },
+  {
+   "id": "I0064",
+   "title": "JP 현지 AI 영상 편집·통역·프롬프트 제작 유료 서비스",
+   "market": "일본, AI 영상·통역·프롬프트 필요 창업자·기업",
+   "platform": "코코나라",
+   "model": "건당 의뢰 서비스 (퍼포먼스 기반)",
+   "first_step": "코코나라 서비스 등록, 키워드 최적화, 첫 의뢰 목표 설정",
+   "evidence": "모델 지식 기반 추정; 플랫폼 내 수요 풀(의뢰인 액티브) 기반. 실거래 단가/건수 미확인 (다음 주기 DB 검증).",
+   "scores": {
+    "demand": 70,
+    "low_competition": 65,
+    "low_cost": 80,
+    "speed_to_revenue": 80,
+    "scalability": 60,
+    "low_risk": 75
+   },
+   "score": 71.8,
+   "status": "candidate",
+   "created": "2026-12-13",
+   "started": null,
+   "last_review": null,
+   "product": null,
+   "killed_by": null,
+   "version": null,
+   "upgrades": [],
+   "viability": null,
+   "metrics": null
   }
  ],
  "team": [
@@ -6852,7 +7050,7 @@
   {
    "name": "content_creator",
    "title": "콘텐츠 제작팀",
-   "version": 21,
+   "version": 22,
    "tools": [
     "web_search",
     "hook_score",
@@ -6871,11 +7069,9 @@
   {
    "name": "developer",
    "title": "개발팀",
-   "version": 21,
+   "version": 22,
    "tools": [
     "web_search",
-    "github_search",
-    "github_read",
     "save_file"
    ],
    "model": "auto",
@@ -6893,13 +7089,15 @@
   {
    "name": "game_dev",
    "title": "게임개발팀",
-   "version": 3,
+   "version": 5,
    "tools": [
     "save_file"
    ],
    "model": "auto",
    "skills": [
+    "game-dev-core",
     "game-broken-crown",
+    "game-rail-shift",
     "game-genre-research",
     "game-video-analysis",
     "superpowers-systematic-debugging",
@@ -6912,7 +7110,7 @@
   {
    "name": "github_scout",
    "title": "오픈소스·프롬프트 탐색팀",
-   "version": 21,
+   "version": 22,
    "tools": [
     "github_search",
     "github_read",
@@ -6956,7 +7154,7 @@
   {
    "name": "researcher",
    "title": "시장조사팀",
-   "version": 21,
+   "version": 22,
    "tools": [
     "web_search",
     "google_search",
@@ -7153,207 +7351,243 @@
  ],
  "reports": [
   {
-   "file": "reports/daily-2026-12-12.md",
-   "title": "일일 리포트 2026-12-12",
-   "date": "2026-12-12T11:48+00:00"
+   "file": "reports/daily-2026-12-13.md",
+   "title": "일일 리포트 2026-12-13",
+   "date": "2026-12-13T09:32+00:00"
   },
   {
-   "file": "reports/doctor/2026-12-12.md",
-   "title": "🩺 자동 진단 2026-12-12 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-12T11:48+00:00"
-  },
-  {
-   "file": "reports/20261212-1137-상품-I0059.md",
-   "title": "상품 완성: The Ultimate AI-Powered Anti-Refund & Claim Defense Playbook for Luxury E",
-   "date": "2026-12-12T11:37+00:00"
+   "file": "reports/doctor/2026-12-13.md",
+   "title": "🩺 자동 진단 2026-12-13 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-13T09:32+00:00"
   },
   {
    "file": "reports/tool-check-2026-12-09.md",
    "title": "도구 검증 기록 (2026-12-09)",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/jobs/connection-test-002.md",
    "title": "connection-test-002",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/doctor/2026-12-10.md",
-   "title": "🩺 자동 진단 2026-12-10 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/game/COPY.md",
+   "title": "게임 제작 스킬·프롬프트 복붙 모음 (모든 게임 공통 + 게임별 프로필)",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/doctor/2026-12-03.md",
-   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-08.md",
-   "title": "🩺 자동 진단 2026-12-08 — 최근 2일 에러 6건 · 종류 6개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-30.md",
-   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-01.md",
-   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-29.md",
-   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-11.md",
-   "title": "🩺 자동 진단 2026-12-11 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/doctor/2026-12-12.md",
+   "title": "🩺 자동 진단 2026-12-12 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-04.md",
    "title": "🩺 자동 진단 2026-12-04 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-12-07.md",
-   "title": "🩺 자동 진단 2026-12-07 — 최근 2일 에러 6건 · 종류 6개",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/doctor/2026-11-28.md",
-   "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-09.md",
    "title": "🩺 자동 진단 2026-12-09 — 최근 2일 에러 2건 · 종류 2개",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-08.md",
+   "title": "🩺 자동 진단 2026-12-08 — 최근 2일 에러 6건 · 종류 6개",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-11.md",
+   "title": "🩺 자동 진단 2026-12-11 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-10.md",
+   "title": "🩺 자동 진단 2026-12-10 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-06.md",
    "title": "🩺 자동 진단 2026-12-06 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-05.md",
    "title": "🩺 자동 진단 2026-12-05 — 최근 2일 에러 3건 · 종류 3개",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-12-03.md",
+   "title": "🩺 자동 진단 2026-12-03 — 최근 2일 에러 2건 · 종류 2개",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-29.md",
+   "title": "🩺 자동 진단 2026-11-29 — 최근 2일 에러 2건 · 종류 1개",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/doctor/2026-11-30.md",
+   "title": "🩺 자동 진단 2026-11-30 — 최근 2일 에러 3건 · 종류 1개",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/doctor/2026-12-02.md",
    "title": "🩺 자동 진단 2026-12-02 — 최근 2일 에러 5건 · 종류 3개",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/daily-2026-12-04.md",
-   "title": "일일 리포트 2026-12-04",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/doctor/2026-12-07.md",
+   "title": "🩺 자동 진단 2026-12-07 — 최근 2일 에러 6건 · 종류 6개",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/daily-2026-12-09.md",
-   "title": "일일 리포트 2026-12-09",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/doctor/2026-12-01.md",
+   "title": "🩺 자동 진단 2026-12-01 — 최근 2일 에러 5건 · 종류 2개",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/daily-2026-11-30.md",
-   "title": "일일 리포트 2026-11-30",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/doctor/2026-11-28.md",
+   "title": "🩺 자동 진단 2026-11-28 — 최근 2일 에러 14건 · 종류 1개",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/daily-2026-12-01.md",
-   "title": "일일 리포트 2026-12-01",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-02.md",
-   "title": "일일 리포트 2026-12-02",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-03.md",
-   "title": "일일 리포트 2026-12-03",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-29.md",
-   "title": "일일 리포트 2026-11-29",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-06.md",
-   "title": "일일 리포트 2026-12-06",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-08.md",
-   "title": "일일 리포트 2026-12-08",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-28.md",
-   "title": "일일 리포트 2026-11-28",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-11.md",
-   "title": "일일 리포트 2026-12-11",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-11-27.md",
-   "title": "일일 리포트 2026-11-27",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-05.md",
-   "title": "일일 리포트 2026-12-05",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-10.md",
-   "title": "일일 리포트 2026-12-10",
-   "date": "2026-12-12T11:29+00:00"
-  },
-  {
-   "file": "reports/daily-2026-12-07.md",
-   "title": "일일 리포트 2026-12-07",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/daily-2026-12-12.md",
+   "title": "일일 리포트 2026-12-12",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/doctor/2026-11-27.md",
    "title": "🩺 자동 진단 2026-11-27 — 최근 2일 에러 50건 · 종류 4개",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/20261207-0237-파이프라인-daily_shorts_pipeline.md",
-   "title": "파이프라인: 매일 숏츠 제작 및 성과 기반 대본 개선 파이프라인",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/daily-2026-12-05.md",
+   "title": "일일 리포트 2026-12-05",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/20261126-0712-상품-I0019.md",
-   "title": "상품 완성: 무료 LLM 폴백 라우팅 마이크로SaaS 구축 가이드",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/daily-2026-11-27.md",
+   "title": "일일 리포트 2026-11-27",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-30.md",
+   "title": "일일 리포트 2026-11-30",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-04.md",
+   "title": "일일 리포트 2026-12-04",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-09.md",
+   "title": "일일 리포트 2026-12-09",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-07.md",
+   "title": "일일 리포트 2026-12-07",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
    "file": "reports/daily-2026-11-26.md",
    "title": "일일 리포트 2026-11-26",
-   "date": "2026-12-12T11:29+00:00"
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/20261123-1109-상품-I0001.md",
-   "title": "상품 완성: 퇴근이 빨라지는 초보를 위한 챗GPT 업무 자동화 가이드",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/daily-2026-12-08.md",
+   "title": "일일 리포트 2026-12-08",
+   "date": "2026-12-13T09:17+00:00"
   },
   {
-   "file": "reports/20261123-1243-상품-I0003.md",
-   "title": "상품 완성: 저품질 탈출부터 월 100만 원까지: AI 쿠팡 파트너스 자동화 가이드",
-   "date": "2026-12-12T11:29+00:00"
+   "file": "reports/daily-2026-12-03.md",
+   "title": "일일 리포트 2026-12-03",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-10.md",
+   "title": "일일 리포트 2026-12-10",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-25.md",
+   "title": "일일 리포트 2026-11-25",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-29.md",
+   "title": "일일 리포트 2026-11-29",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-06.md",
+   "title": "일일 리포트 2026-12-06",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-11.md",
+   "title": "일일 리포트 2026-12-11",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-02.md",
+   "title": "일일 리포트 2026-12-02",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-24.md",
+   "title": "일일 리포트 2026-11-24",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-12-01.md",
+   "title": "일일 리포트 2026-12-01",
+   "date": "2026-12-13T09:17+00:00"
+  },
+  {
+   "file": "reports/daily-2026-11-28.md",
+   "title": "일일 리포트 2026-11-28",
+   "date": "2026-12-13T09:17+00:00"
   }
  ],
  "runs": [
+  {
+   "ts": "2026-12-13T09:22:48+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 도쿄·오사카 소규모 뷰티 살롱 1인 원장 전용 AI 노쇼 방지 및 단골 유지 템플릿 30종 월 구독 패키지 (JP/BOOTH 및 일본 현지 소호 대상 다이렉트 랜딩페이지, 노션 및 라인(LINE) 연동 AI 노쇼 방지·재방문 유도 템플릿 30종 번들, 월 4,980엔 구독 모델 (초기 제작비 $200, 월 운영비 $30))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-13T09:21:56+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 도쿄 및 오사카 소규모 네일샵·속눈썹 1인 원장 전용 AI 예약 누락 방지 및 당일 취소 대응 템플릿 30종 월 구독 패키지 (JP/BOOTH 및 X(구 트위터) 1인 오가닉 마케팅, 수익 모델: 노션 템플릿 30종 번들 및 월간 업데이트 버전을 BOOTH 플랫폼을 통해 월 2,980엔(약 $20) 구독형으로 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-13T09:21:08+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: Japan 1-person AI Notion 업무 자동화 템플릿 (일본 현지 1인 크리에이터·소호 기업, AI 업무 효율화 수요/BOOTH, 템플릿 판매 (일회권·다운로드))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-13T09:20:13+00:00",
+   "agent": "researcher",
+   "model": "groq:openai/gpt-oss-120b",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지 (JP/note.com 및 자사 랜딩페이지 (Stripe 결제 연동), 건당 의뢰 대신 일본 이자카야 점주가 즉시 다운로드하여 사용하는 AI 릴스 프롬프트 및 시나리오 30종 번들 패키지를 9,800엔(약 $65)에 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-13T09:19:26+00:00",
+   "agent": "researcher",
+   "model": "gemini:gemini-flash-lite-latest",
+   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: JP 현지 AI 영상 편집·통역·프롬프트 제작 유료 서비스 (일본, AI 영상·통역·프롬프트 필요 창업자·기업/코코나라, 건당 의뢰 서비스 (퍼포먼스 기반))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
+  },
+  {
+   "ts": "2026-12-13T09:18:43+00:00",
+   "agent": "researcher",
+   "model": "groq:qwen/qwen3.8-27b",
+   "task": "JP 시장(ja)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: BOOTH, note, ココナラ, YouTube. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n가 거의 안 삼, 하루 유입 30~80명 — 유입 경로가 약함\n- 2026-12-08 개선으로 생존: 미국 인디 게임 개발 스튜디오 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 → 미국 텍사스 및 플로리다 중소 규모 인디 게임 스튜디오 전용 LLM API 비용 실시간 차단"
+  },
   {
    "ts": "2026-12-12T11:35:39+00:00",
    "agent": "researcher",
@@ -7389,42 +7623,6 @@
    "agent": "researcher",
    "model": "gemini:gemini-flash-lite-latest",
    "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 미국 소규모 이커머스 전용 AI 다국어 클레임 방어 및 환불 거절 템플릿 30종 번들 (미국 (Shopify 및 Etsy 1인 셀러)/Gumroad / Etsy, 디지털 제품 판매 (일회성 결제 $19~$29))\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-12T11:31:06+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "US 시장(en)에서 1인+AI가 30일 안에 첫 매출 가능한 온라인 사업 3개를 찾아라. 플랫폼 후보: Gumroad, Etsy, Fiverr, YouTube, Amazon KDP. 최근 수요 증거(검색량/판매순위/바이럴)를 웹검색으로 확인. 과거 실패 교훈 반영:\n중앙값 +152% (기준 40%·+30%))\n- 2026-12-07 개선으로 생존: 지방 전통시장 배달앱 입점 점주 전용 AI 실시간 리뷰 답글 및 클레임 방어 카피 자동화 팩 20종 → 서울·수도권 광장시장 및 노량진수산시장 외국인 관광객 맞춤형 AI 다국어 리뷰 방"
-  },
-  {
-   "ts": "2026-12-11T11:14:43+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 서울·수도권 프랜차이즈 가맹점주 전용 공인노무사 감수 AI 노동법·클레임 방어 응대 월 구독 패키지 (KR/네이버 스마트스토어 및 자사몰, 월 구독료 29,000원에 최신 노동법 업데이트가 반영된 AI 노무 템플릿 및 무제한 클레임 방어 스크립트 제공)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-11T11:13:53+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 서울·경기 지역 소규모 프랜차이즈 가맹점주 전용 AI 노무·클레임 방어 응대 템플릿 30종 번들 패키지 (KR/크몽 및 스마트스토어, B2B 디지털 템플릿 번들 판매: 30종 패키지 1회 49,000원)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-11T11:12:44+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI로 만든 마이크로 온라인 강의 클래스101 (대한민국 온라인 교육 시장/클래스101, 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-11T11:12:08+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: 서울·수도권 무인 카페 및 스터디카페 점주 전용 AI 키오스크 매출 상승 안내문 및 클레임 방어 템플릿 30종 번들 패키지 (KR/네이버 스마트스토어, 네이버 스마트스토어를 통해 무인 매장 점주용 AI 안내문·클레임 방어 템플릿 30종을 디지털 파일(PDF 및 노션 링크) 형태로 단건 29,000원에 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
-  },
-  {
-   "ts": "2026-12-11T11:11:15+00:00",
-   "agent": "researcher",
-   "model": "gemini:gemini-flash-lite-latest",
-   "task": "다음 사업/자동화의 수익 가능성을 인터넷으로 확인하라: AI 기반 디지털 템플릿·프린트상품 스마트스토어 (대한민국 온라인 마켓/스마트스토어, 판매)\n경쟁 상품 가격대·판매량(리뷰 수)·검색 수요·실패 사례를 찾아 숫자와 출처 URL 위주로 10줄 이내로 보고."
   }
  ],
  "errors": [],
@@ -7437,79 +7635,86 @@
  ],
  "news": [
   {
-   "source": "Product Hunt",
-   "category": "product",
-   "title": "Athletica",
-   "url": "https://www.producthunt.com/products/athletica-3"
+   "source": "구글 트렌드 JP",
+   "category": "trend",
+   "title": "オリコンランキング",
+   "url": "https://www.google.com/search?q=%E3%82%AA%E3%83%AA%E3%82%B3%E3%83%B3%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0"
+  },
+  {
+   "source": "구글 트렌드 US",
+   "category": "trend",
+   "title": "eddie hearn",
+   "url": "https://www.google.com/search?q=eddie%20hearn"
+  },
+  {
+   "source": "구글 트렌드 KR",
+   "category": "trend",
+   "title": "밴쿠버 화이트캡스 fc 대 세인트루이스 시티 sc 순위",
+   "url": "https://www.google.com/search?q=%EB%B0%B4%EC%BF%A0%EB%B2%84%20%ED%99%94%EC%9D%B4%ED%8A%B8%EC%BA%A1%EC%8A%A4%20fc%20%EB%8C%80%20%EC%84%B8%EC%9D%B8%ED%8A%B8%EB%A3%A8%EC%9D%B4%EC%8A%A4%20%EC%8B%9C%ED%8B%B0%20sc%20%EC%88%9C%EC%9C%84"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "Tappla",
-   "url": "https://www.producthunt.com/products/tappla"
+   "title": "Sitepeel",
+   "url": "https://www.producthunt.com/products/sitepeel"
   },
   {
    "source": "Product Hunt",
    "category": "product",
-   "title": "POKO",
-   "url": "https://www.producthunt.com/products/poko"
+   "title": "kotodayori",
+   "url": "https://www.producthunt.com/products/kotodayori"
+  },
+  {
+   "source": "Product Hunt",
+   "category": "product",
+   "title": "ArtifactKit",
+   "url": "https://www.producthunt.com/products/artifactkit"
   },
   {
    "source": "blog.github.com",
    "category": "tech",
-   "title": "Secure your repository in two minutes with gh secure",
-   "url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/"
+   "title": "Art of play in the age of AI",
+   "url": "https://blog.github.com/news-insights/company-news/art-of-play-in-the-age-of-ai/"
+  },
+  {
+   "source": "blog.github.com",
+   "category": "tech",
+   "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+   "url": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/"
+  },
+  {
+   "source": "blog.github.com",
+   "category": "tech",
+   "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+   "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
   },
   {
    "source": "rss.itmedia.co.jp",
    "category": "tech",
-   "title": "大成建設、自走ロボットで屋内植栽に全自動給水 エレベーターやセキュリティゲートと連携し複数階に対応",
-   "url": "https://built.itmedia.co.jp/bt/articles/2612/08/news057.html"
-  },
-  {
-   "source": "rss.itmedia.co.jp",
-   "category": "tech",
-   "title": "「AI×建設」ニュース10選 2026年度Q2（7～9月）",
-   "url": "https://built.itmedia.co.jp/bt/articles/2612/09/news011.html"
-  },
-  {
-   "source": "rss.itmedia.co.jp",
-   "category": "tech",
-   "title": "積水ハウスが共同建築「SI事業」でアルプスピアホームと提携、信州エリア初の参画",
-   "url": "https://built.itmedia.co.jp/bt/articles/2612/09/news081.html"
+   "title": "三菱電機はいかに「パズルキューブ世界最速」を奪還したのか カギは見える化",
+   "url": "https://monoist.itmedia.co.jp/mn/articles/2612/11/news051.html"
   },
   {
    "source": "qsantos.fr",
    "category": "tech",
-   "title": "Making a dumb TV just smart enough",
-   "url": "https://qsantos.fr/2026/11/19/making-a-dumb-tv-just-smart-enough/"
+   "title": "Espressif’s Automatic Reset",
+   "url": "https://qsantos.fr/2025/05/09/espressifs-automatic-reset/"
   },
   {
    "source": "qsantos.fr",
    "category": "tech",
-   "title": "Hacking radiators for fun and no profit",
-   "url": "https://qsantos.fr/2026/11/20/hacking-radiators-for-fun-and-no-profit/"
-  },
-  {
-   "source": "GIGAZINE",
-   "category": "tech",
-   "title": "Facebook代替を目指すSNS「Theta」が開始2日で2年先の目標を上回る登録者を獲得、デンマークの協同組合が「市民の手で運営」を目標にオープンソースで開発",
-   "url": "https://gigazine.net/news/20261211-danish-sns-theta/"
-  },
-  {
-   "source": "GIGAZINE",
-   "category": "tech",
-   "title": "Windows・macOS・LinuxでローカルとクラウドのAIを使い分け会議の文字起こし・複数話者認識・音声文字入力・音声や動画ファイルの書き起こしができるオープンソースアプリ「OpenWhispr」",
-   "url": "https://gigazine.net/news/20261211-openwhispr/"
-  },
-  {
-   "source": "GIGAZINE",
-   "category": "tech",
-   "title": "「XBOXをボイコットしよう」とBig Walkの開発元がThe Game Awardsの受賞スピーチで発言、Microsoftも声明を発表",
-   "url": "https://gigazine.net/news/20261212-xbox-responds-big-walk-creator-boycott-call/"
+   "title": "Talking to Espressif’s Bootloader",
+   "url": "https://qsantos.fr/2025/05/15/talking-to-espressifs-bootloader/"
   }
  ],
  "sources": [
+  {
+   "name": "infodocket.com",
+   "category": "business",
+   "origin": "AI 추천",
+   "added": "2026-12-13",
+   "removed": null
+  },
   {
    "name": "digitaltoday.co.kr",
    "category": "business",
@@ -7765,6 +7970,12 @@
  ],
  "commands": [
   {
+   "ts": "2026-12-13T09:32:04+00:00",
+   "cmd": "schedule",
+   "ok": true,
+   "output": " AI 이미지 human brain 3d model: ai_059b5daeb537.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 46초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎨 AI 이미지 neural explosion animation: ai_06806bb8f526.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 adrenaline rush simulation: ai_9305dbe6cd27.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 angry brain scan: ai_0a3d2f677b56.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 red warning light 3d: ai_23ce418d925b.jpg\n  ⏳ 무료 이미지 AI 잠깐 대기 45초\n  🎨 AI 이미지 heartbeat increase animation: ai_9c182a38306c.jpg\n  🎨 AI 이미지 ai lab experiment: ai_52b5c82aa0ac.jpg\n  ⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/034.mp4 (40.7초)\n line 367, in refresh_grant\n    _client._handle_error_response(response_data, retryable_error)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/oauth2/_client.py\", line 76, in _handle_error_response\n    raise exceptions.RefreshError(\ngoogle.auth.exceptions.RefreshError: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})\n## 블로그 자동 게시\n- 실패: RefreshError: ('invalid_grant: Bad Request', {'error': 'invalid_grant', 'error_description': 'Bad Request'})\n## 📦 AI 실사 드라마 보관함\n- 4편 대기 (드라마 계정 연결 전 · PC google_login_story.bat)\n## 자동 파이프라인\n- 오늘 실행할 것 없음\n## 에이전트 업그레이드\n- content_creator → v22\n- developer → v22\n- github_scout → v22\n- researcher → v22\n## 🤵 비서 자가 학습\n- 아직 작업 기록 없음\n## 작업큐\n새 작업 없음\n## 🩺 자동 진단\n🩺 에러 2건(종류 2개) 진단 → reports/doctor/2026-12-13.md (AI 진단 2건)\n## 현황\n```\n오늘 비용 $0.0 / $3.0\n아이디어 64개 · 진행중 12 · 탈락 32\n  I0023 제조/물류 중견기업용 온프레미스 LLM API 장애 자동 복구 게이트웨이 라이선스 및 연동 컨설팅 패키지 [KR] 매출 $0 ROI +0% 15일차\n  I0025 금융 및 핀테크 규제 산업용 LLM API 보안 감사 및 데이터 마스킹 게이트웨이 구축 대행 컨설팅 [KR] 매출 $0 ROI +0% 13일차\n  I0031 일본 게임 개발 스튜디오(Indie Game Dev) 전용 LLM API 비용 실시간 차단 및 번역 최적화 봇 30종 번들 패키지 [JP] 매출 $0 ROI +0% 10일차\n  I0034 Z세대 대인관계 불안 특화 AI 음성 멘탈케어 마이크로 웨비나 & 챌린지 패키지 [US] 매출 $0 ROI +0% 9일차\n  I0037 미국 마이애미 에어비앤비 슈퍼호스트 전용 AI 인테리어 포스터 및 다이닝 가이드 묶음 30종 패키지 [US] 매출 $0 ROI +0% 8일차\n  I0042 일본 개인 VTuber 전용 4K 해상도 검증 완료 3D 방송용 방 배경 및 썸네일 30종 번들 패키지 [JP] 매출 $0 ROI +0% 7일차\n  I0043 미국 세무사(EA) 전용 LLM API 비용 초과 차단 및 부서별 일일 과금 리포트 자동화 봇 [US] 매출 $0 ROI +0% 7일차\n  I0048 미국 소규모 세무사무소(EA / CPA) 전용 LLM API 비용 통제 및 부서별 과금 리포트 자동화 봇 30종 번들 [미국 소규모 세무/회계법인] 매출 $0 ROI +0% 5일차\n  I0050 일본 도쿄·오사카 소규모 이자카야 및 바 전용 AI 인스타 릴스 자동화 30종 번들 패키지 [JP] 매출 $0 ROI +0% 4일차\n  I0054 AI Instagram‑Reels automation prompt set for izakaya/bar owners [Japanese tiny bar & izakaya owners (global English market)] 매출 $0 ROI +0% 3일차\n  I0056 서울·수도권 무인 카페 및 스터디카페 점주 전용 AI 키오스크 매출 상승 안내문 및 클레임 방어 템플릿 30종 번들 패키지 [KR] 매출 $0 ROI +0% 2일차\n  I0059 미국 캘리포니아 및 뉴욕 소규모 럭셔리 핸드메이드·주얼리 1인 셀러 전용 AI 악성 클레임 방어 및 환불 거절 템플릿 30종 번들 패키지 [US] 매출 $0 ROI +0% 1일차\n  에이전트 analyst: 평균 8.5점 (2회)\n  에이전트 content_creator: 평균 2.0점 (1회)\n  에이전트 developer: 평균 2.5점 (2회)\n  에이전트 github_scout: 평균 5.5점 (2회)\n  에이전트 researcher: 평균 5.5점 (2회)\n  에이전트 sales: 평균 9.0점 (2회)\n  에이전트 viral_analyst: 평균 9.0점 (1회)\n```"
+  },
+  {
    "ts": "2026-12-12T11:48:04+00:00",
    "cmd": "schedule",
    "ok": true,
@@ -7817,12 +8028,6 @@
    "cmd": "story new \"패션에 진심인 Z세대 손녀 루미(분홍·민트 투톤 머리)와 뭐든 옛날 방식으로 해결하는 백발 할머니 순자, 그리고 늘 사고를 키우는 통통한 고양이 모찌의 한 지붕 대결 — 매번 할머니의 엉뚱한 한 수가 마지막에 이긴다\" --genre \"애니 코미디\" --visual anime --minutes 0.6",
    "ok": true,
    "output": "⚠️ Gemini 이미지 불가(429) → 무료 이미지 AI(Pollinations)로\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n📚 시리즈 '할머니의 핑크빛 레시피' (grandmas-pink-recipe) — 인물 3명 · 작가 무료 AI(JSON 모드)\n🧑 루미 참조 사진 완료\n🧑 순자 참조 사진 완료\n🧑 모찌 참조 사진 완료\n  ⏳ 무료 이미지 AI 잠깐 대기 36초\n  ⏳ 무료 이미지 AI 잠깐 대기 43초\n  ⏳ 무료 이미지 AI 잠깐 대기 44초\n  ⚠️ Flow 자동 모드 불가(Omni 429) — AI Studio 결제 연결이 필요할 수 있어요 → 무료 영상/그림\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-00.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-01.mp4\n  🎞️ 사진→영상 (wan2-2-fp8da-aoti-faster) ep01-02.mp4\n  ⏳ 무료 이미지 AI 잠깐 대기 5초\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-2-fp8da-aoti-faster) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(ltx-video-distilled) → 다음 AI\n  ⏳ 무료 영상 AI 오늘 사용량 끝(wan2-1-fast) → 다음 AI\n  ⚠️ 무료 영상 AI 모두 사용량 끝 → 나머지 장면은 사진 줌 효과 (HF_TOKEN 넣으면 하루 사용량이 늘어요)\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 33초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 39초\n  ⏳ 무료 이미지 AI 잠깐 대기 35초\n  ⏳ 무료 이미지 AI 잠깐 대기 40초\n  ⏳ 무료 이미지 AI 잠깐 대기 13초\n  ⏳ 무료 이미지 AI 잠깐 대기 34초\n  ⏳ 무료 이미지 AI 잠깐 대기 42초\n🎬 할머니의 핑크빛 레시피 1화 '🧹 Grandma's Broom Controls Reality!' — 장면 12개 · 작가 무료 AI(JSON 모드)\n🤖 Flow 자동 모드: 남은 예산 $5.00 → ⭐장면부터 최대 4개 자동 생성 시도\n🖼 장면 12개: 🤖 Flow 자동 0 · 🗣️ 말하는 영상 0 · 직접 올린 Flow 영상 0 · Gemini Veo 0 · 무료 움직임 3 · 사진 9 · 자막 없음\n🔒 스토리 채널 연결 전 → 비공개 업로드 (google_login_story.bat 실행하면 그 채널에 공개)\n⚠️ Gemini 영상 불가(429) — AI Studio 결제 연결이 필요할 수 있어요\n✅ /home/runner/work/link/link/shorts_factory/out/story-grandmas-pink-recipe-ep01.mp4 (21.1초)\n📦 드라마 계정 연결 전 → 메인 채널에 안 올리고 보관함에 저장 (4편 대기) · PC에서 google_login_story.bat 로 다른 계정을 연결하면 자동 업로드"
-  },
-  {
-   "ts": "2026-12-06T19:22:13+00:00",
-   "cmd": "motion learn \"애니 코미디 쇼츠\" https://youtube.com/shorts/z4L2zPo58Kg https://youtube.com/shorts/vSl7bFSOFIs https://youtube.com/shorts/QRueEDjlIDQ https://youtube.com/shorts/ehHze18Pz7A https://youtube.com",
-   "ok": true,
-   "output": "🎬 '애니 코미디 쇼츠' 레퍼런스 스타일 바이블 저장 → skills/style-애니-코미디-쇼츠.md (레퍼런스 5/5개 분석) · 이 장르 대본·Flow 프롬프트에 자동 반영"
   }
  ],
  "pipelines": [
@@ -8239,6 +8444,11 @@
  ],
  "previews": [
   {
+   "file": "034.mp4",
+   "title": "AI에게 사람이 화날 때 뇌 속에서 벌어지는 일을 3D로 시뮬레이션해달라 해봤더니",
+   "date": "2026-12-13"
+  },
+  {
    "file": "033.mp4",
    "title": "AI에게 1년 동안 스마트폰을 터치한 총 횟수를 3D로 시뮬레이션해달라 해봤더니",
    "date": "2026-12-12"
@@ -8252,11 +8462,6 @@
    "file": "031.mp4",
    "title": "AI에게 1년 동안 스마트폰으로 걸은 총 거리를 3D로 시뮬레이션해달라 해봤더니",
    "date": "2026-12-10"
-  },
-  {
-   "file": "030.mp4",
-   "title": "AI에게 1년 동안 스마트폰으로 본 스크롤 총거리를 3D로 시뮬레이션해달라 해봤더니",
-   "date": "2026-12-09"
   }
  ],
  "studio": {
@@ -8274,6 +8479,13 @@
   "ai_images": true,
   "per_day": 1,
   "queue": [
+   {
+    "id": "034",
+    "title": "AI에게 사람이 화날 때 뇌 속에서 벌어지는 일을 3D로 시뮬레이션해달라 해봤더니",
+    "hook": "AI에게 욱할 때 뇌를 3D로 보여달라 했더니, 당신의 뇌세포 100개가 순식간에 차단되는 이유를 아시나요?",
+    "score": 56,
+    "lines": 7
+   },
    {
     "id": "033",
     "title": "AI에게 1년 동안 스마트폰을 터치한 총 횟수를 3D로 시뮬레이션해달라 해봤더니",
@@ -8322,16 +8534,9 @@
     "hook": "여러분은 100년 뒤 서울 도로가 어떻게 바뀔지 아시나요?",
     "score": 56,
     "lines": 7
-   },
-   {
-    "id": "026",
-    "title": "AI에게 1초 만에 외국인 친구 사귀는 법을 물어봤더니 생긴 일",
-    "hook": "여러분, 실시간 음성 번역 AI 안 쓰면 앞으로 외국인 친구 사귈 때 3배 이상 손해 보는 거 아시나요?",
-    "score": 60,
-    "lines": 7
    }
   ],
-  "queue_total": 24,
+  "queue_total": 25,
   "last": {
    "ts": "2026-11-25T17:24:49+00:00",
    "cmd": "shorts --private --topic \"Ai가 과연 얼마나 사람처럼 영상을만들수있을까?\"",
@@ -9785,7 +9990,7 @@
   "steps": [
    {
     "name": "사업 발굴",
-    "n": 61,
+    "n": 64,
     "done": true
    },
    {
