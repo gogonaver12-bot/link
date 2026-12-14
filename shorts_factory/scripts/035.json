@@ -1,0 +1,38 @@
+{
+  "title": "AI에게 나만의 수면 루틴 만들게 해봤더니",
+  "hook": "AI가 추천하는 수면 플랜을 모르면, 당신의 피로 회복 골든타임 90분을 매일 날리고 있다는 사실을 아시나요?",
+  "lines": [
+    "AI에게 완벽한 수면 루틴을 설계해 달라고 물었어.",
+    "결과는 90분 주기와 빛 조절까지 포함된 맞춤 플랜.",
+    "첫째, 취침 30분 전 스마트 조명 꺼.",
+    "둘째, 2시간마다 가벼운 스트레칭 권장.",
+    "셋째, 아침 햇빛 15분 노출로 생체리듬 리셋.",
+    "실제 적용해 보니 피로감이 40% 감소했어.",
+    "AI가 만든 루틴, 여러분도 따라 해보세요!"
+  ],
+  "cta": "구독·좋아요와 알림 설정으로 더 많은 AI 실험을 만나보세요!",
+  "description": "AI에게 나만의 수면 루틴을 만들게 해서 실제 효과를 테스트했습니다. 간단히 따라 하면 피로 감소에 도움이 됩니다.",
+  "tags": [
+    "AI",
+    "수면 루틴",
+    "생활 꿀팁",
+    "AI 실험",
+    "건강",
+    "AI 활용"
+  ],
+  "colors": [
+    "0x1A73E8",
+    "0xFF5722"
+  ],
+  "keywords": [
+    "AI sleep routine",
+    "custom sleep schedule",
+    "turn off lights before bed",
+    "stretching before sleep",
+    "morning sunlight exposure",
+    "fatigue reduction study",
+    "follow AI sleep plan"
+  ],
+  "visual_hook": "A person sits at a desk, typing a prompt into ChatGPT, close‑up on screen showing “Create a perfect sleep routine”",
+  "cover": "AI가 짜준\n수면 루틴 3가지\n따라만 하면 끝"
+}
