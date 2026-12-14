@@ -43,7 +43,8 @@ def _slug(s):
     return re.sub(r"[^\w가-힣ぁ-んァ-ン一-龥]+", "-", s)[:40].strip("-") or "section"
 
 
-def make(idea_id, pages=30):
+def make(idea_id, pages=30, writers=None):
+    """writers: ['provider:model', ...] 주면 장마다 돌아가며 다른 AI가 집필 (실패 시 자동 AI)."""
     idea = _idea(idea_id)
     lang = LANG_NAME.get(_lang(idea), "한국어")
     out = store.WORKSPACE / "products" / idea_id
@@ -62,7 +63,8 @@ def make(idea_id, pages=30):
                                     + "\n".join(f"{n}. {s['title']}" for n, s in enumerate(sections, 1)) + "\n", encoding="utf-8")
     texts, used = [], set()
     for n, s in enumerate(sections, 1):
-        text, model = providers.complete(
+        spec = {"tier": "worker", "tools": [], "model": writers[(n - 1) % len(writers)]} if writers else None
+        text, model = _write(spec,
             f"상품: {outline['title']} — {outline['subtitle']}\n대상: {outline['target']}\n"
             f"지금 쓸 장: {n}장 {s['title']}\n다룰 점: {'; '.join(s['points'])}\n\n"
             f"이 장의 본문을 {lang}로 약 {per}자 써라. 실제 예시·단계별 방법·체크리스트·복붙해서 쓸 수 있는 프롬프트나 템플릿을 넣고, "
@@ -94,6 +96,17 @@ def make(idea_id, pages=30):
                   f"- 팔리면 앱 💵매출 기록\n\n## 판매 페이지\n{listing}\n", encoding="utf-8")
     return {"title": outline["title"], "sections": len(sections), "chars": sum(len(t) for _, t in texts),
             "pdf": bool(pdf), "report": f"reports/{rp.name}", "models": sorted(used)}
+
+
+def _write(spec, prompt, system, agent):
+    try:
+        return providers.complete(prompt, system=system, agent=agent, spec=spec)
+    except llm.BudgetExceeded:
+        raise
+    except Exception:
+        if not spec:
+            raise
+        return providers.complete(prompt, system=system, agent=agent)  # 지정 AI 실패 → 자동 선택
 
 
 def rebuild_pdf(idea_id):

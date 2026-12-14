@@ -1,0 +1,77 @@
+name: money-jackpot
+# 💰 모든 AI가 돈 되는 사업 1개씩 제안 → 서로 채점 → 1등 상품 제작
+# 실행: jarvis/money.txt(방향 힌트) 수정 후 push, 또는 Actions 탭에서 수동 실행
+on:
+  workflow_dispatch:
+    inputs:
+      hint: { description: "방향 힌트(비워도 됨)", default: "" }
+  push:
+    paths: ["jarvis/money.txt", ".github/workflows/money.yml"]
+
+permissions: { contents: write }
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: jackpot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY || secrets.CLAUDE_API }}   # 다른 이름으로 저장해도 인식
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API || secrets.GOOGLE_AI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY || secrets.CHATGPT_API_KEY || secrets.CHATGPT_API || secrets.GPT_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
+          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
+          CLOVA_API_KEY: ${{ secrets.CLOVA_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY || secrets.YOUTUBE_API }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN || secrets.HUGGINGFACE_TOKEN }}
+          HF_API_KEY_ID: ${{ secrets.HF_API_KEY_ID }}
+          HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
+          GH_SEARCH_TOKEN: ${{ secrets.GH_SEARCH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}
+          YOUTUBE_OAUTH_REFRESH_TOKEN: ${{ secrets.YOUTUBE_OAUTH_REFRESH_TOKEN }}
+          YOUTUBE_STORY_REFRESH_TOKEN: ${{ secrets.YOUTUBE_STORY_REFRESH_TOKEN }}
+          AUDIO_KEY: ${{ secrets.AUDIO_KEY }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          PYTHONUNBUFFERED: "1"   # 실행 중 진행 상황이 로그에 바로 보이게
+          HINT: ${{ github.event.inputs.hint }}
+        run: |
+          set -o pipefail
+          H="${HINT:-$(cat jarvis/money.txt 2>/dev/null)}"
+          STATUS=0
+          python -m mother money "$H" 2>&1 | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY" || STATUS=$?
+          python -m mother record "$STATUS" out.txt "money" || true
+          exit $STATUS
+      - name: save results
+        if: always()
+        run: |
+          git config user.name "mother-agent"
+          git config user.email "mother-agent@users.noreply.github.com"
+          git add -A -- data reports workspace || true
+          git diff --cached --quiet || git commit -qm "money: jackpot $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break || sleep 5; done

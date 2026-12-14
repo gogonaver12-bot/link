@@ -196,6 +196,8 @@ def main(argv=None):
     pc.add_argument("action"); pc.add_argument("command", nargs="?", default="")
     pa = sp.add_parser("app", help="JARVIS PC 프로그램: 내 PC에서 앱을 열고 명령을 이 PC에서 바로 실행 (JARVIS.bat)")
     pa.add_argument("--port", type=int, default=8765); pa.add_argument("--no-browser", action="store_true")
+    mn = sp.add_parser("money", help='💰 모든 AI가 돈 되는 사업 1개씩 제안→서로 채점→1등 상품 제작: money ["방향 힌트"]')
+    mn.add_argument("hint", nargs="?", default="")
     sp.add_parser("hub", help="스킬·프롬프트·에이전트를 .claude/ 로 묶어 모든 세션이 쓰게 함")
     sp.add_parser("bisa", help='AI 비서: bisa "오더"(PPT 강의·조사자료·이미지 자동) / list / add / plugin / feedback / upgrade / sessions / absorb'
                   ).add_argument("words", nargs="*")
@@ -291,6 +293,10 @@ def main(argv=None):
             for it, m, act in rows:
                 p(f"{it['id']} {act.upper()} ROI {m['roi']:+.0%} 매출 ${m['revenue']} | {plans.get(it['id'], {}).get('plan', '')}")
             p("진행중 사업 없음" if not rows else "")
+    elif x.cmd == "money":
+        from . import jackpot
+        r = jackpot.run(x.hint)
+        p(f"🏆 {r['winner']} ({r['score']}점, {r['id']}) · 참가 AI {r['ais']}개 · 상품 {'완성' if r['made'] else '실패'} → {r['report']}")
     elif x.cmd == "ai":
         if x.action == "status":
             p(providers.status())
