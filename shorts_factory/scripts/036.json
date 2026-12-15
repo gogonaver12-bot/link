@@ -1,0 +1,35 @@
+{
+  "title": "AI가 절대 못 하는 단어, 직접 시켜봤더니",
+  "hook": "여러분, AI가 만든 2024년 최신 과일 이미지, 왜 씨앗이 꼬여 있나요? 손해를 피하려면 직접 확인해 보세요?",
+  "lines": [
+    "AI에게 '존재하지 않는 과일'을 그려달라고 시켰습니다.",
+    "결과는 생각보다 너무 완벽하게 나왔습니다.",
+    "하지만 자세히 보면 기이한 결함이 보입니다.",
+    "씨앗이 꼬인 채로 과일 속에 박혀 있습니다.",
+    "AI는 논리보다 형태를 먼저 학습하다 보니 자주 범합니다.",
+    "이런 비논리적 디테일이 AI 그림의 결정적 단서가 됩니다."
+  ],
+  "cta": "댓글로 다른 과제를 제안해주세요.",
+  "description": "AI 이미지 생성의 한계를 시험해봤습니다. 존재하지 않는 개념을 묘사할 때 나타나는 반복적인 오류 패턴을 분석했습니다. AI예술, 생성형AI, 이미지결함 분석.",
+  "tags": [
+    "AI",
+    "이미지생성",
+    "AI결함",
+    "숏츠",
+    "F_ai-LAB",
+    "실험"
+  ],
+  "colors": [
+    "0xFF0000",
+    "0x000000"
+  ],
+  "keywords": [
+    "AI image generation",
+    "AI flaws",
+    "impossible fruit",
+    "AI art test",
+    "seed logic error"
+  ],
+  "visual_hook": "Extreme close-up of a bizarre, glowing purple fruit with twisted, metallic-looking seeds embedded in its skin, held by a gloved hand in a dark lab.",
+  "cover": "가짜 과일 판별법\n꼭 알아야 할 3가지"
+}
