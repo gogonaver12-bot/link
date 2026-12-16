@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>근육 움직임 학습</title>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--sub:#5d667a;--line:#e2e5ee;--accent:#3b6df0;--ag:#e0453a;--agS:#9e2018;--an:#2f7de1;--anS:#1b4f96;--other:#b9bfcc;--skin:#f3d9c4;--bone:#f4ead6;--boneS:#b59a63;--ok:#1f9d61;--soft:#eef3ff}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--sub:#5d667a;--line:#e2e5ee;--accent:#3b6df0;--ag:#e0453a;--agS:#9e2018;--an:#8a5cd6;--anS:#52318f;--other:#b9bfcc;--skin:#f3d9c4;--bone:#f4ead6;--boneS:#b59a63;--ok:#1f9d61;--soft:#eef3ff}
 @media (prefers-color-scheme:dark){:root{--bg:#11141b;--card:#1a1f28;--ink:#e8ebf2;--sub:#a1a9b9;--line:#2b3240;--accent:#7a9bff;--other:#4a5262;--skin:#3a3230;--bone:#d9ccb0;--boneS:#8f7a4e;--ok:#4cc38a;--soft:#222a3a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
@@ -19,6 +19,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 h2{margin:6px 0 4px;font-size:22px}h3{margin:14px 0 6px;font-size:16px}
 .sub{color:var(--sub);font-size:14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;margin-bottom:4px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:14px;cursor:pointer}
 .chip.on{border-color:var(--accent);color:var(--accent);font-weight:700}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
@@ -490,8 +491,8 @@ function mountStage(el, cfg) {
   const mv = MV[cfg.move], sc = SCENES[mv.scene], J = sc.J;
   const ids = MUSCLES.filter(m => MV[m.move].scene === mv.scene).map(m => m.id);
   const order = ids.slice().sort((a, b) => (cfg.roles[a] === 'ag') - (cfg.roles[b] === 'ag') || (!!cfg.roles[a]) - (!!cfg.roles[b]));
-  const Lmax = {};
-  ids.forEach(id => { let mx = 0; for (let k = 0; k <= 24; k++) mx = Math.max(mx, geomAt(M[id], J, mv.a0 + (mv.a1 - mv.a0) * k / 24).L); Lmax[id] = mx; });
+  const Lmax = {}, Lmin = {};
+  ids.forEach(id => { let mx = 0; for (let k = 0; k <= 24; k++) mx = Math.max(mx, geomAt(M[id], J, mv.a0 + (mv.a1 - mv.a0) * k / 24).L); Lmax[id] = mx; let mn = 1e9; for (let k = 0; k <= 24; k++) mn = Math.min(mn, geomAt(M[id], J, mv.a0 + (mv.a1 - mv.a0) * k / 24).L); Lmin[id] = mn; });
 
   const col = r => r === 'ag' ? ['var(--ag)', 'var(--agS)'] : r === 'an' ? ['var(--an)', 'var(--anS)'] : ['var(--other)', 'var(--other)'];
   el.innerHTML = `
@@ -502,8 +503,8 @@ function mountStage(el, cfg) {
         return `<g opacity="${op}"><path id="t-${id}" fill="none" stroke="${f}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
         <path id="bo-${id}" fill="none" stroke="${s}" stroke-linecap="round"/><path id="b-${id}" fill="none" stroke="${f}" stroke-linecap="round"/><path id="h-${id}" fill="none" stroke="#fff" stroke-linecap="round" opacity=".26"/></g>`; }).join('')}
       <circle cx="${J[0]}" cy="${J[1]}" r="4" fill="var(--ink)" opacity=".6"/>
-      ${cfg.focus ? `<g id="oi"><circle id="o-dot" r="7" fill="#1f9d61" stroke="#fff" stroke-width="2"/><text id="o-t" font-size="12" font-weight="700" fill="#1f9d61">기시</text>
-        <circle id="i-dot" r="7" fill="#f2a516" stroke="#fff" stroke-width="2"/><text id="i-t" font-size="12" font-weight="700" fill="#d48700">정지</text></g>` : ''}
+      ${cfg.focus ? `<g id="oi"><circle id="o-dot" r="7" fill="#2f6fe0" stroke="#fff" stroke-width="2"/><text id="o-t" font-size="12" font-weight="700" fill="#2f6fe0">기시</text>
+        <circle id="i-dot" r="7" fill="#1f9d61" stroke="#fff" stroke-width="2"/><text id="i-t" font-size="12" font-weight="700" fill="#14794a">정지</text></g>` : ''}
       <rect x="0" y="0" width="400" height="24" fill="var(--card)" opacity=".85"/><text x="8" y="16" font-size="12" fill="var(--sub)">${sc.view}</text>
       <text id="ang" x="392" y="410" text-anchor="end" font-size="13" fill="var(--sub)"></text>
     </svg>
@@ -511,7 +512,13 @@ function mountStage(el, cfg) {
       <input type="range" id="sl" min="0" max="1000" value="0" aria-label="움직임 위치"><label>속도 <select id="sp"><option value=".5">느리게</option><option value="1" selected>보통</option><option value="1.8">빠르게</option></select></label></div>
     <div class="legend"><span><i class="dot" style="background:var(--ag)"></i>주동근: 수축(짧아지고 두꺼워짐)</span>
       ${Object.values(cfg.roles).includes('an') ? '<span><i class="dot" style="background:var(--an)"></i>길항근: 늘어남(얇아짐)</span>' : ''}
-      ${cfg.focus ? '<span><i class="dot" style="background:#1f9d61"></i>기시(고정된 쪽)</span><span><i class="dot" style="background:#f2a516"></i>정지(움직이는 쪽)</span>' : ''}</div>`;
+      ${cfg.focus ? '<span><i class="dot" style="background:#2f6fe0"></i>기시(고정된 쪽)</span><span><i class="dot" style="background:#1f9d61"></i>정지(움직이는 쪽)</span>' : ''}</div>
+    <svg viewBox="0 0 400 78" style="width:100%;margin-top:8px;border-top:1px dashed var(--line)" aria-label="원리 모델">
+      <text x="8" y="14" font-size="11" fill="var(--sub)">원리 모델 — 기시·정지·근육</text>
+      <rect x="14" y="22" width="46" height="32" rx="6" fill="#2f6fe0"/><text x="37" y="43" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">기시</text>
+      <rect id="mm-m" x="60" y="30" width="150" height="16" fill="var(--ag)" stroke="var(--agS)" stroke-width="1.5"/>
+      <rect id="mm-g" x="210" y="22" width="46" height="32" rx="6" fill="#1f9d61"/><text id="mm-gt" x="233" y="43" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">정지</text>
+      <text id="mm-s" x="200" y="72" font-size="12" fill="currentColor" text-anchor="middle"></text></svg>`;
 
   const q = s => el.querySelector(s);
   const st = { raf: 0, phase: 0, playing: true, speed: 1, last: performance.now() };
@@ -542,6 +549,9 @@ function mountStage(el, cfg) {
         q('#i-t').setAttribute('x', i[0] + 10); q('#i-t').setAttribute('y', i[1] + 18);
       }
     });
+    const fid = cfg.focus || ids.find(i => cfg.roles[i] === 'ag'), gf = geomAt(M[fid], J, th), rr = Math.max(0, Math.min(1, (gf.L - Lmin[fid]) / ((Lmax[fid] - Lmin[fid]) || 1))), gap = 34 + 180 * rr, hh = 12 + 12 * (1 - rr);
+    q('#mm-m').setAttribute('width', gap); q('#mm-m').setAttribute('height', hh); q('#mm-m').setAttribute('y', 38 - hh / 2); q('#mm-g').setAttribute('x', 60 + gap); q('#mm-gt').setAttribute('x', 83 + gap);
+    q('#mm-s').textContent = (cfg.roles[fid] === 'an' ? !forward : forward) ? '수축 → 기시·정지가 가까워지고 근육이 두꺼워져요' : '이완 → 기시·정지가 멀어지고 근육이 길어져요';
     q('#ang').textContent = `${sc.name} 각도 ${Math.round(Math.abs(th - sc.zero))}°`;
     q('#ph').textContent = forward ? `▶ ${mv.name} 중` : '◀ 제자리로 돌아가는 중';
     q('#sl').value = Math.round(e * 1000);
@@ -568,14 +578,14 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
    7) 화면
    ========================================================= */
 const app = document.getElementById('app');
-const TABS = [['atlas', '📖 근육 도감'], ['moves', '🔄 움직임'], ['bodymap', '🗺️ 몸 지도'], ['cards', '🃏 암기카드'], ['quiz', '✅ 퀴즈'], ['refs', '📑 참고자료']];
+const TABS = [['atlas', '📖 근육 도감'], ['moves', '🔄 움직임'], ['bodymap', '🗺️ 몸 지도'], ['videos', '🎬 영상 강의'], ['models', '🧩 원리 모델'], ['cards', '🃏 암기카드'], ['quiz', '✅ 퀴즈'], ['refs', '📑 참고자료']];
 let tab = 'atlas', region = '전체', selMuscle = 'biceps', selMove = 'elbow-flex';
 
 function renderTabs() {
   document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button class="tab ${k === tab ? 'on' : ''}" data-k="${k}">${t}</button>`).join('');
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.k; render(); });
 }
-function render() { stopStage(); renderTabs(); ({ atlas, moves, bodymap, cards, quiz, refs })[tab](); window.scrollTo(0, 0); }
+function render() { stopStage(); renderTabs(); ({ atlas, moves, bodymap, videos, models, cards, quiz, refs })[tab](); window.scrollTo(0, 0); }
 
 function infoTable(m) {
   const mv = MV[m.move];
@@ -594,7 +604,7 @@ function atlas() {
   if (!list.find(m => m.id === selMuscle)) selMuscle = list[0].id;
   const m = M[selMuscle];
   app.innerHTML = `<h2>근육 도감</h2>
-    <p class="sub">근육을 고르면 그 근육이 <b style="color:var(--ag)">빨갛게</b> 수축하며 관절을 움직여요. <b>기시</b>(초록, 안 움직이는 쪽)에서 <b>정지</b>(주황, 끌려오는 쪽)를 당긴다고 생각하세요.</p>
+    <p class="sub">근육을 고르면 그 근육이 <b style="color:var(--ag)">빨갛게</b> 수축하며 관절을 움직여요. <b style="color:#2f6fe0">기시</b>(파랑, 안 움직이는 쪽)에서 <b style="color:#1f9d61">정지</b>(초록, 끌려오는 쪽)를 당긴다고 생각하세요.</p>
     <div class="chips">${REGIONS.map(r => `<button class="chip ${r === region ? 'on' : ''}" data-r="${r}">${r}</button>`).join('')}</div>
     <div class="list">${list.map(x => `<button class="item ${x.id === selMuscle ? 'on' : ''}" data-id="${x.id}">${x.ko}<small>${x.en} · ${MV[x.move].name}</small></button>`).join('')}</div>
     <div class="layout"><div class="card stage" id="stage"></div><div class="card">${infoTable(m)}</div></div>`;
@@ -660,6 +670,152 @@ function bodymap() {
   app.querySelectorAll('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); mapSel = a.dataset.m; bodymap(); });
   document.getElementById('hide').onclick = () => { mapHide = !mapHide; bodymap(); };
   const go = document.getElementById('go'); if (go) go.onclick = () => { selMuscle = mapSel; region = '전체'; tab = 'atlas'; render(); };
+}
+
+/* ---------- 영상 강의 (videos/ 폴더의 mp4 재생) ---------- */
+const VLESSONS = [
+  { f: '1-1-6', ch: '1.1.6', ko: '근육의 수축·이완', en: 'Contraction & Relaxation',
+    desc: '수축은 근육 섬유가 짧아지면서 힘을 만들어내는 과정이에요. 이때 기시와 정지가 서로 가까워지며 뼈가 움직여요. 반대로 이완은 근육 섬유가 길어지며 힘이 풀리는 과정으로, 기시와 정지 사이가 멀어지고 뼈는 원래 자리로 돌아와요.',
+    points: ['빨강 = 근육, 파랑 = 기시(고정), 초록 = 정지(움직이는 뼈)', '수축 → 근육이 짧아지고 두꺼워짐 → 정지가 기시 쪽으로 끌려옴', '예: 노를 젓듯 팔을 뒤로 당길 때 넓은등근이 수축, 앞으로 보낼 때 이완', '근육 앱의 "원리 모델" 막대가 이 개념을 그대로 보여줘요'],
+    muscles: ['lat', 'biceps'], q: { q: '근육이 수축하면 기시와 정지 사이 거리는?', o: ['가까워진다', '멀어진다', '변하지 않는다'], a: 0, ex: '근육이 짧아지니 정지가 기시 쪽으로 끌려와요.' } },
+  { f: '2-2-4', ch: '2.2.4', ko: '갈비뼈와 흉곽', en: 'Ribs & Thoracic cage',
+    desc: '흉곽은 갈비뼈 12쌍, 앞의 복장뼈, 갈비뼈와 복장뼈를 잇는 갈비연골(영상의 초록색)로 이루어진 새장 모양 구조예요. 정면과 오른쪽 옆모습을 함께 보면 갈비뼈가 아래로 비스듬히 기울어 있는 것을 알 수 있어요.',
+    points: ['갈비뼈 12쌍: 1–7 참갈비(복장뼈에 직접 연결), 8–10 거짓갈비(윗 갈비연골에 연결), 11–12 뜬갈비(앞이 자유)', '복장뼈 = 자루 + 몸통 + 칼돌기 (영상의 분홍색)', '빗장뼈(노랑)와 어깨뼈(회색)는 흉곽 위에 얹혀 있어서 어깨가 자유롭게 움직여요', '갈비연골이 있어 숨 쉴 때 흉곽이 탄력 있게 늘어나요'],
+    muscles: ['rectab', 'pecmajor', 'extoblique'], q: { q: '앞쪽 끝이 어디에도 붙지 않는 갈비뼈는?', o: ['1–7번 참갈비', '8–10번 거짓갈비', '11–12번 뜬갈비'], a: 2, ex: '11–12번은 뜬갈비라 앞이 자유로워요.' } },
+  { f: '2-3-1-6', ch: '2.3.1.6', ko: '목뿔뼈', en: 'Hyoid bone',
+    desc: '목뿔뼈(설골)는 턱과 목 사이에 있고, 독특하게 다른 뼈와 직접 연결되지 않아요. 대신 여러 근육이 목뿔뼈에 붙어 서로 다른 방향의 힘을 한곳으로 모아 줘요. 그래서 삼킴(연하), 발성, 혀 움직임의 중심 지점, 즉 목 앞 근육의 "허브" 역할을 해요.',
+    points: ['영상의 막대 모형: 여러 막대(근육)를 고리 하나(목뿔뼈)로 묶어 힘을 모으는 구조', '두힘살근(Digastric) · 어깨목뿔근(Omohyoid) · 복장목뿔근(Sternohyoid)이 대표적으로 붙어요', '삼킬 때 목뿔뼈가 올라가는 것을 목 앞에서 손으로 느껴 볼 수 있어요', '목뿔근육은 위쪽(목뿔위근)과 아래쪽(목뿔아래근) 그룹으로 나눠 외워요'],
+    muscles: ['scm'], q: { q: '목뿔뼈의 가장 큰 특징은?', o: ['다른 뼈와 직접 관절하지 않고 근육으로 매달려 있다', '갈비뼈에 붙어 있다', '턱뼈의 일부이다'], a: 0, ex: '근육과 인대로만 고정되는 떠 있는 뼈예요.' } },
+  { f: '3-2-1', ch: '3.2.1', ko: '어깨뼈 운동', en: 'Scapular movements',
+    desc: '어깨뼈는 팔의 움직임에 따라 여러 방향으로 움직여요. 주요 운동은 올림·내림·들임·내밈·위쪽돌림·아래쪽돌림이며, 이 여섯 가지가 균형 있게 작용해야 팔의 가동범위가 넓고 안정적이에요.',
+    points: ['내밈(전인, Protraction): 어깨뼈가 몸통에서 멀어지며 앞으로 → 팔을 앞으로 뻗을 때 (톱니앞근)', '들임(후인, Retraction): 어깨뼈가 몸통 쪽으로 모이며 뒤로 → 가슴 펴기, 노 젓기 (마름근·등세모근 중간섬유)', '올림 = 어깨 으쓱, 내림 = 어깨 내리기', '"원리 모델" 탭에서 위에서 내려다본 어깨뼈 움직임을 직접 돌려 볼 수 있어요'],
+    muscles: ['trapezius', 'lat'], q: { q: '가슴을 펴며 두 어깨뼈를 등 쪽으로 모으는 동작은?', o: ['내밈(전인)', '들임(후인)', '올림'], a: 1, ex: '어깨뼈가 몸통 쪽으로 모이며 뒤로 가는 동작이 들임(후인)이에요.' } },
+  { f: '3-3-1-4', ch: '3.3.1.4', ko: '큰가슴근', en: 'Pectoralis major',
+    desc: '큰가슴근은 가슴 부위 대부분을 덮는 부채꼴 근육이에요. 빗장뼈부, 복장갈비부, 배부 세 부분으로 나뉘고, 넓게 시작해 위팔뼈의 좁은 한 곳으로 모여요. 팔을 수평으로 모으는 동작, 즉 가슴을 모을 때 가장 큰 힘을 내는 대표 근육이에요.',
+    points: ['기시(파랑): 빗장뼈 · 복장뼈 · 갈비연골 · 배곧은근집 → 정지(초록): 위팔뼈', '부채꼴 구조: 넓게 시작 → 좁게 모임 (영상 속 부채꼴 모형)', '팔 높이에 따라 일하는 부분이 달라요: 위쪽 섬유는 팔을 들어 올릴 때, 아래쪽 섬유는 내릴 때', '신경: 안쪽·가쪽가슴신경'],
+    muscles: ['pecmajor'], q: { q: '큰가슴근이 가장 큰 힘을 내는 동작은?', o: ['어깨 벌림', '팔의 수평모음', '팔꿈치 폄'], a: 1, ex: '가슴 앞으로 팔을 모으는 수평모음(포옹, 벤치프레스)이에요.' } },
+  { f: '5-1-3', ch: '5.1.3', ko: '타원 구조의 손목 관절', en: 'Ellipsoid wrist joint',
+    desc: '아래팔 위에는 둥근 손목뼈가 놓여 있다고 볼 수 있는데, 이는 원보다는 달걀 모양의 타원으로 이해하면 쉬워요. 타원이라서 방향마다 움직일 수 있는 범위가 달라요. 좌우(노쪽·자쪽 치우침) 범위는 좁고, 앞뒤(굽힘·폄) 범위는 훨씬 넓어요.',
+    points: ['원은 모든 방향으로 같이 돌지만, 타원은 긴 방향과 짧은 방향의 범위가 달라요', '굽힘·폄(앞뒤): 각각 약 70–80°로 넓음 / 노쪽·자쪽 치우침(좌우): 약 20–40°로 좁음', '타원관절은 돌리기(축 회전)는 못 해요 → 손바닥 뒤집기는 아래팔 뼈가 담당', '"원리 모델" 탭의 손목 모형에서 두 범위를 나란히 비교해 보세요'],
+    muscles: ['fcr', 'fcu', 'ecrl', 'ecu'], q: { q: '손목에서 움직임 범위가 더 넓은 쪽은?', o: ['좌우 치우침', '앞뒤 굽힘·폄', '둘 다 같다'], a: 1, ex: '타원이 긴 방향인 굽힘·폄이 훨씬 넓어요.' } },
+  { f: '6-3-1', ch: '6.3.1', ko: '무릎뼈와 넙다리뼈 도르래', en: 'Patella & Patellar surface',
+    desc: '무릎뼈(슬개골)는 넙다리뼈 도르래(무릎뼈면)의 홈을 따라 움직여요. 무릎이 굽혀지면 무릎뼈는 아래로 미끄러지고, 펴지면 다시 위로 올라와요. 이렇게 도르래 위를 미끄러지듯 이동하면서 관절을 안정시켜 줘요.',
+    points: ['빨강 = 무릎뼈(Patella), 파랑 = 넙다리뼈 도르래(Patellar surface)', '무릎뼈는 넙다리네갈래근 힘줄 속에 들어 있는 가장 큰 종자뼈', '지렛대 역할: 근육 힘줄이 뼈에서 더 멀리 떨어지게 해 무릎 폄 힘이 커져요', '"원리 모델" 탭에서 굽힘각에 따라 무릎뼈가 내려가는 모습을 확인해 보세요'],
+    muscles: ['quad', 'rectusfem'], q: { q: '무릎을 굽히면 무릎뼈는?', o: ['도르래를 따라 아래로 미끄러진다', '위로 올라간다', '움직이지 않는다'], a: 0, ex: '굽히면 아래로, 펴면 다시 위로 활주해요.' } },
+  { f: '8-2-1-7', ch: '8.2.1.7', ko: '눈썹내림근군', en: 'Depressor supercilii group',
+    desc: '눈썹내림근군은 눈썹을 아래로 당기는 근육들을 묶어 부르는 말이에요. 여기에는 눈썹내림근과 눈살근(추미근)이 포함돼요. 이 근육들이 함께 일하면 눈썹이 내려가고 미간과 눈가에 주름이 생겨 감정 표현에 큰 역할을 해요.',
+    points: ['눈썹내림근(Depressor supercilii) · 눈살근(Procerus)', '눈썹이 내려가고 미간이 모이면 화남·집중·걱정 같은 표정', '영상: 위(파랑 = 눈살근 중심, 빨강 = 좌우 눈썹내림근) + 옆모습', '표정근은 뼈가 아니라 피부에 붙어서 피부를 움직여요 (일반 근육과 다른 점)'],
+    muscles: [], q: { q: '눈썹을 아래로 당기고 미간 주름을 만드는 근육군은?', o: ['눈썹내림근군', '큰광대근', '턱끝근'], a: 0, ex: '눈썹내림근과 눈살근이 대표예요.' } },
+  { f: '8-4-2', ch: '8.4.2', ko: '입술의 구조', en: 'Structure of the lips',
+    desc: '입술은 해부학적으로 입둘레근으로 이루어져 있지만, 표면은 부분별 특징이 뚜렷해요. 특히 인중결절과 윗·아랫입술의 붉은 입술은 구분되는 요소예요.',
+    points: ['입둘레근(Orbicularis oris): 입을 빙 둘러싼 고리 모양 근육', '영상의 색 구분: 파랑 = 인중결절 부위, 빨강 = 윗입술 좌우, 초록 = 아랫입술', '붉은 입술(홍순): 피부와 점막의 경계에서 색이 달라지는 부분', '옆에서 보면 윗입술이 아랫입술보다 살짝 앞으로 나와요'],
+    muscles: [], q: { q: '입술의 바탕이 되는 둥근 고리 모양 근육은?', o: ['입둘레근', '턱끝근', '큰광대근'], a: 0, ex: '입둘레근이 입술을 이루고 닫는 일을 해요.' } },
+  { f: '8-4-8', ch: '8.4.8', ko: '입술 움직임', en: 'Lip movements',
+    desc: '입술의 세 가지 대표 동작: ① 윗입술을 끌어올려 웃음·미소 만들기 ② 입술을 뽀뽀하듯 앞으로 내밀기(입둘레근, 턱끝근) ③ 아랫입술을 내려 불만·슬픔 표정 만들기(아래입술내림근, 입꼬리내림근).',
+    points: ['윗입술 올림 → 웃음·미소: 영상에는 큰광대근으로 표기 (교과서에서는 큰·작은광대근과 윗입술올림근이 함께 작용)', '입술 내밀기: 입둘레근 + 턱끝근', '아랫입술 내림 → 불만·슬픔: 아래입술내림근 + 입꼬리내림근', '표정은 근육 한 개가 아니라 여러 근육의 조합으로 만들어져요'],
+    muscles: [], q: { q: '입술을 뽀뽀하듯 앞으로 내미는 근육은?', o: ['입둘레근과 턱끝근', '아래입술내림근', '눈살근'], a: 0, ex: '입둘레근이 오므리고 턱끝근이 아랫입술을 밀어 올려요.' } },
+  { f: '8-5-3', ch: '8.5.3', ko: '시선 각도에 따른 얼굴 길이 변화', en: 'Face length by viewing angle',
+    desc: '정면에서는 얼굴이 넓어 보여 짧아 보여요. 옆으로 돌리면 앞뒤 길이가 드러나 얼굴이 더 입체적으로 보이고, 완전한 옆모습에서는 앞뒤 길이가 강조되어 가장 길게 보여요.',
+    points: ['정면 → 반측면 → 측면으로 갈수록 보이는 "앞뒤 길이"가 늘어남', '같은 얼굴이어도 각도에 따라 너비·길이 비율이 달라 보여요', '그림·조형에서 얼굴을 그릴 때 각도별 비율 보정이 필요한 이유', '영상 위쪽의 빨간 화살표가 각도별 얼굴 길이를 비교해 줘요'],
+    muscles: [], q: { q: '얼굴이 가장 길어 보이는 각도는?', o: ['정면', '반측면', '완전한 측면'], a: 2, ex: '측면에서 앞뒤 길이가 가장 많이 드러나요.' } }
+];
+let vSel = '1-1-6', vRate = 1;
+function videos() {
+  const v = VLESSONS.find(x => x.f === vSel);
+  app.innerHTML = `<h2>🎬 영상 강의</h2>
+    <p class="sub">해부 애니메이션을 보며 번호 순서(장·절)대로 공부해요. 영상은 <b>videos</b> 폴더에서 재생돼요. 각 영상 아래의 질문으로 바로 확인하세요.</p>
+    <div class="layout"><div class="card">
+      <video id="vid" controls loop playsinline preload="metadata" poster="videos/${v.f}.jpg" src="videos/${v.f}.mp4" style="width:100%;border-radius:10px;background:#fff"></video>
+      <div id="verr" class="tip" style="display:none">영상 파일을 찾을 수 없어요. 이 HTML과 같은 폴더에 <b>videos</b> 폴더가 있어야 해요 (zip을 풀어서 쓰세요).</div>
+      <div class="ctrl"><span>재생 속도</span>${[.5, 1, 1.5].map(r => `<button class="chip ${r === vRate ? 'on' : ''}" data-r="${r}">${r}×</button>`).join('')}</div></div>
+      <div class="card"><span class="pill">${v.ch}</span><div class="name">${v.ko}</div><div class="en">${v.en}</div>
+        <p>${v.desc}</p><h3>핵심 정리</h3><ul style="margin:0;padding-left:20px">${v.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        ${v.muscles.length ? `<h3>관련 근육 (도감으로)</h3><div>${v.muscles.map(id => `<a href="#" data-m="${id}">${M[id].ko}</a>`).join(' · ')}</div>` : ''}
+        <h3>확인 질문</h3><b>${v.q.q}</b>${v.q.o.map((o, k) => `<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="vfb"></div></div></div>
+    <h3>전체 영상 (${VLESSONS.length}개)</h3>
+    <div class="list" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${VLESSONS.map(x => `<button class="item ${x.f === vSel ? 'on' : ''}" data-f="${x.f}" style="padding:6px"><img src="videos/${x.f}.jpg" alt="" loading="lazy" style="width:100%;border-radius:8px;display:block;margin-bottom:4px;background:#eee"><small>${x.ch}</small>${x.ko}</button>`).join('')}</div>`;
+  const vid = document.getElementById('vid'); vid.playbackRate = vRate;
+  vid.addEventListener('error', () => { document.getElementById('verr').style.display = 'block'; });
+  app.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { vRate = +b.dataset.r; vid.playbackRate = vRate; app.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); });
+  app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { vSel = b.dataset.f; videos(); window.scrollTo(0, 0); });
+  app.querySelectorAll('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); selMuscle = a.dataset.m; region = '전체'; tab = 'atlas'; render(); });
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (app.querySelector('.opt.right')) return; const k = +b.dataset.k;
+    app.querySelectorAll('.opt').forEach(x => { if (+x.dataset.k === v.q.a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+    document.getElementById('vfb').innerHTML = `<div class="tip">${k === v.q.a ? '정답! ' : '아쉬워요. '}${v.q.ex}</div>`;
+  });
+}
+
+/* ---------- 원리 모델 (영상 스타일의 단순화 모형 애니메이션) ---------- */
+function modelStage(el, inner, update) {
+  stopStage();
+  el.innerHTML = `<svg viewBox="0 0 400 320" role="img" aria-label="원리 모델">${inner}</svg>
+    <div class="ctrl"><button class="btn" id="pp">⏸ 멈춤</button><span class="phase" id="ph" style="min-width:200px"></span>
+    <input type="range" id="sl" min="0" max="1000" value="0" aria-label="움직임 위치"><label>속도 <select id="sp"><option value=".5">느리게</option><option value="1" selected>보통</option><option value="1.8">빠르게</option></select></label></div>`;
+  const q = s => el.querySelector(s), st = { raf: 0, phase: 0, playing: true, speed: 1, last: performance.now() };
+  STAGE = st;
+  q('#pp').onclick = () => { st.playing = !st.playing; q('#pp').textContent = st.playing ? '⏸ 멈춤' : '▶ 재생'; st.last = performance.now(); };
+  q('#sp').onchange = e => st.speed = +e.target.value;
+  q('#sl').oninput = e => { st.playing = false; q('#pp').textContent = '▶ 재생'; st.phase = Math.acos(1 - 2 * (+e.target.value / 1000)); draw(); };
+  function draw() { const e = (1 - Math.cos(st.phase)) / 2, fwd = Math.sin(st.phase % (2 * Math.PI)) >= 0; q('#ph').textContent = update(e, fwd, q); q('#sl').value = Math.round(e * 1000); }
+  function tick(now) { if (STAGE !== st) return; const dt = Math.min(.05, (now - st.last) / 1000); st.last = now; if (st.playing) st.phase += dt * 1.6 * st.speed; draw(); st.raf = requestAnimationFrame(tick); }
+  draw(); st.raf = requestAnimationFrame(tick);
+}
+const MODELS = [
+  { id: 'scap', ko: '어깨뼈 운동', en: 'Scapular protraction / retraction',
+    desc: '위에서 내려다본 오른쪽 어깨예요. 어깨뼈(회색)는 흉곽 곡면을 따라 미끄러지며 앞(내밈)·뒤(들임)로 움직여요. 빗장뼈가 시소처럼 따라 움직여요.',
+    points: ['내밈(전인): 어깨뼈가 몸통에서 멀어지며 앞으로 — 톱니앞근, 작은가슴근', '들임(후인): 몸통 쪽으로 모이며 뒤로 — 마름근, 등세모근 중간섬유', '그 밖에 올림·내림·위쪽돌림·아래쪽돌림이 있어 총 6가지'], muscles: ['trapezius', 'lat'],
+    inner: `<ellipse cx="200" cy="190" rx="100" ry="70" fill="var(--skin)" stroke="var(--boneS)" stroke-width="2"/>
+      <ellipse cx="200" cy="190" rx="68" ry="44" fill="none" stroke="var(--boneS)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>
+      <circle cx="200" cy="258" r="7" fill="var(--bone)" stroke="var(--boneS)" stroke-width="2"/><rect x="194" y="108" width="12" height="22" rx="4" fill="#e86a6a" opacity=".8"/>
+      <line id="cl" stroke="var(--boneS)" stroke-width="7" stroke-linecap="round"/><line id="cl2" stroke="var(--bone)" stroke-width="4" stroke-linecap="round"/>
+      <polygon id="bl" fill="var(--other)" stroke="var(--ink)" stroke-width="1.5" opacity=".9"/><circle id="sh" r="9" fill="#1f9d61" stroke="#fff" stroke-width="2"/>
+      <g font-size="12" fill="var(--sub)" text-anchor="middle"><text x="200" y="96">앞 (가슴)</text><text x="200" y="285">뒤 (등)</text><text x="200" y="278" font-size="10"> </text><text x="44" y="194">몸통(위에서)</text><text x="200" y="305" font-size="11">● 초록 = 어깨 관절(팔이 붙는 곳)</text></g>`,
+    update: (e, fwd, q) => {
+      const phi = -8 + 58 * e, P = a => [200 + 106 * Math.cos(a * Math.PI / 180), 190 - 76 * Math.sin(a * Math.PI / 180)], S = [200 + 114 * Math.cos(phi * Math.PI / 180), 190 - 84 * Math.sin(phi * Math.PI / 180)], Q = P(phi - 80), R = P(phi - 30), I = [200 + 94 * Math.cos((phi - 56) * Math.PI / 180), 190 - 62 * Math.sin((phi - 56) * Math.PI / 180)];
+      ['cl', 'cl2'].forEach(i => { const l = q('#' + i); l.setAttribute('x1', 200); l.setAttribute('y1', 112); l.setAttribute('x2', S[0]); l.setAttribute('y2', S[1]); });
+      q('#bl').setAttribute('points', `${S[0]},${S[1]} ${R[0]},${R[1]} ${Q[0]},${Q[1]} ${I[0]},${I[1]}`); q('#sh').setAttribute('cx', S[0]); q('#sh').setAttribute('cy', S[1]);
+      return fwd ? '내밈(전인): 앞으로, 몸통에서 멀어짐' : '들임(후인): 뒤로, 몸통 쪽으로 모임';
+    } },
+  { id: 'patella', ko: '무릎뼈와 넙다리뼈 도르래', en: 'Patella on the patellar surface',
+    desc: '옆에서 본 무릎이에요. 빨간 무릎뼈가 파란 도르래 홈을 따라 굽힘각에 맞춰 미끄러져요. 위의 힘줄(넙다리네갈래근)과 아래의 무릎인대가 무릎뼈를 잡고 있어요.',
+    points: ['펴면(0°) 무릎뼈는 도르래 위쪽', '굽히면(최대 약 130°) 무릎뼈는 도르래 홈을 따라 아래로 내려가요', '무릎뼈가 힘줄을 뼈에서 멀리 띄워 폄 힘(지렛대 효과)을 키워요'], muscles: ['quad', 'rectusfem'],
+    inner: `<rect x="168" y="0" width="44" height="150" fill="var(--other)" stroke="var(--ink)" stroke-width="1.5" opacity=".8"/>
+      <circle cx="190" cy="150" r="50" fill="var(--other)" stroke="var(--ink)" stroke-width="1.5" opacity=".9"/>
+      <path d="M${190 + 48 * Math.cos(-1.5)} ${150 + 48 * Math.sin(-1.5)} A48 48 0 0 1 ${190 + 48 * Math.cos(1.2)} ${150 + 48 * Math.sin(1.2)}" fill="none" stroke="#3b5bd6" stroke-width="9" stroke-linecap="round"/>
+      <g id="tib"><rect x="0" y="-17" width="170" height="34" rx="4" fill="var(--other)" stroke="var(--ink)" stroke-width="1.5" opacity=".9"/><circle cx="50" cy="-18" r="4" fill="#1f9d61"/></g>
+      <line id="qt" stroke="#a82a22" stroke-width="5" stroke-linecap="round"/><line id="pt" stroke="#a82a22" stroke-width="5" stroke-linecap="round"/>
+      <rect id="pa" x="-7" y="-16" width="14" height="32" rx="6" fill="#e0453a" stroke="#7a1a14" stroke-width="2"/>
+      <g font-size="12" fill="var(--sub)"><text x="224" y="40">넙다리뼈</text><text x="10" y="296" fill="#e0453a" font-weight="700">■ 무릎뼈</text><text x="90" y="296" fill="#3b5bd6" font-weight="700">■ 도르래(무릎뼈면)</text><text x="230" y="296" fill="#a82a22" font-weight="700">■ 힘줄</text></g>`,
+    update: (e, fwd, q) => {
+      const f = 130 * e, th = 90 + f, c = Math.cos(th * Math.PI / 180), s = Math.sin(th * Math.PI / 180), al = (-60 + 0.82 * f) * Math.PI / 180, P = [190 + 58 * Math.cos(al), 150 + 58 * Math.sin(al)], T = [190 + 50 * c - (-18) * s, 150 + 50 * s + (-18) * c];
+      q('#tib').setAttribute('transform', `translate(190,150) rotate(${th})`); q('#pa').setAttribute('transform', `translate(${P[0]},${P[1]}) rotate(${al * 180 / Math.PI})`);
+      q('#qt').setAttribute('x1', 204); q('#qt').setAttribute('y1', 14); q('#qt').setAttribute('x2', P[0]); q('#qt').setAttribute('y2', P[1]);
+      q('#pt').setAttribute('x1', P[0]); q('#pt').setAttribute('y1', P[1]); q('#pt').setAttribute('x2', T[0]); q('#pt').setAttribute('y2', T[1]);
+      return `${fwd ? '굽히는 중: 무릎뼈가 아래로 활주' : '펴는 중: 무릎뼈가 위로 복귀'} (${Math.round(f)}°)`;
+    } },
+  { id: 'wrist', ko: '타원 구조의 손목 관절', en: 'Ellipsoid wrist joint',
+    desc: '같은 속도로 두 방향을 비교해요. 왼쪽 = 옆에서 본 굽힘·폄(넓음), 오른쪽 = 앞에서 본 노쪽·자쪽 치우침(좁음). 빨간 타원이 손목뼈예요.',
+    points: ['타원은 긴 방향(굽힘·폄)으로 더 크게 움직여요', '굽힘·폄 약 ±70°, 치우침 약 ±25° (대략적인 평균값)', '타원관절은 축 회전이 안 돼서 손바닥 뒤집기는 아래팔이 해요'], muscles: ['fcr', 'fcu', 'ecrl', 'ecu'],
+    inner: [110, 290].map((cx, i) => `<g transform="translate(${cx},180)"><rect x="-18" y="14" width="36" height="110" fill="var(--other)" stroke="var(--ink)" stroke-width="1.5" opacity=".85"/>
+      <path d="M${-78 * Math.sin((i ? 25 : 70) * Math.PI / 180)} ${-78 * Math.cos((i ? 25 : 70) * Math.PI / 180)} A78 78 0 0 1 ${78 * Math.sin((i ? 25 : 70) * Math.PI / 180)} ${-78 * Math.cos((i ? 25 : 70) * Math.PI / 180)}" fill="none" stroke="var(--sub)" stroke-dasharray="4 4"/>
+      <g id="h${i}"><rect x="-24" y="-96" width="48" height="86" rx="5" fill="var(--other)" stroke="var(--ink)" stroke-width="1.5" opacity=".95"/></g>
+      <ellipse cx="0" cy="2" rx="${i ? 17 : 30}" ry="13" fill="#e0453a" stroke="#7a1a14" stroke-width="2"/></g>`).join('') +
+      `<g font-size="12" fill="var(--sub)" text-anchor="middle"><text x="110" y="28">굽힘·폄 (앞뒤) — 넓음</text><text x="290" y="28">치우침 (좌우) — 좁음</text><text id="a0" x="110" y="46" fill="currentColor"></text><text id="a1" x="290" y="46" fill="currentColor"></text></g>`,
+    update: (e, fwd, q) => { const a = -70 + 140 * e, b = -25 + 50 * e; q('#h0').setAttribute('transform', `rotate(${a})`); q('#h1').setAttribute('transform', `rotate(${b})`);
+      q('#a0').textContent = `${Math.abs(Math.round(a))}° ${a < 0 ? '굽힘' : '폄'}`; q('#a1').textContent = `${Math.abs(Math.round(b))}° ${b < 0 ? '노쪽' : '자쪽'} 치우침`; return fwd ? '한쪽 끝까지 이동 중' : '반대쪽 끝까지 이동 중'; } }
+];
+let mSel = 'scap';
+function models() {
+  const m = MODELS.find(x => x.id === mSel);
+  app.innerHTML = `<h2>🧩 원리 모델</h2><p class="sub">영상 강의처럼 복잡한 모양을 상자·막대로 단순화한 애니메이션이에요. 슬라이더로 직접 돌려 보세요.</p>
+    <div class="chips">${MODELS.map(x => `<button class="chip ${x.id === mSel ? 'on' : ''}" data-id="${x.id}">${x.ko}</button>`).join('')}</div>
+    <div class="layout"><div class="card stage" id="stage"></div><div class="card"><div class="name">${m.ko}</div><div class="en">${m.en}</div><p>${m.desc}</p>
+      <h3>핵심</h3><ul style="margin:0;padding-left:20px">${m.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      <h3>관련 근육</h3><div>${m.muscles.map(id => `<a href="#" data-m="${id}">${M[id].ko}</a>`).join(' · ')}</div></div></div>`;
+  app.querySelectorAll('.chip').forEach(b => b.onclick = () => { mSel = b.dataset.id; models(); });
+  app.querySelectorAll('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); selMuscle = a.dataset.m; region = '전체'; tab = 'atlas'; render(); });
+  modelStage(document.getElementById('stage'), m.inner, m.update);
 }
 
 let card = null, flipped = false, cardMode = 'name';
@@ -758,6 +914,7 @@ function refs() {
       <li>Netter — <i>Atlas of Human Anatomy</i> (근육 그림 아틀라스)</li>
       <li>Neumann — <i>Kinesiology of the Musculoskeletal System</i> (움직임·주동근/길항근)</li>
       <li>Kendall et al. — <i>Muscles: Testing and Function</i> (근육별 기능 검사)</li>
+      <li><b>영상 강의</b> 탭의 영상은 사용자가 제공한 학습용 영상이고, 설명은 영상 자막을 요약·보충한 것이에요 (표정근 일부 명칭은 영상 표기와 교과서 표기가 달라 본문에 따로 적었어요).</li>
       <li><b>이번 확장판 조사 자료</b> (교차 확인용, 교과서와 함께 보세요):</li>
       <li><a href="https://www.kenhub.com/en/library/anatomy/the-rotator-cuff" target="_blank" rel="noopener">Kenhub — 돌림근띠(Rotator cuff)</a></li>
       <li><a href="https://images.radiopaedia.org/articles/teres-minor" target="_blank" rel="noopener">Radiopaedia — Teres minor</a></li>
