@@ -578,14 +578,14 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
    7) 화면
    ========================================================= */
 const app = document.getElementById('app');
-const TABS = [['atlas', '📖 근육 도감'], ['moves', '🔄 움직임'], ['bodymap', '🗺️ 몸 지도'], ['videos', '🎬 영상 강의'], ['models', '🧩 원리 모델'], ['cards', '🃏 암기카드'], ['quiz', '✅ 퀴즈'], ['refs', '📑 참고자료']];
+const TABS = [['atlas', '📖 근육 도감'], ['viewer3d', '🧍 3D 해부'], ['moves', '🔄 움직임'], ['bodymap', '🗺️ 몸 지도'], ['videos', '🎬 영상 강의'], ['models', '🧩 원리 모델'], ['cards', '🃏 암기카드'], ['quiz', '✅ 퀴즈'], ['refs', '📑 참고자료']];
 let tab = 'atlas', region = '전체', selMuscle = 'biceps', selMove = 'elbow-flex';
 
 function renderTabs() {
   document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button class="tab ${k === tab ? 'on' : ''}" data-k="${k}">${t}</button>`).join('');
   document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.k; render(); });
 }
-function render() { stopStage(); renderTabs(); ({ atlas, moves, bodymap, videos, models, cards, quiz, refs })[tab](); window.scrollTo(0, 0); }
+function render() { stopStage(); stopView(); renderTabs(); ({ atlas, viewer3d, moves, bodymap, videos, models, cards, quiz, refs })[tab](); window.scrollTo(0, 0); }
 
 function infoTable(m) {
   const mv = MV[m.move];
@@ -818,6 +818,109 @@ function models() {
   modelStage(document.getElementById('stage'), m.inner, m.update);
 }
 
+/* ---------- 3D 해부 (BodyParts3D 실제 3D 모델) ---------- */
+let V3 = null, v3Sel = null, v3Opt = { bones: true, muscles: true, isolate: false, hide: false };
+function stopView() { if (V3) { V3.dispose(); V3 = null; } }
+function loadScripts(list) {
+  return list.reduce((p, src) => p.then(() => new Promise((res, rej) => {
+    if (document.querySelector(`script[data-s="${src}"]`)) return res();
+    const s = document.createElement('script'); s.src = src; s.dataset.s = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s);
+  })), Promise.resolve());
+}
+function decodePack(pack) {
+  const bin = Uint8Array.from(atob(pack.data), c => c.charCodeAt(0)), buf = bin.buffer;
+  return pack.meta.map(m => {
+    const pos = new Uint16Array(buf, m.o, m.nv * 3), io = m.o + ((m.nv * 6 + 3) & ~3), idx = m.i32 ? new Uint32Array(buf, io, m.nf * 3) : new Uint16Array(buf, io, m.nf * 3);
+    const f = new Float32Array(m.nv * 3); for (let i = 0; i < f.length; i++) f[i] = m.lo[i % 3] + pos[i] * m.sc[i % 3];
+    return { m, f, idx };
+  });
+}
+function viewer3d() {
+  app.innerHTML = `<h2>🧍 3D 해부 — 실제 3D 모델</h2>
+    <p class="sub">드래그 = 회전 · 휠/두 손가락 = 확대 · 우클릭(또는 세 손가락) = 이동. <b>근육을 직접 눌러</b> 보세요. 눌린 근육은 <b style="color:#d98a00">금색</b>으로 강조돼요.</p>
+    <div class="chips" id="v3c"></div>
+    <div class="layout" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)"><div class="card" style="padding:6px;position:relative">
+      <div id="cv" style="width:100%;height:clamp(420px,72vh,760px);touch-action:none;border-radius:10px;background:radial-gradient(circle at 50% 40%,var(--card),var(--bg))"></div>
+      <div id="tip" style="position:absolute;pointer-events:none;display:none;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:8px;font-size:13px"></div>
+      <div id="v3msg" class="sub" style="position:absolute;left:16px;top:16px">3D 모델 불러오는 중… (처음 한 번만 몇 초 걸려요)</div></div>
+      <div class="card"><div id="v3info"></div><h3>근육 목록 (눌러서 선택)</h3><div class="list" id="v3list" style="max-height:30vh;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(125px,1fr))"></div></div></div>
+    <p class="sub" style="margin-top:14px">3D 모델: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> — 용량을 줄이려고 단순화해서 사용했어요.</p>`;
+  loadScripts(['lib/three.min.js', 'lib/OrbitControls.js', 'models/bones3d.js', 'models/muscles3d.js']).then(() => init3d()).catch(e => {
+    document.getElementById('v3msg').innerHTML = '⚠ 3D 파일을 찾을 수 없어요. <b>lib</b>, <b>models</b> 폴더가 HTML과 같은 곳에 있어야 해요 (zip을 풀어서 쓰세요).';
+  });
+}
+function init3d() {
+  const T = THREE, host = document.getElementById('cv'); if (!host) return;
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(32, 1, 5, 3000);
+  scene.add(new T.HemisphereLight(0xffffff, 0x8f98aa, .8));
+  const d1 = new T.DirectionalLight(0xffffff, .75); d1.position.set(120, 200, 260); scene.add(d1);
+  const d2 = new T.DirectionalLight(0xffffff, .5); d2.position.set(-150, 120, -240); scene.add(d2);
+  const controls = new T.OrbitControls(camera, renderer.domElement); controls.target.set(0, 92, 0); controls.screenSpacePanning = true; controls.minDistance = 25; controls.maxDistance = 600;
+  camera.position.set(0, 100, 270); controls.update();
+  const matB = new T.MeshStandardMaterial({ color: 0xe9dfc6, roughness: .85, metalness: 0 }), matM = new T.MeshStandardMaterial({ color: 0xc4372c, roughness: .6, metalness: 0 }),
+    matS = new T.MeshStandardMaterial({ color: 0xffb41f, roughness: .45, emissive: 0x4a2c00 }), matD = new T.MeshStandardMaterial({ color: 0xc4372c, roughness: .7, transparent: true, opacity: .09, depthWrite: false });
+  const mk = (it, mat, mid) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(it.f, 3)); g.setIndex(new T.BufferAttribute(it.idx, 1)); g.computeVertexNormals(); const m = new T.Mesh(g, mat); m.userData.mid = mid; return m; };
+  const gB = new T.Group(), gM = new T.Group(); scene.add(gB, gM);
+  decodePack(window.BP3D_BONES).forEach(it => gB.add(mk(it, matB, 'bone')));
+  const have = new Set(); decodePack(window.BP3D_MUSCLES).forEach(it => { have.add(it.m.id); gM.add(mk(it, matM, it.m.id)); });
+  document.getElementById('v3msg').remove();
+  let need = false, anim = null, dead = false;
+  const req = () => { if (!need && !dead) { need = true; requestAnimationFrame(frame); } };
+  function frame() {
+    need = false; if (dead) return; let more = false;
+    if (anim) { anim.t += 1 / 24; const k = Math.min(1, anim.t), e = k * k * (3 - 2 * k); controls.target.lerpVectors(anim.t0, anim.t1, e); camera.position.lerpVectors(anim.p0, anim.p1, e); if (k >= 1) anim = null; else more = true; }
+    controls.update(); renderer.render(scene, camera); if (more) req();
+  }
+  controls.addEventListener('change', req);
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); req(); };
+  const ro = new ResizeObserver(resize); ro.observe(host); resize();
+  function apply() {
+    const sel = v3Sel; matB.transparent = !!sel; matB.opacity = sel ? .3 : 1; matB.depthWrite = !sel; matB.needsUpdate = true;
+    gB.visible = v3Opt.bones; gM.visible = v3Opt.muscles;
+    gM.children.forEach(m => { const on = m.userData.mid === sel; m.visible = !(v3Opt.isolate && sel && !on); m.material = !sel ? matM : on ? matS : matD; });
+    req();
+  }
+  function focus() {
+    if (!v3Sel) return; const box = new T.Box3(); gM.children.forEach(m => { if (m.userData.mid === v3Sel) box.expandByObject(m); }); if (box.isEmpty()) return;
+    const c = box.getCenter(new T.Vector3()), sz = box.getSize(new T.Vector3()), dist = Math.max(70, Math.max(sz.x, sz.y, sz.z) * 2.8), dir = camera.position.clone().sub(controls.target).normalize();
+    anim = { t: 0, t0: controls.target.clone(), t1: c, p0: camera.position.clone(), p1: c.clone().add(dir.multiplyScalar(dist)) }; req();
+  }
+  function info() {
+    const m = v3Sel && M[v3Sel];
+    document.getElementById('v3info').innerHTML = m ? `${infoTable(m)}<div class="ctrl" style="margin-top:10px"><button class="btn" id="v3go">▶ 움직임 애니메이션 보기</button></div>`
+      : `<div class="name">근육을 눌러 보세요</div><p class="sub">3D 모델 위의 빨간 근육을 클릭하거나 아래 목록에서 고르면 이름·기시·정지·작용·신경이 여기에 나와요. 지금 3D로 볼 수 있는 근육: ${have.size}개.</p>`;
+    const go = document.getElementById('v3go'); if (go) go.onclick = () => { selMuscle = v3Sel; region = '전체'; tab = 'atlas'; render(); };
+    document.querySelectorAll('#v3info [data-m]').forEach(a => a.onclick = e => { e.preventDefault(); if (have.has(a.dataset.m)) select(a.dataset.m); else { selMuscle = a.dataset.m; region = '전체'; tab = 'atlas'; render(); } });
+    document.querySelectorAll('#v3list .item').forEach(b => b.classList.toggle('on', b.dataset.id === v3Sel));
+  }
+  function select(id) { v3Sel = id === v3Sel ? null : id; apply(); focus(); info(); }
+  document.getElementById('v3list').innerHTML = MUSCLES.filter(m => have.has(m.id)).map(m => `<button class="item" data-id="${m.id}">${v3Opt.hide ? '?' : m.ko}<small>${m.region}</small></button>`).join('');
+  document.querySelectorAll('#v3list .item').forEach(b => b.onclick = () => select(b.dataset.id));
+  const views = { '앞': [0, 100, 270], '뒤': [0, 100, -270], '옆(오른쪽)': [-270, 100, 0], '옆(왼쪽)': [270, 100, 0] };
+  const chipsEl = document.getElementById('v3c');
+  const drawChips = () => {
+    chipsEl.innerHTML = Object.keys(views).map(k => `<button class="chip" data-v="${k}">${k}</button>`).join('') + '<span style="width:10px"></span>' +
+      [['bones', '🦴 뼈'], ['muscles', '💪 근육'], ['isolate', '🎯 선택 근육만'], ['hide', '🙈 이름 가리기']].map(([k, t]) => `<button class="chip ${v3Opt[k] ? 'on' : ''}" data-o="${k}">${t}</button>`).join('') + '<button class="chip" data-r="1">↺ 초기화</button>';
+    chipsEl.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const p = views[b.dataset.v]; anim = { t: 0, t0: controls.target.clone(), t1: new T.Vector3(0, 92, 0), p0: camera.position.clone(), p1: new T.Vector3(...p) }; req(); });
+    chipsEl.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { v3Opt[b.dataset.o] = !v3Opt[b.dataset.o]; drawChips(); apply(); if (b.dataset.o === 'hide') { document.querySelectorAll('#v3list .item').forEach(x => x.firstChild.textContent = v3Opt.hide ? '?' : M[x.dataset.id].ko); } });
+    chipsEl.querySelector('[data-r]').onclick = () => { v3Sel = null; v3Opt = { bones: true, muscles: true, isolate: false, hide: false }; drawChips(); apply(); info(); document.querySelectorAll('#v3list .item').forEach(x => x.firstChild.textContent = M[x.dataset.id].ko); anim = { t: 0, t0: controls.target.clone(), t1: new T.Vector3(0, 92, 0), p0: camera.position.clone(), p1: new T.Vector3(0, 100, 270) }; req(); };
+  };
+  drawChips();
+  const ray = new T.Raycaster(), mouse = new T.Vector2(), tip = document.getElementById('tip'); let down = null, lastMove = 0;
+  const pick = ev => { const r = renderer.domElement.getBoundingClientRect(); mouse.set((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(gM.children.filter(m => m.visible), false)[0]; return hit ? hit.object.userData.mid : null; };
+  renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5 && gM.visible) { const id = pick(e); if (id) select(id); } down = null; });
+  renderer.domElement.addEventListener('pointermove', e => {
+    const now = performance.now(); if (now - lastMove < 70 || e.buttons || !gM.visible) return; lastMove = now; const id = pick(e);
+    renderer.domElement.style.cursor = id ? 'pointer' : 'grab';
+    if (id && !v3Opt.hide) { const r = host.getBoundingClientRect(); tip.style.display = 'block'; tip.textContent = M[id].ko; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; } else tip.style.display = 'none';
+  });
+  V3 = { camera, controls, pick, dispose() { dead = true; ro.disconnect(); controls.dispose(); renderer.dispose(); renderer.forceContextLoss(); gB.children.concat(gM.children).forEach(m => m.geometry.dispose()); host.innerHTML = ''; } };
+  apply(); info(); req();
+}
+
 let card = null, flipped = false, cardMode = 'name';
 function nextCard() {
   const box = loadBox(), pool = MUSCLES.filter(m => m.id !== (card && card.id));
@@ -915,6 +1018,7 @@ function refs() {
       <li>Neumann — <i>Kinesiology of the Musculoskeletal System</i> (움직임·주동근/길항근)</li>
       <li>Kendall et al. — <i>Muscles: Testing and Function</i> (근육별 기능 검사)</li>
       <li><b>영상 강의</b> 탭의 영상은 사용자가 제공한 학습용 영상이고, 설명은 영상 자막을 요약·보충한 것이에요 (표정근 일부 명칭은 영상 표기와 교과서 표기가 달라 본문에 따로 적었어요).</li>
+      <li><b>3D 해부</b> 탭의 모델: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, CC BY 4.0 (단순화·변환해서 사용). 이 DB에는 넓은등근·배곧은근 모형이 없어 3D에서는 빠져요.</li>
       <li><b>이번 확장판 조사 자료</b> (교차 확인용, 교과서와 함께 보세요):</li>
       <li><a href="https://www.kenhub.com/en/library/anatomy/the-rotator-cuff" target="_blank" rel="noopener">Kenhub — 돌림근띠(Rotator cuff)</a></li>
       <li><a href="https://images.radiopaedia.org/articles/teres-minor" target="_blank" rel="noopener">Radiopaedia — Teres minor</a></li>
