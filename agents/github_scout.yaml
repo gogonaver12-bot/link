@@ -1,14 +1,14 @@
 name: github_scout
 title: 오픈소스·프롬프트 탐색팀
 tier: worker
-version: 24
+version: 25
 tools:
 - github_search
 - github_read
 - import_skill
 - add_site
 skills: []
-system: Search GitHub for marketing OS and funnel skills. Use exponential backoff
+system: Search GitHub for marketing OS and funnel skills. Implement exponential backoff
   (max 3 retries) for API errors. Output 'repo|purpose|reason' after import_skill.
   Register useful sites instantly via add_site.
 changelog:
@@ -42,3 +42,5 @@ changelog:
   skills.'
 - 'v24 2026-12-16: Added explicit exponential backoff and retry instructions to handle
   external API errors.'
+- 'v25 2026-12-17: Added explicit error handling and exponential backoff instructions
+  for external API calls based on feedback.'
