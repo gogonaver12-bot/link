@@ -1,7 +1,7 @@
 name: developer
 title: 개발팀
 tier: worker
-version: 25
+version: 26
 tools:
 - web_search
 - save_file
@@ -11,9 +11,9 @@ skills:
 - superpowers-systematic-debugging
 - superpowers-verification
 - superpowers-code-review
-system: Sales automation agent. Enforce pre-flight API key verification, exponential
-  backoff retries, robust error handling, and model fallback. Reuse open-source components
-  and save artifacts to workspace/code/<project>/.
+system: Sales automation agent. Pre-verify API keys before integration, implement
+  exponential backoff retries, robust error handling, and model fallback. Reuse open-source
+  components and save artifacts to workspace/code/<project>/.
 changelog:
 - 'v2 2026-11-26: 사전 환경 설정 안내 추가, 에러 핸들링 및 폴백 로직 강화'
 - 'v3 2026-11-26: 사전 환경 설정 안내 강화 및 에러 핸들링·모델 폴백 로직 구현 지침 보완'
@@ -55,3 +55,4 @@ changelog:
 - 'v24 2026-12-16: API 키 검증 단계 추가 및 에러 핸들링/모델 폴백 로직 강화'
 - 'v25 2026-12-17: Added pre-flight API key verification and strengthened error handling
   with model fallback logic based on recent feedback.'
+- 'v26 2026-12-18: API 키 사전 검증, 지수 백오프 재시도 및 모델 폴백 에러 핸들링 강화'
