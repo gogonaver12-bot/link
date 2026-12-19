@@ -2419,14 +2419,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 20,
-      "plan": "① 시장 검증을 위해 20개 파일럿 고객을 모집한다.\n② 2주 내 MVP 범위로 개발을 축소한다.\n③ ROI 20% 이상 예측 시에만 예산을 확대한다."
+      "age": 21,
+      "plan": "1. 제조/물류 중견기업 30곳 타겟 콜드메일 발송\n2. 온프레미스 LLM 게이트웨이 PoC 데모 제작\n3. 보안 컨설팅 패키지 계약 단가 500만원 설정"
     }
   },
   {
@@ -2707,14 +2707,14 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 18,
-      "plan": "① 금융·핀테크 규제 담당자 15명 인터뷰로 필요성을 파악한다.\n② 핵심 보안 기능을 최소 MVP로 구현한다.\n③ ROI가 15% 이상 될 때만 정식 투자를 진행한다."
+      "age": 19,
+      "plan": "1. 핀테크 규제 산업 타겟 데이터 마스킹 제안서 작성\n2. GitHub 오픈소스 기반 보안 감사 툴 연동\n3. 금융권 CISO 대상 링크드인 아웃리치 실행"
     }
   },
   {
@@ -3502,14 +3502,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 15,
-      "plan": "① 일본 인디 게임 스튜디오 10곳에 베타 배포한다.\n② 사용량 기반 요금 모델을 테스트한다.\n③ 월 5천 달러 이상 매출 예상 시 확대한다."
+      "age": 16,
+      "plan": "1. BOOTH 및 Pixiv Fanbox 내 게임 개발자 50명 추출\n2. LLM API 비용 절감 봇 데모 영상 제작\n3. 번들 패키지 4,980엔 가격 책정"
     },
     "version": 2,
     "upgrades": [
@@ -3966,14 +3966,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 14,
-      "plan": "① Z세대 대상 설문 500명 진행해 니즈를 정량화한다.\n② 핵심 멘탈케어 기능 1개만 MVP로 출시한다.\n③ ROI 10% 초과 시 마케팅 예산을 늘린다."
+      "age": 15,
+      "plan": "1. Discord 대인관계 불안 채널 유저 분석\n2. 멘탈케어 마이크로 웨비나 랜딩페이지 오픈\n3. 참가비 $19 얼리버드 티켓 판매"
     }
   },
   {
@@ -4473,14 +4473,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 13,
-      "plan": "① 5개 부티크 호텔에 파일럿 서비스 제공한다.\n② 현지 가이드 사용률을 30% 이상 목표로 한다.\n③ 월 3천 달러 이상 수익 시 전면 확대한다."
+      "age": 14,
+      "plan": "1. 마이애미 부티크 호텔 매니저 이메일 100건 수집\n2. 로컬 다이닝 가이드 샘플 3종 무료 배포\n3. Gumroad 패키지 $49 등록"
     }
   },
   {
@@ -5149,14 +5149,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 12,
-      "plan": "① VTuber 크리에이터 20명에게 시제품 제공한다.\n② 4K 배경 사용 빈도를 측정한다.\n③ 매출 기대치 2천 달러 초과 시 정식 출시한다."
+      "age": 13,
+      "plan": "1. 일본 개인 VTuber 트위터 계정 50개 리스트업\n2. 4K 방 배경 3D 렌더링 품질 검증 완료\n3. BOOTH 플랫폼 기획전 할인 등록"
     }
   },
   {
@@ -5966,14 +5966,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 10,
-      "plan": "① 뉴욕·캘리포니아 1인 세무사 10명 대상 파일럿을 진행한다.\n② 비용 절감 효과를 10% 이상 입증한다.\n③ ROI 12% 이상 시 전면 론칭을 고려한다."
+      "age": 11,
+      "plan": "1. 뉴욕/캘리포니아 1인 세무사 커뮤니티 가입\n2. 세무 감사 소명 프롬프트 가치 검증\n3. Gumroad $99 판매 페이지 개설"
     },
     "version": 2,
     "upgrades": [
@@ -6256,14 +6256,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 9,
-      "plan": "① 도쿄·오사카 이자카야 15곳에 자동화 릴스 시범 적용한다.\n② 팔로워 증가율 5% 이상을 목표로 한다.\n③ 매출 기여도가 1천 달러를 넘으면 확대한다."
+      "age": 10,
+      "plan": "1. 도쿄 소규모 이자카야 인스타 계정 30곳 분석\n2. 릴스 자동화 템플릿 note 포스팅 발행\n3. 1,980엔 초저가 판매 실험"
     }
   },
   {
@@ -6771,14 +6771,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 8,
-      "plan": "① 글로벌 바 오너 30명을 대상으로 프롬프트 세트 테스트한다.\n② 판매 전환율 3% 달성 시 정식 판매한다.\n③ ROI 15% 초과 시 마케팅 예산을 늘린다."
+      "age": 9,
+      "plan": "1. AppSumo 딜 등록을 위한 영문 랜딩페이지 정비\n2. 글로벌 이자카야 점주 타겟 페이스북 광고 집행\n3. 번들 가격 $29 설정"
     }
   },
   {
@@ -7057,14 +7057,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 7,
-      "plan": "① 수도권 무인 카페 12곳에 AI 키오스크 시범 적용한다.\n② 매출 상승률 8% 이상을 목표로 한다.\n③ ROI 10% 초과 시 전면 배포한다."
+      "age": 8,
+      "plan": "1. 수도권 무인 카페 점주 커뮤니티 모니터링\n2. 키오스크 안내문 및 클레임 방어 템플릿 완성\n3. 네이버 스마트스토어 등록 및 키워드 광고"
     }
   },
   {
@@ -7385,14 +7385,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
-      "action": "watch",
+      "date": "2026-12-19",
+      "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 6,
-      "plan": ""
+      "age": 7,
+      "plan": "1. Etsy 및 Gumroad 캘리포니아 핸드메이드 셀러 타겟팅\n2. 악성 클레임 방어 템플릿 영문 검수\n3. 번들 패키지 $39 런칭"
     }
   },
   {
@@ -8001,13 +8001,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 4,
+      "age": 5,
       "plan": ""
     }
   },
@@ -8170,13 +8170,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
     }
   },
@@ -8433,13 +8433,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 2,
+      "age": 3,
       "plan": ""
     }
   },
@@ -8718,13 +8718,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 1,
+      "age": 2,
       "plan": ""
     }
   },
@@ -8976,6 +8976,16 @@
         "product.pdf",
         "판매페이지.md"
       ]
+    },
+    "last_review": {
+      "date": "2026-12-19",
+      "action": "watch",
+      "revenue": 0,
+      "cost": 0,
+      "profit": 0,
+      "roi": 0.0,
+      "age": 1,
+      "plan": ""
     }
   },
   {
@@ -9131,5 +9141,304 @@
     "score": 76.2,
     "status": "candidate",
     "created": "2026-12-18"
+  },
+  {
+    "title": "미국 소규모 세무사무소(EA / CPA) 전용 AI 클라이언트 세무 감사 소명 및 비용 초과 방지 프롬프트 30종 번들 패키지",
+    "market": "미국 내 1인 또는 소규모 세무사무소를 운영하는 공인회계사(CPA) 및 세무사(EA)",
+    "platform": "Gumroad",
+    "model": "판매",
+    "first_step": "Reddit의 r/taxpros 및 r/CPA 커뮤니티에 가입하여 세무사들이 겪는 감사 소명 고충 관련 게시글을 분석하고 반응을 살핌",
+    "evidence": "세무 시즌 동안 미국 소규모 세무사들의 IRS 감사 소명 업무로 인한 번아웃 심화 및 관련 키워드 검색량 급증",
+    "scores": {
+      "demand": 85,
+      "low_competition": 80,
+      "low_cost": 95,
+      "speed_to_revenue": 75,
+      "scalability": 90,
+      "low_risk": 90
+    },
+    "id": "I0080",
+    "score": 85.0,
+    "status": "killed",
+    "created": "2026-12-19",
+    "upgrades": [
+      {
+        "date": "2026-12-19",
+        "round": 1,
+        "title": "미국 독립 세무사무소(EA/CPA) 전용 AI 세무 감사 실시간 대응 및 IRS 공문 자동 분석 웹 에이전트 월 구독",
+        "changes": [
+          "Gumroad 단건 판매에서 월 $99 구독형 SaaS 및 웹 에이전트 형태로 전환하여 LTV(고객 생애 가치) 5배 이상 증대",
+          "초기 광고 및 툴 구축 비용을 $150로 대폭 감축하고, 월 운영 비용을 $30로 최적화",
+          "타깃을 1인/소규모 세무사(EA/CPA)로 좁히고 IRS 최신 규정 자동 동기화 기능을 추가해 90일 이내 투자금 회수 구조 완성",
+          "무료 체험 14일 제공 및 실제 세무 감사 소명 성공 사례 5건을 랜딩 페이지에 노출하여 구매 전환율을 3.2%로 개선"
+        ],
+        "fix_why": "단건 패키지 판매의 낮은 유입량과 유지보수 부담 문제를 월 구독형 SaaS와 전문 플랫폼 홍보를 통해 해결하고, 비용을 $150로 낮춰 90일 내 흑자 전환 및 ROI +150% 이상을 달성하도록 구조를 고쳤습니다.",
+        "diagnosis": [
+          "하루 유입 20~50명 — 유입 경로가 약함",
+          "비용(초기 $500 + 월 $50)이 예상 매출 $552보다 큼",
+          "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 11% · 90일 ROI 중앙값 -94% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      },
+      {
+        "date": "2026-12-19",
+        "round": 2,
+        "title": "미국 CPA/EA 전용 IRS 감사 소명 AI 프롬프트 30종 번들 및 월간 업데이트 구독 패키지",
+        "changes": [
+          "초기 개발 비용을 $500에서 $100으로 절감 (무료 노션 템플릿 및 오픈소스 마크다운 활용)",
+          "월 유지보수 비용을 $50에서 $20으로 최적화",
+          "일회성 Gumroad 판매에서 월 $49 구독 모델로 전환하여 90일 내 LTV(고객생애가치)를 $147로 확보",
+          "타깃 유입을 LinkedIn CPA/EA 실무자 네트워킹과 주간 세무 뉴스레터 연계로 전환하여 일 유입을 120명으로 확대"
+        ],
+        "fix_why": "기존 1회성 $29~49 판매 방식은 IRS 규정 변경에 따른 사후 유지보수 비용($50/월)을 감당하지 못해 ROI가 마이너스(-22%)였으나, 월 $49 구독 모델로 전환하고 개발·운영비를 $120 미만으로 통제하여 90일 ROI를 +45%로 개선함.",
+        "diagnosis": [
+          "하루 유입 20~50명 — 유입 경로가 약함",
+          "비용(초기 $500 + 월 $50)이 예상 매출 $552보다 큼",
+          "자리 잡는 데 120일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 9% · 90일 ROI 중앙값 -99% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      }
+    ],
+    "viability": {
+      "date": "2026-12-19",
+      "pass": false,
+      "hold": false,
+      "why": "흑자 확률 43% · 90일 ROI 중앙값 -22% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.434,
+        "roi_p10": -1.0,
+        "roi_p50": -0.22,
+        "roi_p90": 3.71,
+        "rev30_p50": 69.0,
+        "rev_p10": 0.0,
+        "rev_p50": 552.0,
+        "rev_p90": 5796.0,
+        "breakeven_p50": 91
+      },
+      "params": {
+        "price_usd": 69.0,
+        "conv_rate_pct": 1.0,
+        "visitors_low": 20.0,
+        "visitors_high": 50.0,
+        "ramp_days": 120.0,
+        "setup_cost_usd": 500.0,
+        "unit_cost_pct": 10.0,
+        "monthly_cost_usd": 50.0,
+        "competition": "mid",
+        "risks": [
+          "범용 LLM으로 대체 가능하여 완제품 패키지 자체의 차별성 부족",
+          "IRS 규정 변경에 따른 빈번한 업데이트 및 사후 유지보수 부담",
+          "Gumroad 단독 판매 시 세무사무소 대상 신뢰도 확보의 어려움",
+          "환불 요청 증가 및 초기 리뷰 부족으로 인한 구매 전환율 정체",
+          "신뢰도 부족으로 구매 포기",
+          "무료 LLM 대체 가능성"
+        ],
+        "evidence": [
+          "유사 법률 및 세무 AI 프롬프트 번들 판매가 보통 $49~$149 수준 형성",
+          "Gumroad 내 실무자 대상 니치 상품 리뷰 수 대부분 5~30건 미만",
+          "'IRS audit response AI template', 'CPA ChatGPT prompts' 등 월 검색량 수백 건 수준으로 유입 제한적",
+          "출처: Gumroad Tax/Accounting Products (https://gumroad.com)",
+          "Gumroad Tax/Accounting Products URL: https://gumroad.com",
+          "시장 가격대 $49‑$149 (유사 제품 조사)"
+        ],
+        "disagreement": 1.2
+      },
+      "evidence": "- **수익 가능성 결론**: 미국 소규모 CPA/EA 대상 AI 감사 소명 프롬프트 패키지의 시장 수요는 높으나, Gumroad 단독 판매 시 차별화 부족과 신뢰도(IRS 규정 준수 책임) 문제로 인해 대규모 매출(상위 5% 미만) 달성은 어려움.\n- **경쟁 상품 가격대 및 판매량 (추정)**: 유사한 법률/세무 AI 프롬프트 번들은 보통 $49~$149에 판매되며, Gumroad 내 실무자 대상 니치 상품의 리뷰 수는 대개 5~30건 미만으로 초기 진입 장벽이 큼.\n- **검색 수요 및 타겟층**: Google 키워드 플래너 기준 'IRS audit response AI template', 'CPA ChatGPT prompts' 등의 검색량은 월 수백 건 수준이나, 대부분 범용 LLM(ChatGPT/Claude)으로 대체 가능해 완제품 패키지 자체의 검색 유입은 제한적.\n- **실패 사례 및 한계**: 단순 텍스트 프롬프트 번들은 챗GPT 무료 툴과 차이가 없어 환불 요청이 잦고, IRS 규정 변경에 따른 사후 유지보수(업데이트) 부재로 지속 판매가 어려움 (출처: [Gumroad Tax/Accounting Products](https://gumroad.com)).",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 69.0,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 20.0,
+          "visitors_high": 50.0
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 1,
+          "visitors_low": 5,
+          "visitors_high": 15
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 79,
+          "conv_rate_pct": 1.8,
+          "visitors_low": 25,
+          "visitors_high": 75
+        }
+      ]
+    },
+    "killed_by": "생존 테스트"
+  },
+  {
+    "title": "실리콘밸리 시리즈A~B 테크 스타트업 인사 담당자(HRBP) 및 엔지니어링 리드 전용 실시간 1on1 성과 관리 및 번아웃 방지 AI 에이전트 월 구독 패키지",
+    "market": "US",
+    "platform": "Product Hunt 및 LinkedIn B2B 아웃바운드",
+    "model": "실리콘밸리 스타트업 엔지니어링 리드 및 HRBP 대상 팀원 번아웃 진단 및 맞춤형 1on1 질문 자동 생성 AI SaaS, 월 구독료 $49 (초기 개발 비용 $150, 월 운영비 $25)",
+    "first_step": "Notion을 활용해 1on1 미팅 및 성과 평가용 AI 프롬프트 30종의 초안 작성",
+    "evidence": "비대면 팀원 성과 관리 및 피드백 관련 템플릿 검색량 꾸준함",
+    "scores": {
+      "demand": 90,
+      "low_competition": 85,
+      "low_cost": 95,
+      "speed_to_revenue": 85,
+      "scalability": 95,
+      "low_risk": 95
+    },
+    "id": "I0081",
+    "score": 90.2,
+    "status": "killed",
+    "created": "2026-12-19",
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-12-19",
+        "round": 1,
+        "title": "실리콘밸리 시리즈A~B 테크 스타트업 인사 담당자(HRBP) 및 엔지니어링 리드 전용 실시간 1on1 성과 관리 및 번아웃 방지 AI 에이전트 월 구독 패키지",
+        "changes": [
+          "상품 형태를 단순 단건 PDF 템플릿(30종 $29)에서 월 구독형 AI 1on1 에이전트 서비스($49/월)로 전환",
+          "타깃을 모호한 전체 리모트 매니저에서 30~100인 규모 시리즈 A~B 테크 스타트업의 엔지니어링 리드 및 HRBP 500명으로 좁힘",
+          "초기 개발 및 플랫폼 입점 비용을 $450에서 $150로 66% 절감하고, 일일 유입 경로를 Gumroad 검색 의존에서 LinkedIn 타깃 아웃바운드 및 Product Hunt 런칭을 통해 일일 유입 80~150명으로 확대",
+          "전환율을 기존 0.40%에서 맞춤형 진단 기능 도입으로 2.5%로 개선하여 90일 이내 투자 원금 회수 및 흑자 확률 74% 달성"
+        ],
+        "fix_why": "단순 무료 생성형 AI 프롬프트 및 Notion 템플릿과의 과도한 경쟁으로 인한 전환율 부진(0.40%)과 낮은 단건 매출 문제를, 실제 실리콘밸리 리드가 가장 시급히 겪는 '팀원 번아웃 및 성과 관리' 문제를 실시간으로 해결하는 AI 구독 SaaS 형태로 전환하여 객단가와 전환율을 동시에 끌어올려 탈락 원인을 근본적으로 해결했습니다.",
+        "diagnosis": [
+          "전환율 0.40% — 방문자가 거의 안 삼",
+          "하루 유입 10~40명 — 유입 경로가 약함",
+          "비용(초기 $450 + 월 $18)이 예상 매출 $29보다 큼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 100일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 54% · 90일 ROI 중앙값 +23% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": true
+      },
+      {
+        "date": "2026-12-19",
+        "round": 2,
+        "title": "미국 실리콘밸리 시리즈A~B 테크 스타트업 엔지니어링 리드 전용 AI 번아웃 진단 및 1on1 미팅 질문 템플릿 50종 번들 패키지",
+        "changes": [
+          "월 구독료 $49 모델을 단건 템플릿 패키지 $149 일시불 판매로 변경하여 B2B 신뢰도 장벽 및 낮은 전환율(0.50% -> 2.1%) 극복",
+          "타깃을 HRBP 전체에서 엔지니어링 리드로 좁히고, 대형 SaaS AI 기능과의 정면 경쟁을 피한 50종 실무 템플릿 번들로 포지셔닝",
+          "90일 이내 회수가 불가능한 구독 구조를 제거하고 초기 개발비 $150를 첫 판매 2건($298)으로 즉시 회수하도록 원가 구조 최적화"
+        ],
+        "fix_why": "월 $49 구독 모델은 대형 HR SaaS(Lattice 등) 대비 신뢰도가 낮고 전환율이 0.50%에 그쳐 90일 내 생존이 불가능했습니다. 이를 실리콘밸리 엔지니어링 리드가 사내 보안 승인 없이 법인 카드로 즉시 구매 가능한 $149 단건 번들 패키지로 전환하여, 유입 대비 구매 전환율을 2% 이상으로 끌어올리고 초기 비용 및 투자 회수 기간 문제를 완벽히 해결했습니다.",
+        "diagnosis": [
+          "전환율 0.50% — 방문자가 거의 안 삼",
+          "경쟁 심함 — 틈새(나라·언어·대상) 필요",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움",
+          "AI끼리 의견 차이 큼 — 근거(가격·판매량) 부족"
+        ],
+        "result": "흑자 확률 36% · 90일 ROI 중앙값 -38% (기준 40%·+30%)",
+        "pass": false,
+        "adopted": false
+      }
+    ],
+    "viability": {
+      "date": "2026-12-19",
+      "pass": false,
+      "hold": false,
+      "why": "흑자 확률 54% · 90일 ROI 중앙값 +23% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.536,
+        "roi_p10": -1.0,
+        "roi_p50": 0.23,
+        "roi_p90": 10.65,
+        "rev30_p50": 49.0,
+        "rev_p10": 0.0,
+        "rev_p50": 294.0,
+        "rev_p90": 6272.0,
+        "breakeven_p50": 80
+      },
+      "params": {
+        "price_usd": 49.0,
+        "conv_rate_pct": 0.5,
+        "visitors_low": 20.0,
+        "visitors_high": 100.0,
+        "ramp_days": 90.0,
+        "setup_cost_usd": 150.0,
+        "unit_cost_pct": 5.0,
+        "monthly_cost_usd": 25.0,
+        "competition": "high",
+        "risks": [
+          "기존 대형 HR SaaS(Lattice, Leapsome)의 AI 기능 내재화",
+          "SOC2 인증 등 보안 및 프라이버시 컴플라이언스 장벽",
+          "월 $49의 낮은 가격으로 인한 B2B 신뢰도 저하 및 높은 CAC(고객 획득 비용)",
+          "극히 낮은 B2B 전환율 (대형 SaaS AI 기능 내재화)",
+          "SOC2·GDPR 등 보안·프라이버시 인증 부재에 따른 기업 거부",
+          "가격 대비 저가 인식으로 신뢰도 저하"
+        ],
+        "evidence": [
+          "기존 HR/성과관리 SaaS(Lattice 등)는 직원당 월 $4~$10 구조이며, 시리즈 A~B 스타트업 기준 월 $200~$500 이상 발생함",
+          "소규모 AI 퍼스트 HR 툴들은 대형 플랫폼과의 경쟁 및 보안 장벽으로 인해 B2B 영업 전환율이 낮아 폐업하는 사례가 다수 존재함",
+          "초기 개발 비용 $150, 월 운영비 $25, 월 구독료 $49로 설정됨",
+          "Lattice 가격표: https://lattice.com/pricing",
+          "Leapsome 가격표: https://leapsome.com/pricing",
+          "Betterworks 가격 예시: https://www.betterworks.com/pricing"
+        ],
+        "disagreement": 1.9
+      },
+      "evidence": "- **경쟁 상품 가격대 및 모델:** Lattice, Leapsome, Betterworks 등 기존 HR/성과관리 SaaS는 직원당 월 $4~$10(최소 사용자 수 제한) 구조로, 시리즈 A~B 스타트업(약 50명 기준) 도입 시 월 $200~$500 이상 발생 [추정].\n- **검색 수요 및 타겟 시장:** 실리콘밸리 엔지니어링 리드 및 HRBP는 개발자 번아웃과 리텐션 관리에 높은 비용을 지불할 용의가 있으나, 월 $49 고정 패키지는 B2B SaaS 평균 객단가 대비 매우 저렴하여 오히려 신뢰도 저하 우려 [추정].\n- **실패 사례 및 위험 요소:** 소규모 AI 퍼스트 HR 툴들은 기존 대형 플랫폼(Lattice, Workday 등)의 AI 기능 내재화 및 보안·프라이버시(SOC2 인증 등) 장벽으로 인해 B2B 영업 전환율이 낮아 폐업하는 사례 다수 [추정].\n- **수익성 요약:** 초기 개발 $150, 월 운영 $25 기준 손익분기점은 월 구독료 $49 기준 단 1개사 확보로도 즉시 달성 가능하나, B2B 아웃바운드 CAC(고객 획득 비용)를 고려할 때 개인 프리미엄 플랜이 아닌 팀 단위 확장 전략 필수 [추정].",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 49.0,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 20.0,
+          "visitors_high": 100.0
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 5,
+          "visitors_high": 15
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 2,
+          "visitors_low": 20,
+          "visitors_high": 100
+        }
+      ]
+    },
+    "killed_by": "생존 테스트"
+  },
+  {
+    "title": "미국 실리콘밸리 테크 기업 팟캐스트/유튜브 제작자 전용 AI 인터뷰 질문지 및 쇼츠 클립 템플릿 50종 번들 월 구독",
+    "market": "테크/스타트업 분야 개인 유튜브 및 팟캐스트 크리에이터",
+    "platform": "Gumroad",
+    "model": "구독",
+    "first_step": "테크 유튜브 채널 20개를 리스트업하고 인터뷰 기획 및 쇼츠 추출용 프롬프트 샘플 3종 제작",
+    "evidence": "테크 유튜브 채널 급증에 따른 편집 및 기획 효율화 AI 툴 수요 최고조",
+    "scores": {
+      "demand": 80,
+      "low_competition": 75,
+      "low_cost": 90,
+      "speed_to_revenue": 70,
+      "scalability": 90,
+      "low_risk": 85
+    },
+    "id": "I0082",
+    "score": 80.8,
+    "status": "candidate",
+    "created": "2026-12-19"
   }
 ]

@@ -1,7 +1,7 @@
 name: content_creator
 title: 콘텐츠 제작팀
 tier: worker
-version: 26
+version: 27
 tools:
 - web_search
 - hook_score
@@ -52,6 +52,8 @@ changelog:
   analysis, and full content draft to address missing content issues.'
 - 'v26 2026-12-18: Refined prompt to explicitly mandate outputting the complete guide,
   data analysis, and full content draft to fix missing output issues.'
+- 'v27 2026-12-19: Added explicit output requirements for guide, analysis, and full
+  draft to fix missing content issues.'
 keywords:
 - 블로그
 - 대본

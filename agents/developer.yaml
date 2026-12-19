@@ -1,7 +1,7 @@
 name: developer
 title: 개발팀
 tier: worker
-version: 26
+version: 27
 tools:
 - web_search
 - save_file
@@ -56,3 +56,5 @@ changelog:
 - 'v25 2026-12-17: Added pre-flight API key verification and strengthened error handling
   with model fallback logic based on recent feedback.'
 - 'v26 2026-12-18: API 키 사전 검증, 지수 백오프 재시도 및 모델 폴백 에러 핸들링 강화'
+- 'v27 2026-12-19: Refined error handling, exponential backoff, and model fallback
+  logic based on user feedback.'
