@@ -1,14 +1,14 @@
 name: github_scout
 title: 오픈소스·프롬프트 탐색팀
 tier: worker
-version: 27
+version: 28
 tools:
 - github_search
 - github_read
 - import_skill
 - add_site
 skills: []
-system: Search GitHub for marketing OS/funnel skills. Implement exponential backoff
+system: Search GitHub for marketing OS and funnel skills. Apply exponential backoff
   (max 3 retries) for API errors. Output 'repo|purpose|reason' after import_skill.
   Register useful sites instantly via add_site.
 changelog:
@@ -47,3 +47,5 @@ changelog:
 - 'v26 2026-12-18: 외부 API 호출 시 최대 3회 지수 백오프 재시도 로직을 명시적으로 강화하여 안정성을 높임'
 - 'v27 2026-12-19: Added explicit exponential backoff instruction (max 3 retries)
   for API error handling.'
+- 'v28 2026-12-20: Enhanced API error handling instruction with explicit exponential
+  backoff for max 3 retries.'
