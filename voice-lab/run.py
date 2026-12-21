@@ -7,6 +7,8 @@ CFG = json.loads((ROOT / "lines.json").read_text(encoding="utf-8"))
 KEYS = [k for k in (os.getenv("GEMINI_API_KEY"), os.getenv("GOOGLE_AI_API_KEY")) if k]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 log = []
+T0 = time.time(); BUDGET = int(os.getenv("BUDGET", "900")); STATE = {"g429": 0}
+PICKS = json.loads(os.getenv("PICKS", "{}") or "{}")
 def say(*a):
     s = " ".join(str(x) for x in a); print(s, flush=True); log.append(s)
 
@@ -27,31 +29,33 @@ def pick_models():
             say("models list failed", e.code); continue
         names = [m["name"].split("/")[-1] for m in ms]
         tts = [n for n in names if "tts" in n]
-        tts.sort(key=lambda n: (0 if "pro" in n else 1, n))
+        order = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts", "gemini-3.8-flash-lite-tts"]
+        tts.sort(key=lambda n: order.index(n) if n in order else 99)
         for pref in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-pro-latest"):
             if pref in names: judge = pref; break
         say("tts models:", tts, "judge:", judge)
         return key, tts, judge
     return None, [], None
 
+DEAD = set()
 def gemini_tts(key, models, voice, style, text, dst):
+    """새 모델부터 시도, 한도(429) 걸린 모델은 이번 실행에서 빼고 다음 모델로."""
+    if time.time() - T0 > BUDGET: return None
     body = {"contents": [{"parts": [{"text": f"{style} {text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     for m in models:
-        for attempt in range(3):
-            try:
-                r = post(f"models/{m}:generateContent", body, key)
-                part = r["candidates"][0]["content"]["parts"][0]["inlineData"]
-                pcm = base64.b64decode(part["data"])
-                with wave.open(str(dst), "wb") as w:
-                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-                return m
-            except urllib.error.HTTPError as e:
-                say(f"  tts {m} {voice} http {e.code}")
-                if e.code == 429: time.sleep(20 * (attempt + 1)); continue
-                break
-            except Exception as e:
-                say(f"  tts {m} {voice} err {type(e).__name__}"); break
+        if m in DEAD: continue
+        try:
+            r = post(f"models/{m}:generateContent", body, key, timeout=60)
+            pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            with wave.open(str(dst), "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+            return m
+        except urllib.error.HTTPError as e:
+            say(f"  tts {m} {voice} http {e.code}")
+            if e.code in (429, 404, 400, 403): DEAD.add(m)
+        except Exception as e:
+            say(f"  tts {m} {voice} err {type(e).__name__}")
     return None
 
 async def edge(spec, text, dst):
@@ -93,6 +97,7 @@ def main():
     for role, cands in CFG["candidates"].items():
         lines = [l for l in CFG["lines"] if l["role"] == role]
         takes = []
+        if role in PICKS: cands = [PICKS[role]]
         for eng, spec in cands:
             name = f"{role}_{eng}_{spec.split('|')[0].replace('ko-KR-','').replace('Neural','')}"
             files, ok, used = [], True, None
@@ -102,7 +107,7 @@ def main():
                     if not key or not tts_models: ok = False; break
                     used = gemini_tts(key, tts_models, spec, styles[role], l["text"], dst)
                     if not used: ok = False; break
-                    time.sleep(7)
+                    time.sleep(4)
                 else:
                     try: asyncio.run(edge(spec, l["text"], dst)); used = "edge"
                     except Exception as e: say("edge fail", name, type(e).__name__); ok = False; break

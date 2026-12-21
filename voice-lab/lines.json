@@ -1,22 +1,217 @@
 {
-  "narr_style": "Read this Korean line as the narrator of a tense, cinematic Korean YouTube Shorts story. Young Korean man telling his own revenge story, natural and human, low warm voice, slight smirk, clear diction, short dramatic pauses at commas, not robotic, not over-acted. Speak only the Korean text:",
-  "rank_style": "Read this Korean line as an arrogant teenage game player mocking a newbie, snickering, playful and rude, natural and human. Speak only the Korean text:",
-  "sys_style": "Read this Korean line as a cold, calm, authoritative game system announcer. Even, precise, slightly slow. Speak only the Korean text:",
-  "lines": [
-    {"id":"n1","role":"narr","t":0.15,"end":4.4,"text":"새 서버 첫날, 나는 큰 실수를 했다."},
-    {"id":"r1","role":"rank","t":4.6,"end":7.0,"text":"야, 무료 옷이냐? 크크큭."},
-    {"id":"n2","role":"narr","t":7.2,"end":11.7,"text":"기본 옷 하나로, 랭커들의 표적이 됐다."},
-    {"id":"n3","role":"narr","t":11.8,"end":14.3,"text":"매일 이어진 괴롭힘..."},
-    {"id":"n4","role":"narr","t":14.4,"end":16.5,"text":"하지만 그들은 몰랐다."},
-    {"id":"n5","role":"narr","t":16.6,"end":21.1,"text":"내가 이 도시를 만든, 서버 관리자라는 걸."},
-    {"id":"s1","role":"sys","t":21.3,"end":23.7,"text":"관리자 명령, 실행."},
-    {"id":"s2","role":"sys","t":23.9,"end":26.2,"text":"가해자 전원, 영구 추방."},
-    {"id":"n6","role":"narr","t":26.4,"end":30.9,"text":"겉모습만 보고 판단하면, 이렇게 됩니다."},
-    {"id":"n7","role":"narr","t":31.1,"end":33.9,"text":"용서한다, 절대 안 한다? 댓글로!"}
-  ],
-  "candidates": {
-    "narr": [["gemini","Charon"],["gemini","Fenrir"],["gemini","Orus"],["gemini","Iapetus"],["edge","ko-KR-HyunsuMultilingualNeural|+0%|+0Hz"],["edge","ko-KR-InJoonNeural|+5%|-2Hz"]],
-    "rank": [["gemini","Puck"],["gemini","Zubenelgenubi"],["edge","ko-KR-InJoonNeural|+15%|+25Hz"]],
-    "sys":  [["gemini","Kore"],["gemini","Schedar"],["edge","ko-KR-SunHiNeural|-5%|-15Hz"]]
+ "narr_style": "Read this Korean line as the narrator of a tense, cinematic Korean YouTube Shorts story. Young Korean man telling his own revenge story, natural and human, low warm voice, slight smirk, clear diction, short dramatic pauses at commas, not robotic, not over-acted. Speak only the Korean text:",
+ "rank_style": "Read this Korean line as an arrogant teenage game player mocking a newbie, snickering, playful and rude, natural and human. Speak only the Korean text:",
+ "sys_style": "Read this Korean line as a cold, calm, authoritative game system announcer. Even, precise, slightly slow. Speak only the Korean text:",
+ "lines": [
+  {
+   "id": "n1",
+   "role": "narr",
+   "t": 0.15,
+   "end": 4.4,
+   "text": "새 서버 첫날, 나는 큰 실수를 했다."
+  },
+  {
+   "id": "r1",
+   "role": "rank",
+   "t": 4.6,
+   "end": 7.0,
+   "text": "야, 무료 옷이냐? 크크큭."
+  },
+  {
+   "id": "n2",
+   "role": "narr",
+   "t": 7.2,
+   "end": 11.7,
+   "text": "기본 옷 하나로, 랭커들의 표적이 됐다."
+  },
+  {
+   "id": "n3",
+   "role": "narr",
+   "t": 11.8,
+   "end": 14.3,
+   "text": "매일 이어진 괴롭힘..."
+  },
+  {
+   "id": "n4",
+   "role": "narr",
+   "t": 14.4,
+   "end": 16.5,
+   "text": "하지만 그들은 몰랐다."
+  },
+  {
+   "id": "n5",
+   "role": "narr",
+   "t": 16.6,
+   "end": 21.1,
+   "text": "내가 이 도시를 만든, 서버 관리자라는 걸."
+  },
+  {
+   "id": "s1",
+   "role": "sys",
+   "t": 21.3,
+   "end": 23.7,
+   "text": "관리자 명령, 실행."
+  },
+  {
+   "id": "s2",
+   "role": "sys",
+   "t": 23.9,
+   "end": 26.2,
+   "text": "가해자 전원, 영구 추방."
+  },
+  {
+   "id": "n6",
+   "role": "narr",
+   "t": 26.4,
+   "end": 30.9,
+   "text": "겉모습만 보고 판단하면, 이렇게 됩니다."
+  },
+  {
+   "id": "n7",
+   "role": "narr",
+   "t": 31.1,
+   "end": 33.85,
+   "text": "용서한다, 절대 안 한다?"
+  },
+  {
+   "id": "n8",
+   "role": "narr",
+   "t": 33.95,
+   "end": 37.45,
+   "text": "용서한다면 좋아요, 절대 안 된다면 댓글! 구독하고 다음 썰도 봐."
   }
+ ],
+ "candidates": {
+  "narr": [
+   [
+    "gemini",
+    "Charon"
+   ],
+   [
+    "gemini",
+    "Fenrir"
+   ],
+   [
+    "gemini",
+    "Orus"
+   ],
+   [
+    "gemini",
+    "Iapetus"
+   ],
+   [
+    "edge",
+    "ko-KR-HyunsuMultilingualNeural|+0%|+0Hz"
+   ],
+   [
+    "edge",
+    "ko-KR-InJoonNeural|+5%|-2Hz"
+   ]
+  ],
+  "rank": [
+   [
+    "gemini",
+    "Puck"
+   ],
+   [
+    "gemini",
+    "Zubenelgenubi"
+   ],
+   [
+    "edge",
+    "ko-KR-InJoonNeural|+15%|+25Hz"
+   ]
+  ],
+  "sys": [
+   [
+    "gemini",
+    "Kore"
+   ],
+   [
+    "gemini",
+    "Schedar"
+   ],
+   [
+    "edge",
+    "ko-KR-SunHiNeural|-5%|-15Hz"
+   ]
+  ]
+ },
+ "sfx": [
+  [
+   0.0,
+   "whoosh",
+   -6
+  ],
+  [
+   4.5,
+   "pop",
+   -9
+  ],
+  [
+   11.75,
+   "thud",
+   -7
+  ],
+  [
+   12.95,
+   "thud",
+   -9
+  ],
+  [
+   13.25,
+   "riser",
+   -12
+  ],
+  [
+   14.35,
+   "boom",
+   -5
+  ],
+  [
+   16.45,
+   "whoosh",
+   -12
+  ],
+  [
+   21.05,
+   "glitch",
+   -10
+  ],
+  [
+   21.25,
+   "chime",
+   -6
+  ],
+  [
+   23.8,
+   "zap",
+   -10
+  ],
+  [
+   23.95,
+   "boom",
+   -4
+  ],
+  [
+   26.25,
+   "whoosh",
+   -11
+  ],
+  [
+   33.9,
+   "pop",
+   -9
+  ],
+  [
+   34.85,
+   "pop",
+   -9
+  ],
+  [
+   35.85,
+   "ding",
+   -8
+  ]
+ ]
 }

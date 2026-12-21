@@ -8,7 +8,7 @@ jobs:
   run:
     if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && pip install -q edge-tts
@@ -16,7 +16,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
-        run: python voice-lab/run.py
+        run: BUDGET=1300 python voice-lab/run.py
       - name: save results to voice-lab-out branch
         if: always()
         run: |
