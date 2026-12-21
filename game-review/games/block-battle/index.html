@@ -1190,7 +1190,7 @@ let save = {}; try { save = JSON.parse(localStorage.getItem('bb-save') || '{}');
 function persist() { try { localStorage.setItem('bb-save', JSON.stringify(save)); } catch (e) {} }
 
 const SS = 2; // 전투 캐릭터 2배 (도트는 그대로 크게)
-const HERO_POS = [[30, 172], [58, 190], [88, 176]];
+const HERO_POS = [[24, 170], [64, 191], [104, 175]];
 const FOE_POS = { 1: [[186, 186]], 2: [[164, 178], [212, 190]], 3: [[152, 184], [196, 168], [214, 193]] };
 function foePos(n, slot) { const P = FOE_POS[Math.min(3, Math.max(1, n))]; return P[Math.min(P.length - 1, slot)]; }
 function heroD(id) { return D.heroes.find(h => h.id === id); }
@@ -1545,7 +1545,7 @@ function drawBattle(c, dt) {
     const bob = Math.round(Math.sin(D.t * 3 + h.x) * 1); const x = h.x + h.lx - h.kick + Math.sin(h.lunge * Math.PI) * 6, y = h.y + h.ly + bob;
     shadow(c, h.x + h.lx, h.y + 1, 26);
     if (h.aw) { if (Math.random() < 0.6) FX.spark(x + rnd(-12, 12), y - rnd(0, 40), { n: 1, ramp: COLOR_RAMP[gh.color], spd: 14, grav: -40, life: 0.6, drag: 0.5 }); }
-    const W = SPR.weap[h.id]; const swing = h.lunge > 0 && !W.w.noSwing ? -Math.sin(h.lunge * Math.PI) * 2.2 : (h.cast ? -0.4 : 0);
+    const W = SPR.weap[h.id]; const swing = W && h.lunge > 0 && !W.w.noSwing ? -Math.sin(h.lunge * Math.PI) * 2.2 : (h.cast ? -0.4 : 0);
     const spr = h.flash > 0 ? SPR.heroW[h.id] : h.aw ? (Math.floor(D.t * 10 + h.x) % 3 === 0 ? SPR.heroAw2[h.id] : SPR.heroAw[h.id]) : SPR.hero[h.id];
     if (h.aw) auraFlames(c, x, y, COLOR_RAMP[gh.color]);
     drawHeroAt(c, h, spr, W, x, y, swing);
