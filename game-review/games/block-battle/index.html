@@ -880,7 +880,7 @@ function createFX() {
   // ---- 모양 이펙트 ----
   function add(e, under) { e.age = 0; (under ? S.under : S.list).push(e); return e; }
   // 충격파 고리: 2px 도트 고리가 커지며 끝에서 끊어져 사라짐
-  function ring(x, y, o = {}) { return add({ t: 'ring', x, y, r0: o.r0 || 2, r1: o.r1 || 40, life: o.life || 0.35, ramp: o.ramp || 'fire', th: o.th || 2, sq: o.sq || 1, add: o.add !== false }); }
+  function ring(x, y, o = {}) { return add({ t: 'ring', x, y, r0: o.r0 || 2, r1: o.r1 || 40, life: o.life || 0.35, ramp: o.ramp || 'fire', th: o.th || 3, sq: o.sq || 1, add: o.add !== false }); }
   function pillar(x, o = {}) { return add({ t: 'pillar', x, y0: o.y0 || -10, y1: o.y1 || 180, w: o.w || 14, life: o.life || 0.7, ramp: o.ramp || 'light' }); }
   function bolt(x0, y0, x1, y1, o = {}) { return add({ t: 'bolt', x0, y0, x1, y1, life: o.life || 0.25, ramp: o.ramp || 'bolt', seg: o.seg || 9, jit: o.jit || 10, branch: o.branch == null ? 2 : o.branch, w: o.w || 1, pts: null, re: 0 }); }
   function slash(x, y, o = {}) { return add({ t: 'slash', x, y, r: o.r || 22, a0: o.a0 == null ? -2.2 : o.a0, a1: o.a1 == null ? 0.8 : o.a1, life: o.life || 0.22, ramp: o.ramp || 'steel', th: o.th || 4, flip: o.flip || 1 }); }
@@ -890,9 +890,11 @@ function createFX() {
   function proj(x0, y0, x1, y1, o = {}) {
     return new Promise(res => add({ t: 'proj', x0, y0, x1, y1, life: o.time || 0.35, arc: o.arc || 0, draw: o.draw, ramp: o.ramp || 'fire', trail: o.trail == null ? 1 : o.trail, size: o.size || 3, done: res, spin: o.spin || 0 }));
   }
+  function star(x, y, o = {}) { return add({ t: 'star', x, y, len: o.len || 40, life: o.life || 0.28, ramp: o.ramp || 'light', th: o.th || 3, rot: o.rot || 0 }); }
+  function disc(x, y, o = {}) { return add({ t: 'disc', x, y, r: o.r || 18, life: o.life || 0.22, ramp: o.ramp || 'light', sq: o.sq || 1 }); }
   function custom(fn, life) { return add({ t: 'custom', fn, life }); }
   function cutin(o) { return add({ t: 'cutin', life: o.life || 1.05, spr: o.spr, ramp: o.ramp || 'light', side: o.side || 1, col: o.col }); }
-  function banner(text, o = {}) { return add({ t: 'banner', text, life: o.life || 1.1, col: o.col || '#fff', big: o.big || 0, y: o.y || 96 }); }
+  function banner(text, o = {}) { return add(Object.assign({}, o, { t: 'banner', text, life: o.life || 1.1, col: o.col || '#fff', y: o.y || 96 })); }
   // 피해 숫자 (도트 숫자 글꼴)
   function num(x, y, v, o = {}) { return add({ t: 'num', x, y, v: String(v), life: o.life || 0.9, col: o.col || '#fff', big: o.big || 0, crit: o.crit }); }
 
@@ -981,6 +983,9 @@ function createFX() {
         if (e.trail && Math.random() < 0.9) spark(x, y, { n: 2, spd: 12, life: 0.35, ramp: e.ramp, grav: -10, size: 2 });
         if (e.draw) e.draw(c, x, y, e, f); else { c.globalCompositeOperation = 'lighter'; c.fillStyle = RAMPS[e.ramp][3]; P(c, x - e.size, y - e.size, e.size * 2 + 1, e.size * 2 + 1); c.fillStyle = RAMPS[e.ramp][1]; P(c, x - 1, y - 1, 3, 3); }
         break; }
+      case 'star': { c.globalCompositeOperation = 'lighter'; const L = e.len * (t < 0.2 ? ease.out(t / 0.2) : 1 - (t - 0.2) / 0.8 * 0.4); const th = Math.max(1, Math.round(e.th * (1 - t)));
+        for (let k = 0; k < 4; k++) { const a = e.rot + k * Math.PI / 2; const LL = k % 2 ? L * 0.6 : L; for (let i = 0; i < LL; i++) { const w = Math.max(1, Math.round(th * (1 - i / LL))); c.fillStyle = i < LL * 0.3 ? '#ffffff' : rampAt(e.ramp, 0.2 + i / LL * 0.5); P(c, e.x + Math.cos(a) * i - (w >> 1), e.y + Math.sin(a) * i - (w >> 1), w, w); } } break; }
+      case 'disc': { c.globalCompositeOperation = 'lighter'; const r = e.r * ease.out(Math.min(1, t * 1.6)); const steps = 4; for (let k = 0; k < steps; k++) { const rr = r * (1 - k / steps); c.fillStyle = rampAt(e.ramp, 0.05 + k * 0.12 + t * 0.5); c.globalAlpha = (1 - t) * 0.5; c.beginPath(); c.ellipse(Math.round(e.x), Math.round(e.y), Math.max(1, rr), Math.max(1, rr * e.sq), 0, 0, Math.PI * 2); c.fill(); } c.globalAlpha = 1; break; }
       case 'custom': e.fn(c, t, e); break;
     }
     c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
@@ -992,7 +997,7 @@ function createFX() {
   function drawUnder(c) { for (const e of S.under) drawE(c, e); drawParts(c, false); }
   function drawOver(c) { for (const e of S.list) if (e.t !== 'cutin' && e.t !== 'banner' && e.t !== 'num') drawE(c, e); drawParts(c, true); }
 
-  return { S, spark, rise, shake, hitstop, flash, invert, dim, letterbox, chroma, zoom, tint, ring, pillar, bolt, slash, circle, glow, streaks, proj, custom, cutin, banner, num, update, shakeOff, drawUnder, drawOver, drawE, line, P, drawRingPix };
+  return { S, star, disc, spark, rise, shake, hitstop, flash, invert, dim, letterbox, chroma, zoom, tint, ring, pillar, bolt, slash, circle, glow, streaks, proj, custom, cutin, banner, num, update, shakeOff, drawUnder, drawOver, drawE, line, P, drawRingPix };
 }
 
 // ---- 도트 숫자 글꼴 (3x5, 큰 것은 2배) ----
@@ -1069,14 +1074,14 @@ function canvasOf(s, tintCol) {
 function glowOutline(cv, col) { // 각성: 실루엣 둘레 2px 빛 테
   const c = document.createElement('canvas'); c.width = cv.width + 4; c.height = cv.height + 4; const x = c.getContext('2d');
   const sil = canvasOf({ w: cv.width, h: cv.height, px: cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data }, col);
-  for (const [dx, dy] of [[0, 2], [4, 2], [2, 0], [2, 4], [1, 1], [3, 1], [1, 3], [3, 3]]) x.drawImage(sil, dx, dy);
+  x.globalAlpha = 0.45; for (const [dx, dy] of [[0, 2], [4, 2], [2, 0], [2, 4]]) x.drawImage(sil, dx, dy); x.globalAlpha = 1; for (const [dx, dy] of [[1, 2], [3, 2], [2, 1], [2, 3]]) x.drawImage(sil, dx, dy);
   x.drawImage(cv, 2, 2); return c;
 }
-const SPR = { hero: {}, heroW: {}, heroAw: {}, weap: {}, foe: {}, foeW: {}, rune: {} };
+const SPR = { hero: {}, heroW: {}, heroAw: {}, heroAw2: {}, weap: {}, foe: {}, foeW: {}, rune: {} };
 function buildArt() {
   for (const h of HEROES) {
     const s = SpriteKit.build(ART.HERO_MAP[h.id], ART.HERO_PAL[h.id]);
-    SPR.hero[h.id] = canvasOf(s); SPR.heroW[h.id] = canvasOf(s, '#ffffff'); SPR.heroAw[h.id] = glowOutline(SPR.hero[h.id], COLOR_HEX[h.color]);
+    SPR.hero[h.id] = canvasOf(s); SPR.heroW[h.id] = canvasOf(s, '#ffffff'); SPR.heroAw[h.id] = glowOutline(SPR.hero[h.id], COLOR_HEX[h.color]); SPR.heroAw2[h.id] = glowOutline(SPR.hero[h.id], '#ffffff');
     const w = ART.WEAPONS[ART.HERO_WEAPON[h.id]]; SPR.weap[h.id] = { cv: canvasOf(SpriteKit.build(w.map, w.pal)), w };
   }
   for (const [k, e] of Object.entries(ART.ENEMY_ART)) { const s = SpriteKit.build(e.map, e.pal); SPR.foe[k] = canvasOf(s); SPR.foeW[k] = canvasOf(s, '#ffffff'); SPR.foe[k + '_r'] = canvasOf(s, '#ff3a3a'); }
@@ -1113,11 +1118,11 @@ const BG = {};
 function buildBG() {
   // 어두운 숲
   let c = document.createElement('canvas'); c.width = LW; c.height = 200; let x = c.getContext('2d');
-  dgrad(x, 0, 0, LW, 130, ['#0e1a2e', '#14283e', '#1e3a4a', '#2a4e52', '#3a6056']);
+  dgrad(x, 0, 0, LW, 130, ['#142238', '#1a3248', '#24465a', '#325a62', '#44706a']);
   x.fillStyle = '#e8f0d0'; x.beginPath(); x.arc(186, 34, 11, 0, 7); x.fill(); x.fillStyle = '#c8d4b0'; x.fillRect(181, 30, 3, 2); x.fillRect(189, 37, 4, 2);
   const tree = (bx, by, s, col) => { x.fillStyle = col; for (let i = 0; i < 6; i++) { const w = (6 - i) * 5 * s; x.fillRect(Math.round(bx - w / 2), Math.round(by - i * 9 * s - 9 * s), Math.round(w), Math.round(10 * s)); } x.fillRect(Math.round(bx - 2 * s), Math.round(by - 6 * s), Math.round(4 * s), Math.round(8 * s)); };
-  for (let i = 0; i < 14; i++) tree(i * 19 + 6, 132, 0.8, '#1c3036');
-  for (let i = 0; i < 10; i++) tree(i * 27 + 14, 146, 1.1, '#142428');
+  for (let i = 0; i < 14; i++) tree(i * 19 + 6, 132, 0.8, '#26404a');
+  for (let i = 0; i < 10; i++) tree(i * 27 + 14, 146, 1.1, '#1a3036');
   x.fillStyle = '#0e1a1c'; x.fillRect(0, 140, LW, 60);
   dgrad(x, 0, 140, LW, 60, ['#24402a', '#1e3624', '#182c1e', '#12221a']);
   for (let i = 0; i < 90; i++) { x.fillStyle = i % 3 ? '#2e5232' : '#3a6a3a'; const gx = (i * 53) % LW, gy = 142 + (i * 31) % 56; x.fillRect(gx, gy, 1, 2); x.fillRect(gx + 1, gy - 1, 1, 2); }
@@ -1191,7 +1196,7 @@ function applyHit(ev, o = {}) {
   f.hp = Math.max(0, f.hp - ev.dmg); f.flash = 0.09 * (ev.crit ? 1.5 : 1); f.sq = 1; f.kx = 6 + 10 * p;
   const cx = f.x, cy = f.y - fh(f) / 2;
   FX.spark(cx, cy, { n: Math.round(6 + 16 * p), spd: 90 + 160 * p, ramp: o.ramp || COLOR_RAMP[ev.color] || 'steel', dir: o.dir == null ? 0 : o.dir, spread: 1.6, life: 0.35, streak: 1.2, front: 1 });
-  FX.ring(cx, cy, { r1: 10 + 14 * p, life: 0.22, ramp: o.ramp || COLOR_RAMP[ev.color] || 'steel', th: 2 });
+  FX.ring(cx, cy, { r1: 12 + 16 * p, life: 0.24, ramp: o.ramp || COLOR_RAMP[ev.color] || 'steel', th: 3 }); FX.star(cx, cy, { len: 14 + 26 * p, ramp: o.ramp || COLOR_RAMP[ev.color] || 'steel', rot: Math.random() * 0.8 - 0.4, th: 2 + Math.round(2 * p) }); FX.disc(cx, cy, { r: 8 + 14 * p, ramp: o.ramp || COLOR_RAMP[ev.color] || 'steel' });
   FX.shake(0.18 + 0.4 * p); FX.hitstop(ev.crit ? 90 : 30 + 60 * p);
   FX.num(cx + rnd(-6, 6), cy - 8, ev.dmg, { col: ev.weak ? '#ffd040' : ev.resist ? '#9aa0aa' : '#ffffff', big: ev.crit || ev.dmg > 150 ? 1 : 0, crit: ev.crit });
   if (ev.crit) { SFX.crit(); FX.flash(1, '#ffffff'); FX.banner('치명타!', { life: 0.6, col: '#ffd040', y: cy - 24, small: 1 }); }
@@ -1238,7 +1243,7 @@ async function cutin(C, name) {
 }
 async function endCast() { FX.letterbox(0); FX.dim(0, 0.35); }
 function blast(x, y, ramp, p = 1) {
-  FX.flash(2); FX.ring(x, y, { r1: 34 * p, life: 0.4, ramp, th: 3 }); FX.ring(x, y, { r1: 56 * p, life: 0.6, ramp, th: 1, sq: 0.45 });
+  FX.flash(2); FX.disc(x, y, { r: 30 * p, ramp, life: 0.3 }); FX.star(x, y, { len: 60 * p, ramp, th: 4, life: 0.32 }); FX.ring(x, y, { r1: 22 * p, life: 0.18, ramp: 'steel', th: 4 }); FX.ring(x, y, { r1: 34 * p, life: 0.4, ramp, th: 3 }); FX.ring(x, y, { r1: 56 * p, life: 0.6, ramp, th: 1, sq: 0.45 });
   FX.spark(x, y, { n: Math.round(40 * p), spd: 220 * p, ramp, life: 0.6, streak: 1, front: 1 }); FX.spark(x, y, { n: Math.round(20 * p), spd: 60, ramp: 'smoke', grav: -25, life: 1.1, size: 3, add: false });
   FX.glow(x, y, { r: 26 * p, col: RAMPS[ramp][2], life: 0.35 }); FX.shake(0.35 * p); SFX.boom(p);
 }
@@ -1333,7 +1338,7 @@ async function awakenSeq(id) {
   const h = heroD(id); const hero = HEROES.find(x => x.id === id); if (!h) return; const ramp = COLOR_RAMP[hero.color];
   h.focus = 1; FX.letterbox(1); FX.dim(0.62, 0.25); FX.zoom(0.18, h.x, h.y - 24); SFX.charge(1.0); FX.circle(h.x, h.y + 1, { r: 28, ramp, life: 1.6, sides: 7, spin: 3 });
   for (let i = 0; i < 30; i++) { for (let k = 0; k < 4; k++) { const a = Math.random() * 7, r = 70; FX.spark(h.x + Math.cos(a) * r, h.y - 24 + Math.sin(a) * r * 0.8, { n: 1, spd: 1, ramp, life: 0.5, grav: 0, drag: 0, size: 2, front: 1 }); const p = FX.S.parts[FX.S.parts.length - 1]; p.vx = -Math.cos(a) * r * 2; p.vy = -Math.sin(a) * r * 1.6; } if (i % 8 === 0) FX.ring(h.x, h.y - 24, { r0: 50, r1: 4, life: 0.3, ramp }); await wait(30); }
-  h.aw = 1; FX.invert(2); FX.flash(3); FX.chroma(140); FX.shake(0.7); FX.hitstop(150); SFX.awaken(); FX.streaks(h.x, h.y - 24, { col: COLOR_HEX[hero.color], life: 0.9, n: 30 });
+  h.aw = 1; FX.star(h.x, h.y - 24, { len: 110, ramp, th: 5, life: 0.5 }); FX.disc(h.x, h.y - 24, { r: 50, ramp, life: 0.4 }); FX.spark(h.x, h.y - 24, { n: 80, spd: 260, ramp, life: 0.8, streak: 1.3, front: 1 }); FX.invert(2); FX.flash(3); FX.chroma(140); FX.shake(0.7); FX.hitstop(150); SFX.awaken(); FX.streaks(h.x, h.y - 24, { col: COLOR_HEX[hero.color], life: 0.9, n: 30 });
   FX.ring(h.x, h.y - 24, { r1: 120, life: 0.6, ramp, th: 3 }); FX.pillar(h.x, { y1: h.y + 2, w: 26, life: 0.8, ramp: ramp === 'steel' ? 'light' : ramp });
   FX.banner('각성', { life: 1.3, col: COLOR_HEX[hero.color], y: 96, stamp: 1, sub: hero.title + ' ' + hero.name });
   await wait(1000); FX.dim(0.3, 0.3); h.focus = 0;
@@ -1518,18 +1523,21 @@ function drawBattle(c, dt) {
     shadow(c, h.x + h.lx, h.y + 1, 26);
     if (h.aw) { if (Math.random() < 0.6) FX.spark(x + rnd(-12, 12), y - rnd(0, 40), { n: 1, ramp: COLOR_RAMP[gh.color], spd: 14, grav: -40, life: 0.6, drag: 0.5 }); }
     const W = SPR.weap[h.id]; const swing = h.lunge > 0 && !W.w.noSwing ? -Math.sin(h.lunge * Math.PI) * 2.2 : (h.cast ? -0.4 : 0);
-    const spr = h.flash > 0 ? SPR.heroW[h.id] : h.aw ? SPR.heroAw[h.id] : SPR.hero[h.id];
+    const spr = h.flash > 0 ? SPR.heroW[h.id] : h.aw ? (Math.floor(D.t * 10 + h.x) % 3 === 0 ? SPR.heroAw2[h.id] : SPR.heroAw[h.id]) : SPR.hero[h.id];
+    if (h.aw) auraFlames(c, x, y, COLOR_RAMP[gh.color]);
     drawHeroAt(c, h, spr, W, x, y, swing);
     if (gh.awake) { drawNum(c, String(gh.awake - 1 > 0 ? gh.awake - 1 : gh.awake), x + 14, y - 54, COLOR_HEX[gh.color], 1); }
   }
   FX.drawOver(c);
 }
 function drawHeroAt(c, h, spr, W, x, y, swing) { const base = SPR.hero[h.id]; const pad = spr.width > base.width ? 2 : 0; c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(SS, SS); const ox = -Math.round(base.width / 2), oy = -base.height; c.drawImage(spr, ox - pad, oy - pad); c.translate(ox + W.w.hand[0] + 1, oy + W.w.hand[1] + 1); c.rotate(swing + Math.sin(D.t * 3 + h.x) * 0.04); c.drawImage(W.cv, -W.w.px - 1, -W.w.py - 1); c.restore(); }
+function auraFlames(c, x, y, ramp) { c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 14; i++) { const ph = (D.t * 1.6 + i * 0.137) % 1; const px = x + Math.sin(i * 2.3 + D.t * 3) * (14 - ph * 6) ; const py = y - ph * 54; const sz = ph < 0.5 ? 3 : ph < 0.8 ? 2 : 1; c.fillStyle = rampAt(ramp, 0.15 + ph * 0.6); c.globalAlpha = 0.85 * (1 - ph); c.fillRect(Math.round(px), Math.round(py), sz, sz + 1); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
 const tintCache = {}; function canvasTint(key, col) { const k = key + col; if (!tintCache[k]) { const s = SPR.foe[key]; const cv = document.createElement('canvas'); cv.width = s.width; cv.height = s.height; const x = cv.getContext('2d'); x.drawImage(s, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, s.width, s.height); tintCache[k] = cv; } return tintCache[k]; }
 
 function drawHud(c) {
   c.fillStyle = '#140c1c'; c.fillRect(0, 196, LW, 30); c.fillStyle = '#24182e'; c.fillRect(0, 197, LW, 28); c.fillStyle = '#3a2a46'; c.fillRect(0, 197, LW, 1);
   const f = D.hpShown / G.maxHp; D.hpLag = D.hpLag == null ? f : D.hpLag + (f - D.hpLag) * 0.06;
+  c.fillStyle = '#8c7b58'; c.fillRect(5, 200, 166, 15); c.fillStyle = '#4a3e30'; c.fillRect(6, 201, 164, 13); c.fillStyle = '#c8b080'; c.fillRect(6, 200, 164, 1);
   bar(c, 8, 203, 160, 7, D.hpLag, '#ffffff'); c.fillStyle = f > 0.5 ? '#5ae08a' : f > 0.25 ? '#ffd040' : '#ff4a4a'; c.fillRect(8, 203, Math.round(160 * Math.max(0, f)), 7); c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(8, 203, Math.round(160 * Math.max(0, f)), 2);
   if (D.shieldShown > 0) { c.fillStyle = '#8ab0e0'; c.fillRect(8, 211, Math.round(160 * Math.min(1, D.shieldShown / G.maxHp)), 2); }
   // 영웅 각성 표시 / 색
@@ -1629,7 +1637,7 @@ function drawText(dt) {
       const [r, q] = p[p.length - 1]; const lx = Math.min(200, Math.max(40, BX + q * CELL + 16)), ly = BY + r * CELL - 8;
       txt(len + '', lx, ly - 2, 16, COLOR_HEX[t] || '#fff', 'center', FONT_B, '#140c1c', 4); sc.fillStyle = 'rgba(10,6,16,0.55)'; sc.fillRect(0, 178, LW, 16); txt(lab, 120, 186, len >= 5 ? 12 : 10.5, len >= 5 ? '#ff9ab8' : len === 4 ? '#ffe08a' : '#ffffff'); }
     if (D.hint && !busy && !drag) { const a = 0.6 + Math.sin(D.t * 4) * 0.4; sc.globalAlpha = a; sc.fillStyle = 'rgba(10,6,16,0.55)'; sc.fillRect(0, 178, LW, 16); txt('아래 반짝이는 노란 길을 손가락으로 그어 보세요', 120, 186, 9.5, '#ffe08a'); sc.globalAlpha = 1; }
-    if (D.chainLabel) { const L = D.chainLabel; L.t += dt; const k = Math.min(1, L.t * 6); if (L.t > 1.1) D.chainLabel = null; else { sc.globalAlpha = Math.min(1, (1.1 - L.t) * 4); txt(L.text, 120, 300 - 6 * k, (14 + L.tier * 4) * (1.4 - 0.4 * k), L.col, 'center', FONT_B, '#140c1c', 5); sc.globalAlpha = 1; } }
+    if (D.chainLabel) { const L = D.chainLabel; L.t += dt; const k = Math.min(1, L.t * 6); if (L.t > 1.1) D.chainLabel = null; else { sc.globalAlpha = Math.min(1, (1.1 - L.t) * 4); txt(L.text, 120, 168 - 6 * k, (14 + L.tier * 4) * (1.4 - 0.4 * k), L.col, 'center', FONT_B, '#140c1c', 5); sc.globalAlpha = 1; } }
     if (scene === 'reward') {
       txt('강화 카드를 1장 골라요', 120, 70, 16, '#ffe08a', 'center', FONT_B, '#140c1c', 4);
       G.offer.forEach((card, i) => { const k = ease.outBack(Math.min(1, Math.max(0, D.rewardT * 3 - i * 0.3))); const y = 96 + i * 86 + (1 - k) * 60; sc.globalAlpha = Math.min(1, Math.max(0, k)); txt(card.n, 58, y + 22, 13, '#ffffff', 'left'); wrap(card.d, 150, 9.5).forEach((l, j) => txt(l, 58, y + 40 + j * 13, 9.5, '#c8b8d8', 'left', FONT, null)); const n = G.up[card.key] || 0; if (n) txt('보유 ' + n, 214, y + 12, 8, '#ffd040', 'right', FONT, null); sc.globalAlpha = 1; });
