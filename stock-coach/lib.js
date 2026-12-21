@@ -15,7 +15,8 @@ function features(rows, t, newsList, p = {}) {
   const k = p.flowDays || 3, w = rows.slice(Math.max(0, t - k + 1), t + 1);
   const frgn = w.reduce((s, r) => s + (r.frgn || 0), 0), inst = w.reduce((s, r) => s + (r.inst || 0), 0);
   const nw = newsList ? newsOn(newsList, rows[t].d) : { good: [], bad: [], covered: false };
-  const ext = { foreignBuy: frgn > 0, instBuy: inst > 0 };
+  const known = w.some(r => r.frgn != null);
+  const ext = known ? { foreignBuy: frgn > 0, instBuy: inst > 0 } : {};
   if (nw.covered) { ext.goodNews = nw.good.slice(0, 3); ext.badNews = nw.bad.slice(0, 3); }
   const ind = C.indicators(c, v), j = C.judge(ind, ext);
   return { score: j.score, j, ind, frgn, inst, news: nw, last: c.at(-1) };

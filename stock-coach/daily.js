@@ -1,7 +1,7 @@
 // 매일 계산: 후보 종목의 시세·외국인/기관 수량·뉴스로 점수와 5일 뒤 오를 확률을 낸다.
 // 알림 파일(out/alert.txt)은 기준(확률 60%+, 살 만함, 검증 통과)을 넘는 종목이 있을 때만 채운다. 진짜 주문 기능 없음.
 require('./guard.js')();
-const C = require('./engine.js'), fs = require('fs'), { flows, news } = require('./fetch.js'), { features } = require('./lib.js');
+const C = require('./engine.js'), fs = require('fs'), { series: flows, news } = require('./fetch.js'), { features } = require('./lib.js');
 const WATCH = { '005930': '삼성전자', '000660': 'SK하이닉스', '005380': '현대차', '373220': 'LG에너지솔루션', '207940': '삼성바이오로직스',
   '105560': 'KB금융', '034020': '두산에너빌리티', '329180': 'HD현대중공업', '035420': 'NAVER', '012450': '한화에어로스페이스' };
 (async () => {

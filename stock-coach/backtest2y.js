@@ -2,7 +2,7 @@
 require('./guard.js')();
 // 각 날짜엔 그날 장 마감까지 나온 시세·수급·뉴스만 쓰고, 체결은 다음 날 종가. 가상 100만 원, 수수료 0.015%×2 + 매도세 0.2%.
 // 진짜 주문 기능 없음.
-const fs = require('fs'), { flows, news } = require('./fetch.js'), { features } = require('./lib.js');
+const fs = require('fs'), { series: flows, news } = require('./fetch.js'), { features } = require('./lib.js');
 const WATCH = { '005930': '삼성전자', '000660': 'SK하이닉스', '005380': '현대차', '373220': 'LG에너지솔루션', '207940': '삼성바이오로직스',
   '105560': 'KB금융', '034020': '두산에너빌리티', '329180': 'HD현대중공업', '035420': 'NAVER', '012450': '한화에어로스페이스' };
 const FEE_BUY = 1.00015, FEE_SELL = 1 - 0.00215;

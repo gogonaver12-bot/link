@@ -23,9 +23,27 @@ async function flows(code, pages = 26) {
       const d = tds[0].replace(/\./g, '-');
       out.set(d, { d, close: n(tds[1]), vol: n(tds[4]), inst: n(tds[5]), frgn: n(tds[6]) });
     }
+    if (p === 1 && !out.size) { // 표를 못 읽으면 원인 확인용으로 짧게 남기고 멈춤
+      console.log('flows 표 없음', code, 'len', h.length, 'title', (h.match(/<title>([^<]*)/) || [])[1], 'td', (h.match(/<td/g) || []).length, h.slice(h.search(/\d{4}\.\d{2}\.\d{2}/) - 200, h.search(/\d{4}\.\d{2}\.\d{2}/) + 300).replace(/\s+/g, ' '));
+      break;
+    }
     await sleep(250);
   }
   return [...out.values()].filter(r => r.close).sort((a, b) => a.d < b.d ? -1 : 1);
+}
+// 대체: 야후 일별 시세(수급 없음)
+async function yahoo(code, range = '2y') {
+  const sfx = ['247540', '086520'].includes(code) ? '.KQ' : '.KS';
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${code}${sfx}?range=${range}&interval=1d`, { headers: UA });
+  const j = await r.json(), x = j.chart.result[0], q = x.indicators.quote[0];
+  return x.timestamp.map((t, i) => ({ d: new Date((t + 9 * 3600) * 1000).toISOString().slice(0, 10), close: q.close[i], vol: q.volume[i] || 0, inst: null, frgn: null })).filter(r => r.close);
+}
+// 시세는 야후, 수급은 네이버에서 받아 날짜로 합침
+async function series(code, pages = 26) {
+  let nv = []; try { nv = await flows(code, pages); } catch (e) { console.log('flows 실패', code, String(e).slice(0, 60)); }
+  if (nv.length > 200) return nv;
+  const y = await yahoo(code); const m = new Map(nv.map(r => [r.d, r]));
+  return y.map(r => m.has(r.d) ? { ...r, inst: m.get(r.d).inst, frgn: m.get(r.d).frgn } : r);
 }
 // 네이버 금융 종목 뉴스 목록: 제목과 날짜(시각 포함)
 async function news(code, pages = 40) {
@@ -33,10 +51,10 @@ async function news(code, pages = 40) {
   for (let p = 1; p <= pages; p++) {
     let h; try { h = await get(`https://finance.naver.com/item/news_news.naver?code=${code}&page=${p}`, { Referer: `https://finance.naver.com/item/news.naver?code=${code}` }); } catch (e) { break; }
     const rows = [...h.matchAll(/class="tit"[^>]*>([\s\S]*?)<\/a>[\s\S]*?class="date"[^>]*>\s*([\d.]+\s[\d:]+)/g)];
-    if (!rows.length) break;
+    if (!rows.length) { if (p === 1) console.log('news 목록 없음', code, 'len', h.length, 'title', (h.match(/<title>([^<]*)/) || [])[1]); break; }
     for (const m of rows) out.push({ title: clean(m[1]), at: m[2].replace(/\./g, '-').replace(/-\s/, ' ') });
     await sleep(250);
   }
   return out;
 }
-module.exports = { flows, news, sleep };
+module.exports = { flows, news, yahoo, series, sleep };
