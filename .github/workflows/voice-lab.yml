@@ -11,7 +11,9 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && pip install -q edge-tts faster-whisper
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && timeout 600 pip install -q --only-binary=:all: edge-tts faster-whisper numpy
       - name: reuse earlier takes
         run: git fetch -q --depth 1 origin voice-lab-out && mkdir -p voice-lab/out && git --work-tree=voice-lab/out checkout origin/voice-lab-out -- . && git reset -q && rm -f voice-lab/out/*__ALL.wav || true
       - name: run
