@@ -31,6 +31,31 @@ async function flows(code, pages = 26) {
   }
   return [...out.values()].filter(r => r.close).sort((a, b) => a.d < b.d ? -1 : 1);
 }
+
+// 네이버 새 자료 경로(모바일 증권): 일별 종가·거래량·외국인/기관 순매수 수량
+const MUA = { ...UA, Referer: 'https://m.stock.naver.com/' };
+async function trend(code, pages = 10) {
+  const out = new Map(); let biz = '';
+  for (let p = 0; p < pages; p++) {
+    const r = await fetch(`https://m.stock.naver.com/api/stock/${code}/trend?pageSize=60${biz ? '&bizdate=' + biz : ''}`, { headers: MUA });
+    const arr = await r.json(); if (!Array.isArray(arr) || !arr.length) break;
+    for (const x of arr) { const d = `${x.bizdate.slice(0, 4)}-${x.bizdate.slice(4, 6)}-${x.bizdate.slice(6, 8)}`;
+      out.set(d, { d, close: n(x.closePrice), vol: n(x.accumulatedTradingVolume), inst: n(x.organPureBuyQuant), frgn: n(x.foreignerPureBuyQuant) }); }
+    const last = new Date(arr.at(-1).bizdate.replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')); last.setDate(last.getDate() - 1);
+    biz = last.toISOString().slice(0, 10).replace(/-/g, ''); await sleep(200);
+  }
+  return [...out.values()].filter(r => r.close).sort((a, b) => a.d < b.d ? -1 : 1);
+}
+async function news2(code, pages = 60) {
+  const out = [];
+  for (let p = 1; p <= pages; p++) {
+    let arr; try { arr = await (await fetch(`https://m.stock.naver.com/api/news/stock/${code}?pageSize=20&page=${p}`, { headers: MUA })).json(); } catch (e) { break; }
+    const items = Array.isArray(arr) ? arr.flatMap(g => g.items || []) : []; if (!items.length) break;
+    for (const it of items) { const t = String(it.datetime); out.push({ title: clean(it.titleFull || it.title || ''), at: `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)} ${t.slice(8, 10)}:${t.slice(10, 12)}` }); }
+    await sleep(150);
+  }
+  return out.sort((a, b) => a.at < b.at ? 1 : -1); // 최신이 앞
+}
 // 대체: 야후 일별 시세(수급 없음)
 async function yahoo(code, range = '2y') {
   const sfx = ['247540', '086520'].includes(code) ? '.KQ' : '.KS';
@@ -40,7 +65,9 @@ async function yahoo(code, range = '2y') {
 }
 // 시세는 야후, 수급은 네이버에서 받아 날짜로 합침
 async function series(code, pages = 26) {
-  let nv = []; try { nv = await flows(code, pages); } catch (e) { console.log('flows 실패', code, String(e).slice(0, 60)); }
+  let nv = []; try { nv = await trend(code, Math.ceil(pages * 20 / 60)); } catch (e) { console.log('trend 실패', code, String(e).slice(0, 60)); }
+  if (nv.length > Math.min(200, pages * 15)) return nv;
+  try { const old = await flows(code, pages); if (old.length > nv.length) nv = old; } catch (e) {}
   if (nv.length > 200) return nv;
   const y = await yahoo(code); const m = new Map(nv.map(r => [r.d, r]));
   return y.map(r => m.has(r.d) ? { ...r, inst: m.get(r.d).inst, frgn: m.get(r.d).frgn } : r);
@@ -57,4 +84,4 @@ async function news(code, pages = 40) {
   }
   return out;
 }
-module.exports = { flows, news, yahoo, series, sleep };
+module.exports = { flows, news: news2, newsOld: news, trend, yahoo, series, sleep };

@@ -10,7 +10,7 @@ const FEE_BUY = 1.00015, FEE_SELL = 1 - 0.00215;
   fs.mkdirSync('out', { recursive: true });
   const D = {}, NEWS = {};
   for (const code of Object.keys(WATCH)) {
-    try { D[code] = await flows(code, 26); NEWS[code] = await news(code, 40); console.log(WATCH[code], D[code].length, '일', NEWS[code].length, '뉴스'); }
+    try { D[code] = await flows(code, 26); NEWS[code] = await news(code, 80); console.log(WATCH[code], D[code].length, '일', NEWS[code].length, '뉴스'); }
     catch (e) { console.log('실패', WATCH[code], String(e).slice(0, 80)); }
   }
   const K = Object.keys(D).filter(k => D[k].length > 200);
