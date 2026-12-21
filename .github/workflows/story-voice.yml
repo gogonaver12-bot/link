@@ -1,0 +1,87 @@
+name: story-voice
+# 로블록스 스토리 쇼츠 대사 음성 만들기 (Claude 작업용 가지 voice-tts 에서만 실행)
+on:
+  push:
+    branches: [voice-tts]
+    paths: [".github/workflows/story-voice.yml"]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q edge-tts
+      - name: lines
+        run: |
+          cat > lines.json <<'JSON_EOF'
+          [{"ep": "ep01_video", "id": "c01", "text": "내 구슬만", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c02", "text": "꺼졌다.", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c03", "text": "스무 살 성인식 날,", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c04", "text": "모두", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c05", "text": "속성을", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c06", "text": "받는다.", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c07", "text": "불과 얼음은 상위 1%", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c08", "text": "빛은 무능력자.", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c09", "text": "그리고 내 차례.", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c10", "text": "손을 올렸다.", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c12", "text": "완전히 꺼졌다.", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c14", "text": "넌 그냥 투명인간이네?", "speaker": "과대표", "mood": "calm"}, {"ep": "ep01_video", "id": "c16", "text": "그때,", "speaker": "", "mood": "calm"}, {"ep": "ep01_video", "id": "c17", "text": "무색은…", "speaker": "교수님", "mood": "calm"}, {"ep": "ep01_video", "id": "c18", "text": "백 년 전에 사라졌는데.", "speaker": "교수님", "mood": "calm"}, {"ep": "ep01_video", "id": "c19", "text": "그런데… 내 구슬이 떨렸다.", "speaker": "", "mood": "calm"}, {"ep": "story1_admin", "id": "s01", "text": "새 서버 첫날,", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s02", "text": "나는 큰 실수를 했다.", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s03", "text": "야, 무료 옷이냐? ㅋㅋ", "speaker": "랭커", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s04", "text": "기본 옷 하나로", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s05", "text": "랭커들의 표적이 됐다.", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s06", "text": "매일 이어진 괴롭힘…", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s07", "text": "하지만 그들은 몰랐다.", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s08", "text": "내가 이 도시를", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s09", "text": "만든 서버 관리자라는 걸.", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s10", "text": "[관리자 명령 실행]", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s11", "text": "[가해자 전원 영구 추방]", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s12", "text": "겉모습만 보고 판단하면", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s13", "text": "이렇게 됩니다.", "speaker": "", "mood": "upbeat"}, {"ep": "story1_admin", "id": "s14", "text": "용서한다 vs 절대 안 한다, 댓글로!", "speaker": "", "mood": "upbeat"}, {"ep": "story2_mirror", "id": "s01", "text": "경고문엔 이렇게 적혀 있었다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s02", "text": "빨간 불이 켜지면, 절대 뛰지 마라.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s03", "text": "나는 그 자리에 멈췄다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s04", "text": "복도 끝에서 웃음소리가 들렸다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s05", "text": "비상구까지, 숨죽이고 걸어야 했다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s06", "text": "그때, 뒤에서", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s07", "text": "…뒤돌아봐…", "speaker": "???", "mood": "horror"}, {"ep": "story2_mirror", "id": "s08", "text": "나는 뒤를 돌아봤다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s09", "text": "괴물은 뒤에 없었다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s10", "text": "거울 속의, 나였다.", "speaker": "", "mood": "horror"}, {"ep": "story2_mirror", "id": "s11", "text": "오늘 밤, 거울 보지 마세요.", "speaker": "", "mood": "horror"}, {"ep": "story3_fish", "id": "s01", "text": "그 낚싯대로 뭘 잡겠냐?", "speaker": "랭커", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s02", "text": "모두가 헛수고라고 비웃었다.", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s03", "text": "랭커들은 내 찌를 방해했다.", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s04", "text": "그때,", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s05", "text": "낚싯대가 부러질 듯 휘었다!", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s06", "text": "버텨…!", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s07", "text": "물고기가 아니었다.", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s08", "text": "0.001% 전설의 상자!", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s09", "text": "랭커들이 몰려왔지만", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s10", "text": "[칭호 획득: 전설의 대부호]", "speaker": "", "mood": "upbeat"}, {"ep": "story3_fish", "id": "s11", "text": "인생 역전, 다음은 당신일지도.", "speaker": "", "mood": "upbeat"}, {"ep": "story4_bunker1", "id": "s01", "text": "지상이 멸망하고, 8명만 살아남았다.", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s02", "text": "생존 3일째,", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s03", "text": "식량이 전부 사라졌다.", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s04", "text": "네가 숨겼지?", "speaker": "생존자", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s05", "text": "서로를 의심하던 그때,", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s06", "text": "[경고: 생존자 중 감염체가 있습니다]", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s07", "text": "누군가, 이미 감염됐다.", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s09", "text": "불이 켜졌을 때 내 앞에 있던 건…", "speaker": "", "mood": "horror"}, {"ep": "story4_bunker1", "id": "s10", "text": "(2화에 계속)", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s01", "text": "1화에 이어, 내 앞에 선 건…", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s02", "text": "친구는 감염된 게 아니었다.", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s03", "text": "이미 습격당해 쓰러진 거였다.", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s04", "text": "진짜 감염자는, 의무관!", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s05", "text": "녀석의 목적은 생존자 사냥.", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s06", "text": "식량을 없앤 것도 녀석이었다.", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s07", "text": "가까스로 환기구에 숨었지만", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s08", "text": "[산소 공급 중단: 10분]", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s09", "text": "저 끝에… 빛이 보였다.", "speaker": "", "mood": "horror"}, {"ep": "story5_bunker2", "id": "s10", "text": "탈출할 수 있을까? 댓글에 '생존'!", "speaker": "", "mood": "horror"}]
+          JSON_EOF
+      - name: make voices
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+        run: |
+          cat > make_voice.py <<'PY_EOF'
+          import base64, json, os, subprocess, sys, time, wave, urllib.request, urllib.error
+          from pathlib import Path
+          jobs = json.loads(Path("lines.json").read_text(encoding="utf-8"))
+          KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_AI_API_KEY") or ""
+          MODELS = ["gemini-2.5-flash-preview-tts", "gemini-2.5-flash-tts", "gemini-2.5-pro-preview-tts"]
+          VOICE = {"": "Kore", "랭커": "Puck", "???": "Kore", "생존자": "Charon", "교수님": "Charon", "과대표": "Puck"}
+          STYLE = {"calm": "차분하고 또렷한 20대 여성 내레이터, 이야기를 들려주듯 자신감 있게",
+                   "upbeat": "당당하고 장난기 있는 여왕님 같은 20대 여성 내레이터, 빠르고 경쾌하게",
+                   "horror": "낮고 긴장된 목소리로 속삭이듯, 공포 이야기 내레이터처럼"}
+          out = Path("voices"); out.mkdir(exist_ok=True)
+          report = {}
+          def gemini(text, voice, mood, speaker):
+              prompt = STYLE[mood] + ("" if not speaker else f" ({speaker} 역할 대사)") + " 다음 한국어 문장을 읽어 주세요: " + text
+              body = {"contents": [{"parts": [{"text": prompt}]}],
+                      "generationConfig": {"responseModalities": ["AUDIO"],
+                                           "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+              last = ""
+              for m in MODELS:
+                  for attempt in range(6):
+                      req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                                                   data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
+                      try:
+                          r = json.load(urllib.request.urlopen(req, timeout=120))
+                          b64 = r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]
+                          return base64.b64decode(b64), m
+                      except urllib.error.HTTPError as e:
+                          last = f"{m} HTTP {e.code}"
+                          if e.code == 429:
+                              time.sleep(25 + attempt * 10); continue
+                          break
+                      except Exception as e:
+                          last = f"{m} {type(e).__name__}"; time.sleep(3)
+              raise RuntimeError(last)
+          engine = "gemini" if KEY else "edge"
+          for j in jobs:
+              d = out / j["ep"]; d.mkdir(exist_ok=True)
+              p = d / f"{j['id']}.wav"
+              if engine == "gemini":
+                  try:
+                      pcm, m = gemini(j["text"], VOICE.get(j["speaker"], "Kore"), j["mood"], j["speaker"])
+                      with wave.open(str(p), "w") as w:
+                          w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                      report[f"{j['ep']}/{j['id']}"] = m; print("ok", j["ep"], j["id"], m, flush=True); time.sleep(2); continue
+                  except Exception as e:
+                      print("gemini failed:", e, "-> edge-tts for the rest", flush=True); engine = "edge"
+              v = "ko-KR-InJoonNeural" if j["speaker"] in ("랭커", "생존자", "교수님", "과대표") else "ko-KR-SunHiNeural"
+              rate = "+12%" if j["mood"] == "upbeat" else ("-4%" if j["mood"] == "horror" else "+4%")
+              mp3 = p.with_suffix(".mp3")
+              subprocess.run([sys.executable, "-m", "edge_tts", "--voice", v, "--rate", rate, "--text", j["text"], "--write-media", str(mp3)], check=True)
+              subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), str(p)], check=True); mp3.unlink()
+              report[f"{j['ep']}/{j['id']}"] = "edge:" + v; print("ok", j["ep"], j["id"], "edge", flush=True)
+          (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+          PY_EOF
+          python3 make_voice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-voices
+          path: voices
+          retention-days: 2
