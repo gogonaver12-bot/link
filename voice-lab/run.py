@@ -98,6 +98,13 @@ def concat(files, dst):
     lst.unlink()
 
 def main():
+    # 대사가 바뀐 줄은 예전 목소리 파일을 지워 새로 만들게 함
+    tf = OUT / "texts.json"; old = json.loads(tf.read_text(encoding="utf-8")) if tf.exists() else {}
+    cur = {l["id"]: l["text"] for l in CFG["lines"]}
+    for i, t in cur.items():
+        if old.get(i) != t:
+            for f in OUT.glob(f"*__{i}.wav"): f.unlink()
+    tf.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding="utf-8")
     key, tts_models, jm = pick_models()
     styles = {"narr": CFG["narr_style"], "rank": CFG["rank_style"], "sys": CFG["sys_style"]}
     report = {"tts_models": tts_models, "judge": jm, "roles": {}}
