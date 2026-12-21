@@ -1,0 +1,53 @@
+// ai-relay: 같은 지시문을 제미나이와 챗GPT에 각각 보내 결과를 파일로 저장 (키는 Actions 시크릿에서만 읽음, 출력·저장 안 함)
+const fs = require('fs');
+const path = require('path');
+const promptName = process.argv[2] || 'roblox-story-shorts';
+const which = (process.argv[3] || 'all').toLowerCase();
+const prompt = fs.readFileSync(path.join(__dirname, 'prompts', promptName + '.md'), 'utf8');
+const outDir = path.join(__dirname, 'out');
+fs.mkdirSync(outDir, { recursive: true });
+
+const P = {
+  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-2.5-pro', 'gemini-pro-latest', 'gemini-2.5-flash', 'gemini-flash-latest'] },
+  chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
+};
+
+async function call(name, cfg) {
+  const keys = cfg.keys.filter(Boolean);
+  if (!keys.length) return { name, status: 'skipped', reason: 'no key' };
+  for (const [ki, key] of keys.entries()) {
+    let ids = [];
+    try {
+      const r = await fetch(cfg.base + '/models', { headers: { Authorization: 'Bearer ' + key } });
+      if (r.status === 401 || r.status === 403) { console.log(`${name}: key #${ki + 1} rejected (${r.status})`); continue; }
+      const j = await r.json();
+      ids = (j.data || []).map(m => String(m.id).replace(/^models\//, ''));
+    } catch (e) { console.log(`${name}: model list failed`); }
+    const order = cfg.pref.filter(m => !ids.length || ids.includes(m));
+    for (const model of order.length ? order : cfg.pref) {
+      try {
+        const r = await fetch(cfg.base + '/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }),
+        });
+        if (!r.ok) { console.log(`${name}/${model}: HTTP ${r.status}`); continue; }
+        const j = await r.json();
+        const text = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        if (!text) { console.log(`${name}/${model}: empty`); continue; }
+        fs.writeFileSync(path.join(outDir, `${promptName}.${name}.md`), `<!-- model: ${model} -->\n` + text);
+        return { name, status: 'ok', model, chars: text.length };
+      } catch (e) { console.log(`${name}/${model}: error`); }
+    }
+  }
+  return { name, status: 'failed' };
+}
+
+(async () => {
+  const names = which === 'all' ? Object.keys(P) : which.split(',');
+  const results = [];
+  for (const n of names) if (P[n]) results.push(await call(n, P[n]));
+  console.log(JSON.stringify(results));
+  fs.writeFileSync(path.join(outDir, `${promptName}.summary.json`), JSON.stringify(results, null, 2));
+  if (!results.some(r => r.status === 'ok')) process.exit(1);
+})();
