@@ -1162,14 +1162,15 @@ const D = { foes: [], heroes: [], board: null, hpShown: 0, shieldShown: 0, board
 let save = {}; try { save = JSON.parse(localStorage.getItem('bb-save') || '{}'); } catch (e) { save = {}; }
 function persist() { try { localStorage.setItem('bb-save', JSON.stringify(save)); } catch (e) {} }
 
-const HERO_POS = [[44, 130], [70, 150], [40, 172]];
-const FOE_POS = { 1: [[178, 158]], 2: [[166, 150], [208, 170]], 3: [[160, 140], [206, 128], [196, 178]] };
+const SS = 2; // 전투 캐릭터 2배 (도트는 그대로 크게)
+const HERO_POS = [[30, 172], [58, 190], [88, 176]];
+const FOE_POS = { 1: [[186, 186]], 2: [[164, 178], [212, 190]], 3: [[152, 184], [196, 168], [214, 193]] };
 function foePos(n, slot) { const P = FOE_POS[Math.min(3, Math.max(1, n))]; return P[Math.min(P.length - 1, slot)]; }
 function heroD(id) { return D.heroes.find(h => h.id === id); }
 function foeD(uid) { return D.foes.find(f => f.uid === uid); }
 function setupStage() {
   D.foes = []; const alive = G.foes; const n = alive.length;
-  alive.forEach((f, i) => { const [x, y] = f.boss ? [180, 168] : foePos(n, i); D.foes.push({ uid: f.uid, key: f.key, x, y, hp: f.hp, max: f.maxHp, flash: 0, sq: 0, kx: 0, dead: 0, enter: 1 + i * 0.15, rage: 0, frost: 0, guard: 0 }); });
+  alive.forEach((f, i) => { const [x, y] = f.boss ? [186, 190] : foePos(n, i); D.foes.push({ uid: f.uid, key: f.key, x, y, hp: f.hp, max: f.maxHp, flash: 0, sq: 0, kx: 0, dead: 0, enter: 1 + i * 0.15, rage: 0, frost: 0, guard: 0 }); });
   D.board = G.snap(); D.boardY = D.board.map(row => row.map(() => 0)); D.gone = {};
 }
 function startRun() {
@@ -1198,10 +1199,11 @@ function applyHit(ev, o = {}) {
   SFX.hit(p);
   if (f.hp <= 0) { f.dead = 0.001; FX.spark(cx, cy, { n: 40, spd: 160, ramp: 'smoke', grav: -30, life: 0.8, size: 2, add: false }); FX.spark(cx, cy, { n: 30, spd: 220, ramp: COLOR_RAMP[ev.color] || 'fire', life: 0.6, front: 1 }); SFX.boom(0.5); }
 }
-function fh(f) { const s = SPR.foe[f.key]; return s ? s.height : 20; }
-function fw(f) { const s = SPR.foe[f.key]; return s ? s.width : 20; }
-function partyCenter() { return [56, 150]; }
-function applyHeal(ev) { if (!ev.amt) return; D.hpShown = Math.min(G.maxHp, D.hpShown + ev.amt); FX.num(56, 118, '+' + ev.amt, { col: '#5ae08a' }); for (const h of D.heroes) FX.rise(h.x, h.y - 8, { n: 8, ramp: 'heal', spd: 30, life: 0.9, shape: 'diamond' }); SFX.heal(); }
+function fh(f) { const s = SPR.foe[f.key]; return s ? s.height * SS : 40; }
+function fw(f) { const s = SPR.foe[f.key]; return s ? s.width * SS : 40; }
+function partyCenter() { return [60, 168]; }
+const hx = h => h.x + h.lx + 12, hy = h => h.y + h.ly - 38;
+function applyHeal(ev) { if (!ev.amt) return; D.hpShown = Math.min(G.maxHp, D.hpShown + ev.amt); FX.num(56, 118, '+' + ev.amt, { col: '#5ae08a' }); for (const h of D.heroes) FX.rise(h.x, h.y - 16, { n: 8, ramp: 'heal', spd: 30, life: 0.9, shape: 'diamond' }); SFX.heal(); }
 function applyShield(ev) { D.shieldShown = ev.amt; FX.ring(56, 150, { r1: 40, sq: 0.7, ramp: 'steel', life: 0.5, th: 2 }); SFX.shield(); }
 
 // ---------- 기술 연출 ----------
@@ -1224,13 +1226,13 @@ function ctxFor(hev, evs) {
   };
   return C;
 }
-async function dashTo(C, f, back) { const h = C.h; if (!h) return; const tx = f.x - fw(f) / 2 - 14 - h.x, ty = f.y - h.y; SFX.whoosh(); for (let i = 1; i <= 6; i++) { h.lx = tx * ease.out(i / 6); h.ly = ty * ease.out(i / 6); FX.spark(h.x + h.lx, h.y + h.ly - 10, { n: 2, spd: 20, ramp: C.ramp, life: 0.25, grav: 0 }); await wait(16); } }
+async function dashTo(C, f, back) { const h = C.h; if (!h) return; const tx = f.x - fw(f) / 2 - 18 - h.x, ty = f.y - h.y; SFX.whoosh(); for (let i = 1; i <= 6; i++) { h.lx = tx * ease.out(i / 6); h.ly = ty * ease.out(i / 6); FX.spark(h.x + h.lx, h.y + h.ly - 20, { n: 2, spd: 20, ramp: C.ramp, life: 0.25, grav: 0 }); await wait(16); } }
 async function dashBack(C) { const h = C.h; if (!h) return; const lx = h.lx, ly = h.ly; for (let i = 1; i <= 8; i++) { h.lx = lx * (1 - ease.out(i / 8)); h.ly = ly * (1 - ease.out(i / 8)); await wait(16); } h.lx = h.ly = 0; }
 async function charge(C, ms, r = 16) { const h = C.h; if (!h) return; h.cast = 1; SFX.charge(ms / 1000); const t0 = D.t; FX.circle(h.x, h.y + 1, { r: r, ramp: C.ramp, life: ms / 1000 + 0.3 });
-  while (D.t - t0 < ms / 1000) { const a = Math.random() * 7; FX.spark(h.x + Math.cos(a) * r * 1.6, h.y - 10 + Math.sin(a) * r, { n: 1, spd: 1, ramp: C.ramp, life: 0.3, grav: 0, drag: 0 }); const p = FX.S.parts[FX.S.parts.length - 1]; if (p) { p.vx = -Math.cos(a) * r * 4; p.vy = -Math.sin(a) * r * 3.2; } await wait(30); }
+  while (D.t - t0 < ms / 1000) { const a = Math.random() * 7; FX.spark(h.x + Math.cos(a) * r * 1.6, h.y - 20 + Math.sin(a) * r, { n: 1, spd: 1, ramp: C.ramp, life: 0.3, grav: 0, drag: 0 }); const p = FX.S.parts[FX.S.parts.length - 1]; if (p) { p.vx = -Math.cos(a) * r * 4; p.vy = -Math.sin(a) * r * 3.2; } await wait(30); }
   h.cast = 0; }
 async function cutin(C, name) {
-  FX.letterbox(1); FX.dim(0.55, 0.2); SFX.whoosh();
+  FX.letterbox(1); FX.dim(0.45, 0.2); SFX.whoosh();
   FX.cutin({ spr: C.hero ? C.hero.id : null, ramp: C.ramp, life: 0.95, col: COLOR_HEX[C.color] }); FX.banner(name, { life: 0.95, col: '#ffffff', y: 100, cut: 1 });
   await wait(820); FX.dim(0.25, 0.3);
 }
@@ -1247,8 +1249,8 @@ R.archangel = async C => { FX.dim(0.6, 0.3); SFX.holy(); FX.glow(120, 0, { r: 12
   wings(C.h, 1.4); await wait(500);
   for (const f of C.tgts) { const [x] = foeCenter(f); FX.pillar(x, { y1: f.y + 2, w: 22, life: 0.9 }); FX.circle(f.x, f.y + 1, { r: 24, ramp: 'light', life: 1 }); await wait(140); }
   FX.invert(2); FX.chroma(90); C.impactAll({ power: 1, dir: -1.5 }); for (const f of C.tgts) blast(f.x, f.y - fh(f) / 2, 'light', 1.1); FX.streaks(120, 120, { col: '#fff0a0', life: 0.6 }); await wait(500); };
-function wings(h, s) { if (!h) return; FX.custom((c, t) => { const a = Math.sin(t * Math.PI); c.globalCompositeOperation = 'lighter'; for (const side of [-1, 1]) for (let i = 0; i < 7; i++) for (let j = 0; j < 10 - i; j++) { c.fillStyle = RAMPS.light[1 + (i % 3)]; c.globalAlpha = a * 0.8; c.fillRect(Math.round(h.x + side * (6 + j * 2.2 * s)), Math.round(h.y - 28 - i * 3 * s + j * j * 0.18), 2, 2); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }, 1.6); }
-R.healLight = async C => { const f = C.main; const [x, y] = foeCenter(f); await charge(C, 220, 12); await FX.proj(C.h.x + 10, C.h.y - 14, x, y, { ramp: 'light', time: 0.22, size: 2 }); C.impact(1); FX.ring(x, y, { r1: 16, ramp: 'light' }); for (const h of D.heroes) FX.rise(h.x, h.y - 6, { n: 6, ramp: 'heal', shape: 'diamond' }); await wait(150); };
+function wings(h, s) { if (!h) return; FX.custom((c, t) => { const a = Math.sin(t * Math.PI); c.globalCompositeOperation = 'lighter'; for (const side of [-1, 1]) for (let i = 0; i < 7; i++) for (let j = 0; j < 10 - i; j++) { c.fillStyle = RAMPS.light[1 + (i % 3)]; c.globalAlpha = a * 0.8; c.fillRect(Math.round(h.x + side * (6 + j * 2.2 * s)), Math.round(h.y - 56 - i * 3 * s + j * j * 0.18), 2, 2); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }, 1.6); }
+R.healLight = async C => { const f = C.main; const [x, y] = foeCenter(f); await charge(C, 220, 12); await FX.proj(hx(C.h), hy(C.h), x, y, { ramp: 'light', time: 0.22, size: 2 }); C.impact(1); FX.ring(x, y, { r1: 16, ramp: 'light' }); for (const h of D.heroes) FX.rise(h.x, h.y - 12, { n: 6, ramp: 'heal', shape: 'diamond' }); await wait(150); };
 R.sanctuary = async C => { FX.circle(58, 162, { r: 44 * C.s, ramp: 'light', life: 1.4, sq: 0.35, sides: 6 }); SFX.holy(); await charge(C, 360); FX.custom((c, t) => { const r = 46 * ease.out(Math.min(1, t * 2)); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - t; FX.drawRingPix(c, 58, 160, r, 1, 0.9, '#fff0a0', 0); FX.drawRingPix(c, 58, 160, r * 0.92, 1, 0.9, '#ffd040', 0.5); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }, 1.1);
   for (let i = 0; i < 18; i++) FX.rise(rnd(20, 96), 180, { n: 1, ramp: 'light', shape: 'diamond', spd: 50, delay: 0.5 }); const f = C.main; const [x, y] = foeCenter(f); FX.pillar(x, { y1: f.y, w: 8, life: 0.45 }); C.impact(1); await wait(450); };
 R.miracle = async C => { FX.dim(0.5, 0.3); for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.22; FX.custom((c, t) => { c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.sin(t * Math.PI) * 0.5; FX.line(c, 120, -10, 120 + Math.cos(a) * -300, -10 - Math.sin(a) * 300, '#fff0a0', 3); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }, 1.4); } SFX.holy(); wings(C.h, 1.6); await wait(600);
@@ -1256,7 +1258,7 @@ R.miracle = async C => { FX.dim(0.5, 0.3); for (let i = 0; i < 9; i++) { const a
 // --- 불 ---
 const drawFireball = (s) => (c, x, y) => { c.globalCompositeOperation = 'lighter'; for (let k = 3; k >= 0; k--) { c.fillStyle = RAMPS.fire[k + 1]; const r = Math.round((s + 1) * (k + 1) / 2); c.fillRect(Math.round(x - r), Math.round(y - r), r * 2 + 1, r * 2 + 1); } };
 R.fireball = async C => { await charge(C, 260, 12); const T = C.tgts.length ? C.tgts : [C.main]; SFX.fire();
-  await Promise.all(T.map((f, i) => wait(i * 90).then(() => FX.proj(C.h.x + 12, C.h.y - 14, f.x, f.y - fh(f) / 2, { time: 0.38, arc: 18, draw: drawFireball(2 * C.s), ramp: 'fire' })).then(() => { C.impactFoe(f); blast(f.x, f.y - fh(f) / 2, 'fire', 0.6 * C.s); })));
+  await Promise.all(T.map((f, i) => wait(i * 90).then(() => FX.proj(hx(C.h), hy(C.h), f.x, f.y - fh(f) / 2, { time: 0.38, arc: 18, draw: drawFireball(2 * C.s), ramp: 'fire' })).then(() => { C.impactFoe(f); blast(f.x, f.y - fh(f) / 2, 'fire', 0.6 * C.s); })));
   await wait(220); };
 R.meteor = async C => { FX.dim(0.45, 0.4); FX.tint('#ff3a10', 0.25); await charge(C, 340, 16); const T = C.tgts.length ? C.tgts : [C.main];
   for (const f of T) FX.circle(f.x, f.y + 1, { r: 18 * C.s, ramp: 'fire', life: 1.1 });
@@ -1269,24 +1271,24 @@ R.phoenix = async C => { FX.dim(0.65, 0.3); FX.tint('#ff6a10', 0.5); SFX.fire();
     FX.spark(x - 10, y, { n: 3, spd: 40, ramp: 'fire', life: 0.7, grav: -10, size: 2 }); }, 1.1);
   await wait(650); FX.flash(2, '#fff0c0'); FX.chroma(90); C.impactAll({ power: 1, dir: 0 }); for (const f of C.tgts) { blast(f.x, f.y - fh(f) / 2, 'fire', 1.2); FX.pillar(f.x, { y1: f.y, w: 14, ramp: 'fire', life: 0.6 }); } await wait(700); };
 R.axeSpin = async C => { const f = C.main; await dashTo(C, f); const [x, y] = foeCenter(f); for (let i = 0; i < 3; i++) { FX.slash(x - 4, y, { r: 14 * C.s, a0: i * 2.1, a1: i * 2.1 + 3, ramp: 'steel', th: 3 }); SFX.whoosh(); await wait(55); } C.impact(1, { ramp: 'blood' }); FX.spark(x, y, { n: 14, ramp: 'blood', spd: 140 }); await wait(140); await dashBack(C); };
-R.rageStrike = async C => { const f = C.main; const h = C.h; FX.tint('#ff2a2a', 0.35); SFX.charge(0.4); for (let i = 0; i < 8; i++) { FX.spark(h.x, h.y - 10, { n: 4, ramp: 'blood', spd: 60, grav: -40, life: 0.4 }); await wait(40); }
+R.rageStrike = async C => { const f = C.main; const h = C.h; FX.tint('#ff2a2a', 0.35); SFX.charge(0.4); for (let i = 0; i < 8; i++) { FX.spark(h.x, h.y - 20, { n: 4, ramp: 'blood', spd: 60, grav: -40, life: 0.4 }); await wait(40); }
   const tx = f.x - fw(f) / 2 - 10 - h.x, ty = f.y - h.y; for (let i = 1; i <= 12; i++) { const k = i / 12; h.lx = tx * k; h.ly = ty * k - Math.sin(k * Math.PI) * 50; await wait(16); }
   FX.invert(1); C.impact(1, { power: 1, dir: -1.6, ramp: 'blood' }); blast(f.x - 6, f.y, 'blood', 1.1 * C.s); for (let i = 0; i < 6; i++) { const a = rnd(-0.4, 0.4); FX.custom((c, t) => { c.globalAlpha = 1 - t; FX.line(c, f.x - 6, f.y + 1, f.x - 6 + Math.cos(a + (i < 3 ? Math.PI : 0)) * 30 * ease.out(t * 3), f.y + 1 + Math.sin(a) * 4, '#140c1c', 1); c.globalAlpha = 1; }, 0.9); }
   FX.spark(f.x, f.y, { n: 14, ramp: 'stone', spd: 140, grav: 300, add: false, size: 2, dir: -Math.PI / 2, spread: 1.4 }); await wait(260); await dashBack(C); };
 R.bloodFrenzy = async C => { FX.dim(0.6, 0.2); FX.tint('#ff1a2a', 0.6); const h = C.h; const T = C.tgts.length ? C.tgts : [C.main];
-  for (let i = 0; i < C.hits.length; i++) { const f = foeD(C.hits[i].foe) || T[0]; const tx = f.x - h.x + (i % 2 ? 12 : -18), ty = f.y - h.y + (i % 2 ? -8 : 6); const ox = h.lx, oy = h.ly; for (let k = 1; k <= 3; k++) { h.lx = ox + (tx - ox) * k / 3; h.ly = oy + (ty - oy) * k / 3; FX.spark(h.x + h.lx, h.y + h.ly - 10, { n: 3, ramp: 'blood', spd: 30, life: 0.3, grav: 0 }); await wait(16); }
+  for (let i = 0; i < C.hits.length; i++) { const f = foeD(C.hits[i].foe) || T[0]; const tx = f.x - h.x + (i % 2 ? 12 : -18), ty = f.y - h.y + (i % 2 ? -8 : 6); const ox = h.lx, oy = h.ly; for (let k = 1; k <= 3; k++) { h.lx = ox + (tx - ox) * k / 3; h.ly = oy + (ty - oy) * k / 3; FX.spark(h.x + h.lx, h.y + h.ly - 20, { n: 3, ramp: 'blood', spd: 30, life: 0.3, grav: 0 }); await wait(16); }
     const [x, y] = foeCenter(f); FX.slash(x, y, { r: 20, a0: i * 1.3, a1: i * 1.3 + 2.6, ramp: 'blood', th: 4, flip: i % 2 ? -1 : 1 }); SFX.whoosh(); C.impact(1, { power: 0.6, ramp: 'blood' }); await wait(70); }
   FX.invert(2); FX.chroma(80); blast(C.main.x, C.main.y - 10, 'blood', 1.2); await wait(250); await dashBack(C); };
 // --- 물 ---
 const drawSpear = (c, x, y, e, f) => { const ang = Math.atan2(e.y1 - e.y0, e.x1 - e.x0); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 14; i++) { c.fillStyle = i < 3 ? '#ffffff' : RAMPS.water[Math.min(5, 1 + (i >> 2))]; const w = i < 4 ? 1 : 2; c.fillRect(Math.round(x - Math.cos(ang) * i), Math.round(y - Math.sin(ang) * i) - (w >> 1), 1, w); } };
-R.iceSpear = async C => { const f = C.main; await charge(C, 240, 12); SFX.ice(); await FX.proj(C.h.x + 12, C.h.y - 14, f.x, f.y - fh(f) / 2, { time: 0.18, draw: drawSpear, ramp: 'water' }); C.impact(1, { ramp: 'water' }); FX.spark(f.x, f.y - fh(f) / 2, { n: 18, ramp: 'water', spd: 160, shape: 'diamond', grav: 200, add: true }); await wait(180); };
+R.iceSpear = async C => { const f = C.main; await charge(C, 240, 12); SFX.ice(); await FX.proj(hx(C.h), hy(C.h), f.x, f.y - fh(f) / 2, { time: 0.18, draw: drawSpear, ramp: 'water' }); C.impact(1, { ramp: 'water' }); FX.spark(f.x, f.y - fh(f) / 2, { n: 18, ramp: 'water', spd: 160, shape: 'diamond', grav: 200, add: true }); await wait(180); };
 R.blizzard = async C => { FX.dim(0.5, 0.3); FX.tint('#8ad0ff', 0.35); SFX.ice(); await charge(C, 300, 14);
   for (let i = 0; i < 90; i++) FX.spark(rnd(100, 300), rnd(-30, 40), { n: 1, dir: 2.3, spread: 0.1, spd: 260, grav: 0, drag: 0, ramp: 'water', life: 0.9, streak: 1.4, delay: 0.7 });
   await wait(400); for (const f of C.tgts) { f.frost = 1.2; FX.ring(f.x, f.y - fh(f) / 2, { r1: 24, ramp: 'water', life: 0.5 }); } C.impactAll({ power: 0.7, ramp: 'water' }); FX.banner('동결! 적 행동 +1', { life: 0.9, col: '#a8e6ff', y: 70, small: 1 }); await wait(500); };
 R.eternalWinter = async C => { FX.dim(0.7, 0.3); FX.tint('#c8f0ff', 0.6); SFX.ice(); const T = C.tgts.length ? C.tgts : [C.main];
   for (const f of T) FX.custom((c, t) => { const g = ease.outBack(Math.min(1, t * 2.2)); const [x, y] = [f.x, f.y]; c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 7; i++) { const cx = x - 18 + i * 6, h = (14 + (i * 7) % 11) * g * 2; for (let k = 0; k < h; k++) { c.fillStyle = k > h - 2 ? '#ffffff' : RAMPS.water[2 + (k % 3)]; c.fillRect(cx + (k > h * 0.7 ? 1 : 0), Math.round(y - k), 3 - (k > h * 0.7 ? 1 : 0), 1); } } c.globalCompositeOperation = 'source-over'; }, 1.3);
   await wait(750); FX.invert(2); FX.flash(3, '#e8faff'); FX.chroma(100); C.impactAll({ power: 1, ramp: 'water' }); for (const f of T) { f.frost = 2; FX.spark(f.x, f.y - 14, { n: 50, ramp: 'water', spd: 240, shape: 'diamond', grav: 220, life: 0.9 }); } SFX.boom(0.8); await wait(500); };
-R.chainLightning = async C => { const T = C.tgts.length ? C.tgts : [C.main]; let px = C.h.x + 12, py = C.h.y - 16; SFX.zap();
+R.chainLightning = async C => { const T = C.tgts.length ? C.tgts : [C.main]; let px = C.h.x + 12, py = C.h.y - 32; SFX.zap();
   for (const f of T) { const [x, y] = foeCenter(f); FX.bolt(px, py, x, y, { life: 0.28, w: C.s > 1 ? 2 : 1 }); FX.flash(1, '#e8f0ff'); await wait(40); C.impactFoe(f, { ramp: 'bolt' }); px = x; py = y; await wait(90); } await wait(120); };
 R.thunder = async C => { FX.dim(0.7, 0.25); const f = C.main; const [x, y] = foeCenter(f); FX.custom((c, t) => { c.fillStyle = '#0a0a18'; c.globalAlpha = 0.6 * Math.sin(t * Math.PI); c.fillRect(0, 0, LW, 40); c.globalAlpha = 1; }, 1); await charge(C, 360, 14);
   FX.bolt(x, -10, x, f.y, { life: 0.4, w: 3, jit: 8, branch: 4 }); FX.bolt(x + 3, -10, x, f.y, { life: 0.3, w: 1, jit: 14, branch: 1 }); FX.invert(2); FX.flash(2, '#ffffff'); SFX.zap(); C.impact(1, { power: 1, dir: -1.6, ramp: 'bolt' }); blast(x, f.y, 'bolt', 1.1 * C.s); await wait(380); };
@@ -1294,12 +1296,12 @@ R.thunderGod = async C => { FX.dim(0.8, 0.25); FX.tint('#4a7aff', 0.4); SFX.zap(
   const f = C.main; FX.bolt(f.x, -10, f.x, f.y, { life: 0.5, w: 5, jit: 6, branch: 6 }); FX.invert(2); FX.chroma(100); blast(f.x, f.y - 10, 'bolt', 1.3); C.rest(); await wait(450); };
 // --- 바람 ---
 const drawArrow = (c, x, y, e) => { const a = Math.atan2(e.y1 - e.y0, e.x1 - e.x0); for (let i = 0; i < 9; i++) { c.fillStyle = i < 2 ? '#ffffff' : i > 6 ? '#7ad04a' : '#c8a070'; c.fillRect(Math.round(x - Math.cos(a) * i), Math.round(y - Math.sin(a) * i), 1, 1); } };
-R.tripleShot = async C => { for (let i = 0; i < C.hits.length; i++) { const f = foeD(C.hits[i].foe) || C.main; SFX.arrow(); FX.proj(C.h.x + 12, C.h.y - 13, f.x, f.y - fh(f) / 2, { time: 0.13, draw: drawArrow, ramp: 'wind', trail: 0 }).then(() => C.impact(1, { ramp: 'wind', power: 0.3 })); await wait(90); } await wait(260); };
-R.arrowRain = async C => { await FX.proj(C.h.x + 10, C.h.y - 14, C.h.x + 30, -20, { time: 0.25, draw: drawArrow, trail: 1, ramp: 'wind' }); SFX.arrow(); await wait(200);
+R.tripleShot = async C => { for (let i = 0; i < C.hits.length; i++) { const f = foeD(C.hits[i].foe) || C.main; SFX.arrow(); FX.proj(hx(C.h), hy(C.h), f.x, f.y - fh(f) / 2, { time: 0.13, draw: drawArrow, ramp: 'wind', trail: 0 }).then(() => C.impact(1, { ramp: 'wind', power: 0.3 })); await wait(90); } await wait(260); };
+R.arrowRain = async C => { await FX.proj(hx(C.h), hy(C.h), hx(C.h) + 20, -20, { time: 0.25, draw: drawArrow, trail: 1, ramp: 'wind' }); SFX.arrow(); await wait(200);
   for (let i = 0; i < 70; i++) FX.spark(rnd(130, 240), rnd(-60, -10), { n: 1, dir: 1.9, spread: 0.05, spd: 300, drag: 0, grav: 0, ramp: 'wind', streak: 1.5, life: 0.8, delay: 0.6 });
   for (let i = 0; i < 6; i++) { await wait(90); SFX.arrow(); } C.impactAll({ ramp: 'wind', power: 0.6 }); for (const f of C.tgts) FX.spark(f.x, f.y, { n: 12, ramp: 'stone', spd: 80, grav: 200, add: false, dir: -1.6 }); await wait(300); };
-R.galeArrow = async C => { FX.dim(0.6, 0.3); const h = C.h; SFX.charge(0.9); for (let i = 0; i < 26; i++) { const a = i * 0.7; FX.spark(h.x + 14 + Math.cos(a) * 18, h.y - 13 + Math.sin(a) * 10, { n: 2, spd: 10, ramp: 'wind', life: 0.4, grav: 0 }); if (i % 6 === 0) FX.ring(h.x + 14, h.y - 13, { r0: 22, r1: 4, life: 0.25, ramp: 'wind', sq: 0.6 }); await wait(32); }
-  FX.invert(2); FX.chroma(90); SFX.arrow(); SFX.boom(0.6); const y = h.y - 13; FX.custom((c, t) => { c.globalCompositeOperation = 'lighter'; const len = 260 * ease.out(Math.min(1, t * 4)); const w = 6 * (1 - t); for (let k = 0; k < 3; k++) { c.fillStyle = RAMPS.wind[1 + k]; c.fillRect(h.x + 14, Math.round(y - w / 2 + k), len, Math.max(1, Math.round(w - k * 2))); } c.globalCompositeOperation = 'source-over'; }, 0.6);
+R.galeArrow = async C => { FX.dim(0.6, 0.3); const h = C.h; SFX.charge(0.9); for (let i = 0; i < 26; i++) { const a = i * 0.7; FX.spark(h.x + 26 + Math.cos(a) * 18, h.y - 26 + Math.sin(a) * 10, { n: 2, spd: 10, ramp: 'wind', life: 0.4, grav: 0 }); if (i % 6 === 0) FX.ring(h.x + 26, h.y - 26, { r0: 22, r1: 4, life: 0.25, ramp: 'wind', sq: 0.6 }); await wait(32); }
+  FX.invert(2); FX.chroma(90); SFX.arrow(); SFX.boom(0.6); const y = h.y - 26; FX.custom((c, t) => { c.globalCompositeOperation = 'lighter'; const len = 260 * ease.out(Math.min(1, t * 4)); const w = 6 * (1 - t); for (let k = 0; k < 3; k++) { c.fillStyle = RAMPS.wind[1 + k]; c.fillRect(h.x + 26, Math.round(y - w / 2 + k), len, Math.max(1, Math.round(w - k * 2))); } c.globalCompositeOperation = 'source-over'; }, 0.6);
   for (let i = 0; i < 6; i++) FX.ring(h.x + 30 + i * 32, y, { r1: 14, sq: 1.6, life: 0.35, ramp: 'wind' }); await wait(80); C.impactAll({ power: 1, ramp: 'wind' }); await wait(400); };
 R.vines = async C => { const f = C.main; await charge(C, 200, 10); vineFx(f, 1); await wait(260); C.impact(1, { ramp: 'wind' }); FX.spark(f.x, f.y - 10, { n: 10, ramp: 'wind', shape: 'leaf', spd: 60, grav: 40, add: false }); await wait(220); };
 function vineFx(f, s) { for (let v = 0; v < 4; v++) { const off = (v - 1.5) * 6; FX.custom((c, t) => { const g = ease.out(Math.min(1, t * 2.5)); for (let k = 0; k < 26 * g * s; k++) { const x = f.x + off + Math.sin(k * 0.35 + v) * 5, y = f.y - k; c.fillStyle = k % 6 === 0 ? '#a6e05a' : '#3a7a2a'; c.fillRect(Math.round(x), Math.round(y), 2, 1); } }, 0.9); } }
@@ -1309,19 +1311,19 @@ R.earthGiant = async C => { FX.dim(0.6, 0.3); FX.shake(0.6); SFX.boom(0.6); for 
   const T = C.tgts.length ? C.tgts : [C.main]; for (const f of T) FX.custom((c, t) => { const up = t < 0.35 ? ease.outBack(t / 0.35) : t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4; const x = f.x - 10, y = f.y + 6 - 44 * up; c.fillStyle = '#5a564e'; c.fillRect(Math.round(x), Math.round(y), 20, Math.max(0, Math.round(f.y + 8 - y))); c.fillStyle = '#8a8478'; c.fillRect(Math.round(x), Math.round(y), 20, 4); c.fillRect(Math.round(x), Math.round(y), 3, 18); c.fillStyle = '#34322e'; for (let k = 0; k < 4; k++) c.fillRect(Math.round(x + 3 + k * 4), Math.round(y + 4), 1, 6); c.fillStyle = '#a6e05a'; c.fillRect(Math.round(x + 4), Math.round(y + 10), 3, 2); }, 1.1);
   await wait(360); FX.invert(2); FX.chroma(80); C.impactAll({ power: 1, dir: -1.6, ramp: 'stone' }); for (const f of T) blast(f.x, f.y - 8, 'wind', 1); await wait(600); };
 // --- 그림자 ---
-R.shadowStrike = async C => { const f = C.main; const h = C.h; FX.spark(h.x, h.y - 10, { n: 20, ramp: 'shadow', spd: 60, grav: -20, size: 2 }); h.hidden = 1; SFX.dark(); await wait(160); const [x, y] = foeCenter(f);
-  FX.spark(x + 14, y, { n: 16, ramp: 'shadow', spd: 60 }); FX.slash(x, y, { r: 16 * C.s, a0: -2.6, a1: 0.5, ramp: 'shadow', th: 3 }); FX.slash(x, y, { r: 16 * C.s, a0: 2.6, a1: -0.5, ramp: 'shadow', th: 3, flip: -1 }); SFX.whoosh(); await wait(60); C.impact(1, { ramp: 'shadow' }); await wait(200); h.hidden = 0; FX.spark(h.x, h.y - 10, { n: 14, ramp: 'shadow', spd: 50, grav: -20 }); };
+R.shadowStrike = async C => { const f = C.main; const h = C.h; FX.spark(h.x, h.y - 20, { n: 20, ramp: 'shadow', spd: 60, grav: -20, size: 2 }); h.hidden = 1; SFX.dark(); await wait(160); const [x, y] = foeCenter(f);
+  FX.spark(x + 14, y, { n: 16, ramp: 'shadow', spd: 60 }); FX.slash(x, y, { r: 16 * C.s, a0: -2.6, a1: 0.5, ramp: 'shadow', th: 3 }); FX.slash(x, y, { r: 16 * C.s, a0: 2.6, a1: -0.5, ramp: 'shadow', th: 3, flip: -1 }); SFX.whoosh(); await wait(60); C.impact(1, { ramp: 'shadow' }); await wait(200); h.hidden = 0; FX.spark(h.x, h.y - 20, { n: 14, ramp: 'shadow', spd: 50, grav: -20 }); };
 R.thousandBlades = async C => { const f = C.main; const [x, y] = foeCenter(f); FX.dim(0.5, 0.2); SFX.dark(); const n = 12;
   FX.custom((c, t) => { const r = 40 * (1 - ease.in(Math.min(1, t * 1.15))); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + t * 9; const bx = x + Math.cos(a) * r, by = y + Math.sin(a) * r * 0.7; const da = Math.atan2(y - by, x - bx); for (let k = 0; k < 6; k++) { c.fillStyle = k < 2 ? '#ffffff' : '#c89aff'; c.fillRect(Math.round(bx - Math.cos(da) * k), Math.round(by - Math.sin(da) * k), 1, 1); } } }, 0.75);
   await wait(600); for (let i = 0; i < C.hits.length; i++) { FX.slash(x + rnd(-4, 4), y + rnd(-4, 4), { r: 12, a0: rnd(-3, 3), a1: rnd(-3, 3), ramp: 'shadow', th: 2 }); C.impact(1, { ramp: 'shadow', power: 0.4 }); await wait(55); } await wait(220); };
-R.darkLord = async C => { FX.dim(0.95, 0.2); const h = C.h; FX.custom((c, t) => { c.fillStyle = '#ff2a6a'; if (t < 0.7) { c.fillRect(Math.round(h.x + 2), Math.round(h.y - 17), 2, 1); c.fillRect(Math.round(h.x + 6), Math.round(h.y - 17), 2, 1); } }, 1); SFX.dark(); await wait(500);
+R.darkLord = async C => { FX.dim(0.85, 0.2); const h = C.h; FX.custom((c, t) => { c.fillStyle = '#ff2a6a'; if (t < 0.7) { c.fillRect(Math.round(h.x + 2), Math.round(h.y - 38), 3, 2); c.fillRect(Math.round(h.x + 8), Math.round(h.y - 38), 3, 2); } }, 1); SFX.dark(); await wait(500);
   FX.custom((c, t) => { c.globalCompositeOperation = 'lighter'; const a = -0.5; const len = 340 * ease.out(Math.min(1, t * 5)); for (let k = -2; k <= 2; k++) FX.line(c, -20, 190 + k, -20 + Math.cos(a) * len, 190 + k + Math.sin(a) * len, k === 0 ? '#ffffff' : '#9a5af0', 1); c.globalCompositeOperation = 'source-over'; }, 0.5);
   SFX.whoosh(); await wait(380); FX.dim(0.4, 0.1); FX.invert(2); FX.flash(2, '#f0dcff'); FX.chroma(120); C.impactAll({ power: 1, ramp: 'shadow' }); for (const f of C.tgts) blast(f.x, f.y - fh(f) / 2, 'shadow', 1.3); await wait(450); };
 R.curseSlash = async C => { const f = C.main; await dashTo(C, f); const [x, y] = foeCenter(f); FX.slash(x, y, { r: 20 * C.s, a0: -2.8, a1: 1, ramp: 'blood', th: 5 }); SFX.dark(); await wait(70); C.impact(1, { ramp: 'blood' }); FX.rise(x, y, { n: 10, ramp: 'shadow', spd: 30 }); await wait(160); await dashBack(C); };
 R.soulDrain = async C => { const f = C.main; const [x, y] = foeCenter(f); const h = C.h; SFX.dark(); FX.circle(f.x, f.y + 1, { r: 20, ramp: 'blood', life: 1.2 }); await wait(250); C.impact(1, { ramp: 'blood', power: 0.8 });
-  for (let i = 0; i < 8; i++) FX.proj(x + rnd(-6, 6), y + rnd(-6, 6), h.x, h.y - 12, { time: 0.5 + i * 0.05, arc: rnd(-30, 30), ramp: 'blood', size: 1 }); await wait(650); FX.ring(h.x, h.y - 10, { r1: 18, ramp: 'blood' }); };
-R.wraithLegion = async C => { FX.dim(0.7, 0.3); FX.tint('#6a2ad0', 0.4); SFX.dark(); const spr = SPR.heroW.morgan;
-  for (let k = 0; k < 5; k++) FX.custom((c, t) => { const x = -30 + 300 * ease.in(t), y = 120 + k * 15; c.globalAlpha = 0.45 * (1 - t * 0.5); c.globalCompositeOperation = 'lighter'; c.drawImage(spr, Math.round(x), Math.round(y - spr.height)); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; FX.spark(x, y - 10, { n: 1, ramp: 'shadow', spd: 10, life: 0.5, grav: -20 }); }, 0.9 + k * 0.05);
+  for (let i = 0; i < 8; i++) FX.proj(x + rnd(-6, 6), y + rnd(-6, 6), h.x, h.y - 24, { time: 0.5 + i * 0.05, arc: rnd(-30, 30), ramp: 'blood', size: 1 }); await wait(650); FX.ring(h.x, h.y - 20, { r1: 18, ramp: 'blood' }); };
+R.wraithLegion = async C => { FX.dim(0.7, 0.3); FX.tint('#6a2ad0', 0.4); SFX.dark(); const spr = SPR.heroW.morgan; const S2 = SS;
+  for (let k = 0; k < 5; k++) FX.custom((c, t) => { const x = -30 + 300 * ease.in(t), y = 120 + k * 15; c.globalAlpha = 0.45 * (1 - t * 0.5); c.globalCompositeOperation = 'lighter'; c.drawImage(spr, Math.round(x), Math.round(y - spr.height * S2), spr.width * S2, spr.height * S2); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; FX.spark(x, y - 10, { n: 1, ramp: 'shadow', spd: 10, life: 0.5, grav: -20 }); }, 0.9 + k * 0.05);
   await wait(520); FX.invert(1); C.impactAll({ power: 0.9, ramp: 'shadow' }); for (const f of C.tgts) { const [x, y] = foeCenter(f); FX.slash(x, y, { r: 22, ramp: 'shadow', th: 4 }); blast(x, y, 'shadow', 0.9); } await wait(500); };
 // --- 검 (일제 공격) ---
 R.partyStrike = async C => { const hs = D.heroes; for (let i = 0; i < C.hits.length; i++) { const ev = C.hits[i]; const h = heroD(ev.src) || hs[i % hs.length]; const f = foeD(ev.foe) || C.main; const [x, y] = foeCenter(f); h.lunge = 1; FX.slash(x, y, { r: 13, a0: -2 + i, a1: 1 + i, ramp: COLOR_RAMP[ev.color] || 'steel', th: 3 }); SFX.whoosh(); C.impact(1, { power: 0.3 }); await wait(110); } await wait(150); };
@@ -1329,12 +1331,12 @@ R.partyStrike = async C => { const hs = D.heroes; for (let i = 0; i < C.hits.len
 // 각성 연출: 어둠 → 기운 소용돌이 → 번쩍(반전) → '각성' 도장
 async function awakenSeq(id) {
   const h = heroD(id); const hero = HEROES.find(x => x.id === id); if (!h) return; const ramp = COLOR_RAMP[hero.color];
-  busyMsg(null); FX.letterbox(1); FX.dim(0.85, 0.25); FX.zoom(0.18, h.x, h.y - 12); SFX.charge(1.0); FX.circle(h.x, h.y + 1, { r: 28, ramp, life: 1.6, sides: 7, spin: 3 });
-  for (let i = 0; i < 30; i++) { for (let k = 0; k < 4; k++) { const a = Math.random() * 7, r = 70; FX.spark(h.x + Math.cos(a) * r, h.y - 12 + Math.sin(a) * r * 0.8, { n: 1, spd: 1, ramp, life: 0.5, grav: 0, drag: 0, size: 2, front: 1 }); const p = FX.S.parts[FX.S.parts.length - 1]; p.vx = -Math.cos(a) * r * 2; p.vy = -Math.sin(a) * r * 1.6; } if (i % 8 === 0) FX.ring(h.x, h.y - 12, { r0: 50, r1: 4, life: 0.3, ramp }); await wait(30); }
-  h.aw = 1; FX.invert(2); FX.flash(3); FX.chroma(140); FX.shake(0.7); FX.hitstop(150); SFX.awaken(); FX.streaks(h.x, h.y - 12, { col: COLOR_HEX[hero.color], life: 0.9, n: 30 });
-  FX.ring(h.x, h.y - 12, { r1: 120, life: 0.6, ramp, th: 3 }); FX.pillar(h.x, { y1: h.y + 2, w: 26, life: 0.8, ramp: ramp === 'steel' ? 'light' : ramp });
+  h.focus = 1; FX.letterbox(1); FX.dim(0.62, 0.25); FX.zoom(0.18, h.x, h.y - 24); SFX.charge(1.0); FX.circle(h.x, h.y + 1, { r: 28, ramp, life: 1.6, sides: 7, spin: 3 });
+  for (let i = 0; i < 30; i++) { for (let k = 0; k < 4; k++) { const a = Math.random() * 7, r = 70; FX.spark(h.x + Math.cos(a) * r, h.y - 24 + Math.sin(a) * r * 0.8, { n: 1, spd: 1, ramp, life: 0.5, grav: 0, drag: 0, size: 2, front: 1 }); const p = FX.S.parts[FX.S.parts.length - 1]; p.vx = -Math.cos(a) * r * 2; p.vy = -Math.sin(a) * r * 1.6; } if (i % 8 === 0) FX.ring(h.x, h.y - 24, { r0: 50, r1: 4, life: 0.3, ramp }); await wait(30); }
+  h.aw = 1; FX.invert(2); FX.flash(3); FX.chroma(140); FX.shake(0.7); FX.hitstop(150); SFX.awaken(); FX.streaks(h.x, h.y - 24, { col: COLOR_HEX[hero.color], life: 0.9, n: 30 });
+  FX.ring(h.x, h.y - 24, { r1: 120, life: 0.6, ramp, th: 3 }); FX.pillar(h.x, { y1: h.y + 2, w: 26, life: 0.8, ramp: ramp === 'steel' ? 'light' : ramp });
   FX.banner('각성', { life: 1.3, col: COLOR_HEX[hero.color], y: 96, stamp: 1, sub: hero.title + ' ' + hero.name });
-  await wait(1000); FX.dim(0.35, 0.3);
+  await wait(1000); FX.dim(0.3, 0.3); h.focus = 0;
 }
 
 // ---------- 이벤트 재생 ----------
@@ -1366,7 +1368,7 @@ async function playEvents(evs) {
     else if (ev.e === 'guard') { const f = foeD(ev.foe); if (f) { f.guard = 1; FX.ring(f.x, f.y - fh(f) / 2, { r1: 22, ramp: 'steel', life: 0.5 }); SFX.shield(); await foeHop(f); } }
     else if (ev.e === 'curse') await curseFx(ev);
     else if (ev.e === 'summon') await summonFx(ev);
-    else if (ev.e === 'unawake') { const h = heroD(ev.hero); if (h) { h.aw = 0; FX.spark(h.x, h.y - 10, { n: 14, ramp: 'smoke', add: false, spd: 40, grav: -20 }); } }
+    else if (ev.e === 'unawake') { const h = heroD(ev.hero); if (h) { h.aw = 0; FX.spark(h.x, h.y - 20, { n: 14, ramp: 'smoke', add: false, spd: 40, grav: -20 }); } }
     else if (ev.e === 'shuffle') { FX.banner('이을 수가 없어 판을 섞어요', { life: 1, col: '#ffffff', y: 300, small: 1 }); await shuffleFx(ev.board); }
     else if (ev.e === 'win') { await winFx(); }
     else if (ev.e === 'lose') { await wait(500); SFX.lose(); scene = 'end'; D.victory = -1; save.best = Math.max(save.best || 0, G.stage); persist(); }
@@ -1415,7 +1417,7 @@ async function curseFx(ev) {
   await Promise.all(ev.cells.map(([r, c], i) => wait(i * 60).then(() => FX.proj(f.x, f.y - fh(f) / 2, BX + c * CELL + 16, BY + r * CELL + 16, { time: 0.4, arc: 40, ramp: 'shadow', size: 2 })).then(() => { FX.spark(BX + c * CELL + 16, BY + r * CELL + 16, { n: 12, ramp: 'stone', add: false, spd: 70 }); SFX.stone(); D.board[r][c] = { t: 'stone', id: -1 }; })));
   D.board = ev.board; await wait(200);
 }
-async function summonFx(ev) { const nf = G.foes.find(x => x.uid === ev.foe); if (!nf) return; const n = G.foes.filter(x => x.hp > 0).length; const pos = [[150, 132], [214, 132], [204, 186]][nf.slot] || [210, 140]; FX.circle(pos[0], pos[1], { r: 18, ramp: 'shadow', life: 1 }); SFX.dark(); await wait(300); FX.pillar(pos[0], { y1: pos[1], w: 12, ramp: 'shadow', life: 0.5 }); D.foes.push({ uid: nf.uid, key: nf.key, x: pos[0], y: pos[1], hp: nf.hp, max: nf.maxHp, flash: 0.2, sq: 1, kx: 0, dead: 0, enter: 0.3, frost: 0, guard: 0 }); FX.banner('소환!', { life: 0.7, col: '#c89aff', y: 70, small: 1 }); await wait(400); }
+async function summonFx(ev) { const nf = G.foes.find(x => x.uid === ev.foe); if (!nf) return; const n = G.foes.filter(x => x.hp > 0).length; const pos = [[150, 178], [204, 162], [214, 193]][nf.slot] || [210, 170]; FX.circle(pos[0], pos[1], { r: 18, ramp: 'shadow', life: 1 }); SFX.dark(); await wait(300); FX.pillar(pos[0], { y1: pos[1], w: 12, ramp: 'shadow', life: 0.5 }); D.foes.push({ uid: nf.uid, key: nf.key, x: pos[0], y: pos[1], hp: nf.hp, max: nf.maxHp, flash: 0.2, sq: 1, kx: 0, dead: 0, enter: 0.3, frost: 0, guard: 0 }); FX.banner('소환!', { life: 0.7, col: '#c89aff', y: 70, small: 1 }); await wait(400); }
 async function phaseFx(ev) { const f = foeD(ev.foe); if (!f) return; f.rage = 1; FX.banner('분노한다!', { life: 1.1, col: '#ff4a4a', y: 70 }); FX.tint('#ff1a1a', 0.5); FX.shake(0.8); SFX.boom(0.8); FX.ring(f.x, f.y - fh(f) / 2, { r1: 80, ramp: 'blood', life: 0.6, th: 3 }); await wait(700); }
 async function winFx() {
   await wait(400); SFX.win(); FX.banner('승리!', { life: 1.6, col: '#ffd040', y: 96, stamp: 1 }); for (let i = 0; i < 6; i++) { FX.spark(rnd(30, 210), rnd(40, 160), { n: 24, ramp: ['light', 'fire', 'water', 'wind', 'shadow'][i % 5], spd: 140, life: 0.9 }); await wait(140); }
@@ -1493,37 +1495,36 @@ function drawBattle(c, dt) {
     shadow(c, f.x + f.kx, f.y + 1, fw(f) * 0.7);
     const spr = f.flash > 0 ? SPR.foeW[f.key] : (f.rage && Math.sin(D.t * 10) > 0.6 ? SPR.foe[f.key + '_r'] : SPR.foe[f.key]);
     if (f.dead) { // 부서지며 사라짐
-      const cv = SPR.foe[f.key]; c.globalAlpha = 1 - f.dead; for (let yy = 0; yy < cv.height; yy += 2) c.drawImage(cv, 0, yy, cv.width, 2, Math.round(x - cv.width / 2 + (Math.random() - 0.5) * f.dead * 30), Math.round(y - cv.height + yy - f.dead * 10 * Math.random()), cv.width, 2); c.globalAlpha = 1;
-    } else drawSprite(c, spr, x, y, { sx: 1 + (sq - 1) * 0.6, sy: 1 / (1 + (sq - 1) * 0.6) });
-    if (f.frost > 0.05 && !f.dead) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(0.6, f.frost * 0.5); drawSprite(c, canvasTint(f.key, '#3a8ad8'), x, y); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+      const cv = SPR.foe[f.key]; c.globalAlpha = 1 - f.dead; for (let yy = 0; yy < cv.height; yy += 1) c.drawImage(cv, 0, yy, cv.width, 1, Math.round(x - cv.width * SS / 2 + (Math.random() - 0.5) * f.dead * 40), Math.round(y - cv.height * SS + yy * SS - f.dead * 14 * Math.random()), cv.width * SS, SS); c.globalAlpha = 1;
+    } else drawSprite(c, spr, x, y, { sx: SS * (1 + (sq - 1) * 0.6), sy: SS / (1 + (sq - 1) * 0.6) });
+    if (f.frost > 0.05 && !f.dead) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(0.6, f.frost * 0.5); drawSprite(c, canvasTint(f.key, '#3a8ad8'), x, y, { sx: SS, sy: SS }); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
     if (!gf || gf.hp <= 0 || f.dead) continue;
     // 체력 막대, 의도, 카운트, 약점
-    const bw = Math.max(20, Math.min(40, fw(f))); const bx = Math.round(f.x - bw / 2), by = f.y + 4;
+    const bw = Math.max(24, Math.min(44, fw(f) * 0.8)); const bx = Math.round(f.x - bw / 2), by = Math.round(f.y - fh(f) - 5 + bob);
     f.hpDisp = f.hpDisp == null ? f.hp : f.hpDisp + (f.hp - f.hpDisp) * Math.min(1, dt * 6);
     bar(c, bx, by, bw, 3, f.hpDisp / f.max, '#ffd040'); c.fillStyle = '#e8452a'; c.fillRect(bx, by, Math.round(bw * f.hp / f.max), 3);
-    const it = G.intentOf(gf); const ix = Math.round(f.x - 10), iy = Math.round(f.y - fh(f) - 10 + bob);
+    const it = G.intentOf(gf); const ix = Math.round(f.x - 10), iy = Math.round(f.y - fh(f) - 14 + bob);
     drawIcon(c, INTENT_ICON[it] || INTENT_ICON.atk, ix, iy, it === 'heavy' || it === 'breath' ? '#ff5a5a' : it === 'curse' ? '#c89aff' : it === 'guard' ? '#8ab0e0' : '#ffffff');
     drawNum(c, String(Math.max(0, gf.cd)), ix + 12, iy, gf.cd <= 1 ? '#ff5a5a' : '#ffffff', 1);
     const weak = Object.keys(BEATS).find(k => BEATS[k] === gf.el); if (weak) { c.fillStyle = '#140c1c'; c.fillRect(bx + bw + 2, by - 2, 6, 6); c.fillStyle = COLOR_HEX[weak]; c.fillRect(bx + bw + 3, by - 1, 4, 4); }
     if (gf.guard) { c.fillStyle = '#8ab0e0'; c.fillRect(bx - 6, by - 2, 4, 6); }
-    if (G.foes[target] === gf) { const a = Math.sin(D.t * 6) > 0; c.fillStyle = a ? '#ffd040' : '#ffffff'; const tx = Math.round(f.x), ty = Math.round(f.y - fh(f) - 18); c.fillRect(tx - 2, ty, 5, 1); c.fillRect(tx - 1, ty + 1, 3, 1); c.fillRect(tx, ty + 2, 1, 1); }
+    if (G.foes[target] === gf) { const a = Math.sin(D.t * 6) > 0; c.fillStyle = a ? '#ffd040' : '#ffffff'; const tx = Math.round(f.x), ty = Math.round(f.y - fh(f) - 22); c.fillRect(tx - 2, ty, 5, 1); c.fillRect(tx - 1, ty + 1, 3, 1); c.fillRect(tx, ty + 2, 1, 1); }
   }
   // 영웅
-  for (const h of D.heroes) {
+  for (const h of D.heroes.slice().sort((a, b) => a.y + a.ly - b.y - b.ly)) {
     const gh = G.party.find(p => p.id === h.id); h.flash = Math.max(0, h.flash - dt); h.lunge = Math.max(0, h.lunge - dt * 4); h.kick = Math.max(0, (h.kick || 0) - dt * 30);
     if (h.hidden) continue;
     const bob = Math.round(Math.sin(D.t * 3 + h.x) * 1); const x = h.x + h.lx - h.kick + Math.sin(h.lunge * Math.PI) * 6, y = h.y + h.ly + bob;
-    shadow(c, h.x + h.lx, h.y + 1, 14);
-    if (h.aw) { if (Math.random() < 0.5) FX.spark(x + rnd(-6, 6), y - rnd(0, 20), { n: 1, ramp: COLOR_RAMP[gh.color], spd: 14, grav: -40, life: 0.6, drag: 0.5 }); }
+    shadow(c, h.x + h.lx, h.y + 1, 26);
+    if (h.aw) { if (Math.random() < 0.6) FX.spark(x + rnd(-12, 12), y - rnd(0, 40), { n: 1, ramp: COLOR_RAMP[gh.color], spd: 14, grav: -40, life: 0.6, drag: 0.5 }); }
     const W = SPR.weap[h.id]; const swing = h.lunge > 0 && !W.w.noSwing ? -Math.sin(h.lunge * Math.PI) * 2.2 : (h.cast ? -0.4 : 0);
     const spr = h.flash > 0 ? SPR.heroW[h.id] : h.aw ? SPR.heroAw[h.id] : SPR.hero[h.id];
-    const sx = h.aw ? 2 : 0; const ox = Math.round(x - SPR.hero[h.id].width / 2), oy = Math.round(y - SPR.hero[h.id].height);
-    c.drawImage(spr, ox - sx, oy - sx);
-    c.save(); c.translate(ox + W.w.hand[0] + 1, oy + W.w.hand[1] + 1); c.rotate(swing + Math.sin(D.t * 3 + h.x) * 0.04); c.drawImage(W.cv, -W.w.px - 1, -W.w.py - 1); c.restore();
-    if (gh.awake) { drawNum(c, String(gh.awake - 1 > 0 ? gh.awake - 1 : gh.awake), x + 10, y - 26, COLOR_HEX[gh.color], 1); }
+    drawHeroAt(c, h, spr, W, x, y, swing);
+    if (gh.awake) { drawNum(c, String(gh.awake - 1 > 0 ? gh.awake - 1 : gh.awake), x + 14, y - 54, COLOR_HEX[gh.color], 1); }
   }
   FX.drawOver(c);
 }
+function drawHeroAt(c, h, spr, W, x, y, swing) { const base = SPR.hero[h.id]; const pad = spr.width > base.width ? 2 : 0; c.save(); c.translate(Math.round(x), Math.round(y)); c.scale(SS, SS); const ox = -Math.round(base.width / 2), oy = -base.height; c.drawImage(spr, ox - pad, oy - pad); c.translate(ox + W.w.hand[0] + 1, oy + W.w.hand[1] + 1); c.rotate(swing + Math.sin(D.t * 3 + h.x) * 0.04); c.drawImage(W.cv, -W.w.px - 1, -W.w.py - 1); c.restore(); }
 const tintCache = {}; function canvasTint(key, col) { const k = key + col; if (!tintCache[k]) { const s = SPR.foe[key]; const cv = document.createElement('canvas'); cv.width = s.width; cv.height = s.height; const x = cv.getContext('2d'); x.drawImage(s, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, s.width, s.height); tintCache[k] = cv; } return tintCache[k]; }
 
 function drawHud(c) {
@@ -1574,8 +1575,8 @@ function drawSelect(c) {
     const spr = on ? SPR.heroAw[h.id] : SPR.hero[h.id]; const b = on ? Math.round(Math.sin(D.t * 6) * 1) : 0; shadow(c, x + 20, y + 41, 14); c.drawImage(spr, Math.round(x + 20 - spr.width / 2), Math.round(y + 40 - spr.height + b));
     button('hero:' + h.id, x, y, 40, 56); });
   const h = HEROES.find(x => x.id === selInfo); if (h) { c.fillStyle = '#1e1428'; c.fillRect(8, 182, 224, 154); c.fillStyle = '#140c1c'; c.fillRect(8, 182, 224, 1); c.drawImage(SPR.heroAw[h.id], 14, 190, SPR.heroAw[h.id].width * 2, SPR.heroAw[h.id].height * 2); const ic = SPR.rune[h.color]; c.drawImage(ic, 200, 188); }
-  c.fillStyle = sel.length === 3 ? '#ffd040' : '#4a3a56'; c.fillRect(124, 386, 108, 34); c.fillStyle = '#140c1c'; c.fillRect(124, 418, 108, 2); button('go', 124, 386, 108, 34);
-  c.fillStyle = '#3a2a46'; c.fillRect(8, 386, 108, 34); c.fillStyle = '#140c1c'; c.fillRect(8, 418, 108, 2); button('random', 8, 386, 108, 34);
+  btn(c, 124, 386, 108, 34, sel.length === 3 ? '#ffd040' : '#4a3a56', sel.length === 3 ? '#b07a1e' : '#2a1d36'); button('go', 124, 386, 108, 34);
+  btn(c, 8, 386, 108, 34, '#4a3a5a', '#2a1d36'); button('random', 8, 386, 108, 34);
   sel.forEach((id, i) => { c.drawImage(SPR.hero[id], 70 + i * 34, 344); });
 }
 let selBG = null; function dgradCached(c) { if (!selBG) { selBG = document.createElement('canvas'); selBG.width = LW; selBG.height = LH; dgrad(selBG.getContext('2d'), 0, 0, LW, LH, ['#140c1c', '#1e1430', '#24183a', '#1a1028']); } c.drawImage(selBG, 0, 0); }
@@ -1586,14 +1587,15 @@ function drawReward(c, dt) {
     const hh = card.hero && HEROES.find(h => h.id === card.hero); c.fillStyle = hh ? COLOR_HEX[hh.color] : '#ffd040'; c.fillRect(x, y, 4, 72);
     if (hh) c.drawImage(SPR.heroAw[hh.id], x + 10, y + 22); else { const icon = { glow: 'light', heart: 'heart', awake: 'shadow', maxhp: 'shield', startShield: 'shield', crit: 'sword', long: 'wind' }[card.id] || 'light'; c.drawImage(SPR.rune[icon], x + 8, y + 21); }
     c.globalAlpha = 1; button('card:' + i, x, y, 200, 72); });
-  if (G.rerolls > 0) { c.fillStyle = '#3a2a46'; c.fillRect(70, 370, 100, 28); button('reroll', 70, 370, 100, 28); }
+  if (G.rerolls > 0) { btn(c, 70, 370, 100, 28, '#4a3a5a', '#2a1d36'); button('reroll', 70, 370, 100, 28); }
 }
 function drawEnd(c, dt) { c.drawImage(BG.title, 0, 0); if (D.victory > 0 && Math.random() < 0.2) FX.spark(rnd(20, 220), rnd(40, 200), { n: 16, ramp: ['light', 'fire', 'water', 'wind'][Math.floor(Math.random() * 4)], spd: 120, life: 0.9 }); FX.drawUnder(c); FX.drawOver(c);
   D.heroes.forEach((h, i) => { const spr = D.victory > 0 ? SPR.heroAw[h.id] : SPR.hero[h.id]; c.drawImage(spr, 70 + i * 36, 250 + (D.victory > 0 ? Math.round(Math.abs(Math.sin(D.t * 5 + i)) * -4) : 4)); });
-  c.fillStyle = '#ffd040'; c.fillRect(60, 330, 120, 32); button('again', 60, 330, 120, 32); c.fillStyle = '#3a2a46'; c.fillRect(60, 372, 120, 28); button('title', 60, 372, 120, 28); }
+  btn(c, 60, 330, 120, 32, '#ffd040', '#b07a1e'); button('again', 60, 330, 120, 32); btn(c, 60, 372, 120, 28, '#4a3a5a', '#2a1d36'); button('title', 60, 372, 120, 28); }
 
 // ---------- 글자 층 (화면 해상도, 한글 글꼴) ----------
 const FONT = "'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", FONT_B = "'Black Han Sans', 'Jua', sans-serif";
+function btn(c, x, y, w, h, col, dark) { c.fillStyle = '#140c1c'; c.fillRect(x - 1, y - 1, w + 2, h + 3); c.fillStyle = dark; c.fillRect(x, y + h - 3, w, 3); c.fillStyle = col; c.fillRect(x, y, w, h - 3); c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillRect(x + 2, y + 1, w - 4, 1); c.fillRect(x + 1, y + 2, 1, h - 7); }
 function txt(s, x, y, size, col, align = 'center', font = FONT, stroke = '#140c1c', sw = 3) { sc.font = `${size}px ${font}`; sc.textAlign = align; sc.textBaseline = 'middle'; sc.lineJoin = 'round'; if (stroke) { sc.strokeStyle = stroke; sc.lineWidth = sw; sc.strokeText(s, x, y); } sc.fillStyle = col; sc.fillText(s, x, y); }
 function wrap(s, max, size, font = FONT) { sc.font = `${size}px ${font}`; const out = []; let line = ''; for (const w of s.split(' ')) { const t = line ? line + ' ' + w : w; if (sc.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
 function drawText(dt) {
@@ -1603,7 +1605,7 @@ function drawText(dt) {
     const pulse = 1 + Math.sin(D.t * 2) * 0.02;
     txt('검의 문장', 120, 118, 44 * pulse, '#ffe08a', 'center', FONT_B, '#3a1408', 6);
     txt('같은 룬을 이어 영웅의 기술을 터뜨리는 턴제 배틀', 120, 152, 10.5, '#e8d8f0', 'center', FONT, '#140c1c', 3);
-    sc.fillStyle = '#ffd040'; sc.fillRect(60, 300, 120, 36); sc.fillStyle = '#140c1c'; sc.fillRect(60, 334, 120, 2);
+    btn(sc, 60, 300, 120, 36, '#ffd040', '#b07a1e');
     txt('출정하기', 120, 317, 18, '#3a1408', 'center', FONT, null); button('start', 60, 300, 120, 36);
     if (save.wins) txt('클리어 ' + save.wins + '번', 120, 350, 10, '#c8b8d8');
     txt(AU.muted ? '소리 꺼짐' : '소리 켜짐', 210, 14, 9, '#a898b8'); button('mute', 180, 2, 60, 24);
@@ -1621,12 +1623,12 @@ function drawText(dt) {
     const st = STAGES[G.stage]; txt(st.name, 8 + sx, 12 + sy, 10.5, '#ffffff', 'left'); txt((G.stage + 1) + ' / 9', 232 + sx, 12 + sy, 10, '#c8b8d8', 'right');
     txt(Math.max(0, Math.round(D.hpShown)) + ' / ' + G.maxHp, 88, 217.5, 7.5, '#ffffff', 'center', FONT, '#140c1c', 2.5);
     if (D.shieldShown > 0) txt('보호막 ' + Math.round(D.shieldShown), 166, 217.5, 7.5, '#8ab0e0', 'right', FONT, '#140c1c', 2.5);
-    for (const f of D.foes) { const gf = G.foes.find(x => x.uid === f.uid); if (gf && gf.hp > 0 && !f.dead && gf.boss) txt(gf.name, f.x, f.y + 16, 9, '#ffb0b0'); }
+    for (const f of D.foes) { const gf = G.foes.find(x => x.uid === f.uid); if (gf && gf.hp > 0 && !f.dead && gf.boss) txt(gf.name, f.x, f.y - fh(f) - 24, 9, '#ffb0b0'); }
     if (drag && drag.path.length) { const p = drag.path; const t = D.board[p[0][0]][p[0][1]].t; const len = p.length; const tier = Math.max(0, Math.min(2, len - 3)); const hero = G.party.find(h => h.color === t);
       const lab = len < 3 ? (3 - len) + '칸 더' : t === 'heart' ? ['회복', '큰 회복 · 빠른 행동', '완전 회복 · 빠른 행동'][tier] : t === 'shield' ? ['방어', '큰 방어 · 빠른 행동', '철벽 · 빠른 행동'][tier] : !hero ? '일제 공격' : [hero.sk[0].n, '궁극기 · ' + hero.sk[1].n, '각성 · ' + hero.sk[2].n][tier];
       const [r, q] = p[p.length - 1]; const lx = Math.min(200, Math.max(40, BX + q * CELL + 16)), ly = BY + r * CELL - 8;
-      txt(len + '', lx, ly - 2, 16, COLOR_HEX[t] || '#fff', 'center', FONT_B, '#140c1c', 4); txt(lab, 120, BY - 10 + 0, len >= 5 ? 12 : 10.5, len >= 5 ? '#ff9ab8' : len === 4 ? '#ffe08a' : '#ffffff'); }
-    if (D.hint && !busy && !drag) { const a = 0.6 + Math.sin(D.t * 4) * 0.4; sc.globalAlpha = a; txt('반짝이는 길을 손가락으로 따라 그어 보세요', 120, BY - 10, 9.5, '#ffe08a'); sc.globalAlpha = 1; }
+      txt(len + '', lx, ly - 2, 16, COLOR_HEX[t] || '#fff', 'center', FONT_B, '#140c1c', 4); sc.fillStyle = 'rgba(10,6,16,0.55)'; sc.fillRect(0, 178, LW, 16); txt(lab, 120, 186, len >= 5 ? 12 : 10.5, len >= 5 ? '#ff9ab8' : len === 4 ? '#ffe08a' : '#ffffff'); }
+    if (D.hint && !busy && !drag) { const a = 0.6 + Math.sin(D.t * 4) * 0.4; sc.globalAlpha = a; sc.fillStyle = 'rgba(10,6,16,0.55)'; sc.fillRect(0, 178, LW, 16); txt('아래 반짝이는 노란 길을 손가락으로 그어 보세요', 120, 186, 9.5, '#ffe08a'); sc.globalAlpha = 1; }
     if (D.chainLabel) { const L = D.chainLabel; L.t += dt; const k = Math.min(1, L.t * 6); if (L.t > 1.1) D.chainLabel = null; else { sc.globalAlpha = Math.min(1, (1.1 - L.t) * 4); txt(L.text, 120, 300 - 6 * k, (14 + L.tier * 4) * (1.4 - 0.4 * k), L.col, 'center', FONT_B, '#140c1c', 5); sc.globalAlpha = 1; } }
     if (scene === 'reward') {
       txt('강화 카드를 1장 골라요', 120, 70, 16, '#ffe08a', 'center', FONT_B, '#140c1c', 4);
@@ -1645,11 +1647,11 @@ function drawText(dt) {
     const t = Math.min(1, e.age / e.life);
     if (e.t === 'banner') {
       if (e.stamp) { const k = t < 0.15 ? 2.2 - 1.2 * ease.out(t / 0.15) : 1; const a = t > 0.8 ? (1 - t) / 0.2 : 1; sc.globalAlpha = a;
-        if (FX.S.chroma > 0) { txt(e.text, 120 - 3, e.y, 52 * k, 'rgba(255,40,80,0.8)', 'center', FONT_B, null); txt(e.text, 120 + 3, e.y, 52 * k, 'rgba(40,200,255,0.8)', 'center', FONT_B, null); }
-        txt(e.text, 120, e.y, 52 * k, e.col, 'center', FONT_B, '#140c1c', 7); txt(e.text, 120, e.y, 52 * k, '#ffffff', 'center', FONT_B, null); sc.globalAlpha = a * 0.85; txt(e.text, 120, e.y + 1, 52 * k, e.col, 'center', FONT_B, null);
+        if (FX.S.chroma > 0) { txt(e.text, 120 - 3, e.y, 62 * k, 'rgba(255,40,80,0.8)', 'center', FONT_B, null); txt(e.text, 120 + 3, e.y, 62 * k, 'rgba(40,200,255,0.8)', 'center', FONT_B, null); }
+        txt(e.text, 120, e.y, 62 * k, e.col, 'center', FONT_B, '#140c1c', 7); txt(e.text, 120, e.y, 62 * k, '#ffffff', 'center', FONT_B, null); sc.globalAlpha = a * 0.85; txt(e.text, 120, e.y + 1, 62 * k, e.col, 'center', FONT_B, null);
         if (e.sub) txt(e.sub, 120, e.y + 34, 12, '#ffffff'); sc.globalAlpha = 1; }
       else if (e.cut) { const k = t < 0.15 ? ease.outBack(t / 0.15) : 1; const a = t > 0.8 ? (1 - t) / 0.2 : 1; sc.globalAlpha = a; txt(e.text, 120 + (1 - k) * 80, e.y + 16, 22, '#ffffff', 'center', FONT_B, '#140c1c', 6); sc.globalAlpha = 1; }
-      else { const a = t > 0.7 ? (1 - t) / 0.3 : 1; sc.globalAlpha = a; txt(e.text, e.x || 120, e.y - t * 8, e.small ? 11 : 20, e.col, 'center', e.small ? FONT : FONT_B, '#140c1c', e.small ? 3 : 5); sc.globalAlpha = 1; }
+      else { if (e.dy == null) { e.dy = 0; for (const o of FX.S.list) if (o !== e && o.t === 'banner' && !o.stamp && !o.cut && o.dy != null && Math.abs((o.y - o.dy) - (e.y - e.dy)) < 13 && Math.abs((o.x || 120) - (e.x || 120)) < 70) e.dy += 14; } const a = t > 0.7 ? (1 - t) / 0.3 : 1; sc.globalAlpha = a; txt(e.text, e.x || 120, e.y - e.dy - t * 8, e.small ? 11 : 20, e.col, 'center', e.small ? FONT : FONT_B, '#140c1c', e.small ? 3 : 5); sc.globalAlpha = 1; }
     }
   }
   if (D.banner) { const B = D.banner; B.t += dt; const t = B.t / B.life; if (t >= 1) D.banner = null; else { const a = t < 0.15 ? t / 0.15 : t > 0.75 ? (1 - t) / 0.25 : 1; sc.globalAlpha = a; sc.fillStyle = 'rgba(10,6,16,0.6)'; sc.fillRect(0, 74, LW, 50); txt(B.text, 120, 92, 22, '#ffe08a', 'center', FONT_B, '#140c1c', 5); if (B.sub) txt(B.sub, 120, 112, 10, '#e8d8f0'); sc.globalAlpha = 1; } }
@@ -1662,7 +1664,7 @@ function drawCutins(c) { for (const e of FX.S.list) { if (e.t !== 'cutin') conti
   c.fillStyle = '#140c1c'; c.fillRect(0, y - 2, LW, h + 4); c.fillStyle = RAMPS[e.ramp][4]; c.fillRect(0, y, LW, h); c.fillStyle = RAMPS[e.ramp][3]; for (let i = 0; i < 18; i++) { const lx = ((i * 53 - e.age * 600) % (LW + 40) + LW + 40) % (LW + 40) - 20; c.fillRect(Math.round(lx), y + (i * 7) % Math.max(1, h), 24 + (i % 3) * 10, 1); }
   c.fillStyle = RAMPS[e.ramp][2]; c.fillRect(0, y, LW, 1); c.fillRect(0, y + h - 1, LW, 1);
   if (e.spr && SPR.heroAw[e.spr]) { const s = SPR.heroAw[e.spr]; const k = 3; const sx = -60 + 100 * ease.out(Math.min(1, t * 5)) + t * 10; c.save(); c.beginPath(); c.rect(0, y, LW, h); c.clip(); c.drawImage(s, Math.round(sx), y + h / 2 - s.height * k * 0.42, s.width * k, s.height * k); c.restore(); } } }
-function drawNums(c) { for (const e of FX.S.list) { if (e.t !== 'num') continue; const t = Math.min(1, e.age / e.life); const k = t < 0.12 ? 1 + (1 - t / 0.12) * 0.8 : 1; const y = e.y - ease.out(t) * 12; if (t > 0.75 && Math.random() < 0.3) continue; drawNum(c, e.v, e.x, y, e.col, Math.round((e.big ? 2 : 1) * k)); } }
+function drawNums(c) { for (const e of FX.S.list) { if (e.t !== 'num') continue; const t = Math.min(1, e.age / e.life); const k = t < 0.12 ? 1 + (1 - t / 0.12) * 0.8 : 1; const y = e.y - ease.out(t) * 12; if (t > 0.75 && Math.random() < 0.3) continue; drawNum(c, e.v, e.x, y, e.col, Math.round((e.big ? 3 : 2) * k)); } }
 
 // ---------- 화면 맞추기 / 반복 ----------
 function fit() { const vw = window.innerWidth, vh = window.innerHeight; let s = Math.min(vw / LW, vh / LH); if (s >= 2) s = Math.floor(s * 2) / 2; const cw = Math.floor(LW * s), ch = Math.floor(LH * s); scr.style.width = cw + 'px'; scr.style.height = ch + 'px'; const dpr = Math.min(3, window.devicePixelRatio || 1); scr.width = Math.round(cw * dpr); scr.height = Math.round(ch * dpr); K = scr.width / LW; }
@@ -1695,7 +1697,8 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 function drawFxTop(c) { // 어두워진 뒤에도 기술 주인공·이펙트는 밝게
-  for (const h of D.heroes) { if (h.cast || h.lunge > 0 || h.aw) { const spr = h.aw ? SPR.heroAw[h.id] : SPR.hero[h.id]; const x = h.x + h.lx, y = h.y + h.ly; if (!h.hidden) c.drawImage(spr, Math.round(x - SPR.hero[h.id].width / 2) - (h.aw ? 2 : 0), Math.round(y - SPR.hero[h.id].height) - (h.aw ? 2 : 0)); } }
+  for (const h of D.heroes) { if (h.cast || h.lunge > 0 || h.aw || h.focus) { const spr = h.aw ? SPR.heroAw[h.id] : SPR.hero[h.id]; if (!h.hidden) drawHeroAt(c, h, spr, SPR.weap[h.id], h.x + h.lx, h.y + h.ly, 0); } }
+  for (const f of D.foes) { if (f.dead) continue; c.globalAlpha = 0.55; drawSprite(c, SPR.foe[f.key], f.x + f.kx + (f.lunge || 0), f.y, { sx: SS, sy: SS }); c.globalAlpha = 1; }
   FX.drawUnder(c); FX.drawOver(c);
 }
 // 시작
