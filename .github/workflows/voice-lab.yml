@@ -18,7 +18,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
-        run: BUDGET=1300 python voice-lab/run.py
+        run: BUDGET=1300 FORCE=n8 python voice-lab/run.py
       - name: save results to voice-lab-out branch
         if: always()
         run: |

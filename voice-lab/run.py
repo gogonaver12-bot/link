@@ -100,9 +100,11 @@ def concat(files, dst):
 def main():
     # 대사가 바뀐 줄은 예전 목소리 파일을 지워 새로 만들게 함
     tf = OUT / "texts.json"; old = json.loads(tf.read_text(encoding="utf-8")) if tf.exists() else {}
+    first = not tf.exists()
     cur = {l["id"]: l["text"] for l in CFG["lines"]}
+    force = set(filter(None, os.getenv("FORCE", "").split(",")))
     for i, t in cur.items():
-        if old.get(i) != t:
+        if (tf.exists() and old.get(i) != t) or i in force:
             for f in OUT.glob(f"*__{i}.wav"): f.unlink()
     tf.write_text(json.dumps(cur, ensure_ascii=False, indent=1), encoding="utf-8")
     key, tts_models, jm = pick_models()
