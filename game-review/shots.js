@@ -26,6 +26,7 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
     await p.screenshot({ path: path.join(out, g + '-2.png') });
     await p.waitForTimeout(1200);
     await p.screenshot({ path: path.join(out, g + '-3.png') });
+    for (const n of [1, 2, 3]) { const j = await p.screenshot({ type: 'jpeg', quality: 55, scale: 'css', path: n === 3 ? undefined : undefined }).catch(() => null); if (n === 2 && j) console.log('SHOT ' + g + ' ' + j.toString('base64')); }
     await p.close();
   }
   fs.writeFileSync(path.join(out, 'page-errors.txt'), errs.join('\n') || '오류 없음');
