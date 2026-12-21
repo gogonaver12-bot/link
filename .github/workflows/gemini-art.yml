@@ -3,7 +3,7 @@ on:
   push:
     branches: [gemini-art]
     paths: ["gemini-art/**", ".github/workflows/gemini-art.yml"]
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   draw:
     if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
@@ -21,7 +21,7 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-        run: python gemini-art/gen.py
+        run: python gemini-art/gen.py || true
       - name: other image AIs (Gemini key has no image quota)
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
@@ -30,7 +30,15 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          ONLY: pollinations
         run: python gemini-art/alt.py
+      - name: keep the pictures on this branch (not main)
+        run: |
+          git config user.name "gemini-art-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f gemini-art/out
+          git commit -m "gemini-art: 받은 그림" || exit 0
+          git push -q origin HEAD:gemini-art
       - uses: actions/upload-artifact@v4
         with:
           name: gemini-art

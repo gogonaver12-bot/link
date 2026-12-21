@@ -89,13 +89,15 @@ def pollinations(p):
     for k in range(3):
         st, b = req(url, headers={"Authorization": f"Bearer {tok}"} if tok else {}, raw=True, timeout=200)
         if st == 200 and isimg(b): return b, "pollinations flux"
-        print("  pollinations", st); time.sleep(15)
+        print("  pollinations", st); time.sleep(40)
     return None, "fail"
 
 log = {}
-for tag in ("ink", "storm"):
+ONLY = os.environ.get("ONLY", "")
+for tag in ("ink", "storm", "dawn"):
     p = g.PROMPTS[tag]
     for name, fn in (("dashscope", dashscope), ("xai", xai), ("together", together), ("hf", hf), ("pollinations", pollinations)):
+        if ONLY and name != ONLY: continue
         b, m = fn(p)
         print(tag, name, "->", "ok " + m if b else m)
         if b:
