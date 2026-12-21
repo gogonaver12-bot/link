@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: get earlier art
-        run: git fetch -q --depth 1 origin bb-art-out && git --work-tree=game-review/out-art checkout FETCH_HEAD -- . 2>/dev/null || mkdir -p game-review/out-art; ls game-review/out-art | head -50; true
+        run: mkdir -p game-review/out-art && git fetch -q --depth 1 origin bb-art-out && git --work-tree=game-review/out-art checkout FETCH_HEAD -- . 2>/dev/null || mkdir -p game-review/out-art; ls game-review/out-art | head -50; true
       - name: make art (gemini first)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -28,8 +28,8 @@ jobs:
           JOBS: ${{ github.event.inputs.prompt }}
           ONLY: ${{ github.event.inputs.ai }}
         working-directory: game-review
-        run: node bb-art.js "$JOBS" "$ONLY"
+        run: if echo "$JOBS" | grep -q pix; then node bb-pix.js "$JOBS" "$ONLY"; else node bb-art.js "$JOBS" "$ONLY"; fi
       - name: keep art on a side branch
         if: always()
         run: |
-          cd game-review/out-art && rm -rf .git && git init -q && git checkout -q -b bb-art-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "art $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bb-art-out
+          mkdir -p game-review/out-art && cp -r game-review/out-pix game-review/out-art/ 2>/dev/null; cd game-review/out-art && rm -rf .git && git init -q && git checkout -q -b bb-art-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "art $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bb-art-out

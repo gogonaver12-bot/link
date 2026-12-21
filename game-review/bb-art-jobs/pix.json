@@ -1,0 +1,17 @@
+{
+ "base": "You are a senior pixel artist for a commercial 16-bit style fantasy RPG sold on Steam. Draw ONE sprite as a pixel map.\nCanvas: exactly {W} columns wide and {H} rows tall. Output JSON only: {\"palette\": {\"<char>\": \"#rrggbb\", ...}, \"frames\": {\"idle\": [rows], \"attack\": [rows]}}.\nRules:\n- Each row is a string of exactly {W} characters. '.' = transparent. Every other character must be a key in palette (single ASCII letters or digits, up to 30 colors).\n- Use a 1-pixel very dark outline (#1a1024 or a dark hue of the neighbor) around the whole silhouette, and selective darker inner lines.\n- Light comes from the top-left: every material gets 3 tones (highlight, base, shadow) plus a few bright specular pixels on metal and eyes.\n- Character fills the canvas height (feet on the last 2 rows), centered, readable silhouette, heroic slightly chibi proportions (head about 1/3 of height), clear face with eyes.\n- No noise, no random single pixels, clean clusters like hand-placed pixel art. Hero sprites face RIGHT; monsters face LEFT.\n- 'attack' frame: same character, same palette, mid-swing or casting pose leaning forward with weapon extended. Keep the same canvas size.\nThink carefully about anatomy and shapes before writing rows. Double-check every row length is exactly {W}.",
+ "jobs": [
+  {
+   "id": "adel",
+   "w": 40,
+   "h": 48,
+   "prompt": "Adel, young holy paladin. Golden-blond short hair, silver plate armor with gold trim, white tabard with gold sun emblem, short blue cape, longsword in right hand, round silver shield with gold sun in left."
+  },
+  {
+   "id": "foe_goblin",
+   "w": 36,
+   "h": 36,
+   "prompt": "A sneaky green goblin with big pointed ears, yellow eyes, ragged brown loincloth, rusty dagger."
+  }
+ ]
+}
