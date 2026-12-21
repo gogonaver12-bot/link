@@ -12,7 +12,7 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
     await p.goto('file://' + path.join(__dirname, 'games', g, 'index.html'));
     await p.waitForTimeout(1500);
     await p.screenshot({ path: path.join(out, g + '-1.png') });
-    const box = await p.locator('canvas').boundingBox();
+    const box = await p.locator('#cv').boundingBox();
     if (g === 'macaron-sort') {
       for (let i = 0; i < 12; i++) { await p.mouse.click(box.x + 40 + (i * 71) % (box.width - 60), box.y + box.height * (i % 2 ? 0.35 : 0.7)); await p.waitForTimeout(350); }
     }
