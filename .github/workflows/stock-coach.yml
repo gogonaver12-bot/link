@@ -19,7 +19,7 @@ jobs:
       - name: run
         working-directory: stock-coach
         run: |
-          if [ "${{ github.event.inputs.job }}" = "backtest" ]; then node backtest2y.js; else node daily.js; fi
+          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js;; probe) node probe.js;; *) node daily.js;; esac
       - name: save results
         run: |
           git config user.name "stock-coach-bot"
