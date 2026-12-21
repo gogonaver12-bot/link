@@ -1,0 +1,24 @@
+name: gemini-art
+on:
+  push:
+    branches: [gemini-art]
+    paths: ["gemini-art/**", ".github/workflows/gemini-art.yml"]
+permissions: { contents: read }
+jobs:
+  draw:
+    if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: ask Gemini for the dragon artwork
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API || secrets.GOOGLE_AI_API_KEY }}
+        run: python gemini-art/gen.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gemini-art
+          path: gemini-art/out/
+          retention-days: 3
