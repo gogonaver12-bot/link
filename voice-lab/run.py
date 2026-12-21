@@ -77,12 +77,16 @@ def judge(key, model, role, files, texts):
     for i, f in enumerate(files, 1):
         parts.append({"text": f"Take {i}:"})
         parts.append({"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(f.read_bytes()).decode()}})
-    try:
-        r = post(f"models/{model}:generateContent", {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}, key, timeout=300)
-        return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
-    except Exception as e:
-        say("judge failed", type(e).__name__, getattr(e, "code", ""))
-        return None
+    for attempt in range(4):
+        for m in (model, "gemini-2.5-flash", "gemini-pro-latest"):
+            try:
+                r = post(f"models/{m}:generateContent", {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}, key, timeout=300)
+                say("judge by", m)
+                return json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+            except Exception as e:
+                say("judge failed", m, type(e).__name__, getattr(e, "code", ""))
+        time.sleep(30)
+    return None
 
 def concat(files, dst):
     lst = dst.with_suffix(".txt")
@@ -103,11 +107,13 @@ def main():
             files, ok, used = [], True, None
             for l in lines:
                 dst = OUT / f"{name}__{l['id']}.wav"
+                if dst.exists() and dst.stat().st_size > 1000:  # 이전 실행에서 만든 건 그대로 씀
+                    files.append(dst); used = used or "cached"; continue
                 if eng == "gemini":
                     if not key or not tts_models: ok = False; break
                     used = gemini_tts(key, tts_models, spec, styles[role], l["text"], dst)
                     if not used: ok = False; break
-                    time.sleep(4)
+                    time.sleep(int(os.getenv("GAP", "20")))
                 else:
                     try: asyncio.run(edge(spec, l["text"], dst)); used = "edge"
                     except Exception as e: say("edge fail", name, type(e).__name__); ok = False; break
