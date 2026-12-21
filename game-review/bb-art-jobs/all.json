@@ -1,0 +1,263 @@
+{
+ "gap": 5000,
+ "jobs": [
+  {
+   "id": "adel",
+   "style": "hero",
+   "prompt": "Adel, a young holy paladin (light element). Short golden-blond hair, kind brave eyes, polished silver plate armor with gold trim, a white tabard with a small golden sun emblem, a short blue cape. Holds a longsword raised in the right hand and a round silver shield with a gold sun in the left."
+  },
+  {
+   "id": "elis",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Elis, a gentle young priestess (light element). Long silver-white hair, a golden circlet with a small halo glow, flowing white and pale-gold robes with blue trim, holding a tall golden staff topped with a glowing sun orb. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "luka",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Luka, a cocky teenage fire mage (fire element). Spiky ember-orange hair, a crimson hooded coat with golden buttons and a dark brown belt with potion vials, a small flame floating above his open left palm, a dark wooden staff with a burning red crystal in the right hand. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "bron",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Bron, a huge muscular berserker (fire element). Bald head with a braided red beard, red war paint over the eyes, a grey wolf-fur mantle over bare scarred shoulders, leather kilt and iron bracers, gripping a massive double-bladed battle axe with both hands. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "seryl",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Seryl, a cool elegant ice witch (water element). Long icy-blue hair, a wide-brimmed pointed navy witch hat with a frost crystal pin, a navy and pale-cyan layered robe with snowflake patterns, holding a slender silver staff topped with a jagged ice crystal, small ice shards floating around her. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "zero",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Zero, a mysterious storm sorcerer (water/lightning element). White messy hair, glowing cyan rune tattoos on his cheeks, a long dark-teal cloak with a high collar and silver clasps, crackling lightning around a twisted dark iron staff with a yellow lightning gem. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "fin",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Fin, a nimble elf ranger (wind element). Pointed elf ears, short chestnut hair, a forest-green hood and short cape, brown leather armor and bracers, a quiver of arrows on the back, holding a tall longbow with an arrow nocked. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "mora",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Mora, a calm forest druid woman (wind/nature element). Long moss-green braided hair, a crown of small antlers and leaves, an earthy brown and leaf-green robe with vines, holding a gnarled wooden staff sprouting green leaves, a few glowing green leaves floating around her. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "kai",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Kai, a silent assassin (shadow element). Dark purple-black hooded outfit, a long violet scarf covering the lower face, sharp glowing violet eyes, light leather straps and belts, holding two curved daggers in reverse grip, crouched low and ready to strike. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "morgan",
+   "style": "hero",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Morgan, a fearsome black knight (shadow element). Full dark gunmetal plate armor with sharp spikes, a closed horned helmet with a glowing red visor slit, a tattered dark crimson cape, holding a huge black greatsword with a red glowing edge. Match the reference image exactly in pixel size, grid, outline thickness, shading style and proportions, but draw this different character."
+  },
+  {
+   "id": "foe_goblin",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A sneaky green goblin with big pointed ears, yellow eyes, ragged brown loincloth and a rusty dagger. Small creature. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_wolf",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A snarling dark grey dire wolf with glowing amber eyes, bristling fur and bared fangs, on all fours, lunging forward. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_orc",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A huge orc warlord boss with green skin, tusks, a spiked iron helmet, crude iron and fur armor, holding a giant cleaver. Very big imposing boss monster. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_skeleton",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "An undead skeleton warrior with yellowed bones, glowing cyan eye sockets, a dented round shield and a notched sword, scraps of rusty chainmail. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_gargoyle",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A stone gargoyle with grey cracked stone skin, bat wings spread, horns and glowing red eyes, crouching in mid-air. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_lich",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A lich sorcerer king boss: a skeletal undead mage in tattered royal purple robes, a golden crown, green soul fire in the eye sockets, a staff with a skull and floating green flames. Very big imposing boss monster. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_imp",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A small mischievous fire imp with red skin, tiny bat wings, horns, a long tail and a fireball in its hand, grinning. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_wyvern",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A crimson wyvern with leathery wings spread wide, a long neck, sharp jaws with embers, a barbed tail, flying. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "foe_dragon",
+   "style": "foe",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "A colossal black dragon final boss with obsidian scales, glowing molten-orange cracks between scales, huge spread wings, curved horns and a fiery maw. Extremely big imposing final boss. Use the same pixel grid size, outline and shading style as the reference hero sprite, but draw this monster instead (not the hero)."
+  },
+  {
+   "id": "por_adel",
+   "style": "portrait",
+   "refs": [
+    "adel"
+   ],
+   "prompt": "Character: Adel, a young holy paladin (light element). Short golden-blond hair, kind brave eyes, polished silver plate armor with gold trim, a white tabard with a small golden sun emblem, a short blue cape. Holds a longsword raised in the right hand and a round silver shield with a gold sun in the left."
+  },
+  {
+   "id": "por_elis",
+   "style": "portrait",
+   "refs": [
+    "elis"
+   ],
+   "prompt": "Character: Elis, a gentle young priestess (light element). Long silver-white hair, a golden circlet with a small halo glow, flowing white and pale-gold robes with blue trim, holding a tall golden staff topped with a glowing sun orb."
+  },
+  {
+   "id": "por_luka",
+   "style": "portrait",
+   "refs": [
+    "luka"
+   ],
+   "prompt": "Character: Luka, a cocky teenage fire mage (fire element). Spiky ember-orange hair, a crimson hooded coat with golden buttons and a dark brown belt with potion vials, a small flame floating above his open left palm, a dark wooden staff with a burning red crystal in the right hand."
+  },
+  {
+   "id": "por_bron",
+   "style": "portrait",
+   "refs": [
+    "bron"
+   ],
+   "prompt": "Character: Bron, a huge muscular berserker (fire element). Bald head with a braided red beard, red war paint over the eyes, a grey wolf-fur mantle over bare scarred shoulders, leather kilt and iron bracers, gripping a massive double-bladed battle axe with both hands."
+  },
+  {
+   "id": "por_seryl",
+   "style": "portrait",
+   "refs": [
+    "seryl"
+   ],
+   "prompt": "Character: Seryl, a cool elegant ice witch (water element). Long icy-blue hair, a wide-brimmed pointed navy witch hat with a frost crystal pin, a navy and pale-cyan layered robe with snowflake patterns, holding a slender silver staff topped with a jagged ice crystal, small ice shards floating around her."
+  },
+  {
+   "id": "por_zero",
+   "style": "portrait",
+   "refs": [
+    "zero"
+   ],
+   "prompt": "Character: Zero, a mysterious storm sorcerer (water/lightning element). White messy hair, glowing cyan rune tattoos on his cheeks, a long dark-teal cloak with a high collar and silver clasps, crackling lightning around a twisted dark iron staff with a yellow lightning gem."
+  },
+  {
+   "id": "por_fin",
+   "style": "portrait",
+   "refs": [
+    "fin"
+   ],
+   "prompt": "Character: Fin, a nimble elf ranger (wind element). Pointed elf ears, short chestnut hair, a forest-green hood and short cape, brown leather armor and bracers, a quiver of arrows on the back, holding a tall longbow with an arrow nocked."
+  },
+  {
+   "id": "por_mora",
+   "style": "portrait",
+   "refs": [
+    "mora"
+   ],
+   "prompt": "Character: Mora, a calm forest druid woman (wind/nature element). Long moss-green braided hair, a crown of small antlers and leaves, an earthy brown and leaf-green robe with vines, holding a gnarled wooden staff sprouting green leaves, a few glowing green leaves floating around her."
+  },
+  {
+   "id": "por_kai",
+   "style": "portrait",
+   "refs": [
+    "kai"
+   ],
+   "prompt": "Character: Kai, a silent assassin (shadow element). Dark purple-black hooded outfit, a long violet scarf covering the lower face, sharp glowing violet eyes, light leather straps and belts, holding two curved daggers in reverse grip, crouched low and ready to strike."
+  },
+  {
+   "id": "por_morgan",
+   "style": "portrait",
+   "refs": [
+    "morgan"
+   ],
+   "prompt": "Character: Morgan, a fearsome black knight (shadow element). Full dark gunmetal plate armor with sharp spikes, a closed horned helmet with a glowing red visor slit, a tattered dark crimson cape, holding a huge black greatsword with a red glowing edge."
+  },
+  {
+   "id": "bg_forest",
+   "style": "bg",
+   "aspect": "1:1",
+   "prompt": "A dark enchanted forest at dusk: giant twisted ancient trees, glowing blue mushrooms, hanging moss, misty light rays through the canopy, a mossy dirt clearing as the ground."
+  },
+  {
+   "id": "bg_castle",
+   "style": "bg",
+   "aspect": "1:1",
+   "prompt": "The throne hall of a ruined haunted castle at night: broken stone pillars, torn royal banners, cold blue moonlight through tall gothic windows, cracked stone floor tiles, green ghost candles."
+  },
+  {
+   "id": "bg_volcano",
+   "style": "bg",
+   "aspect": "1:1",
+   "prompt": "A black dragon fortress inside a volcano: rivers of glowing lava, jagged obsidian rocks, dark iron chains and ruined towers, red sky full of ash and embers, a scorched rock plateau as the ground."
+  },
+  {
+   "id": "title",
+   "style": "bg",
+   "aspect": "9:16",
+   "refs": [
+    "adel",
+    "morgan",
+    "seryl"
+   ],
+   "prompt": "Title screen key art: the three heroes from the reference images (same designs) standing heroically on a cliff, seen from behind slightly, facing a distant black dragon circling a burning castle under a huge moon. Leave the top 30 percent as sky for a logo. Ignore the instruction about the lower third ground area."
+  }
+ ]
+}

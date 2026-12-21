@@ -2,35 +2,34 @@ name: ai-relay
 on:
   workflow_dispatch:
     inputs:
-      prompt: { description: "ai-relay/prompts 안의 지시문 이름", default: "roblox-story-shorts" }
-      ai: { description: "all, gemini, chatgpt 중 하나", default: "all" }
-permissions: { contents: read }
+      prompt: { description: "bb-art: game-review/ 안의 작업 목록 파일", default: "bb-art-jobs/all.json" }
+      ai: { description: "만들 작업 id (쉼표, 비우면 안 만든 것 전부)", default: "" }
+permissions: { contents: write }
 jobs:
   run:
     if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: run
+      - name: get earlier art
+        run: git fetch -q --depth 1 origin bb-art-out && git --work-tree=game-review/out-art checkout FETCH_HEAD -- . 2>/dev/null || mkdir -p game-review/out-art; ls game-review/out-art | head -50; true
+      - name: make art (gemini first)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
-          GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          PROMPT: ${{ github.event.inputs.prompt }}
-          AI: ${{ github.event.inputs.ai }}
-        run: node ai-relay/run.js "$PROMPT" "$AI"
-      - name: show results
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
+          HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
+          HF_API_KEY: ${{ secrets.HF_API_KEY }}
+          JOBS: ${{ github.event.inputs.prompt }}
+          ONLY: ${{ github.event.inputs.ai }}
+        working-directory: game-review
+        run: node bb-art.js "$JOBS" "$ONLY"
+      - name: keep art on a side branch
         if: always()
-        run: for f in ai-relay/out/*.md; do [ -f "$f" ] && { echo "===== $f ====="; cat "$f"; echo; echo "===== end ====="; }; done; true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ai-relay-out
-          path: ai-relay/out/
-          retention-days: 3
+        run: |
+          cd game-review/out-art && rm -rf .git && git init -q && git checkout -q -b bb-art-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "art $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bb-art-out
