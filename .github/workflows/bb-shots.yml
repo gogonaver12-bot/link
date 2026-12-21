@@ -1,7 +1,7 @@
 name: bb-shots
 on:
   workflow_dispatch:
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   run:
     if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
@@ -24,6 +24,10 @@ jobs:
       - name: show review
         if: always()
         run: cat game-review/out-bb/page-errors.txt game-review/out-bb/gemini-art-review.md 2>/dev/null; true
+      - name: keep shots on a side branch
+        if: always()
+        run: |
+          cd game-review/out-bb && git init -q && git checkout -q -b bb-shots-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "shots $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bb-shots-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
