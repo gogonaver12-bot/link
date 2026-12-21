@@ -48,6 +48,9 @@ def gemini_tts(key, models, voice, style, text, dst):
         try:
             r = post(f"models/{m}:generateContent", body, key, timeout=60)
             pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            secs = len(pcm) / 48000
+            if secs > len(text) * 0.22 + 2.5:  # 지시문까지 읽어 버린 경우 버림
+                say(f"  tts {m} {voice} too long {secs:.1f}s -> reject"); DEAD.add(m); continue
             with wave.open(str(dst), "wb") as w:
                 w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
             return m
@@ -107,7 +110,7 @@ def main():
             files, ok, used = [], True, None
             for l in lines:
                 dst = OUT / f"{name}__{l['id']}.wav"
-                if dst.exists() and dst.stat().st_size > 1000:  # 이전 실행에서 만든 건 그대로 씀
+                if dst.exists() and 1000 < dst.stat().st_size < (len(l["text"]) * 0.22 + 2.5) * 48000:  # 이전 실행에서 만든 건 그대로 씀
                     files.append(dst); used = used or "cached"; continue
                 if eng == "gemini":
                     if not key or not tts_models: ok = False; break

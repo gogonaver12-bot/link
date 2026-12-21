@@ -1,7 +1,7 @@
 {
- "narr_style": "Read this Korean line as the narrator of a tense, cinematic Korean YouTube Shorts story. Young Korean man telling his own revenge story, natural and human, low warm voice, slight smirk, clear diction, short dramatic pauses at commas, not robotic, not over-acted. Speak only the Korean text:",
- "rank_style": "Read this Korean line as an arrogant teenage game player mocking a newbie, snickering, playful and rude, natural and human. Speak only the Korean text:",
- "sys_style": "Read this Korean line as a cold, calm, authoritative game system announcer. Even, precise, slightly slow. Speak only the Korean text:",
+ "narr_style": "Say in a natural young Korean man's voice, like a tense cinematic storyteller, calm and low with a slight smirk:",
+ "rank_style": "Say mockingly, like a rude snickering teenage gamer:",
+ "sys_style": "Say coldly and evenly, like a game system announcer:",
  "lines": [
   {
    "id": "n1",
