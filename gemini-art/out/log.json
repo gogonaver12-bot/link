@@ -1,0 +1,11 @@
+{
+ "ink": {
+  "error": "every provider failed"
+ },
+ "storm": {
+  "error": "every provider failed"
+ },
+ "dawn": {
+  "error": "every provider failed"
+ }
+}

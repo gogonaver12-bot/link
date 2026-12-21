@@ -1,0 +1,10 @@
+{
+ "ink_pollinations": {
+  "model": "pollinations flux",
+  "bytes": 64530
+ },
+ "storm_pollinations": {
+  "model": "pollinations flux",
+  "bytes": 51707
+ }
+}
