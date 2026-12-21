@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>색깔 기차</title>
+<meta name="claude:search" content="도트 그림 둘레의 선로로 색깔 기차를 보내, 같은 색 칸을 하나씩 실어 가며 그림을 비우는 컨베이어 퍼즐 미니게임. 기차마다 실을 수 있는 칸 수가 정해져 있고, 다 못 실으면 대기칸으로 돌아와요. 폰 세로 화면용 토스 미니앱 시제품이고 보상형 광고 자리가 표시돼 있어요. 픽셀 플로우 같은 컨베이어·정렬 장르예요.">
+<script id="core">
+// ── 게임 규칙만 (화면 없음). 테스트 봇도 이 부분만 읽어요 ──
+const Core = (() => {
+  const PAL = { r: '#e8483f', g: '#45a852', y: '#f6c945', b: '#3f8fe0', p: '#f27fb2', w: '#fbf3e4', k: '#6b4330', o: '#f28c38', s: '#a8d8f0', v: '#8e6bd1' };
+  const PICS = [
+    ['딸기', ['.....gg.....', '...gggggg...', '....rggr....', '..rrrrrrrr..', '.rrwrrrrwrr.', '.rrrrrwrrrr.', '.rwrrrrrrwr.', '.rrrrwrrrrr.', '..rrrrrrwr..', '...rwrrrr...', '....rrrr....', '.....rr.....']],
+    ['하트', ['............', '..pp....pp..', '.pppp..pppp.', 'pppppppppppp', 'ppwwpppppppp', 'ppwppppppppp', 'pppppppppppp', '.pppppppppp.', '..pppppppp..', '...pppppp...', '....pppp....', '.....pp.....']],
+    ['고양이', ['.o........o.', '.oo......oo.', '.ooo....ooo.', '.oooooooooo.', 'oooooooooooo', 'oookoooookoo', 'oooooooooooo', 'ooooowwooooo', 'oooowkkwoooo', '.oooowwoooo.', '..oooooooo..', '....oooo....']],
+    ['집', ['.....rr.....', '....rrrr....', '...rrrrrr...', '..rrrrrrrr..', '.rrrrrrrrrr.', '..yyyyyyyy..', '..ybbyybby..', '..ybbyybby..', '..yyyykkyy..', '..yyyykkyy..', '..yyyykkyy..', 'gggggggggggg']],
+    ['수박', ['............', 'gggggggggggg', 'gwwwwwwwwwwg', '.wrrrrrrrrw.', '.wrrkrrkrrw.', '..wrrrrrrw..', '..wrkrrkrw..', '...wrrrrw...', '....wrrw....', '.....ww.....', '............', '............']],
+    ['아이스크림', ['....pppp....', '...pppppp...', '..ppwppppp..', '..pppppwpp..', '...pppppp...', '..wwwwwwww..', '...oooooo...', '...okooko...', '....oooo....', '....okoo....', '.....oo.....', '.....oo.....']],
+    ['꽃', ['....pppp....', '...pyyyyp...', '..ppyyyypp..', '..ppyyyypp..', '...pyyyyp...', '....pppp....', '.....gg.....', '..gg.gg.....', '...gggg.....', '.....gg.gg..', '.....gggg...', '.....gg.....']],
+    ['물고기', ['............', '.....bbbb...', '...bbbbbbb..', 'o.bbwbbbbbb.', 'oobbkbbbbbbb', 'ooobbbbbbbbb', 'oobbbbbbbbbb', 'o.bbbbbbbbb.', '...bbbbbbb..', '.....bbbb...', '............', '............']]
+  ];
+  const MAXT = 5;
+  function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+  function build(n, seed) {
+    const [name, rows0] = PICS[(n - 1) % PICS.length];
+    const flip = Math.floor((n - 1) / PICS.length) % 2 === 1;
+    let rows = flip ? rows0.map(r => r.split('').reverse().join('')) : rows0;
+    // 레벨이 오르면 배경을 채우고 테두리를 둘러서 안쪽 색이 가려지게
+    if (n >= 6) rows = rows.map(r => r.replace(/\./g, 's'));
+    const ring = (rs, ch) => { const w = rs[0].length + 2; return [ch.repeat(w), ...rs.map(r => ch + r + ch), ch.repeat(w)]; };
+    if (n >= 4) rows = ring(rows, 'k');
+    if (n >= 12) rows = ring(rows, 'v');
+    const H = rows.length, W = rows[0].length, keys = [];
+    const grid = rows.map(r => r.split('').map(ch => { if (ch === '.') return -1; let i = keys.indexOf(ch); if (i < 0) { keys.push(ch); i = keys.length - 1; } return i; }));
+    const colors = keys.map(k => PAL[k]), counts = keys.map(() => 0); let left = 0;
+    grid.forEach(r => r.forEach(c => { if (c >= 0) { counts[c]++; left++; } }));
+    const r = rng(seed), cars = [];
+    const sizes = n <= 2 ? [10] : n <= 5 ? [6, 8] : n <= 11 ? [5, 6, 8] : [6, 8, 10];
+    counts.forEach((cnt, c) => { while (cnt > 0) { const sz = Math.min(cnt, sizes[Math.floor(r() * sizes.length)]); cars.push({ c, ammo: sz }); cnt -= sz; } });
+    for (let i = cars.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cars[i], cars[j]] = [cars[j], cars[i]]; }
+    const ncol = n <= 8 ? 3 : 4, cols = Array.from({ length: ncol }, () => []);
+    cars.forEach((car, i) => cols[i % ncol].push(car));
+    return { n, name, W, H, grid, colors, left, total: left, cols, track: [], dock: [], dockMax: n <= 3 ? 5 : 4, t: 0, id: 0, won: false, lost: false, L: 2 * W + 2 * H };
+  }
+  // 선로 위치 → 바라보는 줄 (바깥에서 안쪽 순서)
+  function line(s, pos) {
+    const { W, H } = s, out = [];
+    if (pos < W) { const x = pos; for (let y = H - 1; y >= 0; y--) out.push([x, y]); }
+    else if (pos < W + H) { const y = H - 1 - (pos - W); for (let x = W - 1; x >= 0; x--) out.push([x, y]); }
+    else if (pos < 2 * W + H) { const x = W - 1 - (pos - W - H); for (let y = 0; y < H; y++) out.push([x, y]); }
+    else { const y = pos - 2 * W - H; for (let x = 0; x < W; x++) out.push([x, y]); }
+    return out;
+  }
+  function first(s, pos) { for (const [x, y] of line(s, pos)) if (s.grid[y][x] >= 0) return [x, y]; return null; }
+  function exposed(s, c) {
+    const seen = new Set();
+    for (let p = 0; p < s.L; p++) { const f = first(s, p); if (f && s.grid[f[1]][f[0]] === c) seen.add(f[0] + ',' + f[1]); }
+    return seen.size;
+  }
+  function exposedAll(s) {
+    const seen = new Set(), cnt = {};
+    for (let p = 0; p < s.L; p++) { const f = first(s, p); if (!f) continue; const k = f[1] * 64 + f[0]; if (seen.has(k)) continue; seen.add(k); const c = s.grid[f[1]][f[0]]; cnt[c] = (cnt[c] || 0) + 1; }
+    return cnt;
+  }
+  const canEnter = s => !s.won && !s.lost && s.track.length < MAXT && !s.track.some(c => c.steps < 2);
+  function cands(s) {
+    const out = [];
+    s.cols.forEach((col, i) => { if (col.length) out.push({ src: 'col', i, car: col[0] }); });
+    s.dock.forEach((car, i) => out.push({ src: 'dock', i, car }));
+    return out;
+  }
+  function send(s, src, i) {
+    if (!canEnter(s)) return false;
+    let car; if (src === 'col') { if (!s.cols[i].length) return false; car = s.cols[i].shift(); } else { if (!s.dock[i]) return false; car = s.dock.splice(i, 1)[0]; }
+    s.track.push({ c: car.c, ammo: car.ammo, pos: 0, steps: 0, id: ++s.id });
+    return true;
+  }
+  function tick(s) {
+    const ev = []; if (s.won || s.lost) return ev; s.t++;
+    s.track.sort((a, b) => b.steps - a.steps);
+    for (const car of s.track) {
+      const f = first(s, car.pos);
+      if (f && car.ammo > 0 && s.grid[f[1]][f[0]] === car.c) { s.grid[f[1]][f[0]] = -1; car.ammo--; s.left--; ev.push({ t: 'hit', x: f[0], y: f[1], c: car.c, car }); }
+    }
+    for (const car of s.track) if (car.ammo === 0) ev.push({ t: 'done', car });
+    s.track = s.track.filter(c => c.ammo > 0);
+    for (const car of s.track) {
+      car.pos = (car.pos + 1) % s.L; car.steps++;
+      if (car.steps >= s.L) { s.dock.push({ c: car.c, ammo: car.ammo }); if (s.dock.length <= s.dockMax) ev.push({ t: 'dock', car }); else { s.lost = true; ev.push({ t: 'lost', car }); } }
+    }
+    s.track = s.track.filter(c => c.steps < s.L);
+    if (s.left === 0) { s.won = true; ev.push({ t: 'won' }); }
+    return ev;
+  }
+  // 힌트·검사용 봇: 지금 보이는 칸이 가장 많은 색을 보냄
+  function pick(s) {
+    if (!canEnter(s)) return null;
+    let best = null, bs = 0; const ex = exposedAll(s);
+    for (const c of cands(s)) {
+      const onTrack = s.track.filter(t => t.c === c.car.c).reduce((a, t) => a + t.ammo, 0);
+      const base = Math.min(c.car.ammo, (ex[c.car.c] || 0) - onTrack), sc = base > 0 ? base + (c.src === 'dock' ? 0.5 : 0) : 0;
+      if (sc > bs) { bs = sc; best = c; }
+    }
+    if (!best && !s.track.length) best = cands(s)[0] || null;
+    return best;
+  }
+  function clone(s) { return JSON.parse(JSON.stringify(s)); }
+  function simulate(s0, policy = pick, max = 8000) {
+    const s = clone(s0); let sends = 0;
+    for (let k = 0; k < max && !s.won && !s.lost; k++) { const p = policy(s); if (p && send(s, p.src, p.i)) sends++; tick(s); }
+    return { won: s.won, ticks: s.t, sends, left: s.left, dockPeak: 0 };
+  }
+  function makeLevel(n) {
+    for (let a = 0; a < 12; a++) { const s = build(n, n * 9973 + a * 31337); s.dockMax -= 1; const ok = simulate(s).won; s.dockMax += 1; if (ok) return s; }
+    const s = build(n, n * 9973); while (!simulate(s).won && s.dockMax < 8) s.dockMax++; return s;
+  }
+  return { PICS, MAXT, makeLevel, build, line, first, exposed, canEnter, cands, send, tick, pick, simulate, clone };
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2f7d6d,#123a33);--ink:#fff7e6;--board:light-dark(#fff7e6,#1d2b28);--rail:light-dark(#1d4f45,#0b201c);--acc:#f6c945;--dim:light-dark(#bfe3d6,#7fa79c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Do Hyeon","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 2px}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:400}
+#lv{font-size:18px;color:var(--dim)}
+#stage{flex:1;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+nav{display:flex;gap:8px;padding:6px 12px 14px;justify-content:center}
+button{font:inherit;font-size:17px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:8px 16px;min-height:46px;cursor:pointer;position:relative}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.ad{border-style:dashed}
+button.ad::after{content:"광고";position:absolute;top:-9px;right:-6px;font-size:12px;background:var(--acc);color:#2b2520;border-radius:6px;padding:0 5px;line-height:17px}
+button:disabled{opacity:.4}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,25,20,.6);z-index:5;padding:20px}
+.ov.on{display:flex}
+.card{background:var(--board);color:light-dark(#1d4f45,#fff7e6);border:3px solid var(--rail);border-radius:20px;padding:22px;max-width:320px;width:100%;text-align:center}
+.card h2{font-size:32px;margin:0 0 6px;font-weight:400}
+.card p{margin:0 0 14px}
+.card button{color:inherit;border-color:currentColor;width:100%;margin-top:8px}
+#ad .card{border-style:dashed}
+#adn{font-size:44px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+</head><body>
+<header><h1>색깔 기차</h1><span id="lv">레벨 1</span></header>
+<div id="stage"><canvas id="cv"></canvas></div>
+<nav>
+  <button id="more" class="ad">대기칸 +1</button>
+  <button id="hint">힌트</button>
+  <button id="re">다시</button>
+</nav>
+<div class="ov" id="win"><div class="card"><h2 id="wh">다 실었어요</h2><p id="wt"></p><button id="next">다음 레벨</button></div></div>
+<div class="ov" id="lose"><div class="card"><h2>대기칸이 꽉 찼어요</h2><p>기차가 돌아올 자리가 없어요</p><button id="cont" class="ad">광고 보고 칸 2개 더</button><button id="retry">처음부터</button></div></div>
+<div class="ov" id="ad"><div class="card"><p>광고 자리 · 보상형</p><div id="adn">3</div><p>토스 앱에서는 진짜 광고가 나와요</p></div></div>
+<script>
+{
+const $ = i => document.getElementById(i);
+const Toss = window.Toss || {
+  load(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  submitScore(s) { /* TODO: 리더보드 */ },
+  haptic(t) { try { navigator.vibrate && navigator.vibrate(t === 'heavy' ? 30 : 8); } catch (e) {} },
+  showRewardAd() { return new Promise(res => { const ov = $('ad'); let n = 3; $('adn').textContent = n; ov.classList.add('on'); const iv = setInterval(() => { n--; $('adn').textContent = n; if (n <= 0) { clearInterval(iv); ov.classList.remove('on'); res(true); } }, 1000); }); }
+};
+let AC = null;
+function snd(f, d = 0.06, type = 'square', v = 0.04, slide = 1) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide !== 1) o.frequency.exponentialRampToValueAtTime(Math.max(40, f * slide), t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {}
+}
+const cv = $('cv'), cx = cv.getContext('2d'), TICK = 85;
+let W = 0, H = 0, S, level = Toss.load('train-level', 1), acc = 0, last = performance.now(), parts = [], shots = [], trauma = 0, extra = false, hintAt = 0, L = {};
+function start(n) { level = n; S = Core.makeLevel(n); extra = false; parts = []; shots = []; $('lv').textContent = '레벨 ' + n + ' · ' + S.name; $('more').disabled = false; Toss.save('train-level', n); layout(); }
+function layout() {
+  const r = cv.getBoundingClientRect(), D = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
+  cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0); if (!S) return;
+  const qH = Math.min(150, H * 0.26), dH = 54;
+  const cs = Math.floor(Math.min((W - 24) / (S.W + 2.4), (H - qH - dH - 20) / (S.H + 2.4)));
+  const bw = cs * S.W, bh = cs * S.H, bx = (W - bw) / 2, by = Math.max(cs * 1.3, (H - qH - dH - bh) / 2);
+  L = { cs, bx, by, bw, bh, dockY: by + bh + cs * 1.2 + 8, qY: by + bh + cs * 1.2 + dH + 10, qH };
+}
+function tpos(p) { // 선로 위치 → 화면 좌표
+  const { cs, bx, by, bw, bh } = L, o = cs * 0.75, w = S.W, h = S.H; p = ((p % S.L) + S.L) % S.L;
+  if (p < w) return [bx + (p + 0.5) * cs, by + bh + o];
+  if (p < w + h) return [bx + bw + o, by + bh - (p - w + 0.5) * cs];
+  if (p < 2 * w + h) return [bx + bw - (p - w - h + 0.5) * cs, by - o];
+  return [bx - o, by + (p - 2 * w - h + 0.5) * cs];
+}
+function car(x, y, c, ammo, sz, ghost) {
+  cx.globalAlpha = ghost ? 0.45 : 1;
+  cx.fillStyle = '#2b2520'; cx.beginPath(); cx.roundRect(x - sz / 2 - 2, y - sz / 2 - 2, sz + 4, sz + 4, sz * 0.28); cx.fill();
+  cx.fillStyle = S.colors[c]; cx.beginPath(); cx.roundRect(x - sz / 2, y - sz / 2, sz, sz, sz * 0.25); cx.fill();
+  cx.fillStyle = 'rgba(255,255,255,.35)'; cx.fillRect(x - sz * 0.32, y - sz * 0.38, sz * 0.64, sz * 0.12);
+  cx.fillStyle = '#2b2520'; cx.font = Math.round(sz * 0.5) + 'px "Do Hyeon", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.fillText(ammo, x, y + sz * 0.06); cx.globalAlpha = 1;
+}
+function slots() { // 대기칸·줄 위치 (누르기 판정 겸용)
+  const out = [], dw = Math.min(52, (W - 30) / S.dockMax), d0 = (W - dw * S.dockMax) / 2;
+  for (let i = 0; i < S.dockMax; i++) out.push({ src: 'dock', i, x: d0 + dw * (i + 0.5), y: L.dockY + 22, r: dw * 0.42 });
+  const nc = S.cols.length, cw = Math.min(90, (W - 20) / nc), c0 = (W - cw * nc) / 2;
+  for (let i = 0; i < nc; i++) out.push({ src: 'col', i, x: c0 + cw * (i + 0.5), y: L.qY + 26, r: cw * 0.38 });
+  return out;
+}
+function draw(now) {
+  let dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (S && !S.won && !S.lost) { acc += dt * 1000; while (acc >= TICK) { acc -= TICK; events(Core.tick(S)); } } else acc = 0;
+  cx.clearRect(0, 0, W, H); if (!S) return requestAnimationFrame(draw);
+  trauma = Math.max(0, trauma - dt * 1.8); const k = trauma * trauma * 6; cx.save(); cx.translate((Math.random() * 2 - 1) * k, (Math.random() * 2 - 1) * k);
+  const { cs, bx, by, bw, bh } = L, css = getComputedStyle(document.body);
+  // 선로
+  cx.strokeStyle = css.getPropertyValue('--rail'); cx.lineWidth = cs * 0.9; cx.lineJoin = 'round';
+  cx.strokeRect(bx - cs * 0.75, by - cs * 0.75, bw + cs * 1.5, bh + cs * 1.5);
+  cx.strokeStyle = 'rgba(255,247,230,.25)'; cx.lineWidth = 2; cx.setLineDash([4, 6]); cx.strokeRect(bx - cs * 0.75, by - cs * 0.75, bw + cs * 1.5, bh + cs * 1.5); cx.setLineDash([]);
+  // 출발 표시
+  const [sx, sy] = tpos(0); cx.fillStyle = Core.canEnter(S) ? css.getPropertyValue('--acc') : 'rgba(255,255,255,.3)'; cx.fillRect(sx - cs * 0.5, sy + cs * 0.5, cs, 4);
+  // 그림판
+  cx.fillStyle = css.getPropertyValue('--board'); cx.fillRect(bx - 4, by - 4, bw + 8, bh + 8);
+  for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) { const c = S.grid[y][x]; if (c < 0) continue;
+    cx.fillStyle = S.colors[c]; cx.fillRect(bx + x * cs + 1, by + y * cs + 1, cs - 2, cs - 2);
+    cx.fillStyle = 'rgba(255,255,255,.28)'; cx.fillRect(bx + x * cs + 1, by + y * cs + 1, cs - 2, Math.max(2, cs * 0.18)); }
+  // 레이저(싣기) 선
+  shots = shots.filter(s => now - s.t < 120);
+  shots.forEach(s => { cx.strokeStyle = S.colors[s.c]; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(s.x1, s.y1); cx.lineTo(s.x2, s.y2); cx.stroke(); });
+  // 선로 위 기차
+  const f = acc / TICK;
+  S.track.forEach(t => { const a = tpos(t.pos), b = tpos(t.pos + 1); car(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, t.c, t.ammo, cs * 1.05); });
+  // 대기칸과 줄
+  const sl = slots(), hint = now - hintAt < 1500 ? Core.pick(S) : null;
+  cx.font = '15px "Do Hyeon", sans-serif'; cx.textAlign = 'left'; cx.fillStyle = css.getPropertyValue('--dim'); cx.fillText('대기칸', 12, L.dockY - 2);
+  sl.forEach(p => {
+    if (p.src === 'dock') { cx.strokeStyle = 'rgba(255,247,230,.5)'; cx.setLineDash([4, 4]); cx.lineWidth = 2; cx.beginPath(); cx.roundRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2, 8); cx.stroke(); cx.setLineDash([]);
+      const d = S.dock[p.i]; if (d) car(p.x, p.y, d.c, d.ammo, p.r * 1.7); }
+    else { const col = S.cols[p.i];
+      for (let j = Math.min(3, col.length) - 1; j >= 0; j--) car(p.x, p.y + j * p.r * 1.25, col[j].c, col[j].ammo, j ? p.r * 1.3 : p.r * 1.75, j > 0); }
+    if (hint && hint.src === p.src && hint.i === p.i) { cx.strokeStyle = css.getPropertyValue('--acc'); cx.lineWidth = 4; cx.beginPath(); cx.arc(p.x, p.y, p.r * 1.25 + Math.sin(now / 90) * 3, 0, 7); cx.stroke(); }
+  });
+  parts = parts.filter(p => (p.a += dt) < p.l);
+  parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 700 * dt; cx.fillStyle = p.c; cx.fillRect(p.x, p.y, 4, 4); });
+  // 남은 칸
+  cx.fillStyle = css.getPropertyValue('--ink'); cx.textAlign = 'center'; cx.font = '17px "Do Hyeon", sans-serif';
+  cx.fillText('남은 칸 ' + S.left + ' / ' + S.total, W / 2, by - cs * 1.6 > 10 ? by - cs * 1.6 : 12);
+  cx.restore(); requestAnimationFrame(draw);
+}
+let combo = 0, lastHit = 0;
+function events(ev) {
+  for (const e of ev) {
+    if (e.t === 'hit') { const { cs, bx, by } = L, px = bx + (e.x + 0.5) * cs, py = by + (e.y + 0.5) * cs, [cxp, cyp] = tpos(e.car.pos);
+      shots.push({ x1: cxp, y1: cyp, x2: px, y2: py, c: e.c, t: performance.now() });
+      for (let i = 0; i < 5; i++) { const a = Math.random() * 6.28, sp = 60 + Math.random() * 160; parts.push({ x: px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 80, a: 0, l: 0.35, c: S.colors[e.c] }); }
+      const now = performance.now(); combo = now - lastHit < 200 ? combo + 1 : 0; lastHit = now; snd(500 + Math.min(combo, 12) * 40, 0.04); }
+    if (e.t === 'done') { snd(880, 0.08, 'triangle', 0.06); Toss.haptic(); trauma = Math.min(1, trauma + 0.25); }
+    if (e.t === 'dock') { snd(220, 0.12, 'triangle', 0.06, 0.7); }
+    if (e.t === 'won') { trauma = 0.8; snd(660, 0.12); setTimeout(() => snd(990, 0.2), 110); Toss.haptic('heavy'); Toss.submitScore(level);
+      setTimeout(() => { $('wt').textContent = S.name + ' 그림을 다 비웠어요'; $('win').classList.add('on'); }, 500); }
+    if (e.t === 'lost') { snd(140, 0.3, 'sawtooth', 0.05, 0.5); trauma = 0.6; Toss.haptic('heavy'); setTimeout(() => $('lose').classList.add('on'), 400); }
+  }
+}
+cv.addEventListener('pointerdown', e => {
+  if (!S || S.won || S.lost) return; const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  const p = slots().find(s => Math.hypot(s.x - x, s.y - y) < s.r * 1.3);
+  if (!p) return;
+  if (!Core.send(S, p.src, p.i)) { if ((p.src === 'col' ? S.cols[p.i].length : S.dock[p.i])) { snd(160, 0.08, 'square', 0.04); } return; }
+  snd(330, 0.06, 'triangle', 0.06, 1.5); Toss.haptic();
+});
+$('more').onclick = async () => { if (extra || !S) return; if (!await Toss.showRewardAd()) return; extra = true; S.dockMax++; $('more').disabled = true; };
+$('hint').onclick = () => { hintAt = performance.now(); };
+$('re').onclick = () => start(level);
+$('next').onclick = () => { $('win').classList.remove('on'); start(level + 1); };
+$('retry').onclick = () => { $('lose').classList.remove('on'); start(level); };
+$('cont').onclick = async () => { if (!await Toss.showRewardAd()) return; S.dockMax += 2; S.lost = false; $('lose').classList.remove('on'); };
+new ResizeObserver(layout).observe($('stage'));
+window.claude?.hot?.snapshot?.(() => ({ level }));
+const boot = d => { start(d && d.level || level); requestAnimationFrame(draw); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body></html>

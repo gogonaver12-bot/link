@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>마카롱 정리</title>
+<meta name="claude:search" content="병 속에 섞인 색깔 마카롱을 같은 색끼리 한 병에 모으는 정렬 퍼즐 미니게임. 병을 눌러 위쪽 마카롱을 다른 병으로 옮기고, 레벨이 오를수록 색이 늘어나요. 폰 세로 화면용 토스 미니앱 시제품이고, 보상형 광고 자리가 표시돼 있어요. 볼 소트, 워터 소트 같은 장르예요.">
+<script id="core">
+// ── 게임 규칙만 (화면 없음). 테스트 봇도 이 부분만 읽어요 ──
+const Core = (() => {
+  const CAP = 4;
+  function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+  function spec(n) { return { colors: Math.min(3 + Math.floor((n - 1) / 3), 10), empty: 2 }; }
+  const top = t => t[t.length - 1];
+  function run(t) { if (!t.length) return 0; let k = 1; while (k < t.length && t[t.length - 1 - k] === top(t)) k++; return k; }
+  function canMove(s, a, b) {
+    if (a === b) return 0; const A = s[a], B = s[b];
+    if (!A.length || B.length >= CAP) return 0;
+    if (B.length && top(B) !== top(A)) return 0;
+    return Math.min(run(A), CAP - B.length);
+  }
+  function move(s, a, b) {
+    const n = canMove(s, a, b); if (!n) return null;
+    const r = s.map(t => t.slice()); for (let i = 0; i < n; i++) r[b].push(r[a].pop());
+    return { state: r, n };
+  }
+  const full = t => t.length === CAP && run(t) === CAP;
+  const isWon = s => s.every(t => !t.length || full(t));
+  const key = s => s.map(t => t.join(',')).sort().join('|');
+  function solve(s0, limit = 150000) {
+    const seen = new Set(); let nodes = 0; const path = [];
+    function useful(s, a, b) {
+      const A = s[a], B = s[b];
+      if (full(A)) return false;
+      if (!B.length && run(A) === A.length) return false; // 한 색뿐인 병을 빈 병에 옮기기는 쓸모없음
+      return true;
+    }
+    function dfs(s) {
+      if (isWon(s)) return true;
+      if (++nodes > limit) return false;
+      const k = key(s); if (seen.has(k)) return false; seen.add(k);
+      const moves = [];
+      for (let a = 0; a < s.length; a++) for (let b = 0; b < s.length; b++) {
+        if (!canMove(s, a, b) || !useful(s, a, b)) continue;
+        moves.push([a, b, s[b].length ? 0 : 1]);
+      }
+      moves.sort((x, y) => x[2] - y[2]); // 같은 색 위로 먼저
+      let emptyTried = false;
+      for (const [a, b, e] of moves) {
+        if (e) { if (emptyTried) continue; emptyTried = true; }
+        path.push([a, b]);
+        if (dfs(move(s, a, b).state)) return true;
+        path.pop();
+      }
+      return false;
+    }
+    const ok = dfs(s0);
+    return { ok, path: ok ? path.slice() : null, nodes };
+  }
+  function gen(n) {
+    const { colors, empty } = spec(n);
+    for (let attempt = 0; attempt < 60; attempt++) {
+      const r = rng(n * 7919 + attempt * 104729);
+      const balls = []; for (let c = 0; c < colors; c++) for (let i = 0; i < CAP; i++) balls.push(c);
+      for (let i = balls.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [balls[i], balls[j]] = [balls[j], balls[i]]; }
+      const s = []; for (let c = 0; c < colors; c++) s.push(balls.slice(c * CAP, c * CAP + CAP));
+      for (let e = 0; e < empty; e++) s.push([]);
+      if (s.some(full)) continue;
+      if (s.some(t => run(t) >= 3)) continue; // 너무 쉬운 시작 막기
+      const res = solve(s);
+      if (res.ok) return { state: s, colors, par: res.path.length };
+    }
+    // 만약을 위한 예비: 빈 병 하나 더
+    const r = rng(n); const s = []; for (let c = 0; c < colors; c++) s.push([c, c, c, c]);
+    s.push([], [], []);
+    return { state: s, colors, par: 0 };
+  }
+  return { CAP, spec, canMove, move, isWon, solve, gen, run, full };
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbe3e8,#2a1a22);--ink:light-dark(#3b2430,#fbe9ee);--shelf:light-dark(#e9b9c5,#47303b);--glass:light-dark(#fffafb,#3a2731);--sub:light-dark(#8b6170,#cfa9b6);--acc:#d9456e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Jua","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+h1{font-size:28px;line-height:1.05;margin:0;font-weight:400}
+#lv{font-size:18px;color:var(--sub)}
+#stage{flex:1;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+nav{display:flex;gap:8px;padding:8px 12px 14px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-size:16px;border:2px solid var(--ink);background:var(--glass);color:var(--ink);border-radius:14px;padding:8px 14px;min-height:46px;cursor:pointer;position:relative}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.ad{border-style:dashed}
+button.ad::after{content:"광고";position:absolute;top:-9px;right:-6px;font-size:11px;background:var(--acc);color:#fff;border-radius:6px;padding:0 5px;line-height:17px}
+button:disabled{opacity:.4}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,30,.55);z-index:5;padding:20px}
+.ov.on{display:flex}
+.card{background:var(--glass);border:3px solid var(--ink);border-radius:22px;padding:22px;max-width:320px;width:100%;text-align:center}
+.card h2{font-size:30px;margin:0 0 6px;font-weight:400}
+.card p{margin:0 0 16px;color:var(--sub)}
+.card button{background:var(--ink);color:var(--bg);width:100%}
+#ad .card{border-style:dashed}
+#adn{font-size:44px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+</head><body>
+<header><h1>마카롱 정리</h1><span id="lv">레벨 1</span></header>
+<div id="stage"><canvas id="cv"></canvas></div>
+<nav>
+  <button id="undo">되돌리기 <span id="un">3</span></button>
+  <button id="add" class="ad">빈 병 +1</button>
+  <button id="re">다시</button>
+</nav>
+<div class="ov" id="win"><div class="card"><h2>다 정리했어요</h2><p id="wt">레벨 1 완료</p><button id="next">다음 레벨</button></div></div>
+<div class="ov" id="ad"><div class="card"><p>광고 자리 · 보상형</p><div id="adn">3</div><p>토스 앱에서는 진짜 광고가 나와요</p></div></div>
+<script>
+{
+// ── 토스 연결층 (가짜). 토스 안에서는 toss.js가 대신해요 ──
+const $ = i => document.getElementById(i);
+const Toss = window.Toss || {
+  load(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  submitScore(s) { /* TODO: 리더보드 */ },
+  haptic(t) { try { navigator.vibrate && navigator.vibrate(t === 'heavy' ? 30 : 10); } catch (e) {} },
+  showRewardAd() { return new Promise(res => { const ov = $('ad'); let n = 3; $('adn').textContent = n; ov.classList.add('on'); const iv = setInterval(() => { n--; $('adn').textContent = n; if (n <= 0) { clearInterval(iv); ov.classList.remove('on'); res(true); } }, 1000); }); }
+};
+let AC = null;
+function snd(f, d = 0.08, type = 'triangle', v = 0.07, slide = 1) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide !== 1) o.frequency.exponentialRampToValueAtTime(Math.max(40, f * slide), t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d); } catch (e) {}
+}
+const COLORS = ['#f28fb5', '#6fd0ad', '#f4cf4f', '#ad95e0', '#8a5a44', '#6bb8ec', '#f39a4a', '#97b955', '#d9456e', '#e9dcc0'];
+const cv = $('cv'), cx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+let level = Toss.load('mac-level', 1), S, hist = [], undos = 3, added = false, sel = -1, anim = null, parts = [], squash = {}, t0 = performance.now();
+function start(n) { level = n; const g = Core.gen(n); S = g.state; hist = []; undos = 3; added = false; sel = -1; anim = null; squash = {}; ui(); layout(); Toss.save('mac-level', level); }
+function ui() { $('lv').textContent = '레벨 ' + level; $('un').textContent = undos > 0 ? undos : '광고'; $('undo').classList.toggle('ad', undos <= 0); $('add').disabled = added; }
+let rects = [];
+function layout() {
+  const r = cv.getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+  cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (!S) return;
+  const T = S.length, per = T <= 5 ? T : Math.ceil(T / 2), rows = Math.ceil(T / per);
+  const tw = Math.min(70, (W - 24) / per * 0.72), piece = tw * 0.62, th = piece * Core.CAP + tw * 0.55;
+  const gap = (W - per * tw) / (per + 1), rowH = th + piece * 1.6, y0 = Math.max(piece * 1.4, (H - rows * rowH) / 2 + piece * 1.2);
+  rects = S.map((_, i) => { const row = Math.floor(i / per), inRow = Math.min(per, T - row * per), col = i - row * per, g2 = (W - inRow * tw) / (inRow + 1);
+    return { x: g2 + col * (tw + g2), y: y0 + row * rowH, w: tw, h: th, p: piece }; });
+}
+function slot(i, k) { const r = rects[i]; return { x: r.x + r.w / 2, y: r.y + r.h - r.w * 0.22 - (k + 0.5) * r.p }; }
+function macaron(x, y, w, h, c, sq = 0) {
+  const hw = w / 2 * (1 + sq * 0.18), hh = h / 2 * (1 - sq * 0.2);
+  cx.fillStyle = c; cx.strokeStyle = 'rgba(40,20,30,.55)'; cx.lineWidth = 2;
+  cx.beginPath(); cx.roundRect(x - hw, y - hh, hw * 2, hh * 0.92, hh * 0.5); cx.fill(); cx.stroke();
+  cx.beginPath(); cx.roundRect(x - hw, y + hh * 0.08, hw * 2, hh * 0.92, hh * 0.5); cx.fill(); cx.stroke();
+  cx.fillStyle = '#fff7ef'; cx.fillRect(x - hw * 0.86, y - hh * 0.12, hw * 1.72, hh * 0.24);
+  cx.fillStyle = 'rgba(255,255,255,.45)'; cx.fillRect(x - hw * 0.55, y - hh * 0.78, hw * 0.5, hh * 0.18);
+}
+function draw(now) {
+  const t = (now - t0) / 1000; cx.clearRect(0, 0, W, H);
+  const css = getComputedStyle(document.body);
+  if (anim && now >= anim.end) { const b = anim.b; anim = null; land(b); }
+  S.forEach((tube, i) => {
+    const r = rects[i]; if (!r) return;
+    cx.fillStyle = css.getPropertyValue('--shelf'); cx.fillRect(r.x - r.w * 0.25, r.y + r.h, r.w * 1.5, 6);
+    cx.fillStyle = css.getPropertyValue('--glass'); cx.strokeStyle = css.getPropertyValue('--ink'); cx.lineWidth = 3;
+    cx.beginPath(); cx.roundRect(r.x, r.y, r.w, r.h, [8, 8, r.w * 0.4, r.w * 0.4]); cx.fill(); cx.stroke();
+    let n = tube.length; if (anim && anim.b === i) n -= anim.n;
+    for (let k = 0; k < n; k++) {
+      let p = slot(i, k); let lift = 0;
+      if (sel === i && k >= tube.length - Core.run(tube)) lift = r.p * 1.7 + Math.sin(t * 6) * 3;
+      const sq = squash[i] ? Math.max(0, squash[i] - now) / 160 : 0;
+      macaron(p.x, p.y - lift, r.w * 0.8, r.p * 0.9, COLORS[tube[k]], k === n - 1 ? sq : 0);
+    }
+    if (Core.full(tube)) { cx.fillStyle = css.getPropertyValue('--acc'); cx.font = '18px Jua, sans-serif'; cx.textAlign = 'center'; cx.fillText('완성', r.x + r.w / 2, r.y - 8); }
+  });
+  if (anim) { const k = Math.min(1, (now - anim.start) / (anim.end - anim.start)); const e = 1 - (1 - k) * (1 - k);
+    anim.pieces.forEach((p, j) => { const x = p.f.x + (p.to.x - p.f.x) * e, y = p.f.y + (p.to.y - p.f.y) * e - Math.sin(Math.PI * e) * 60; macaron(x, y, anim.w * 0.8, anim.h * 0.9, COLORS[p.c]); }); }
+  parts = parts.filter(p => (p.a += 1 / 60) < p.l);
+  parts.forEach(p => { p.x += p.vx / 60; p.y += p.vy / 60; p.vy += 600 / 60; cx.fillStyle = p.c; cx.fillRect(p.x, p.y, 5, 5); });
+  requestAnimationFrame(draw);
+}
+function land(b) {
+  const now = performance.now(); squash[b] = now + 160; snd(520, 0.06, 'triangle', 0.08); Toss.haptic();
+  if (Core.full(S[b])) { const r = rects[b]; for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 220; parts.push({ x: r.x + r.w / 2, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 160, a: 0, l: 0.6 + Math.random() * 0.4, c: COLORS[S[b][0]] }); }
+    snd(660, 0.1); setTimeout(() => snd(990, 0.14), 90); Toss.haptic('heavy'); }
+  if (Core.isWon(S)) { setTimeout(() => { snd(784, 0.2, 'square', 0.05); $('wt').textContent = '레벨 ' + level + ' 완료'; $('win').classList.add('on'); Toss.submitScore(level); }, 350); }
+}
+function hit(x, y) { return rects.findIndex(r => x > r.x - 10 && x < r.x + r.w + 10 && y > r.y - r.p * 2.2 && y < r.y + r.h + 10); }
+cv.addEventListener('pointerdown', e => {
+  if (anim) return; const b = cv.getBoundingClientRect(), i = hit(e.clientX - b.left, e.clientY - b.top);
+  if (i < 0) { sel = -1; return; }
+  if (sel < 0) { if (S[i].length && !Core.full(S[i])) { sel = i; snd(380, 0.05); } return; }
+  if (sel === i) { sel = -1; return; }
+  const m = Core.move(S, sel, i);
+  if (!m) { snd(150, 0.12, 'square', 0.05); Toss.haptic(); sel = S[i].length && !Core.full(S[i]) ? i : -1; return; }
+  const a = sel, now = performance.now(), r = rects[a];
+  const pieces = []; for (let j = 0; j < m.n; j++) pieces.push({ c: S[a][S[a].length - 1 - j], f: { x: slot(a, S[a].length - 1 - j).x, y: slot(a, S[a].length - 1 - j).y - r.p * 1.7 }, to: slot(i, S[i].length + j) });
+  hist.push(S); S = m.state; anim = { b: i, n: m.n, pieces, start: now, end: now + 260, w: r.w, h: r.p }; sel = -1; snd(440, 0.05, 'sine');
+});
+$('undo').onclick = async () => { if (!hist.length || anim) return; if (undos <= 0) { if (!await Toss.showRewardAd()) return; undos = 3; } S = hist.pop(); undos--; sel = -1; ui(); };
+$('add').onclick = async () => { if (added) return; if (!await Toss.showRewardAd()) return; added = true; S = S.map(t => t.slice()); S.push([]); layout(); ui(); };
+$('re').onclick = () => start(level);
+$('next').onclick = () => { $('win').classList.remove('on'); start(level + 1); };
+new ResizeObserver(layout).observe($('stage'));
+window.claude?.hot?.snapshot?.(() => ({ level }));
+const boot = d => { start(d && d.level || level); requestAnimationFrame(draw); };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body></html>

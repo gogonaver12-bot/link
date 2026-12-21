@@ -1,0 +1,35 @@
+name: game-review
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: screenshots
+        working-directory: game-review
+        run: npm i --no-save --silent playwright-core@1.49.1 && node shots.js
+      - name: ai review
+        working-directory: game-review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: node review.js
+      - name: show results
+        if: always()
+        run: for f in game-review/out/*.md; do [ -f "$f" ] && { echo "===== $f ====="; cat "$f"; echo; }; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game-review-out
+          path: game-review/out/
+          retention-days: 3
