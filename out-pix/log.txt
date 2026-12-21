@@ -1,0 +1,10 @@
+text models: gemini-3.1-pro-preview, gemini-2.5-pro, gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash
+  adel gemini-3.1-pro-preview: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  adel gemini-2.5-pro: 404 { "error": { "code": 404, "message": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and
+  adel gemini-2.5-pro: 404 { "error": { "code": 404, "message": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and
+  adel gemini-3.8-flash: 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+OK adel gemini-3.8-flash
+  foe_goblin gemini-2.5-pro: 404 { "error": { "code": 404, "message": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and
+  foe_goblin gemini-2.5-pro: 404 { "error": { "code": 404, "message": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and
+  foe_goblin gemini-3.8-flash: 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+OK foe_goblin gemini-3.8-flash

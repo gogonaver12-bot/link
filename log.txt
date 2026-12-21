@@ -1,0 +1,15 @@
+gemini image models: gemini-3-pro-image, gemini-3-pro-image-preview, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-3.1-flash-image-preview, gemini-2.5-flash-image | imagen: 
+  adel gemini-3-pro-image: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+  adel gemini-3-pro-image-preview: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+  adel gemini-3.1-flash-image: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+  adel gemini-3.1-flash-lite-image: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+  adel gemini-3.1-flash-image-preview: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+  adel gemini-2.5-flash-image: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+  nvidia/black-forest-labs/flux.1-dev HTTP 410
+  nvidia/black-forest-labs/flux.1-schnell HTTP 410
+  nvidia/stabilityai/stable-diffusion-3-medium HTTP 404
+FAIL adel
+  nvidia/black-forest-labs/flux.1-dev HTTP 410
+  nvidia/black-forest-labs/flux.1-schnell HTTP 410
+  nvidia/stabilityai/stable-diffusion-3-medium HTTP 404
+FAIL bg_forest
