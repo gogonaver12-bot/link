@@ -1,0 +1,29 @@
+name: stock-coach
+on:
+  schedule:
+    - cron: "10 7 * * 1-5"   # 평일 16:10 KST 장 마감 뒤 계산
+  workflow_dispatch:
+    inputs:
+      job: { description: "daily 또는 backtest", default: "daily" }
+permissions: { contents: write }
+concurrency: { group: stock-coach, cancel-in-progress: false }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: run
+        working-directory: stock-coach
+        run: |
+          if [ "${{ github.event.inputs.job }}" = "backtest" ]; then node backtest2y.js; else node daily.js; fi
+      - name: save results
+        run: |
+          git config user.name "stock-coach-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stock-coach/out
+          git commit -m "stock-coach: ${{ github.event.inputs.job || 'daily' }} 결과" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
