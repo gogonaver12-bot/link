@@ -36,14 +36,19 @@ def main(lines_json, vdir, picks_json, sfx_dir, video, out):
         if ld > slot - 0.1:  # 자리에 안 들어가면 살짝 빠르게(최대 1.3배)
             tempo = min(ld / (slot - 0.1), 1.3)
             d2 = tmp / f"{l['id']}_t.wav"; run("ffmpeg","-v","error","-y","-i",str(d),"-af",f"atempo={tempo:.3f}","-ar",str(SR),str(d2)); d = d2
-        a = load(d) * 10 ** (l.get("gain", 0) / 20); s = int(l["t"] * SR); voice[s:s + len(a)] += a[: n - s]
+        a = load(d); act = a[np.abs(a) > 0.01]
+        if len(act):  # 줄마다 말소리 크기를 같은 수준(-16dB)으로 맞춤
+            a = a * 10 ** ((-16 - 20 * np.log10(np.sqrt((act ** 2).mean()) + 1e-9)) / 20)
+            pk = np.abs(a).max()
+            if pk > 0.89: a = np.tanh(a / 0.89 * 1.2) * 0.89 / np.tanh(1.2)
+        a = a * 10 ** (l.get("gain", 0) / 20); s = int(l["t"] * SR); voice[s:s + len(a)] += a[: n - s]
         report.append({"id": l["id"], "len": round(len(a) / SR, 2), "slot": round(slot, 2), "tempo": round(tempo, 2), "overflow": round(l["t"] + len(a) / SR - l["end"], 2)})
     for t, name, g in cfg.get("sfx", []):
         p = tmp / f"sfx_{name}.wav"; run("ffmpeg","-v","error","-y","-i",str(sfx_dir / f"{name}.wav"),"-ar",str(SR),"-ac","1",str(p))
         a = load(p) * 10 ** (g / 20); s = int(t * SR); sfx[s:s + len(a)] += a[: n - s]
     save(tmp / "voice.wav", voice); save(tmp / "sfx.wav", sfx)
-    fc = ("[0:a]aresample=48000,volume=-3dB[bg];[1:a]asplit=2[v][key];"
-          "[bg][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck];"
+    fc = ("[0:a]aresample=48000,volume=-6dB[bg];[1:a]asplit=2[v][key];"
+          "[bg][key]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck];"
           "[duck][v][2:a]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     run("ffmpeg","-v","error","-y","-i",str(video),"-i",str(tmp/"voice.wav"),"-i",str(tmp/"sfx.wav"),"-filter_complex",fc,
         "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-ar","48000","-shortest",str(out))

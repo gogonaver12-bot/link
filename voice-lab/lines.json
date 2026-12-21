@@ -6,7 +6,7 @@
   {
    "id": "n1",
    "role": "narr",
-   "t": 0.15,
+   "t": 0.05,
    "end": 4.4,
    "text": "새 서버 첫날, 나는 큰 실수를 했다."
   },
@@ -15,7 +15,7 @@
    "role": "rank",
    "t": 4.6,
    "end": 7.0,
-   "text": "야, 무료 옷이냐? 크크큭."
+   "text": "야, 무료 옷이냐? 큭큭."
   },
   {
    "id": "n2",
@@ -77,7 +77,7 @@
    "id": "n8",
    "role": "narr",
    "t": 33.95,
-   "end": 38.25,
+   "end": 40.35,
    "text": "용서한다면 좋아요, 절대 안 된다면 댓글! 구독도 꾹!"
   }
  ],
@@ -86,26 +86,6 @@
    [
     "gemini",
     "Charon"
-   ],
-   [
-    "gemini",
-    "Fenrir"
-   ],
-   [
-    "gemini",
-    "Orus"
-   ],
-   [
-    "gemini",
-    "Iapetus"
-   ],
-   [
-    "edge",
-    "ko-KR-HyunsuMultilingualNeural|+0%|+0Hz"
-   ],
-   [
-    "edge",
-    "ko-KR-InJoonNeural|+5%|-2Hz"
    ]
   ],
   "rank": [
@@ -119,17 +99,13 @@
    ],
    [
     "edge",
-    "ko-KR-InJoonNeural|+15%|+25Hz"
+    "ko-KR-InJoonNeural|+10%|+20Hz"
    ]
   ],
   "sys": [
    [
     "gemini",
     "Kore"
-   ],
-   [
-    "gemini",
-    "Schedar"
    ],
    [
     "edge",

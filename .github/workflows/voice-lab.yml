@@ -24,7 +24,7 @@ jobs:
       - name: check by dictation
         if: always()
         env:
-          CHECK_PICKS: '[{"narr":"narr_edge_HyunsuMultilingual","rank":"rank_edge_InJoon","sys":"sys_edge_SunHi"},{"narr":"narr_gemini_Charon"},{"narr":"narr_gemini_Fenrir"},{"narr":"narr_gemini_Orus"}]'
+          CHECK_PICKS: '[{"narr":"narr_gemini_Charon","rank":"rank_gemini_Puck","sys":"sys_gemini_Kore"},{"rank":"rank_gemini_Zubenelgenubi","sys":"sys_edge_SunHi"},{"rank":"rank_edge_InJoon"}]'
         run: python voice-lab/check.py || true
       - name: save results to voice-lab-out branch
         if: always()
