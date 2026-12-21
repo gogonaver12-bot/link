@@ -15,7 +15,7 @@
    "role": "rank",
    "t": 4.6,
    "end": 7.0,
-   "text": "야, 무료 옷이냐? 큭큭."
+   "text": "야, 무료 옷이냐?"
   },
   {
    "id": "n2",
@@ -90,23 +90,19 @@
   ],
   "rank": [
    [
-    "gemini",
-    "Puck"
-   ],
-   [
-    "gemini",
-    "Zubenelgenubi"
+    "edge",
+    "ko-KR-InJoonNeural|+5%|+15Hz"
    ],
    [
     "edge",
-    "ko-KR-InJoonNeural|+10%|+20Hz"
+    "ko-KR-HyunsuMultilingualNeural|+5%|+25Hz"
+   ],
+   [
+    "gemini",
+    "Puck"
    ]
   ],
   "sys": [
-   [
-    "gemini",
-    "Kore"
-   ],
    [
     "edge",
     "ko-KR-SunHiNeural|-5%|-15Hz"
