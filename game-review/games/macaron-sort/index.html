@@ -168,7 +168,7 @@ function layout() {
   cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (!S) return;
   const T = S.length, per = T <= 5 ? T : Math.ceil(T / 2), rows = Math.ceil(T / per);
-  const tw = Math.min(84, (W - 20) / per * 0.8), piece = tw * 0.62, th = piece * Core.CAP + tw * 0.55;
+  const tw = Math.min(88, (W - 16) / per * 0.88), piece = tw * 0.7, th = piece * Core.CAP + tw * 0.55;
   const gap = (W - per * tw) / (per + 1), rowH = th + piece * 1.6, y0 = Math.max(piece * 1.4, (H - rows * rowH) / 2 + piece * 1.2);
   rects = S.map((_, i) => { const row = Math.floor(i / per), inRow = Math.min(per, T - row * per), col = i - row * per, g2 = (W - inRow * tw) / (inRow + 1);
     return { x: g2 + col * (tw + g2), y: y0 + row * rowH, w: tw, h: th, p: piece }; });
@@ -177,7 +177,7 @@ function slot(i, k) { const r = rects[i]; return { x: r.x + r.w / 2, y: r.y + r.
 function shade(c, f) { const n = parseInt(c.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.round(r * f); g = Math.round(g * f); b = Math.round(b * f); return 'rgb(' + Math.min(255, r) + ',' + Math.min(255, g) + ',' + Math.min(255, b) + ')'; }
 // 마카롱: 위 꼬끄(둥근 지붕) + 프릴 + 크림 + 아래 꼬끄. 빛은 왼쪽 위에서 (제미나이 의견 1)
 function macaron(x, y, w, h, c, sq = 0) {
-  const hw = w / 2 * (1 + sq * 0.18), hh = h / 2 * (1 - sq * 0.2), L = x - hw, Wd = hw * 2, line = 'rgba(59,36,48,.75)';
+  const hw = w / 2 * (1 + sq * 0.18), hh = h / 2 * (1 - sq * 0.2), L = x - hw, Wd = hw * 2, line = shade(c, 0.5); // 외곽선은 자기 색의 진한 톤
   const dark = shade(c, 0.78), light = shade(c, 1.12);
   cx.lineWidth = 2; cx.strokeStyle = line;
   // 아래 꼬끄

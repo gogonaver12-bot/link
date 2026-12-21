@@ -55,7 +55,7 @@ const Core = (() => {
 })();
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6e3c4,#2b1f17);--ink:light-dark(#3e2117,#f8ead2);--wall:light-dark(#ecd2a8,#36281d);--plate:light-dark(#ffffff,#e9dfcd);--acc:#c8371e;--sub:light-dark(#6e4a33,#d9bd9c)}
+:root{color-scheme:light dark;--bg:light-dark(#f6e3c4,#2b1f17);--ink:light-dark(#3e2117,#f8ead2);--wall:light-dark(#efdcbc,#33261c);--plate:light-dark(#ffffff,#e9dfcd);--acc:#e8730c;--sub:light-dark(#6e4a33,#d9bd9c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -70,7 +70,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .card{background:#fffaf2;color:#3e2117;border:3px solid #3e2117;border-radius:18px;padding:18px 20px 20px;max-width:330px;width:100%;text-align:center;box-shadow:0 5px 0 #3e2117}
 .card h2{font-size:54px;line-height:1;margin:2px 0;font-weight:400}
 .card p{margin:0 0 8px;color:#6e4a33}
-#icon{position:static;display:block;margin:0 auto 6px;width:120px;height:66px;image-rendering:pixelated}
+#icon{position:static;display:block;margin:0 auto 6px;width:120px;height:66px}
 ul{list-style:none;padding:0;margin:10px 0 4px;text-align:left;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:15px}
 li{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px dashed #d8c3a3}
 li b{width:22px;height:22px;border:2px solid #3e2117;border-radius:6px;display:inline-grid;place-items:center;font-size:14px;flex:none}
@@ -79,8 +79,8 @@ li.ok span{text-decoration:line-through;color:#9a7b62}
 button{font:inherit;font-size:19px;border:2px solid #3e2117;background:#3e2117;color:#fffaf2;border-radius:14px;padding:10px 14px;min-height:50px;width:100%;margin-top:10px;cursor:pointer;position:relative;box-shadow:0 4px 0 #1f0f09}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #1f0f09}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-button.ad{background:var(--acc);border-color:#7d1e0f;box-shadow:0 4px 0 #7d1e0f}
-button.ad::after{content:"광고";position:absolute;top:-10px;right:-6px;font-size:12px;background:#fffaf2;color:#7d1e0f;border:2px solid #7d1e0f;border-radius:6px;padding:0 5px;line-height:16px;font-family:"Noto Sans KR",sans-serif}
+button.ad{background:var(--acc);border-color:#8a4006;box-shadow:0 4px 0 #8a4006}
+button.ad::after{content:"광고";position:absolute;top:-10px;right:-6px;font-size:12px;background:#fffaf2;color:#8a4006;border:2px solid #8a4006;border-radius:6px;padding:0 5px;line-height:16px;font-family:"Noto Sans KR",sans-serif}
 #kinds{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:14px;color:#6e4a33}
 #ad .card{border-style:dashed;box-shadow:none}
 #adn{font-size:44px}
@@ -90,7 +90,7 @@ button.ad::after{content:"광고";position:absolute;top:-10px;right:-6px;font-si
 </head><body>
 <header><h1>떡탑 쌓기</h1><span id="best">최고 0층</span></header>
 <div id="stage"><canvas id="cv" aria-label="화면을 누르면 떡이 떨어져요"></canvas></div>
-<div class="ov" id="over"><div class="card"><canvas id="icon" width="60" height="33"></canvas><p>이번 탑</p><h2 id="sc">0층</h2><p id="bt"></p><p id="kinds"></p><ul id="goals"></ul><button id="cont" class="ad">광고 보고 이어 쌓기</button><button id="again">다시 쌓기</button></div></div>
+<div class="ov" id="over"><div class="card"><canvas id="icon" width="240" height="132"></canvas><p>이번 탑</p><h2 id="sc">0층</h2><p id="bt"></p><p id="kinds"></p><ul id="goals"></ul><button id="cont" class="ad">광고 보고 이어 쌓기</button><button id="again">다시 쌓기</button></div></div>
 <div class="ov" id="ad"><div class="card"><p>광고 자리 · 보상형</p><div id="adn">3</div><p>토스 앱에서는 진짜 광고가 나와요</p></div></div>
 <script>
 {
@@ -156,15 +156,15 @@ function cake(g, x, y, w, kind, alpha = 1, seed = 0) {
   g.fillStyle = 'rgba(255,255,255,.65)'; g.fillRect(x + 4, y + 2, Math.max(0, w - 8), 2); // 위쪽 빛
   g.fillStyle = 'rgba(74,44,42,.18)'; g.fillRect(x, y + h - 3, w, 3); // 아래 그늘
   // 고물·쑥 알갱이: 층마다 같은 자리
-  g.fillStyle = t.red ? '#7a3f33' : t.d; let s = seed * 9301 + 49297;
-  for (let j = 0; j < w / 12; j++) { s = (s * 1103515245 + 12345) & 0x7fffffff; const px = x + 3 + (s % 1000) / 1000 * (w - 9); s = (s * 1103515245 + 12345) & 0x7fffffff; g.fillRect(Math.round(px), Math.round(y + h * (0.36 + (s % 100) / 360)), 2, 2); }
+  g.fillStyle = t.red ? '#7a3f33' : 'rgba(255,255,255,.55)'; let s = seed * 9301 + 49297; // 알갱이: 팥만 진하게, 나머지는 밝은 둥근 점
+  for (let j = 0; j < w / 12; j++) { s = (s * 1103515245 + 12345) & 0x7fffffff; const px = x + 3 + (s % 1000) / 1000 * (w - 9); s = (s * 1103515245 + 12345) & 0x7fffffff; g.beginPath(); g.arc(px, y + h * (0.38 + (s % 100) / 360), t.red ? 1.4 : 1.6, 0, 7); g.fill(); }
   g.globalAlpha = 1;
 }
 function wall(off) { // 떡집 벽: 나무 선반과 창살 (아주 옅게)
   cx.fillStyle = col('--wall');
   const gap = 120, o = ((off * 0.35) % gap + gap) % gap;
-  for (let y = -gap + o; y < Hp; y += gap) { cx.fillRect(0, y, Wp, 6); cx.fillRect(0, y + 10, Wp, 2); }
-  for (let x = 18; x < Wp; x += 46) cx.fillRect(x, 0, 2, Hp);
+  for (let y = -gap + o; y < Hp; y += gap) { cx.fillRect(0, y, Wp, 4); cx.fillRect(0, y + 8, Wp, 1); }
+  for (let x = 18; x < Wp; x += 46) cx.fillRect(x, 0, 1, Hp);
 }
 function draw(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -203,8 +203,8 @@ function draw(now) {
   }
   if (S.score === 0 && !S.over) {
     cx.textAlign = 'center'; cx.font = '21px "Black Han Sans", sans-serif'; cx.fillStyle = col('--ink'); cx.fillText('화면을 눌러 떡을 내려요', Wp / 2, Hp * 0.42);
-    cx.font = '15px "Noto Sans KR","Apple SD Gothic Neo",sans-serif'; cx.fillStyle = col('--sub');
-    goals.forEach((g, i) => cx.fillText((prog.done[g.id] ? '완료 · ' : '오늘 목표 · ') + g.txt, Wp / 2, Hp * 0.42 + 30 + i * 22));
+    cx.font = '14px "Noto Sans KR","Apple SD Gothic Neo",sans-serif'; cx.fillStyle = col('--sub');
+    goals.forEach((g, i) => cx.fillText((prog.done[g.id] ? '완료 · ' : '오늘 목표 · ') + g.txt, Wp / 2, Hp * 0.6 + i * 21));
   }
   requestAnimationFrame(draw);
 }
@@ -234,7 +234,7 @@ function gameOver() {
   $('sc').textContent = S.score + '층'; $('bt').textContent = S.score >= best ? '새 최고 기록이에요' : '최고 기록 ' + best + '층';
   $('kinds').textContent = '모은 떡 ' + kindsSeen + ' / ' + TTEOK.length + (kindsSeen < TTEOK.length ? ' · 다음 떡은 ' + (kindsSeen - 1) * 10 + '층' : '');
   $('goals').innerHTML = goals.map(g => `<li class="${prog.done[g.id] ? 'ok' : ''}"><b>${prog.done[g.id] ? '✓' : ''}</b><span>${g.txt}${g.count ? ' (' + Math.min(prog.plays, g.count) + '/' + g.count + ')' : ''}</span></li>`).join('');
-  const ic = $('icon').getContext('2d'), sv = k; k = 0.42; ic.clearRect(0, 0, 60, 33); const top = S.stack.length - 1;
+  const ic = $('icon').getContext('2d'), sv = k; k = 0.42; ic.setTransform(4, 0, 0, 4, 0, 0); ic.clearRect(0, 0, 60, 33); const top = S.stack.length - 1;
   for (let j = 0; j < 3; j++) { const i = Math.max(0, top - j); cake(ic, 6, 33 - (j + 1) * 11 + 1, 48, Core.kindOf(i), 1, i); } k = sv;
   $('cont').style.display = S.cont ? 'none' : ''; $('over').classList.add('on');
 }
