@@ -74,14 +74,14 @@ const FEE_BUY = 1.00015, FEE_SELL = 1 - 0.00215;
   const s4 = step('5. 방법 바꾸기: 낙폭 과대 반등', '추세가 늦을 때 대안', grid(RV, { rsi: [25, 30, 35], gap: [0.05, 0.08, 0.12], stop: [0.05, 0.1], flow: ['none', 'frgn', 'both'] }));
   const test = sim(best.p, MID, END), testBase = sim(T, MID, END);
   const res = { at: new Date().toISOString(), stocks: K.map(k => WATCH[k]), days: N,
-    train: `${days[START + 1]}~${days[MID]}`, test: `${days[MID + 1]}~${days[END]}`,
+    train: `${days[START + 1]}~${days[MID]}`, testPeriod: `${days[MID + 1]}~${days[END]}`,
     newsCoverageFrom: Object.fromEntries(K.map(k => [WATCH[k], NEWS[k].at(-1)?.at || null])),
     log, final: best.p, test: { ...test, trades: undefined }, testTrades: test.trades,
     testOriginal: { ret: testBase.ret, n: testBase.n }, testHold: hold(MID, END), testRandomBeat: rand(MID, END, test.ret),
     trainHold: hold(START, MID) };
   fs.writeFileSync('out/backtest2y.json', JSON.stringify(res, null, 1));
   const P = v => v == null ? '-' : (v * 100).toFixed(1) + '%';
-  const md = [`# 2년 걷기 전진 시뮬레이션 (${res.at.slice(0, 10)})`, `종목 ${K.length}개, ${N}거래일. 학습 ${res.train}, 검증(안 본 구간) ${res.test}.`, '',
+  const md = [`# 2년 걷기 전진 시뮬레이션 (${res.at.slice(0, 10)})`, `종목 ${K.length}개, ${N}거래일. 학습 ${res.train}, 검증(안 본 구간) ${res.testPeriod}.`, '',
     `**검증 결과: ${P(test.ret)}** (최대 손실 ${P(test.mdd)}, 거래 ${test.n}번, 이긴 거래 ${P(test.win)})`,
     `- 처음 규칙 ${P(testBase.ret)} · 그냥 들고 있기 ${P(res.testHold)} · 무작위 2만 번 중 더 잘한 비율 ${P(res.testRandomBeat)}`, '',
     '## 스스로 고친 순서 (학습 구간 성적)', ...log.map(l => `- ${l.name}: ${P(l.train.ret)} (거래 ${l.train.n}, 승률 ${P(l.train.win)}) — ${l.why}`), '',
