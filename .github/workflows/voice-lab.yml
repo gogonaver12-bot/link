@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && timeout 600 pip install -q --only-binary=:all: edge-tts faster-whisper numpy
+      - run: "sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null && timeout 600 pip install -q --prefer-binary edge-tts faster-whisper numpy"
       - name: reuse earlier takes
         run: git fetch -q --depth 1 origin voice-lab-out && mkdir -p voice-lab/out && git --work-tree=voice-lab/out checkout origin/voice-lab-out -- . && git reset -q && rm -f voice-lab/out/*__ALL.wav || true
       - name: run
