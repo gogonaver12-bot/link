@@ -59,7 +59,7 @@ const Core = (() => {
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Black Han Sans","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Black Han Sans","Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow:hidden;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px 0}
 h1{font-size:28px;line-height:1.05;margin:0;font-weight:400}
 #best{font-size:16px;color:var(--sub)}
@@ -71,7 +71,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .card h2{font-size:54px;line-height:1;margin:2px 0;font-weight:400}
 .card p{margin:0 0 8px;color:#6e4a33}
 #icon{position:static;display:block;margin:0 auto 6px;width:120px;height:66px;image-rendering:pixelated}
-ul{list-style:none;padding:0;margin:10px 0 4px;text-align:left;font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px}
+ul{list-style:none;padding:0;margin:10px 0 4px;text-align:left;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:15px}
 li{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px dashed #d8c3a3}
 li b{width:22px;height:22px;border:2px solid #3e2117;border-radius:6px;display:inline-grid;place-items:center;font-size:14px;flex:none}
 li.ok b{background:#3e2117;color:#fffaf2}
@@ -80,13 +80,13 @@ button{font:inherit;font-size:19px;border:2px solid #3e2117;background:#3e2117;c
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #1f0f09}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 button.ad{background:var(--acc);border-color:#7d1e0f;box-shadow:0 4px 0 #7d1e0f}
-button.ad::after{content:"광고";position:absolute;top:-10px;right:-6px;font-size:12px;background:#fffaf2;color:#7d1e0f;border:2px solid #7d1e0f;border-radius:6px;padding:0 5px;line-height:16px;font-family:sans-serif}
-#kinds{font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:14px;color:#6e4a33}
+button.ad::after{content:"광고";position:absolute;top:-10px;right:-6px;font-size:12px;background:#fffaf2;color:#7d1e0f;border:2px solid #7d1e0f;border-radius:6px;padding:0 5px;line-height:16px;font-family:"Noto Sans KR",sans-serif}
+#kinds{font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:14px;color:#6e4a33}
 #ad .card{border-style:dashed;box-shadow:none}
 #adn{font-size:44px}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap">
 </head><body>
 <header><h1>떡탑 쌓기</h1><span id="best">최고 0층</span></header>
 <div id="stage"><canvas id="cv" aria-label="화면을 누르면 떡이 떨어져요"></canvas></div>
@@ -95,6 +95,11 @@ button.ad::after{content:"광고";position:absolute;top:-10px;right:-6px;font-si
 <script>
 {
 const $ = i => document.getElementById(i);
+// CSS 변수(light-dark 포함)를 캔버스가 쓸 수 있는 색으로 바꿔요
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+let colCache = {}, colT = 0;
+function col(v) { const t = performance.now(); if (t - colT > 500) { colCache = {}; colT = t; } if (!(v in colCache)) { probe.style.color = 'var(' + v + ')'; colCache[v] = getComputedStyle(probe).color; } return colCache[v]; }
+
 const Toss = window.Toss || {
   load(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -156,7 +161,7 @@ function cake(g, x, y, w, kind, alpha = 1, seed = 0) {
   g.globalAlpha = 1;
 }
 function wall(off) { // 떡집 벽: 나무 선반과 창살 (아주 옅게)
-  const css = getComputedStyle(document.body); cx.fillStyle = css.getPropertyValue('--wall');
+  cx.fillStyle = col('--wall');
   const gap = 120, o = ((off * 0.35) % gap + gap) % gap;
   for (let y = -gap + o; y < Hp; y += gap) { cx.fillRect(0, y, Wp, 6); cx.fillRect(0, y + 10, Wp, 2); }
   for (let x = 18; x < Wp; x += 46) cx.fillRect(x, 0, 2, Hp);
@@ -165,7 +170,7 @@ function draw(now) {
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   let gdt = dt; if (stopT > 0) { const u = Math.min(stopT, dt); stopT -= u; gdt = dt - u; }
   if (S && !S.over) Core.tick(S, gdt);
-  const css = getComputedStyle(document.body); cx.clearRect(0, 0, Wp, Hp); if (!S) return requestAnimationFrame(draw);
+  cx.clearRect(0, 0, Wp, Hp); if (!S) return requestAnimationFrame(draw);
   const baseY = Hp - 70, h = BH * k, towerTop = S.stack.length * h, want = Math.max(0, towerTop - Hp * 0.55);
   cam += (want - cam) * Math.min(1, dt * 6);
   wall(cam);
@@ -174,10 +179,10 @@ function draw(now) {
   pulse = Math.max(0, pulse - dt * 4); const fs = Math.round(Wp * 0.26 * (1 + 0.2 * pulse));
   cx.font = fs + 'px "Black Han Sans", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
   cx.lineWidth = 6; cx.strokeStyle = 'rgba(255,250,242,.9)'; cx.strokeText(S.score, Wp / 2, Hp * 0.2);
-  cx.fillStyle = css.getPropertyValue('--ink'); cx.globalAlpha = 0.85; cx.fillText(S.score, Wp / 2, Hp * 0.2); cx.globalAlpha = 1;
+  cx.fillStyle = col('--ink'); cx.globalAlpha = 0.85; cx.fillText(S.score, Wp / 2, Hp * 0.2); cx.globalAlpha = 1;
   // 접시
   const py = baseY + cam + h, pw = Core.START * k * 1.4; cx.fillStyle = OUT; cx.beginPath(); cx.roundRect(Wp / 2 - pw / 2 - 2, py - 2, pw + 4, 16, 8); cx.fill();
-  cx.fillStyle = css.getPropertyValue('--plate'); cx.beginPath(); cx.roundRect(Wp / 2 - pw / 2, py, pw, 11, 6); cx.fill();
+  cx.fillStyle = col('--plate'); cx.beginPath(); cx.roundRect(Wp / 2 - pw / 2, py, pw, 11, 6); cx.fill();
   S.stack.forEach((b, i) => { const y = baseY - i * h + cam; if (y < -h || y > Hp + h) return; cake(cx, b.x * k, y, b.w * k, Core.kindOf(i), 1, i); });
   if (!S.over) { const c = S.cur, y = baseY - S.stack.length * h + cam; cake(cx, c.x * k, y, c.w * k, Core.kindOf(S.stack.length), 1, S.stack.length); }
   falling = falling.filter(f => (f.a += dt) < 1.6);
@@ -187,7 +192,7 @@ function draw(now) {
   parts = parts.filter(p => (p.a += dt) < p.l);
   parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.s || 4, p.s || 4); });
   pop = pop.filter(p => (p.a += dt) < 0.8);
-  pop.forEach(p => { cx.globalAlpha = Math.min(1, 2.5 * (1 - p.a / 0.8)); cx.font = '24px "Black Han Sans", sans-serif'; cx.lineWidth = 5; cx.strokeStyle = '#fffaf2'; cx.strokeText(p.txt, Wp / 2, p.y - p.a * 50); cx.fillStyle = css.getPropertyValue('--acc'); cx.fillText(p.txt, Wp / 2, p.y - p.a * 50); cx.globalAlpha = 1; });
+  pop.forEach(p => { cx.globalAlpha = Math.min(1, 2.5 * (1 - p.a / 0.8)); cx.font = '24px "Black Han Sans", sans-serif'; cx.lineWidth = 5; cx.strokeStyle = '#fffaf2'; cx.strokeText(p.txt, Wp / 2, p.y - p.a * 50); cx.fillStyle = col('--acc'); cx.fillText(p.txt, Wp / 2, p.y - p.a * 50); cx.globalAlpha = 1; });
   if (flash > 0) { flash -= dt; cx.fillStyle = 'rgba(255,255,255,' + Math.max(0, flash * 3) + ')'; cx.fillRect(-20, -20, Wp + 40, Hp + 40); }
   cx.restore();
   if (banner && (banner.a += dt) < 1.8) { // 새 떡 배너
@@ -197,8 +202,8 @@ function draw(now) {
     cx.globalAlpha = 1;
   }
   if (S.score === 0 && !S.over) {
-    cx.textAlign = 'center'; cx.font = '21px "Black Han Sans", sans-serif'; cx.fillStyle = css.getPropertyValue('--ink'); cx.fillText('화면을 눌러 떡을 내려요', Wp / 2, Hp * 0.42);
-    cx.font = '15px "Apple SD Gothic Neo","Noto Sans KR",sans-serif'; cx.fillStyle = css.getPropertyValue('--sub');
+    cx.textAlign = 'center'; cx.font = '21px "Black Han Sans", sans-serif'; cx.fillStyle = col('--ink'); cx.fillText('화면을 눌러 떡을 내려요', Wp / 2, Hp * 0.42);
+    cx.font = '15px "Noto Sans KR","Apple SD Gothic Neo",sans-serif'; cx.fillStyle = col('--sub');
     goals.forEach((g, i) => cx.fillText((prog.done[g.id] ? '완료 · ' : '오늘 목표 · ') + g.txt, Wp / 2, Hp * 0.42 + 30 + i * 22));
   }
   requestAnimationFrame(draw);

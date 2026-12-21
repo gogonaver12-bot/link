@@ -121,6 +121,11 @@ button:disabled{opacity:.4}
 {
 // ── 토스 연결층 (가짜). 토스 안에서는 toss.js가 대신해요 ──
 const $ = i => document.getElementById(i);
+// CSS 변수(light-dark 포함)를 캔버스가 쓸 수 있는 색으로 바꿔요
+const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
+let colCache = {}, colT = 0;
+function col(v) { const t = performance.now(); if (t - colT > 500) { colCache = {}; colT = t; } if (!(v in colCache)) { probe.style.color = 'var(' + v + ')'; colCache[v] = getComputedStyle(probe).color; } return colCache[v]; }
+
 const Toss = window.Toss || {
   load(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -190,14 +195,13 @@ function macaron(x, y, w, h, c, sq = 0) {
 }
 function draw(now) {
   const t = (now - t0) / 1000; cx.clearRect(0, 0, W, H); trauma = Math.max(0, trauma - 0.03); const q = trauma * trauma * 8; cx.save(); cx.translate((Math.random() * 2 - 1) * q, (Math.random() * 2 - 1) * q);
-  const css = getComputedStyle(document.body);
   if (anim && now >= anim.end) { const b = anim.b; anim = null; land(b); }
   S.forEach((tube, i) => {
     const r = rects[i]; if (!r) return;
-    cx.fillStyle = css.getPropertyValue('--shelf'); cx.fillRect(r.x - r.w * 0.25, r.y + r.h, r.w * 1.5, 6);
-    cx.fillStyle = css.getPropertyValue('--glass'); cx.strokeStyle = css.getPropertyValue('--ink'); cx.lineWidth = 4;
+    cx.fillStyle = col('--shelf'); cx.fillRect(r.x - r.w * 0.25, r.y + r.h, r.w * 1.5, 6);
+    cx.fillStyle = col('--glass'); cx.strokeStyle = col('--ink'); cx.lineWidth = 4;
     cx.beginPath(); cx.roundRect(r.x, r.y, r.w, r.h, [8, 8, r.w * 0.4, r.w * 0.4]); cx.fill(); cx.stroke();
-    cx.fillStyle = css.getPropertyValue('--ink'); cx.beginPath(); cx.roundRect(r.x - 5, r.y - 6, r.w + 10, 9, 4); cx.fill(); // 병 입구
+    cx.fillStyle = col('--ink'); cx.beginPath(); cx.roundRect(r.x - 5, r.y - 6, r.w + 10, 9, 4); cx.fill(); // 병 입구
     const fl = jarFlash[i] ? Math.max(0, jarFlash[i] - now) / 220 : 0;
     if (fl > 0) { cx.fillStyle = 'rgba(255,255,255,' + (fl * 0.8) + ')'; cx.beginPath(); cx.roundRect(r.x, r.y, r.w, r.h, [8, 8, r.w * 0.4, r.w * 0.4]); cx.fill(); }
     let n = tube.length; if (anim && anim.b === i) n -= anim.n;
@@ -208,7 +212,7 @@ function draw(now) {
       macaron(p.x, p.y - lift, r.w * 0.8, r.p * 0.9, COLORS[tube[k]], k === n - 1 ? sq : 0);
     }
     cx.fillStyle = 'rgba(255,255,255,.45)'; cx.fillRect(r.x + 6, r.y + 8, Math.max(3, r.w * 0.09), r.h * 0.55); cx.fillRect(r.x + 6, r.y + 8 + r.h * 0.6, Math.max(3, r.w * 0.09), r.h * 0.08); // 유리 반사광
-    if (Core.full(tube)) { cx.fillStyle = css.getPropertyValue('--acc'); cx.font = '18px Jua, sans-serif'; cx.textAlign = 'center'; cx.fillText('완성', r.x + r.w / 2, r.y - 8); }
+    if (Core.full(tube)) { cx.fillStyle = col('--acc'); cx.font = '18px Jua, sans-serif'; cx.textAlign = 'center'; cx.fillText('완성', r.x + r.w / 2, r.y - 8); }
   });
   if (anim) { const k = Math.min(1, (now - anim.start) / (anim.end - anim.start)); const e = 1 - (1 - k) * (1 - k);
     anim.pieces.forEach((p, j) => { const x = p.f.x + (p.to.x - p.f.x) * e, y = p.f.y + (p.to.y - p.f.y) * e - Math.sin(Math.PI * e) * 60; macaron(x, y, anim.w * 0.8, anim.h * 0.9, COLORS[p.c]); }); }

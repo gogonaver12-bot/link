@@ -12,6 +12,7 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
     await p.goto('file://' + path.join(__dirname, 'games', g, 'index.html'));
     await p.waitForTimeout(1500);
     await p.screenshot({ path: path.join(out, g + '-1.png') });
+    { const j = await p.screenshot({ type: 'jpeg', quality: 55 }); console.log('SHOT ' + g + '-1 ' + j.toString('base64')); }
     const box = await p.locator('#cv').boundingBox();
     if (g === 'macaron-sort') {
       for (let i = 0; i < 12; i++) { await p.mouse.click(box.x + 40 + (i * 71) % (box.width - 60), box.y + box.height * (i % 2 ? 0.35 : 0.7)); await p.waitForTimeout(350); }
@@ -26,7 +27,7 @@ const out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
     await p.screenshot({ path: path.join(out, g + '-2.png') });
     await p.waitForTimeout(1200);
     await p.screenshot({ path: path.join(out, g + '-3.png') });
-    for (const n of [1, 2, 3]) { const j = await p.screenshot({ type: 'jpeg', quality: 55, scale: 'css', path: n === 3 ? undefined : undefined }).catch(() => null); if (n === 2 && j) console.log('SHOT ' + g + ' ' + j.toString('base64')); }
+    for (const n of [1, 2, 3]) { const j = await p.screenshot({ type: 'jpeg', quality: 55, scale: 'css', path: n === 3 ? undefined : undefined }).catch(() => null); if (n === 2 && j) console.log('SHOT ' + g + '-2 ' + j.toString('base64')); }
     await p.close();
   }
   fs.writeFileSync(path.join(out, 'page-errors.txt'), errs.join('\n') || '오류 없음');
