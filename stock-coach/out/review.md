@@ -4,13 +4,22 @@
 - 데이터 점검(코드): 수급 빈칸 0일, 하루 30% 넘는 급변 1번(액면분할 의심)
 
 ## ChatGPT (코드·누출)
-(모델 목록을 못 받음)
+(응답 못 받음: gpt-4.1-mini invalid_api_key, gpt-4.1-mini invalid_api_key, gpt-4o-mini invalid_api_key, gpt-4o-mini invalid_api_key)
 
 ## Gemini (데이터)
-gemini-flash-lite-latest: [{"error":{"code":503,"message":"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.","status":"UNAVAILABLE"}}]
+gemini-flash-lite-latest: - [사소] 전 종목 기간(2024-09-23 ~ 2026-12-21) 및 외국인 데이터 누락(frgnMissing=0)은 정상입니다.
+- [보통] 삼성바이오로직스: 거래량 0인 날(zeroVol)이 17회 존재하여 유동성 점검이 필요합니다.
+- [사소] 한화에어로스페이스: 거래량 0인 날(zeroVol)이 4회 확인되었습니다.
+- [보통] 삼성바이오로직스: 가격 급변(bigJump) 1회가 감지되어 데이터 이상 유무 확인이 권장됩니다.
+- [사소] 전 종목 뉴스가 각 1600건으로 동일하게 집계되어 수집 편중 여부의 확인이 필요합니다.
 
 ## NVIDIA (숫자 해석)
-nvidia/llama-3.1-nemotron-safety-guard-8b-v3: {"status":404,"title":"Not Found","detail":"Function id 'ec6a02a5-d259-44c8-8425-e72bfefcf2f9' version 'null': Specified function in account 'AglfrJHTojPePGeSx8kXiIlvdC8URpnGj32xcs1UHew' is not found"
+nvidia/nemotron-3-nano-omni-30b-a3b-reasoning: 1) train 1 – 과적합 위험: 보통, 기준 대비 의미: 보통  
+2) train 2 – 과적합 위험: 보통, 기준 대비 의미: 보통  
+3) train 3/4 – 과적합 위험: 보통, 기준 대비 의미: 보통  
+5) train 5 – 과적합 위험: 사소, 기준 대비 의미: 보통  
+test – 과적합 위험: 심각, 기준 대비 의미: 심각  
+testOriginal/hold – 과적합 위험: 심각, 기준 대비 의미: 심각
 
 ## 판정 (숫자로만)
 안 본 구간 -7.0%, 그냥 들고 있기 -28.7%, 무작위 중 더 잘한 비율 60.6% → 채택 안 함
