@@ -80,7 +80,7 @@ def judge(key, model, role, files, texts):
     for i, f in enumerate(files, 1):
         parts.append({"text": f"Take {i}:"})
         parts.append({"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(f.read_bytes()).decode()}})
-    for attempt in range(4):
+    for attempt in range(int(os.getenv("JUDGE_TRIES", "1"))):
         for m in (model, "gemini-2.5-flash", "gemini-pro-latest"):
             try:
                 r = post(f"models/{m}:generateContent", {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}, key, timeout=300)
