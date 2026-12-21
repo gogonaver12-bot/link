@@ -79,6 +79,7 @@ const FEE_BUY = 1.00015, FEE_SELL = 1 - 0.00215;
     log, final: best.p, test: { ...test, trades: undefined }, testTrades: test.trades,
     testOriginal: { ret: testBase.ret, n: testBase.n }, testHold: hold(MID, END), testRandomBeat: rand(MID, END, test.ret),
     trainHold: hold(START, MID) };
+  fs.writeFileSync('out/data.json', JSON.stringify({ days, names: Object.fromEntries(K.map(k => [k, WATCH[k]])), rows: Object.fromEntries(K.map(k => [k, R[k]])), news: Object.fromEntries(K.map(k => [k, NEWS[k]])), START, MID, END }));
   fs.writeFileSync('out/backtest2y.json', JSON.stringify(res, null, 1));
   const P = v => v == null ? '-' : (v * 100).toFixed(1) + '%';
   const md = [`# 2년 걷기 전진 시뮬레이션 (${res.at.slice(0, 10)})`, `종목 ${K.length}개, ${N}거래일. 학습 ${res.train}, 검증(안 본 구간) ${res.testPeriod}.`, '',

@@ -18,8 +18,13 @@ jobs:
         with: { node-version: 20 }
       - name: run
         working-directory: stock-coach
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
-          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js;; probe) node probe.js;; *) node daily.js;; esac
+          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js && node review.js;; review) node review.js;; probe) node probe.js;; *) node daily.js;; esac
       - name: save results
         run: |
           git config user.name "stock-coach-bot"
