@@ -3,12 +3,14 @@ const fs = require('fs');
 const path = require('path');
 const promptName = process.argv[2] || 'roblox-story-shorts';
 const which = (process.argv[3] || 'all').toLowerCase();
+// all = gemini, chatgpt, nvidia
 const prompt = fs.readFileSync(path.join(__dirname, 'prompts', promptName + '.md'), 'utf8');
 const outDir = path.join(__dirname, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 
 const P = {
-  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-2.5-pro', 'gemini-pro-latest', 'gemini-2.5-flash', 'gemini-flash-latest'] },
+  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.5-flash'], auto: /^gemini-[\d.]+-(pro|flash)(-preview)?$/ },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['nvidia/llama-3.3-nemotron-super-49b-v1.5', 'meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.1'], noList: true },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
 
@@ -23,7 +25,8 @@ async function call(name, cfg) {
       const j = await r.json();
       ids = (j.data || []).map(m => String(m.id).replace(/^models\//, ''));
     } catch (e) { console.log(`${name}: model list failed`); }
-    const order = cfg.pref.filter(m => !ids.length || ids.includes(m));
+    let order = cfg.pref.filter(m => !ids.length || cfg.noList || ids.includes(m));
+    if (cfg.auto && ids.length) { const extra = ids.filter(m => cfg.auto.test(m)).sort().reverse(); order = [...new Set(extra.filter(m => /pro/.test(m)).concat(order, extra))]; }
     for (const model of order.length ? order : cfg.pref) {
       try {
         const r = await fetch(cfg.base + '/chat/completions', {
@@ -31,7 +34,7 @@ async function call(name, cfg) {
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
           body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }),
         });
-        if (!r.ok) { console.log(`${name}/${model}: HTTP ${r.status}`); continue; }
+        if (!r.ok) { console.log(`${name}/${model}: HTTP ${r.status}`); if ((r.status === 429 || r.status === 503) && !cfg._retried) { cfg._retried = 1; await new Promise(z => setTimeout(z, 20000)); } continue; }
         const j = await r.json();
         const text = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
         if (!text) { console.log(`${name}/${model}: empty`); continue; }
