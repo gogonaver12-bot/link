@@ -42,6 +42,7 @@ async function call(name, cfg) {
       const j = await r.json();
       ids = (j.data || []).map(m => String(m.id).replace(/^models\//, ''));
     } catch (e) { console.log(`${name}: model list failed`); }
+    if (name === 'groq' && images.length) { const vis = ids.filter(m => /llama-4|vision|scout|maverick|vl|gemma|pixtral|kimi/i.test(m)); console.log('groq vision candidates:', vis.join(', ')); cfg.pref = [...vis, ...cfg.pref]; }
     if (name === 'nvidia') console.log('nvidia models matching:', ids.filter(m => cfg.auto.test(m)).slice(0, 30).join(', '));
     let order = cfg.pref.filter(m => !ids.length || cfg.noList || ids.includes(m));
     if (cfg.auto && ids.length) { const extra = ids.filter(m => cfg.auto.test(m)).sort().reverse(); order = name === 'gemini' ? [...new Set(extra.filter(m => /pro/.test(m)).concat(order, extra))] : [...new Set(order.concat(extra.slice(0, 8)))]; }
