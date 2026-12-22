@@ -17,6 +17,7 @@ let REPO = guessRepo();
 let D = null;          // dashboard.json
 let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
+let UPQ = { items: [] }, UPCH = [];  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
   ollama: "Ollama", openai: "ChatGPT", deepseek: "DeepSeek", xai: "Grok", qwen: "Qwen", moonshot: "Kimi", together: "Together",
@@ -70,7 +71,7 @@ function md(src) {
 }
 
 /* ───────── 데이터 ───────── */
-const APP_V = 28;  // mother/dashboard.py APP_VERSION 과 같게
+const APP_V = 29;  // mother/dashboard.py APP_VERSION 과 같게
 async function forceUpdate() {  // 옛 앱 화면이 남아 있을 때: 캐시·서비스워커 지우고 새로 받기
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { /* 무시 */ }
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* 무시 */ }
@@ -89,6 +90,8 @@ async function load(silent) {
     if (D.repo) REPO = D.repo;
     try { SERVICES = JSON.parse(await fetchText("data/services.json")); } catch { /* 목록 없어도 앱은 동작 */ }
     try { PCT = JSON.parse(await fetchText("jarvis/pc_tasks.json")); } catch { PCT = {}; }
+    try { UPQ = JSON.parse(await fetchText("data/upload_queue.json")); } catch { UPQ = { items: [] }; }
+    try { UPCH = JSON.parse(await fetchText("data/upload_channels.json")).channels || []; } catch { UPCH = []; }
     $("#company").textContent = D.company || "LINK AI Company";
     if (!silent) toast("최신 데이터로 갱신했어요");
   } catch {
@@ -613,6 +616,7 @@ function viewVideos() {
   const best = V.slice().sort((a, b) => b.views - a.views)[0];
   const yid = (v) => encodeURIComponent(v.id);
   return `<h1 class="page">▶️ 영상 확인</h1><p class="sub">누르면 바로 재생 · 조회수는 매일 아침 갱신</p>
+  ${upQueueBlock()}
   <div class="kpis"><div class="card kpi"><div class="lbl">🎞️ 올린 영상</div><div class="num">${V.length}</div></div>
     <div class="card kpi"><div class="lbl">👀 총 조회수</div><div class="num">${views.toLocaleString()}</div></div></div>
   ${(D.previews || []).length ? `<div class="section-title"><h2>🆕 방금 만든 영상 (미리보기)</h2></div><div class="pv">${D.previews.map((p) => `
@@ -627,6 +631,96 @@ function viewVideos() {
       <div class="t clamp2">${esc(v.title)}</div><div class="m">❤ ${v.likes}${v.date ? " · " + esc(v.date.slice(5)) : ""}${v.channel === "new" ? " · F ai-LAB" : v.channel === "story" ? " · 드라마 채널" : ""}</div></a>`).join("")}</div>`
     : empty("🎞️", "아직 올린 영상이 없어요", "영상제작에서 만들기를 눌러보세요", { attr: 'data-go="#make"', label: "🎬 영상 만들러 가기" })}
   <div class="btns"><a class="btn ghost" href="https://studio.youtube.com/" target="_blank" rel="noopener">📊 유튜브 스튜디오</a></div>`;
+}
+
+/* ───────── 영상 올리기 대기열: 영상마다 민님이 '올리기'를 눌러야만 올라감 ───────── */
+const UPST = { ready: ["올릴 차례", "warn"], uploading: ["올리는 중", "warn"], uploaded: ["올림", ""], failed: ["실패", "bad"] };
+const upItem = (id) => (UPQ.items || []).find((i) => i.id === id);
+const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperCase()];
+const upLinked = (key) => SECRETS ? upSecretFor(key).some((n) => SECRETS[n]) : null;  // null = 확인 못 함(토큰 권한)
+const upDefaultCh = (it) => (UPCH.find((c) => (c.sources || []).includes(it.source)) || UPCH[0] || {}).key || "";
+let UPSHARE = null;  // 폰 공유용으로 받아 둔 영상 파일 { id, file }
+function upQueueBlock() {
+  const all = UPQ.items || [], wait = all.filter((i) => i.status !== "uploaded"), done = all.filter((i) => i.status === "uploaded");
+  const card = (it) => { const [lb, dot] = UPST[it.status] || UPST.ready;
+    return `<div class="card" style="margin-bottom:10px"><div class="row" style="padding:0;gap:10px">
+      ${it.thumb_url ? `<img src="${esc(it.thumb_url)}" alt="" loading="lazy" style="width:54px;height:96px;object-fit:cover;border-radius:8px">` : ""}
+      <div class="grow"><div class="t clamp2">${esc(it.title_edit || it.title)}</div>
+      <div class="m"><span class="dot ${dot}"></span>${lb} · ${it.source === "dot" ? "도트 원리" : "로블록스"}${it.channel ? " · " + esc((UPCH.find((c) => c.key === it.channel) || {}).name || it.channel) : ""}</div>
+      ${it.status === "failed" && it.error ? `<div class="m" style="color:var(--bad,#d33)">${esc(it.error)}</div>` : ""}
+      ${it.locked_private ? `<div class="m">🔒 구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
+      ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
+      ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">✅ 확인하고 올리기</button>`}</div>`; };
+  return `<div class="section-title"><h2>📤 올리기 대기 (${wait.length})</h2><button data-upbuild="1">🔄 새로고침</button></div>
+    ${wait.length ? wait.map(card).join("") : `<div class="card"><div class="m">올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요.</div></div>`}
+    ${done.length ? `<details style="margin:6px 0 14px"><summary class="m">올린 영상 ${done.length}편</summary>${done.map(card).join("")}</details>` : ""}
+    <p class="sub"><a href="#" data-uphelp="1">채널 연결하는 법</a></p>`;
+}
+function upSheet(id) {
+  const it = upItem(id); if (!it) return "<h3>영상을 찾지 못했어요</h3>";
+  const def = it.channel || upDefaultCh(it);
+  const chBtns = UPCH.map((c) => { const l = upLinked(c.key);
+    return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
+  return `<h3>📤 올리기 전 확인</h3>
+  <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
+  <div class="field"><label>제목</label><input id="upTitle" maxlength="100" value="${esc(it.title_edit || it.title)}"></div>
+  <div class="field"><label>설명</label><div class="card md" style="max-height:160px;overflow:auto;white-space:pre-wrap">${esc(it.description || "(없음)")}</div></div>
+  <div class="field"><label>태그</label><div class="m">${(it.tags || []).map((t) => "#" + esc(t)).join(" ") || "(없음)"}</div></div>
+  <div class="field"><label>설정</label><div class="m">🌐 공개 · 👶 아동용 아님 · 🤖 AI 제작 표시 켬</div></div>
+  <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">채널 목록이 없어요</span>'}</div></div>
+  <button class="btn" id="upGo" data-id="${esc(it.id)}" style="width:100%">✅ 이 영상 올리기</button>
+  <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">📱 폰 유튜브 앱으로 직접 올리기</button>
+  <p class="note">'이 영상 올리기'는 이 한 편만 올려요. 같은 영상은 두 번 올라가지 않아요.</p>`;
+}
+const upHelpSheet = () => `<h3>🔗 채널 연결하는 법</h3>
+  <p class="sub" style="margin:0">둘 중 하나만 하면 돼요. 키는 앱의 🔑 키 넣기로만 넣어요.</p>
+  <ol class="steps-ol">
+  <li><b>공개로 바로 올리기 (추천, 무료 월 10편):</b> <a target="_blank" rel="noopener" href="https://www.upload-post.com/">upload-post.com</a> 가입 → 프로필 이름을 채널 키(${UPCH.map((c) => esc(c.uploadpost_user || c.key)).join(", ")})로 만들고 유튜브 채널 연결 → API 키 복사 → <button class="btn small ghost" data-sec="UPLOADPOST_API_KEY">🔑 UPLOADPOST_API_KEY 넣기</button></li>
+  <li><b>내 구글 앱으로 올리기 (무료, 무제한에 가까움):</b> PC에서 tools/google_login 도우미를 --youtube 로 실행해 채널 선택 → 나온 값을 ${UPCH.map((c) => `<button class="btn small ghost" data-sec="YT_REFRESH_${esc(c.key.toUpperCase())}">🔑 YT_REFRESH_${esc(c.key.toUpperCase())}</button>`).join(", ")} 에 넣기. 구글 심사를 받기 전에는 비공개로 잠겨요.</li>
+  </ol>
+  <p class="note">폰 유튜브 앱으로 직접 올리기는 연결 없이 언제나 돼요(제목·설명이 복사돼요).</p>`;
+async function upGo(id) {
+  const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
+  if (!it || !ch) return toast("채널을 골라 주세요");
+  if (!token()) return openSheet(noTokenSheet(""));
+  const title = ($("#upTitle").value || "").trim();
+  if (!title) return toast("제목을 적어 주세요");
+  $("#upGo").disabled = true; $("#upGo").textContent = "보내는 중…";
+  try {
+    if (title !== (it.title_edit || it.title)) {  // 제목을 고쳤으면 대기열에 먼저 저장
+      const f = await gh(`/repos/${REPO}/contents/data/upload_queue.json?ref=main`);
+      const qd = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g, "")))));
+      const x = qd.items.find((i) => i.id === id); if (x) x.title_edit = title;
+      await gh(`/repos/${REPO}/contents/data/upload_queue.json`, { method: "PUT", body: JSON.stringify({ message: `upload queue: 제목 수정 ${id}`,
+        content: btoa(unescape(encodeURIComponent(JSON.stringify(qd, null, 1)))), branch: "main", sha: f.sha }) });
+    }
+    await gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST",
+      body: JSON.stringify({ ref: "main", inputs: { action: "upload", item: id, channel: ch } }) });
+    it.status = "uploading"; it.channel = ch; closeSheet(); render();
+    toast("🚀 올리기 시작 — 1~3분 뒤 새로고침하면 결과가 떠요");
+  } catch (e) { openSheet(tokenFixSheet(String(e.message).slice(0, 3))); }
+}
+async function upShare(id) {
+  const it = upItem(id), b = $("#upShare"); if (!it) return;
+  const text = `${it.title_edit || it.title}\n\n${it.description || ""}`;
+  try { await navigator.clipboard.writeText(text); } catch { /* 복사 불가 */ }
+  if (UPSHARE && UPSHARE.id === id) {
+    if (navigator.canShare && navigator.canShare({ files: [UPSHARE.file] })) {
+      try { await navigator.share({ files: [UPSHARE.file], title: it.title_edit || it.title, text }); toast("유튜브를 고르고, 제목·설명은 붙여넣기 하세요"); } catch { /* 취소 */ }
+    } else { const a = document.createElement("a"); a.href = URL.createObjectURL(UPSHARE.file); a.download = UPSHARE.file.name; a.click(); toast("영상을 저장했어요 — 유튜브 앱에서 올려 주세요"); }
+    return;
+  }
+  b.disabled = true; b.textContent = "영상 받는 중…";
+  try {
+    const r = await fetch(it.video_url); if (!r.ok) throw new Error(r.status);
+    UPSHARE = { id, file: new File([await r.blob()], (it.id || "video") + ".mp4", { type: "video/mp4" }) };
+    b.disabled = false; b.textContent = "📱 유튜브 앱으로 보내기 (한 번 더 누르기)"; toast("제목·설명을 복사했어요");
+  } catch { b.disabled = false; b.textContent = "📱 폰 유튜브 앱으로 직접 올리기"; toast("영상을 못 받았어요 — 잠시 후 다시 해 주세요"); }
+}
+async function upBuild() {
+  if (!token()) return openSheet(noTokenSheet(""));
+  try { await gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { action: "build", item: "", channel: "" } }) });
+    toast("🔄 대기열 새로고침 중 — 1분 뒤 화면을 당겨 새로고침하세요"); } catch (e) { openSheet(tokenFixSheet(String(e.message).slice(0, 3))); }
 }
 
 /* ───────── 화면: 파이프라인 (영상 외 자동화) ───────── */
@@ -953,6 +1047,14 @@ document.addEventListener("click", (e) => {
     if (note && note.trim()) dispatch(`feedback add ${q(pv.dataset.pvfile)} ${t.toFixed(1)} ${x.toFixed(3)} ${y.toFixed(3)} ${q(note.trim().slice(0, 200))}`, "", "영상 피드백");
     return;
   }
+  const upq = e.target.closest("[data-upq]");
+  if (upq) { openSheet(upSheet(upq.dataset.upq)); refreshSecrets().then(() => { const g = $("#upGo"); if (g && !$("#sheet").hidden) { const id = g.dataset.id; $("#sheetBody").innerHTML = upSheet(id); } }); return; }
+  const upch = e.target.closest("[data-upch]");
+  if (upch) { upch.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === upch)); return; }
+  if (e.target.id === "upGo") return upGo(e.target.dataset.id);
+  if (e.target.id === "upShare") return upShare(e.target.dataset.id);
+  if (e.target.closest("[data-upbuild]")) return upBuild();
+  if (e.target.closest("[data-uphelp]")) { e.preventDefault(); return openSheet(upHelpSheet()); }
   const sec = e.target.closest("[data-sec]");
   if (sec) { openSheet(secretSheet(sec.dataset.sec)); setTimeout(() => $("#secVal") && $("#secVal").focus(), 50); return; }
   if (e.target.id === "secBtn") return saveSecret(e.target.dataset.name);

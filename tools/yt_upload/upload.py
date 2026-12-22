@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""대기열(data/upload_queue.json)의 영상 한 편을 골라 유튜브 채널에 올린다. 앱에서 '올리기'를 누른 영상만 실행된다.
+
+방법 (GitHub Secrets에 있는 것 순서대로):
+  1) Upload-Post (UPLOADPOST_API_KEY) — 무료 월 10편, 검증된 구글 앱이라 '공개'로 올라감.
+  2) 내 구글 앱 (YT_REFRESH_<채널키 대문자> + GOOGLE_OAUTH_CLIENT_ID/SECRET) — 구글 심사 전에는 '비공개'로 잠김.
+키 값은 출력·파일 어디에도 남기지 않는다. 표준 라이브러리만 쓴다.
+사용: python tools/yt_upload/upload.py --id bs-story6_mirror_town --channel blocksull
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+QUEUE = ROOT / "data" / "upload_queue.json"
+CHANNELS = ROOT / "data" / "upload_channels.json"
+UA = {"User-Agent": "link-yt-upload/1.0"}
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def http(url, data=None, headers=None, method=None, timeout=600):
+    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})}, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read()
+
+
+def shorts_title(it):
+    t = (it.get("title_edit") or it["title"]).strip()[:90]
+    return t if "#shorts" in t.lower() else (t + " #shorts")[:100]
+
+
+def multipart(fields, files):
+    b = uuid.uuid4().hex
+    out = bytearray()
+    for k, v in fields:
+        out += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n".encode() + str(v).encode() + b"\r\n"
+    for k, name, data, ctype in files:
+        out += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"; filename=\"{name}\"\r\nContent-Type: {ctype}\r\n\r\n".encode()
+        out += data + b"\r\n"
+    out += f"--{b}--\r\n".encode()
+    return bytes(out), f"multipart/form-data; boundary={b}"
+
+
+def via_uploadpost(it, ch, video, key):
+    fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("platform[]", "youtube"),
+              ("title", shorts_title(it)), ("youtube_title", shorts_title(it)),
+              ("description", it.get("description", "")), ("privacyStatus", it.get("privacy", "public")),
+              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", "20" if it["source"] == "blocksull" else "27")]
+    fields += [("tags[]", t) for t in it.get("tags", [])]
+    body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
+    code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
+    txt = resp.decode("utf-8", "replace")
+    if code >= 300:
+        raise RuntimeError(f"Upload-Post {code}: {txt[:300]}")
+    m = re.search(r"(?:youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)([\w-]{11})", txt) or re.search(r'"video_id"\s*:\s*"([\w-]{11})"', txt)
+    return {"method": "uploadpost", "youtube_id": m.group(1) if m else "", "locked_private": False, "note": "" if m else txt[:200]}
+
+
+def via_google(it, ch, video, refresh):
+    tok = urllib.parse.urlencode({"client_id": os.environ["GOOGLE_OAUTH_CLIENT_ID"], "client_secret": os.environ["GOOGLE_OAUTH_CLIENT_SECRET"],
+                                  "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
+    code, _, r = http("https://oauth2.googleapis.com/token", tok, {"Content-Type": "application/x-www-form-urlencoded"}, "POST", 60)
+    if code != 200:
+        raise RuntimeError(f"구글 로그인 갱신 실패 {code} — 채널을 다시 연결해 주세요")
+    access = json.loads(r)["access_token"]
+    meta = {"snippet": {"title": shorts_title(it), "description": it.get("description", ""), "tags": it.get("tags", []),
+                        "categoryId": "20" if it["source"] == "blocksull" else "27", "defaultLanguage": "ko"},
+            "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    code, h, r = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                      json.dumps(meta).encode(), {"Authorization": f"Bearer {access}", "Content-Type": "application/json; charset=UTF-8",
+                                                  "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))}, "POST", 60)
+    loc = h.get("Location") or h.get("location")
+    if code != 200 or not loc:
+        raise RuntimeError(f"유튜브 업로드 시작 실패 {code}: {r.decode('utf-8', 'replace')[:300]}")
+    code, _, r = http(loc, video, {"Content-Type": "video/mp4"}, "PUT", 900)
+    if code not in (200, 201):
+        raise RuntimeError(f"유튜브 업로드 실패 {code}: {r.decode('utf-8', 'replace')[:300]}")
+    v = json.loads(r)
+    return {"method": "google", "youtube_id": v["id"], "locked_private": v.get("status", {}).get("privacyStatus") != "public"}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id", required=True)
+    ap.add_argument("--channel", required=True)
+    a = ap.parse_args()
+    q = json.loads(QUEUE.read_text(encoding="utf-8"))
+    chs = {c["key"]: c for c in json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"]}
+    it = next((i for i in q["items"] if i["id"] == a.id), None)
+    ch = chs.get(a.channel)
+    if not it or not ch:
+        sys.exit(f"대기열에 {a.id} 또는 채널 {a.channel}이 없어요")
+    if it.get("status") == "uploaded":
+        sys.exit(f"이미 올린 영상이에요 ({it.get('youtube_id')}) — 두 번 올리지 않아요")
+
+    upkey = os.getenv("UPLOADPOST_API_KEY", "").strip()
+    refresh = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", a.channel.upper()), "").strip()
+    if not upkey and not refresh:
+        it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
+    else:
+        code, _, video = http(it["video_url"], timeout=300)
+        if code != 200 or len(video) < 10000:
+            it.update({"status": "failed", "error": f"영상 파일을 못 받음 ({code})", "channel": a.channel})
+        else:
+            try:
+                res = via_uploadpost(it, ch, video, upkey) if upkey else via_google(it, ch, video, refresh)
+                it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
+                it.pop("error", None)
+                if res.get("youtube_id"):
+                    it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
+            except Exception as e:  # 키 값은 메시지에 들어가지 않음
+                msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
+                it.update({"status": "failed", "error": msg[:300], "channel": a.channel})
+    q["updated"] = now()
+    QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(("✅ 올림: " + it.get("youtube_url", it["id"])) if it["status"] == "uploaded" else ("⚠️ " + it.get("error", "")))
+    if it["status"] != "uploaded":
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

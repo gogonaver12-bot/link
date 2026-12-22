@@ -1,0 +1,42 @@
+"""영상 올리기 대기열: 도트 원리 upload.txt 해석, 쇼츠 제목, 중복 업로드 막기."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "tools" / "yt_upload" / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_parse_upload_txt():
+    bq = load("build_queue")
+    t, d, tags = bq.parse_upload_txt("제목입니다\n\n설명 한 줄\n\n#심장 #shorts #pixelart\n")
+    assert t == "제목입니다" and "설명 한 줄" in d and tags == ["심장", "shorts", "pixelart"]
+
+
+def test_shorts_title():
+    up = load("upload")
+    assert up.shorts_title({"title": "거울 마을"}).endswith("#shorts")
+    assert up.shorts_title({"title": "a #Shorts"}) == "a #Shorts"
+    assert len(up.shorts_title({"title": "가" * 200})) <= 100
+
+
+def test_no_double_upload(tmp_path, monkeypatch):
+    up = load("upload")
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps({"items": [{"id": "x", "status": "uploaded", "youtube_id": "abc", "source": "dot", "title": "t"}]}))
+    c = tmp_path / "c.json"
+    c.write_text(json.dumps({"channels": [{"key": "dot", "name": "도트"}]}))
+    monkeypatch.setattr(up, "QUEUE", q)
+    monkeypatch.setattr(up, "CHANNELS", c)
+    monkeypatch.setattr(up, "http", lambda *a, **k: pytest.fail("업로드하면 안 됨"))
+    monkeypatch.setattr("sys.argv", ["x", "--id", "x", "--channel", "dot"])
+    with pytest.raises(SystemExit):
+        up.main()
