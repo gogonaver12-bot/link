@@ -1,0 +1,26 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -2.1,
+ "frames": 600,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "2,000rpm에서 한 사이클 0.06초",
+   "calc": "2*60/2000",
+   "value": 0.06
+  },
+  {
+   "claim": "느린 화면 1/83 (한 행정 2박, 96bpm)",
+   "calc": "(60/96*8)/(2*60/2000)",
+   "value": 83.333
+  },
+  {
+   "claim": "4기통 화면 1/42 (한 행정 1박)",
+   "calc": "(60/96*4)/(2*60/2000)",
+   "value": 41.667
+  }
+ ],
+ "needs_cross_ai_review": true
+}

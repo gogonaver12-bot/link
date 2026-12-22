@@ -1,6 +1,6 @@
 """한 편 묶음 만들기: 노래 → 영상(노래 박자에 맞춤) → 점검 → 썸네일 → 올리기용 글(제목·설명·태그).
 사용: python3 make_package.py episodes/ep001-heart
-결과: 폴더 안에 song.wav/json, video.mp4, thumb.png, upload.txt, check.json"""
+결과: 폴더 안에 song.wav/json, beat.mp3, video.mp4, thumb.png, upload.txt, check.json"""
 import sys, os, json, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -14,10 +14,17 @@ def run(cmd, env=None):
 
 # 1) 노래 따로 만들기
 s = spec['song']; song = os.path.join(ep, 'song')
-run([py, os.path.join(ROOT, 'music_make.py'), song, '--bpm', str(s['bpm']), '--bars', str(s['bars']), '--style', s['style'], '--seed', str(s['seed'])])
+shared = os.path.join(HERE, 'beats', os.path.basename(ep), 'beat')   # 비트 스레드가 만든 비트가 있으면 그걸 씀
+if s.get('use_shared_beat', True) and os.path.exists(shared + '.json'):
+    import shutil; shutil.copy(shared + '.wav', song + '.wav'); shutil.copy(shared + '.json', song + '.json')
+else:
+    run([py, os.path.join(ROOT, 'music_make.py'), song, '--bpm', str(s['bpm']), '--bars', str(s['bars']), '--style', s['style'], '--seed', str(s['seed'])])
 # 2) 영상: 장면 코드가 노래 박자표(song.json)를 읽어 움직임을 맞춤
 video = os.path.join(ep, 'video.mp4'); env = {'SONG': song}
-run([py, os.path.join(ROOT, spec['renderer']), video], env)
+if spec.get('episode_module'):
+    env['EP'] = spec['episode_module']; run([py, os.path.join(ROOT, 'dp_render.py'), video], env)
+else:
+    run([py, os.path.join(ROOT, spec['renderer']), video], env)
 # 소리 크기 -14 LUFS 근처로
 def lufs(f):
     o = subprocess.run(['ffmpeg', '-i', f, '-af', 'loudnorm=print_format=summary', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -27,6 +34,12 @@ L, TP = lufs(video)
 tmp = video + '.tmp.mp4'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video, '-c:v', 'copy', '-af', f'volume={-14 - L:.2f}dB,alimiter=limit=0.82:level=false', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], check=True)
 os.replace(tmp, video); L, TP = lufs(video)
+lim = 0.82
+for _ in range(3):   # 꼭짓점이 -1dB를 넘으면 리미터를 낮춰 다시
+    if TP < -1: break
+    lim *= 0.85
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video, '-c:v', 'copy', '-af', f'volume={-14 - L:.2f}dB,alimiter=limit={lim:.3f}:level=false', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], check=True)
+    os.replace(tmp, video); L, TP = lufs(video)
 # 3) 점검: 멈춘 화면, 소리, 계산 사실
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-vf', 'scale=135:240', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout
 v = np.frombuffer(raw, np.uint8).reshape(-1, 240, 135).astype(float); d = np.abs(np.diff(v, axis=0)).mean((1, 2))
@@ -50,6 +63,8 @@ for i, (txt, col) in enumerate([(spec['thumb']['line1'], (255, 255, 255)), (spec
     for dx, dy in [(-8, 0), (8, 0), (0, -8), (0, 8), (8, 8)]: dr.text((x + dx, y + dy), txt, font=f, fill=(5, 6, 14))
     dr.text((x, y), txt, font=f, fill=col)
 im.save(png)
+# 4-2) 비트: 노래만 따로 받을 수 있게 beat.mp3 (-14 LUFS)
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', song + '.wav', '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '192k', os.path.join(ep, 'beat.mp3')], check=True)
 # 5) 올리기용 글
 tags = spec['tags']
 up = [spec['title'], '', *spec['description'], '', '출처', *[f"• {x['claim']}: {x['source'] if x['source'] != '계산' else x['calc'].replace('*', '×')}" for x in spec['facts']], '', ' '.join('#' + t for t in tags)]
