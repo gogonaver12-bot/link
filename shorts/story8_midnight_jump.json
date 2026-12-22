@@ -1,0 +1,648 @@
+{
+ "series": "블록sull",
+ "episode": 4,
+ "clip_tag": "story8_midnight_jump",
+ "out_name": "story8_midnight_jump",
+ "title": "밤 12시에 절대 점프하면 안 되는 서버｜로블록스 스토리",
+ "title_bar": [
+  "밤 12시에 점프하면",
+  "사라지는 서버"
+ ],
+ "thumb_text": "점프 금지 서버",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "점프한다면",
+  "절대 안 하면"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "괴담",
+  "반전",
+  "shorts"
+ ],
+ "description": "밤 12시, 이 서버에서 점프하면 생기는 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 서버에는 규칙이 딱 하나 있다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       14
+      ],
+      "walk_to": [
+       1,
+       5
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.5
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.63,
+   "dur": 2.63,
+   "voice_len": 2.18
+  },
+  {
+   "id": "s02",
+   "role": "sys",
+   "line": "밤 열두 시, 점프 금지.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "red_sky": 0.1,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       4
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      1.8,
+      9
+     ],
+     "tgt": [
+      0,
+      14,
+      -26
+     ],
+     "eye2": [
+      5,
+      1.7,
+      6
+     ],
+     "fov": 46
+    }
+   },
+   "sfx": [
+    "chime",
+    "sting"
+   ],
+   "rec": 2.97,
+   "dur": 2.97,
+   "voice_len": 2.52
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다들 웃었다. 장난인 줄 알았으니까.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       -2
+      ],
+      "face_to": 0,
+      "pose": "laugh",
+      "face": "laugh"
+     },
+     {
+      "who": "hero",
+      "at": [
+       3,
+       4
+      ],
+      "face_to": "ranker"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "ranker"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -9,
+      9,
+      12
+     ],
+     "tgt": [
+      0,
+      2,
+      -2
+     ],
+     "eye2": [
+      -6,
+      8,
+      10
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 3.75,
+   "dur": 3.75,
+   "voice_len": 3.3
+  },
+  {
+   "id": "s04",
+   "role": "rank",
+   "line": "이거 뻥이지? 내가 뛰어볼게.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       -2
+      ],
+      "face_to": "hero",
+      "pose": "raise",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.85
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       3,
+       4
+      ],
+      "face_to": "ranker",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "ranker",
+     "side": -1
+    }
+   },
+   "sfx": [],
+   "speaker": "랭커",
+   "rec": 3.21,
+   "dur": 3.21,
+   "voice_len": 2.76
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그 순간, 그 친구가 공중에서 멈췄다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "clock_strike": true,
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       -2
+      ],
+      "jump": [
+       0.12,
+       3.2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      1.2,
+      6
+     ],
+     "tgt": [
+      0,
+      5.5,
+      -2
+     ],
+     "eye2": [
+      2.4,
+      1.1,
+      4.6
+     ],
+     "fov": 50,
+     "shake": [
+      0.3,
+      0.6
+     ],
+     "shake_amp": 0.2
+    },
+    "flash": 0.3,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "glitch@0.3",
+    "boom@0.3"
+   ],
+   "rec": 3.59,
+   "dur": 3.59,
+   "voice_len": 3.14
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "다음 날, 접속자 목록에서 그 이름이 사라졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       -2
+      ],
+      "y": 3.2,
+      "face_to": 0,
+      "pose": "raise",
+      "face": "shock",
+      "vanish_at": 0.35
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.35,
+      "pos": [
+       0,
+       6,
+       -2
+      ],
+      "color": [
+       255,
+       60,
+       60
+      ],
+      "n": 50
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "ranker"
+    }
+   },
+   "sfx": [
+    "glitch@0.35"
+   ],
+   "rec": 3.93,
+   "dur": 3.93,
+   "voice_len": 3.48
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그리고 오늘 밤, 나한테 메시지가 왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "neutral",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "chime@0.5"
+   ],
+   "rec": 3.34,
+   "dur": 3.34,
+   "voice_len": 2.89
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "위로 올라오지 마. 여기 진짜 이상해.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        80,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    },
+    "dark": 0.15
+   },
+   "sfx": [
+    "sting"
+   ],
+   "speaker": "사라진 랭커",
+   "rec": 2.74,
+   "dur": 2.74,
+   "voice_len": 2.29
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "보낸 사람은, 어제 사라진 그 친구였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 180,
+      "face": "shock"
+     },
+     {
+      "who": "s0",
+      "id": "f0",
+      "at": [
+       -6,
+       -8
+      ],
+      "y": 13,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s1",
+      "id": "f1",
+      "at": [
+       -2,
+       -12
+      ],
+      "y": 15.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s2",
+      "id": "f2",
+      "at": [
+       3,
+       -9
+      ],
+      "y": 12.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s3",
+      "id": "f3",
+      "at": [
+       7,
+       -13
+      ],
+      "y": 16,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s4",
+      "id": "f4",
+      "at": [
+       0,
+       -16
+      ],
+      "y": 18,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s5",
+      "id": "f5",
+      "at": [
+       -8,
+       -15
+      ],
+      "y": 17.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "ranker",
+      "id": "fr",
+      "at": [
+       1,
+       -6
+      ],
+      "y": 9.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "sad",
+      "glow_eyes": 0.3
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      4.5,
+      1.6,
+      8
+     ],
+     "tgt": [
+      1,
+      4,
+      3
+     ],
+     "eye2": [
+      3.5,
+      1.3,
+      7
+     ],
+     "tgt2": [
+      0,
+      13,
+      -10
+     ],
+     "fov": 58
+    }
+   },
+   "sfx": [
+    "sting",
+    "boom@0.85"
+   ],
+   "rec": 3.52,
+   "dur": 3.52,
+   "voice_len": 3.07
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 점프한다? 안 한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.68,
+   "dur": 3.68,
+   "voice_len": 3.23
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "점프한다면 좋아요, 절대 안 하면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3
+    }
+   },
+   "sfx": [],
+   "rec": 6.37,
+   "dur": 6.37,
+   "voice_len": 4.52
+  }
+ ]
+}
