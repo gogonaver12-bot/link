@@ -365,7 +365,7 @@ function viewHome() {
     ${big('data-go="#make"', "film", "영상 만들기", "쇼츠·다큐·공포/뉴스")}
     ${big('data-go="#story"', "story", "드라마 만들기", "회차형 AI 드라마")}
     ${big('data-go="#upload"', "upload", "영상 올리기", wait ? `올릴 영상 ${wait}편` : "확인하고 올리기")}
-    ${big('data-go="#videos"', "play", "영상 보기", "만든 영상·조회수")}
+    ${big('data-go="#videos"', "play", "영상 보기", "아직 안 올린 영상")}
     ${big('data-open="log"', "money", "매출 기록", "번 돈·쓴 돈 적기")}
   </div>
   <div class="section-title"><h2>숫자 한눈에</h2></div>
@@ -692,26 +692,25 @@ function viewUpload() {
   return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${upQueueBlock()}`;
 }
 /* ───────── 화면: 영상 확인 ───────── */
-function viewVideos() {
+function viewVideos() {  // 아직 안 올린 영상만 (올라간 영상은 화면에서만 숨김 · 파일·유튜브는 그대로)
   if (D.empty) return `<div class="skeleton"></div>`;
-  const V = D.videos || [], views = V.reduce((a, v) => a + v.views, 0);
-  const best = V.slice().sort((a, b) => b.views - a.views)[0];
-  const yid = (v) => encodeURIComponent(v.id);
-  return `<h1 class="page">영상 보기</h1><p class="sub">방금 만든 영상과 올린 영상 성적 · 누르면 바로 재생</p>
-  <div class="kpis"><div class="card kpi"><div class="lbl">올린 영상</div><div class="num">${V.length}</div></div>
-    <div class="card kpi"><div class="lbl">총 조회수</div><div class="num">${views.toLocaleString()}</div></div></div>
-  ${(D.previews || []).length ? `<div class="section-title"><h2>방금 만든 영상 (미리보기)</h2></div><div class="pv">${D.previews.map((p) => `
+  const norm = (t) => String(t || "").replace(/\s+/g, "").toLowerCase();
+  const upped = new Set([...(D.videos || []).map((v) => norm(v.title)), ...(UPQ.items || []).filter((i) => i.status === "uploaded").map((i) => norm(i.title_edit || i.title))]);
+  const wait = (UPQ.items || []).filter((i) => i.status !== "uploaded");
+  const pv = (D.previews || []).filter((p) => !upped.has(norm(p.title)));
+  const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 다시 올리기" };
+  return `<h1 class="page">영상 보기</h1><p class="sub">아직 안 올린 영상만 보여요 · 누르면 바로 재생</p>
+  ${wait.length ? `<div class="section-title"><h2>올릴 영상 ${wait.length}편</h2><a href="#upload">올리기 화면으로</a></div>
+    <div class="vgrid">${wait.map((it) => `<a class="vcard tap" role="button" data-upq="${esc(it.id)}">
+      <div class="thumb">${it.thumb_url ? `<img loading="lazy" alt="" src="${esc(it.thumb_url)}">` : ""}<span class="badge">${UPST2[it.status] || "올릴 차례"}</span></div>
+      <div class="t clamp2">${esc(it.title_edit || it.title)}</div><div class="m">${({ dot: "도트 원리", whatif_ko: "만약에 한국어", whatif_en: "만약에 영어", whatif: "만약에", blocksull: "로블록스" })[it.source] || esc(it.source || "")}</div></a>`).join("")}</div>` : ""}
+  ${pv.length ? `<div class="section-title"><h2>방금 만든 영상 ${pv.length}편</h2></div><div class="pv">${pv.map((p) => `
     <div class="pv-item"><div class="pv-wrap"><video src="previews/${encodeURIComponent(p.file)}" controls playsinline preload="metadata" data-pvfile="${esc(p.file)}"></video></div>
       <div class="t clamp2">${esc(p.title)}</div><div class="m">${esc(p.date)}</div>
       <button class="btn small ghost" style="margin-top:6px;width:100%" data-pin="${esc(p.file)}">고칠 곳 찍기</button></div>`).join("")}</div>
-    <p class="sub" style="margin-top:4px">누르고 → 영상을 멈춘 화면에서 고칠 자리를 톡 → 한 줄 메모 · 다음 영상부터 반영돼요</p>` : ""}
-  ${best && best.views ? `<div class="card" style="margin-top:10px"><div class="m">최고 조회</div><div class="t">${esc(best.title)} · ${best.views.toLocaleString()}회</div></div>` : ""}
-  ${V.length ? `<div class="vgrid">${V.map((v, k) => `<a class="vcard" href="https://youtube.com/shorts/${yid(v)}" target="_blank" rel="noopener noreferrer" data-video="${k}">
-      <div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${yid(v)}/oardefault.jpg" data-fb="https://i.ytimg.com/vi/${yid(v)}/hqdefault.jpg">
-      ${v.private ? '<span class="badge">비공개</span>' : ""}<span class="views">▶ ${v.views.toLocaleString()}</span></div>
-      <div class="t clamp2">${esc(v.title)}</div><div class="m">${v.likes}${v.date ? " · " + esc(v.date.slice(5)) : ""}${v.channel === "new" ? " · F ai-LAB" : v.channel === "story" ? " · 드라마 채널" : ""}</div></a>`).join("")}</div>`
-    : empty("", "아직 올린 영상이 없어요", "영상 만들기에서 만들기를 눌러 보세요", { attr: 'data-go="#make"', label: "영상 만들러 가기" })}
-  <div class="btns"><a class="btn ghost" href="https://studio.youtube.com/" target="_blank" rel="noopener">유튜브 스튜디오</a></div>`;
+    <p class="sub" style="margin-top:4px">고칠 곳 찍기 → 멈춘 화면에서 고칠 자리를 톡 → 한 줄 메모 · 다음 영상부터 반영돼요</p>` : ""}
+  ${!wait.length && !pv.length ? empty("play", "안 올린 영상이 없어요", "새 영상을 만들면 여기에 떠요", { attr: 'data-go="#make"', label: "영상 만들러 가기" }) : ""}
+  <p class="note">이미 올라간 영상은 여기서 숨겼어요(지운 게 아니에요). <a href="https://studio.youtube.com/" target="_blank" rel="noopener">유튜브 스튜디오</a>에서 볼 수 있어요.</p>`;
 }
 
 /* ───────── 영상 올리기 대기열: 영상마다 민님이 '올리기'를 눌러야만 올라감 ───────── */
@@ -734,7 +733,6 @@ function upQueueBlock() {
       ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
   return `<div class="section-title"><h2>올리기 대기 (${wait.length})</h2><button data-upbuild="1">새로고침</button></div>
     ${wait.length ? wait.map(card).join("") : `<div class="card"><div class="m">올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요.</div></div>`}
-    ${done.length ? `<details style="margin:6px 0 14px"><summary class="m">올린 영상 ${done.length}편</summary>${done.map(card).join("")}</details>` : ""}
     <p class="sub"><a href="#" data-uphelp="1">채널 연결하는 법</a></p>`;
 }
 function upSheet(id) {
