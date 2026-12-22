@@ -11,6 +11,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const P = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.5-flash'], auto: /^gemini-[\d.]+-(pro|flash)(-preview)?$/ },
   nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['openai/gpt-oss-120b', 'qwen/qwen3-235b-a22b', 'meta/llama-4-maverick-17b-128e-instruct', 'deepseek-ai/deepseek-v3.1', 'meta/llama-3.3-70b-instruct'], auto: /^(?!.*(vision|embed|guard|reward|vl|nemoretriever|rerank|parse|safety|riva|translate|coder|math|medical|4b|8b|1b|3b|mini|nano)).*(llama-3\.3-70b|llama-4|gpt-oss|qwen3|deepseek-v3|nemotron-super|nemotron-ultra)/i },
+  groq: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'moonshotai/kimi-k2-instruct'] },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
 

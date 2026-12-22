@@ -22,6 +22,7 @@ jobs:
           CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
           GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           PROMPT: ${{ github.event.inputs.prompt }}
           AI: ${{ github.event.inputs.ai }}
         run: node ai-relay/run.js "$PROMPT" "$AI"
