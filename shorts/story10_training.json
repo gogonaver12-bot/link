@@ -1,0 +1,632 @@
+{
+ "series": "블록sull",
+ "episode": 6,
+ "clip_tag": "story10_training",
+ "out_name": "story10_training",
+ "title": "모두가 놀 때 혼자 훈련한 신입의 결말｜로블록스 스토리",
+ "title_bar": [
+  "모두가 놀 때",
+  "혼자 훈련한 신입"
+ ],
+ "thumb_text": "백 일의 결과",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "노력파면",
+  "재능파면"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "노력",
+  "역전",
+  "반전",
+  "shorts"
+ ],
+ "description": "모두가 놀 때 혼자 훈련한 신입, 대회 날 생긴 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "다들 밤새 파티할 때,",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "s0",
+      "at": [
+       -3,
+       2
+      ],
+      "face_to": 30,
+      "pose": "dance",
+      "face": "laugh"
+     },
+     {
+      "who": "s1",
+      "at": [
+       2,
+       3
+      ],
+      "face_to": -40,
+      "pose": "dance",
+      "face": "laugh"
+     },
+     {
+      "who": "s2",
+      "at": [
+       -1,
+       6
+      ],
+      "face_to": 170,
+      "pose": "dance",
+      "face": "laugh"
+     },
+     {
+      "who": "s3",
+      "at": [
+       4,
+       7
+      ],
+      "face_to": 200,
+      "pose": "dance",
+      "face": "laugh"
+     },
+     {
+      "who": "s4",
+      "at": [
+       -5,
+       6
+      ],
+      "face_to": 120,
+      "pose": "dance",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      7,
+      14
+     ],
+     "tgt": [
+      0,
+      2.5,
+      4
+     ],
+     "eye2": [
+      7,
+      6,
+      12
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 1.98,
+   "dur": 1.98,
+   "voice_len": 1.53
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "나는 혼자 달렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -4,
+       16
+      ],
+      "walk_to": [
+       -4,
+       -6
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "tracking",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 1.94,
+   "dur": 1.94,
+   "voice_len": 1.49
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "야, 그런다고 뭐가 달라지냐?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       3,
+       4
+      ],
+      "face_to": "hero",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.85
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       0
+      ],
+      "face_to": "leader",
+      "face": "neutral"
+     },
+     {
+      "who": "s2",
+      "at": [
+       -1,
+       6
+      ],
+      "face_to": 170,
+      "pose": "dance",
+      "face": "laugh"
+     },
+     {
+      "who": "s3",
+      "at": [
+       4,
+       7
+      ],
+      "face_to": 200,
+      "pose": "dance",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "leader",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "laugh@0.5"
+   ],
+   "speaker": "파티 대장",
+   "rec": 2.42,
+   "dur": 2.42,
+   "voice_len": 1.97
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "매일 밤, 백 일 동안.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -4,
+       14
+      ],
+      "walk_to": [
+       -4,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.5
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.28,
+   "dur": 2.28,
+   "voice_len": 1.83
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그리고 서버 대회 날.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       4
+      ],
+      "face_to": 0,
+      "face": "determined"
+     },
+     {
+      "who": "ranker",
+      "at": [
+       2,
+       4
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      0,
+      9,
+      22
+     ],
+     "tgt": [
+      0,
+      3,
+      4
+     ],
+     "eye2": [
+      0,
+      7,
+      18
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 1.96,
+   "dur": 1.96,
+   "voice_len": 1.51
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "상대는 서버 랭킹 일 위였다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       2,
+       4
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "low",
+     "on": "ranker"
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 2.58,
+   "dur": 2.58,
+   "voice_len": 2.13
+  },
+  {
+   "id": "s07",
+   "role": "sys",
+   "line": "대결 시작.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       8
+      ],
+      "walk_to": [
+       -2,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0.3,
+       1
+      ],
+      "face_to": 180,
+      "face": "determined"
+     },
+     {
+      "who": "ranker",
+      "at": [
+       2,
+       8
+      ],
+      "walk_to": [
+       2,
+       -3
+      ],
+      "pose": "run",
+      "walk_span": [
+       0.3,
+       1
+      ],
+      "face_to": 180,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      0,
+      4,
+      -12
+     ],
+     "tgt": [
+      0,
+      3,
+      6
+     ],
+     "eye2": [
+      0,
+      3.6,
+      -9
+     ],
+     "fov": 50
+    },
+    "flash": 0.25,
+    "flash_amt": 0.35
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 1.5,
+   "dur": 1.5,
+   "voice_len": 0.9
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "모두가 내가 질 거라고 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       -4
+      ],
+      "face_to": 180,
+      "face": "determined"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 2.36,
+   "dur": 2.36,
+   "voice_len": 1.91
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "하지만 백 일은 거짓말을 안 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       6
+      ],
+      "walk_to": [
+       -2,
+       -14
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     },
+     {
+      "who": "ranker",
+      "at": [
+       2,
+       4
+      ],
+      "walk_to": [
+       2,
+       -8
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "tracking",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "whoosh@0.4"
+   ],
+   "rec": 2.78,
+   "dur": 2.78,
+   "voice_len": 2.33
+  },
+  {
+   "id": "s10",
+   "role": "sys",
+   "line": "우승, 신입 플레이어.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       -14
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "laugh"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.15,
+      "pos": [
+       -2,
+       7,
+       -14
+      ],
+      "color": [
+       255,
+       215,
+       80
+      ],
+      "n": 70
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "shock",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "low",
+     "on": "hero"
+    },
+    "flash": 0.15,
+    "flash_amt": 0.4,
+    "flash_col": [
+     255,
+     220,
+     120
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.15"
+   ],
+   "rec": 2.38,
+   "dur": 2.38,
+   "voice_len": 1.93
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "당신은 노력파다? 재능파다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       -14
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.21,
+   "dur": 3.21,
+   "voice_len": 2.76
+  },
+  {
+   "id": "s12",
+   "role": "narr",
+   "line": "노력파면 좋아요, 재능파면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -2,
+       -14
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3
+    }
+   },
+   "sfx": [],
+   "rec": 6.1,
+   "dur": 6.1,
+   "voice_len": 4.25
+  }
+ ]
+}
