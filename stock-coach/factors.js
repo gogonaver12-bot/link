@@ -89,7 +89,7 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = +(process.env.Y0 || 2015), Y1 
   fs.writeFileSync(`out/${OUT}.json`, JSON.stringify(res, null, 1));
   const P = v => (v * 100).toFixed(1) + '%';
   const md = [`# 팩터 방식 연도별 걷기 전진 ${Y0}~${Y1}` + (FULL ? ' — 상장폐지 종목 포함' : '') + ' (' + res.at.slice(0, 10) + ')', '',
-    `7년 누적: 해마다 고르기 **${P(res.totalWalk)}** · 그냥 들고 있기 ${P(res.totalHold)}`,
+    `${Y1 - Y0 + 1}년 누적: 해마다 고르기 **${P(res.totalWalk)}** · 그냥 들고 있기 ${P(res.totalHold)}`,
     ...FIX.map(n => `- 고정 '${n}': ${P(res.totalFixed[n])}`), '',
     '| 해 | 고른 방식 | 결과 | 들고 있기 | ' + FIX.join(' | ') + ' |', '|---|---|---|---|' + FIX.map(() => '---|').join(''),
     ...years.map(x => `| ${x.year} | ${x.pick} | ${P(x.ret)} | ${P(x.hold)} | ` + FIX.map(n => P(x.fixed[n])).join(' | ') + ' |'), '', res.note, '숫자는 과거 시뮬레이션이지 앞으로의 보장이 아님. 투자 결정은 본인 몫, 손실 가능.'].join('\n');
