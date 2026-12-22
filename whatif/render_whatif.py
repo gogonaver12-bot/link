@@ -6,7 +6,7 @@ import numpy as np, subprocess, sys, math, os
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 import chip
 from worldmap import masks
 
@@ -26,8 +26,12 @@ def ramp(*hs): return np.array([c(h) for h in hs])
 CIRC = 40075.0                     # 적도 둘레 km
 SIDEREAL_H = 23 + 56 / 60 + 4 / 3600  # 항성일
 V_EQ = CIRC / SIDEREAL_H           # 1674 km/h
-SEOUL_LAT = 37.57
-V_SEOUL = V_EQ * math.cos(math.radians(SEOUL_LAT))  # 1327 km/h
+LANG = os.environ.get('WF_LANG', 'ko')
+if LANG == 'en':
+    SEOUL_LAT, CITY_LON = 40.71, -74.0   # 뉴욕
+else:
+    SEOUL_LAT, CITY_LON = 37.57, 127.0   # 서울
+V_SEOUL = V_EQ * math.cos(math.radians(SEOUL_LAT))  # 서울 1327 / 뉴욕 1269 km/h
 G_SEOUL = V_SEOUL / 3.6 / 1.0 / 9.81                  # 1초에 멈출 때 감속 G
 V_SOUND = 340.3 * 3.6              # 해수면 15도 소리 속도 1225 km/h
 V_PLANE = 900                      # 여객기 순항 약 900 km/h
@@ -116,7 +120,7 @@ def globe(img, cx, cy, R, rot, light=(-0.55, -0.35, 0.76), clouds=True, ocean_p=
     halo = (rr > 1) & (rr < (1 + 1.6 / R) ** 2)
     img[y0:y1, x0:x1][halo] = img[y0:y1, x0:x1][halo] * 0.5 + c('2a5aa8') * 0.5
     if seoul:
-        slon = (127 - rot + 540) % 360 - 180
+        slon = (CITY_LON - rot + 540) % 360 - 180
         if abs(slon) < 80:
             sx = cx + R * math.cos(math.radians(SEOUL_LAT)) * math.sin(math.radians(slon))
             sy = cy - R * math.sin(math.radians(SEOUL_LAT))
@@ -331,6 +335,23 @@ def pop_y(u, base, amt=6):
 
 def fmt(n): return f'{int(round(n)):,}'
 
+
+MPH = 1 / 1.609344
+def spd(kmh):
+    return f'{fmt(kmh * MPH)} mph' if LANG == 'en' else f'{fmt(kmh)} km/h'
+TX = {
+ 'ko': dict(top='만약에 #1', h1='지구가 1초 만에', h2='멈추면?', b1='서울은 시속', b2='{v} km로 날아가요', note='(지구 회전은 빠르게 돌린 그림)',
+   c1='지금 서울', c2='시속 {v}km로', c3='돌고 있어요', c4='(땅·건물·사람 모두 같이 돌아서', c5='아무도 못 느낌)', stop='멈춤!', s1='땅만 멈추고 나머지는', s2='시속 {v}km 그대로',
+   g1='땅에 붙어 있었다면 약 {g}G', g2='(전투기 조종사 한계 약 9G)', q='얼마나 빠르냐면', lb=['여객기', '소리', '서울', '적도'], fast='소리보다 빨라요',
+   w1='공기는 안 멈춰요', w2='적도엔 시속 {v}km 바람', w3='소리보다 빠른 폭풍이', w4='지구 한 바퀴를 휩쓸어요', o1='시간이 지나면 바다가', o2='남극·북극으로', o3='적도의 바다 불룩함(약 {b}km)이', o4='꺼지고 적도엔 거대한 대륙 하나',
+   d1='하루 = 1년', d2='6개월 낮 · 6개월 밤', d3='낮 {m}개월째', d4='한쪽은 뜨겁고, 한쪽은 얼어요', n1='다음 만약에 #2', n2='달이 사라지면?', sub='구독 = 다음 편 알림', pill='구독 = #2 알림'),
+ 'en': dict(top='BEAT SCIENCE · WHAT IF #1', h1='What if Earth', h2='stopped in 1s?', b1='New York would fly off at', b2='{v} mph', note='(spin sped up for the visual)',
+   c1='Right now, New York is', c2='spinning at', c3='{v} mph', c4='Ground, buildings and you move', c5='together, so nobody feels it', stop='STOP!', s1='Ground stops. Everything else', s2='keeps going at {v} mph',
+   g1='Bolted down: about {g} G', g2='(fighter pilot limit: about 9 G)', q='How fast is that?', lb=['Airliner', 'Sound', 'New York', 'Equator'], fast='Supersonic!',
+   w1='Air keeps moving', w2='{v} mph winds at the equator', w3='A supersonic storm', w4='sweeps the whole planet', o1='Over time, the oceans flow', o2='to the poles', o3='The {b}-mile equator bulge sinks', o4='One giant continent appears',
+   d1='1 day = 1 year', d2='6 months day · 6 months night', d3='Daylight: month {m}', d4='One side bakes, one freezes', n1='Next: WHAT IF #2', n2='No more Moon?', sub='Subscribe for #2', pill='Subscribe'),
+}[LANG]
+
 # ---- 시간표 ----
 T_STOP = 6.0
 SC = [(0, 4, 'hook'), (4, 10, 'city'), (10, 14, 'bars'), (14, 18, 'wind'), (18, 24, 'ocean'), (24, 29, 'daynight'), (29, 31.4, 'cta'), (31.4, 99, 'loop')]
@@ -348,15 +369,15 @@ def frame(fi):
     if name in ('hook', 'loop'):
         space_bg(img, t)
         tt = t if name == 'hook' else t - DUR_TOTAL
-        globe(img, W / 2, 196, 66 * (1 + 0.035 * kp), 127 - 25 + tt * 40, seoul=True, t=t)
-        ttext(lay, '비트 사이언스 · 만약에 #1', 30, (150, 160, 230))
-        ttext(lay, '지구가 1초 만에', 52, scale=2)
-        ttext(lay, '멈추면?', 90, (255, 216, 90), scale=2)
+        globe(img, W / 2, 196, 66 * (1 + 0.035 * kp), CITY_LON - 25 + tt * 40, seoul=True, t=t)
+        ttext(lay, TX['top'], 30, (150, 160, 230))
+        ttext(lay, TX['h1'], 52, scale=2)
+        ttext(lay, TX['h2'], 90, (255, 216, 90), scale=2)
         if True:
             uu = 1
-            ttext(lay, '서울은 시속', pop_y(uu, 400))
-            ttext(lay, f'{fmt(V_SEOUL)} km로 날아가요', pop_y(uu, 420), (255, 90, 90))
-        ttext(lay, '(지구 회전은 빠르게 돌린 그림)', 456, (110, 110, 150))
+            ttext(lay, TX['b1'], pop_y(uu, 400))
+            ttext(lay, TX['b2'].format(v=fmt(V_SEOUL * (MPH if LANG == 'en' else 1))), pop_y(uu, 420), (255, 90, 90))
+        ttext(lay, TX['note'], 456, (110, 110, 150))
     elif name == 'city':
         sh = (0, 0)
         if t > T_STOP:
@@ -364,11 +385,11 @@ def frame(fi):
             sh = (int(round(math.sin(t * 70) * amp)), int(round(math.cos(t * 53) * amp)))
         city(img, t, T_STOP if t > T_STOP else 1e9, sh)
         if t < T_STOP:
-            ttext(lay, '지금 서울', 30)
-            ttext(lay, f'시속 {fmt(V_SEOUL)}km로', 50, scale=2)
-            ttext(lay, '돌고 있어요', 88, scale=2)
-            ttext(lay, '(땅·건물·사람 모두 같이 돌아서', 128, (220, 230, 255))
-            ttext(lay, '아무도 못 느낌)', 146, (220, 230, 255))
+            ttext(lay, TX['c1'], 30)
+            ttext(lay, TX['c2'].format(v=fmt(V_SEOUL)), 50, scale=2)
+            ttext(lay, TX['c3'].format(v=fmt(V_SEOUL * MPH)), 88, scale=2)
+            ttext(lay, TX['c4'], 128, (220, 230, 255))
+            ttext(lay, TX['c5'], 146, (220, 230, 255))
             # 카운트다운
             cd = int(math.ceil(T_STOP - t))
             if cd <= 2: ttext(lay, f'{cd}', 190, (255, 216, 90), scale=3)
@@ -376,24 +397,24 @@ def frame(fi):
             a = t - T_STOP
             if a < 0.25:
                 fl = np.clip(1 - a / 0.25, 0, 1); img[:] = img * (1 - fl) + c('ffffff') * fl
-            ttext(lay, '멈춤!', pop_y(a, 30), (255, 80, 80), scale=3)
+            ttext(lay, TX['stop'], pop_y(a, 30), (255, 80, 80), scale=3)
             if a > 0.5:
-                ttext(lay, '땅만 멈추고 나머지는', 90)
-                ttext(lay, f'시속 {fmt(V_SEOUL)}km 그대로', 110, (255, 216, 90))
+                ttext(lay, TX['s1'], 90)
+                ttext(lay, TX['s2'].format(v=fmt(V_SEOUL * (MPH if LANG == 'en' else 1))), 110, (255, 216, 90))
             if a > 2.0:
-                ttext(lay, f'땅에 붙어 있었다면 약 {G_SEOUL:.0f}G', pop_y(a - 2.0, 150), (255, 120, 120))
-                ttext(lay, '(전투기 조종사 한계 약 9G)', 170, (200, 200, 230))
+                ttext(lay, TX['g1'].format(g=f'{G_SEOUL:.0f}'), pop_y(a - 2.0, 150), (255, 120, 120))
+                ttext(lay, TX['g2'], 170, (200, 200, 230))
     elif name == 'bars':
         bars_scene(img, u, kicks, t)
-        ttext(lay, '얼마나 빠르냐면', 30)
-        labels = [('여객기', V_PLANE), ('소리', V_SOUND), ('서울', V_SEOUL), ('적도', V_EQ)]
+        ttext(lay, TX['q'], 30)
+        labels = list(zip(TX['lb'], [V_PLANE, V_SOUND, V_SEOUL, V_EQ]))
         for i, (lb, v) in enumerate(labels):
             if u - i * BEAT * 0.8 >= 0:
                 y = (96 + i * 44) * 1.5 - 22
                 cl = [(220, 225, 235), (127, 232, 255), (255, 110, 110), (255, 216, 90)][i]
-                ttext(lay, f'{lb} {fmt(v)} km/h', y, cl, center=False, x=21)
+                ttext(lay, f'{lb} {spd(v)}', y, cl, center=False, x=21)
         if u > 2.2:
-            ttext(lay, '소리보다 빨라요', pop_y(u - 2.2, 400), (255, 216, 90), scale=2)
+            ttext(lay, TX['fast'], pop_y(u - 2.2, 400), (255, 216, 90), scale=2)
     elif name == 'wind':
         space_bg(img, t)
         cx, cy, R = W / 2, 190, 70 * (1 + 0.03 * kp)
@@ -409,10 +430,10 @@ def frame(fi):
             if 0 < rr < 110:
                 for a in range(0, 360, 3):
                     put(img, cx + (R + rr * 0.6) * math.cos(math.radians(a)), cy + (R + rr * 0.6) * math.sin(math.radians(a)), c('9adcff') if k == 0 else c('4a7ab8'))
-        ttext(lay, '공기는 안 멈춰요', 30, scale=2)
-        ttext(lay, f'적도엔 시속 {fmt(V_EQ)}km 바람', 70, (127, 232, 255))
-        ttext(lay, '소리보다 빠른 폭풍이', 400)
-        ttext(lay, '지구 한 바퀴를 휩쓸어요', 420, (255, 216, 90))
+        ttext(lay, TX['w1'], 30, scale=2)
+        ttext(lay, TX['w2'].format(v=fmt(V_EQ * (MPH if LANG == 'en' else 1))), 70, (127, 232, 255))
+        ttext(lay, TX['w3'], 400)
+        ttext(lay, TX['w4'], 420, (255, 216, 90))
     elif name == 'ocean':
         space_bg(img, t)
         p = np.clip((u - 0.6) / 4.2, 0, 1); p = p * p * (3 - 2 * p)
@@ -426,10 +447,10 @@ def frame(fi):
                 for d in range(5):
                     put(img, ax, ay - side * d, c('ffffff'))
                 put(img, ax - 1, ay - side * 3, c('ffffff')); put(img, ax + 1, ay - side * 3, c('ffffff'))
-        ttext(lay, '시간이 지나면 바다가', 30)
-        ttext(lay, '남극·북극으로', 50, (127, 232, 255), scale=2)
-        ttext(lay, f'적도의 바다 불룩함(약 {BULGE:.0f}km)이', 392)
-        ttext(lay, '꺼지고 적도엔 거대한 대륙 하나', 412, (255, 216, 90))
+        ttext(lay, TX['o1'], 30)
+        ttext(lay, TX['o2'], 50, (127, 232, 255), scale=2)
+        ttext(lay, TX['o3'].format(b=f'{BULGE * (MPH if LANG == "en" else 1):.0f}'), 392)
+        ttext(lay, TX['o4'], 412, (255, 216, 90))
         if 0 <= u - 0.0 < 2.0 and t >= 18:
             pass
     elif name == 'daynight':
@@ -446,10 +467,10 @@ def frame(fi):
                     put(img, sx + xx, sy + yy, HOT[k])
         globe(img, cx, cy, R, 127 - 30, day_mode=sun_lon, clouds=False, t=t)
         months = int(u / 5 * 6) + 1
-        ttext(lay, '하루 = 1년', 30, scale=2)
-        ttext(lay, '6개월 낮 · 6개월 밤', 70, (255, 216, 90))
-        ttext(lay, f'낮 {months}개월째', 400, (255, 160, 80))
-        ttext(lay, '한쪽은 뜨겁고, 한쪽은 얼어요', 420)
+        ttext(lay, TX['d1'], 30, scale=2)
+        ttext(lay, TX['d2'], 70, (255, 216, 90))
+        ttext(lay, TX['d3'].format(m=months), 400, (255, 160, 80))
+        ttext(lay, TX['d4'], 420)
     elif name == 'cta':
         space_bg(img, t)
         globe(img, W / 2, 196, 60 * (1 + 0.035 * kp), 127 - 20 - (2.4 - u) * 40, seoul=False, t=t)
@@ -462,14 +483,14 @@ def frame(fi):
                     sh = np.clip(0.3 + 0.7 * ((-xx - yy * 0.5) / 10 + 0.5), 0, 1)
                     k = min(4, int(sh * 4 + THR[(my + yy) % H, (mx + xx) % W]))
                     put(img, mx + xx, my + yy, ramp('2a2a30', '5a5860', '8a8890', 'b8b6bc', 'e0dee2')[k])
-        ttext(lay, '다음 만약에 #2', 30, (150, 160, 230))
-        ttext(lay, '달이 사라지면?', 52, (255, 216, 90), scale=2)
+        ttext(lay, TX['n1'], 30, (150, 160, 230))
+        ttext(lay, TX['n2'], 52, (255, 216, 90), scale=2)
         # 구독 버튼(움직임)
         bscale = 1 + 0.08 * kp
         d = ImageDraw.Draw(lay)
         bw, bh = 150 * bscale, 30 * bscale; bx, by = (TW - bw) / 2, 396 - (bh - 30) / 2
         d.rectangle([bx, by, bx + bw, by + bh], fill=(230, 30, 40, 255), outline=(10, 6, 24, 255), width=2)
-        ttext(lay, '구독 = 다음 편 알림', by + bh / 2 - 8, (255, 255, 255))
+        ttext(lay, TX['sub'], by + bh / 2 - 8, (255, 255, 255))
         hx = TW / 2 + 60 - min(1, u / 0.8) * 20; hy = 432 - min(1, u / 0.8) * 10
         d.polygon([(hx, hy), (hx + 10, hy + 22), (hx + 4, hy + 18), (hx + 2, hy + 26), (hx - 2, hy + 25), (hx, hy + 17), (hx - 6, hy + 20)], fill=(255, 255, 255, 255), outline=(10, 6, 24, 255))
     # 가운데 구독 알림(18~20.5초, 끝까지 안 보는 사람용)
@@ -477,7 +498,7 @@ def frame(fi):
         m2 = t - 18.0; sl = min(1, m2 / 0.25) * (1 if m2 < 2.2 else max(0, 1 - (m2 - 2.2) / 0.3))
         d = ImageDraw.Draw(lay); bx = TW - 8 - 124 * sl
         d.rectangle([bx, 448, bx + 120, 470], fill=(230, 30, 40, 255), outline=(10, 6, 24, 255), width=2)
-        ttext(lay, '구독 = #2 알림', 451, (255, 255, 255), center=False, x=bx + 6)
+        ttext(lay, TX['pill'], 451, (255, 255, 255), center=False, x=bx + 6 + (16 if LANG == 'en' else 0))
     # 박자 번쩍(가장자리)
     if kp > 0.6 and name not in ('city',):
         img[:2] = img[:2] * 0.5 + c('ffffff') * 0.5
@@ -510,7 +531,7 @@ def build_audio():
     for k, nn in enumerate([76, 79, 84, 88]):
         add(chip.pulse(chip.note_hz(nn), 0.12, 0.25), 29.0 + k * 0.1, 0.2)
     a = np.tanh(a * 1.1); a = a / np.max(np.abs(a)) * 0.89
-    chip.save_wav(os.path.join(HERE, 'whatif01.wav'), a.astype(np.float32))
+    chip.save_wav(os.path.join(HERE, f'whatif01_{LANG}.wav'), a.astype(np.float32))
     AUDIO_EV = ev; DUR_TOTAL = dur
     return dur
 
@@ -528,7 +549,7 @@ if __name__ == '__main__':
         Image.fromarray(frame(int(sys.argv[2]))).save(out); sys.exit()
     NF = int(dur * FPS)
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '540x960', '-r', str(FPS), '-i', '-',
-                          '-i', os.path.join(HERE, 'whatif01.wav'), '-vf', 'scale=1080:1920:flags=neighbor',
+                          '-i', os.path.join(HERE, f'whatif01_{LANG}.wav'), '-vf', 'scale=1080:1920:flags=neighbor',
                           '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                           '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)

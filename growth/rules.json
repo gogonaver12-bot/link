@@ -107,13 +107,17 @@
         "#픽셀아트",
         "#howitworks"
       ],
-      "audience_note": "조사: 몸(관절 꺾기 410만, 숨 참기 100만)·자동차 구동계 주제 강함. 비중 높이기."
+      "audience_note": "조사: 몸(관절 꺾기 410만, 숨 참기 100만)·자동차 구동계 주제 강함. 비중 높이기.",
+      "whatif_ko": {
+        "series": "만약에",
+        "note": "만약에 한국어판은 비트 머신에 올림(민님 12-23). 첫 줄 라벨 \"만약에 #n\""
+      }
     },
     "beatscience": {
-      "name": "비트 사이언스 (만약에: 도트 과학 시뮬, 민님이 이름 정함 12-23)",
+      "name": "Beat Science (만약에 영어판, 외국인 대상)",
       "post_time_kst": [
-        "07:30",
-        "21:00"
+        "22:00",
+        "09:00"
       ],
       "length_s": [
         30,
@@ -122,18 +126,54 @@
       "hook": "'지구가 1초 만에 멈추면?' + 첫 결과 숫자(서울 시속 1,327km)",
       "series_format": "'만약에 #번호'",
       "tags": [
+        "what if",
+        "science",
+        "space",
+        "earth",
+        "physics",
+        "pixel art",
+        "science shorts"
+      ],
+      "hashtags": [
+        "#whatif",
+        "#science",
+        "#space"
+      ],
+      "lang": "en",
+      "post_time_note": "미국 동부 오전 8시·저녁 7시 = 한국 22:00·09:00",
+      "title_templates": [
+        "What if {X}? {숫자}",
+        "What if {X}? | What If #{ep}"
+      ],
+      "end_cta": "Next: WHAT IF #{n+1} + Subscribe for #{n+1}"
+    },
+    "whatif_ko": {
+      "name": "만약에 한국어판(비트 머신에 올림)",
+      "post_time_kst": [
+        "07:30",
+        "21:00"
+      ],
+      "tags": [
         "만약에",
         "과학",
         "우주",
         "지구",
-        "what if",
-        "science"
+        "도트",
+        "픽셀아트",
+        "과학쇼츠"
       ],
       "hashtags": [
         "#만약에",
         "#과학",
-        "#whatif"
+        "#도트"
       ]
     }
+  },
+  "tools": {
+    "title_lint.py": "제목·썸네일 검사(70점 미만 고치기)",
+    "viral_ratio.py": "채널 중간값 대비 배수로 소재 고르기(2배 이상)",
+    "retention_read.py": "스튜디오 지속률 csv에서 훅 새는 곳·절벽·미끄럼 찾기",
+    "check_growth.py": "영상 검사",
+    "meta.py": "업로드 글(lang en 가능)"
   }
 }
