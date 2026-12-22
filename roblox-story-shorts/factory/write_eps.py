@@ -181,7 +181,7 @@ knock = [
  S(12, "narr", "본다면 좋아요, 안 본다면 댓글! 구독도 꾹!", kk(cast=[{"who": "hero", "at": H0, "face_to": 0, "face": "shock"}],
         cam={"shot": "close", "on": "hero", "side": -0.3}), rec=4.8),
 ]
-ep5 = base(5, "story9_knock", "밤 9시 이후 절대 문을 열면 안 되는 마을｜로블록스 스토리", ["밤 9시 이후", "절대 문 열지 마"], "문 열지 마",
+ep5 = base(6, "story9_knock", "밤 9시 이후 절대 문을 열면 안 되는 마을｜로블록스 스토리", ["밤 9시 이후", "절대 문 열지 마"], "문 열지 마",
            "ko-KR-InJoonNeural", "dark", ["본다면", "안 본다면"], knock,
            ["로블록스", "roblox", "로블록스썰", "로블록스 스토리", "이 마을은", "공포", "괴담", "shorts"],
            "엄마 목소리로 문을 두드리는 건 누구일까?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts")
@@ -214,7 +214,7 @@ train = [
  S(11, "narr", "당신은 노력파다? 재능파다?", dd(cast=[{"who": "hero", "at": [-2, -14], "face_to": 0, "face": "smirk"}], cam={"shot": "close", "on": "hero", "push": True})),
  S(12, "narr", "노력파면 좋아요, 재능파면 댓글! 구독도 꾹!", dd(cast=[{"who": "hero", "at": [-2, -14], "face_to": 0, "face": "laugh"}], cam={"shot": "close", "on": "hero", "side": 0.3}), rec=4.8),
 ]
-ep6 = base(6, "story10_training", "모두가 놀 때 혼자 훈련한 신입의 결말｜로블록스 스토리", ["모두가 놀 때", "혼자 훈련한 신입"], "백 일의 결과",
+ep6 = base(5, "story10_training", "모두가 놀 때 혼자 훈련한 신입의 결말｜로블록스 스토리", ["모두가 놀 때", "혼자 훈련한 신입"], "백 일의 결과",
            "ko-KR-HyunsuMultilingualNeural", "upbeat", ["노력파면", "재능파면"], train,
            ["로블록스", "roblox", "로블록스썰", "로블록스 스토리", "노력", "역전", "반전", "shorts"],
            "모두가 놀 때 혼자 훈련한 신입, 대회 날 생긴 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts")
