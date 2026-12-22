@@ -1,5 +1,5 @@
 {
- "ep01/c01": "fail tts-1 key1 ValueError",
- "ep01/c02": "fail tts-1 key1 ValueError",
- "ep01/c03": "fail tts-1 key1 ValueError"
+ "ep01/c01": "fail gpt-4o-mini-tts key1 HTTP 401",
+ "ep01/c02": "fail gpt-4o-mini-tts key1 HTTP 401",
+ "ep01/c03": "fail gpt-4o-mini-tts key1 HTTP 401"
 }
