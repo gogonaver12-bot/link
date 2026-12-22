@@ -86,17 +86,33 @@
    [
     "gemini",
     "Charon"
+   ],
+   [
+    "gemini",
+    "Fenrir"
+   ],
+   [
+    "gemini",
+    "Orus"
+   ],
+   [
+    "gemini",
+    "Algenib"
+   ],
+   [
+    "gemini",
+    "Leda"
+   ],
+   [
+    "edge",
+    "ko-KR-HyunsuMultilingualNeural|+0%|+0Hz"
+   ],
+   [
+    "edge",
+    "ko-KR-InJoonNeural|+5%|-2Hz"
    ]
   ],
   "rank": [
-   [
-    "edge",
-    "ko-KR-InJoonNeural|+5%|+15Hz"
-   ],
-   [
-    "edge",
-    "ko-KR-HyunsuMultilingualNeural|+5%|+25Hz"
-   ],
    [
     "gemini",
     "Puck"

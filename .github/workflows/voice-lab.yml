@@ -20,11 +20,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
-        run: BUDGET=1300 python voice-lab/run.py
+        run: BUDGET=1500 python voice-lab/run.py
       - name: check by dictation
         if: always()
         env:
-          CHECK_PICKS: '[{"rank":"rank_edge_InJoon"},{"rank":"rank_edge_HyunsuMultilingual"},{"rank":"rank_gemini_Puck"}]'
+          CHECK_PICKS: '[{"narr":"narr_gemini_Fenrir"},{"narr":"narr_gemini_Orus"},{"narr":"narr_gemini_Algenib"},{"narr":"narr_gemini_Leda"},{"narr":"narr_edge_InJoon"}]'
         run: python voice-lab/check.py || true
       - name: save results to voice-lab-out branch
         if: always()
