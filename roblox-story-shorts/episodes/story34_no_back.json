@@ -1,0 +1,513 @@
+{
+ "series": "블록sull",
+ "episode": 30,
+ "clip_tag": "story34_no_back",
+ "out_name": "story34_no_back",
+ "title": "이 마을 사람들은 절대 뒤를 돌아보지 않는다｜로블록스 스토리",
+ "title_bar": [
+  "절대 뒤를",
+  "돌아보지 않는 마을"
+ ],
+ "thumb_text": "뒤돌지 마",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "돌아본다",
+  "안 돌아본다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "이 마을은",
+  "공포",
+  "괴담",
+  "shorts"
+ ],
+ "description": "이 마을 사람들은 절대 뒤를 돌아보지 않는다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "뒤를",
+  "돌아보면"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을 사람들은 절대 뒤를 돌아보지 않는다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "s0",
+      "at": [
+       -4,
+       8
+      ],
+      "walk_to": [
+       -4,
+       0
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     },
+     {
+      "who": "s1",
+      "at": [
+       3,
+       10
+      ],
+      "walk_to": [
+       3,
+       2
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     },
+     {
+      "who": "s2",
+      "at": [
+       -1,
+       12
+      ],
+      "walk_to": [
+       -1,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "누가 불러도, 무슨 소리가 나도.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "나는 그게 그냥 이상한 전통인 줄 알았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그날 밤, 뒤에서 엄마 목소리가 들렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s05",
+   "role": "res",
+   "line": "얘야, 엄마 여기 있어. 뒤 좀 봐.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "pose": "tremble"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "dark": 0.1
+   },
+   "sfx": [],
+   "speaker": "엄마 목소리",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "엄마는 분명 집에 있다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "목소리가 점점 가까워졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "steps",
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 끝까지 앞만 보고 집까지 걸었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "현관문을 여니, 진짜 엄마가 물었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s10",
+   "role": "res",
+   "line": "너 혹시, 오는 길에 뒤돌아봤니?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "medic",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "medic",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "엄마",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "당신이라면, 뒤를 돌아본다? 안 돌아본다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s12",
+   "role": "narr",
+   "line": "돌아본다면 좋아요, 절대 안 돌아본다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 5.35,
+   "dur": 5.35
+  }
+ ]
+}

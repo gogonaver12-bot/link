@@ -1,0 +1,447 @@
+{
+ "series": "블록sull",
+ "episode": 19,
+ "clip_tag": "story23_old_npc",
+ "out_name": "story23_old_npc",
+ "title": "모두가 무시한 NPC 할아버지의 정체｜로블록스 스토리",
+ "title_bar": [
+  "모두가 무시한",
+  "NPC 할아버지의 정체"
+ ],
+ "thumb_text": "할아버지의 정체",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "예상함",
+  "몰랐음"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "반전",
+  "참교육",
+  "NPC",
+  "shorts"
+ ],
+ "description": "광장의 말 없는 할아버지, 알고 보니?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "할아버지",
+  "전설"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "광장 벤치엔 늘 같은 할아버지가 앉아 있었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral",
+      "pose": "sit"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "다들 그냥 장식용 NPC라고 생각했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "teacher",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "teacher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich1",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "teacher",
+     "to": "rich1",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "laugh@0.4"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "할배, 자리 좀 비켜. 여기 내 자리야.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich1",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "부자",
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "할아버지는 조용히 일어나 자리를 비켰다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "나만 매일 할아버지께 인사를 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "teacher",
+      "pose": "wave",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "teacher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "hero2",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "teacher",
+     "to": "hero2",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그러던 어느 날, 할아버지가 처음으로 입을 열었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.78,
+   "dur": 4.78
+  },
+  {
+   "id": "s07",
+   "role": "res",
+   "line": "자네, 이 서버를 가져 보겠나?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "할아버지",
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "서버 소유권 이전, 전설의 개발자로부터.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.25"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "자리를 뺏던 부자는, 그날 서버에서 추방됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "rich1",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       220,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     220,
+     120
+    ]
+   },
+   "sfx": [
+    "boom@0.55"
+   ],
+   "no_cut": true,
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "할아버지 정체, 예상했다? 몰랐다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "예상했다면 좋아요, 몰랐다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

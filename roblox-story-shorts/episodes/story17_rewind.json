@@ -1,0 +1,437 @@
+{
+ "series": "블록sull",
+ "episode": 13,
+ "clip_tag": "story17_rewind",
+ "out_name": "story17_rewind",
+ "title": "10초를 되돌리는 능력을 얻은 날｜로블록스 스토리",
+ "title_bar": [
+  "10초를 되돌리는",
+  "능력의 대가"
+ ],
+ "thumb_text": "10초 되감기",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "쓴다",
+  "안 쓴다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "반전",
+  "미스터리",
+  "shorts"
+ ],
+ "description": "10초를 되돌리는 능력, 그런데 대가가 있었다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "되돌리는",
+  "10초",
+  "대가"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "어느 날, 시간을 십 초 되돌리는 능력이 생겼다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     150,
+     210,
+     255
+    ]
+   },
+   "sfx": [
+    "whoosh",
+    "chime@0.3"
+   ],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "넘어져도, 틀려도, 다시 하면 됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "whoosh@0.5"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "시험도 만점, 게임도 일등.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "shock",
+     "look_at": "hero2"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그런데 쓸 때마다 이상한 일이 생겼다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "주변 사람이 한 명씩, 나를 기억하지 못했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero2",
+      "pose": "point",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s06",
+   "role": "rank",
+   "line": "누구세요? 우리 아는 사이예요?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "친구",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "되돌린 십 초만큼, 내 흔적이 지워지고 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        90,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "마지막으로 엄마에게 전화를 걸었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "sad",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s09",
+   "role": "res",
+   "line": "죄송한데, 번호 잘못 거셨어요.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "dark": 0.12
+   },
+   "sfx": [],
+   "speaker": "엄마",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 그래도 쓴다? 안 쓴다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "그래도 쓴다면 좋아요, 절대 안 쓴다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 5.16,
+   "dur": 5.16
+  }
+ ]
+}

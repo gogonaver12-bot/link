@@ -1,0 +1,1004 @@
+{
+ "series": "블록sull",
+ "episode": 24,
+ "clip_tag": "story28_locked_door",
+ "out_name": "story28_locked_door",
+ "title": "괴물에게 쫓기는데 친구가 문을 잠갔다｜로블록스 스토리",
+ "title_bar": [
+  "괴물에게 쫓기는데",
+  "친구가 문을 잠갔다"
+ ],
+ "thumb_text": "배신의 이유",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "용서",
+  "절교"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "반전",
+  "감동",
+  "공포",
+  "shorts"
+ ],
+ "description": "친구가 문을 잠근 진짜 이유\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "잠갔다",
+  "친구"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "괴물이 쫓아왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "at": [
+       0.5,
+       22
+      ],
+      "walk_to": [
+       0.5,
+       5
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "glow_eyes": 0.8
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps",
+    "boom@0.6"
+   ],
+   "rec": 2.12,
+   "dur": 2.12
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "친구 집 문 앞에서 소리쳤다. 열어 줘!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "pose": "tremble"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그런데 친구는 문을 잠갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "shove"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "괴물이 바로 뒤까지 왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "나는 눈을 꼭 감았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "dark": 0.4,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그런데, 괴물이 그냥 지나갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       -4,
+       6
+      ],
+      "walk_to": [
+       -4,
+       20
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 0
+     },
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       -4
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "괴물은 집 안에 있는 사람만 노렸던 거다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s08",
+   "role": "res",
+   "line": "미안. 밖이 더 안전하다는 거, 말할 시간이 없었어.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "touch",
+      "face": "sad",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "친구",
+   "rec": 4.78,
+   "dur": 4.78
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "친구는 나를 살리려고 문을 잠근 거였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "friend",
+     "side": 0.3
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 용서한다? 절교한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "용서한다면 좋아요, 절교한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

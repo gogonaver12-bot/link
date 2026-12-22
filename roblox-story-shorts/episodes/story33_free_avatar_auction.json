@@ -1,0 +1,471 @@
+{
+ "series": "블록sull",
+ "episode": 29,
+ "clip_tag": "story33_free_avatar_auction",
+ "out_name": "story33_free_avatar_auction",
+ "title": "무료 아바타라 무시당한 아이, 경매장에서 생긴 일｜로블록스 스토리",
+ "title_bar": [
+  "무료 아바타라 무시당한 아이",
+  "경매장의 반전"
+ ],
+ "thumb_text": "경매장 반전",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "통쾌",
+  "불쌍"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "참교육",
+  "반전",
+  "빈부",
+  "shorts"
+ ],
+ "description": "무료 아바타라 쫓겨날 뻔한 아이, 경매장에서\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "무료",
+  "경매"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "서버 경매장에 무료 아바타 아이가 들어왔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "무료 아바타는 구경도 못 해. 나가!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "shove",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich1",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "rich1",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "부자",
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다들 비웃었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 1.93,
+   "dur": 1.93
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "오늘의 마지막 물건은, 서버 하나였다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -2,
+       3
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "laugh"
+     },
+     {
+      "who": "rich2",
+      "at": [
+       2,
+       4
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "부자들은 백만 코인, 이백만 코인을 외쳤다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "rich1",
+      "pose": "raise",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "rich1",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich2",
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "rich1",
+     "to": "rich2",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "coins"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그때 무료 아바타 아이가 손을 들었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined",
+      "pose": "raise"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.3
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s07",
+   "role": "res",
+   "line": "천만 코인.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "무료 아바타",
+   "rec": 1.6,
+   "dur": 1.6
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "낙찰. 결제 계정, 서버 창립자.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.25"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "비웃던 부자들, 입을 다물었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "shock",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 반전, 통쾌하다? 부자들 불쌍하다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "통쾌하다면 좋아요, 불쌍하다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

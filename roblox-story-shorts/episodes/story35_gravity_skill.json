@@ -1,0 +1,565 @@
+{
+ "series": "블록sull",
+ "episode": 31,
+ "clip_tag": "story35_gravity_skill",
+ "out_name": "story35_gravity_skill",
+ "title": "중력을 뒤집는 능력을 숨긴 아이｜로블록스 스토리",
+ "title_bar": [
+  "중력을 뒤집는 능력",
+  "숨긴 아이의 정체"
+ ],
+ "thumb_text": "중력 반전",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "멋있다",
+  "무섭다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "각성",
+  "반전",
+  "shorts"
+ ],
+ "description": "중력을 뒤집는 능력을 숨겨 온 아이\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "중력",
+  "뒤집"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "나는 능력 뽑기에서 꼴찌를 했다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.15,
+      0.15
+     ]
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "구슬은 아무 색도 띠지 않았다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "clear",
+     "to": "off",
+     "at": 0.2
+    },
+    "cast": [],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur"
+    },
+    "cam": {
+     "shot": "bigorb"
+    }
+   },
+   "sfx": [
+    "shove"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "무능력자! 무능력자!",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "off"
+    },
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "leader",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "leader",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "아이들",
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그날 밤, 혼자 광장에서 넘어졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad",
+      "pose": "lie"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "shove"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그런데 몸이 하늘로 떠올랐다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "jump": [
+       0.1,
+       3.5
+      ]
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [
+    "whoosh",
+    "sting"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "내 능력은 없는 게 아니라, 중력 반전이었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 180,
+      "face": "shock"
+     },
+     {
+      "who": "s0",
+      "id": "f0",
+      "at": [
+       -6,
+       -8
+      ],
+      "y": 13,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s1",
+      "id": "f1",
+      "at": [
+       -2,
+       -12
+      ],
+      "y": 15.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s2",
+      "id": "f2",
+      "at": [
+       3,
+       -9
+      ],
+      "y": 12.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s3",
+      "id": "f3",
+      "at": [
+       7,
+       -13
+      ],
+      "y": 16,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s4",
+      "id": "f4",
+      "at": [
+       0,
+       -16
+      ],
+      "y": 18,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "s5",
+      "id": "f5",
+      "at": [
+       -8,
+       -15
+      ],
+      "y": 17.5,
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      4.5,
+      1.6,
+      8
+     ],
+     "tgt": [
+      1,
+      4,
+      3
+     ],
+     "eye2": [
+      3.5,
+      1.3,
+      7
+     ],
+     "tgt2": [
+      0,
+      13,
+      -10
+     ],
+     "fov": 58
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그리고 서버에 괴물이 나타난 날.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 괴물을 하늘 위로 던져 버렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "determined",
+      "fx": "ice_burst",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       150,
+       200,
+       255
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     150,
+     200,
+     255
+    ]
+   },
+   "sfx": [
+    "whoosh",
+    "boom@0.3"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s09",
+   "role": "sys",
+   "line": "능력, 중력 반전. 등급 에스 플러스.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     150,
+     200,
+     255
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.25"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "중력 반전, 멋있다? 무섭다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "멋있다면 좋아요, 무섭다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

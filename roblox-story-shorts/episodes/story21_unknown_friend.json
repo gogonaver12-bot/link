@@ -1,0 +1,463 @@
+{
+ "series": "블록sull",
+ "episode": 17,
+ "clip_tag": "story21_unknown_friend",
+ "out_name": "story21_unknown_friend",
+ "title": "친구 목록에 모르는 이름이 생긴 날｜로블록스 스토리",
+ "title_bar": [
+  "친구 목록에",
+  "모르는 이름이 생겼다"
+ ],
+ "thumb_text": "모르는 친구",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "수락",
+  "차단"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "미스터리",
+  "괴담",
+  "shorts"
+ ],
+ "description": "자고 일어나니 친구 목록에 모르는 이름이 있었다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "모르는",
+  "친구"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "자고 일어나니 친구 목록에 모르는 이름이 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "neutral",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "접속 중, 위치는 우리 동네.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그 친구가 귓속말을 보냈다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        220,
+        120
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "chime@0.4"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s04",
+   "role": "creep",
+   "line": "창밖 좀 봐 줄래?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    },
+    "dark": 0.1
+   },
+   "sfx": [],
+   "speaker": "모르는 친구",
+   "rec": 1.93,
+   "dur": 1.93
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "창밖엔 아무도 없었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "안심하는 순간, 또 귓속말이 왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        90,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s07",
+   "role": "creep",
+   "line": "아니, 반대쪽 창문.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "pose": "tremble"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "모르는 친구",
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "천천히 뒤를 돌았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그 이름은, 십 년 전 이 서버에서 사라진 첫 번째 플레이어였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "monster",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 5.54,
+   "dur": 5.54
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 친구 수락? 차단?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "수락면 좋아요, 차단면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

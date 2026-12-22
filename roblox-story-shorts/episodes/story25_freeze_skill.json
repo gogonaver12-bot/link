@@ -1,0 +1,514 @@
+{
+ "series": "블록sull",
+ "episode": 21,
+ "clip_tag": "story25_freeze_skill",
+ "out_name": "story25_freeze_skill",
+ "title": "능력 '정지'를 숨긴 전학생｜로블록스 스토리",
+ "title_bar": [
+  "능력을 숨긴 전학생",
+  "정체는 시간 정지"
+ ],
+ "thumb_text": "시간 정지",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "멋있다",
+  "무섭다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "참교육",
+  "반전",
+  "shorts"
+ ],
+ "description": "아무 능력도 없다던 전학생, 사실은?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "정지",
+  "전학생"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "전학생은 능력이 없다고 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "능력도 없는 게 우리 반에 왜 왔냐?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero2",
+      "pose": "shove",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "leader",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "leader",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "불꽃 능력자",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "괴롭힘은 매일 이어졌다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hero2"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그러던 어느 날, 불꽃이 아이들 쪽으로 튀었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "shock",
+      "fx": "fire_hand",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       255,
+       140,
+       60
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "leader",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     140,
+     60
+    ]
+   },
+   "sfx": [
+    "fire",
+    "boom@0.3"
+   ],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그 순간, 세상이 멈췄다.",
+   "scene3d": {
+    "set": "town",
+    "red_sky": null,
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       -2,
+       4
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "shock"
+     },
+     {
+      "who": "s2",
+      "at": [
+       2,
+       3
+      ],
+      "face_to": 0,
+      "pose": "tremble",
+      "face": "shock"
+     },
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       6
+      ],
+      "face_to": 180,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    },
+    "flash": 0.1,
+    "flash_amt": 0.4,
+    "flash_col": [
+     150,
+     200,
+     255
+    ]
+   },
+   "sfx": [
+    "whoosh",
+    "sting"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "전학생만 혼자 걸어가 아이들을 옮겼다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s07",
+   "role": "sys",
+   "line": "능력, 시간 정지. 등급 측정 불가.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     150,
+     200,
+     255
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.25"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "시간이 다시 흐르자, 아무도 다치지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "shock",
+     "look_at": "hero2"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s09",
+   "role": "rank",
+   "line": "너, 너였어?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "leader",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "불꽃 능력자",
+   "rec": 1.74,
+   "dur": 1.74
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "시간 정지, 멋있다? 무섭다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "멋있다면 좋아요, 무섭다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

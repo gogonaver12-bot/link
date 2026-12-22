@@ -1,0 +1,459 @@
+{
+ "series": "블록sull",
+ "episode": 11,
+ "clip_tag": "story15_wall",
+ "out_name": "story15_wall",
+ "title": "부자 동네와 가난한 동네 사이의 벽｜로블록스 스토리",
+ "title_bar": [
+  "부자와 가난한 사람 사이",
+  "거대한 벽의 비밀"
+ ],
+ "thumb_text": "벽의 비밀",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "넘는다",
+  "안 넘는다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "빈부",
+  "반전",
+  "감동",
+  "shorts"
+ ],
+ "description": "이 서버는 거대한 벽 하나로 나뉘어 있다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "벽",
+  "부자",
+  "가난한"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 서버는 거대한 벽 하나로 나뉘어 있다.",
+   "scene3d": {
+    "set": "town",
+    "props": [
+     {
+      "pos": [
+       0,
+       7,
+       -6
+      ],
+      "size": [
+       40,
+       14,
+       1.2
+      ],
+      "color": [
+       150,
+       150,
+       158
+      ],
+      "mat": 1
+     }
+    ],
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0.5,
+       3
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "벽 너머엔 부자들, 이쪽엔 가난한 우리.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "survivor",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "survivor",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich1",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "survivor",
+     "to": "rich1",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "laugh@0.5"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "거지들은 벽 근처에도 오지 마라.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich1",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "부자",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "나는 매일 밤 벽 아래를 팠다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined",
+      "pose": "crawl"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "survivor",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "shove",
+    "shove@0.6"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "백 일째 되던 날, 드디어 구멍이 뚫렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     240,
+     200
+    ]
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그런데 벽 너머는 텅 비어 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "부자들은 처음부터 없었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "부자 역할 NPC, 작동 중지.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral",
+      "glow_eyes": 0.6
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich1",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "우리를 가둔 건 벽이 아니라, 믿음이었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "survivor",
+     "side": -0.3
+    }
+   },
+   "sfx": [],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 벽을 넘는다? 안 넘는다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "넘는다면 좋아요, 안 넘는다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

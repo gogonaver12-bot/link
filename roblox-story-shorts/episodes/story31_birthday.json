@@ -1,0 +1,436 @@
+{
+ "series": "블록sull",
+ "episode": 27,
+ "clip_tag": "story31_birthday",
+ "out_name": "story31_birthday",
+ "title": "생일에 아무도 안 온 아이의 반전｜로블록스 스토리",
+ "title_bar": [
+  "생일에 아무도",
+  "안 온 줄 알았는데"
+ ],
+ "thumb_text": "생일의 반전",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "calm",
+ "cta": [
+  "울었다",
+  "안 울었다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "감동",
+  "반전",
+  "우정",
+  "shorts"
+ ],
+ "description": "생일에 아무도 안 온 아이에게 생긴 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "생일",
+  "아무도"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "오늘은 내 생일이다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "친구들한테 초대장을 전부 보냈다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "laugh",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그런데 약속 시간이 지나도, 아무도 오지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "한 시간, 두 시간.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad",
+      "pose": "sit"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "rec": 2.12,
+   "dur": 2.12
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "나는 혼자 집으로 걸어갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그런데 집 앞 가로등이 하나씩 켜졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       3
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "chime",
+    "chime@0.5"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그리고 친구들이 전부 뛰어나왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh",
+    "boom@0.2"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s08",
+   "role": "res",
+   "line": "생일 축하해! 몰래 준비하느라 늦었어!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "wave",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "친구들",
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그날 처음으로, 기뻐서 울었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 울었다? 안 울었다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "울었다면 좋아요, 안 울었다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

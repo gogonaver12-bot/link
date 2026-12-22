@@ -30,10 +30,21 @@ def second_cam(sc):
 def main():
     p = Path(sys.argv[1]); ep = json.loads(p.read_text(encoding="utf-8"))
     n = 0
+    no = int(ep.get("episode", 1))
+    # 편마다 이어지되 달라지는 것(같은 화면 복붙 금지): 색 온도 살짝, 거리 행인 수
+    ep.setdefault("look", {"warm": round(((no * 37) % 7 - 3) * 0.012, 3), "sat": round(1.10 + (no % 3) * 0.03, 2)})
+    prev = None
     for i, sc in enumerate(ep["scenes"]):
         s3 = sc["scene3d"]
         if s3.get("set") == "town":
             s3.setdefault("life", True)
+            s3.setdefault("walkers", 2 + no % 4)
+        # 컷별 변주: 앞 컷과 구도·대상이 같으면 각도를 반대로
+        cam = s3.setdefault("cam", {"shot": "wide"})
+        key = (cam.get("shot"), cam.get("on"), round(float(cam.get("side", 0)), 1))
+        if prev == key:
+            cam["side"] = -(cam.get("side", 0) or 0.5)
+        prev = (cam.get("shot"), cam.get("on"), round(float(cam.get("side", 0)), 1))
         last = i == len(ep["scenes"]) - 1
         if sc.get("rec", 0) > CUT_OVER and not s3.get("cam2") and not sc.get("no_cut") and not last:
             c2 = second_cam(sc)

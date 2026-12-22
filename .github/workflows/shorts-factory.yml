@@ -59,7 +59,10 @@ jobs:
           cp "${f%.mp4}.jpg" out/${{ matrix.ep }}.jpg
       - name: check
         working-directory: roblox-story-shorts
-        run: python factory/check.py out/${{ matrix.ep }}.mp4 episodes/${{ matrix.ep }}.json
+        run: |
+          python factory/check.py out/${{ matrix.ep }}.mp4 episodes/${{ matrix.ep }}.json
+          python factory/postmeta.py episodes/${{ matrix.ep }}.json out/${{ matrix.ep }}.mp4 || true
+          python factory/check_growth.py out/${{ matrix.ep }}.mp4 --channel blocksull && cp out/growth_check.json out/${{ matrix.ep }}.growth.json || true
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.ep }}
@@ -67,6 +70,8 @@ jobs:
             roblox-story-shorts/out/${{ matrix.ep }}.mp4
             roblox-story-shorts/out/${{ matrix.ep }}.jpg
             roblox-story-shorts/out/${{ matrix.ep }}.check.json
+            roblox-story-shorts/out/${{ matrix.ep }}.meta.json
+            roblox-story-shorts/out/${{ matrix.ep }}.growth.json
             roblox-story-shorts/episodes/${{ matrix.ep }}.json
       - uses: actions/upload-artifact@v4
         with:

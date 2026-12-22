@@ -1,0 +1,432 @@
+{
+ "series": "블록sull",
+ "episode": 26,
+ "clip_tag": "story30_money_skill",
+ "out_name": "story30_money_skill",
+ "title": "1초마다 1원 버는 능력을 뽑은 아이｜로블록스 스토리",
+ "title_bar": [
+  "1초마다 1원 버는",
+  "능력의 결말"
+ ],
+ "thumb_text": "1초에 1원",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "갖고 싶다",
+  "필요 없다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "웃긴",
+  "반전",
+  "shorts"
+ ],
+ "description": "1초마다 1원 버는 능력, 그 결말은?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "1원",
+  "부자"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "능력 뽑기에서 나온 건, 일 초마다 일 원 버는 능력.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white",
+     "to": "light",
+     "at": 0.2
+    },
+    "cast": [],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur"
+    },
+    "cam": {
+     "shot": "bigorb"
+    }
+   },
+   "sfx": [
+    "coins"
+   ],
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "일 원? 그걸로 뭐 하냐! 과자도 못 사겠다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "light"
+    },
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich2",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "rich2",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "부자",
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다들 웃었다. 나도 그냥 웃었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "하루 지나니 팔만 육천 원.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "neutral",
+      "item": {
+       "color": [
+        255,
+        220,
+        120
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "coins"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "한 달 지나니 이백오십만 원.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        220,
+        120
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "coins",
+    "chime"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "일 년 뒤, 나는 서버에서 제일 큰 집을 샀다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그 부자가 우리 집 앞에 찾아왔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "touch",
+      "face": "sad",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich2",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "rich2",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "저기, 일 원만 빌려줄 수 있어?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "부자",
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "능력은 작아도, 시간이 쌓이면 최강이 된다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.3
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 능력, 갖고 싶다? 필요 없다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "갖고 싶다면 좋아요, 필요 없다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

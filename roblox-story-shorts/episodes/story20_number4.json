@@ -1,0 +1,543 @@
+{
+ "series": "블록sull",
+ "episode": 16,
+ "clip_tag": "story20_number4",
+ "out_name": "story20_number4",
+ "title": "숫자 4를 말하면 안 되는 서버｜로블록스 스토리",
+ "title_bar": [
+  "숫자 4를 말하면",
+  "벌어지는 일"
+ ],
+ "thumb_text": "4 금지",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "말한다",
+  "안 말한다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "이 서버는",
+  "공포",
+  "괴담",
+  "shorts"
+ ],
+ "description": "이 서버에선 숫자 4를 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "사",
+  "4",
+  "넷"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 서버에선 숫자 사를 말하면 안 된다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       -2.0,
+       13
+      ],
+      "walk_to": [
+       -2.0,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "엘리베이터에도, 시계에도, 사는 없다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1,
+       3
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "에이, 하나, 둘, 셋, 넷! 봐, 아무 일도 없잖아.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "raise",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "친구",
+   "rec": 4.78,
+   "dur": 4.78
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그 순간, 모든 가로등이 꺼졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "dark": 0.5,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [
+    "boom"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "다시 불이 켜졌을 때, 친구가 네 명이 되어 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "friend",
+      "id": "fr0",
+      "at": [
+       -4,
+       3
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.5
+     },
+     {
+      "who": "friend",
+      "id": "fr1",
+      "at": [
+       -1.3,
+       4
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.5
+     },
+     {
+      "who": "friend",
+      "id": "fr2",
+      "at": [
+       1.3,
+       4
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.5
+     },
+     {
+      "who": "friend",
+      "id": "fr3",
+      "at": [
+       4,
+       3
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.5
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "glitch",
+    "sting"
+   ],
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s06",
+   "role": "res",
+   "line": "누가 진짜인지 맞혀 봐.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.5
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "친구들",
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "넷이 동시에 웃으며 다가왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "friend",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.8,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 눈을 감고, 하나를 골랐다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s09",
+   "role": "sys",
+   "line": "정답. 남은 셋, 너의 친구가 된다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "glitch",
+    "boom@0.25"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 숫자 사를 말한다? 안 한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "말한다면 좋아요, 절대 안 한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

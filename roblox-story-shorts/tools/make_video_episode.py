@@ -24,13 +24,13 @@ def title_bar_png(ep, path):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     l1, l2 = ep.get("title_bar", [ep["title"].split("｜")[0], ""])
-    d.rectangle([0, 0, W, 330], fill=(0, 0, 0, 255))
-    size = 92
-    while size > 50 and max(d.textlength(l1, font=cap_font(size)), d.textlength(l2, font=cap_font(size))) > W - 80:
+    d.rectangle([0, 0, W, 400], fill=(0, 0, 0, 255))
+    size = 80
+    while size > 50 and max(d.textlength(l1, font=cap_font(size)), d.textlength(l2, font=cap_font(size))) > W - 160:
         size -= 4
     f = cap_font(size)
-    d.text((W // 2, 120), l1, font=f, fill=(255, 255, 255), anchor="mm")
-    d.text((W // 2, 235), l2, font=f, fill=(255, 222, 40), anchor="mm")
+    d.text((W // 2, 270), l1, font=f, fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, 358), l2, font=f, fill=(255, 222, 40), anchor="mm")
     img.save(path)
 
 
@@ -85,9 +85,10 @@ def chunk_png(text, speaker, path):
 # ---- 깔끔한 자막 (민님 12-22 "자막을 좀 깔끔하게"): 구절 단위로 한 번에, 흰 굵은 고딕 + 얇은 외곽선 + 그림자, 최대 2줄, 화면 안전 영역 ----
 CAP_FONTS = [("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 1), ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 1),
              (str(Path(__file__).resolve().parents[2] / "shorts_factory/assets/BlackHanSans.ttf"), 0)]
-CAP_Y = int(1920 * 0.70)
-LINE_MAX = 13
+CAP_Y = int(1920 * 0.585)   # 쇼츠 안전 영역(위 12%·아래 25%·오른쪽 12% 비움) 안
+LINE_MAX = 11
 GRADE = "eq=contrast=1.07:saturation=1.14:gamma=1.06,colorbalance=rs=-0.03:bs=0.05:rh=0.05:bh=-0.04"   # 쇼츠식 색감: 그림자는 푸르게, 밝은 곳은 따뜻하게
+LOOK = GRADE
 HL = set()   # 노란색으로 강조할 단어(에피소드 hl)
 DET = {'열', '백', '일', '그', '이', '저', '내', '제', '한', '두', '세', '네', '새', '첫', '각', '몇', '딱', '안', '못', '질', '할', '될', '날'}
 
@@ -142,16 +143,16 @@ def phrases(line):
     return [clean(o) for o in out if clean(o)]
 
 
-def clean_cap_png(text, speaker, path):
+def clean_cap_png(text, speaker, path, scale=1.0):
     from PIL import ImageFilter
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    f = cap_font(80)
+    f = cap_font(int(76 * scale))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
     ds.multiline_text((W // 2, CAP_Y + 6), text, font=f, fill=(0, 0, 0, 170), anchor="mm", align="center", spacing=20,
                       stroke_width=7, stroke_fill=(0, 0, 0, 170))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(7)))
     d = ImageDraw.Draw(img)
-    lines = text.split("\n"); lh = 80 + 20
+    lines = text.split("\n"); lh = int(76 * scale) + 20
     y0 = CAP_Y - (len(lines) - 1) * lh / 2
     for li, ln in enumerate(lines):
         ws = ln.split(" "); sp = d.textlength(" ", font=f)
@@ -194,6 +195,10 @@ def main():
     ep = json.loads(Path(a.episode).read_text(encoding="utf-8"))
     backend = a.voice or ep.get("voice", {}).get("backend", "none")
     HL.clear(); HL.update(ep.get("hl", []))
+    global LOOK
+    lk = ep.get("look", {}); w = float(lk.get("warm", 0)); sat = float(lk.get("sat", 1.14))
+    LOOK = (f"eq=contrast=1.07:saturation={sat}:gamma=1.06,"
+            f"colorbalance=rs={-0.03 + w:.3f}:bs={0.05 - w:.3f}:rh={0.05 + w:.3f}:bh={-0.04 - w:.3f}")
     tag = f"ep{ep['episode']:02d}"
     cdir = ROOT / "clips" / ep.get("clip_tag", tag)
     tmp = Path(tempfile.mkdtemp(prefix="rsv_"))
@@ -230,16 +235,21 @@ def main():
             t = 0.15; talk = min(d - t - 0.05, len(v) / SR + 0.05)
         tot = sum(len(c) for c in cs) or 1
         inputs, filt, last = ["-i", str(clip), "-i", str(bar)], [], "b"
-        filt.append(f"[0:v]setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,{GRADE}[b]")
+        filt.append(f"[0:v]setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,{LOOK}[b]")
         k_in = 2
         for ci, c in enumerate(cs):
             dt = talk * len(c) / tot
             t1 = d if ci == len(cs) - 1 else t + dt
-            pth = tmp / f"{sc['id']}_c{ci}.png"
-            clean_cap_png(c, sc.get("speaker") if ci == 0 else None, pth)
-            inputs += ["-i", str(pth)]
-            filt.append(f"[{last}][{k_in}:v]overlay=0:0:enable='between(t,{t:.2f},{t1:.2f})'[o{k_in}]")
-            last = f"o{k_in}"; k_in += 1
+            # 톡 튀어나오는 자막: 0.05초씩 1.16배 → 1.06배 → 1배
+            steps = [(1.16, t, min(t1, t + 0.05)), (1.06, min(t1, t + 0.05), min(t1, t + 0.10)), (1.0, min(t1, t + 0.10), t1)]
+            for si, (scl, a0, a1) in enumerate(steps):
+                if a1 - a0 <= 0.001:
+                    continue
+                pth = tmp / f"{sc['id']}_c{ci}_{si}.png"
+                clean_cap_png(c, sc.get("speaker") if ci == 0 else None, pth, scale=scl)
+                inputs += ["-i", str(pth)]
+                filt.append(f"[{last}][{k_in}:v]overlay=0:0:enable='between(t,{a0:.3f},{a1:.3f})'[o{k_in}]")
+                last = f"o{k_in}"; k_in += 1
             t = t1
         filt.append(f"[{last}][1:v]overlay=0:0[v]")
         sc["_chunks"] = cs
