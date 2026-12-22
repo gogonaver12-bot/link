@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:38:19+00:00",
+ "updated": "2026-12-22T17:38:48+00:00",
  "items": [
   {
    "id": "bs-story11_red_lamp",
@@ -50,36 +50,6 @@
    "added": "2026-12-22T07:57:11+00:00"
   },
   {
-   "id": "bs-story7_zero_skill",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story7_zero_skill.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story7_zero_skill.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story7_zero_skill.jpg",
-   "title": "능력 뽑기에서 0을 뽑은 아이의 정체｜로블록스 스토리",
-   "description": "능력 0을 뽑은 아이, 알고 보니?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "능력",
-    "각성",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-22T07:57:11+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-22T17:38:19+00:00",
-   "method": "google",
-   "youtube_id": "sLM03LCB3_4",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/sLM03LCB3_4"
-  },
-  {
    "id": "bs-story8_midnight_jump",
    "source": "blocksull",
    "branch": "blocksull-media",
@@ -100,8 +70,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-22T07:57:11+00:00"
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-22T17:38:48+00:00",
+   "method": "google",
+   "youtube_id": "zXl7JDfY-C4",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/zXl7JDfY-C4"
   },
   {
    "id": "bs-story9_knock",
@@ -355,6 +331,35 @@
    "channel": "blocksull",
    "method": "google",
    "uploaded_at": "2026-12-22T17:15:26+00:00"
+  },
+  {
+   "id": "bs-story7_zero_skill",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story7_zero_skill.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story7_zero_skill.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story7_zero_skill.jpg",
+   "title": "능력 뽑기에서 0을 뽑은 아이의 정체｜로블록스 스토리",
+   "description": "능력 0을 뽑은 아이, 알고 보니?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "능력",
+    "각성",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "youtube_id": "sLM03LCB3_4",
+   "youtube_url": "https://youtube.com/shorts/sLM03LCB3_4",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-22T17:38:19+00:00"
   },
   {
    "id": "dp-ep012-fan",
