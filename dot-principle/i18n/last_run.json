@@ -1,0 +1,15 @@
+{
+ "ja": {
+  "strings": 320,
+  "missing": 0,
+  "too_wide": [],
+  "review_fixes": 3,
+  "scene": 86,
+  "scene_missing": [],
+  "ai": [
+   "review:nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "scene:gemini/gemini-flash-latest",
+   "scene:nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ }
+}
