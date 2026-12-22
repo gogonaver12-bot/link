@@ -1,0 +1,62 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.8,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.8,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "rho_avg_1p4Msun_12km": 3.846048277481923e+17,
+  "rho_used": 4e+17,
+  "teaspoon_kg": 2000000000000.0002,
+  "teaspoon_metric_t": 2000000000.0,
+  "teaspoon_us_tons": 2204622621.8488,
+  "esb_metric_t": 331122.4301,
+  "n_empire_state": 6040.062,
+  "x_all_humans": 3.9825,
+  "diameter_km": 24.0,
+  "diameter_mi": 14.9129
+ },
+ "checks": [
+  "1.4 solar masses in a 12 km radius ball: 2.784e+30 kg / 7.238e+12 m^3 = 3.85e+17 kg/m^3 (typical range ~3.7e17-5.9e17); use 4e17",
+  "Teaspoon 5 mL = 5e-6 m^3 -> 4e17 x 5e-6 = 2.00e+12 kg = 2.0 billion metric tons = 2.2 billion US tons",
+  "NASA: one sugar cube of neutron star material would weigh about 1 trillion kg (consistent: a teaspoon is a few sugar cubes)",
+  "Empire State Building ~365,000 US tons (esbnyc.com) = 331,122 t -> 2.00e+12 / 3.311e+08 = 6,040 buildings (~6,000)",
+  "All humans ~8.1e9 x 62 kg = 5.02e+11 kg -> teaspoon is 4.0x heavier",
+  "Outside a neutron star there is no gravity to hold the matter at nuclear density, so it would expand explosively"
+ ]
+}

@@ -1,0 +1,24 @@
+What if Earth stopped orbiting? 65 days to the Sun
+
+If Earth suddenly stopped moving around the Sun, it would fall straight in and hit the Sun in about 65 days.
+
+Earth moves at 18.5 miles per second. Stop that, and nothing keeps it from falling.
+It crosses Venus's orbit on day 41 and Mercury's on day 57. Sunlight keeps getting stronger as 1/distance².
+On day 65 it hits the Sun at about 383 miles per second. The Sun, 333,000x heavier, barely notices.
+Simplified visuals for education. All art and music are made with code.
+
+▶ Next: What If #9: What if all the ice melted?
+
+Subscribe so you never miss the next one.
+
+Sources
+• Free-fall time = orbital period / (4 sqrt 2) = 64.6 days (radial Kepler orbit; standard result)
+• NASA fact sheets: Earth orbital speed 29.78 km/s, Venus 0.723 AU, Mercury 0.387 AU, Sun radius 696,000 km, Sun/Earth mass ratio 333,000
+• Impact speed from energy conservation: sqrt(2GM(1/R_sun - 1/AU)) = 616 km/s
+
+#earthfallsintothesun #orbit #whatif #science #space
+
+태그: earth falls into the sun, orbit, gravity, what if, science, space, earth, physics, pixel art, science shorts
+고정 댓글: Bonus: Any planet dropped from rest falls into its star in its orbital period divided by 5.66. What would you do with 65 days left? 👇 Next: What If #9: What if all the ice melted?
+관련 동영상: What If #9: What if all the ice melted?
+올릴 시간(KST): 22:00 또는 09:00

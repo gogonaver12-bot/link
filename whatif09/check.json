@@ -1,0 +1,56 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.7,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.8,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "total_m": 65.64,
+  "total_ft": 215.3543,
+  "floors": 21.88,
+  "antarctica_share": 0.8821,
+  "submerged_fraction": 0.8946
+ },
+ "checks": [
+  "Sea-level equivalent: Antarctica 57.9 m + Greenland 7.42 m + glaciers 0.32 m = 65.6 m = 215 ft (NSIDC: >65 m; USGS older estimate ~70 m)",
+  "65.6 m / 3 m per floor = 22 floors",
+  "Antarctica share = 57.9 / 65.6 = 88%",
+  "Floating ice: density 0.917 / seawater 1.025 = 0.89 submerged; it already displaces its own weight, so melting sea ice barely changes sea level (Archimedes)",
+  "National Geographic: melting all the ice would take more than 5,000 years at current rates"
+ ]
+}

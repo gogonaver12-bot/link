@@ -1,0 +1,64 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 13,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.5,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.06666666666666667,
+   "longest_still_frames": 13,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.5,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 100
+ },
+ "facts": {
+  "takeoff_speed_ms": 3.1321,
+  "height_m_earth": 0.5,
+  "height_m_moon": 3.0278,
+  "height_m_mars": 1.3221,
+  "height_m_jupiter": 0.1979,
+  "height_m_pluto": 7.9113,
+  "air_time_s_earth": 0.6386,
+  "air_time_s_moon": 3.8668,
+  "air_time_s_mars": 1.6885,
+  "air_time_s_jupiter": 0.2527,
+  "air_time_s_pluto": 10.1035
+ },
+ "checks": [
+  "Same take-off speed v0 = sqrt(2*9.81*0.5) = 3.13 m/s; height h = v0^2/(2g) = 0.5 m * 9.81/g",
+  "earth: g = 9.81 m/s^2 -> height 0.50 m (1.6 ft), air time 2*v0/g = 0.64 s",
+  "moon: g = 1.62 m/s^2 -> height 3.03 m (9.9 ft), air time 2*v0/g = 3.87 s",
+  "mars: g = 3.71 m/s^2 -> height 1.32 m (4.3 ft), air time 2*v0/g = 1.69 s",
+  "jupiter: g = 24.79 m/s^2 -> height 0.20 m (0.6 ft), air time 2*v0/g = 0.25 s",
+  "pluto: g = 0.62 m/s^2 -> height 7.91 m (26.0 ft), air time 2*v0/g = 10.10 s",
+  "Jupiter has no solid surface: 24.79 m/s^2 is the gravity at the 1-bar cloud level"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 7,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.3,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 7,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.4,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "laps_per_s": 7.4808,
+  "moon_s": 1.2822,
+  "moon_roundtrip_s": 2.5644,
+  "sun_s": 499.0048,
+  "jupiter_s": 2596.7211,
+  "neptune_s": 15005.0738,
+  "neptune_h": 4.1681,
+  "proxima_ly": 4.2465,
+  "gamma_99_99": 70.7124,
+  "ship_days_to_proxima": 21.9366,
+  "earth_circ_mi": 24901.4611
+ },
+ "checks": [
+  "299,792.458 km/s / 40,075 km = 7.48 laps of Earth per second",
+  "384,400 km / 299,792.458 km/s = 1.282 s (round trip 2.56 s)",
+  "1 AU 149,597,870.7 km / c = 499.0 s = 8 min 19 s",
+  "Jupiter 5.2038 AU x 499.0 s = 2597 s = 43.3 min; Neptune 30.07 AU x 499.0 s = 15005 s = 4.17 h",
+  "Lorentz factor at 0.9999c = 1/sqrt(1-0.9999^2) = 70.7; ship time to Proxima = 4.2465/0.9999/70.7 yr = 21.9 days",
+  "Light speed is the trip time for light itself; objects with mass can only approach it"
+ ]
+}

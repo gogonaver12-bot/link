@@ -1,0 +1,57 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.13333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.6,
+   "lufs": -13.6,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.13333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.6,
+   "lufs": -13.6,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "light_travel_s": 499.0048,
+  "light_travel_min": 8.3167,
+  "orbital_speed_kmh": 107208.0,
+  "orbital_speed_mph": 66615.9628,
+  "km_per_day": 2572992.0,
+  "days_per_AU": 58.1416
+ },
+ "checks": [
+  "1 AU 149,597,870.7 km / c 299,792.458 km/s = 499.0 s = 8 min 19 s",
+  "Earth orbital speed 29.78 km/s x 3600 = 107,208 km/h = 66,616 mph",
+  "At that speed Earth covers 2.573 million km per day, so 1 AU takes 58.1 days (scene 2 time-lapse uses the same ratio)",
+  "Changes in gravity travel at the speed of light, so Earth keeps orbiting the empty spot for the same 8 min 19 s",
+  "Live Science (Summers, GMU): Earth would cool ~20 C (36 F) per day at first; most of the world below freezing within 2-3 days; deep-sea vents could keep some life going"
+ ]
+}

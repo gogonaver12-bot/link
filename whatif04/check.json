@@ -1,0 +1,60 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 8,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.0,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 4,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.0,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "earth_mass_from_PREM_kg": 5.973268673173717e+24,
+  "g_surface": 9.8216,
+  "fall_time_real_min": 38.1833,
+  "fall_time_uniform_min": 42.1957,
+  "max_speed_kmh": 35698.6173,
+  "max_speed_mph": 22182.0924,
+  "max_speed_kms": 9.9163,
+  "round_trip_min": 76.3667,
+  "iss_kmh": 27576.0
+ },
+ "checks": [
+  "PREM density integrated gives Earth mass 5.9733e+24 kg (real 5.972e24) and surface g 9.82 m/s^2",
+  "Free fall through a pole-to-pole tunnel with PREM gravity, no air: surface to far surface = 38.18 min (Klotz 2015: 38 min 11 s)",
+  "Uniform-density Earth: pi*sqrt(R/g) = pi*sqrt(6.371e6/9.81) = 42.20 min",
+  "Top speed at the centre = 9.92 km/s = 35,699 km/h = 22,182 mph (ISS 7.66 km/s = 27,576 km/h)",
+  "Round trip = 2 x 38.18 = 76.4 min"
+ ]
+}

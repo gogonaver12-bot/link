@@ -1,0 +1,30 @@
+What if Earth stopped spinning in 1 second? 789 mph
+
+If Earth stopped in one second, the ground would stop, but people, cars and oceans in New York would keep flying at 789 mph.
+
+Earth's equator spins at about 1,040 mph (40,075 km in one 23 h 56 min turn). New York, at 40.7°N, moves at about 789 mph.
+Stopping in one second while bolted down would mean about 36 G. Fighter pilots handle about 9 G.
+The air keeps moving too: about 1,040 mph winds at the equator, faster than sound (about 761 mph).
+Over time the 13-mile equatorial bulge of water drains toward the poles, leaving one giant continent around the equator (Esri model).
+With no spin, one day lasts a year: 6 months of daylight, 6 months of night.
+Simplified visuals for education. All art and music are made with code.
+
+▶ Next: What If #2: What if the Moon disappeared?
+
+Subscribe so you never miss the next one.
+
+Sources
+• Equator speed: 40,075 km / 23.934 h = 1,674 km/h = 1,040 mph
+• New York (40.71°N): 1,674 x cos(40.71°) = 1,269 km/h = 789 mph
+• 1-second stop: 352.6 m/s / 9.81 = 35.9 G
+• Speed of sound 340.3 m/s (15°C) = 1,225 km/h = 761 mph
+• Equatorial minus polar radius 6,378.1 - 6,356.8 = 21.4 km = 13.3 miles
+• Space.com, Astronomy.com: a non-spinning Earth has ~6-month days; loose objects keep moving
+• HowStuffWorks (Esri model): oceans move to the poles, equatorial supercontinent
+
+#earthstopsspinning #whatifearthstopped #whatif #science #space
+
+태그: earth stops spinning, what if earth stopped, what if, science, space, earth, physics, pixel art, science shorts
+고정 댓글: Bonus: Someone standing exactly at the North Pole would barely feel it. They were hardly moving to begin with. What should the next What If be? 👇 Next: What If #2: What if the Moon disappeared?
+관련 동영상: What If #2: What if the Moon disappeared?
+올릴 시간(KST): 22:00 또는 09:00

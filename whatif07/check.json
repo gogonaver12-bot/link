@@ -1,0 +1,58 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 10,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 5.5,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 10,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 5.5,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "people_mass_kg": 502200000000.0,
+  "earth_shift_m": 0.0,
+  "earth_shift_in": 0.0,
+  "atom_over_shift": 2521.0354,
+  "shift_in_protons": 25.0275,
+  "landing_energy_J": 2463291000000.0,
+  "tnt_tons": 588.7407
+ },
+ "checks": [
+  "8.1e9 people x 62 kg = 5.02e+11 kg (= 1.11e+12 lb)",
+  "Centre of mass stays put: Earth moves m/(M+m) x 0.5 m = 5.02e+11/5.972e+24 x 0.5 = 4.20e-14 m",
+  "Hydrogen atom ~1.06e-10 m wide -> 2,521x the shift; proton ~1.68e-15 m -> shift = 25 protons",
+  "Landing energy m g h = 2.46e+12 J = 589 tons of TNT (4.184e9 J per ton), spread over billions of landings worldwide",
+  "When everyone lands, the momentum cancels and Earth moves back to where it was"
+ ]
+}
