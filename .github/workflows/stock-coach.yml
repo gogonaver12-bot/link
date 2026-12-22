@@ -16,6 +16,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        if: startsWith(github.event.inputs.job, 'krx')
+        with: { python-version: '3.12' }
+      - if: startsWith(github.event.inputs.job, 'krx')
+        run: pip install -q pykrx pandas
       - name: run
         working-directory: stock-coach
         env:
@@ -26,7 +31,7 @@ jobs:
           GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
         run: |
-          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js && node review.js;; review) node review.js;; yearly) node yearly.js;; factors) node factors.js && node review-factors.js;; factors-review) node review-factors.js;; probe) node probe.js;; *) node daily.js;; esac
+          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js && node review.js;; review) node review.js;; yearly) node yearly.js;; factors) node factors.js && node review-factors.js;; factors-review) node review-factors.js;; krx-probe) python probe_krx.py;; krx-data) python krx_data.py;; krx-factors) python krx_data.py && node factors.js --krx && node review-factors.js;; probe) node probe.js;; *) node daily.js;; esac
       - name: save results
         run: |
           git config user.name "stock-coach-bot"
