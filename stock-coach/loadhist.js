@@ -64,7 +64,6 @@ async function loadFull() {
   const U = new Map();
   for (let p = 1; p <= 12; p++) { const j = await json(`https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=${p}&pageSize=100`);
     const arr = j?.stocks || (Array.isArray(j) ? j : []); if (!arr.length) break; for (const s of arr) if (/^\d{6}$/.test(s.itemCode || '') && isStock(s)) U.set(s.itemCode, { name: s.stockName }); }
-    if (p === 1 && arr[0]) console.log('목록 항목 예', JSON.stringify(arr[0]).slice(0, 300));
   for (const c of FALLBACK) if (!U.has(c)) U.set(c, { name: c });
   const DL = fs.existsSync('out/delisted.json') ? JSON.parse(fs.readFileSync('out/delisted.json')) : [];
   for (const x of DL) U.set(x.code, { name: x.name, delist: x.delist, bad: x.bad });
