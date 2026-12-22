@@ -206,7 +206,7 @@ async function dispatch(command = "daily", goal = "", label = "") {
   }
 }
 let polling = 0, RUN = null, PIN = null;
-const EXPECT = [[/주문/, 150], [/스토리|다음 화/, 600], [/영상|shorts/, 330], [/일일|daily/, 1200], [/테스트|토너먼트|test/, 240], [/사업 발굴|scout/, 420], [/파이프라인/, 300]];
+const EXPECT = [[/클로드 코드/, 900], [/주문/, 150], [/스토리|다음 화/, 600], [/영상|shorts/, 330], [/일일|daily/, 1200], [/테스트|토너먼트|test/, 240], [/사업 발굴|scout/, 420], [/파이프라인/, 300]];
 const STEPNAME = { "Set up job": "준비", "Run actions/checkout@v4": "코드 받기", "Run actions/setup-python@v5": "파이썬 준비",
   "Run pip install -r requirements.txt": "도구 설치", "install ffmpeg (숏츠 영상 제작용)": "영상 도구 설치", run: "AI 작업 중", "save results": "결과 저장" };
 function runCard() {
@@ -880,7 +880,9 @@ const commandSheet = () => `<h3>⚡ 무엇을 할까요?</h3><p class="sub" styl
   <div class="field"><textarea id="goal" placeholder="예) 일본 BOOTH에서 팔 AI 프롬프트 템플릿 만들어줘"></textarea></div>
   <div class="suggest">${["미국 쇼츠 바이럴 공식 분석", "스마트스토어용 상품 3개 기획", "깃허브에서 쓸만한 마케팅 스킬 찾아 장착", "이번 주 수익 개선 계획"].map((s) =>
     `<button data-fill="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-  <div style="margin-top:16px"><button class="btn" id="goBtn">🚀 실행</button></div>`;
+  <div style="margin-top:16px"><button class="btn" id="goBtn">🚀 실행</button></div>
+  <button class="btn ghost" id="codeBtn" style="width:100%;margin-top:8px">클로드 코드처럼 만들기</button>
+  <p class="sub" style="margin:6px 0 0">계획→만들기→실행 검사→고치기를 서로 다른 AI가 나눠 해요. 한도 걸리면 다음 AI로 넘기고, 키는 링크 메인에서 자동으로 찾아요.</p>`;
 const scoutSheet = () => `<h3>🔎 사업 발굴</h3><p class="sub" style="margin:0">시장별로 30일 안에 첫 매출 가능한 사업을 찾아 채점해요</p>
   <div class="quick" style="margin-top:14px">${(D.markets || ["KR", "US", "JP", "GLOBAL"]).map((m) =>
     `<button class="qbtn" data-cmd="biz scout --market ${esc(m)}" data-label="${esc(m)} 사업 발굴"><span class="ico">${{ KR: "🇰🇷", US: "🇺🇸", JP: "🇯🇵" }[m] || "🌍"}</span>${esc(m)}</button>`).join("")}</div>`;
@@ -1104,6 +1106,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", async (e) => {
   const id = e.target.id;
   if (id === "goBtn") { const g = $("#goal").value.trim(); if (!g) return toast("할 일을 입력해 주세요"); dispatch("daily", g, "목표"); }
+  if (id === "codeBtn") { const g = $("#goal").value.trim(); if (!g) return toast("만들 것을 입력해 주세요");
+    dispatch(`code ${q(g)}`, "", "클로드 코드식 작업"); }
   if (id === "arenaBtn") { const g = $("#arenaTask").value.trim(); if (!g) return toast("문제를 입력해 주세요");
     dispatch(`ai arena ${q(g)}`, "", "AI 대결"); }
   if (id === "logBtn") {

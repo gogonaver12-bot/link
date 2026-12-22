@@ -45,6 +45,10 @@ def cmd_jobs():
         task = job["task"].strip()
         if task == "status":
             res = cmd_status()
+        elif task.startswith("code "):  # 클로드 코드식 에이전트 (다른 AI가 계획·만들기·검사)
+            from . import coder
+            r = coder.run(task[5:].strip())
+            res = f"{'✅ 통과' if r['pass'] else '❌ 미통과'} · {r['roles']} · 넘긴 AI {r['switches']}\n보고서: {r['report']}"
         elif task.startswith("scout"):
             res = json.dumps(business.scout(task.split()[1] if len(task.split()) > 1 else None), ensure_ascii=False, indent=1)
         else:
@@ -220,7 +224,21 @@ def main(argv=None):
 
     for c in ("status", "jobs", "daily", "export"):
         sp.add_parser(c)
+    cd = sp.add_parser("code", help="클로드 코드처럼: 다른 AI가 계획→만들기→검사→고치기 (한도 걸리면 다음 AI)")
+    cd.add_argument("task"); cd.add_argument("--rounds", type=int, default=3); cd.add_argument("--turns", type=int, default=40)
+    ky = sp.add_parser("keys", help="링크 메인 키 찾기: keys / keys load / keys find 엔비디아")
+    ky.add_argument("action", nargs="?", default="status"); ky.add_argument("name", nargs="?", default="")
     x = ap.parse_args(argv)
+
+    if x.cmd == "code":
+        from . import coder
+        r = coder.run(x.task, rounds=x.rounds, turns=x.turns)
+        p(f"{'✅ 통과' if r['pass'] else '❌ 미통과'} · 계획 {r['roles']['planner']} · 만들기 {r['roles']['builder']} · 검사 {r['roles']['checker']}\n보고서: {r['report']}")
+        return
+    if x.cmd == "keys":
+        from . import keys as _keys
+        _keys.main([x.action] + ([x.name] if x.name else []))
+        return
 
     if x.cmd == "run":
         review, rp = mother.run(x.goal)

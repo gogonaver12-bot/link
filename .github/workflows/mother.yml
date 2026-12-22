@@ -25,6 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
+      - name: 링크 메인 키 전부 열기 (새 키도 자동, 값은 숨김)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m mother keys load || true
       - name: install ffmpeg (숏츠 영상 제작용)
         if: github.event_name == 'schedule' || contains(github.event.inputs.command, 'daily') || contains(github.event.inputs.command, 'shorts') || contains(github.event.inputs.command, 'pipeline') || contains(github.event.inputs.command, 'story') || startsWith(github.event.inputs.command, 'film')
         run: |
