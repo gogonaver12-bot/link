@@ -1,7 +1,7 @@
 {
-  "_note": "올릴 유튜브 채널 목록. 키 값은 여기 넣지 않아요(GitHub Secrets에만). key는 영문 소문자.",
+  "_note": "올릴 유튜브 채널 목록. 키 값은 여기 넣지 않아요(GitHub Secrets에만). key는 영문 소문자. 맨 위 채널이 기본으로 골라져요.",
   "channels": [
-    {"key": "blocksull", "name": "블록sull (로블록스 썰)", "sources": ["blocksull"], "uploadpost_user": "blocksull"},
-    {"key": "dot", "name": "도트 원리 (새 채널, 이름 정하면 바꾸기)", "sources": ["dot"], "uploadpost_user": "dot"}
+    {"key": "new", "name": "새 채널 (로블록스·도트 원리)", "sources": ["blocksull", "dot"], "uploadpost_user": "new"},
+    {"key": "blocksull", "name": "블록sull (로블록스 썰)", "sources": [], "uploadpost_user": "blocksull"}
   ]
 }

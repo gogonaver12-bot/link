@@ -32,7 +32,6 @@ jobs:
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
-          YT_REFRESH_DOT: ${{ secrets.YT_REFRESH_DOT }}
           YT_REFRESH_NEW: ${{ secrets.YT_REFRESH_NEW }}
         run: |
           [[ "$ITEM" =~ ^[A-Za-z0-9._-]+$ && "$CHANNEL" =~ ^[a-z0-9_]+$ ]] || { echo "잘못된 id/채널"; exit 1; }
