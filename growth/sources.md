@@ -1,0 +1,11 @@
+# 근거 (2026-12-23 조사, 웹만 읽음)
+- 본 사람 vs 넘긴 사람 기준 70/50/30%, 첫 1.5초 이탈, 0.4초 무음 금지, 훅 자막 4~7단어, 30~45초: https://everpop.app/blog/youtube-shorts-viewed-vs-swiped-away-fix
+- 씨앗 시청자→확산 2단계, 다시 재생도 조회(2025-03-31~), 200편 넘으면 꾸준히 성장, 관련 동영상 연결, 해시태그 소량: https://vidiq.com/blog/post/youtube-shorts-algorithm/
+- 쇼츠 구독 전환 0.05~0.5%(롱폼 2~5%), 끝 3초 글자, 20초 지점 유도, 주 3~5편 [블로그 주장]: https://fluxnote.io/guides/youtube-shorts-to-subscribers-strategy-2026
+- 시리즈형 +67%, 비구독자 74%, 1만 조회당 22.7명 [블로그 인용, 미확인]: https://ytshark.com/youtube-shorts-viewers-to-subscribers/
+- 로블록스 쇼츠: 20~45초, 게임 이름·사건 단어 제목, 주 3~5편, 20~40번째 업로드쯤 첫 1만: https://blog.eklipse.gg/beginner-guide-2/roblox-youtube-shorts-strategy.html
+- 분야별 쇼츠 중간값(7~30일): 과학·우주 104K, 역사 79K, 애니 47K, 썰 47K, 게임 40K, 음악 7.2K: https://www.vidio.ai/blog/article/faceless-youtube-channel-ideas-niches-ranked-by-views
+- What If 채널 9.0M 구독, 상위 영상 1,500만~2,500만: https://outlierkit.com/channel/whatifscienceshow
+- 한국 지식 스토리텔링(지식해적단 135만 등): https://news.tf.co.kr/read/ogmeta/2252973.htm
+- 만족 물리 시뮬은 약함(1.3만 구독, 최고 5.7만): https://vidiq.com/youtube-stats/channel/@satisfyingphysicssimulation/
+- 도트 원리 쪽 근거는 ../new-formats/dot-principle/research/top_principle_shorts.md
