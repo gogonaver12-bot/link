@@ -16,21 +16,33 @@ jobs:
           pip install -q gradio_client
           cat > t.py <<'PY_EOF'
           from gradio_client import Client
-          import shutil, os
+          import shutil, os, json
           os.makedirs("hv", exist_ok=True)
-          text = "빨간 불이 켜지면, 절대 뛰지 마라."
-          for space in ("mrfakename/MeloTTS", "myshell-ai/MeloTTS", "Plachta/MeloTTS"):
-              try:
-                  c = Client(space)
-                  print(space, "api:", c.view_api(return_format="dict", print_info=False).get("named_endpoints", {}).keys(), flush=True)
-                  for ep in ("/synthesize", "/predict", "/tts"):
-                      try:
-                          r = c.predict(text, "KR", 1.0, "KR", api_name=ep)
-                          p = r if isinstance(r, str) else r[0]
-                          shutil.copy(p, f"hv/{space.split('/')[0]}.wav"); print("ok", space, ep, flush=True); break
-                      except Exception as e:
-                          print(" ", space, ep, type(e).__name__, str(e)[:120], flush=True)
-              except Exception as e:
-                  print(" ", space, type(e).__name__, str(e)[:120], flush=True)
+          c = Client("mrfakename/MeloTTS")
+          api = c.view_api(return_format="dict", print_info=False)["named_endpoints"]
+          print(json.dumps({k: [(x.get("parameter_name"), x.get("python_type", {}).get("type"), str(x.get("parameter_default"))[:30]) for x in v["parameters"]] for k, v in api.items()}, ensure_ascii=False), flush=True)
+          try:
+              print("speakers:", str(c.predict("KR", api_name="/load_speakers"))[:300], flush=True)
+          except Exception as e:
+              print("  load_speakers", type(e).__name__, str(e)[:150], flush=True)
+          lines = ["빨간 불이 켜지면, 절대 뛰지 마라.", "그 낚싯대로 뭘 잡겠냐?", "지상이 멸망하고, 8명만 살아남았다."]
+          for i, t in enumerate(lines):
+              for args in (("KR", t, 1.0, "KR"), (t, "KR", 1.0, "KR")):
+                  try:
+                      r = c.predict(*args, api_name="/generate"); p = r if isinstance(r, str) else r[0]
+                      shutil.copy(p, f"hv/kr{i}.wav"); print("ok", i, args[:1], flush=True); break
+                  except Exception as e:
+                      print("  generate", type(e).__name__, str(e)[:150], flush=True)
           PY_EOF
           python3 t.py
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-tts
+          path: repo
+      - name: save
+        run: |
+          ls hv/*.wav >/dev/null 2>&1 || exit 0
+          mkdir -p repo/story_voices_hf && cp hv/*.wav repo/story_voices_hf/ && cd repo
+          git config user.name "github-actions[bot]" && git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase origin voice-tts || true
+          git add story_voices_hf && git commit -q -m "hf voice test" && git push -q origin voice-tts
