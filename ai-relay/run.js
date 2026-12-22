@@ -12,7 +12,13 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const P = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.5-flash'], auto: /^gemini-[\d.]+-(pro|flash)(-preview)?$/ },
-  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['nvidia/llama-3.3-nemotron-super-49b-v1.5', 'meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.1'], noList: true },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['nvidia/llama-3.3-nemotron-super-49b-v1.5', 'meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.1'], auto: /^(nvidia\/.*nemotron.*(super|ultra)|deepseek-ai\/deepseek-v3|qwen\/qwen3-235b|openai\/gpt-oss-120b)/, role: 'chatgpt' },
+  // 챗GPT·그록이 막힐 때 같은 역할을 이어받는 무료 AI (role = 이어받는 역할)
+  groq: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'], role: 'chatgpt' },
+  cerebras: { base: 'https://api.cerebras.ai/v1', keys: [process.env.CEREBRAS_API_KEY], pref: ['gpt-oss-120b', 'qwen-3-235b-a22b-instruct-2507', 'llama-3.3-70b'], role: 'chatgpt' },
+  deepseek: { base: 'https://api.deepseek.com/v1', keys: [process.env.DEEPSEEK_API_KEY], pref: ['deepseek-chat'], role: 'chatgpt' },
+  mistral: { base: 'https://api.mistral.ai/v1', keys: [process.env.MISTRAL_API_KEY], pref: ['mistral-large-latest', 'mistral-medium-latest'], role: 'grok' },
+  openrouter: { base: 'https://openrouter.ai/api/v1', keys: [process.env.OPENROUTER_API_KEY], pref: ['x-ai/grok-4-fast:free', 'deepseek/deepseek-chat-v3.1:free', 'openai/gpt-oss-120b:free', 'meta-llama/llama-3.3-70b-instruct:free'], role: 'grok' },
   grok: { base: 'https://api.x.ai/v1', keys: [process.env.XAI_API_KEY], pref: ['grok-4', 'grok-4-latest', 'grok-3', 'grok-3-mini'], auto: /^grok-\d/ },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
@@ -50,7 +56,7 @@ async function call(name, cfg) {
 }
 
 (async () => {
-  const names = which === 'all' ? Object.keys(P) : which.split(',');
+  const names = which === 'all' ? ['gemini', 'chatgpt', 'grok', 'nvidia'] : which.split(',');
   const results = [];
   for (const n of names) if (P[n]) results.push(await call(n, P[n]));
   console.log(JSON.stringify(results));
