@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:39:52+00:00",
+ "updated": "2026-12-22T18:41:21+00:00",
  "items": [
   {
    "id": "bs-story6_mirror_town",
@@ -46,8 +46,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-22T07:57:11+00:00"
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-22T18:41:21+00:00",
+   "method": "google",
+   "youtube_id": "dRIetqMobdQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/dRIetqMobdQ"
   },
   {
    "id": "dp-ep001-heart",
