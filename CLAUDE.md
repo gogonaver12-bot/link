@@ -14,6 +14,10 @@
 - 키와 계정 정보는 GitHub Secrets나 `.env`에만 둔다. 코드·로그·채팅에 키 값을 노출하지 않는다.
 - 불법·약관위반 수단(가짜 계정 대량생성, 허위리뷰, 스팸, 무단 재업로드)은 쓰지 않는다.
 
+## 키·클로드 코드식 AI (2026-12-22)
+- API 키가 필요하면 `mother/keys.py`(`keys.get("엔비디아")`)로 찾는다. Actions는 `toJSON(secrets)`로 링크 메인 Secrets 전부를 연다(새 키도 자동). 키 값은 출력·저장 금지, 기록엔 이름만(`data/keys_status.json`).
+- 다른 AI에게 코드·게임·자동화를 맡길 땐 `python -m mother code "할 일"` (계획·만들기·검사 서로 다른 AI, 한도 걸리면 다음 AI, 작업 방식은 `skills/claude-code-mindset.md`). Actions: `ai-agent.yml` 또는 `jarvis/agent_tasks/*.txt` 푸시. 앱: 명령 시트의 🧠 버튼.
+
 ## 구조
 - `mother/` 마더 에이전트(CEO·팀·사업·AI 17종 라우터) · `agents/*.yaml` 팀 · `config.yaml` 설정
 - `shorts_factory/` 숏츠 자동 제작 · `jarvis/jobs.json` 작업큐 · `data/` 장부·평가·에러 · `reports/` 결과
