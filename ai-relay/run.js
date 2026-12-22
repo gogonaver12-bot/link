@@ -19,7 +19,7 @@ const P = {
   deepseek: { base: 'https://api.deepseek.com/v1', keys: [process.env.DEEPSEEK_API_KEY], pref: ['deepseek-chat'], role: 'chatgpt' },
   mistral: { base: 'https://api.mistral.ai/v1', keys: [process.env.MISTRAL_API_KEY], pref: ['mistral-large-latest', 'mistral-medium-latest'], role: 'grok' },
   openrouter: { base: 'https://openrouter.ai/api/v1', keys: [process.env.OPENROUTER_API_KEY], pref: ['x-ai/grok-4-fast:free', 'deepseek/deepseek-chat-v3.1:free', 'openai/gpt-oss-120b:free', 'meta-llama/llama-3.3-70b-instruct:free'], role: 'grok' },
-  groqllama: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: ['llama-3.3-70b-versatile', 'meta-llama/llama-4-maverick-17b-128e-instruct'], role: 'grok' },
+  groqllama: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: ['moonshotai/kimi-k2-instruct', 'qwen/qwen3-32b'], auto: /^(moonshotai\/kimi|qwen\/qwen3|meta-llama\/llama-4|deepseek)/, role: 'grok' },
   grok: { base: 'https://api.x.ai/v1', keys: [process.env.XAI_API_KEY], pref: ['grok-4', 'grok-4-latest', 'grok-3', 'grok-3-mini'], auto: /^grok-\d/ },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
