@@ -1,0 +1,26 @@
+{
+ "note": "공장 순서표. 위에서부터 하루 5편. beat가 null이면 make_beats 방식(비트 담당 생성기 music_make.py)으로 먼저 곡을 만든다. 근거는 research/top_principle_shorts.md (조회수 근거).",
+ "done": ["heart", "fan", "engine", "brake", "watch", "keyboard", "lock", "transformer"],
+ "queue": [
+  {"id": "clutch", "hook": "클러치 밟으면 뭐가 떨어질까?", "series": "자동차 속", "evidence": "Inside Machines 클러치 859K", "beat": null, "bpm": 124, "style": "drive"},
+  {"id": "motor", "hook": "모터는 어떻게 돌까?", "series": "전기 속", "evidence": "Jared Owen 전기모터 25M", "beat": "ep010-motor"},
+  {"id": "gearbox", "hook": "기어는 왜 바꿔야 할까?", "series": "자동차 속", "evidence": "싱크로나이저 685K, 변속기 3종 549K", "beat": null, "bpm": 116, "style": "drive"},
+  {"id": "knuckle", "hook": "손가락 '뚝' 소리의 정체", "series": "몸 속", "evidence": "Science in 8bit 4.1M", "beat": null, "bpm": 100, "style": "bright"},
+  {"id": "turbo", "hook": "터보는 어떻게 힘을 더할까?", "series": "자동차 속", "evidence": "Engineers Post 1.67M", "beat": null, "bpm": 140, "style": "electric"},
+  {"id": "toilet", "hook": "변기 물은 왜 한 번에 빠질까?", "series": "집 속", "evidence": "일상·공유형(추정)", "beat": null, "bpm": 96, "style": "bright"},
+  {"id": "lungs", "hook": "숨은 어떻게 들어올까?", "series": "몸 속", "evidence": "숨 참기 998K", "beat": null, "bpm": 84, "style": "calm"},
+  {"id": "escalator", "hook": "에스컬레이터 계단은 어디로 사라질까?", "series": "도시 속", "evidence": "Jared Owen 19M", "beat": null, "bpm": 108, "style": "tick"},
+  {"id": "breaker", "hook": "차단기는 왜 '탁' 내려갈까?", "series": "전기 속", "evidence": "전기 자격증 연계", "beat": "ep008-breaker"},
+  {"id": "microwave", "hook": "전자레인지 가운데는 왜 차가울까?", "series": "집 속", "evidence": "Science in 8bit 217K", "beat": null, "bpm": 104, "style": "electric"},
+  {"id": "zipper", "hook": "지퍼는 어떻게 맞물릴까?", "series": "집 속", "evidence": "일상(추정)", "beat": null, "bpm": 112, "style": "tick"},
+  {"id": "soap-pump", "hook": "펌프 한 번에 비누가 나오는 원리", "series": "집 속", "evidence": "Branch 465K", "beat": null, "bpm": 96, "style": "bright"},
+  {"id": "sewing", "hook": "재봉틀은 실을 어떻게 묶을까?", "series": "집 속", "evidence": "Animagraffs 1.1M", "beat": null, "bpm": 132, "style": "drive"},
+  {"id": "jet", "hook": "제트엔진은 어떻게 비행기를 밀까?", "series": "하늘 속", "evidence": "Animagraffs 19.5M", "beat": null, "bpm": 136, "style": "electric"},
+  {"id": "camera", "hook": "사진은 빛을 어떻게 붙잡을까?", "series": "기계 속", "evidence": "기존 비트", "beat": "ep011-camera"},
+  {"id": "scale", "hook": "체중계는 몸무게를 어떻게 잴까?", "series": "집 속", "evidence": "기존 비트", "beat": "ep004-scale"},
+  {"id": "meter", "hook": "전기 요금은 어떻게 셀까?", "series": "전기 속", "evidence": "기존 비트, 자격증 연계", "beat": "ep006-meter"},
+  {"id": "bulb", "hook": "전구는 왜 뜨거울까?", "series": "전기 속", "evidence": "기존 비트", "beat": "ep007-bulb"},
+  {"id": "pen", "hook": "볼펜 딸깍의 비밀", "series": "집 속", "evidence": "만족형 반복(추정)", "beat": null, "bpm": 120, "style": "tick"},
+  {"id": "fridge", "hook": "냉장고는 차가움을 어떻게 만들까?", "series": "집 속", "evidence": "일상(추정)", "beat": null, "bpm": 92, "style": "calm"}
+ ]
+}

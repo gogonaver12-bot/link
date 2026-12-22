@@ -67,6 +67,6 @@ im.save(png)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', song + '.wav', '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '192k', os.path.join(ep, 'beat.mp3')], check=True)
 # 5) 올리기용 글
 tags = spec['tags']
-up = [spec['title'], '', *spec['description'], '', '출처', *[f"• {x['claim']}: {x['source'] if x['source'] != '계산' else x['calc'].replace('*', '×')}" for x in spec['facts']], '', ' '.join('#' + t for t in tags)]
+up = [spec['title'], '', *spec['description'], '', '출처', *[f"• {x['claim']}: {x['source'] if x['source'] != '계산' else x['calc'].replace('**', '^').replace('*', '×')}" for x in spec['facts']], '', ' '.join('#' + t for t in tags)]
 open(os.path.join(ep, 'upload.txt'), 'w').write('\n'.join(up))
 print(json.dumps(check, ensure_ascii=False))

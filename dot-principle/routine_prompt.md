@@ -1,4 +1,5 @@
 # 매일 도트 원리 5편 세이브본 만들기 (루틴 프롬프트 초안)
+> 2026-12-22 이후로는 factory/run_day.md(2세대 공장 지시서)를 쓴다. 아래 1세대 내용은 기록용.
 링크 메인 저장소 gogonaver12-bot/link 의 dot-principle-src 브랜치를 받아서 일한다(이 루틴엔 프로젝트 폴더가 안 붙을 수 있음).
 1. dot-principle/topics.json에서 "done"이 없는 주제 5개를 고른다(기계식·전자식 짝이 있으면 둘 다 한 편 안에서 비교).
 2. 편마다 dot-principle/episodes/epNNN-<id>/spec.json 작성: 질문형 제목, 4~6줄 설명, 단계 이름표 3~4개 자막, facts(주장·출처 URL·계산식), 태그 12~15개, 노래 설정(bpm·스타일·시드).
