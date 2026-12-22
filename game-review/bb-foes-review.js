@@ -11,7 +11,7 @@ const cfg = { base: 'https://generativelanguage.googleapis.com/v1beta/openai', k
     let ids = []; try { const r = await fetch(cfg.base + '/models', { headers: { Authorization: 'Bearer ' + key } }); const j = await r.json(); ids = (j.data || []).map(m => String(m.id).replace(/^models\//, '')); } catch (e) {}
     const ok = m => !/image|tts|customtools|audio|live|embed/.test(m); const pro = ids.filter(m => /^gemini-[\d.]+-pro/.test(m) && ok(m)).sort().reverse().slice(0, 2); const fl = ids.filter(m => /^gemini-[\d.]+-flash(-preview)?$/.test(m) && ok(m)).sort().reverse(); const order = pro.concat(fl, ['gemini-flash-latest', 'gemini-pro-latest']);
     for (const model of [...new Set(order)].slice(0, 7)) for (let a = 0; a < 2; a++) {
-      const r = await fetch(cfg.base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: 3000 }) });
+      const r = await fetch(cfg.base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: 12000 }) });
       const j = await r.json().catch(() => ({})); const t = j.choices?.[0]?.message?.content;
       if (t) { fs.writeFileSync(path.join(dir, 'gemini-art-review.md'), `<!-- model: ${model} -->\n` + t); console.log('gemini ok', model); return; }
       console.log(model, 'HTTP', r.status); if (r.status === 429 || r.status === 503) await new Promise(s => setTimeout(s, 15000)); else break;
