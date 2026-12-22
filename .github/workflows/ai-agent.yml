@@ -18,7 +18,9 @@ on:
       rounds: { type: string, default: "3" }
 
 permissions: { contents: write }
-concurrency: { group: ai-agent-${{ github.ref }}, cancel-in-progress: false }
+concurrency:
+  group: ai-agent-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   code:
