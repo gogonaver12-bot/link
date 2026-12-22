@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:42:01+00:00",
+ "updated": "2026-12-22T17:43:20+00:00",
  "items": [
   {
    "id": "bs-story11_red_lamp",
@@ -22,8 +22,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-22T17:34:18+00:00"
+   "status": "uploaded",
+   "added": "2026-12-22T17:34:18+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-22T17:43:20+00:00",
+   "method": "google",
+   "youtube_id": "XQmwA0PM778",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/XQmwA0PM778"
   },
   {
    "id": "bs-story6_mirror_town",
@@ -162,42 +168,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-22T17:34:24+00:00"
-  },
-  {
-   "id": "dp-ep005-lock",
-   "source": "dot",
-   "branch": "dot-principle-media",
-   "path": "ep005-lock/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep005-lock/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep005-lock/thumb.png",
-   "title": "열쇠가 맞으면 왜 돌아갈까? 자물쇠 속 핀 5개",
-   "description": "현관 자물쇠 안에는 핀이 5줄 있습니다. 한 줄은 아랫핀 + 윗핀 + 스프링.\n열쇠 홈 깊이가 아랫핀 길이와 맞으면, 아랫핀과 윗핀 사이 틈이 실린더와 몸통의 경계선에 딱 맞춰져요.\n5줄 틈이 모두 경계선에 오면 실린더가 돌고, 뒤쪽 캠이 빗장을 당깁니다. 틀린 열쇠는 윗핀이 경계선에 걸려 안 돌아가요.\n열쇠는 힘으로 여는 게 아니라 틈을 줄 세울 뿐. 디지털 도어락은 번호가 맞을 때 모터가 빗장을 당깁니다.\n\nHOW A PIN TUMBLER LOCK WORKS\nEach cut lifts its key pin so the gap with the driver pin sits exactly on the shear line. All 5 gaps aligned = the plug turns and the cam pulls the bolt.\n\n이해를 돕기 위해 단순화한 그림입니다. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 핀 텀블러: 아랫핀(key pin)·윗핀(driver pin)·스프링, 틈이 경계선(shear line)에 맞으면 플러그가 돈다: https://en.wikipedia.org/wiki/Pin_tumbler_lock\n• 표준 실린더 플러그 지름 약 0.5인치(12.7mm), 핀 지름 0.115인치(약 2.92mm), 핀 간격 0.156인치(약 3.96mm, Schlage): https://en.wikipedia.org/wiki/Pin_tumbler_lock\n• 핀 5개, 홈 깊이 6단계라고 가정하면 열쇠 조합 7,776가지(실제로는 제조사 규칙으로 일부 제외): 6^5\n• 느린 화면 약 1/8 속도 (열쇠를 끝까지 꽂는 데 실제 약 0.4초로 가정, 화면은 5박 = 96bpm): (5×60/96)/0.4\n• 열쇠를 돌리면 플러그 뒤 캠(테일피스)이 빗장을 움직인다: https://en.wikipedia.org/wiki/Dead_bolt\n• 디지털 도어락: 키패드·RFID 입력 → 제어 회로 → 모터나 솔레노이드가 걸쇠를 움직인다: https://en.wikipedia.org/wiki/Electronic_lock\n\n#자물쇠 #열쇠 #자물쇠원리 #핀텀블러 #도어락 #디지털도어락 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks",
-   "tags": [
-    "자물쇠",
-    "열쇠",
-    "자물쇠원리",
-    "핀텀블러",
-    "도어락",
-    "디지털도어락",
-    "작동원리",
-    "원리",
-    "도트",
-    "픽셀아트",
-    "8비트",
-    "shorts",
-    "pixelart",
-    "howitworks"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-22T17:34:24+00:00",
-   "channel": "beatmachine",
-   "uploaded_at": "2026-12-22T17:42:01+00:00",
-   "method": "google",
-   "youtube_id": "v0KiGciNHuU",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/v0KiGciNHuU"
   },
   {
    "id": "dp-ep009-transformer",
@@ -365,6 +335,41 @@
    "channel": "blocksull",
    "method": "google",
    "uploaded_at": "2026-12-22T17:38:48+00:00"
+  },
+  {
+   "id": "dp-ep005-lock",
+   "source": "dot",
+   "branch": "dot-principle-media",
+   "path": "ep005-lock/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep005-lock/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep005-lock/thumb.png",
+   "title": "열쇠가 맞으면 왜 돌아갈까? 자물쇠 속 핀 5개",
+   "description": "현관 자물쇠 안에는 핀이 5줄 있습니다. 한 줄은 아랫핀 + 윗핀 + 스프링.\n열쇠 홈 깊이가 아랫핀 길이와 맞으면, 아랫핀과 윗핀 사이 틈이 실린더와 몸통의 경계선에 딱 맞춰져요.\n5줄 틈이 모두 경계선에 오면 실린더가 돌고, 뒤쪽 캠이 빗장을 당깁니다. 틀린 열쇠는 윗핀이 경계선에 걸려 안 돌아가요.\n열쇠는 힘으로 여는 게 아니라 틈을 줄 세울 뿐. 디지털 도어락은 번호가 맞을 때 모터가 빗장을 당깁니다.\n\nHOW A PIN TUMBLER LOCK WORKS\nEach cut lifts its key pin so the gap with the driver pin sits exactly on the shear line. All 5 gaps aligned = the plug turns and the cam pulls the bolt.\n\n이해를 돕기 위해 단순화한 그림입니다. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 핀 텀블러: 아랫핀(key pin)·윗핀(driver pin)·스프링, 틈이 경계선(shear line)에 맞으면 플러그가 돈다: https://en.wikipedia.org/wiki/Pin_tumbler_lock\n• 표준 실린더 플러그 지름 약 0.5인치(12.7mm), 핀 지름 0.115인치(약 2.92mm), 핀 간격 0.156인치(약 3.96mm, Schlage): https://en.wikipedia.org/wiki/Pin_tumbler_lock\n• 핀 5개, 홈 깊이 6단계라고 가정하면 열쇠 조합 7,776가지(실제로는 제조사 규칙으로 일부 제외): 6^5\n• 느린 화면 약 1/8 속도 (열쇠를 끝까지 꽂는 데 실제 약 0.4초로 가정, 화면은 5박 = 96bpm): (5×60/96)/0.4\n• 열쇠를 돌리면 플러그 뒤 캠(테일피스)이 빗장을 움직인다: https://en.wikipedia.org/wiki/Dead_bolt\n• 디지털 도어락: 키패드·RFID 입력 → 제어 회로 → 모터나 솔레노이드가 걸쇠를 움직인다: https://en.wikipedia.org/wiki/Electronic_lock\n\n#자물쇠 #열쇠 #자물쇠원리 #핀텀블러 #도어락 #디지털도어락 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks",
+   "tags": [
+    "자물쇠",
+    "열쇠",
+    "자물쇠원리",
+    "핀텀블러",
+    "도어락",
+    "디지털도어락",
+    "작동원리",
+    "원리",
+    "도트",
+    "픽셀아트",
+    "8비트",
+    "shorts",
+    "pixelart",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-22T17:34:24+00:00",
+   "youtube_id": "v0KiGciNHuU",
+   "youtube_url": "https://youtube.com/shorts/v0KiGciNHuU",
+   "channel": "beatmachine",
+   "method": "google",
+   "uploaded_at": "2026-12-22T17:42:01+00:00"
   },
   {
    "id": "dp-ep012-fan",
