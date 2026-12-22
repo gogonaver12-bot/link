@@ -2464,14 +2464,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 23,
-      "plan": "1. 제조/물류 중견기업 20곳 타겟 콜드메일 발송\n2. 온프레미스 LLM API 장애 복구 데모 영상 제작\n3. 도입 비용 및 ROI 산출서 표준화"
+      "age": 24,
+      "plan": "1. 3개 중견 제조사 대상 PoC 미팅 제안\n2. 온프레미스 API 게이트웨이 데모 영상 제작\n3. 보안 규격 충족 여부 기술 문서 배포"
     }
   },
   {
@@ -2752,14 +2752,14 @@
       }
     ],
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 21,
-      "plan": "1. 핀테크 규제 산업 대상 보안 감사 템플릿 초안 작성\n2. GitHub 기반 오픈소스 보안 게이트웨이 레퍼런스 분석\n3. 금융권 CISO 대상 링크드인 아웃리치 시작"
+      "age": 22,
+      "plan": "1. 핀테크 규제 대응 감사 템플릿 초안 작성\n2. 금융권 준법감시인 타겟 링크드인 아웃리치\n3. 데이터 마스킹 자동화 스크립트 고도화"
     }
   },
   {
@@ -4099,14 +4099,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 17,
-      "plan": "1. Discord 커뮤니티 내 멘탈케어 웨비나 일정 공지\n2. 챌린지 패키지 랜딩페이지 전환율 최적화\n3. Z세대 타겟 음성 AI 프롬프트 5종 무료 배포"
+      "age": 18,
+      "plan": "1. Z세대 디스코드 채널 내 타겟 유저 인터뷰\n2. 음성 멘탈케어 샘플 오디오 3종 업로드\n3. 웨비나 랜딩페이지 전환율 A/B 테스트"
     }
   },
   {
@@ -4648,14 +4648,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 16,
-      "plan": "1. 마이애미 부티크 호텔 50곳 이메일 아웃리치 실행\n2. AI 인테리어 포스터 디자인 샘플 5종 추가\n3. Gumroad 결제 연동 및 다운로드 테스트"
+      "age": 17,
+      "plan": "1. 마이애미 부티크 호텔 30곳 콜드메일 발송\n2. WhatsApp 봇 응대 매뉴얼 현지화\n3. Stripe 결제 링크 연동 테스트"
     }
   },
   {
@@ -5410,14 +5410,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 15,
-      "plan": "1. BOOTH 플랫폼 내 VTuber 방 배경 상품 상세페이지 개편\n2. 4K 해상도 검증 이미지 추가 업로드\n3. 트위터(X) VTuber 태그 활용 홍보"
+      "age": 16,
+      "plan": "1. BOOTH 플랫폼 내 VTuber 인기 키워드 분석\n2. ASMR 리얼타임 이펙트 사운드 50종 마스터링\n3. 샘플 음원 미리듣기 페이지 오픈"
     }
   },
   {
@@ -6277,14 +6277,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 13,
-      "plan": "1. 뉴욕/캘리포니아 1인 세무사 커뮤니티 타겟 광고 집행\n2. 세무 감사 소명 프롬프트 30종 검수\n3. Gumroad 판매 페이지 카피라이팅 수정"
+      "age": 14,
+      "plan": "1. 캘리포니아 세무사 커뮤니티 페인포인트 조사\n2. IRS 감사 소명 템플릿 50종 법률 검토\n3. Gumroad 상세 페이지 최적화"
     },
     "version": 3,
     "upgrades": [
@@ -6588,14 +6588,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 12,
-      "plan": "1. 도쿄 소규모 이자카야 타겟 인스타 릴스 자동화 가이드 작성\n2. note 플랫폼 내 SEO 키워드 최적화\n3. 무료 체험판 링크 삽입"
+      "age": 13,
+      "plan": "1. 도쿄/오사카 이자카야 인스타 마케팅 사례 수집\n2. 인스타 릴스 자동화 템플릿 30종 일문 번역\n3. note 플랫폼 등록 및 프로모션"
     }
   },
   {
@@ -7145,14 +7145,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 11,
-      "plan": "1. AppSumo 딜 등록을 위한 영문 상품 페이지 최종 검토\n2. 이자카야 자동화 프롬프트 30종 패키지 압축\n3. 글로벌 소상공인 페이스북 그룹 홍보"
+      "age": 12,
+      "plan": "1. 신주쿠/시부야 1인 식당 현장 리서치\n2. 다국어 예약/주문 프롬프트 50종 완성\n3. Jicoo 예약 연동 매뉴얼 작성"
     },
     "version": 2,
     "upgrades": [
@@ -7474,14 +7474,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 10,
-      "plan": "1. 수도권 무인 카페 점주 커뮤니티 바이럴 마케팅\n2. 네이버 스마트스토어 키워드 광고 소액 집행\n3. 클레임 방어 템플릿 PDF 상세페이지 보완"
+      "age": 11,
+      "plan": "1. 무인카페/스터디카페 점주 커뮤니티 바이럴\n2. 키오스크 클레임 방어 템플릿 30종 디자인\n3. 네이버 스마트스토어 상위 노출 작업"
     }
   },
   {
@@ -7923,14 +7923,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 9,
-      "plan": "1. 캘리포니아 주얼리 셀러 대상 Etsy 메시지 아웃리치\n2. 악성 클레임 방어 프롬프트 30종 검수\n3. Gumroad 할인 쿠폰 발행"
+      "age": 10,
+      "plan": "1. Etsy 상위 1% 핸드메이드 셀러 리스트업\n2. 환불 거절 템플릿 영문 교정\n3. Gumroad 마케팅 배너 제작"
     }
   },
   {
@@ -8829,14 +8829,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 7,
-      "plan": "1. Etsy 및 Shopify 마켓플레이스 동시 상품 등록\n2. 영문 악성 클레임 대응 템플릿 키워드 최적화\n3. 미국 소규모 셀러 타겟 핀터레스트 마케팅"
+      "age": 8,
+      "plan": "1. 뉴욕/텍사스 셀러 대상 악성 클레임 사례 분석\n2. Shopify 앱 스토어 연계 방안 기획\n3. Etsy 메시지 마케팅 자동화 테스트"
     }
   },
   {
@@ -8998,14 +8998,14 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
-      "action": "watch",
+      "date": "2026-12-22",
+      "action": "upgrade",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 6,
-      "plan": ""
+      "age": 7,
+      "plan": "1. 실리콘밸리 테크 기업 매니저 10명 인터뷰\n2. 1on1 미팅 질문 템플릿 30종 고도화\n3. Gumroad 타겟 광고 집행"
     }
   },
   {
@@ -9261,13 +9261,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 5,
+      "age": 6,
       "plan": ""
     }
   },
@@ -9546,13 +9546,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 4,
+      "age": 5,
       "plan": ""
     }
   },
@@ -9806,13 +9806,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 3,
+      "age": 4,
       "plan": ""
     }
   },
@@ -10521,13 +10521,13 @@
       ]
     },
     "last_review": {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "action": "watch",
       "revenue": 0,
       "cost": 0,
       "profit": 0,
       "roi": 0.0,
-      "age": 1,
+      "age": 2,
       "plan": ""
     }
   },
@@ -10661,6 +10661,16 @@
         "product.pdf",
         "판매페이지.md"
       ]
+    },
+    "last_review": {
+      "date": "2026-12-22",
+      "action": "watch",
+      "revenue": 0,
+      "cost": 0,
+      "profit": 0,
+      "roi": 0.0,
+      "age": 1,
+      "plan": ""
     }
   },
   {
@@ -10795,6 +10805,256 @@
           "conv_rate_pct": 3.5,
           "visitors_low": 80,
           "visitors_high": 400
+        }
+      ]
+    }
+  },
+  {
+    "title": "미국 캘리포니아 1인 세무사 전용 IRS 감사 소명 템플릿 프롬프트 50종 및 월간 규정 업데이트 패키지",
+    "market": "US",
+    "platform": "Gumroad",
+    "model": "템플릿 및 월간 규정 업데이트 패키지를 구독 형태로 월 $49에 제공 (연간 예상 고객당 LTV $588)",
+    "first_step": "Create 50 AI-generated IRS audit response prompts and Excel templates within 2 days and upload the package to Gumroad",
+    "evidence": "Reddit r/tax & r/CPA activity, Google Trends rising for \"IRS audit template\" (https://trends.google.com/trends/explore?date=now%207-d&q=IRS%20audit%20template)",
+    "scores": {
+      "demand": 78,
+      "low_competition": 70,
+      "low_cost": 85,
+      "speed_to_revenue": 80,
+      "scalability": 75,
+      "low_risk": 80
+    },
+    "id": "I0089",
+    "score": 78.0,
+    "status": "active",
+    "created": "2026-12-22",
+    "version": 2,
+    "upgrades": [
+      {
+        "date": "2026-12-22",
+        "round": 1,
+        "title": "미국 캘리포니아 1인 세무사 전용 IRS 감사 소명 템플릿 프롬프트 50종 및 월간 규정 업데이트 패키지",
+        "changes": [
+          "프롬프트 구성을 20종에서 50종으로 대폭 확대하고 월간 규정 업데이트 가이드를 추가하여 제품 가치를 높임",
+          "단건 판매 구조에서 월 $49 구독 모델로 전환하여 90일 이내 투자 비용 회수 및 LTV 확보",
+          "캘리포니아 주 공인회계사회(CBA) 및 지역 세무사 커뮤니티 타겟으로 일일 유입을 5명에서 60명으로 확대",
+          "초기 제작 및 마케팅 비용을 $300에서 $150로 절감하여 수익성 개선"
+        ],
+        "fix_why": "단순 일회성 디지털 제품 판매에서 월간 업데이트 구독 모델로 변경하여 90일 ROI를 -75%에서 +91%로 끌어올리고, 좁은 타깃 시장의 한계를 고가치 전문 구독 번들로 극복함",
+        "diagnosis": [
+          "전환율 0.50% — 방문자가 거의 안 삼",
+          "하루 유입 5~20명 — 유입 경로가 약함",
+          "비용(초기 $300 + 월 $30)이 예상 매출 $98보다 큼",
+          "자리 잡는 데 90일 — 90일 안에 회수 어려움"
+        ],
+        "result": "흑자 확률 63% · 90일 ROI 중앙값 +121% (기준 40%·+30%)",
+        "pass": true,
+        "adopted": true
+      }
+    ],
+    "viability": {
+      "date": "2026-12-22",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 63% · 90일 ROI 중앙값 +121% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.63,
+        "roi_p10": -0.92,
+        "roi_p50": 1.21,
+        "roi_p90": 6.64,
+        "rev30_p50": 784.0,
+        "rev_p10": 196.0,
+        "rev_p50": 7203.0,
+        "rev_p90": 219618.0,
+        "breakeven_p50": 51
+      },
+      "params": {
+        "price_usd": 49.0,
+        "conv_rate_pct": 1.5,
+        "visitors_low": 300.0,
+        "visitors_high": 1000.0,
+        "ramp_days": 180.0,
+        "setup_cost_usd": 1500.0,
+        "unit_cost_pct": 12.0,
+        "monthly_cost_usd": 300.0,
+        "competition": "mid",
+        "risks": [
+          "AI 프롬프트 오류로 인한 세무사 고객의 IRS 소명 실패 및 손해배상 소송 리스크",
+          "일회성 구매 성향이 강한 세무사 타겟층의 낮은 월 구독 유지율(Retention)",
+          "빈번하게 변경되는 IRS 세법 및 규정에 실시간으로 대응해야 하는 높은 운영 공수",
+          "법적 책임(잘못된 프롬프트로 인한 CPA 면허 정지·소송)",
+          "구독 유지율 저조(월간 리텐션 30% 이하)",
+          "IRS 공식 가이드와 내용 불일치 위험"
+        ],
+        "evidence": [
+          "California Tax Education Council (https://www.ctec.org/) - 캘리포니아 1인 세무사 타겟 시장 규모",
+          "Gumroad (https://gumroad.com/) - 월 $49 구독형 판매 플랫폼",
+          "Spidell Publishing (https://www.spidell.com/) - 전문 CPA 패키지 연간 회원제 가격대 $300~$600 참고",
+          "https://gumroad.com/fees – Gumroad 수수료 8.5% + 3.5% 결제 수수료 (≈12%)",
+          "https://www.ctec.org/ – 캘리포니아 CPA·EA 자격 요건 및 시장 규모 정보",
+          "https://www.spidell.com/ – 연간 CPA 멤버십 가격 $300‑$600 참고"
+        ],
+        "disagreement": 2.12
+      },
+      "evidence": "결론부터 말씀드리면, 1인 세무사(CPA/EA) 대상 IRS 감사 소명 프롬프트 구독($49/월)은 캘리포니아 세무 시장의 높은 시간당 단가와 세무 감사 건수(연간 수백만 건)를 고려할 때 **수익 잠재력이 매우 높으나, 법적 책임(Liability) 및 공식 IRS 간행물과의 싱크 문제로 실패 확률이 존재하는 고위험·고수익 비즈니스**입니다.\n\n### 1. 경쟁 상품 가격대 및 판매량 (추정)\n*   **세무 템플릿 마켓(Etsy/Gumroad):** 일반 세무서식 팩은 $19~$99 일회성(One-time) 판매가 주류이며, 리뷰 수는 수십~수백 건 수준입니다. \n*   **전문 CPA 패키지(예: Tax Materials, Spidell - 캘리포니아 중심):** 연간 회원제 서비스가 $300~$600 상당으로 형성되어 있습니다.\n\n### 2. 시장 수요 및 실패 사례\n*   **검색 수요:** IRS Audit Response Letter, CPA Tax Practice AI Prompts 등에 대한 캘리포니아 독립 세무사들의 검색 수요는 꾸준합니다.\n*   **실패 사례 (추정 및 리스크):** AI 프롬프트 오류로 인한 잘못된 IRS 대응 시 고객(세무사)의 면허 정지 및 손해배상 소송 리스크가 존재하며, 일회성 구매 성향이 강한 세무사 상대로 월 구독($49) 유지율(Retention)을 확보하는 것이 가장 큰 진입 장벽입니다.\n\n| 구분 | 주요 내용 | 비고 (출처/링크) |\n| :--- | :--- | :--- |\n| **타겟 시장** | 미국 캘리포니아 1인 세무사 (CPA/Enrolled Agent) | [California Tax Education Council](https://www.ctec.org/) |\n| **가격 모델** | 월 $49 구독형 (연 LTV $588 추정) | [Gumroad](https://gumroad.com/) |\n| **유사 경쟁군** | 세무 서식 및 실무 가이드 패키지 | [Spidell Publishing](https://www.spidell.com/) |",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 49,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 30,
+          "visitors_high": 120
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 0.5,
+          "visitors_low": 500,
+          "visitors_high": 2000
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 49,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 300,
+          "visitors_high": 1000
+        }
+      ]
+    },
+    "started": "2026-12-22",
+    "product": {
+      "made": "2026-12-22",
+      "title": "California Solo CPA IRS Audit Defense Kit: 50 AI Prompts & Templates",
+      "dir": "workspace/products/I0089",
+      "pdf": "workspace/products/I0089/product.pdf",
+      "files": [
+        "00-목차.md",
+        "01-Section-1-The-California-Solo-CPA-Audit.md",
+        "02-Section-2-Schedule-C-Sole-Proprietorship.md",
+        "03-Section-3-High-Income-W-2-Investment-Aud.md",
+        "04-Section-4-California-State-Federal-Multi.md",
+        "05-Section-5-Excel-Workpapers-Automated-Evi.md",
+        "06-Section-6-Client-Communication-Fee-Optim.md",
+        "product.pdf",
+        "판매페이지.md"
+      ]
+    }
+  },
+  {
+    "title": "Realtor Open House Marketing & Risk Disclosure Prompt Pack",
+    "market": "US real estate agents (new/recently licensed)",
+    "platform": "Etsy",
+    "model": "판매 (one-time digital download)",
+    "first_step": "Record a 30‑second Reel showing sample prompts, create the digital pack, list it on Etsy and share the Reel on Instagram/TikTok with relevant hashtags",
+    "evidence": "TikTok #realtorlife trend, Instagram Reels engagement data, real estate forum queries about open‑house captions (https://www.realtor.com)",
+    "scores": {
+      "demand": 72,
+      "low_competition": 65,
+      "low_cost": 80,
+      "speed_to_revenue": 70,
+      "scalability": 70,
+      "low_risk": 75
+    },
+    "id": "I0090",
+    "score": 71.8,
+    "status": "candidate",
+    "created": "2026-12-22"
+  },
+  {
+    "title": "Shopify/Etsy Seller Chargeback Defense Prompt Kit",
+    "market": "US e‑commerce sellers (Shopify & Etsy)",
+    "platform": "Fiverr",
+    "model": "판매 (gig‑based one-time purchase)",
+    "first_step": "Draft 40 AI‑generated chargeback & refund defense scripts, create a Fiverr gig with screenshots, set price and publish",
+    "evidence": "Shopify community posts on chargeback issues, Google Trends for \"chargeback defense template\" (https://trends.google.com/trends/explore?date=now%207-d&q=chargeback%20template)",
+    "scores": {
+      "demand": 75,
+      "low_competition": 60,
+      "low_cost": 85,
+      "speed_to_revenue": 75,
+      "scalability": 70,
+      "low_risk": 78
+    },
+    "id": "I0091",
+    "score": 73.8,
+    "status": "candidate",
+    "created": "2026-12-22",
+    "viability": {
+      "date": "2026-12-22",
+      "pass": true,
+      "hold": false,
+      "why": "흑자 확률 70% · 90일 ROI 중앙값 +133% (기준 40%·+30%)",
+      "sim": {
+        "days": 90,
+        "runs": 2000,
+        "p_profit": 0.704,
+        "roi_p10": -1.0,
+        "roi_p50": 1.33,
+        "roi_p90": 3.71,
+        "rev30_p50": 50.0,
+        "rev_p10": 0.0,
+        "rev_p50": 350.0,
+        "rev_p90": 6525.0,
+        "breakeven_p50": 44
+      },
+      "params": {
+        "price_usd": 25.0,
+        "conv_rate_pct": 2.0,
+        "visitors_low": 10.0,
+        "visitors_high": 30.0,
+        "ramp_days": 75.0,
+        "setup_cost_usd": 50.0,
+        "unit_cost_pct": 20.0,
+        "monthly_cost_usd": 10.0,
+        "competition": "mid",
+        "risks": [
+          "단순 텍스트 템플릿으로 인식되어 낮은 구매 전환율 기록",
+          "Fiverr 플랫폼 내 유사 경쟁 긱(Gig) 다수 존재로 인한 가격 경쟁 심화",
+          "Shopify/Etsy 정책 변경 및 AI 프롬프트 범용화에 따른 대체재 증가",
+          "Low differentiation from existing templates",
+          "Heavy reliance on Fiverr traffic and algorithm",
+          "Price‑sensitive buyer base"
+        ],
+        "evidence": [
+          "Fiverr 내 유사 쇼피파이·엣지 차지백 방어 템플릿 긱 가격대 $15~$50 형성 (https://www.fiverr.com)",
+          "틈새 디지털 굿즈 시장 특성상 탑셀러 리뷰 수 10~50건 내외의 롱테일 수요 (https://www.fiverr.com)",
+          "Shopify 및 Etsy 판매자의 차지백 분쟁 증가로 프롬프트 킷 형태의 문서 수요 존재 (https://www.chargebackgurus.com)",
+          "차별화 부족 시 단순 텍스트로 인식되어 구매 전환율 급감 (https://www.reddit.com/r/dropshipping)",
+          "https://www.fiverr.com (price range $15‑$50 for chargeback template gigs)",
+          "https://www.fiverr.com (top sellers show 10‑50 reviews indicating modest sales volume)"
+        ],
+        "disagreement": 1.79
+      },
+      "evidence": "- **경쟁 상품 가격대**: Fiverr 내 유사 쇼피파이·엣지 차지백(Chargeback) 방어 템플릿/가이드 긱은 1회성 구매 기준 $15~$50 범위에 형성됨 ([Fiverr](https://www.fiverr.com)).\n- **판매량 및 리뷰 수**: 유사 서비스 제공 탑셀러들의 리뷰 수는 평균 10~50건 내외로, 틈새 디지털 굿즈(Niche Digital Product) 시장 특성상 대형 히트작보다는 롱테일 수요를 보임 ([Fiverr](https://www.fiverr.com)).\n- **검색 수요 (추정)**: Shopify 및 Etsy 판매자의 'Friendly Fraud' 및 배송 분쟁 증가로 인해 연간 수십만 건의 차지백 분쟁이 발생하며, 프롬프트 킷 형태의 즉각적 대응 문서 수요는 꾸준함 ([Chargeback Gurus](https://www.chargebackgurus.com)).\n- **실패 사례**: 차별화된 AI 자동화 연동이나 맞춤형 증거 제출 가이드가 부족할 경우 단순 텍스트 템플릿으로 인식되어 구매 전환율이 급감함 ([Reddit r/dropshipping](https://www.reddit.com/r/dropshipping)).\n- **수익 가능성 결론**: 1회성 판매(Gig) 모델로는 월 $100~300 수준의 부수입에 그칠 확률이 높으나, 향후 SaaS 형태의 자동화 도구로 확장할 경우 유의미한 B2B 수익화 가능.",
+      "estimates": [
+        {
+          "model": "gemini:gemini-flash-lite-latest",
+          "role": "중립 심사역",
+          "price_usd": 25,
+          "conv_rate_pct": 1.5,
+          "visitors_low": 10,
+          "visitors_high": 30
+        },
+        {
+          "model": "groq:openai/gpt-oss-120b",
+          "role": "비관 분석가",
+          "price_usd": 15,
+          "conv_rate_pct": 2,
+          "visitors_low": 5,
+          "visitors_high": 15
+        },
+        {
+          "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+          "role": "낙관 분석가",
+          "price_usd": 35,
+          "conv_rate_pct": 2.5,
+          "visitors_low": 40,
+          "visitors_high": 180
         }
       ]
     }
