@@ -4,13 +4,13 @@
 // 해마다 직전 2년 성적으로 방식을 고르고(학습), 그해에 적용(검증). 고정 방식들도 같이 기록해 과적합 여부를 본다.
 require('./guard.js')();
 const fs = require('fs'), { load } = require('./loadhist.js');
-const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
+const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = +(process.env.Y0 || 2015), Y1 = +(process.env.Y1 || 2021);
 (async () => {
   fs.mkdirSync('out', { recursive: true });
   const FULL = process.argv.includes('--full'); const t0 = Date.now(); const { days, R, META = {} } = await load({ full: FULL }); const K = Object.keys(R);
-  const OUT = FULL ? 'factors-full' : 'factors';
+  const OUT = (FULL ? 'factors-full' : 'factors') + (process.env.Y0 ? '-' + process.env.Y0 + '-' + process.env.Y1 : '');
   console.log('종목', K.length, '거래일', days.length, Math.round((Date.now() - t0) / 1000) + '초');
-  const firstIdx = y => days.findIndex(d => d >= `${y}-01-01`);
+  const firstIdx = y => { const i = days.findIndex(d => d >= `${y}-01-01`); return i < 0 ? days.length - 1 : i; };
   const ok = (k, t, back) => R[k][t] && R[k][t - back] && !R[k][t].filled;
   function top100(t) { return K.filter(k => ok(k, t, 300)).map(k => ({ k, v: R[k].slice(t - 59, t + 1).reduce((s, r) => s + (r ? r.raw * r.vol : 0), 0) })).sort((a, b) => b.v - a.v).slice(0, 100).map(x => x.k); }
   const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length); };
@@ -88,7 +88,7 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
   console.log('하루 ±30% 넘는 움직임', big, '건 /', tot, '| 7년 누적: 하루 늦게', (V.totalLag * 100).toFixed(1), '오류 빼기', (V.totalCap * 100).toFixed(1), '둘 다', (V.totalBoth * 100).toFixed(1));
   fs.writeFileSync(`out/${OUT}.json`, JSON.stringify(res, null, 1));
   const P = v => (v * 100).toFixed(1) + '%';
-  const md = ['# 팩터 방식 연도별 걷기 전진 2015~2021' + (FULL ? ' — 상장폐지 종목 포함' : '') + ' (' + res.at.slice(0, 10) + ')', '',
+  const md = [`# 팩터 방식 연도별 걷기 전진 ${Y0}~${Y1}` + (FULL ? ' — 상장폐지 종목 포함' : '') + ' (' + res.at.slice(0, 10) + ')', '',
     `7년 누적: 해마다 고르기 **${P(res.totalWalk)}** · 그냥 들고 있기 ${P(res.totalHold)}`,
     ...FIX.map(n => `- 고정 '${n}': ${P(res.totalFixed[n])}`), '',
     '| 해 | 고른 방식 | 결과 | 들고 있기 | ' + FIX.join(' | ') + ' |', '|---|---|---|---|' + FIX.map(() => '---|').join(''),

@@ -1,7 +1,7 @@
 // 팩터 결과 교차 검사: Gemini=데이터·편향 점검, NVIDIA=숫자 해석. 판정은 숫자로만. 키는 환경변수에서만.
 require('./guard.js')();
 const fs = require('fs');
-const OUT = process.argv.includes('--full') ? 'factors-full' : 'factors';
+const OUT = (process.argv.includes('--full') ? 'factors-full' : 'factors') + (process.env.Y0 ? '-' + process.env.Y0 + '-' + process.env.Y1 : '');
 const F = JSON.parse(fs.readFileSync(`out/${OUT}.json`)), V = JSON.parse(fs.readFileSync(`out/${OUT}-verify.json`));
 const PROV = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', key: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-2.5-flash', 'flash-latest', 'flash-lite', 'flash'] },

@@ -24,12 +24,12 @@ async function yahoo(code) {
   return x.timestamp.map((t, i) => ({ d: new Date((t + 9 * 3600) * 1000).toISOString().slice(0, 10), close: adj[i], raw: q.close[i], vol: q.volume[i] || 0 })).filter(r => r.close && r.raw);
 }
 async function trend(code) {
-  const out = new Map(); let biz = '20220105';
+  const out = new Map(); let biz = process.env.STOCK_END || '20220105';
   for (let p = 0; p < 45; p++) {
     const arr = await json(`https://m.stock.naver.com/api/stock/${code}/trend?pageSize=60&bizdate=${biz}`);
     if (!Array.isArray(arr) || !arr.length) break;
     for (const x of arr) out.set(`${x.bizdate.slice(0, 4)}-${x.bizdate.slice(4, 6)}-${x.bizdate.slice(6, 8)}`, { inst: num(x.organPureBuyQuant), frgn: num(x.foreignerPureBuyQuant) });
-    const last = arr.at(-1).bizdate; if (last < '20120701') break;
+    const last = arr.at(-1).bizdate; if (last < (process.env.STOCK_START || '20120701')) break;
     const d = new Date(`${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6, 8)}`); d.setDate(d.getDate() - 1); biz = d.toISOString().slice(0, 10).replace(/-/g, '');
   }
   return out;
@@ -39,7 +39,7 @@ async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ le
 // 네이버 차트 자료(상장폐지 종목도 나옴): 날짜, 시가, 고가, 저가, 종가, 거래량
 async function naverDaily(code) {
   for (let i = 0; i < 3; i++) { try {
-    const r = await fetch(`https://api.finance.naver.com/siseJson.naver?symbol=${code}&requestType=1&startTime=20120701&endTime=20220105&timeframe=day`, { headers: UA });
+    const r = await fetch(`https://api.finance.naver.com/siseJson.naver?symbol=${code}&requestType=1&startTime=${process.env.STOCK_START || '20120701'}&endTime=${process.env.STOCK_END || '20220105'}&timeframe=day`, { headers: UA });
     const t = await r.text(); const rows = [...t.matchAll(/\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/g)];
     return rows.map(m => ({ d: `${m[1].slice(0, 4)}-${m[1].slice(4, 6)}-${m[1].slice(6, 8)}`, close: +m[5], raw: +m[5], vol: +m[6] })).filter(x => x.close > 0);
   } catch (e) { await sleep(1000); } }
@@ -68,7 +68,7 @@ async function loadFull() {
   console.log('전체 후보', U.size, '그중 상장폐지', DL.length);
   const S = {};
   await pool([...U.keys()], 8, async code => { const px = await naverDaily(code); if (px.length >= 120) S[code] = px; });
-  const days = [...new Set(Object.values(S).flatMap(r => r.map(x => x.d)))].sort().filter(d => d >= '2012-07-01');
+  const days = [...new Set(Object.values(S).flatMap(r => r.map(x => x.d)))].sort().filter(d => d >= (process.env.STOCK_START || '20120701').replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3'));
   const idxOf = Object.fromEntries(days.map((d, i) => [d, i]));
   const R = {}, META = {};
   for (const k in S) { const a = new Array(days.length).fill(null); let lo = 1e9, hi = -1;
@@ -80,7 +80,7 @@ async function loadFull() {
   }
   // 수급: 상위권에 한 번이라도 든 종목만(속도)
   const cand = new Set();
-  for (let y = 2013; y <= 2021; y++) { const t = days.findIndex(d => d >= `${y}-01-01`) - 1; if (t < 60) continue;
+  for (let y = +(process.env.Y0 || 2013); y <= +(process.env.Y1 || 2021); y++) { const t = days.findIndex(d => d >= `${y}-01-01`) - 1; if (t < 60) continue;
     Object.keys(R).filter(k => R[k][t]).map(k => ({ k, v: R[k].slice(t - 59, t + 1).reduce((s, r) => s + (r ? r.raw * r.vol : 0), 0) })).sort((a, b) => b.v - a.v).slice(0, 130).forEach(x => cand.add(x.k)); }
   await pool([...cand], 6, async code => { const fl = await trend(code); for (let i = 0; i < days.length; i++) { const r = R[code][i]; if (r) { const f = fl.get(days[i]); if (f) { r.inst = f.inst; r.frgn = f.frgn; } } } });
   console.log('시세 받은 종목', Object.keys(R).length, '수급 받은 종목', cand.size, '상장폐지 중 시세 있음', Object.keys(META).filter(k => META[k].delist).length);
