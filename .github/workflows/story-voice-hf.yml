@@ -25,14 +25,15 @@ jobs:
               print("speakers:", str(c.predict("KR", api_name="/load_speakers"))[:300], flush=True)
           except Exception as e:
               print("  load_speakers", type(e).__name__, str(e)[:150], flush=True)
-          lines = ["빨간 불이 켜지면, 절대 뛰지 마라.", "그 낚싯대로 뭘 잡겠냐?", "지상이 멸망하고, 8명만 살아남았다."]
-          for i, t in enumerate(lines):
-              for args in (("KR", t, 1.0, "KR"), (t, "KR", 1.0, "KR")):
+          lines = [["s01", "경고문엔 이렇게 적혀 있었다."], ["s02", "빨간 불이 켜지면, 절대 뛰지 마라."], ["s03", "나는 그 자리에 멈췄다."], ["s04", "복도 끝에서 웃음소리가 들렸다."], ["s05", "비상구까지, 숨죽이고 걸어야 했다."], ["s06", "그때, 뒤에서"], ["s07", "…뒤돌아봐…"], ["s08", "나는 뒤를 돌아봤다."], ["s09", "괴물은 뒤에 없었다."], ["s10", "거울 속의, 나였다."], ["s11", "오늘 밤, 거울 보지 마세요."]]
+          os.makedirs("hv/story2_mirror", exist_ok=True)
+          for sid, t in lines:
+              for k in range(3):
                   try:
-                      r = c.predict(*args, api_name="/generate"); p = r if isinstance(r, str) else r[0]
-                      shutil.copy(p, f"hv/kr{i}.wav"); print("ok", i, args[:1], flush=True); break
+                      r = c.predict(t, "KR", 0.95, "KR", api_name="/generate"); p = r if isinstance(r, str) else r[0]
+                      shutil.copy(p, f"hv/story2_mirror/{sid}.wav"); print("ok", sid, flush=True); break
                   except Exception as e:
-                      print("  generate", type(e).__name__, str(e)[:150], flush=True)
+                      print("  generate", sid, type(e).__name__, str(e)[:120], flush=True)
           PY_EOF
           python3 t.py
       - uses: actions/checkout@v4
@@ -41,8 +42,8 @@ jobs:
           path: repo
       - name: save
         run: |
-          ls hv/*.wav >/dev/null 2>&1 || exit 0
-          mkdir -p repo/story_voices_hf && cp hv/*.wav repo/story_voices_hf/ && cd repo
+          ls hv/story2_mirror/*.wav >/dev/null 2>&1 || exit 0
+          mkdir -p repo/story_voices_hf && cp -r hv/story2_mirror repo/story_voices_hf/ && cd repo
           git config user.name "github-actions[bot]" && git config user.email "41898+github-actions[bot]@users.noreply.github.com"
           git pull -q --rebase origin voice-tts || true
           git add story_voices_hf && git commit -q -m "hf voice test" && git push -q origin voice-tts
