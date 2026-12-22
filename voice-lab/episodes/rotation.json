@@ -1,0 +1,8 @@
+{
+ "note": "민님 지정(2026-12-22): 내레이션은 인준·현수를 편마다 번갈아 쓴다. 다음 편은 next 순서의 목소리.",
+ "narr": [["edge","ko-KR-InJoonNeural|+5%|-2Hz","narr_edge_InJoon"], ["edge","ko-KR-HyunsuMultilingualNeural|+0%|+0Hz","narr_edge_HyunsuMultilingual"]],
+ "rank": ["gemini","Puck","rank_gemini_Puck"],
+ "sys": ["edge","ko-KR-SunHiNeural|-5%|-15Hz","sys_edge_SunHi"],
+ "history": [{"ep":"ep01_admin","narr":"narr_edge_InJoon"}],
+ "next": 1
+}
