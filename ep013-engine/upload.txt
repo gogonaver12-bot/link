@@ -14,8 +14,8 @@ Intake, compression, power, exhaust: two crank turns per cycle. A 4-cylinder fir
 출처
 • 4행정: 흡입·압축·폭발(동력)·배기, 크랭크 2바퀴에 한 사이클: https://en.wikipedia.org/wiki/Four-stroke_engine
 • 2,000rpm에서 한 사이클 0.06초: 2×60/2000
-• 느린 화면 1/83 (한 행정 2박, 96bpm): (60/96×8)/(2×60/2000)
-• 4기통 화면 1/42 (한 행정 1박): (60/96×4)/(2×60/2000)
+• 느린 화면 1/61 (한 행정 2박, 132bpm): (60/132×8)/(2×60/2000)
+• 4기통 화면 1/30 (한 행정 1박, 132bpm): (60/132×4)/(2×60/2000)
 • 캠축은 크랭크축의 절반 속도로 돈다: https://en.wikipedia.org/wiki/Camshaft
 • 직렬 4기통 점화 순서 1-3-4-2가 흔함: https://en.wikipedia.org/wiki/Firing_order
 
