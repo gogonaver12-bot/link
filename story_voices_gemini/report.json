@@ -1,0 +1,8 @@
+{
+ "ep01": "gemini-2.5-flash-preview-tts key1",
+ "story1_admin": "gemini-2.5-flash-preview-tts key1",
+ "story2_mirror": "gemini-2.5-flash-preview-tts key1",
+ "story3_fish": "fail gemini-2.5-flash-tts key1 HTTP 404",
+ "story4_bunker1": "fail gemini-2.5-flash-tts key1 HTTP 404",
+ "story5_bunker2": "fail gemini-2.5-flash-tts key1 HTTP 404"
+}
