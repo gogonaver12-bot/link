@@ -45,6 +45,10 @@ def cmd_jobs():
         task = job["task"].strip()
         if task == "status":
             res = cmd_status()
+        elif task.startswith("code "):  # 클로드 코드식 에이전트 (다른 AI가 계획·만들기·검사)
+            from . import coder
+            r = coder.run(task[5:].strip())
+            res = f"{'✅ 통과' if r['pass'] else '❌ 미통과'} · {r['roles']} · 넘긴 AI {r['switches']}\n보고서: {r['report']}"
         elif task.startswith("scout"):
             res = json.dumps(business.scout(task.split()[1] if len(task.split()) > 1 else None), ensure_ascii=False, indent=1)
         else:
