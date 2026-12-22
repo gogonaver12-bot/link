@@ -3,6 +3,8 @@
 // 알림(out/alert.txt)은 달이 바뀌어 담을 종목이 바뀔 때만 채운다.
 require('./guard.js')();
 const fs = require('fs');
+const ETF_RE = /^(KODEX|TIGER|RISE|ACE|KBSTAR|ARIRANG|HANARO|SOL|KOSEF|PLUS|TIMEFOLIO|WON|BNK|HK|1Q|KIWOOM|TREX|FOCUS|마이티|에셋플러스|파워|히어로즈|DAISHIN343|UNICORN|VITA|TRUSTON|KCGI|ITF|BNK|KTOP|SMART|TRUE|QV|신한|미래에셋|삼성|KB|한투|대신|키움|NH|하나|IBK)\s|ETN|ETF|인버스|레버리지|선물|액티브|합성|채권|머니마켓|CD금리|KOFR|TDF|리츠|스팩|우$|우B$|우\(전환\)$/;
+const isStock = s => (s.stockEndType ? s.stockEndType === 'stock' : true) && !ETF_RE.test(s.stockName || s.name || '');
 const UA = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.stock.naver.com/' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function json(u) { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: UA }); if (r.ok) return await r.json(); } catch (e) {} await sleep(1000); } return null; }
@@ -14,7 +16,7 @@ const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math
   fs.mkdirSync('out', { recursive: true });
   const U = new Map();
   for (let p = 1; p <= 5; p++) { const j = await json(`https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=${p}&pageSize=100`);
-    for (const s of (j?.stocks || [])) if (/^\d{6}$/.test(s.itemCode || '') && !/우$|우B|스팩|리츠/.test(s.stockName || '')) U.set(s.itemCode, s.stockName); }
+    for (const s of (j?.stocks || [])) if (/^\d{6}$/.test(s.itemCode || '') && isStock(s)) U.set(s.itemCode, s.stockName); }
   const rows = [];
   const keys = [...U.keys()]; let i = 0;
   await Promise.all(Array.from({ length: 8 }, async () => { while (i < keys.length) { const k = keys[i++]; const r = await daily(k); if (r.length >= 260) rows.push({ k, name: U.get(k), r }); } }));

@@ -1,4 +1,6 @@
 // 2012~2021 시세(야후 수정주가)·외국인/기관 수량(네이버) 받기 — yearly.js와 factors.js가 같이 씀
+const ETF_RE = /^(KODEX|TIGER|RISE|ACE|KBSTAR|ARIRANG|HANARO|SOL|KOSEF|PLUS|TIMEFOLIO|WON|BNK|HK|1Q|KIWOOM|TREX|FOCUS|마이티|에셋플러스|파워|히어로즈|DAISHIN343|UNICORN|VITA|TRUSTON|KCGI|ITF|BNK|KTOP|SMART|TRUE|QV|신한|미래에셋|삼성|KB|한투|대신|키움|NH|하나|IBK)\s|ETN|ETF|인버스|레버리지|선물|액티브|합성|채권|머니마켓|CD금리|KOFR|TDF|리츠|스팩|우$|우B$|우\(전환\)$/;
+const isStock = s => (s.stockEndType ? s.stockEndType === 'stock' : true) && !ETF_RE.test(s.stockName || s.name || '');
 const UA = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.stock.naver.com/' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const num = s => { const m = String(s ?? '').replace(/,/g, '').match(/[-+]?\d+(\.\d+)?/); return m ? +m[0] : null; };
@@ -10,7 +12,7 @@ async function universe() {
   for (let p = 1; p <= 4; p++) { // 지금 시가총액 상위 → 그중 2013년 이전부터 있던 종목만 씀(아래에서 걸러짐)
     const j = await json(`https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=${p}&pageSize=100`);
     const arr = j?.stocks || j?.result?.stocks || (Array.isArray(j) ? j : []);
-    for (const s of arr) { const code = s.itemCode || s.reutersCode || s.code; if (code && /^\d{6}$/.test(code)) out.set(code, s.stockName || s.name || code); }
+    for (const s of arr) { const code = s.itemCode || s.reutersCode || s.code; if (code && /^\d{6}$/.test(code) && isStock(s)) out.set(code, s.stockName || s.name || code); }
   }
   for (const c of FALLBACK) if (!out.has(c)) out.set(c, c); // 목록 API가 안 되면 대형주 목록으로
   console.log('종목 후보', out.size);
@@ -61,7 +63,8 @@ async function loadFull() {
   const fs = require('fs');
   const U = new Map();
   for (let p = 1; p <= 12; p++) { const j = await json(`https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=${p}&pageSize=100`);
-    const arr = j?.stocks || (Array.isArray(j) ? j : []); if (!arr.length) break; for (const s of arr) if (/^\d{6}$/.test(s.itemCode || '')) U.set(s.itemCode, { name: s.stockName }); }
+    const arr = j?.stocks || (Array.isArray(j) ? j : []); if (!arr.length) break; for (const s of arr) if (/^\d{6}$/.test(s.itemCode || '') && isStock(s)) U.set(s.itemCode, { name: s.stockName }); }
+    if (p === 1 && arr[0]) console.log('목록 항목 예', JSON.stringify(arr[0]).slice(0, 300));
   for (const c of FALLBACK) if (!U.has(c)) U.set(c, { name: c });
   const DL = fs.existsSync('out/delisted.json') ? JSON.parse(fs.readFileSync('out/delisted.json')) : [];
   for (const x of DL) U.set(x.code, { name: x.name, delist: x.delist, bad: x.bad });
