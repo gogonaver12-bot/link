@@ -83,6 +83,8 @@ def globe(img, cx, cy, R, rot, light=(-0.55, -0.35, 0.76), clouds=True, ocean_p=
         alat = np.abs(lat)
         exposed = (~land) & (alat < 38 * ocean_p + (LANDN[ty, tx] - 0.5) * 8 * ocean_p)
         col[exposed] = SEABED[v[exposed]]
+        er = np.zeros_like(exposed); er[1:-1, 1:-1] = exposed[1:-1, 1:-1] & ~(exposed[:-2, 1:-1] & exposed[2:, 1:-1] & exposed[1:-1, :-2] & exposed[1:-1, 2:])
+        col[er] = c('ffe6a0')
         flood = land & (alat > 90 - 40 * ocean_p + (LANDN[ty, tx] - 0.5) * 8)
         col[flood] = OCEAN[np.clip(v[flood], 0, 4)]
     if day_mode is not None:
@@ -253,7 +255,7 @@ def city(img, t, t_stop, shake):
         else:
             xs = (x0 + v * t_stop) % W
             x = xs + after * 4 * (i % 3 - 1); y = GROUND + 62 - min(150, after * 95 * (0.7 + 0.1 * i)) - 8 * math.sin(after * 4 + i); rot = after * (3 + i * 0.7); st = 1
-        draw_person(img, x, y, SHIRT[s], ph + t * abs(v) * 0.15, rot, st)
+        draw_person(img, x, y, SHIRT[s], ph + t * abs(v) * 0.15, rot, st, 3 if after > 0 else 2)
     # 속도선
     if after > 0:
         sr = np.random.default_rng(int(t * 30))
@@ -274,9 +276,9 @@ def bars_scene(img, u, kicks, t):
     top = 96
     for i, (k, v, col) in enumerate(items):
         y = top + i * 44
-        appear = u - i * BEAT * 1.0
+        appear = u - i * BEAT * 0.8
         if appear < 0: continue
-        g = min(1.0, appear / 0.35); g = 1 - (1 - g) ** 3
+        g = min(1.0, appear / 0.26); g = 1 - (1 - g) ** 3
         bw = int(150 * v / V_EQ * g)
         img[y:y + 12, 14:14 + bw] = col
         img[y:y + 2, 14:14 + bw] = col * 1.2 if col.max() < 200 else col
@@ -347,7 +349,7 @@ def frame(fi):
         space_bg(img, t)
         tt = t if name == 'hook' else t - DUR_TOTAL
         globe(img, W / 2, 196, 66 * (1 + 0.035 * kp), 127 - 25 + tt * 40, seoul=True, t=t)
-        ttext(lay, '만약에 #1', 30, (150, 160, 230))
+        ttext(lay, '비트 사이언스 · 만약에 #1', 30, (150, 160, 230))
         ttext(lay, '지구가 1초 만에', 52, scale=2)
         ttext(lay, '멈추면?', 90, (255, 216, 90), scale=2)
         if True:
@@ -358,7 +360,7 @@ def frame(fi):
     elif name == 'city':
         sh = (0, 0)
         if t > T_STOP:
-            a = t - T_STOP; amp = 3 * math.exp(-a * 1.5)
+            a = t - T_STOP; amp = (7 if a < 0.12 else 3) * math.exp(-a * 1.5)
             sh = (int(round(math.sin(t * 70) * amp)), int(round(math.cos(t * 53) * amp)))
         city(img, t, T_STOP if t > T_STOP else 1e9, sh)
         if t < T_STOP:
@@ -379,19 +381,19 @@ def frame(fi):
                 ttext(lay, '땅만 멈추고 나머지는', 90)
                 ttext(lay, f'시속 {fmt(V_SEOUL)}km 그대로', 110, (255, 216, 90))
             if a > 2.0:
-                ttext(lay, f'몸이 받는 힘 약 {G_SEOUL:.0f}G', pop_y(a - 2.0, 150), (255, 120, 120))
+                ttext(lay, f'땅에 붙어 있었다면 약 {G_SEOUL:.0f}G', pop_y(a - 2.0, 150), (255, 120, 120))
                 ttext(lay, '(전투기 조종사 한계 약 9G)', 170, (200, 200, 230))
     elif name == 'bars':
         bars_scene(img, u, kicks, t)
         ttext(lay, '얼마나 빠르냐면', 30)
         labels = [('여객기', V_PLANE), ('소리', V_SOUND), ('서울', V_SEOUL), ('적도', V_EQ)]
         for i, (lb, v) in enumerate(labels):
-            if u - i * BEAT >= 0:
+            if u - i * BEAT * 0.8 >= 0:
                 y = (96 + i * 44) * 1.5 - 22
                 cl = [(220, 225, 235), (127, 232, 255), (255, 110, 110), (255, 216, 90)][i]
                 ttext(lay, f'{lb} {fmt(v)} km/h', y, cl, center=False, x=21)
-        if u > 2.6:
-            ttext(lay, '소리보다 빨라요', pop_y(u - 2.6, 400), (255, 216, 90), scale=2)
+        if u > 2.2:
+            ttext(lay, '소리보다 빨라요', pop_y(u - 2.2, 400), (255, 216, 90), scale=2)
     elif name == 'wind':
         space_bg(img, t)
         cx, cy, R = W / 2, 190, 70 * (1 + 0.03 * kp)
