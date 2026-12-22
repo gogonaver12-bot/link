@@ -4,6 +4,8 @@ import numpy as np, subprocess, sys, math, os
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chip
+import heart_art as A
+OY = 12  # 심장 전체를 아래로 내림(자막과 겹치지 않게)
 
 W, H, S, FPS = 135, 240, 8, 30
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
@@ -137,7 +139,7 @@ def build_path(segs):
     for gi, s in enumerate(segs):
         p = poly(s); pts.append(p); gate += [gi] * len(p)
     return np.concatenate(pts), np.array(gate)
-PB, GB = build_path(PATH_B); PR, GR = build_path(PATH_R)
+PB, GB = build_path([[(x, y + OY) for x, y in sg] for sg in A.PATH_B]); PR, GR = build_path([[(x, y + OY) for x, y in sg] for sg in A.PATH_R])
 
 class Flow:
     def __init__(self, P, G, n, seed):
@@ -211,48 +213,26 @@ def frame(fi, state):
     # 배경 격자(도면 느낌, 천천히 흐름)
     gx = (XX + int(t * 3)) % 12 == 0; gy = (YY + int(t * 2)) % 12 == 0
     img[(gx | gy) & (YY > 66)] = c('111a36')
-    wall, ra, la, rv, lv = heart_masks(a, v)
-    # 관 벽과 관 속
-    img[PIPE_WALL_B | PIPE_WALL_R] = c('3a4060')
-    img[PIPE_B] = BLUE[0]; img[PIPE_R] = RED[0]
-    # 심장 근육 + 명암(왼쪽 위 빛) + 디더
-    shade = ((XX - 40) * -0.4 + (YY - 100) * -0.6) / 60
-    img[wall] = WALL
-    img[wall & (shade + (THR - 0.5) * 0.6 > 0.35)] = WALL_HI
-    img[wall & (shade + (THR - 0.5) * 0.6 < -0.45)] = WALL_LO
-    edge = wall & ~(np.roll(wall, 1, 0) & np.roll(wall, -1, 0) & np.roll(wall, 1, 1) & np.roll(wall, -1, 1))
-    img[edge] = OUT
-    # 관이 심장 안으로 이어지는 부분 다시 그림
-    img[PIPE_B & ~wall] = BLUE[0]; img[PIPE_R & ~wall] = RED[0]
-    img[PIPE_B & wall & (YY < 125)] = BLUE[0]; img[PIPE_R & wall & (YY < 125)] = RED[0]
-    # 방 안 피(디더된 두 톤)
-    for m, col in ((ra, BLUE), (rv, BLUE), (la, RED), (lv, RED)):
-        img[m] = col[0]; img[m & (THR > 0.75)] = col[1]
-    # 방실판막 구멍(열리면 통로)
-    if av:
-        img[117:124, 34:49] = BLUE[0]; img[117:124, 87:102] = RED[0]
-        for x in (34, 48): img[118:124, x] = VALVE  # 열린 문짝(아래로 늘어짐)
-        for x in (87, 101): img[118:124, x] = VALVE
-    else:
-        img[119:121, 33:50] = VALVE; img[119:121, 86:103] = VALVE
-    # 반월판(폐동맥·대동맥 입구)
-    if sl:
-        img[118:124, 57] = VALVE; img[118:124, 62] = VALVE; img[118:124, 72] = VALVE; img[118:124, 77] = VALVE
-    else:
-        img[120:122, 57:63] = VALVE; img[120:122, 72:78] = VALVE
-    # 피 알갱이
-    FB.draw(img, BLUE, PIPE_B | ra | rv | (img == BLUE[0]).all(2))
-    FR.draw(img, RED, PIPE_R | la | lv | (img == RED[0]).all(2))
-    # 관 끝 표시
-    text(img, '폐로', 3, 84, c('9ab8ff'), F10)
-    text(img, '온몸으로', 92, 78, c('ffa0a0'), F10)
-    text(img, '온몸', 3, 109, c('9ab8ff'), F10)
-    text(img, '폐', 124, 109, c('ffa0a0'), F10)
+    # 해부도 심장(따로 그린 층을 OY만큼 내려 붙임)
+    layer = np.zeros((H, W, 3)); layer[:] = -1
+    M = A.draw(layer, a, v, av, sl, t)
+    layer = np.roll(layer, OY, 0); keep = (layer >= 0).all(2)
+    img[keep] = layer[keep]
+    cav = np.roll(M['ra'] | M['rv'] | M['la'] | M['lv'], OY, 0)
+    vessel = np.roll(M['vessels'], OY, 0)
+    blue_ok = (cav | vessel) & (img[:, :, 2] > img[:, :, 0])
+    red_ok = (cav | vessel) & (img[:, :, 0] >= img[:, :, 2])
+    FB.draw(img, A.VEIN[[1, 2, 4]], blue_ok)
+    FR.draw(img, A.ART[[1, 3, 4]], red_ok)
+    # 이름표(처음과 '피 흐름' 자막 때)
+    if t < TA or (TA + 6.67 <= t < TA + 10.0):
+        for (s_, x_, y_, col_) in (('대정맥', 2, 72, c('9ab8ff')), ('폐동맥', 2, 112, c('9ab8ff')), ('대동맥', 99, 74, c('ffa0a0')), ('폐정맥', 105, 146, c('ffa0a0'))):
+            text(img, s_, x_, y_, col_, F10, box=c('0a1024'))
     # 쿵/쾅 글자
     sl_lub = since(LUB, t); sl_dub = since(DUB, t)
     win = 0.7 if TA <= t < TB else 0.22
-    if sl_lub < win: text(img, '쿵!', 67 + (1 if int(t * 30) % 2 else -1), 140, c('ffffff'), F16, center=True)
-    if sl_dub < win: text(img, '쾅!', 67, 140, c('ffe060'), F16, center=True)
+    if sl_lub < win: text(img, '쿵!', 20 + (1 if int(t * 30) % 2 else -1), 196, c('ffffff'), F16, center=True)
+    if sl_dub < win: text(img, '쾅!', 112, 196, c('ffe060'), F16, center=True)
     # 위 자막
     cap = [cc for cc in CAPS if cc[0] <= t < cc[1]][0]
     spd, tag, tagc, l1, l2, en = cap[2:]
@@ -264,10 +244,9 @@ def frame(fi, state):
     text(img, en, W // 2, 62, c('8a90b0'), F10, center=True)
     # 단계 이름표(아래)
     if tag:
-        text(img, tag, W // 2, 190, c('ffffff'), F12, center=True, box=tagc)
+        text(img, tag, W // 2, 220, c('ffffff'), F12, center=True, box=tagc)
     # 진행 막대 + 상표
-    img[206:207, 20:115] = c('202848'); img[206:207, 20:20 + int(95 * t / DUR)] = c('ffb040')
-    text(img, 'DOT 원리', W // 2, 211, c('8a90c8'), F10, center=True, box=c('1a2040'))
+    img[234:235, 20:115] = c('202848'); img[234:235, 20:20 + int(95 * t / DUR)] = c('ffb040')
     # 쿵 때 살짝 번쩍
     img = img + math.exp(-sl_lub / (0.25 if TA <= t < TB else 0.08)) * 14
     return np.clip(img, 0, 255).astype(np.uint8)
@@ -275,9 +254,11 @@ def frame(fi, state):
 if __name__ == '__main__':
     out = sys.argv[1]; NF = int(DUR * FPS)
     if len(sys.argv) > 2:
-        target = int(sys.argv[2]); im = None
-        for f in range(target + 1): im = frame(f, 1)
-        Image.fromarray(im).resize((W * S, H * S), Image.NEAREST).save(out); sys.exit()
+        targets = [int(x) for x in sys.argv[2].split(',')]
+        for f in range(max(targets) + 1):
+            im = frame(f, 1)
+            if f in targets: Image.fromarray(im).resize((W * S, H * S), Image.NEAREST).save(out.replace('.png', f'_{f}.png'))
+        sys.exit()
     a = music(); wav = out + '.wav'; chip.save_wav(wav, a)
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-i', wav, '-vf', f'scale={W*S}:{H*S}:flags=neighbor', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16',
