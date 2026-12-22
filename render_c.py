@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chip
 import heart_art as A
+import vessel_art as VA
 OY = 12  # 심장 전체를 아래로 내림(자막과 겹치지 않게)
 
 W, H, S, FPS = 135, 240, 8, 30
@@ -22,6 +23,7 @@ SLOW = 8
 # 구간: A 실제 속도 1마디, B 1/8 속도 4마디(심장 2번), D 실제 속도 3마디
 TA, TB, TD = BAR, BAR + 4 * BAR, 8 * BAR
 DUR = TD
+TZ = BAR + 4 * BAR + BAR  # 대동맥 확대 시작(마디 시작 = 노래 박)
 
 def heart_time(t):
     """영상 시각 -> (심장 시간 누적, 이 프레임의 심장 시간 증가 속도)"""
@@ -197,8 +199,9 @@ CAPS = [
     (TA + 6.67, TA + 10.0, '1/8 속도', None, None, '파란 피는 폐로,', '빨간 피는 온몸으로', 'Blue: lungs / Red: body'),
     (TA + 10.0, TB, '1/8 속도', None, None, '쿵, 쾅 소리는', '문(판막) 닫히는 소리', 'Lub-dub = valves closing'),
     (TB, TB + BAR, '실제 속도', None, None, '하루에 약', '10만 번 뛴다', 'About 100,000 a day'),
-    (TB + BAR, TB + 2 * BAR, '실제 속도', None, None, '한 번에 약 70mL,', '1분에 약 5L', '70 mL a beat, 5 L a min'),
-    (TB + 2 * BAR, DUR + 1, '실제 속도', None, None, '지금 이 순간에도', '계속 뛰는 중', 'Still beating'),
+    (TB + BAR, TB + 2 * BAR, '실제 속도', None, None, '대동맥을 확대하면', '뛸 때마다 부푼다', 'Aorta swells each beat'),
+    (TB + 2 * BAR, TB + 2.5 * BAR, '실제 속도', None, None, '늘어난 벽이 돌아가며', '피를 한 번 더 민다', 'Elastic recoil pushes'),
+    (TB + 2.5 * BAR, DUR + 1, '실제 속도', None, None, '한 번에 약 70mL,', '1분에 약 5L', '70 mL a beat, 5 L a min'),
 ]
 
 def since(times, t):
@@ -224,20 +227,43 @@ def frame(fi, state):
     red_ok = (cav | vessel) & (img[:, :, 0] >= img[:, :, 2])
     FB.draw(img, A.VEIN[[1, 2, 4]], blue_ok)
     FR.draw(img, A.ART[[1, 3, 4]], red_ok)
+    # 피 흐름 화살표: 그 구간 문이 열려 피가 움직일 때만, 흐르는 방향으로 움직임
+    moving = {0: True, 1: av, 2: (sl or av), 3: sl, 4: True}
+    off = h * 30
+    VA.path_arrows(img, PB, GB, moving, off, c('d8e6ff'))
+    VA.path_arrows(img, PR, GR, moving, off + 10, c('ffe0d8'))
+    # 대동맥 확대: 심장 화면에서 대동맥으로 들어가 확대(0.5초) → 혈관 단면으로 녹아듦(0.35초)
+    vessel_mode = t >= TZ
+    if vessel_mode:
+        u = t - TZ
+        if u < 0.5:
+            z = 1 + 5 * (u / 0.5) ** 2; fx, fy = 90.0, 92.0
+            ys = np.clip((fy + (np.arange(H) - fy) / z).astype(int), 0, H - 1)
+            xs = np.clip((fx + (np.arange(W) - fx) / z).astype(int), 0, W - 1)
+            img = img[ys][:, xs].copy()
+        else:
+            vimg = np.zeros((H, W, 3)); vimg[:] = BG
+            VA.draw(vimg, t, 1 / FPS, LUB, t > TZ + 0.9, text, F10)
+            if u < 0.85:
+                mix = THR < (u - 0.5) / 0.35
+                img[mix] = vimg[mix]
+            else:
+                img = vimg
+            if u > 0.6: text(img, '대동맥 확대', 4, 76, c('ffd84a'), F10, box=c('0a1024'))
     # 이름표(처음과 '피 흐름' 자막 때)
-    if t < TA or (TA + 6.67 <= t < TA + 10.0):
+    if (t < TA or (TA + 6.67 <= t < TA + 10.0)) and not vessel_mode:
         for (s_, x_, y_, col_) in (('대정맥', 2, 72, c('9ab8ff')), ('폐동맥', 2, 112, c('9ab8ff')), ('대동맥', 99, 74, c('ffa0a0')), ('폐정맥', 105, 146, c('ffa0a0'))):
             text(img, s_, x_, y_, col_, F10, box=c('0a1024'))
     # 쿵/쾅 글자
     sl_lub = since(LUB, t); sl_dub = since(DUB, t)
     win = 0.7 if TA <= t < TB else 0.22
-    if sl_lub < win: text(img, '쿵!', 20 + (1 if int(t * 30) % 2 else -1), 196, c('ffffff'), F16, center=True)
-    if sl_dub < win: text(img, '쾅!', 112, 196, c('ffe060'), F16, center=True)
+    if sl_lub < win and not vessel_mode: text(img, '쿵!', 20 + (1 if int(t * 30) % 2 else -1), 196, c('ffffff'), F16, center=True)
+    if sl_dub < win and not vessel_mode: text(img, '쾅!', 112, 196, c('ffe060'), F16, center=True)
     # 위 자막
     cap = [cc for cc in CAPS if cc[0] <= t < cc[1]][0]
     spd, tag, tagc, l1, l2, en = cap[2:]
     text(img, spd, W // 2, 4, c('ffb040'), F16, center=True)
-    text(img, '심장 · 1분 72번' if spd == '실제 속도' else '심장 · 한 번에 6.7초', W // 2, 21, c('7a80a0'), F10, center=True)
+    text(img, ('대동맥 · 맥박' if vessel_mode else '심장 · 1분 72번') if spd == '실제 속도' else '심장 · 한 번에 6.7초', W // 2, 21, c('7a80a0'), F10, center=True)
     u = t - cap[0]; pop = 2 if u < 0.08 else 0
     text(img, l1, W // 2, 34 - pop, c('ffffff'), F12, center=True)
     text(img, l2, W // 2, 48 - pop, c('ffd84a'), F12, center=True)
