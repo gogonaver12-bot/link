@@ -1,0 +1,36 @@
+name: story-voice-hf
+# 키 없는 공개 Hugging Face 음성 Space(한국어 MeloTTS) 시험. voice-tts 가지 전용
+on:
+  push:
+    branches: [voice-tts]
+    paths: [".github/workflows/story-voice-hf.yml"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: try spaces
+        run: |
+          pip install -q gradio_client
+          cat > t.py <<'PY_EOF'
+          from gradio_client import Client
+          import shutil, os
+          os.makedirs("hv", exist_ok=True)
+          text = "빨간 불이 켜지면, 절대 뛰지 마라."
+          for space in ("mrfakename/MeloTTS", "myshell-ai/MeloTTS", "Plachta/MeloTTS"):
+              try:
+                  c = Client(space)
+                  print(space, "api:", c.view_api(return_format="dict", print_info=False).get("named_endpoints", {}).keys(), flush=True)
+                  for ep in ("/synthesize", "/predict", "/tts"):
+                      try:
+                          r = c.predict(text, "KR", 1.0, "KR", api_name=ep)
+                          p = r if isinstance(r, str) else r[0]
+                          shutil.copy(p, f"hv/{space.split('/')[0]}.wav"); print("ok", space, ep, flush=True); break
+                      except Exception as e:
+                          print(" ", space, ep, type(e).__name__, str(e)[:120], flush=True)
+              except Exception as e:
+                  print(" ", space, type(e).__name__, str(e)[:120], flush=True)
+          PY_EOF
+          python3 t.py
