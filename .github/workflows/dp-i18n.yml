@@ -60,6 +60,7 @@ jobs:
             else fail=1; fi
             echo "::endgroup::"
           done; done
+          for f in i18n/missing_*.txt; do [ -f "$f" ] && { echo "::warning::번역 안 된 그림 글자 $f: $(sort -u "$f" | wc -l)개"; sort -u "$f" | head -30; mkdir -p ../../media/i18n; cp "$f" ../../media/i18n/; }; done
           cd ../../media && git config user.name dp-i18n && git config user.email dp-i18n@users.noreply.github.com
           git add i18n && (git diff --cached --quiet || git commit -qm "dp-i18n: 다국어판 $(date -u +%F)")
           for i in 1 2 3; do git pull --rebase -q origin dot-principle-media && git push -q origin HEAD:dot-principle-media && break || sleep 5; done
