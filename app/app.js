@@ -881,7 +881,7 @@ const commandSheet = () => `<h3>⚡ 무엇을 할까요?</h3><p class="sub" styl
   <div class="suggest">${["미국 쇼츠 바이럴 공식 분석", "스마트스토어용 상품 3개 기획", "깃허브에서 쓸만한 마케팅 스킬 찾아 장착", "이번 주 수익 개선 계획"].map((s) =>
     `<button data-fill="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   <div style="margin-top:16px"><button class="btn" id="goBtn">🚀 실행</button></div>
-  <button class="btn ghost" id="codeBtn" style="width:100%;margin-top:8px">🧠 클로드 코드처럼 만들기</button>
+  <button class="btn ghost" id="codeBtn" style="width:100%;margin-top:8px">클로드 코드처럼 만들기</button>
   <p class="sub" style="margin:6px 0 0">계획→만들기→실행 검사→고치기를 서로 다른 AI가 나눠 해요. 한도 걸리면 다음 AI로 넘기고, 키는 링크 메인에서 자동으로 찾아요.</p>`;
 const scoutSheet = () => `<h3>🔎 사업 발굴</h3><p class="sub" style="margin:0">시장별로 30일 안에 첫 매출 가능한 사업을 찾아 채점해요</p>
   <div class="quick" style="margin-top:14px">${(D.markets || ["KR", "US", "JP", "GLOBAL"]).map((m) =>
