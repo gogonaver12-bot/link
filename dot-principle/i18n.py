@@ -9,12 +9,12 @@ TTF = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
 MAX_W = {'cap': 510, 'sub': 510, 'tag': 230, 'speed': 510}   # 출력 540px 기준, 양옆 여백
 SIZES = {'cap': 32, 'sub': 19, 'tag': 24, 'speed': 42}
 HANGUL = re.compile('[가-힣]')
-NUM = re.compile(r'\d[\d,.]*')
+NUM = re.compile(r'\d[\d,.]*|[→←↑↓]')
 ROOT = os.path.dirname(HERE)
 
 def norm(t):
     """숫자를 {n}으로: 장면 코드가 숫자를 끼워 만드는 글('1,000번')도 같은 번역 틀로 찾게."""
-    return NUM.sub('{n}', t)
+    return re.sub(r'\s+', ' ', NUM.sub('{n}', t)).strip()
 
 def scene_templates():
     """장면 코드(episodes_code/ep3_*.py, lab3d.py) 안 한글 글자를 틀로 모음. f-string의 {식}과 숫자는 {n}."""
@@ -53,7 +53,7 @@ def scene_templates():
 
 def install_scene_hook(tb, lang):
     """장면 안 글자(부품 이름 등)는 그리는 순간(PIL 글꼴)에서 번역. 표에 없는 한글은 missing 파일에 적고 원문대로."""
-    S = tb['strings']; T = {norm(k): v for k, v in tb.get('scene', {}).items()}
+    S = tb['strings']; T = {norm(k): norm(v) for k, v in tb.get('scene', {}).items()}
     T.update({norm(k): norm(v) for k, v in S.items()})
     miss_path = os.path.join(HERE, 'i18n', f'missing_{lang}.txt'); cache = {}
     def tr(text):
@@ -63,7 +63,10 @@ def install_scene_hook(tb, lang):
         if r is None:
             tpl = T.get(norm(text))
             if tpl is not None:
-                nums = NUM.findall(text); it = iter(nums)
+                nums = NUM.findall(text)
+                if tpl.count('{n}') != len(nums):   # 번역에서 화살표를 뺀 경우: 숫자만 채움
+                    nums = [x for x in nums if x not in '→←↑↓']
+                it = iter(nums)
                 r = re.sub(r'\{n\}', lambda m: next(it, ''), tpl)
         if r is None:
             r = text
@@ -78,6 +81,7 @@ def install_scene_hook(tb, lang):
             def f(self, text, *a, **k): return o(self, tr(text), *a, **k)
             f._i18n = True; return f
         setattr(FT, name, wrap(orig))
+    return tr
 
 def table(lang):
     p = os.path.join(HERE, 'i18n', lang + '.json')
