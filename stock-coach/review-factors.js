@@ -3,18 +3,19 @@ require('./guard.js')();
 const fs = require('fs');
 const F = JSON.parse(fs.readFileSync('out/factors.json')), V = JSON.parse(fs.readFileSync('out/factors-verify.json'));
 const PROV = {
-  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', key: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-2.5-flash', 'flash-latest', 'flash'] },
-  nvidia: { base: 'https://integrate.api.nvidia.com/v1', key: [process.env.NVIDIA_API_KEY], pref: ['llama-3.3-70b-instruct', 'nemotron-super', 'qwen3'] },
+  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', key: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-2.5-flash', 'flash-latest', 'flash-lite', 'flash'] },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', key: [process.env.NVIDIA_API_KEY], pref: ['nemotron-3', 'nemotron', 'llama-3.3-70b', 'qwen'] },
 };
 async function ask(p, prompt) {
   for (const key of p.key.filter(Boolean)) {
     const h = { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' };
     let ms = []; try { ms = ((await (await fetch(p.base + '/models', { headers: h })).json()).data || []).map(m => m.id.replace(/^models\//, '')); } catch (e) {}
+    console.log(p.base.slice(8, 30), '모델 수', ms.length);
     const c = []; for (const w of p.pref) for (const m of ms) if (m.includes(w) && !/guard|safety|reward|image|audio|embed|vision|tts/.test(m) && !c.includes(m)) c.push(m);
-    for (const model of c.slice(0, 3)) for (let a = 0; a < 2; a++) {
+    for (const model of c.slice(0, 6)) for (let a = 0; a < 2; a++) {
       try { const j = await (await fetch(p.base + '/chat/completions', { method: 'POST', headers: h, body: JSON.stringify({ model, messages: [
         { role: 'system', content: '너는 퀀트 백테스트 검사관이다. 맡은 항목만, 한국어로 최대 6줄, 문제마다 심각/보통/사소. 매수 추천 금지.' }, { role: 'user', content: prompt }] }) })).json();
-        if (j.choices?.[0]?.message?.content) return model + ': ' + j.choices[0].message.content.slice(0, 1400); } catch (e) {}
+        if (!j.choices) console.log('실패', model, String(j.error?.code || j.status || '').slice(0, 40)); if (j.choices?.[0]?.message?.content) return model + ': ' + j.choices[0].message.content.slice(0, 1400); } catch (e) {}
       await new Promise(r => setTimeout(r, 3000));
     }
   }
