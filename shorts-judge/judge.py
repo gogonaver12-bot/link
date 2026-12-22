@@ -16,7 +16,12 @@ def gemini(img):
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_AI_API_KEY")
     if not key:
         raise RuntimeError("no gemini key")
-    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+    lst = json.load(urllib.request.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?key={key}&pageSize=200", timeout=30))
+    names = [m["name"].split("/")[-1] for m in lst.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+    names = [n for n in names if "flash" in n and not any(b in n for b in ("tts", "image", "audio", "live", "embedding"))]
+    names.sort(key=lambda n: ("lite" in n, "preview" in n, n), reverse=False)
+    print("gemini 후보:", names[:5])
+    for model in names[:4]:
         body = {"contents": [{"parts": [{"text": PROMPT}, {"inline_data": {"mime_type": "image/jpeg", "data": img}}]}],
                 "generationConfig": {"responseMimeType": "application/json"}}
         req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
@@ -29,7 +34,7 @@ def gemini(img):
     raise RuntimeError("gemini all failed")
 
 def openai(img):
-    key = os.environ.get("OPENAI_API_KEY")
+    key = os.environ.get("OPENAI_API_KEY") or os.environ.get("GPT_API_KEY") or os.environ.get("CHATGPT_API_KEY")
     if not key:
         raise RuntimeError("no openai key")
     body = {"model": "gpt-4o-mini", "response_format": {"type": "json_object"},
@@ -40,6 +45,19 @@ def openai(img):
     r = json.load(urllib.request.urlopen(req, timeout=90))
     return "gpt-4o-mini", r["choices"][0]["message"]["content"]
 
+def nvidia(img):
+    key = os.environ.get("NVIDIA_API_KEY")
+    if not key:
+        raise RuntimeError("no nvidia key")
+    body = {"model": "meta/llama-3.2-90b-vision-instruct", "max_tokens": 700,
+            "messages": [{"role": "user", "content": [{"type": "text", "text": PROMPT},
+                                                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
+    req = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+    r = json.load(urllib.request.urlopen(req, timeout=120))
+    t = r["choices"][0]["message"]["content"]
+    return "nvidia-llama-3.2-90b-vision", t[t.find("{"):t.rfind("}") + 1]
+
 def main():
     items = json.loads(Path(sys.argv[1]).read_text())
     res = {}
@@ -47,11 +65,11 @@ def main():
         mp4 = f"media/shorts/{name}.mp4"
         sheet(mp4, f"/tmp/{name}.jpg")
         img = base64.b64encode(open(f"/tmp/{name}.jpg", "rb").read()).decode()
-        for fn in (gemini, openai):
+        for fn in (gemini, openai, nvidia):
             try:
                 model, txt = fn(img); res[name] = {"model": model, **json.loads(txt)}; break
             except Exception as e:
-                res[name] = {"error": str(e)[:200]}
+                print(fn.__name__, "실패:", str(e)[:160]); res[name] = {"error": str(e)[:200]}
         print(name, json.dumps(res[name], ensure_ascii=False))
     print("JUDGE_RESULT " + json.dumps(res, ensure_ascii=False))
 
