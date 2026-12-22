@@ -10,7 +10,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const P = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.5-flash'], auto: /^gemini-[\d.]+-(pro|flash)(-preview)?$/ },
-  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['openai/gpt-oss-120b', 'qwen/qwen3-235b-a22b', 'meta/llama-4-maverick-17b-128e-instruct', 'deepseek-ai/deepseek-v3.1', 'meta/llama-3.3-70b-instruct'], auto: /^(?!.*(vision|embed|guard|reward|vl|nemoretriever|rerank|parse|safety)).*(instruct|gpt-oss|qwen3|deepseek-v3|deepseek-r1)/i },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['openai/gpt-oss-120b', 'qwen/qwen3-235b-a22b', 'meta/llama-4-maverick-17b-128e-instruct', 'deepseek-ai/deepseek-v3.1', 'meta/llama-3.3-70b-instruct'], auto: /^(?!.*(vision|embed|guard|reward|vl|nemoretriever|rerank|parse|safety|riva|translate|coder|math|medical|4b|8b|1b|3b|mini|nano)).*(llama-3\.3-70b|llama-4|gpt-oss|qwen3|deepseek-v3|nemotron-super|nemotron-ultra)/i },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
 
@@ -25,22 +25,26 @@ async function call(name, cfg) {
       const j = await r.json();
       ids = (j.data || []).map(m => String(m.id).replace(/^models\//, ''));
     } catch (e) { console.log(`${name}: model list failed`); }
+    if (name === 'nvidia') console.log('nvidia models matching:', ids.filter(m => cfg.auto.test(m)).slice(0, 30).join(', '));
     let order = cfg.pref.filter(m => !ids.length || cfg.noList || ids.includes(m));
     if (cfg.auto && ids.length) { const extra = ids.filter(m => cfg.auto.test(m)).sort().reverse(); order = name === 'gemini' ? [...new Set(extra.filter(m => /pro/.test(m)).concat(order, extra))] : [...new Set(order.concat(extra.slice(0, 8)))]; }
     for (const model of order.length ? order : cfg.pref) {
       try {
+        const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 90000);
         const r = await fetch(cfg.base + '/chat/completions', {
+          signal: ac.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
           body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }),
         });
+        clearTimeout(tm);
         if (!r.ok) { console.log(`${name}/${model}: HTTP ${r.status}`); if ((r.status === 429 || r.status === 503) && !cfg._retried) { cfg._retried = 1; await new Promise(z => setTimeout(z, 20000)); } continue; }
         const j = await r.json();
         const text = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
         if (!text) { console.log(`${name}/${model}: empty`); continue; }
         fs.writeFileSync(path.join(outDir, `${promptName}.${name}.md`), `<!-- model: ${model} -->\n` + text);
         return { name, status: 'ok', model, chars: text.length };
-      } catch (e) { console.log(`${name}/${model}: error`); }
+      } catch (e) { console.log(`${name}/${model}: error ${e.name}`); }
     }
   }
   return { name, status: 'failed' };
