@@ -1,7 +1,3 @@
 {
- "ep01": "gemini-2.5-flash-preview-tts key1",
- "story2_mirror": "gemini-2.5-flash-preview-tts key1",
- "story3_fish": "gemini-2.5-flash-preview-tts key1",
- "story4_bunker1": "gemini-2.5-flash-preview-tts key1",
- "story5_bunker2": "gemini-2.5-flash-preview-tts key1"
+ "story2_mirror": "gemini-2.5-flash-preview-tts key1"
 }
