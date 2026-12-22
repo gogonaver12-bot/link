@@ -1,0 +1,22 @@
+엔진 속 '쾅'을 느리게 보면? 4행정 엔진 원리
+
+가솔린 엔진은 흡입 → 압축 → 폭발 → 배기, 네 박자로 돕니다.
+밸브가 열려 공기와 연료가 들어오고, 피스톤이 눌러 압축한 뒤 점화플러그 불꽃으로 터뜨려요.
+그 힘으로 피스톤이 내려가고, 크랭크축이 위아래 움직임을 회전으로 바꿔 바퀴로 보냅니다.
+힘을 내는 건 네 번 중 한 번뿐이라, 4기통은 1-3-4-2 순서로 번갈아 터져 부드럽게 돌아요.
+
+HOW A 4-STROKE ENGINE WORKS
+Intake, compression, power, exhaust: two crank turns per cycle. A 4-cylinder fires 1-3-4-2.
+
+이해를 돕기 위해 단순화한 그림입니다. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 4행정: 흡입·압축·폭발(동력)·배기, 크랭크 2바퀴에 한 사이클: https://en.wikipedia.org/wiki/Four-stroke_engine
+• 2,000rpm에서 한 사이클 0.06초: 2×60/2000
+• 느린 화면 1/83 (한 행정 2박, 96bpm): (60/96×8)/(2×60/2000)
+• 4기통 화면 1/42 (한 행정 1박): (60/96×4)/(2×60/2000)
+• 캠축은 크랭크축의 절반 속도로 돈다: https://en.wikipedia.org/wiki/Camshaft
+• 직렬 4기통 점화 순서 1-3-4-2가 흔함: https://en.wikipedia.org/wiki/Firing_order
+
+#엔진 #자동차 #엔진원리 #4행정 #피스톤 #크랭크축 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks
