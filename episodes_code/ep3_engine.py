@@ -310,7 +310,7 @@ def gas(ph1, clip, which):
             def pat(Pw, ph=phk):
                 q = np.floor(Pw * 18)
                 n = np.sin(q[:, 0] * 12.99 + q[:, 1] * 78.23 + q[:, 2] * 37.7 + math.floor(ph * 60) * 3.1)
-                return np.where(n > 0.93, 1, np.where(n < -0.8, -1, 0))
+                return np.where(n > 0.985, 1, np.where(n < -0.97, -1, 0))
         if mat == 'gasb':
             dens = 0 if phk < 0.25 else 1
             def pat(Pw, d=dens):

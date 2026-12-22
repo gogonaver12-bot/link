@@ -59,9 +59,10 @@ def city(Pw):
     x = Pw[:, 0]; y = Pw[:, 1]
     bh = 1.4 + 1.2 * np.abs(np.sin(np.floor(x * 3.1) * 1.7)) + 0.5 * np.abs(np.sin(np.floor(x * 7.3) * 2.3))
     bld = y < bh
-    lit = bld & ((np.floor(x * 14) + np.floor(y * 9)) % 3 == 0) & (np.sin(np.floor(x * 14) * 12.9898 + np.floor(y * 9) * 78.233) > 0.6)
-    sky = np.clip(((3.6 - y) * 1.2).astype(int) - 3, -4, -2)
-    return np.where(lit, 0, np.where(bld, -4, sky))
+    cx_, cy_ = np.floor(x * 6), np.floor(y * 4)
+    inner = ((x * 6) % 1 > 0.25) & ((x * 6) % 1 < 0.75) & ((y * 4) % 1 > 0.25) & ((y * 4) % 1 < 0.75)
+    lit = bld & inner & (np.sin(cx_ * 12.9898 + cy_ * 78.233) > 0.55)
+    return np.where(lit, 0, np.where(bld, -4, -3))
 
 def shadow(cx_, cz_, rx, rz, floor_y=0.0, n=24):
     """바닥 그림자(납작한 타원판)."""
@@ -128,8 +129,8 @@ def magnifier(img, inset, cx, cy, r, src_xy=None, ring=YEL, label=None):
             px = cx + r * math.cos(a + s * 1.2); py = cy + r * math.sin(a + s * 1.2)
             line2(img, px, py, sx, sy, WHT, dash=2)
         circle2(img, sx, sy, 3, YEL, 1)
-    circle2(img, cx, cy, r + 1.5, INK, 2)
-    circle2(img, cx, cy, r, ring, 2)
+    circle2(img, cx, cy, r + 2, INK, 2)
+    circle2(img, cx, cy, r, ring, 3)
 
 def hash01(i, k=0):
     return (np.sin(np.asarray(i, float) * 12.9898 + k * 78.233) * 43758.5453) % 1.0

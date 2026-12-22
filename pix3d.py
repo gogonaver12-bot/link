@@ -330,6 +330,7 @@ def render(meshes, cam, mats, bg=None, light=LIGHT, outline_all=True):
         e |= (ob == o2) & cb & ~c2 & (dy + dx > 0)
         edge |= e
     edge[0, :] = edge[-1, :] = False; edge[:, 0] = edge[:, -1] = False
+    pre = col.copy(); omask = np.zeros((H, W), bool)
     if outline_all:
         for o, (dk, use, bold) in darkest.items():
             if not use: continue
@@ -338,7 +339,17 @@ def render(meshes, cam, mats, bg=None, light=LIGHT, outline_all=True):
                 g = sel.copy()
                 for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)): g |= np.roll(np.roll(sel, dy, 0), dx, 1)
                 sel = g & (ob == o)
-            col[sel] = np.minimum(dk * 0.6, OUTLINE)
+            col[sel] = np.minimum(dk * 0.6, OUTLINE); omask |= sel
+        # 픽셀 퍼펙트: 외곽선이 L자로 겹친 모서리 칸을 빼서 계단을 깔끔한 대각선으로
+        def at(dy, dx): return np.roll(np.roll(omask, -dy, 0), -dx, 1)   # omask[y+dy, x+dx]
+        n4 = at(-1, 0).astype(int) + at(1, 0) + at(0, -1) + at(0, 1)
+        corner = np.zeros_like(omask)
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                L = omask & (n4 == 2) & at(0, dx) & at(dy, 0)
+                stair = at(dy, -dx) | at(-dy, dx)
+                corner |= L & stair
+        col[corner] = pre[corner]
     fr = Frame(); fr.col = col; fr.z = zb; fr.oid = ob; fr.cam = cam; fr.P = pwb.reshape(H, W, 3)
     return fr
 

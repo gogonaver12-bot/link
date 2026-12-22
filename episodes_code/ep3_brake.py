@@ -1203,6 +1203,7 @@ def abs_overlay(img, cx, cam, ang, pr, slip):
     # 그래프: 차 속도(흰 점선), 바퀴 속도(초록), 브레이크 압력(주황)
     x0, y0, gw, gh = 10, 122, 250, 46
     img[y0 - 2:y0 + gh + 2, x0 - 2:x0 + gw + 2] = INK
+    img[y0 - 3:y0 + gh + 3, x0 - 3:x0 + gw + 3] = hx('05060c'); img[y0 - 2:y0 + gh + 2, x0 - 2:x0 + gw + 2] = hx('3a4466')
     img[y0:y0 + gh, x0:x0 + gw] = hx('0a1024')
     for gy in (y0 + 15, y0 + 31): img[gy, x0:x0 + gw:3] = hx('1c2848')
     for xx in range(gw):
@@ -1214,9 +1215,9 @@ def abs_overlay(img, cx, cam, ang, pr, slip):
             pp, sl_ = abs_slip(((tt - t0) / ep.beat) % 1.0); vw = vc * (1 - sl_)
         yc = int(y0 + 3 + (1 - vc) * 26); yw = int(y0 + 3 + (1 - vw) * 26); yp = int(y0 + gh - 3 - pp * 12)
         X = x0 + xx
-        if xx % 3 != 2: img[yc, X] = hx('e8ecf4')
-        img[yw, X] = hx('40e070'); img[min(yw + 1, y0 + gh - 1), X] = hx('1c7a3a')
-        img[yp, X] = hx('ffb040')
+        if xx % 4 < 2: img[yc:yc + 2, X] = hx('e8ecf4')
+        img[yw:yw + 2, X] = hx('40e070'); img[min(yw + 2, y0 + gh - 1), X] = hx('1c7a3a')
+        img[max(y0, yp - 1):yp + 1, X] = hx('ffb040')
     img[y0:y0 + gh, x0 + gw - 1] = YEL
     label(img, '차', x0 + 2, y0 + 1, hx('e8ecf4'), FONTS, box=False)
     label(img, '바퀴', x0 + 16, y0 + 1, hx('40e070'), FONTS, box=False)

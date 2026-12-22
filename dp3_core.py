@@ -17,7 +17,7 @@ FPS = 30
 SNAP_POW = 3.5   # 클수록 박 직후에 더 몰아서 움직임
 TTF = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
 def font(sz, sharp=False): return ImageFont.truetype(TTF, sz, index=1 if sharp else 0)
-F_SPEED, F_CAP, F_EN, F_SUB, F_TAG, F_TAG2 = font(46), font(33), font(20), font(20), font(24), font(15)
+F_SPEED, F_CAP, F_EN, F_SUB, F_TAG, F_TAG2 = font(42), font(32), font(19), font(19), font(24), font(15)
 
 # 사람 도트 화가들이 많이 쓰는 32색 팔레트(Endesga 32) + 파랑 2색. 장면 전체를 이 팔레트로 맞춰 색이 한 벌처럼 보이게.
 PAL_HEX = ['be4a2f','d77643','ead4aa','e4a672','b86f50','733e39','3e2731','a22633','e43b44','f77622','feae34','fee761','63c74d','3e8948',
@@ -73,7 +73,7 @@ class Episode3(Episode):
             a = 0.78 * (1 - k / top) ** 0.8
             img[k:k + 4] *= (1 - a)
         items = []
-        items.append((self.speed_label(s), OW // 2, 22, (255, 176, 64), (24, 10, 0), F_SPEED, 4, True))
+        items.append((self.speed_label(s), OW // 2, 28, (255, 176, 64), (24, 10, 0), F_SPEED, 4, True))
         if s.get('sub'): items.append((s['sub'], OW // 2, 78, (150, 158, 190), (8, 10, 20), F_SUB, 3, True))
         caps = [cp for cp in s.get('caps', []) if cp[0] * self.beat <= u]
         if caps:
