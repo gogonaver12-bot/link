@@ -7,7 +7,8 @@ const fs = require('fs'), { load } = require('./loadhist.js');
 const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
 (async () => {
   fs.mkdirSync('out', { recursive: true });
-  const t0 = Date.now(); const { days, R } = await load(); const K = Object.keys(R);
+  const FULL = process.argv.includes('--full'); const t0 = Date.now(); const { days, R, META = {} } = await load({ full: FULL }); const K = Object.keys(R);
+  const OUT = FULL ? 'factors-full' : 'factors';
   console.log('종목', K.length, '거래일', days.length, Math.round((Date.now() - t0) / 1000) + '초');
   const firstIdx = y => days.findIndex(d => d >= `${y}-01-01`);
   const ok = (k, t, back) => R[k][t] && R[k][t - back] && !R[k][t].filled;
@@ -36,7 +37,8 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
         let turn = 0; for (const k of new Set([...Object.keys(w), ...Object.keys(nw)])) { const d = (nw[k] || 0) - (w[k] || 0); turn += d > 0 ? d * FEE_BUY : -d * FEE_SELL; if (Math.abs(d) > 1e-9) trades++; }
         val *= 1 - turn; if (o.lag) pend = nw; else w = nw;
       } else if (pend) { w = pend; pend = null; }
-      let r = 0; for (const k in w) { const a = R[k][t], b = R[k][t + 1]; if (a && b) { let x = b.close / a.close - 1; if (o.cap && Math.abs(x) > 0.3) x = 0; r += w[k] * x; } }
+      let r = 0; const gone = []; for (const k in w) { const a = R[k][t], b = R[k][t + 1]; if (a && b) { let x = b.close / a.close - 1; if (o.cap && Math.abs(x) > 0.3) x = 0; r += w[k] * x; } else if (a && !b && META[k]?.delisted) { r += w[k] * (META[k].bad ? -0.9 : 0); gone.push(k); } }
+      for (const k of gone) delete w[k];
       val *= 1 + r; // 현금 비중(빈 w)은 0% 수익
       // 비중 흐름 반영
       const tot = Object.keys(w).reduce((s, k) => s + w[k] * ((R[k][t + 1]?.close || 1) / (R[k][t]?.close || 1)), 0);
@@ -47,7 +49,7 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
   }
   function holdRet(from, to) { let val = 1, pk = 1, mdd = 0; let w = {};
     for (let t = from; t < to; t++) { if ((t - from) % 20 === 0) { const U = top100(t); w = Object.fromEntries(U.map(k => [k, 1 / U.length])); }
-      let r = 0; for (const k in w) { const a = R[k][t], b = R[k][t + 1]; if (a && b) r += w[k] * (b.close / a.close - 1); } val *= 1 + r; pk = Math.max(pk, val); mdd = Math.min(mdd, val / pk - 1); }
+      let r = 0; for (const k in w) { const a = R[k][t], b = R[k][t + 1]; if (a && b) r += w[k] * (b.close / a.close - 1); else if (a && !b && META[k]?.delisted) { r += w[k] * (META[k].bad ? -0.9 : 0); w[k] = 0; } } val *= 1 + r; pk = Math.max(pk, val); mdd = Math.min(mdd, val / pk - 1); }
     return { ret: val - 1, mdd }; }
   const S = []; for (const f of [['mom'], ['lowvol'], ['frgn'], ['reversal'], ['mom', 'lowvol'], ['lowvol', 'frgn'], ['mom', 'lowvol', 'frgn']]) for (const n of [10, 20]) for (const timing of [false, true]) S.push({ f, n, timing, name: f.join('+') + ` ${n}개${timing ? ' +시장필터' : ''}` });
   const FIX = ['lowvol 20개', 'mom+lowvol 20개', 'mom+lowvol 20개 +시장필터', 'lowvol+frgn 20개 +시장필터'];
@@ -62,7 +64,7 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
     console.log(y, best.p.name, (r.ret * 100).toFixed(1), '들고있기', (h.ret * 100).toFixed(1), JSON.stringify(Object.fromEntries(Object.entries(fixed).map(([k, v]) => [k, +(v * 100).toFixed(1)]))));
   }
   const res = { at: new Date().toISOString(), years, totalWalk: mW - 1, totalHold: mH - 1, totalFixed: Object.fromEntries(FIX.map(n => [n, mF[n] - 1])),
-    note: '종목은 지금 상장된 회사 중 그때 거래대금 상위 100개(생존 편향 남음). 수수료 0.015%, 매도세 포함 0.215%. 뉴스 없음.' };
+    note: FULL ? '종목은 그때 상장돼 있던 회사 중 거래대금 상위 100개(2013년 이후 상장폐지 종목 포함, 나쁜 사유 폐지는 -90%로 처리). 시세는 네이버. 수수료 0.015%, 매도세 포함 0.215%. 뉴스 없음.' : '종목은 지금 상장된 회사 중 그때 거래대금 상위 100개(생존 편향 남음). 수수료 0.015%, 매도세 포함 0.215%. 뉴스 없음.' };
   // ---- 검증 ----
   let big = 0, tot = 0; for (const k of K) for (let t = 1; t < days.length; t++) { const a = R[k][t - 1], b = R[k][t]; if (a && b && !b.filled) { tot++; if (Math.abs(b.close / a.close - 1) > 0.3) big++; } }
   const V = { bigMoves: big, bigMovesShare: big / tot, years: [] };
@@ -82,14 +84,14 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
     console.log('검증', y, yr.pick, '원래', (yr.ret * 100).toFixed(1), '하루늦게', (lag * 100).toFixed(1), '오류빼기', (cap * 100).toFixed(1), '둘다', (both * 100).toFixed(1), '무작위가 더 나음', (beat / RUNS * 100).toFixed(1) + '%');
   }
   V.totalLag = wLag - 1; V.totalCap = wCap - 1; V.totalBoth = wBoth - 1;
-  fs.writeFileSync('out/factors-verify.json', JSON.stringify(V, null, 1));
+  fs.writeFileSync(`out/${OUT}-verify.json`, JSON.stringify(V, null, 1));
   console.log('하루 ±30% 넘는 움직임', big, '건 /', tot, '| 7년 누적: 하루 늦게', (V.totalLag * 100).toFixed(1), '오류 빼기', (V.totalCap * 100).toFixed(1), '둘 다', (V.totalBoth * 100).toFixed(1));
-  fs.writeFileSync('out/factors.json', JSON.stringify(res, null, 1));
+  fs.writeFileSync(`out/${OUT}.json`, JSON.stringify(res, null, 1));
   const P = v => (v * 100).toFixed(1) + '%';
-  const md = ['# 팩터 방식 연도별 걷기 전진 2015~2021 (' + res.at.slice(0, 10) + ')', '',
+  const md = ['# 팩터 방식 연도별 걷기 전진 2015~2021' + (FULL ? ' — 상장폐지 종목 포함' : '') + ' (' + res.at.slice(0, 10) + ')', '',
     `7년 누적: 해마다 고르기 **${P(res.totalWalk)}** · 그냥 들고 있기 ${P(res.totalHold)}`,
     ...FIX.map(n => `- 고정 '${n}': ${P(res.totalFixed[n])}`), '',
     '| 해 | 고른 방식 | 결과 | 들고 있기 | ' + FIX.join(' | ') + ' |', '|---|---|---|---|' + FIX.map(() => '---|').join(''),
     ...years.map(x => `| ${x.year} | ${x.pick} | ${P(x.ret)} | ${P(x.hold)} | ` + FIX.map(n => P(x.fixed[n])).join(' | ') + ' |'), '', res.note, '숫자는 과거 시뮬레이션이지 앞으로의 보장이 아님. 투자 결정은 본인 몫, 손실 가능.'].join('\n');
-  fs.writeFileSync('out/factors.md', md); console.log(md);
+  fs.writeFileSync(`out/${OUT}.md`, md); console.log(md);
 })();

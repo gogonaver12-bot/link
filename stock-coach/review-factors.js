@@ -1,7 +1,8 @@
 // 팩터 결과 교차 검사: Gemini=데이터·편향 점검, NVIDIA=숫자 해석. 판정은 숫자로만. 키는 환경변수에서만.
 require('./guard.js')();
 const fs = require('fs');
-const F = JSON.parse(fs.readFileSync('out/factors.json')), V = JSON.parse(fs.readFileSync('out/factors-verify.json'));
+const OUT = process.argv.includes('--full') ? 'factors-full' : 'factors';
+const F = JSON.parse(fs.readFileSync(`out/${OUT}.json`)), V = JSON.parse(fs.readFileSync(`out/${OUT}-verify.json`));
 const PROV = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', key: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-2.5-flash', 'flash-latest', 'flash-lite', 'flash'] },
   nvidia: { base: 'https://integrate.api.nvidia.com/v1', key: [process.env.NVIDIA_API_KEY], pref: ['nemotron-3', 'nemotron', 'llama-3.3-70b', 'qwen'] },
@@ -29,5 +30,5 @@ async function ask(p, prompt) {
     ask(PROV.nvidia, '맡은 일: 숫자 해석만(과적합, 우연일 가능성, 해마다 방식이 바뀌는 문제). 데이터 출처는 따지지 마라.\n' + JSON.stringify(sum)),
   ]);
   const md = ['# 팩터 결과 교차 검사', '', '## Gemini (데이터·편향)', g, '', '## NVIDIA (숫자 해석)', n].join('\n');
-  fs.writeFileSync('out/factors-review.md', md); console.log(md);
+  fs.writeFileSync(`out/${OUT}-review.md`, md); console.log(md);
 })();

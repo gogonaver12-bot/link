@@ -36,7 +36,17 @@ async function trend(code) {
 }
 async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const it = items[i++]; await fn(it); } })); }
 
-async function load() {
+// 네이버 차트 자료(상장폐지 종목도 나옴): 날짜, 시가, 고가, 저가, 종가, 거래량
+async function naverDaily(code) {
+  for (let i = 0; i < 3; i++) { try {
+    const r = await fetch(`https://api.finance.naver.com/siseJson.naver?symbol=${code}&requestType=1&startTime=20120701&endTime=20220105&timeframe=day`, { headers: UA });
+    const t = await r.text(); const rows = [...t.matchAll(/\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/g)];
+    return rows.map(m => ({ d: `${m[1].slice(0, 4)}-${m[1].slice(4, 6)}-${m[1].slice(6, 8)}`, close: +m[5], raw: +m[5], vol: +m[6] })).filter(x => x.close > 0);
+  } catch (e) { await sleep(1000); } }
+  return [];
+}
+async function load(opt = {}) {
+  if (opt.full) return loadFull();
   const U = await universe(); const S = {};
   await pool([...U.keys()], 6, async code => { const px = await yahoo(code); if (px.length < 300) return; const fl = await trend(code);
     S[code] = px.map(r => ({ ...r, ...(fl.get(r.d) || { inst: null, frgn: null }) })); });
@@ -45,5 +55,35 @@ async function load() {
   const R = {}; for (const k in S) { const a = new Array(days.length).fill(null); for (const r of S[k]) a[idxOf[r.d]] = r;
     for (let i = 1; i < a.length; i++) if (!a[i] && a[i - 1]) a[i] = { ...a[i - 1], vol: 0, inst: 0, frgn: 0, filled: true }; R[k] = a; }
   return { days, R, names: U };
+}
+// 생존 편향 없는 판: 지금 코스피 전체 + 2013년 이후 상장폐지 종목. 시세는 모두 네이버(같은 기준), 수급은 거래대금 상위에 든 종목만.
+async function loadFull() {
+  const fs = require('fs');
+  const U = new Map();
+  for (let p = 1; p <= 12; p++) { const j = await json(`https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=${p}&pageSize=100`);
+    const arr = j?.stocks || (Array.isArray(j) ? j : []); if (!arr.length) break; for (const s of arr) if (/^\d{6}$/.test(s.itemCode || '')) U.set(s.itemCode, { name: s.stockName }); }
+  for (const c of FALLBACK) if (!U.has(c)) U.set(c, { name: c });
+  const DL = fs.existsSync('out/delisted.json') ? JSON.parse(fs.readFileSync('out/delisted.json')) : [];
+  for (const x of DL) U.set(x.code, { name: x.name, delist: x.delist, bad: x.bad });
+  console.log('전체 후보', U.size, '그중 상장폐지', DL.length);
+  const S = {};
+  await pool([...U.keys()], 8, async code => { const px = await naverDaily(code); if (px.length >= 120) S[code] = px; });
+  const days = [...new Set(Object.values(S).flatMap(r => r.map(x => x.d)))].sort().filter(d => d >= '2012-07-01');
+  const idxOf = Object.fromEntries(days.map((d, i) => [d, i]));
+  const R = {}, META = {};
+  for (const k in S) { const a = new Array(days.length).fill(null); let lo = 1e9, hi = -1;
+    for (const r of S[k]) { const i = idxOf[r.d]; if (i == null) continue; a[i] = { ...r, inst: null, frgn: null }; lo = Math.min(lo, i); hi = Math.max(hi, i); }
+    for (let i = lo + 1; i <= hi; i++) if (!a[i] && a[i - 1]) a[i] = { ...a[i - 1], vol: 0, filled: true }; // 거래 정지 사이만 채움(폐지 뒤는 비움)
+    // 하루 ±40% 넘고 다음 날 되돌지 않는 큰 계단 = 액면분할 등으로 보고 그 이전 가격을 맞춤
+    for (let i = hi; i > lo; i--) { const b = a[i], p = a[i - 1]; if (!b || !p) continue; const r = b.close / p.close; if (r < 0.55 || r > 1.8) { const f = r; if (Math.abs(Math.log(f)) > 0.6) for (let j = lo; j < i; j++) if (a[j]) a[j] = { ...a[j], close: a[j].close * f }; } }
+    R[k] = a; META[k] = { ...U.get(k), last: hi, delisted: !!U.get(k).delist && hi < days.length - 5 };
+  }
+  // 수급: 상위권에 한 번이라도 든 종목만(속도)
+  const cand = new Set();
+  for (let y = 2013; y <= 2021; y++) { const t = days.findIndex(d => d >= `${y}-01-01`) - 1; if (t < 60) continue;
+    Object.keys(R).filter(k => R[k][t]).map(k => ({ k, v: R[k].slice(t - 59, t + 1).reduce((s, r) => s + (r ? r.raw * r.vol : 0), 0) })).sort((a, b) => b.v - a.v).slice(0, 130).forEach(x => cand.add(x.k)); }
+  await pool([...cand], 6, async code => { const fl = await trend(code); for (let i = 0; i < days.length; i++) { const r = R[code][i]; if (r) { const f = fl.get(days[i]); if (f) { r.inst = f.inst; r.frgn = f.frgn; } } } });
+  console.log('시세 받은 종목', Object.keys(R).length, '수급 받은 종목', cand.size, '상장폐지 중 시세 있음', Object.keys(META).filter(k => META[k].delist).length);
+  return { days, R, META };
 }
 module.exports = { load };
