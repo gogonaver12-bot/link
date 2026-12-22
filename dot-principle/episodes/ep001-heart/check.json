@@ -1,0 +1,26 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -2.6,
+ "frames": 800,
+ "longest_still_frames": 2,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "하루 약 10만 번",
+   "calc": "72*60*24",
+   "value": 103680
+  },
+  {
+   "claim": "분당 약 5L",
+   "calc": "0.070*72",
+   "value": 5.04
+  },
+  {
+   "claim": "1/8 속도에서 한 번에 6.7초",
+   "calc": "60/72*8",
+   "value": 6.667
+  }
+ ],
+ "needs_cross_ai_review": true
+}

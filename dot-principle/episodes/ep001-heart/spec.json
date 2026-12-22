@@ -1,0 +1,30 @@
+{
+  "id": "ep001-heart",
+  "topic": "심장이 뛰는 원리",
+  "group": "몸",
+  "renderer": "render_c.py",
+  "song": {"bpm": 72, "bars": 8, "style": "calm", "seed": 3},
+  "thumb": {"frame": 330, "line1": "심장은 왜", "line2": "쿵쾅거릴까?"},
+  "title": "심장은 왜 '쿵쾅' 소리가 날까? 1/8 속도로 봤어요",
+  "description": [
+    "심장은 1분에 약 72번, 하루 약 10만 번 뜁니다. 1/8 속도로 늦춰 봤어요.",
+    "아래 방(심실)이 꽉 쥐면 피가 밖으로 나가고, 위아래 사이 문(판막)이 닫히며 '쿵' 소리가 나요.",
+    "다 짜고 나면 출구 문이 닫히며 '쾅'. 이 두 소리가 우리가 듣는 심장 소리예요.",
+    "파란 피는 폐로, 빨간 피는 온몸으로. 한 번에 약 70mL, 1분이면 약 5L를 보내요.",
+    "",
+    "HOW THE HEART BEATS",
+    "Ventricles squeeze, valves snap shut: lub-dub. About 70 mL a beat, 5 L a minute.",
+    "",
+    "이해를 돕기 위해 단순화한 그림입니다. Simplified visuals for education.",
+    "그림과 음악은 모두 코드로 만들었습니다."
+  ],
+  "facts": [
+    {"claim": "쉬는 심장 박동 약 72회/분(정상 60~100)", "source": "https://en.wikipedia.org/wiki/Heart_rate", "calc": null},
+    {"claim": "하루 약 10만 번", "source": "계산", "calc": "72*60*24"},
+    {"claim": "1회 박출량 약 70mL", "source": "https://en.wikipedia.org/wiki/Stroke_volume", "calc": null},
+    {"claim": "분당 약 5L", "source": "https://en.wikipedia.org/wiki/Cardiac_output", "calc": "0.070*72"},
+    {"claim": "쿵(S1)=방실판막 닫힘, 쾅(S2)=반월판 닫힘", "source": "https://en.wikipedia.org/wiki/Heart_sounds", "calc": null},
+    {"claim": "1/8 속도에서 한 번에 6.7초", "source": "계산", "calc": "60/72*8"}
+  ],
+  "tags": ["심장", "심장소리", "작동원리", "원리", "인체", "과학", "도트", "픽셀아트", "8비트", "shorts", "pixelart", "chiptune", "howitworks", "heart"]
+}
