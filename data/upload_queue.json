@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:40:33+00:00",
+ "updated": "2026-12-22T16:10:59+00:00",
  "items": [
   {
    "id": "bs-story10_training",
@@ -24,8 +24,8 @@
    "privacy": "public",
    "status": "failed",
    "added": "2026-12-22T07:57:11+00:00",
-   "error": "채널 '블록sull (로블록스 썰)' 연결 키가 아직 없어요",
-   "channel": "blocksull"
+   "channel": "blocksull",
+   "error": "채널 '블록sull (로블록스 썰)' 연결 키가 아직 없어요"
   },
   {
    "id": "bs-story6_mirror_town",
