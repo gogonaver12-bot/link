@@ -31,6 +31,7 @@ jobs:
           UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          YT_REFRESH_BEATMACHINE: ${{ secrets.YT_REFRESH_BEATMACHINE }}
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
           YT_REFRESH_NEW: ${{ secrets.YT_REFRESH_NEW }}
         run: |
