@@ -1,0 +1,26 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -1.1,
+ "frames": 843,
+ "longest_still_frames": 5,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "高速タイピング 1分100語（1語＝5打）は1秒あたり約8打",
+   "calc": "100*5/60",
+   "value": 8.333
+  },
+  {
+   "claim": "遅い画面 1/8（1打を2拍で、128bpm）",
+   "calc": "(60/128*2)/(60/(100*5))",
+   "value": 7.812
+  },
+  {
+   "claim": "行列画面スキャン 1/234（1msごとに1回スキャンを半拍で、128bpm）",
+   "calc": "(60/128/2)/(1/1000)",
+   "value": 234.375
+  }
+ ],
+ "needs_cross_ai_review": true
+}

@@ -1,0 +1,21 @@
+{
+ "loudness_lufs": -14.5,
+ "true_peak_db": -2.7,
+ "frames": 825,
+ "longest_still_frames": 2,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "ピン5本、溝深さ6段階と仮定すると鍵の組み合わせは7,776通り（実際はメーカー規則で一部除外）。",
+   "calc": "6**5",
+   "value": 7776
+  },
+  {
+   "claim": "スローモーションは約1/8速度（鍵を最後まで差し込むのに実際約0.4秒と仮定、画面は5拍＝96bpm）。",
+   "calc": "(5*60/96)/0.4",
+   "value": 7.812
+  }
+ ],
+ "needs_cross_ai_review": true
+}

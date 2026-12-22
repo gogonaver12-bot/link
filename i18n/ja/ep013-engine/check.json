@@ -1,0 +1,31 @@
+{
+ "loudness_lufs": -14.5,
+ "true_peak_db": -1.7,
+ "frames": 818,
+ "longest_still_frames": 2,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "2,000rpmで1サイクルは0.06秒",
+   "calc": "2*60/2000",
+   "value": 0.06
+  },
+  {
+   "claim": "2,000rpmの4気筒は1秒あたり約67回燃焼",
+   "calc": "2000/60/2*4",
+   "value": 66.667
+  },
+  {
+   "claim": "スローモーション 1/61（1行程2ストローク、132bpm）",
+   "calc": "(60/132*8)/(2*60/2000)",
+   "value": 60.606
+  },
+  {
+   "claim": "4気筒映像 1/30（1行程1ストローク、132bpm）",
+   "calc": "(60/132*4)/(2*60/2000)",
+   "value": 30.303
+  }
+ ],
+ "needs_cross_ai_review": true
+}

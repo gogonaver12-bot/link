@@ -1,0 +1,31 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -2.6,
+ "frames": 840,
+ "longest_still_frames": 2,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "1本の線と中性線の間の電圧 ≒ 13,200V（22,900÷√3）",
+   "calc": "22900/3**0.5",
+   "value": 13221.321
+  },
+  {
+   "claim": "巻き数比 約57：1（13,200V：230V）",
+   "calc": "13200/230",
+   "value": 57.391
+  },
+  {
+   "claim": "60Hz交流は1秒間に向きが120回変わる",
+   "calc": "60*2",
+   "value": 120
+  },
+  {
+   "claim": "映像1/60速度（半周期1拍、120bpm）",
+   "calc": "(60/120*2)/(1/60)",
+   "value": 60.0
+  }
+ ],
+ "needs_cross_ai_review": true
+}

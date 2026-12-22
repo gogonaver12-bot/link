@@ -1,0 +1,31 @@
+{
+ "loudness_lufs": -14.0,
+ "true_peak_db": -3.3,
+ "frames": 863,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "約1,200rpm = 1秒に20回転",
+   "calc": "1200/60",
+   "value": 20.0
+  },
+  {
+   "claim": "羽根3枚：1枚が次の位置に移る時間（秒）",
+   "calc": "60/1200/3",
+   "value": 0.017
+  },
+  {
+   "claim": "1/36 の速度（1拍 0.6秒で羽根1段階）",
+   "calc": "(60/100)/(60/1200/3)",
+   "value": 36.0
+  },
+  {
+   "claim": "モーター図 1/144 の速度（2極図：磁場1回転 = 交流1周期 1/60秒 → 4拍 2.4秒）",
+   "calc": "(4*60/100)/(1/60)",
+   "value": 144.0
+  }
+ ],
+ "needs_cross_ai_review": true
+}
