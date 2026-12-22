@@ -18,6 +18,8 @@ def role_voice(role, narr):
         return OTHER.get(narr, "ko-KR-InJoonNeural"), "+12%", "+15Hz", "highpass=f=120,acompressor=threshold=-18dB:ratio=3"
     if role == "res":
         return "ko-KR-SunHiNeural", "+10%", "+12Hz", "acompressor=threshold=-18dB:ratio=3"
+    if role == "creep":
+        return "ko-KR-SunHiNeural", "-12%", "-28Hz", "aecho=0.8:0.7:60|120:0.35|0.2,lowpass=f=3800"
     return "ko-KR-SunHiNeural", "-4%", "-15Hz", "chorus=0.6:0.9:50|60:0.4|0.32:0.25|0.4:2|1.3,aecho=0.8:0.6:40:0.25"
 
 async def tts(text, voice, rate, pitch, out):

@@ -227,6 +227,13 @@ def sfx(name, dur):
         for i, f in enumerate((1568, 2093, 2637, 3136)):
             s = 0.12 * tone(f, 1.2, 0.35); st = int(i * 0.07 * SR); out[st:st + len(s)] += s[:len(out) - st]
         return out
+    if name == "knock":   # 똑똑똑: 나무문 두드리는 소리 세 번
+        out = np.zeros(int(max(dur, 1.4) * SR)); n = int(0.09 * SR); tt = np.arange(n) / SR
+        k = (0.8 * np.sin(2 * np.pi * 180 * tt) + 0.4 * np.sin(2 * np.pi * 410 * tt)) * np.exp(-tt * 55)
+        k += 0.25 * np.random.default_rng(3).standard_normal(n) * np.exp(-tt * 120)
+        for b in (0.05, 0.28, 0.51):
+            st = int(b * SR); out[st:st + n] += k[:len(out) - st]
+        return out
     if name == "shove":
         out = np.zeros(int(dur * SR)); st = int(dur * 0.58 * SR)
         k = 0.7 * np.sin(2 * np.pi * 70 * np.arange(int(0.3 * SR)) / SR) * env(int(0.3 * SR), 0.003, 0.08)

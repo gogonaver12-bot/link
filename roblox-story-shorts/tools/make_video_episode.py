@@ -190,7 +190,7 @@ def main():
             off = 0.0
             if "@" in name:
                 name, o = name.split("@"); off = float(o)
-            s = sfx(name, d) * sc.get("sfx_gain", 0.7)
+            s = sfx(name, d) * sc.get("sfx_gain", 0.55)
             nf = min(len(s) // 2, int(0.015 * SR))
             if nf > 0:
                 s = s.copy(); s[:nf] *= np.linspace(0, 1, nf); s[-nf:] *= np.linspace(1, 0, nf)
@@ -201,7 +201,7 @@ def main():
             venv[s2:s2 + len(v)] = 1.0
         t0 += d
     k = int(0.2 * SR); venv = np.convolve(venv, np.ones(k) / k, mode="same")
-    mix += mus * (1 - 0.55 * venv)   # 목소리 나올 때 배경음 줄이기
+    mix += mus * (1 - 0.75 * venv)   # 목소리 나올 때 배경음 줄이기
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
     aud = tmp / "audio.wav"
     with wave.open(str(aud), "w") as w:

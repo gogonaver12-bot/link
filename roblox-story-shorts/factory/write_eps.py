@@ -140,3 +140,84 @@ for e in (ep2, ep3, ep4):
     p = EP / f"{e['clip_tag']}.json"
     p.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
     print(p.name, len(e["scenes"]), "장면", round(sum(s["rec"] for s in e["scenes"]), 1), "초(예상)")
+
+# ---------- 5화: 밤 9시 이후 문 열지 마 (마을 규칙 공포, 인준) ----------
+HOUSE = [{"pos": [0, 4, -8], "size": [14, 8, 1], "color": [196, 184, 164], "mat": 1},
+         {"pos": [0, 2.1, -7.42], "size": [2.4, 4.2, 0.2], "color": [96, 62, 40], "mat": 2},
+         {"pos": [0.85, 2.1, -7.28], "size": [0.25, 0.25, 0.12], "color": [230, 200, 90], "mat": 5},
+         {"pos": [-4.2, 4.6, -7.45], "size": [2.6, 2.2, 0.12], "color": [18, 18, 22]},
+         {"pos": [4.2, 4.6, -7.45], "size": [2.6, 2.2, 0.12], "color": [18, 18, 22]},
+         {"pos": [2.0, 4.9, -7.35], "size": [0.5, 0.5, 0.3], "color": [255, 214, 150], "glow": True, "light": 0.7},
+         {"pos": [0, 8.4, -7.6], "size": [15, 0.8, 2.2], "color": [120, 60, 50], "mat": 2}]
+K = {"set": "town", "time": "night", "flicker": True, "props": HOUSE}
+def kk(**k): d = dict(K); d.update(k); return d
+H0 = [0, -5.3]
+knock = [
+ S(1, "narr", "이 마을에선 밤 아홉 시가 넘으면,", kk(cast=[{"who": "hero", "at": [2, 8], "walk_to": [0.3, -4.6], "pose": "walk", "walk_span": [0, 1], "face": "neutral", "face_to": 180}],
+        cam={"shot": "free", "eye": [5, 4.2, -2], "tgt": [1, 4.5, 4], "eye2": [4, 4, -3.5], "tgt2": [0.3, 4.5, -3], "fov": 50}), sfx=["steps"]),
+ S(2, "narr", "절대 문을 열면 안 된다.", kk(cast=[{"who": "hero", "at": H0, "face_to": 180, "face": "neutral"}],
+        cam={"shot": "free", "eye": [3.5, 4.5, 4], "tgt": [0, 3, -7.5], "eye2": [2.4, 4, 1], "fov": 46})),
+ S(3, "narr", "오늘은 엄마가 늦는다고 했다.", kk(cast=[{"who": "hero", "at": H0, "face_to": 0, "pose": "look_hand", "face": "neutral", "item": {"color": [140, 220, 255]}}],
+        cam={"shot": "hand", "on": "hero"})),
+ S(4, "res", "나야, 엄마. 문 좀 열어 줘.", kk(cast=[{"who": "hero", "at": H0, "face_to": 180, "face": "shock"}],
+        cam={"shot": "free", "eye": [-6, 4, -1.6], "tgt": [0, 2.6, -7.4], "eye2": [-5.5, 3.8, -2.2], "fov": 44, "shake": [0, 0.3], "shake_amp": 0.08}),
+        speaker="문밖", sfx=["knock"]),
+ S(5, "narr", "목소리는 분명 엄마였다.", kk(cast=[{"who": "hero", "at": H0, "walk_to": [0.2, -6.4], "walk_span": [0.2, 0.9], "face_to": 180, "pose": "touch", "face": "neutral"}],
+        cam={"shot": "free", "eye": [6, 4, -4], "tgt": [0, 2.8, -7.4], "eye2": [5.5, 3.9, -4.5], "fov": 46})),
+ S(6, "narr", "그때 휴대폰이 울렸다.", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 0, "pose": "look_hand", "face": "shock", "item": {"color": [140, 220, 255]}}],
+        cam={"shot": "hand", "on": "hero", "punch": [0.1, 0.12]}), sfx=["chime@0.1"]),
+ S(7, "res", "엄마 오늘 야근이야. 절대 문 열지 마.", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 0, "pose": "look_hand", "face": "shock", "item": {"color": [255, 90, 80]}}],
+        cam={"shot": "close", "on": "hero", "push": True}), speaker="엄마 문자", sfx=["sting"]),
+ S(8, "narr", "그럼 지금 문밖에 있는 건, 누구지?", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 180, "pose": "tremble", "face": "shock"}],
+        cam={"shot": "free", "eye": [-6, 4.4, -2.6], "tgt": [0, 3, -7.4], "eye2": [-5.5, 4.2, -3.1], "fov": 46}), sfx=["knock@0.6"]),
+ S(9, "creep", "왜 안 열어 줘?", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 0, "face": "shock", "pose": "tremble"}],
+        cam={"shot": "close", "on": "hero", "side": 0.5}, dark=0.15), speaker="문밖", sfx=["knock"]),
+ S(10, "narr", "그런데 그 목소리는, 내 뒤에서 들렸다.", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 0, "face": "shock"},
+        {"who": "monster", "at": [-1.6, -1.6], "face_to": 160, "glow_eyes": 0.9, "appear_at": 0.45}],
+        cam={"shot": "free", "eye": [3.6, 4.4, 4.5], "tgt": [-0.6, 3.8, -4], "eye2": [3, 4.2, 3.2], "fov": 50, "punch": [0.45, 0.15]},
+        flash=0.45, flash_amt=0.35, flash_col=[255, 30, 30]), sfx=["boom@0.45"]),
+ S(11, "narr", "당신이라면, 뒤를 본다? 안 본다?", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 0, "face": "shock"}], cam={"shot": "close", "on": "hero", "push": True})),
+ S(12, "narr", "본다면 좋아요, 안 본다면 댓글! 구독도 꾹!", kk(cast=[{"who": "hero", "at": [0.2, -6.4], "face_to": 0, "face": "shock"}],
+        cam={"shot": "close", "on": "hero", "side": -0.3}), rec=4.8),
+]
+ep5 = base(5, "story9_knock", "밤 9시 이후 절대 문을 열면 안 되는 마을｜로블록스 스토리", ["밤 9시 이후", "절대 문 열지 마"], "문 열지 마",
+           "ko-KR-InJoonNeural", "dark", ["본다면", "안 본다면"], knock,
+           ["로블록스", "roblox", "로블록스썰", "로블록스 스토리", "이 마을은", "공포", "괴담", "shorts"],
+           "엄마 목소리로 문을 두드리는 건 누구일까?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts")
+
+# ---------- 6화: 모두 놀 때 혼자 훈련한 신입 (노력형, 현수) ----------
+D = {"set": "town"}
+def dd(**k): d = dict(D); d.update(k); return d
+party = [{"who": f"s{i}", "at": [x, z], "face_to": f, "pose": "dance", "face": "laugh"} for i, (x, z, f) in enumerate([(-3, 2, 30), (2, 3, -40), (-1, 6, 170), (4, 7, 200), (-5, 6, 120)])]
+train = [
+ S(1, "narr", "다들 밤새 파티할 때,", dd(time="night", cast=party, cam={"shot": "free", "eye": [9, 7, 14], "tgt": [0, 2.5, 4], "eye2": [7, 6, 12], "fov": 50}), sfx=["laugh"]),
+ S(2, "narr", "나는 혼자 달렸다.", dd(time="night", cast=[{"who": "hero", "at": [-4, 16], "walk_to": [-4, -6], "pose": "run", "walk_span": [0, 1], "face": "determined"}],
+        cam={"shot": "tracking", "on": "hero"}), sfx=["steps"]),
+ S(3, "rank", "야, 그런다고 뭐가 달라지냐?", dd(time="night", cast=[{"who": "leader", "at": [3, 4], "face_to": "hero", "pose": "point", "face": "laugh", "talk": [0.05, 0.85]},
+        {"who": "hero", "at": [-2, 0], "face_to": "leader", "face": "neutral"}] + party[2:4], cam={"shot": "ots", "on": "hero", "to": "leader", "side": 1}), speaker="파티 대장", sfx=["laugh@0.5"]),
+ S(4, "narr", "매일 밤, 백 일 동안.", dd(cast=[{"who": "hero", "at": [-4, 14], "walk_to": [-4, -4], "pose": "run", "walk_span": [0, 1], "face": "determined"}],
+        cam={"shot": "medium", "on": "hero", "side": 0.5}), sfx=["steps"]),
+ S(5, "narr", "그리고 서버 대회 날.", dd(cast=[{"who": "hero", "at": [-2, 4], "face_to": 0, "face": "determined"}, {"who": "ranker", "at": [2, 4], "face_to": 0, "pose": "cross", "face": "smirk"}],
+        crowd={"layout": "ring", "mood": "murmur", "look_at": "hero"}, cam={"shot": "free", "eye": [0, 9, 22], "tgt": [0, 3, 4], "eye2": [0, 7, 18], "fov": 50}), sfx=["chime"]),
+ S(6, "narr", "상대는 서버 랭킹 일 위였다.", dd(cast=[{"who": "ranker", "at": [2, 4], "face_to": 0, "pose": "cross", "face": "smirk"}], cam={"shot": "low", "on": "ranker"}), sfx=["sting"]),
+ S(7, "sys", "대결 시작.", dd(cast=[{"who": "hero", "at": [-2, 8], "walk_to": [-2, -4], "pose": "run", "walk_span": [0.3, 1], "face_to": 180, "face": "determined"},
+        {"who": "ranker", "at": [2, 8], "walk_to": [2, -3], "pose": "run", "walk_span": [0.3, 1], "face_to": 180, "face": "smirk"}],
+        cam={"shot": "free", "eye": [0, 4, -12], "tgt": [0, 3, 6], "eye2": [0, 3.6, -9], "fov": 50}, flash=0.25, flash_amt=0.35), sfx=["boom@0.25"]),
+ S(8, "narr", "모두가 내가 질 거라고 했다.", dd(cast=[{"who": "hero", "at": [-2, -4], "face_to": 180, "face": "determined"}],
+        crowd={"layout": "ring", "mood": "laugh", "look_at": "hero"}, cam={"shot": "close", "on": "hero", "push": True}), sfx=["laugh"]),
+ S(9, "narr", "하지만 백 일은 거짓말을 안 했다.", dd(cast=[{"who": "hero", "at": [-2, 6], "walk_to": [-2, -14], "pose": "run", "walk_span": [0, 1], "face": "determined"},
+        {"who": "ranker", "at": [2, 4], "walk_to": [2, -8], "pose": "run", "walk_span": [0, 1], "face": "shock"}], cam={"shot": "tracking", "on": "hero"}), sfx=["whoosh@0.4"]),
+ S(10, "sys", "우승, 신입 플레이어.", dd(cast=[{"who": "hero", "at": [-2, -14], "face_to": 0, "pose": "raise", "face": "laugh"}],
+        bursts=[{"at": 0.15, "pos": [-2, 7, -14], "color": [255, 215, 80], "n": 70}], crowd={"layout": "ring", "mood": "shock", "look_at": "hero"},
+        cam={"shot": "low", "on": "hero"}, flash=0.15, flash_amt=0.4, flash_col=[255, 220, 120]), sfx=["chime", "boom@0.15"]),
+ S(11, "narr", "당신은 노력파다? 재능파다?", dd(cast=[{"who": "hero", "at": [-2, -14], "face_to": 0, "face": "smirk"}], cam={"shot": "close", "on": "hero", "push": True})),
+ S(12, "narr", "노력파면 좋아요, 재능파면 댓글! 구독도 꾹!", dd(cast=[{"who": "hero", "at": [-2, -14], "face_to": 0, "face": "laugh"}], cam={"shot": "close", "on": "hero", "side": 0.3}), rec=4.8),
+]
+ep6 = base(6, "story10_training", "모두가 놀 때 혼자 훈련한 신입의 결말｜로블록스 스토리", ["모두가 놀 때", "혼자 훈련한 신입"], "백 일의 결과",
+           "ko-KR-HyunsuMultilingualNeural", "upbeat", ["노력파면", "재능파면"], train,
+           ["로블록스", "roblox", "로블록스썰", "로블록스 스토리", "노력", "역전", "반전", "shorts"],
+           "모두가 놀 때 혼자 훈련한 신입, 대회 날 생긴 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts")
+for e in (ep5, ep6):
+    p = EP / f"{e['clip_tag']}.json"
+    p.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(p.name, len(e["scenes"]), "장면", round(sum(s["rec"] for s in e["scenes"]), 1), "초(예상)")
