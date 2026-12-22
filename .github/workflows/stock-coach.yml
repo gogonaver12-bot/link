@@ -17,9 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - uses: actions/setup-python@v5
-        if: startsWith(github.event.inputs.job, 'krx')
+        if: startsWith(github.event.inputs.job, 'krx') || github.event.inputs.job == 'oos'
         with: { python-version: '3.12' }
-      - if: startsWith(github.event.inputs.job, 'krx')
+      - if: startsWith(github.event.inputs.job, 'krx') || github.event.inputs.job == 'oos'
         run: pip install -q pykrx pandas finance-datareader
       - name: run
         working-directory: stock-coach
