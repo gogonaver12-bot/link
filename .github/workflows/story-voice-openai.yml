@@ -1,0 +1,80 @@
+name: story-voice-openai
+# 로블록스 스토리 쇼츠 대사 음성 (챗GPT 음성). Claude 작업용 가지 voice-tts 에서만 실행
+on:
+  push:
+    branches: [voice-tts]
+    paths: [".github/workflows/story-voice-openai.yml"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: lines
+        run: |
+          cat > lines.json <<'JSON_EOF'
+          [{"ep": "ep01", "id": "c01", "text": "내 구슬만", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c02", "text": "꺼졌다.", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c03", "text": "스무 살 성인식 날,", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c04", "text": "모두", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c05", "text": "속성을", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c06", "text": "받는다.", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c07", "text": "불과 얼음은 상위 1%", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c08", "text": "빛은 무능력자.", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c09", "text": "그리고 내 차례.", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c10", "text": "손을 올렸다.", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c12", "text": "완전히 꺼졌다.", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c14", "text": "넌 그냥 투명인간이네?", "mood": "calm", "male": true}, {"ep": "ep01", "id": "c16", "text": "그때,", "mood": "calm", "male": false}, {"ep": "ep01", "id": "c17", "text": "무색은…", "mood": "calm", "male": true}, {"ep": "ep01", "id": "c18", "text": "백 년 전에 사라졌는데.", "mood": "calm", "male": true}, {"ep": "ep01", "id": "c19", "text": "그런데… 내 구슬이 떨렸다.", "mood": "calm", "male": false}, {"ep": "story2_mirror", "id": "s01", "text": "경고문엔 이렇게 적혀 있었다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s02", "text": "빨간 불이 켜지면, 절대 뛰지 마라.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s03", "text": "나는 그 자리에 멈췄다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s04", "text": "복도 끝에서 웃음소리가 들렸다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s05", "text": "비상구까지, 숨죽이고 걸어야 했다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s06", "text": "그때, 뒤에서", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s07", "text": "…뒤돌아봐…", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s08", "text": "나는 뒤를 돌아봤다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s09", "text": "괴물은 뒤에 없었다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s10", "text": "거울 속의, 나였다.", "mood": "horror", "male": false}, {"ep": "story2_mirror", "id": "s11", "text": "오늘 밤, 거울 보지 마세요.", "mood": "horror", "male": false}, {"ep": "story3_fish", "id": "s01", "text": "그 낚싯대로 뭘 잡겠냐?", "mood": "upbeat", "male": true}, {"ep": "story3_fish", "id": "s02", "text": "모두가 헛수고라고 비웃었다.", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s03", "text": "랭커들은 내 찌를 방해했다.", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s04", "text": "그때,", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s05", "text": "낚싯대가 부러질 듯 휘었다!", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s06", "text": "버텨…!", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s07", "text": "물고기가 아니었다.", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s08", "text": "0.001% 전설의 상자!", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s09", "text": "랭커들이 몰려왔지만", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s10", "text": "[칭호 획득: 전설의 대부호]", "mood": "upbeat", "male": false}, {"ep": "story3_fish", "id": "s11", "text": "인생 역전, 다음은 당신일지도.", "mood": "upbeat", "male": false}, {"ep": "story4_bunker1", "id": "s01", "text": "지상이 멸망하고, 8명만 살아남았다.", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s02", "text": "생존 3일째,", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s03", "text": "식량이 전부 사라졌다.", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s04", "text": "네가 숨겼지?", "mood": "horror", "male": true}, {"ep": "story4_bunker1", "id": "s05", "text": "서로를 의심하던 그때,", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s06", "text": "[경고: 생존자 중 감염체가 있습니다]", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s07", "text": "누군가, 이미 감염됐다.", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s09", "text": "불이 켜졌을 때 내 앞에 있던 건…", "mood": "horror", "male": false}, {"ep": "story4_bunker1", "id": "s10", "text": "(2화에 계속)", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s01", "text": "1화에 이어, 내 앞에 선 건…", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s02", "text": "친구는 감염된 게 아니었다.", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s03", "text": "이미 습격당해 쓰러진 거였다.", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s04", "text": "진짜 감염자는, 의무관!", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s05", "text": "녀석의 목적은 생존자 사냥.", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s06", "text": "식량을 없앤 것도 녀석이었다.", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s07", "text": "가까스로 환기구에 숨었지만", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s08", "text": "[산소 공급 중단: 10분]", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s09", "text": "저 끝에… 빛이 보였다.", "mood": "horror", "male": false}, {"ep": "story5_bunker2", "id": "s10", "text": "탈출할 수 있을까? 댓글에 '생존'!", "mood": "horror", "male": false}]
+          JSON_EOF
+      - name: make voices
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
+        run: |
+          cat > make_voice.py <<'PY_EOF'
+          import json, os, time, urllib.request, urllib.error
+          from pathlib import Path
+          jobs = json.loads(Path("lines.json").read_text(encoding="utf-8"))
+          KEYS = [k for k in (os.environ.get("OPENAI_API_KEY"), os.environ.get("CHATGPT_API_KEY"), os.environ.get("GPT_API_KEY")) if k]
+          STYLE = {"calm": "20대 여성 내레이터. 차분하지만 몰입감 있게, 또렷한 표준 한국어로 짧은 이야기를 들려주듯 읽는다.",
+                   "upbeat": "20대 여성 내레이터. 당당하고 장난기 있는 여왕님 같은 말투로, 경쾌하고 또렷한 표준 한국어로 읽는다.",
+                   "horror": "20대 여성 내레이터. 낮고 긴장된 목소리로 공포 이야기를 들려주듯, 그러나 또렷하고 충분히 크게 표준 한국어로 읽는다."}
+          out = Path("ov"); out.mkdir(exist_ok=True); report = {}
+          def speak(text, mood, male):
+              last = ""
+              for ki, key in enumerate(KEYS):
+                  for model in ("gpt-4o-mini-tts", "tts-1-hd", "tts-1"):
+                      body = {"model": model, "input": text, "voice": ("ash" if male else "coral") if model == "gpt-4o-mini-tts" else ("onyx" if male else "nova"),
+                              "response_format": "wav"}
+                      if model == "gpt-4o-mini-tts":
+                          body["instructions"] = STYLE[mood] if not male else "20대 남성 인물 대사. 자연스러운 표준 한국어로 연기하듯."
+                      for attempt in range(3):
+                          req = urllib.request.Request("https://api.openai.com/v1/audio/speech", data=json.dumps(body).encode(),
+                                                       headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+                          try:
+                              return urllib.request.urlopen(req, timeout=120).read(), f"{model} key{ki+1}"
+                          except urllib.error.HTTPError as e:
+                              last = f"{model} key{ki+1} HTTP {e.code}"; print("  try:", last, flush=True)
+                              if e.code == 429 and attempt < 2: time.sleep(20); continue
+                              break
+                          except Exception as e:
+                              last = f"{model} key{ki+1} {type(e).__name__}"; print("  try:", last, flush=True); time.sleep(3)
+                      if last.endswith("401") or last.endswith("403"): break
+              raise RuntimeError(last or "no key")
+          fails = 0
+          for j in jobs:
+              d = out / j["ep"]; d.mkdir(exist_ok=True)
+              try:
+                  wav, used = speak(j["text"], j["mood"], j["male"])
+                  (d / f'{j["id"]}.wav').write_bytes(wav); report[f'{j["ep"]}/{j["id"]}'] = used; print("ok", j["ep"], j["id"], used, flush=True)
+              except Exception as e:
+                  report[f'{j["ep"]}/{j["id"]}'] = "fail " + str(e); print("fail", j["ep"], j["id"], e, flush=True); fails += 1
+                  if fails >= 3 and not any(not v.startswith("fail") for v in report.values()): break
+          (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+          PY_EOF
+          python3 make_voice.py
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-tts
+          path: repo
+      - name: save voices to this branch
+        run: |
+          mkdir -p repo/story_voices_openai
+          cd ov && for f in $(find . -name '*.wav'); do mkdir -p ../repo/story_voices_openai/$(dirname $f); ffmpeg -v error -y -i $f -ac 1 -ar 24000 -c:a libmp3lame -b:a 128k ../repo/story_voices_openai/${f%.wav}.mp3; done
+          cp report.json ../repo/story_voices_openai/ && cd ../repo
+          git config user.name "github-actions[bot]" && git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase origin voice-tts || true
+          git add story_voices_openai && git commit -q -m "story voices (openai)" && git push -q origin voice-tts
