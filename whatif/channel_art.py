@@ -125,42 +125,39 @@ def text_layer(size, items):
     return lay
 
 def banner(out):
-    W, H = 320, 180; setup(W, H)
+    W, H = 640, 360; setup(W, H)
     img = background(W, H)
-    # 안전 영역: 가운데 193x53 (y 63~117)
-    # 바깥 장식(TV·PC에서만 보임)
-    moon(img, 262, 34, 9); saturn(img, 44, 140, 7); comet(img, 20, 22, 26); atom(img, 292, 146, 12); flask(img, 30, 72, 5)
-    for (x, y) in [(84, 28), (236, 150), (140, 160), (196, 20)]:
-        put(img, x, y, c('ffffff')); put(img, x - 1, y, c('6ab0c0')); put(img, x + 1, y, c('6ab0c0')); put(img, x, y - 1, c('6ab0c0')); put(img, x, y + 1, c('6ab0c0'))
-    # 지구(안전 영역 왼쪽)
-    GX = 96
-    rw.globe(img, GX, 90, 22, 127 - 25, seoul=False, t=0.0)
-    # 지구를 도는 비트 파형 고리
-    for a in np.linspace(0, 2 * math.pi, 700):
-        rr = 30 + 1.8 * math.sin(a * 18)
-        x, y = GX + rr * math.cos(a), 90 + rr * math.sin(a) * 0.32
-        if math.sin(a) > 0 or math.hypot(x - GX, (y - 90)) > 22: put(img, x, y, LIME); put(img, x, y + 1, LIME * 0.5 + BG0 * 0.5)
-    # 물음표 배지
-    disc(img, GX + 19, 71, 7, rw.ramp('5a8a10', '8ad020', 'b8ff3c', 'e8ffb0'))
-    qmark(img, GX + 19, 71)
-    # 아래 비트 파형(안전 영역 밖 가로)
-    wave(img, 172, 0, W, 4, 0.3, c('1e6a74'))
+    # 안전 영역(가운데 1546x423) = 이 그림에서 x 127~513, y 127~233
+    moon(img, 524, 68, 18); saturn(img, 88, 280, 14); comet(img, 40, 44, 52); atom(img, 584, 292, 24); flask(img, 60, 144, 10)
+    for (x, y) in [(168, 56), (472, 300), (280, 320), (392, 40), (600, 180), (24, 220)]:
+        for dx, dy, col in [(0, 0, c('ffffff')), (-1, 0, c('6ab0c0')), (1, 0, c('6ab0c0')), (0, -1, c('6ab0c0')), (0, 1, c('6ab0c0'))]:
+            put(img, x + dx, y + dy, col)
+    GX, GY = 192, 180
+    rw.globe(img, GX, GY, 44, 127 - 25, seoul=False, t=0.0)
+    for a in np.linspace(0, 2 * math.pi, 1600):
+        rr = 60 + 3 * math.sin(a * 18)
+        x, y = GX + rr * math.cos(a), GY + rr * math.sin(a) * 0.32
+        if math.sin(a) > 0 or math.hypot(x - GX, y - GY) > 44:
+            put(img, x, y, LIME); put(img, x, y + 1, LIME); put(img, x, y + 2, LIME * 0.5 + BG0 * 0.5)
+    disc(img, GX + 38, GY - 38, 13, rw.ramp('5a8a10', '8ad020', 'b8ff3c', 'e8ffb0'))
+    qmark(img, GX + 38, GY - 38, 2)
+    # 밑줄(도트 격자에 맞춘 코랄 2칸 두께)
+    img[193:195, 300:470] = CORAL; img[195, 300:470] = CORAL * 0.6
+    wave(img, 344, 0, W, 8, 0.3, c('1e6a74'))
     art = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((1280, 720), Image.NEAREST).convert('RGBA')
-    # 글자(1280x720 위, 안전 영역 = 가운데 773x212: x 253~1027, y 254~466)
     lay = text_layer((1280, 720), [
         ('비트 사이언스', 770, 282, (240, 248, 255), 4, True),
-        ('‘만약에’를 도트로 보는 과학', 770, 396, LIME, 2, True),
+        ('‘만약에’를 도트로 보는 과학', 770, 400, LIME, 2, True),
     ])
     art.alpha_composite(lay)
-    d = ImageDraw.Draw(art); d.rectangle([600, 382, 940, 386], fill=(255, 90, 90, 255))
     art.convert('RGB').resize((2560, 1440), Image.NEAREST).save(out)
 
 def profile(out):
     W, H = 100, 100; setup(W, H)
     img = background(W, H, 7)
-    rw.globe(img, 50, 52, 30, 127 - 25, seoul=False, t=0.0)
+    rw.globe(img, 50, 53, 31, 127 - 25, seoul=False, t=0.0, clouds=False)
     for a in np.linspace(0, 2 * math.pi, 900):
-        rr = 39 + 2.2 * math.sin(a * 16)
+        rr = 37 + 1.6 * math.sin(a * 12)
         x, y = 50 + rr * math.cos(a), 52 + rr * math.sin(a) * 0.34
         if math.sin(a) > 0 or math.hypot(x - 50, y - 52) > 30: put(img, x, y, LIME); put(img, x, y + 1, LIME * 0.5 + BG0 * 0.5)
     disc(img, 74, 26, 10, rw.ramp('5a8a10', '8ad020', 'b8ff3c', 'e8ffb0'))
