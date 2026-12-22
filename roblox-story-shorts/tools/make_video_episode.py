@@ -26,9 +26,9 @@ def title_bar_png(ep, path):
     l1, l2 = ep.get("title_bar", [ep["title"].split("｜")[0], ""])
     d.rectangle([0, 0, W, 330], fill=(0, 0, 0, 255))
     size = 92
-    while size > 50 and max(d.textlength(l1, font=font(size)), d.textlength(l2, font=font(size))) > W - 80:
+    while size > 50 and max(d.textlength(l1, font=cap_font(size)), d.textlength(l2, font=cap_font(size))) > W - 80:
         size -= 4
-    f = font(size)
+    f = cap_font(size)
     d.text((W // 2, 120), l1, font=f, fill=(255, 255, 255), anchor="mm")
     d.text((W // 2, 235), l2, font=f, fill=(255, 222, 40), anchor="mm")
     img.save(path)
@@ -79,6 +79,84 @@ def chunk_png(text, speaker, path):
                             fill=(255, 205, 40, 245), outline=(0, 0, 0, 255), width=5)
         d.text((W // 2, y - 110), speaker, font=lab, fill=(25, 20, 15), anchor="mm")
     outlined(d, (W // 2, y), text, font(104), (255, 255, 255), stroke=14)
+    img.save(path)
+
+
+# ---- 깔끔한 자막 (민님 12-22 "자막을 좀 깔끔하게"): 구절 단위로 한 번에, 흰 굵은 고딕 + 얇은 외곽선 + 그림자, 최대 2줄, 화면 안전 영역 ----
+CAP_FONTS = [("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 1), ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 1),
+             (str(Path(__file__).resolve().parents[2] / "shorts_factory/assets/BlackHanSans.ttf"), 0)]
+CAP_Y = int(1920 * 0.70)
+LINE_MAX = 13
+DET = {'열', '백', '일', '그', '이', '저', '내', '제', '한', '두', '세', '네', '새', '첫', '각', '몇', '딱', '안', '못', '질', '할', '될', '날'}
+
+
+def cap_font(size):
+    from PIL import ImageFont
+    import os
+    for f, i in CAP_FONTS:
+        if os.path.exists(f):
+            return ImageFont.truetype(f, size, index=i)
+    return font(size)
+
+
+def phrases(line):
+    """문장부호에서 끊고, 한 줄 13자 넘으면 두 줄, 두 줄도 넘으면 조각을 나눔. 끝의 마침표·쉼표는 뺌."""
+    import re
+    parts = [p.strip() for p in re.split(r"(?<=[,.?!…])\s+", line.strip()) if p.strip()]
+    merged = []
+    for p in parts:   # 짧은 조각은 한 줄 안에서 합침
+        if merged and len(merged[-1]) + 1 + len(p) <= LINE_MAX:
+            merged[-1] = merged[-1] + " " + p
+        else:
+            merged.append(p)
+    parts = [re.sub(r"(?<![.])\.(?=\s)", "", p) for p in merged]
+    out = []
+    def best2(ws):   # 두 줄로 나눌 때 줄 길이가 가장 고르게
+        best = None
+        for i in range(1, len(ws)):
+            a, b = " ".join(ws[:i]), " ".join(ws[i:])
+            m = max(len(a), len(b)) + (4 if ws[i - 1] in DET else 0) + (0 if ws[i] in DET else (3 if len(ws[i]) == 1 else (1 if len(ws[i]) == 2 else 0)))
+            if best is None or m < best[0]:
+                best = (m, a + "\n" + b)
+        return best
+    for p in parts:
+        ws = p.split()
+        if len(p) <= LINE_MAX or len(ws) == 1:
+            out.append(p); continue
+        b2 = best2(ws)
+        if b2 and b2[0] <= LINE_MAX + 2:
+            out.append(b2[1]); continue
+        cur, piece = [], []
+        for w in ws:   # 너무 길면 두 줄씩 조각으로
+            if len(" ".join(cur + [w])) > LINE_MAX * 2 and cur:
+                piece.append(cur); cur = [w]
+            else:
+                cur.append(w)
+        piece.append(cur)
+        for pc in piece:
+            t = " ".join(pc)
+            out.append(t if len(t) <= LINE_MAX else best2(pc)[1])
+    clean = lambda t: re.sub(r"[.,]+$", "", re.sub(r"[.,]+\n", "\n", t))
+    return [clean(o) for o in out if clean(o)]
+
+
+def clean_cap_png(text, speaker, path):
+    from PIL import ImageFilter
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    f = cap_font(80)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+    ds.multiline_text((W // 2, CAP_Y + 6), text, font=f, fill=(0, 0, 0, 170), anchor="mm", align="center", spacing=20,
+                      stroke_width=7, stroke_fill=(0, 0, 0, 170))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(7)))
+    d = ImageDraw.Draw(img)
+    d.multiline_text((W // 2, CAP_Y), text, font=f, fill=(255, 255, 255, 255), anchor="mm", align="center", spacing=20,
+                     stroke_width=7, stroke_fill=(10, 10, 14, 255))
+    if speaker:
+        top = d.multiline_textbbox((W // 2, CAP_Y), text, font=f, anchor="mm", align="center", spacing=20, stroke_width=7)[1]
+        lf = cap_font(40); tw = d.textlength(speaker, font=lf)
+        y0 = top - 74
+        d.rounded_rectangle([W // 2 - tw / 2 - 24, y0, W // 2 + tw / 2 + 24, y0 + 58], radius=29, fill=(14, 14, 18, 200))
+        d.text((W // 2, y0 + 29), speaker, font=lf, fill=(255, 217, 61), anchor="mm")
     img.save(path)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,8 +211,8 @@ def main():
         bar = tmp / "bar.png"
         if not bar.exists():
             title_bar_png(ep, bar)
-        # 대사를 2~4단어 조각으로 나눠 글자 수 비율로 시간 배분
-        cs = chunks(sc["line"]) if sc["line"].strip() else []
+        # 대사를 구절 조각으로 나눠 글자 수 비율로 시간 배분 (조각마다 한 번에 표시)
+        cs = phrases(sc["line"]) if sc["line"].strip() else []
         t = sc.get("cap_at", 0.08 if d < 2 else 0.15)
         talk = d - t - 0.1
         if v is not None:
@@ -146,16 +224,11 @@ def main():
         for ci, c in enumerate(cs):
             dt = talk * len(c) / tot
             t1 = d if ci == len(cs) - 1 else t + dt
-            ws = c.split()
-            wtot = sum(len(w) for w in ws)
-            ta = t
-            for wi in range(len(ws)):
-                tb = t1 if wi == len(ws) - 1 else ta + (t1 - t) * min(0.6, 0.6 * len(ws[wi]) / max(1, wtot)) * (len(ws) / max(1, len(ws)))
-                pth = tmp / f"{sc['id']}_c{ci}_{wi}.png"
-                words_png(ws, wi, sc.get("speaker") if ci == 0 else None, pth)
-                inputs += ["-i", str(pth)]
-                filt.append(f"[{last}][{k_in}:v]overlay=0:0:enable='between(t,{ta:.2f},{tb:.2f})'[o{k_in}]")
-                last = f"o{k_in}"; k_in += 1; ta = tb
+            pth = tmp / f"{sc['id']}_c{ci}.png"
+            clean_cap_png(c, sc.get("speaker") if ci == 0 else None, pth)
+            inputs += ["-i", str(pth)]
+            filt.append(f"[{last}][{k_in}:v]overlay=0:0:enable='between(t,{t:.2f},{t1:.2f})'[o{k_in}]")
+            last = f"o{k_in}"; k_in += 1
             t = t1
         filt.append(f"[{last}][1:v]overlay=0:0[v]")
         sc["_chunks"] = cs

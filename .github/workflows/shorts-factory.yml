@@ -30,15 +30,24 @@ jobs:
         with: {python-version: "3.12"}
       - name: tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-wqy-zenhei
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-wqy-zenhei fonts-noto-cjk
           pip install -q --prefer-binary numpy pillow edge-tts faster-whisper
           cd roblox-story-shorts/tools/raster && gcc -O3 -shared -fPIC -o libraster.so raster.c -lm -lpthread
       - name: voice
         working-directory: roblox-story-shorts
         run: python factory/voice.py episodes/${{ matrix.ep }}.json
-      - name: render scenes
+      - name: render scenes (reuse cached clips when scenes did not change)
         working-directory: roblox-story-shorts
-        run: python tools/render_clips.py episodes/${{ matrix.ep }}.json
+        run: |
+          H=$(python -c "import json,hashlib;d=json.load(open('episodes/${{ matrix.ep }}.json'));print(hashlib.sha1(json.dumps([[s['id'],s['line'],s['scene3d']] for s in d['scenes']],sort_keys=True).encode()).hexdigest()[:12])")
+          echo "H=$H" >> "$GITHUB_ENV"
+          TAG=$(python -c "import json;print(json.load(open('episodes/${{ matrix.ep }}.json'))['clip_tag'])")
+          if git fetch -q --depth 1 origin shorts-clips 2>/dev/null && git show "FETCH_HEAD:${{ matrix.ep }}-$H.tar" > /tmp/c.tar 2>/dev/null; then
+            mkdir -p clips && tar -xf /tmp/c.tar -C clips && echo "cached clips used"
+          else
+            python tools/render_clips.py episodes/${{ matrix.ep }}.json
+          fi
+          mkdir -p cliptar && tar -cf cliptar/${{ matrix.ep }}-$H.tar -C clips "$TAG"
       - name: assemble
         working-directory: roblox-story-shorts
         run: |
@@ -57,6 +66,10 @@ jobs:
             roblox-story-shorts/out/${{ matrix.ep }}.jpg
             roblox-story-shorts/out/${{ matrix.ep }}.check.json
             roblox-story-shorts/episodes/${{ matrix.ep }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clips-${{ matrix.ep }}
+          path: roblox-story-shorts/cliptar/
   publish:
     needs: make
     if: always()
@@ -68,5 +81,12 @@ jobs:
         run: |
           git clone --depth 1 -b blocksull-media "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" media
           mkdir -p media/shorts
-          find art -type f \( -name '*.mp4' -o -name '*.jpg' -o -name '*.check.json' -o -name '*.json' \) -exec cp {} media/shorts/ \;
+          find art -path '*clips-*' -prune -o -type f \( -name '*.mp4' -o -name '*.jpg' -o -name '*.check.json' -o -name '*.json' \) -exec cp {} media/shorts/ \;
           cd media && git add shorts && git -c user.name=factory -c user.email=factory@users.noreply.github.com commit -m "shorts: ${{ github.sha }}" && git push || echo "nothing new"
+      - name: keep rendered clips for next time
+        run: |
+          ls art/clips-*/*.tar >/dev/null 2>&1 || exit 0
+          if git clone -q --depth 1 -b shorts-clips "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" clipsrepo; then :; else
+            mkdir clipsrepo && cd clipsrepo && git init -q -b shorts-clips && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && cd ..; fi
+          for t in art/clips-*/*.tar; do b=$(basename "$t"); ep=${b%-*}; rm -f clipsrepo/"$ep"-*.tar; cp "$t" clipsrepo/; done
+          cd clipsrepo && git add -A && git -c user.name=factory -c user.email=factory@users.noreply.github.com commit -qm "clips ${{ github.sha }}" && git push -q origin shorts-clips || echo "no clip change"
