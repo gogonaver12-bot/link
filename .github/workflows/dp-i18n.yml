@@ -48,6 +48,8 @@ jobs:
           EPS: ${{ github.event.inputs.eps }}
         run: |
           [[ "$LANGS" =~ ^[a-z,]+$ && "$EPS" =~ ^[a-z0-9,-]+$ ]] || exit 1
+          git -C src pull -q --rebase origin dot-principle-src || true   # 번역 중 올라온 최신 코드·번역표로 렌더
+          rm -f ../media/i18n/missing_*.txt media/i18n/missing_*.txt
           cd src/dot-principle
           if [ "$EPS" = all ]; then EPS=$(python3 -c "import json,os;print(','.join(d for d in sorted(os.listdir('episodes')) if json.load(open('episodes/'+d+'/spec.json')).get('episode_module')))"); fi
           fail=0
