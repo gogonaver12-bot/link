@@ -3,11 +3,12 @@ import json
 from pathlib import Path
 EP = Path(__file__).resolve().parent.parent / "episodes"
 
-def S(i, role, line, s3, speaker=None, sfx=None, rec=None):
+def S(i, role, line, s3, speaker=None, sfx=None, rec=None, no_cut=False):
     MAP = {"thud": "shove", "riser": "sting", "zap": "fire", "ding": "chime"}
     sfx = [MAP.get(x.split("@")[0], x.split("@")[0]) + ("@" + x.split("@")[1] if "@" in x else "") for x in (sfx or [])]
     d = {"id": f"s{i:02d}", "role": role, "line": line, "scene3d": s3, "sfx": sfx}
     if speaker: d["speaker"] = speaker
+    if no_cut: d["no_cut"] = True
     d["rec"] = rec or round(max(1.6, len(line.replace(' ', '')) * 0.19 + 0.6), 2)
     d["dur"] = d["rec"]
     return d
@@ -221,3 +222,46 @@ for e in (ep5, ep6):
     p = EP / f"{e['clip_tag']}.json"
     p.write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding="utf-8")
     print(p.name, len(e["scenes"]), "장면", round(sum(s["rec"] for s in e["scenes"]), 1), "초(예상)")
+
+# ---------- 7화: 가로등이 빨개지면 말하면 안 되는 마을 (마을 규칙 공포, 인준) — 퀄리티 2단계 시험 편 ----------
+R = {"set": "town", "time": "night", "walkers": 3}
+def rr(**k): d = dict(R); d.update(k); return d
+OFF = [[1, -12]]
+red = [
+ S(1, "narr", "이 마을엔 규칙이 하나 있다.", rr(cast=[{"who": "hero", "at": [1.5, 12], "walk_to": [1.5, 4], "pose": "walk", "walk_span": [0, 1], "face": "neutral"},
+        {"who": "friend", "at": [-1.5, 13], "walk_to": [-1.5, 5], "pose": "walk", "walk_span": [0, 1], "face": "laugh"}],
+        cam={"shot": "medium", "on": "hero", "side": 0.4}), sfx=["steps"]),
+ S(2, "narr", "가로등이 빨갛게 켜지면,", rr(lamp_red=0.25, cast=[{"who": "hero", "at": [1.5, 4], "face_to": 160, "face": "shock"}],
+        cam={"shot": "free", "eye": [5, 2.4, 9], "tgt": [9.5, 8, -10], "eye2": [4.6, 2.2, 7.6], "tgt2": [9.5, 8.5, -16], "fov": 50}), sfx=["sting@0.25"]),
+ S(3, "narr", "절대 말을 하면 안 된다.", rr(lamp_red=0.0, cast=[{"who": "hero", "at": [1.5, 4], "face_to": 0, "face": "shock"}],
+        cam={"shot": "close", "on": "hero", "punch": [0.2, 0.12]})),
+ S(4, "rank", "에이, 그게 말이 돼? 야, 내 말 들려?", rr(lamp_red=0.0, cast=[{"who": "friend", "at": [-1.5, 5], "face_to": "hero", "pose": "laugh", "face": "laugh", "talk": [0.05, 0.9]},
+        {"who": "hero", "at": [1.5, 4], "face_to": "friend", "face": "shock"}], cam={"shot": "ots", "on": "hero", "to": "friend", "side": 1}), speaker="친구"),
+ S(5, "narr", "친구가 입을 연 순간,", rr(lamp_red=0.0, cast=[{"who": "friend", "at": [-1.5, 5], "face_to": 0, "face": "laugh"}],
+        cam={"shot": "close", "on": "friend", "push": True}), sfx=["glitch@0.6"]),
+ S(6, "narr", "가로등 하나가 꺼졌다.", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "friend", "at": [-1.5, 5], "face_to": 0, "face": "shock", "vanish_at": 0.55},
+        {"who": "hero", "at": [1.5, 4], "face_to": "friend", "face": "shock"}], bursts=[{"at": 0.55, "pos": [-1.5, 3.5, 5], "color": [255, 50, 40], "n": 60}],
+        cam={"shot": "free", "eye": [6, 5.5, 14], "tgt": [0, 3, 3], "eye2": [5, 5, 12], "fov": 50}, flash=0.55, flash_amt=0.35, flash_col=[255, 30, 30]),
+        sfx=["boom@0.55"], no_cut=True),
+ S(7, "narr", "친구는 그 자리에서 사라졌다.", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "hero", "at": [1.5, 4], "face_to": 230, "pose": "tremble", "face": "shock"}],
+        cam={"shot": "close", "on": "hero", "side": -0.4}, dark=0.1)),
+ S(8, "narr", "나는 숨도 참고 집까지 걸었다.", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "hero", "at": [1.5, 4], "walk_to": [1.5, -8], "pose": "walk", "walk_span": [0, 1], "face": "sad"}],
+        cam={"shot": "medium", "on": "hero", "side": 0.4}), sfx=["steps", "heart"]),
+ S(9, "narr", "그때 누군가 내 어깨를 잡았다.", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "hero", "at": [1.5, -8], "face_to": 0, "face": "shock"},
+        {"who": "friend", "id": "ghost", "at": [0.2, -11.5], "face_to": 20, "pose": "touch", "face": "neutral", "glow_eyes": 0.0, "appear_at": 0.35}],
+        cam={"shot": "free", "eye": [4, 4.6, -1], "tgt": [0.8, 4, -9.5], "eye2": [3.4, 4.4, -2.4], "fov": 48, "punch": [0.38, 0.14]}), sfx=["shove@0.35"], no_cut=True),
+ S(10, "creep", "너 이름이 뭐야?", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "hero", "at": [1.5, -8], "face_to": 0, "face": "shock", "pose": "tremble"},
+        {"who": "friend", "id": "ghost", "at": [0.2, -11.5], "face_to": 20, "face": "neutral"}], cam={"shot": "close", "on": "hero", "push": True}, dark=0.12), speaker="뒤에서"),
+ S(11, "narr", "그 목소리는, 사라진 친구 목소리였다.", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "friend", "id": "ghost", "at": [0.2, -11.5], "face_to": 20, "face": "smirk", "glow_eyes": 0.9}],
+        cam={"shot": "close", "on": "ghost", "push": True, "shake": [0.6, 1], "shake_amp": 0.1}), sfx=["sting", "boom@0.6"]),
+ S(12, "narr", "당신이라면, 대답한다? 안 한다?", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "hero", "at": [1.5, -8], "face_to": 0, "face": "shock"}], cam={"shot": "close", "on": "hero", "push": True})),
+ S(13, "narr", "대답하면 좋아요, 끝까지 참으면 댓글! 구독도 꾹!", rr(lamp_red=0.0, lamp_off=OFF, cast=[{"who": "hero", "at": [1.5, -8], "face_to": 0, "face": "determined"}],
+        cam={"shot": "close", "on": "hero", "side": 0.3}), rec=4.8),
+]
+ep7 = base(7, "story11_red_lamp", "가로등이 빨개지면 절대 말하면 안 되는 마을｜로블록스 스토리", ["가로등이 빨개지면", "절대 말하지 마"], "말하면 사라짐",
+           "ko-KR-InJoonNeural", "dark", ["대답하면", "끝까지 참으면"], red,
+           ["로블록스", "roblox", "로블록스썰", "로블록스 스토리", "이 마을은", "공포", "괴담", "shorts"],
+           "가로등이 빨갛게 켜지면, 이 마을에선 절대 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts")
+ep7["hl"] = ["빨갛게", "말을", "사라졌다", "이름이", "친구", "대답한다"]
+p = EP / f"{ep7['clip_tag']}.json"; p.write_text(json.dumps(ep7, ensure_ascii=False, indent=1), encoding="utf-8")
+print(p.name, len(ep7["scenes"]), "장면")

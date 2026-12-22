@@ -173,6 +173,46 @@ def town(sc, k, t, scene):
         sc.env = dict(sun_dir=(0.86, 0.24, 0.45), sun_col=(255, 190, 130), sun_int=2.5, sky_col=(170, 150, 175), sky_int=0.6,
                       gnd_col=(120, 100, 90), gnd_int=0.35, fog_col=(245, 190, 150), fog_start=34, fog_den=0.014, exposure=1.05)
         sc.vignette = 0.26
+    if scene.get("lamp_red") is not None:   # 가로등이 빨갛게 바뀜
+        m = min(1.0, max(0.0, (k - scene["lamp_red"]) / 0.15))
+        off = scene.get("lamp_off") or []
+        for side in (-1, 1):
+            for z in range(-36, 37, 12):
+                if [side, z] in off:
+                    sc.box((side * 9.5, 8.2, z + 6), (1.12, 0.7, 1.12), (30, 28, 30))
+                    continue
+                c = tuple(int(a * (1 - m) + b * m) for a, b in zip((255, 236, 190), (255, 40, 30)))
+                sc.box((side * 9.5, 8.2, z + 6), (1.1, 0.68, 1.1), c, glow=True)
+        sc.lights[:] = [(p, tuple(int(a * (1 - m) + b * m) for a, b in zip(col, (255, 50, 40))), st * (1 + 0.4 * m))
+                        for p, col, st in sc.lights if not any(abs(p[0] - sd * 9.5) < 0.1 and abs(p[2] - (zz + 6)) < 0.1 for sd, zz in off)]
+        sc.bg_bottom = tuple(int(a * (1 - 0.5 * m) + b * 0.5 * m) for a, b in zip(sc.bg_bottom, (120, 20, 20)))
+    if scene.get("life", True):   # 화면 채우기: 벤치·표지판·화분·자전거 + 멀리 지나가는 사람 + 밤 빛 알갱이
+        rnd = random.Random(7)
+        for side in (-1, 1):
+            for z in range(-30, 31, 12):
+                sc.box((side * 13.6, 0.55, z + 3), (1.0, 0.25, 3.0), (120, 84, 52), mat=2)          # 벤치
+                sc.box((side * 13.6, 1.1, z + 3 - side * 0.0), (0.2, 0.9, 3.0), (110, 76, 46), mat=2)
+                sc.box((side * 13.6, 0.5, z - 3), (0.9, 1.0, 0.9), (170, 90, 60), mat=1)               # 화분
+                sc.box((side * 13.6, 1.25, z - 3), (1.1, 0.7, 1.1), (70, 150, 70), mat=4)
+            for z in (-18, 6, 30):
+                sc.box((side * 10.6, 2.0, z), (0.18, 4.0, 0.18), (60, 62, 68), mat=5)                  # 표지판
+                sc.box((side * 10.6, 3.8, z), (0.12, 1.0, 1.8), (40, 120, 200) if side > 0 else (210, 160, 40))
+        for i in range(scene.get("walkers", 4)):   # 멀리 지나가는 사람(실루엣 크기의 블록 사람)
+            side = -1 if i % 2 else 1
+            zz = ((t * (1.6 + 0.3 * i) + i * 11) % 60) - 30
+            x = side * 15.0; zz = zz if side > 0 else -zz
+            col = [(200, 80, 70), (70, 120, 200), (230, 200, 90), (90, 170, 110), (180, 110, 200)][i % 5]
+            sw = math.sin(t * 8 + i) * 0.35
+            sc.box((x, 3.05, zz), (1.0, 1.3, 0.6), col)                         # 몸
+            sc.box((x, 4.15, zz), (0.8, 0.8, 0.8), (245, 205, 160))            # 머리
+            sc.box((x, 1.2, zz + sw), (0.45, 1.4, 0.5), (50, 50, 60))          # 다리
+            sc.box((x, 1.2, zz - sw), (0.45, 1.4, 0.5), (50, 50, 60))
+        if mode == "night":
+            for i in range(36):   # 떠다니는 빛 알갱이
+                a = rnd.random() * 6.28
+                p0 = V(rnd.uniform(-14, 14), rnd.uniform(1, 9), rnd.uniform(-20, 20))
+                p0 = p0 + V(math.sin(t * 0.6 + a) * 0.8, math.sin(t * 0.9 + a * 2) * 0.5, math.cos(t * 0.5 + a) * 0.8)
+                sc.sprites.append((p0, 0.07, (255, 220, 160), 0.5, True))
     if scene.get("red_sky"):
         m = min(1.0, max(0.0, (k - scene["red_sky"]) / 0.25))
         sc.bg_top = tuple(int(a * (1 - m) + b * m) for a, b in zip(sc.bg_top, (90, 6, 10)))

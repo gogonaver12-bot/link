@@ -1,0 +1,671 @@
+{
+ "series": "블록sull",
+ "episode": 7,
+ "clip_tag": "story11_red_lamp",
+ "out_name": "story11_red_lamp",
+ "title": "가로등이 빨개지면 절대 말하면 안 되는 마을｜로블록스 스토리",
+ "title_bar": [
+  "가로등이 빨개지면",
+  "절대 말하지 마"
+ ],
+ "thumb_text": "말하면 사라짐",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "대답하면",
+  "끝까지 참으면"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "이 마을은",
+  "공포",
+  "괴담",
+  "shorts"
+ ],
+ "description": "가로등이 빨갛게 켜지면, 이 마을에선 절대 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을엔 규칙이 하나 있다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       12
+      ],
+      "walk_to": [
+       1.5,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       -1.5,
+       13
+      ],
+      "walk_to": [
+       -1.5,
+       5
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "가로등이 빨갛게 켜지면,",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.25,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": 160,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      5,
+      2.4,
+      9
+     ],
+     "tgt": [
+      9.5,
+      8,
+      -10
+     ],
+     "eye2": [
+      4.6,
+      2.2,
+      7.6
+     ],
+     "tgt2": [
+      9.5,
+      8.5,
+      -16
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "sting@0.25"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "절대 말을 하면 안 된다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.2,
+      0.12
+     ]
+    }
+   },
+   "sfx": [],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s04",
+   "role": "rank",
+   "line": "에이, 그게 말이 돼? 야, 내 말 들려?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "laugh",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "친구",
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "친구가 입을 연 순간,",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "push": true
+    }
+   },
+   "sfx": [
+    "glitch@0.6"
+   ],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "가로등 하나가 꺼졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       50,
+       40
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "boom@0.55"
+   ],
+   "no_cut": true,
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "친구는 그 자리에서 사라졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": 230,
+      "pose": "tremble",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.4
+    },
+    "dark": 0.1
+   },
+   "sfx": [],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 숨도 참고 집까지 걸었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "walk_to": [
+       1.5,
+       -8
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps",
+    "heart"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그때 누군가 내 어깨를 잡았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       -8
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "friend",
+      "id": "ghost",
+      "at": [
+       0.2,
+       -11.5
+      ],
+      "face_to": 20,
+      "pose": "touch",
+      "face": "neutral",
+      "glow_eyes": 0.0,
+      "appear_at": 0.35
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      4,
+      4.6,
+      -1
+     ],
+     "tgt": [
+      0.8,
+      4,
+      -9.5
+     ],
+     "eye2": [
+      3.4,
+      4.4,
+      -2.4
+     ],
+     "fov": 48,
+     "punch": [
+      0.38,
+      0.14
+     ]
+    }
+   },
+   "sfx": [
+    "shove@0.35"
+   ],
+   "no_cut": true,
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s10",
+   "role": "creep",
+   "line": "너 이름이 뭐야?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       -8
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "pose": "tremble"
+     },
+     {
+      "who": "friend",
+      "id": "ghost",
+      "at": [
+       0.2,
+       -11.5
+      ],
+      "face_to": 20,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    },
+    "dark": 0.12
+   },
+   "sfx": [],
+   "speaker": "뒤에서",
+   "rec": 1.93,
+   "dur": 1.93
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "그 목소리는, 사라진 친구 목소리였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "friend",
+      "id": "ghost",
+      "at": [
+       0.2,
+       -11.5
+      ],
+      "face_to": 20,
+      "face": "smirk",
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "ghost",
+     "push": true,
+     "shake": [
+      0.6,
+      1
+     ],
+     "shake_amp": 0.1
+    }
+   },
+   "sfx": [
+    "sting",
+    "boom@0.6"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s12",
+   "role": "narr",
+   "line": "당신이라면, 대답한다? 안 한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       -8
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s13",
+   "role": "narr",
+   "line": "대답하면 좋아요, 끝까지 참으면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "walkers": 3,
+    "lamp_red": 0.0,
+    "lamp_off": [
+     [
+      1,
+      -12
+     ]
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       -8
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "hl": [
+  "빨갛게",
+  "말을",
+  "사라졌다",
+  "이름이",
+  "친구",
+  "대답한다"
+ ]
+}

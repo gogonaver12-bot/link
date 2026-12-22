@@ -87,6 +87,8 @@ CAP_FONTS = [("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 1), ("/usr
              (str(Path(__file__).resolve().parents[2] / "shorts_factory/assets/BlackHanSans.ttf"), 0)]
 CAP_Y = int(1920 * 0.70)
 LINE_MAX = 13
+GRADE = "eq=contrast=1.07:saturation=1.14:gamma=1.06,colorbalance=rs=-0.03:bs=0.05:rh=0.05:bh=-0.04"   # 쇼츠식 색감: 그림자는 푸르게, 밝은 곳은 따뜻하게
+HL = set()   # 노란색으로 강조할 단어(에피소드 hl)
 DET = {'열', '백', '일', '그', '이', '저', '내', '제', '한', '두', '세', '네', '새', '첫', '각', '몇', '딱', '안', '못', '질', '할', '될', '날'}
 
 
@@ -149,8 +151,16 @@ def clean_cap_png(text, speaker, path):
                       stroke_width=7, stroke_fill=(0, 0, 0, 170))
     img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(7)))
     d = ImageDraw.Draw(img)
-    d.multiline_text((W // 2, CAP_Y), text, font=f, fill=(255, 255, 255, 255), anchor="mm", align="center", spacing=20,
-                     stroke_width=7, stroke_fill=(10, 10, 14, 255))
+    lines = text.split("\n"); lh = 80 + 20
+    y0 = CAP_Y - (len(lines) - 1) * lh / 2
+    for li, ln in enumerate(lines):
+        ws = ln.split(" "); sp = d.textlength(" ", font=f)
+        wl = [d.textlength(w, font=f) for w in ws]; x = W / 2 - (sum(wl) + sp * (len(ws) - 1)) / 2
+        for w, wd in zip(ws, wl):
+            core = w.strip("?!,.…")
+            col = (255, 217, 61, 255) if any(h and h in core for h in HL) else (255, 255, 255, 255)
+            d.text((x, y0 + li * lh), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(10, 10, 14, 255))
+            x += wd + sp
     if speaker:
         top = d.multiline_textbbox((W // 2, CAP_Y), text, font=f, anchor="mm", align="center", spacing=20, stroke_width=7)[1]
         lf = cap_font(40); tw = d.textlength(speaker, font=lf)
@@ -183,6 +193,7 @@ def main():
     a = ap.parse_args()
     ep = json.loads(Path(a.episode).read_text(encoding="utf-8"))
     backend = a.voice or ep.get("voice", {}).get("backend", "none")
+    HL.clear(); HL.update(ep.get("hl", []))
     tag = f"ep{ep['episode']:02d}"
     cdir = ROOT / "clips" / ep.get("clip_tag", tag)
     tmp = Path(tempfile.mkdtemp(prefix="rsv_"))
@@ -200,7 +211,7 @@ def main():
             else:
                 cfg = dict(ep.get("voice", {})); cfg["dir"] = ep.get("clip_tag", tag)
                 wav = make_voice(sc, backend, cfg, tmp)
-                v = clean_voice(read_wav(wav)); need = len(v) / SR + 0.45
+                v = clean_voice(read_wav(wav)); need = len(v) / SR + 0.32
                 need = max(need, min(sc.get("dur", need), need + 0.6))
         d = max(need, min(cd, need + 1.5)) if cd >= need else need
         speed = cd / d if cd < d else 1.0  # 클립이 짧으면 살짝 느리게(최대 0.7배까지)
@@ -219,7 +230,7 @@ def main():
             t = 0.15; talk = min(d - t - 0.05, len(v) / SR + 0.05)
         tot = sum(len(c) for c in cs) or 1
         inputs, filt, last = ["-i", str(clip), "-i", str(bar)], [], "b"
-        filt.append(f"[0:v]setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1[b]")
+        filt.append(f"[0:v]setpts=PTS/{speed},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,{GRADE}[b]")
         k_in = 2
         for ci, c in enumerate(cs):
             dt = talk * len(c) / tot

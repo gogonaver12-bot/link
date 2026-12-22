@@ -35,7 +35,9 @@ jobs:
           cd roblox-story-shorts/tools/raster && gcc -O3 -shared -fPIC -o libraster.so raster.c -lm -lpthread
       - name: voice
         working-directory: roblox-story-shorts
-        run: python factory/voice.py episodes/${{ matrix.ep }}.json
+        run: |
+          python factory/voice.py episodes/${{ matrix.ep }}.json
+          python factory/enhance.py episodes/${{ matrix.ep }}.json
       - name: render scenes (reuse cached clips when scenes did not change)
         working-directory: roblox-story-shorts
         run: |

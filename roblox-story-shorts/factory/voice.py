@@ -13,7 +13,7 @@ OTHER = {"ko-KR-InJoonNeural": "ko-KR-HyunsuMultilingualNeural", "ko-KR-HyunsuMu
 
 def role_voice(role, narr):
     if role == "narr":
-        return narr, "+6%", "+0Hz", None
+        return narr, "+10%", "+0Hz", None
     if role == "rank":
         return OTHER.get(narr, "ko-KR-InJoonNeural"), "+12%", "+15Hz", "highpass=f=120,acompressor=threshold=-18dB:ratio=3"
     if role == "res":
@@ -49,7 +49,7 @@ def main():
         with wave.open(str(wav), "w") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes())
         L = len(x) / SR
-        need = L + 0.45 + (1.4 if i == n - 1 else 0.0)
+        need = L + 0.32 + (1.4 if i == n - 1 else 0.0)
         sc["rec"] = round(max(1.5, need), 2); sc["dur"] = sc["rec"]; sc["voice_len"] = round(L, 2)
         mp3.unlink()
         print(sc["id"], sc.get("role"), voice, f"{L:.2f}s", sc["line"])

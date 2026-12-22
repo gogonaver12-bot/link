@@ -139,6 +139,7 @@ def crowd(sc, spec, t, positions):
 
 # ---------- 배역 ----------
 CUR_SET = ["hall"]
+HANDHELD = 0.06
 
 
 def ground_y(x, z):
@@ -328,9 +329,14 @@ def build(scene, t, dur):
     cspec = dict(scene.get("crowd", {})); cspec["dur"] = dur
     crowd(sc, cspec, t, positions)
 
-    cam = camera(scene.get("cam", {}), k, t, positions, facing, heads, hands, st)
-    shot = scene.get("cam", {}).get("shot", "wide")
-    sc.dof = scene.get("cam", {}).get("dof", {"close": 1.0, "medium": 0.9, "chest": 1.0, "hand": 1.0, "low": 0.8, "ots": 0.9,
+    cspec_cam = scene.get("cam", {}); kc = k
+    if scene.get("cam2") and k >= scene.get("cut_at", 0.5):   # 한 장면 안에서 다른 각도로 하드컷
+        c0 = scene.get("cut_at", 0.5); cspec_cam = scene["cam2"]; kc = (k - c0) / max(1e-6, 1 - c0)
+    elif scene.get("cam2"):
+        kc = k / max(1e-6, scene.get("cut_at", 0.5))
+    cam = camera(cspec_cam, kc, t, positions, facing, heads, hands, st)
+    shot = cspec_cam.get("shot", "wide")
+    sc.dof = cspec_cam.get("dof", {"close": 1.0, "medium": 0.9, "chest": 1.0, "hand": 1.0, "low": 0.8, "ots": 0.9,
                                              "touch": 0.7, "follow": 0.4, "two": 0.6}.get(shot, 0.0))
     if scene.get("dark"):
         dk = scene["dark"]
@@ -455,6 +461,10 @@ def camera(spec, k, t, positions, facing, heads, hands, st):
         amp = spec.get("shake_amp", 0.13) * (1 - (k - sh[0]) / max(1e-6, sh[1] - sh[0]) * 0.7)
         eye = shake(eye, t, amp)
         tgt = shake(tgt, t + 0.37, amp * 0.6)
+    if spec.get("handheld", HANDHELD) > 0:   # 손으로 든 카메라처럼 아주 작게 흔들림(정지 화면 느낌 없애기)
+        hh = spec.get("handheld", HANDHELD)
+        off = V(math.sin(t * 1.3) * 0.6 + math.sin(t * 2.9 + 1.1) * 0.3, math.sin(t * 1.7 + 0.4) * 0.4, math.sin(t * 1.1 + 2.0) * 0.3) * hh
+        eye = eye + off; tgt = tgt + off * 0.35
     pu = spec.get("punch")   # 순간 확대 (충격 줌)
     if pu:
         fov = fov * (1 - pu[1] * math.exp(-((k - pu[0]) / 0.06) ** 2))
