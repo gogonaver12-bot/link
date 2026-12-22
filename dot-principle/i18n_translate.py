@@ -28,8 +28,8 @@ def chat(order, prompt):
                 for attempt in range(1):
                     try:
                         req = urllib.request.Request(base + '/chat/completions', json.dumps({'model': model, 'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.2}).encode(),
-                                                     {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
-                        j = json.load(urllib.request.urlopen(req, timeout=120))
+                                                     {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key, 'User-Agent': 'dp-i18n/1.0'})
+                        j = json.load(urllib.request.urlopen(req, timeout=300))
                         txt = j['choices'][0]['message']['content']
                         m = re.search(r'\{.*\}', txt, re.S)
                         if m: return json.loads(m.group(0)), f'{name}/{model}'
