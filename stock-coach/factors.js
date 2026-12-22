@@ -25,8 +25,8 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
   // 시장 지수(그때그때 상위 100 같은 비중) 200일선
   const idx = new Array(days.length).fill(null); { let v = 1; for (let t = 260; t < days.length; t++) { const ks = K.filter(k => R[k][t] && R[k][t - 1]); v *= 1 + ks.reduce((s, k) => s + R[k][t].close / R[k][t - 1].close - 1, 0) / Math.max(1, ks.length); idx[t] = v; } }
   const ma = (t, n) => { let s = 0, c = 0; for (let i = 0; i < n; i++) if (idx[t - i] != null) { s += idx[t - i]; c++; } return c === n ? s / n : null; };
-  function sim(p, from, to) {
-    let val = 1, w = {}; let pk = 1, mdd = 0, trades = 0;
+  function sim(p, from, to, o = {}) {
+    let val = 1, w = {}, pend = null; let pk = 1, mdd = 0, trades = 0;
     for (let t = from; t < to; t++) {
       if ((t - from) % 20 === 0) {
         let want = [];
@@ -34,9 +34,9 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
         if (on) { const U = top100(t).filter(k => ok(k, t, 260)); want = rankAvg(U, p.f, t).slice(0, p.n); }
         const nw = {}; for (const k of want) nw[k] = 1 / want.length;
         let turn = 0; for (const k of new Set([...Object.keys(w), ...Object.keys(nw)])) { const d = (nw[k] || 0) - (w[k] || 0); turn += d > 0 ? d * FEE_BUY : -d * FEE_SELL; if (Math.abs(d) > 1e-9) trades++; }
-        val *= 1 - turn; w = nw;
-      }
-      let r = 0; for (const k in w) { const a = R[k][t], b = R[k][t + 1]; if (a && b) r += w[k] * (b.close / a.close - 1); }
+        val *= 1 - turn; if (o.lag) pend = nw; else w = nw;
+      } else if (pend) { w = pend; pend = null; }
+      let r = 0; for (const k in w) { const a = R[k][t], b = R[k][t + 1]; if (a && b) { let x = b.close / a.close - 1; if (o.cap && Math.abs(x) > 0.3) x = 0; r += w[k] * x; } }
       val *= 1 + r; // 현금 비중(빈 w)은 0% 수익
       // 비중 흐름 반영
       const tot = Object.keys(w).reduce((s, k) => s + w[k] * ((R[k][t + 1]?.close || 1) / (R[k][t]?.close || 1)), 0);
@@ -63,6 +63,27 @@ const FEE_BUY = 0.00015, FEE_SELL = 0.00215, Y0 = 2015, Y1 = 2021;
   }
   const res = { at: new Date().toISOString(), years, totalWalk: mW - 1, totalHold: mH - 1, totalFixed: Object.fromEntries(FIX.map(n => [n, mF[n] - 1])),
     note: '종목은 지금 상장된 회사 중 그때 거래대금 상위 100개(생존 편향 남음). 수수료 0.015%, 매도세 포함 0.215%. 뉴스 없음.' };
+  // ---- 검증 ----
+  let big = 0, tot = 0; for (const k of K) for (let t = 1; t < days.length; t++) { const a = R[k][t - 1], b = R[k][t]; if (a && b && !b.filled) { tot++; if (Math.abs(b.close / a.close - 1) > 0.3) big++; } }
+  const V = { bigMoves: big, bigMovesShare: big / tot, years: [] };
+  let wLag = 1, wCap = 1, wBoth = 1;
+  for (const yr of years) {
+    const y = yr.year, a = firstIdx(y) - 1, b = firstIdx(y + 1) - 1, p = S.find(x => x.name === yr.pick);
+    const lag = sim(p, a, b, { lag: 1 }).ret, cap = sim(p, a, b, { cap: 1 }).ret, both = sim(p, a, b, { lag: 1, cap: 1 }).ret;
+    wLag *= 1 + lag; wCap *= 1 + cap; wBoth *= 1 + both;
+    // 무작위 10종목 한 달마다 2000번
+    let x = 5; const U2 = () => (x = (x * 1664525 + 1013904223) >>> 0) / 4294967296; let beat = 0; const RUNS = 2000;
+    const tops = {}; for (let t = a; t < b; t += 20) tops[t] = top100(t);
+    for (let r0 = 0; r0 < RUNS; r0++) { let val = 1, w = {};
+      for (let t = a; t < b; t++) { if ((t - a) % 20 === 0) { const U = tops[t], pick = new Set(); while (pick.size < 10) pick.add(U[(U2() * U.length) | 0]); w = Object.fromEntries([...pick].map(k => [k, 0.1])); val *= 1 - 0.0023; }
+        let r = 0; for (const k in w) { const A = R[k][t], B = R[k][t + 1]; if (A && B) r += w[k] * (B.close / A.close - 1); } val *= 1 + r; }
+      if (val - 1 >= yr.ret) beat++; }
+    V.years.push({ year: y, pick: yr.pick, base: yr.ret, lag, cap, both, randomBeat: beat / RUNS });
+    console.log('검증', y, yr.pick, '원래', (yr.ret * 100).toFixed(1), '하루늦게', (lag * 100).toFixed(1), '오류빼기', (cap * 100).toFixed(1), '둘다', (both * 100).toFixed(1), '무작위가 더 나음', (beat / RUNS * 100).toFixed(1) + '%');
+  }
+  V.totalLag = wLag - 1; V.totalCap = wCap - 1; V.totalBoth = wBoth - 1;
+  fs.writeFileSync('out/factors-verify.json', JSON.stringify(V, null, 1));
+  console.log('하루 ±30% 넘는 움직임', big, '건 /', tot, '| 7년 누적: 하루 늦게', (V.totalLag * 100).toFixed(1), '오류 빼기', (V.totalCap * 100).toFixed(1), '둘 다', (V.totalBoth * 100).toFixed(1));
   fs.writeFileSync('out/factors.json', JSON.stringify(res, null, 1));
   const P = v => (v * 100).toFixed(1) + '%';
   const md = ['# 팩터 방식 연도별 걷기 전진 2015~2021 (' + res.at.slice(0, 10) + ')', '',
