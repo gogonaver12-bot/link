@@ -34,6 +34,64 @@ const ago = (iso) => {
 const q = (s) => '"' + String(s).replace(/["\\]/g, "\\$&") + '"';  // 명령 인자 따옴표 처리(shlex 호환)
 const hue = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 
+/* ───────── 선 아이콘 (이모지 대신 한 가지 스타일로 통일) ───────── */
+const ICON = {
+  home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  play: '<rect x="5" y="2" width="14" height="20" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  story: '<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M18 8h2v11a2 2 0 0 1-2 2"/><path d="M8 9h6M8 13h6"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  flow: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6 8.3l4.8 7.5M18 8.3l-4.8 7.5"/>',
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  team: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 20a5 5 0 0 0-3-4.6"/>',
+  doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  money: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+  inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  news: '<rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2M7 8h7M7 12h7M7 16h4"/>',
+  dna: '<path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M7 21c0-2 1-3 2-4M17 21c0-2-1-3-2-4"/><path d="M8.5 7h7M8.5 13h7"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+  check: '<path d="m5 12 4.5 4.5L19 7"/>',
+  alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  box: '<path d="m3 7 9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>',
+  pulse: '<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+  fac: '<path d="M3 21V10l6 4v-4l6 4V4h6v17z"/><path d="M7 17h2M12 17h2M17 17h2"/>',
+  cloud: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/>',
+};
+const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{2712}\u{2714}-\u{2716}\u{2718}-\u{27BF}\u{2B50}\u{FE0F}\u{200D}]\s?/gu;
+const unemoji = (h) => String(h).replace(EMOJI, "");  // 화면에 그릴 때만 이모지 빼기 (데이터·복사 원문은 그대로)
+const I = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.grid}</svg>`;
+
+/* ───────── 화면 구성: 그룹(왼쪽 메뉴 / 아래 탭) → 페이지 ───────── */
+const GROUPS = [
+  { id: "home", name: "대시보드", icon: "chart", pages: [["home", "대시보드", "home"]] },
+  { id: "video", name: "영상", icon: "film", pages: [["make", "제작", "film"], ["story", "AI 스토리", "story"], ["videos", "확인·올리기", "play"]] },
+  { id: "biz", name: "사업", icon: "brief", pages: [["biz", "사업·수익", "brief"], ["sales", "판매·주문", "cart"], ["pipes", "파이프라인", "flow"]] },
+  { id: "ops", name: "운영", icon: "cpu", pages: [["ai", "AI 연결", "cpu"], ["team", "팀", "team"], ["reports", "보고서", "doc"]] },
+  { id: "tools", name: "도구", icon: "grid", pages: [["pc", "PC 원격", "pc"], ["services", "모든 서비스", "grid"]] },
+];
+const PAGE = {}; GROUPS.forEach((g) => g.pages.forEach(([id, name, icon]) => { PAGE[id] = { id, name, icon, group: g }; }));
+const ALIAS = { more: "services" };  // 예전 주소(#more) → 새 화면
+const pageOf = (hash) => { const h = (hash || "#home").replace(/^#/, ""); if (h.startsWith("report=")) return PAGE.reports; return PAGE[ALIAS[h] || h] || PAGE.home; };
+
 /* ───────── 안전한 마크다운 렌더러 (HTML 전부 이스케이프 후 변환) ───────── */
 function md(src) {
   const inline = (t) => esc(t)
@@ -71,7 +129,7 @@ function md(src) {
 }
 
 /* ───────── 데이터 ───────── */
-const APP_V = 29;  // mother/dashboard.py APP_VERSION 과 같게
+const APP_V = 30;  // mother/dashboard.py APP_VERSION 과 같게
 async function forceUpdate() {  // 옛 앱 화면이 남아 있을 때: 캐시·서비스워커 지우고 새로 받기
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { /* 무시 */ }
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* 무시 */ }
@@ -117,18 +175,18 @@ async function pcRun(path, body, label) {  // PC 실행: 진행 카드는 그대
     const { id } = await pcApi(path, { ...body, label });
     closeSheet();
     RUN = { status: "in_progress", label, started: Date.now(), steps: [] }; render();
-    toast(`🖥 ${label} — 이 PC에서 실행 중`);
+    toast(`${label} — 이 PC에서 실행 중`);
     for (;;) {
       await new Promise((r) => setTimeout(r, 3000));
       const j = await pcApi(`/api/job?id=${id}`);
       if (j.status === "done" || j.status === "error" || j.status === "unknown") {
         RUN = { ...RUN, status: "completed", conclusion: j.status === "done" ? "success" : "failure", ended: Date.now() }; paintRun();
-        openSheet(`<h3>${j.status === "done" ? "✅" : "⚠️"} ${esc(label)}</h3><pre class="wrap" style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(j.result || "")}</pre>`);
+        openSheet(`<h3>${esc(label)} · ${j.status === "done" ? "완료" : "실패"}</h3><pre class="wrap" style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(j.result || "")}</pre>`);
         setTimeout(() => load(true), 1500);
         return;
       }
     }
-  } catch (e) { toast("⚠️ PC 실행 실패 — JARVIS.bat 창이 켜져 있는지 확인해 주세요"); }
+  } catch (e) { toast("PC 실행 실패 — JARVIS.bat 창이 켜져 있는지 확인해 주세요"); }
 }
 async function gh(path, opts = {}) {
   const r = await fetch("https://api.github.com" + path, { ...opts, headers: {
@@ -157,14 +215,14 @@ async function putSecret(name, value) {
   let bin = ""; sealed.forEach((b) => { bin += String.fromCharCode(b); });
   await gh(`/repos/${REPO}/actions/secrets/${name}`, { method: "PUT", body: JSON.stringify({ encrypted_value: btoa(bin), key_id: pk.key_id }) });
 }
-const secretSheet = (name) => `<h3>🔑 ${esc(name)} 넣기</h3><p class="sub" style="margin:0">발급받은 키를 붙여넣고 저장 — 폰에서 암호화돼 GitHub 금고(Secrets)에 바로 들어가요</p>
+const secretSheet = (name) => `<h3>${esc(name)} 넣기</h3><p class="sub" style="margin:0">발급받은 키를 붙여넣고 저장 — 폰에서 암호화돼 GitHub 금고(Secrets)에 바로 들어가요</p>
   <div class="field"><input id="secVal" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 키 붙여넣기"></div>
-  <button class="btn" id="secBtn" data-name="${esc(name)}" style="width:100%">🔒 저장</button>
+  <button class="btn" id="secBtn" data-name="${esc(name)}" style="width:100%">저장</button>
   <p class="note">앞뒤 공백·줄바꿈은 자동으로 지워요. 키 값은 이 화면 밖(채팅·메모·저장소)에 남지 않아요.</p>`;
 const secretPermSheet = () => `<h3>토큰에 '키 넣기' 권한이 필요해요</h3><ol class="steps-ol">
   <li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens">내 토큰 목록</a> → 앱에 넣은 토큰 → <b>Edit</b></li>
   <li>Repository permissions → <b>Secrets</b> → <b>Read and write</b> → 저장</li>
-  <li>다시 🔑 저장 누르기 (토큰은 그대로 써도 돼요)</li></ol>
+  <li>다시 저장 누르기 (토큰은 그대로 써도 돼요)</li></ol>
   <p class="sub">또는 <a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">GitHub 화면에서 직접 넣기</a></p>`;
 async function saveSecret(name) {
   const v = ($("#secVal").value || "").replace(/^\s+|\s+$/g, "").replace(/^["']|["']$/g, "");
@@ -175,14 +233,14 @@ async function saveSecret(name) {
   try {
     await putSecret(name, v);
     await refreshSecrets();
-    openSheet(`<h3>✅ ${esc(name)} 저장됨</h3><p class="sub">다음 실행부터 바로 써요. 제대로 되는지 바로 확인해 볼까요?</p>
-      <button class="btn" data-cmd="ai check" data-label="연결 점검" style="width:100%">🩺 연결 점검</button>
-      <button class="btn ghost" data-open="keys" style="width:100%;margin-top:8px">🔑 다른 키 넣기</button>`);
+    openSheet(`<h3>${esc(name)} 저장됨</h3><p class="sub">다음 실행부터 바로 써요. 제대로 되는지 바로 확인해 볼까요?</p>
+      <button class="btn" data-cmd="ai check" data-label="연결 점검" style="width:100%">연결 점검</button>
+      <button class="btn ghost" data-open="keys" style="width:100%;margin-top:8px">다른 키 넣기</button>`);
   } catch (e) {
     const c = String(e.message).slice(0, 3);
     if (c === "403" || c === "404") return openSheet(secretPermSheet());
     if (c === "401") return openSheet(tokenFixSheet("401"));
-    toast("⚠️ 저장 실패 — 잠시 후 다시 해 주세요"); $("#secBtn").disabled = false; $("#secBtn").textContent = "🔒 저장";
+    toast("저장 실패 — 잠시 후 다시 해 주세요"); $("#secBtn").disabled = false; $("#secBtn").textContent = "저장";
   }
 }
 async function dispatch(command = "daily", goal = "", label = "") {
@@ -199,7 +257,7 @@ async function dispatch(command = "daily", goal = "", label = "") {
     closeSheet();
     store.set("last_run", JSON.stringify({ label: label || cmdName(command), cmd: command, ts: Date.now() }));
     RUN = { status: "queued", label: label || cmdName(command), started: Date.now(), steps: [] }; render();
-    toast(`🚀 ${label || "명령"} 실행 시작 — 진행률은 위에서 실시간으로 보여요`);
+    toast(`${label || "명령"} 실행 시작 — 진행률은 위에서 실시간으로 보여요`);
     setTimeout(pollRun, 4000);
   } catch (e) {
     openSheet(tokenFixSheet(String(e.message).slice(0, 3)));
@@ -222,7 +280,7 @@ function runCard() {
     <div class="m">${mmss(sec)} 경과${done ? "" : ` · 보통 ${Math.round(exp / 60)}분`}</div></div><b class="pct">${pct}%</b></div>
     <div class="bar run"><i style="width:${pct}%"></i></div>
     ${steps.length ? `<div class="run-steps">${steps.map((s) => `<span class="${s.status === "completed" ? (s.conclusion === "success" || s.conclusion === "skipped" ? "on" : "bad") : s.status === "in_progress" ? "now" : ""}">${STEPNAME[s.name]}</span>`).join("")}</div>` : ""}
-    ${done ? `<button class="btn small ghost" style="margin-top:10px" data-go="${/영상/.test(RUN.label) ? "#videos" : "#home"}">${/영상/.test(RUN.label) ? "▶️ 만든 영상 보기" : "결과 보기"}</button>` : ""}</div>`;
+    ${done ? `<button class="btn small ghost" style="margin-top:10px" data-go="${/영상/.test(RUN.label) ? "#videos" : "#home"}">${/영상/.test(RUN.label) ? "▶만든 영상 보기" : "결과 보기"}</button>` : ""}</div>`;
 }
 function paintRun() { const el = $("#runbox"); if (el) el.innerHTML = runCard(); }
 setInterval(() => { if (RUN && RUN.status !== "completed") paintRun(); }, 1000);
@@ -248,7 +306,7 @@ async function pollRun() {
         const ok = run.conclusion === "success";
         chip.className = "runchip " + (ok ? "ok" : "bad");
         chip.textContent = ok ? "완료" : "실패";
-        toast(ok ? "✅ 완료! 결과를 불러오는 중…" : "⚠️ 실행 실패 — 다음 세션에서 자동 수정돼요");
+        toast(ok ? "완료! 결과를 불러오는 중…" : "실행 실패 — 다음 세션에서 자동 수정돼요");
         setTimeout(() => load(true), 60000);
         setTimeout(() => { chip.hidden = true; RUN = null; paintRun(); }, 180000);
         break;
@@ -266,22 +324,19 @@ function toast(msg) {
 }
 function openSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").hidden = false; document.body.style.overflow = "hidden"; }
 function closeSheet() { $("#sheet").hidden = true; document.body.style.overflow = ""; }
-const empty = (icon, title, text, btn) => `<div class="card empty"><div class="big">${icon}</div><b>${title}</b>${text}
+const empty = (icon, title, text, btn) => `<div class="card empty"><div class="big">${I(icon || "inbox")}</div><b>${title}</b>${text}
   ${btn ? `<div style="margin-top:14px"><button class="btn small" ${btn.attr}>${btn.label}</button></div>` : ""}</div>`;
 
 /* ───────── 화면: 홈 ───────── */
 function ringSvg(pct, label) {
-  const r = 52, c = 2 * Math.PI * r, v = Math.min(1, Math.max(0, pct));
-  const color = v > .9 ? "var(--bad)" : v > .7 ? "var(--warn)" : "url(#g)";
+  const r = 54, c = 2 * Math.PI * r, v = Math.min(1, Math.max(0, pct || 0));
+  const color = v > .9 ? "var(--bad)" : v > .7 ? "var(--warn)" : "var(--accent)";
   return `<svg viewBox="0 0 140 140" role="img" aria-label="오늘 AI 비용 ${Math.round(v * 100)}%">
-    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs>
-    <circle class="spin" cx="70" cy="70" r="66" stroke="var(--line2)" stroke-width="1" stroke-dasharray="3 7"/>
-    <circle class="spin2" cx="70" cy="70" r="60" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="40 18 6 18"/>
-    <circle cx="70" cy="70" r="${r}" stroke="var(--card2)" stroke-width="8"/>
-    <circle cx="70" cy="70" r="${r}" stroke="${color}" stroke-width="8" stroke-linecap="round"
+    <circle cx="70" cy="70" r="${r}" stroke="var(--track)" stroke-width="9"/>
+    <circle cx="70" cy="70" r="${r}" stroke="${color}" stroke-width="9" stroke-linecap="round"
       stroke-dasharray="${c * v} ${c}" transform="rotate(-90 70 70)"/>
-    <text class="val" x="70" y="72" text-anchor="middle">${esc(label)}</text>
-    <text class="cap" x="70" y="90" text-anchor="middle">TODAY AI COST</text></svg>`;
+    <text class="val" x="70" y="71" text-anchor="middle">${esc(label)}</text>
+    <text class="cap" x="70" y="90" text-anchor="middle">오늘 AI 비용 ${Math.round(v * 100)}%</text></svg>`;
 }
 function viewHome() {
   if (D.empty) return `<div class="skeleton"></div><div class="skeleton"></div>`;
@@ -291,8 +346,8 @@ function viewHome() {
   const errs = D.errors.length;
   const conn = D.providers.filter((p) => p.connected).length;
   const now = new Date();
-  return `<div id="runbox">${runCard()}</div>
-  <section class="card hero">
+  const wait = (UPQ.items || []).filter((i) => i.status !== "uploaded").length;
+  const left = `<section class="card hero">
     <div class="ring">${ringSvg(b.today / b.daily, usd(b.today))}</div>
     <div class="hero-info">
       <div class="clock" id="clock">${now.toTimeString().slice(0, 5)}</div>
@@ -301,43 +356,46 @@ function viewHome() {
       <div class="upd">예산 ${usd(b.daily)}/일 · 갱신 ${ago(D.updated)}</div>
     </div>
   </section>
-  ${D.progress ? `<div class="card" style="margin-top:10px"><div class="t">진행 단계</div>
-    <div class="steps">${D.progress.steps.map((st, k) => `<div class="step ${st.done ? "on" : ""}"><b>${st.done ? "✓" : k + 1}</b><span>${esc(st.name)}</span><small>${k === 4 ? usd(st.n) : st.n}</small></div>`).join("")}</div>
-    ${D.progress.blocker ? `<div class="note" style="color:var(--fg)">⛔ ${esc(D.progress.blocker)}</div>
-      ${{ google: '<button class="btn small" style="margin-top:8px" data-open="google">🔑 구글 연결 방법</button>',
-          scout: '<button class="btn small" style="margin-top:8px" data-open="scout">🔎 사업 발굴</button>',
-          log: '<button class="btn small" style="margin-top:8px" data-open="log">💵 매출 기록</button>' }[D.progress.action] || ""}` : ""}</div>` : ""}
-  ${D.studio ? (() => { const S = D.studio, V = D.videos || [], L = S.last;
-    return `<div class="card tap" data-go="#make" style="margin-top:10px"><div class="row"><div class="score" style="font-size:20px">🎬</div>
-      <div class="grow"><div class="t">영상 파트 · ${esc(S.channel)}</div><div class="m">올린 영상 ${V.length}개 · 조회 ${V.reduce((a, v) => a + v.views, 0).toLocaleString()}회 · 대기 대본 ${S.queue_total}개</div>
-      ${L ? `<div class="m">${L.ok ? "✅" : "⚠️"} 최근 제작 ${ago(L.ts)}</div>` : ""}</div><span class="m">›</span></div></div>`; })() : ""}
   <div class="kpis">
-    <div class="card kpi"><div class="lbl">💰 총매출</div><div class="num">${usd(money.revenue)}</div></div>
-    <div class="card kpi"><div class="lbl">📈 순이익</div><div class="num ${money.profit >= 0 ? "pos" : "neg"}">${usd(money.profit)}</div></div>
-    <div class="card kpi tap" data-go="#biz"><div class="lbl">🚀 진행 사업</div><div class="num">${act.length}<small>/ ${D.ideas.length}</small></div></div>
-    <div class="card kpi tap" data-go="#team"><div class="lbl">🧠 팀 평균</div><div class="num">${teamAvg}<small>점</small></div></div>
+    <div class="card kpi"><div class="lbl">${I("money")}총매출</div><div class="num">${usd(money.revenue)}</div></div>
+    <div class="card kpi"><div class="lbl">${I("trend")}순이익</div><div class="num ${money.profit >= 0 ? "pos" : "neg"}">${usd(money.profit)}</div></div>
+    <div class="card kpi tap" data-go="#biz"><div class="lbl">${I("brief")}진행 사업</div><div class="num">${act.length}<small>/ ${D.ideas.length}</small></div></div>
+    <div class="card kpi tap" data-go="#team"><div class="lbl">${I("team")}팀 평균</div><div class="num">${teamAvg}<small>점</small></div></div>
   </div>
-  ${errs ? `<div class="card alert tap" data-errlog="0" style="margin-top:10px"><div class="t">⚠️ 해결 중인 문제</div><div class="m wrap clamp2">${esc(D.errors[0].msg || D.errors[0].error)}</div></div>` : ""}
-  ${(D.commands || []).length ? `<div class="section-title"><h2>최근 명령 결과</h2></div><div class="card">${D.commands.slice(0, 4).map(cmdRow).join("")}</div>` : ""}
-  <div class="section-title"><h2>빠른 실행</h2></div>
+  ${errs ? `<div class="card alert tap" data-errlog="0"><div class="t">${I("alert")} 해결 중인 문제</div><div class="m wrap clamp2">${esc(D.errors[0].msg || D.errors[0].error)}</div></div>` : ""}
+  ${D.progress ? `<div class="card"><div class="t">진행 단계</div>
+    <div class="steps">${D.progress.steps.map((st, k) => `<div class="step ${st.done ? "on" : ""}"><b>${st.done ? "✓" : k + 1}</b><span>${esc(st.name)}</span><small>${k === 4 ? usd(st.n) : st.n}</small></div>`).join("")}</div>
+    ${D.progress.blocker ? `<div class="note" style="color:var(--fg)">막힌 곳: ${esc(D.progress.blocker)}</div>
+      ${{ google: '<button class="btn small" style="margin-top:8px" data-open="google">구글 연결 방법</button>',
+          scout: '<button class="btn small" style="margin-top:8px" data-open="scout">사업 발굴</button>',
+          log: '<button class="btn small" style="margin-top:8px" data-open="log">매출 기록</button>' }[D.progress.action] || ""}` : ""}</div>` : ""}
+  <div class="section-title"><h2>빠른 실행</h2><button data-palette="1">모든 명령 보기</button></div>
   <div class="quick">
-    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">⚙️</span>일일 자동운영</button>
-    <button class="qbtn" data-open="scout"><span class="ico">🔎</span>사업 발굴</button>
-    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">📊</span>ROI 리뷰</button>
-    <button class="qbtn" data-cmd="agent upgrade" data-label="팀 업그레이드"><span class="ico">🧬</span>팀 업그레이드</button>
-    <button class="qbtn" data-open="log"><span class="ico">💵</span>매출 기록</button>
-    <button class="qbtn" data-cmd="jobs" data-label="작업큐 처리"><span class="ico">📥</span>작업큐 처리</button>
+    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">${I("gear")}</span>일일 자동운영</button>
+    <button class="qbtn" data-open="scout"><span class="ico">${I("search")}</span>사업 발굴</button>
+    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">${I("chart")}</span>ROI 리뷰</button>
+    <button class="qbtn" data-cmd="agent upgrade" data-label="팀 업그레이드"><span class="ico">${I("dna")}</span>팀 업그레이드</button>
+    <button class="qbtn" data-open="log"><span class="ico">${I("money")}</span>매출 기록</button>
+    <button class="qbtn" data-cmd="jobs" data-label="작업큐 처리"><span class="ico">${I("inbox")}</span>작업큐 처리</button>
   </div>
-  ${(D.news || []).length ? `<div class="section-title"><h2>오늘의 트렌드</h2></div><div class="card">${D.news.slice(0, 8).map((n) => `
-    <div class="row"><span class="pill ${n.category === "trend" ? "accent" : ""}">${esc(n.source.startsWith("구글 트렌드 ") ? "🔥" + n.source.slice(7) : n.source.split(" ")[0])}</span>
-    <div class="grow"><a class="t" style="display:block;color:var(--fg)" href="${/^https?:\/\//.test(n.url) ? esc(n.url) : "#"}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></div></div>`).join("")}</div>` : ""}
+  ${(D.commands || []).length ? `<div class="section-title"><h2>최근 명령 결과</h2></div><div class="card">${D.commands.slice(0, 4).map(cmdRow).join("")}</div>` : ""}`;
+  const right = `${D.studio ? (() => { const S = D.studio, V = D.videos || [], L = S.last;
+    return `<div class="card tap" data-go="#videos"><div class="row"><div class="score ic">${I("film")}</div>
+      <div class="grow"><div class="t">영상 · ${esc(S.channel)}</div><div class="m">올린 영상 ${V.length}개 · 조회 ${V.reduce((a, v) => a + v.views, 0).toLocaleString()}회 · 대기 대본 ${S.queue_total}개</div>
+      <div class="m">${wait ? `<b class="hl">올리기 대기 ${wait}편</b> · ` : ""}${L ? `최근 제작 ${ago(L.ts)}${L.ok ? "" : " · 실패"}` : ""}</div></div>${I("chev", "chev")}</div></div>`; })() : ""}
   <div class="section-title"><h2>최근 활동</h2></div>
   ${D.runs.length ? `<div class="card">${D.runs.slice(0, 5).map((r) => `
-    <div class="row"><div class="avatar" style="background:hsl(${hue(r.agent)} 70% 45%)">${esc(r.agent[0].toUpperCase())}</div>
+    <div class="row"><div class="avatar" style="--h:${hue(r.agent)}">${esc(r.agent[0].toUpperCase())}</div>
     <div class="grow"><div class="t">${esc(r.task)}</div><div class="m">${esc(r.agent)} · ${esc(r.model || "실패")} · ${ago(r.ts)}</div></div></div>`).join("")}</div>`
-    : empty("🛰️", "아직 활동이 없어요", "아래 ⚡명령 버튼으로 첫 목표를 내려보세요")}
+    : empty("pulse", "아직 활동이 없어요", "명령 버튼으로 첫 목표를 내려보세요")}
   <div class="section-title"><h2>최근 보고서</h2><a href="#reports">전체</a></div>
-  ${D.reports.length ? `<div class="card">${D.reports.slice(0, 3).map(reportRow).join("")}</div>` : empty("📄", "보고서가 아직 없어요", "일일 자동운영을 실행하면 매일 쌓여요")}`;
+  ${D.reports.length ? `<div class="card">${D.reports.slice(0, 3).map(reportRow).join("")}</div>` : empty("doc", "보고서가 아직 없어요", "일일 자동운영을 실행하면 매일 쌓여요")}
+  ${(D.news || []).length ? `<div class="section-title"><h2>오늘의 트렌드</h2></div><div class="card">${D.news.slice(0, 8).map((n) => `
+    <div class="row"><span class="pill ${n.category === "trend" ? "accent" : ""}">${esc(n.source.startsWith("구글 트렌드 ") ? n.source.slice(7) : n.source.split(" ")[0])}</span>
+    <div class="grow"><a class="t" style="display:block;color:var(--fg)" href="${/^https?:\/\//.test(n.url) ? esc(n.url) : "#"}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></div></div>`).join("")}</div>` : ""}`;
+  return `<div id="runbox">${runCard()}</div>
+  <h1 class="page">대시보드</h1><p class="sub">${esc(D.company || "LINK AI Company")} · 오늘 상황과 바로 할 일</p>
+  <div class="cols"><div class="col">${left}</div><div class="col">${right}</div></div>`;
 }
 const CMDNAME = [[/^feedback add/, "영상 피드백"], [/^local plan/, "PC 렌더 쇼츠 대본"], [/^search all/, "통합 검색"], [/^hub$/, "스킬 통합"], [/^story plan/, "Flow 장면용 대본"], [/^story render/, "스토리 완성"], [/^order /, "주문 납품본 만들기"], [/^story new/, "새 AI 스토리 + 1화"], [/^story next/, "AI 스토리 다음 화"], [/^shorts --skip/, "대본 빼기"], [/^shorts.*--private/, "영상 테스트 제작"], [/^shorts/, "영상 제작"],
   [/^benchmark/, "인기 영상 분석"], [/^test all/, "생존 토너먼트"], [/^test /, "생존 테스트·개선"], [/^blog/, "블로그 글"], [/^pipeline run/, "파이프라인 실행"], [/^pipeline new/, "파이프라인 만들기"], [/^daily$|^schedule$/, "일일 자동운영"], [/^biz scout/, "사업 발굴"], [/^biz review/, "ROI 리뷰"], [/^biz approve/, "사업 승인"],
@@ -347,7 +405,7 @@ const cmdName = (c) => { const hit = CMDNAME.find(([re]) => re.test(c || "")); r
 const cmdRow = (c, i) => `<div class="row tap" data-cmdlog="${i}"><span class="dot ${c.ok ? "" : "bad"}"></span>
   <div class="grow"><div class="t">${esc(cmdName(c.cmd))} ${c.ok ? "" : "· 실패"}</div><div class="m">${esc((c.output || "").split("\n").filter(Boolean).slice(-1)[0] || "")}</div></div>
   <span class="m">${ago(c.ts)}</span></div>`;
-const reportRow = (r) => `<div class="row tap" data-go="#report=${encodeURIComponent(r.file)}"><div class="score" style="font-size:17px">📄</div>
+const reportRow = (r) => `<div class="row tap" data-go="#report=${encodeURIComponent(r.file)}"><div class="score ic">${I("doc")}</div>
   <div class="grow"><div class="t">${esc(r.title)}</div><div class="m">${ago(r.date)} · ${esc(r.file.replace("reports/", ""))}</div></div></div>`;
 
 /* ───────── 화면: 사업 ───────── */
@@ -355,8 +413,8 @@ function viewBiz() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const list = D.ideas.filter((i) => bizFilter === "all" || i.status === bizFilter).sort((a, b) => b.score - a.score);
   const cnt = (s) => D.ideas.filter((i) => s === "all" || i.status === s).length;
-  return `<h1 class="page">사업</h1><p class="sub">발굴 → 생존 테스트 → 실행 → ROI 판정 · 살아남은 것만 진행</p>
-  <button class="btn ghost" style="margin-bottom:12px" data-cmd="test all" data-label="전체 생존 테스트">🧪 전체 생존 테스트 (사업·파이프라인)</button>
+  return `<h1 class="page">사업·수익</h1><p class="sub">발굴 → 생존 테스트 → 실행 → ROI 판정 · 살아남은 것만 진행</p>
+  <button class="btn ghost" style="margin-bottom:12px" data-cmd="test all" data-label="전체 생존 테스트">전체 생존 테스트 (사업·파이프라인)</button>
   <div class="seg">${["all", "active", "candidate", "killed"].map((s) =>
     `<button data-filter="${s}" class="${bizFilter === s ? "on" : ""}">${s === "all" ? "전체" : STATUS[s]} ${cnt(s)}</button>`).join("")}</div>
   ${list.length ? list.map((i) => {
@@ -365,18 +423,18 @@ function viewBiz() {
       <div class="score">${Math.round(i.score)}</div>
       <div class="grow"><div class="t">${esc(i.title)}</div><div class="m">${esc(i.market)} · ${esc(i.platform)} · ${esc(i.model)}</div></div>
       <span class="pill ${esc(i.status)}">${STATUS[i.status] || esc(i.status)}</span></div>
-      ${i.viability ? `<div class="m" style="margin-top:6px">🧪 흑자 확률 ${Math.round(i.viability.sim.p_profit * 100)}% · 90일 ${usd(i.viability.sim.rev_p50)}${i.killed_by ? " · " + esc(i.killed_by) + " 탈락" : ""}</div>` : ""}
+      ${i.viability ? `<div class="m" style="margin-top:6px">흑자 확률 ${Math.round(i.viability.sim.p_profit * 100)}% · 90일 ${usd(i.viability.sim.rev_p50)}${i.killed_by ? " · " + esc(i.killed_by) + " 탈락" : ""}</div>` : ""}
       ${m ? `<div class="chips"><span class="pill">매출 ${usd(m.revenue)}</span><span class="pill ${m.roi >= 0 ? "ok" : "bad"}">ROI ${(m.roi * 100).toFixed(0)}%</span>
         <span class="pill">${m.age}일차</span>${lr ? `<span class="pill ${esc(lr.action)}">${ACTION[lr.action] || ""}</span>` : ""}</div>` : ""}</div>`;
-  }).join("") : empty("💡", "아직 사업 아이디어가 없어요", "AI가 국가별로 돈 되는 사업을 찾아 점수를 매겨요", { attr: 'data-open="scout"', label: "🔎 사업 발굴 시작" })}`;
+  }).join("") : empty("", "아직 사업 아이디어가 없어요", "AI가 국가별로 돈 되는 사업을 찾아 점수를 매겨요", { attr: 'data-open="scout"', label: "사업 발굴 시작" })}`;
 }
 const fileUrl = (f) => `../${f.split("/").map(encodeURIComponent).join("/")}`;
 function viaBox(i) {
   const v = i.viability;
-  if (!v) return i.status === "killed" ? "" : `<div class="field"><label>🧪 생존 테스트</label><div class="card"><div class="m wrap">인터넷 조사 → AI 3개 경쟁 추정 → 2,000번 수익 시뮬레이션으로 살아남을지 판정해요</div>
-    <button class="btn" style="margin-top:12px" data-cmd="test ${esc(i.id)}" data-label="생존 테스트">🧪 테스트하기</button></div></div>`;
+  if (!v) return i.status === "killed" ? "" : `<div class="field"><label>생존 테스트</label><div class="card"><div class="m wrap">인터넷 조사 → AI 3개 경쟁 추정 → 2,000번 수익 시뮬레이션으로 살아남을지 판정해요</div>
+    <button class="btn" style="margin-top:12px" data-cmd="test ${esc(i.id)}" data-label="생존 테스트">테스트하기</button></div></div>`;
   const s = v.sim;
-  return `<div class="field"><label>🧪 생존 테스트 · ${esc(v.date)}</label><div class="card">
+  return `<div class="field"><label>생존 테스트 · ${esc(v.date)}</label><div class="card">
     <div class="row"><span class="pill ${v.pass ? "ok" : v.hold ? "candidate" : "bad"}">${v.pass ? "생존" : v.hold ? "보류" : "탈락"}</span><div class="grow m wrap">${esc(v.why)}</div></div>
     <div class="kv"><div><b>${Math.round(s.p_profit * 100)}%</b><span>흑자 확률</span></div><div><b>${(s.roi_p50 * 100).toFixed(0)}%</b><span>ROI 중앙</span></div>
       <div><b>${usd(s.rev_p50)}</b><span>90일 매출</span></div><div><b>${s.breakeven_p50 > s.days ? "–" : s.breakeven_p50 + "일"}</b><span>손익분기</span></div></div>
@@ -384,27 +442,27 @@ function viaBox(i) {
     ${(v.estimates || []).length ? `<div class="note"><b>AI 경쟁 추정</b>${v.estimates.map((e) => `<div>· ${esc(e.role)} <span class="m">${esc(e.model)}</span> — 가격 ${usd(e.price_usd)}, 전환 ${esc(e.conv_rate_pct)}%, 하루 ${esc(e.visitors_low)}~${esc(e.visitors_high)}명</div>`).join("")}</div>` : ""}
     ${(v.risks || []).length ? `<div class="note"><b>위험</b> ${v.risks.map(esc).join(" · ")}</div>` : ""}
     ${(v.evidence || []).length ? `<div class="note md"><b>근거</b>${md(v.evidence.map((x) => "- " + x).join("\n"))}</div>` : ""}
-    <button class="btn ghost small" style="margin-top:10px" data-cmd="test ${esc(i.id)}" data-label="생존 테스트">${i.status === "killed" ? "🩺 개선해서 살리기" : "🔁 다시 테스트"}</button></div></div>`;
+    <button class="btn ghost small" style="margin-top:10px" data-cmd="test ${esc(i.id)}" data-label="생존 테스트">${i.status === "killed" ? "개선해서 살리기" : "다시 테스트"}</button></div></div>`;
 }
 function upBox(ups, ver) {  // 탈락 → 진단 → 개선안 → 재테스트 기록
   if (!(ups || []).length) return "";
-  return `<div class="field"><label>🔧 자동 개선 기록${ver > 1 ? " · 지금 v" + ver : ""}</label><div class="card">${ups.map((u) => u.error
-    ? `<div class="m">⚠️ 개선안 만들기 실패: ${esc(u.error)}</div>`
+  return `<div class="field"><label>자동 개선 기록${ver > 1 ? " · 지금 v" + ver : ""}</label><div class="card">${ups.map((u) => u.error
+    ? `<div class="m">개선안 만들기 실패: ${esc(u.error)}</div>`
     : `<div class="row" style="align-items:flex-start"><span class="pill ${u.pass ? "ok" : u.adopted ? "candidate" : "bad"}">${u.round}차 ${u.pass ? "생존" : u.adopted ? "채택" : "버림"}</span>
-      <div class="grow"><div class="t wrap">${esc(u.title)}</div><div class="m wrap">🩺 ${esc((u.diagnosis || []).join(" · "))}</div>
-      <div class="m wrap">🔧 ${esc((u.changes || []).join(" · "))}</div><div class="m wrap">📊 ${esc(u.result)}</div></div></div>`).join("")}</div></div>`;
+      <div class="grow"><div class="t wrap">${esc(u.title)}</div><div class="m wrap">${esc((u.diagnosis || []).join(" · "))}</div>
+      <div class="m wrap">${esc((u.changes || []).join(" · "))}</div><div class="m wrap">${esc(u.result)}</div></div></div>`).join("")}</div></div>`;
 }
 function productBox(i) {
   const pr = i.product;
   if (i.status === "killed") return "";
   if (!pr) return `<div class="field"><label>판매할 상품</label><div class="card"><div class="m wrap">AI가 목차·장별 원고·PDF·판매 페이지 문구까지 한 번에 만들어요 (무료 AI 사용, 약 3~5분)</div>
-    <button class="btn" style="margin-top:12px" data-cmd="make ${esc(i.id)}" data-label="상품 만들기">🛠 상품 만들기</button></div></div>`;
+    <button class="btn" style="margin-top:12px" data-cmd="make ${esc(i.id)}" data-label="상품 만들기">상품 만들기</button></div></div>`;
   const listing = `${pr.dir}/판매페이지.md`;
-  return `<div class="field"><label>📦 만든 상품 · ${esc(pr.made)}</label><div class="card"><div class="t wrap">${esc(pr.title)}</div>
+  return `<div class="field"><label>만든 상품 · ${esc(pr.made)}</label><div class="card"><div class="t wrap">${esc(pr.title)}</div>
     <div class="m">${pr.files.length}개 파일</div><div class="btns">
-    ${pr.pdf ? `<a class="btn" style="text-align:center" href="${fileUrl(pr.pdf)}" target="_blank" rel="noopener">📕 PDF 보기</a>` : ""}
-    <button class="btn ghost" data-go="#report=${encodeURIComponent(listing)}">🛒 판매 페이지</button></div>
-    <button class="btn ghost" style="margin-top:8px" data-cmd="make ${esc(i.id)}" data-label="상품 다시 만들기">🔁 다시 만들기</button></div></div>`;
+    ${pr.pdf ? `<a class="btn" style="text-align:center" href="${fileUrl(pr.pdf)}" target="_blank" rel="noopener">PDF 보기</a>` : ""}
+    <button class="btn ghost" data-go="#report=${encodeURIComponent(listing)}">판매 페이지</button></div>
+    <button class="btn ghost" style="margin-top:8px" data-cmd="make ${esc(i.id)}" data-label="상품 다시 만들기">다시 만들기</button></div></div>`;
 }
 function ideaSheet(id) {
   const i = D.ideas.find((x) => x.id === id); if (!i) return "";
@@ -421,9 +479,9 @@ function ideaSheet(id) {
   ${viaBox(i)}
   ${upBox(i.upgrades, i.version)}
   ${productBox(i)}
-  <div class="btns">${i.status === "candidate" ? `<button class="btn" data-cmd="biz approve ${esc(i.id)}" data-label="사업 승인">✅ 승인하고 시작</button>`
-    : `<button class="btn ghost" data-cmd="biz review" data-label="ROI 리뷰">📊 다시 판정</button>`}
-    <button class="btn ghost" data-open="log" data-id="${esc(i.id)}">💵 매출 기록</button></div>`;
+  <div class="btns">${i.status === "candidate" ? `<button class="btn" data-cmd="biz approve ${esc(i.id)}" data-label="사업 승인">승인하고 시작</button>`
+    : `<button class="btn ghost" data-cmd="biz review" data-label="ROI 리뷰">다시 판정</button>`}
+    <button class="btn ghost" data-open="log" data-id="${esc(i.id)}">매출 기록</button></div>`;
 }
 
 /* ───────── 화면: 팀 ───────── */
@@ -431,13 +489,13 @@ function viewTeam() {
   if (D.empty) return `<div class="skeleton"></div>`;
   return `<h1 class="page">팀</h1><p class="sub">점수가 낮은 팀은 프롬프트가 자동으로 업그레이드돼요</p>
   ${D.team.map((t) => `<div class="card"><div class="row">
-    <div class="avatar" style="background:linear-gradient(135deg,hsl(${hue(t.name)} 75% 52%),hsl(${(hue(t.name) + 50) % 360} 70% 45%))">${esc(t.title[0])}</div>
+    <div class="avatar" style="--h:${hue(t.name)}">${esc(t.title[0])}</div>
     <div class="grow"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.name)} · v${t.version} · ${t.model === "auto" ? "무료 AI 우선" : esc(t.model)}</div></div>
     <div class="score">${t.avg ?? "–"}</div></div>
     <div class="bar ${t.avg != null && t.avg < 6.5 ? "bad" : ""}"><i style="width:${(t.avg || 0) * 10}%"></i></div>
-    <div class="chips">${t.tools.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}${t.skills.map((x) => `<span class="pill accent">⚡${esc(x)}</span>`).join("")}</div>
-    ${t.last_feedback ? `<div class="note">💬 ${esc(t.last_feedback)}</div>` : ""}</div>`).join("")}
-  <div class="btns"><button class="btn ghost" data-cmd="agent upgrade" data-label="팀 업그레이드">🧬 팀 업그레이드</button>
+    <div class="chips">${t.tools.map((x) => `<span class="pill">${esc(x)}</span>`).join("")}${t.skills.map((x) => `<span class="pill accent">${esc(x)}</span>`).join("")}</div>
+    ${t.last_feedback ? `<div class="note">${esc(t.last_feedback)}</div>` : ""}</div>`).join("")}
+  <div class="btns"><button class="btn ghost" data-cmd="agent upgrade" data-label="팀 업그레이드">팀 업그레이드</button>
     <button class="btn" data-open="newagent">＋ 새 팀 만들기</button></div>`;
 }
 
@@ -447,47 +505,46 @@ function viewMake() {
   const S = D.studio || {}, av = S.ai_video || {}, L = S.last;
   const chip = (ok, on, off, open) => `<span class="pill ${ok ? "ok" : "candidate"} ${!ok && open ? "tap" : ""}" ${!ok && open ? `data-open="${open}"` : ""}>${ok ? "✓ " + on : "✗ " + off}</span>`;
   const li = L ? (D.commands || []).findIndex((c) => c.ts === L.ts) : -1;
-  return `<div id="runbox">${runCard()}</div>${makeSeg("shorts")}<h1 class="page">🎬 영상 제작</h1><p class="sub">${esc(S.channel || "")} · 매일 아침 ${S.per_day || 1}개 자동 제작</p>
+  return `<div id="runbox">${runCard()}</div><h1 class="page">영상 제작</h1><p class="sub">${esc(S.channel || "")} · 매일 아침 ${S.per_day || 1}개 자동 제작</p>
   <div class="card"><div class="t">준비 상태</div><div class="chips">
     ${chip(S.new_channel, "새 채널 연결됨", "새 채널 미연결 → 비공개로 올림", "newchan")}
     ${chip(S.music, "배경음악", "배경음악 없음(효과음만)", "music")}
     ${chip(av.on, `AI 영상 ${usd(av.spent)}/${usd(av.budget)}`, "AI 영상 꺼짐")}
     ${chip(S.ai_images, "AI 이미지", "AI 이미지 꺼짐")}</div>
-    ${S.concept ? `<div class="note">🧪 ${esc(S.concept)}</div>` : ""}</div>
+    ${S.concept ? `<div class="note">${esc(S.concept)}</div>` : ""}</div>
   <div class="section-title"><h2>지금 만들기</h2></div>
   <div class="card"><div class="field" style="margin-top:0"><label>주제 (비우면 AI가 인기 영상 분석해서 골라요)</label>
     <input id="vTopic" maxlength="120" placeholder="예: AI한테 내 하루 일정 짜달라 했더니"></div>
-    <div class="btns"><button class="btn ghost" id="vTest">🔒 테스트</button><button class="btn" id="vMake">🚀 만들기</button></div>
+    <div class="btns"><button class="btn ghost" id="vTest">테스트</button><button class="btn" id="vMake">만들기</button></div>
     <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘영상확인’에 떠요</div></div>
-  <div class="card"><div class="t">🎞 시네마틱 다큐 (얼굴 없는 채널)</div>
+  <div class="card"><div class="t">시네마틱 다큐 (얼굴 없는 채널)</div>
     <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘영상확인’에 떠요(업로드는 안 함)</div>
     <input id="fmTopic" maxlength="120" style="margin-top:8px;width:100%" placeholder="예: 커피 한 잔이 만들어지기까지">
-    <div class="chips" id="fmAsp" style="margin-top:8px"><button class="pill accent" data-lk="16:9">🖥 가로 16:9</button><button class="pill" data-lk="9:16">📱 세로 9:16</button></div>
+    <div class="chips" id="fmAsp" style="margin-top:8px"><button class="pill accent" data-lk="16:9">가로 16:9</button><button class="pill" data-lk="9:16">세로 9:16</button></div>
     <div class="chips" id="fmLook" style="margin-top:6px"><button class="pill accent" data-lk="studio">스튜디오</button><button class="pill" data-lk="night">밤</button><button class="pill" data-lk="blueprint">설계도</button><button class="pill" data-lk="paper">종이</button><button class="pill" data-lk="charcoal">차콜</button></div>
-    <div class="btns" style="margin-top:8px"><button class="btn ghost" id="fmPc">🖥 PC 영상공장</button><button class="btn" id="fmBtn">🎞 클라우드 제작</button></div>
+    <div class="btns" style="margin-top:8px"><button class="btn ghost" id="fmPc">PC 영상공장</button><button class="btn" id="fmBtn">클라우드 제작</button></div>
     <div class="m" style="margin-top:6px">PC 영상공장 = 대본은 여기서, 렌더·목소리(Supertonic)는 PC에서 → '방금 만든 영상'</div></div>
-  <div class="card"><div class="t">🖥 PC 렌더 쇼츠 (호러 3D · AI 뉴스)</div>
+  <div class="card"><div class="t">PC 렌더 쇼츠 (호러 3D · AI 뉴스)</div>
     <div class="m">대본은 여기서 만들고, 렌더는 PC(영상 공장)에서 — PC에서 run_local_jobs.bat 실행하면 '방금 만든 영상'으로 와요</div>
-    <div class="chips" id="lcKind"><button class="pill accent" data-lk="horror">👻 호러 3D</button><button class="pill" data-lk="ainews">📰 AI 뉴스</button></div>
+    <div class="chips" id="lcKind"><button class="pill accent" data-lk="horror">호러 3D</button><button class="pill" data-lk="ainews">AI 뉴스</button></div>
     <input id="lcBrief" maxlength="160" style="margin-top:8px;width:100%" placeholder="브리프 (예: 아파트 복도 불이 하나씩 켜지는 이야기)">
-    <button class="btn small" id="lcBtn" style="margin-top:8px;width:100%">📝 대본 만들고 PC 대기열에</button>
+    <button class="btn small" id="lcBtn" style="margin-top:8px;width:100%">대본 만들고 PC 대기열에</button>
     ${(D.local_jobs || []).length ? D.local_jobs.slice(0, 4).map((j) => `<div class="row" style="padding:6px 0"><span class="pill ${j.status === "done" ? "ok" : j.status === "failed" ? "bad" : "candidate"}">${{ done: "완료", failed: "실패", pending: "PC 대기" }[j.status] || j.status}</span>
       <div class="grow"><div class="t">${esc(j.title)}</div><div class="m">${esc(j.kind)}${j.mb ? " · " + j.mb + "MB" : ""}</div></div></div>`).join("") : ""}</div>
   <div class="quick" style="margin-top:10px">
-    <button class="qbtn" data-cmd="benchmark" data-label="인기 영상 분석"><span class="ico">📈</span>인기 영상 분석</button>
-    <button class="qbtn" data-go="#videos"><span class="ico">▶️</span>영상 확인</button>
-    <button class="qbtn" data-open="music"><span class="ico">🎵</span>음악 등록</button></div>
+    <button class="qbtn" data-cmd="benchmark" data-label="인기 영상 분석"><span class="ico">${I("trend")}</span>인기 영상 분석</button>
+    <button class="qbtn" data-go="#videos"><span class="ico">${I("play")}</span>영상 확인</button>
+    <button class="qbtn" data-open="music"><span class="ico">${I("music")}</span>음악 등록</button></div>
   ${L ? `<div class="section-title"><h2>최근 제작 결과</h2></div><div class="card">${li >= 0 ? cmdRow(L, li)
     : `<div class="row"><span class="dot ${L.ok ? "" : "bad"}"></span><div class="grow"><div class="t">${esc(cmdName(L.cmd))}</div><div class="m">${ago(L.ts)}</div></div></div>`}</div>` : ""}
   <div class="section-title"><h2>대기 중인 대본 ${S.queue_total || 0}개</h2></div>
   ${(S.queue || []).length ? `<div class="card">${S.queue.map((x) => `<div class="row"><div class="score" style="color:${x.score < 50 ? "var(--warn)" : "var(--ok)"}">${x.score}</div>
-      <div class="grow"><div class="t">${esc(x.title)}</div><div class="m clamp2">🎣 ${esc(x.hook)} · ${x.lines}문장</div></div>
+      <div class="grow"><div class="t">${esc(x.title)}</div><div class="m clamp2">${esc(x.hook)} · ${x.lines}문장</div></div>
       <button class="btn small ghost" data-cmd="shorts --skip ${esc(x.id)}" data-label="대본 빼기">빼기</button></div>`).join("")}
     <div class="note">숫자 = 훅 점수 · 50점 미만은 AI가 고쳐 쓰고 만들어요 · 최신 대본부터 제작</div></div>`
-    : empty("📝", "대기 중인 대본이 없어요", "만들기를 누르면 AI가 대본부터 써요")}`;
+    : empty("", "대기 중인 대본이 없어요", "만들기를 누르면 AI가 대본부터 써요")}`;
 }
 
-const makeSeg = (on) => `<div class="seg"><a href="#make" class="${on === "shorts" ? "on" : ""}">🎬 정보 숏츠</a><a href="#story" class="${on === "story" ? "on" : ""}">🎭 AI 실사 스토리</a></div>`;
 const GENRES = ["판타지", "SCP 인터뷰", "로맨스", "호러", "SF", "학원물", "어린이 동화"];
 
 /* ───────── 화면: AI 실사 스토리 ───────── */
@@ -495,15 +552,15 @@ function viewStory() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const SS = D.stories || [], S = D.studio || {};
   const imgUrl = (p) => `../${p.split("/").map(encodeURIComponent).join("/")}`;
-  return `<div id="runbox">${runCard()}</div>${makeSeg("story")}<h1 class="page">🎭 AI 실사 스토리</h1>
+  return `<div id="runbox">${runCard()}</div><h1 class="page">AI 실사 스토리</h1>
   <p class="sub">인물 사진을 먼저 만들고 장면마다 같은 얼굴로 그려요 · 대본 Fable(없으면 무료 AI) · 그림 Gemini · 인물별 목소리</p>
   ${(() => { const ch = (D.channels || []).find((c) => c.id === "youtube_story");
     return ch ? `<div class="chips"><span class="pill ${ch.ready ? "ok" : "candidate"} ${ch.ready ? "" : "tap"}" ${ch.ready ? "" : 'data-open="storychan"'}>${ch.ready ? "✓ " + esc(ch.name) + " 연결됨" : "✗ 스토리 채널 미연결 → 비공개로 올림 (눌러서 방법 보기)"}</span></div>` : ""; })()}
-  ${S.ai_images ? "" : `<div class="note">⚠️ AI 이미지가 꺼져 있어요</div>`}
+  ${S.ai_images ? "" : `<div class="note">AI 이미지가 꺼져 있어요</div>`}
   <div class="card"><div class="field" style="margin-top:0"><label>새 시리즈 — 한 줄 줄거리</label>
     <input id="stLog" maxlength="160" placeholder="예: 시골 소녀가 아무도 못 뽑던 바위 속 검을 뽑아버린다"></div>
     <div class="chips" id="stGenre">${GENRES.map((g, k) => `<button class="pill ${k ? "" : "accent"}" data-genre="${esc(g)}">${esc(g)}</button>`).join("")}</div>
-    <button class="btn" id="stNew" style="margin-top:12px;width:100%">🎬 시리즈 만들고 1화 제작</button>
+    <button class="btn" id="stNew" style="margin-top:12px;width:100%">시리즈 만들고 1화 제작</button>
     <div class="m" style="margin-top:8px">인물 설정 → 인물 사진 → 1화 대본 → 장면 이미지 → 목소리·자막·음악 → 업로드 · 약 6~10분<br>
     오리지널 캐릭터만 써요(기존 작품 캐릭터는 저작권 문제로 제외)</div></div>
   <div class="section-title"><h2>내 시리즈 ${SS.length}개</h2></div>
@@ -516,43 +573,43 @@ function viewStory() {
     ${geminiBox(b)}
     ${b.episodes.length ? `<div class="eps">${b.episodes.map((e) => `<a class="ep" ${e.video ? `href="https://youtube.com/shorts/${encodeURIComponent(e.video)}" target="_blank" rel="noopener"` : ""}>
       <b>${e.n}화</b><span>${esc(e.title)}</span><small>${e.video ? "▶ 보기" : e.uploaded ? "" : "업로드 전"}</small></a>`).join("")}</div>` : ""}</div>`).join("")
-    : empty("🎭", "아직 시리즈가 없어요", "한 줄 줄거리를 넣고 만들기를 누르면 1화까지 자동으로 만들어요")}`;
+    : empty("", "아직 시리즈가 없어요", "한 줄 줄거리를 넣고 만들기를 누르면 1화까지 자동으로 만들어요")}`;
 }
 
 function geminiBox(b) {  // 폰 Gemini 앱(플러스)으로 장면 영상을 만들어 올리면, 목소리·자막·음악·업로드는 자동
   const imgUrl = (p) => `../${p.split("/").map(encodeURIComponent).join("/")}`;
-  if (!b.plan) return `<div class="gem"><div class="t">🎬 Google Flow로 말하는 장면 만들기 (플러스 구독)</div>
+  if (!b.plan) return `<div class="gem"><div class="t">Google Flow로 말하는 장면 만들기 (플러스 구독)</div>
     <div class="m">다음 화 대본과 장면별 프롬프트(대사 포함)를 먼저 만들어요 → Flow에서 인물 사진을 재료로 넣고 생성 → 여기 올리기 → 목소리·음악·업로드 자동</div>
-    <button class="btn small ghost" style="margin-top:8px" data-cmd="story plan ${esc(b.slug)}" data-label="Flow 장면용 대본">📝 ${b.episodes.length + 1}화 Flow 장면 프롬프트 만들기</button></div>`;
+    <button class="btn small ghost" style="margin-top:8px" data-cmd="story plan ${esc(b.slug)}" data-label="Flow 장면용 대본">${b.episodes.length + 1}화 Flow 장면 프롬프트 만들기</button></div>`;
   const P = b.plan, up = P.scenes.filter((s) => s.clip).length;
-  return `<div class="gem"><div class="t">🎬 ${P.n}화 '${esc(P.title)}' — Flow 장면 ${up}/${P.scenes.length}개 올림</div>
+  return `<div class="gem"><div class="t">${P.n}화 '${esc(P.title)}' — Flow 장면 ${up}/${P.scenes.length}개 올림</div>
     <ol class="steps-ol" style="font-size:12px;margin:6px 0"><li>인물 사진을 길게 눌러 저장</li>
-      <li><a href="${esc(store.get("flow_url") || "https://labs.google/fx/tools/flow")}" target="_blank" rel="noopener">${store.get("flow_url") ? "내 Flow 프로젝트" : "Google Flow"}</a> → <b>재료로 동영상(Ingredients)</b> → 사진 첨부 + 📋 프롬프트 붙여넣기 → 세로 9:16 → 생성 → 다운로드 (Gemini 앱 동영상도 가능)</li>
-      <li>⬆️ 영상 올리기 — 대사 장면은 영상 속 목소리를 그대로 써요 · 못 만든 장면은 자동으로 채워요</li></ol>
-    ${P.scenes.some((s) => s.flow) ? `<div class="m" style="margin:4px 0">⭐ 표시 장면 ${P.scenes.filter((s) => s.flow).length}개(대사·첫 장면·마지막)부터 Flow로 만드세요 — 크레딧이 모자라면 나머지는 자동으로 채워요</div>` : ""}
-    ${P.scenes.map((s) => `<div class="gem-sc ${s.clip ? "done" : ""}"><b>${s.flow ? "⭐" : ""}${s.i + 1}</b><div class="grow"><div class="t wrap">${esc(s.line)}</div>
+      <li><a href="${esc(store.get("flow_url") || "https://labs.google/fx/tools/flow")}" target="_blank" rel="noopener">${store.get("flow_url") ? "내 Flow 프로젝트" : "Google Flow"}</a> → <b>재료로 동영상(Ingredients)</b> → 사진 첨부 + 프롬프트 붙여넣기 → 세로 9:16 → 생성 → 다운로드 (Gemini 앱 동영상도 가능)</li>
+      <li>영상 올리기 — 대사 장면은 영상 속 목소리를 그대로 써요 · 못 만든 장면은 자동으로 채워요</li></ol>
+    ${P.scenes.some((s) => s.flow) ? `<div class="m" style="margin:4px 0">표시 장면 ${P.scenes.filter((s) => s.flow).length}개(대사·첫 장면·마지막)부터 Flow로 만드세요 — 크레딧이 모자라면 나머지는 자동으로 채워요</div>` : ""}
+    ${P.scenes.map((s) => `<div class="gem-sc ${s.clip ? "done" : ""}"><b class="${s.flow ? "star" : ""}">${s.i + 1}</b><div class="grow"><div class="t wrap">${esc(s.line)}</div>
       ${s.ingredients ? `<div class="m wrap" style="font-size:11px">${esc(s.ingredients)}</div>` : ""}
       <div class="gem-refs">${(s.refs || []).map((r) => `<img src="${imgUrl(r)}" alt="인물 사진 — 길게 눌러 저장">`).join("")}</div>
-      <div class="btns" style="grid-template-columns:1fr 1fr;margin-top:6px"><button class="btn small ghost" data-copy="${esc(s.prompt)}">📋 프롬프트</button>
-      <label class="btn small ${s.clip ? "ghost" : ""}" style="text-align:center">${s.clip ? "✓ 다시 올리기" : "⬆️ 영상 올리기"}<input type="file" accept="video/*" hidden
+      <div class="btns" style="grid-template-columns:1fr 1fr;margin-top:6px"><button class="btn small ghost" data-copy="${esc(s.prompt)}">프롬프트</button>
+      <label class="btn small ${s.clip ? "ghost" : ""}" style="text-align:center">${s.clip ? "✓ 다시 올리기" : "영상 올리기"}<input type="file" accept="video/*" hidden
         data-upslug="${esc(b.slug)}" data-upn="${P.n}" data-upi="${s.i}"></label></div></div></div>`).join("")}
-    <div class="btns" style="margin-top:10px"><a class="btn ghost" style="text-align:center" href="${esc(store.get("flow_url") || "https://labs.google/fx/tools/flow")}" target="_blank" rel="noopener">🎬 ${store.get("flow_url") ? "내 Flow 프로젝트 열기" : "Flow 열기"}</a>
-      <button class="btn ghost" data-copy="${esc(P.scenes.map((s) => `[장면 ${s.i + 1}] ${s.ingredients ? s.ingredients + "\n" : ""}${s.prompt}`).join("\n\n"))}">📋 프롬프트 전부 복사</button></div>
-    <button class="btn" style="margin-top:10px;width:100%" data-cmd="story render ${esc(b.slug)}" data-label="${esc(b.title)} ${P.n}화 완성">🤖 ${P.n}화 자동 완성하기</button>
-    <p class="note" style="margin-top:6px">누르면 끝까지 자동: 올린 영상 → (결제 연결 시) ⭐장면부터 같은 구글 영상 AI로 자동 생성(월 예산 안) → 나머지 무료 영상·그림 → 목소리·소리·업로드</p></div>`;
+    <div class="btns" style="margin-top:10px"><a class="btn ghost" style="text-align:center" href="${esc(store.get("flow_url") || "https://labs.google/fx/tools/flow")}" target="_blank" rel="noopener">${store.get("flow_url") ? "내 Flow 프로젝트 열기" : "Flow 열기"}</a>
+      <button class="btn ghost" data-copy="${esc(P.scenes.map((s) => `[장면 ${s.i + 1}] ${s.ingredients ? s.ingredients + "\n" : ""}${s.prompt}`).join("\n\n"))}">프롬프트 전부 복사</button></div>
+    <button class="btn" style="margin-top:10px;width:100%" data-cmd="story render ${esc(b.slug)}" data-label="${esc(b.title)} ${P.n}화 완성">${P.n}화 자동 완성하기</button>
+    <p class="note" style="margin-top:6px">누르면 끝까지 자동: 올린 영상 → (결제 연결 시) 장면부터 같은 구글 영상 AI로 자동 생성(월 예산 안) → 나머지 무료 영상·그림 → 목소리·소리·업로드</p></div>`;
 }
 async function uploadClip(input) {
   const f = input.files[0]; if (!f) return;
   if (!token()) return openSheet(noTokenSheet(""));
   if (f.size > 45e6) return toast("45MB 이하 영상만 올릴 수 있어요");
   const path = `stories/${input.dataset.upslug}/clips/ep${String(input.dataset.upn).padStart(2, "0")}-${String(input.dataset.upi).padStart(2, "0")}.mp4`;
-  toast(`⬆️ 올리는 중… (${(f.size / 1e6).toFixed(1)}MB)`);
+  toast(`올리는 중… (${(f.size / 1e6).toFixed(1)}MB)`);
   const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
   let sha;
   try { sha = (await gh(`/repos/${REPO}/contents/${path}?ref=main`)).sha; } catch { /* 처음 올림 */ }
   try {
     await gh(`/repos/${REPO}/contents/${path}`, { method: "PUT", body: JSON.stringify({ message: `story clip ${path}`, content: b64, branch: "main", ...(sha ? { sha } : {}) }) });
-    toast("✅ 장면 영상 올림 — 1~2분 뒤 새로고침하면 ✓ 표시");
+    toast("장면 영상 올림 — 1~2분 뒤 새로고침하면 ✓ 표시");
   } catch (e) {
     const c = String(e.message).slice(0, 3);
     openSheet(c === "403" || c === "404" ? `<h3>올리기 권한이 필요해요</h3><ol class="steps-ol"><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens">GitHub 토큰 설정</a> → 쓰고 있는 토큰 → Edit</li>
@@ -565,22 +622,22 @@ document.addEventListener("change", (e) => { if (e.target.dataset && e.target.da
 const CHAR_KINDS = [["", "본 사진"], ["talk", "대사 얼굴"], ["smile", "표정"], ["side", "옆모습"]];
 function castBox(b) {
   const imgUrl = (p) => `../${p.split("/").map(encodeURIComponent).join("/")}`;
-  return `<div class="cast">${b.characters.map((c) => `<div>${c.img ? `<img src="${imgUrl(c.img)}" alt="" loading="lazy">` : `<span class="noimg">🧑</span>`}<b>${esc(c.name)}${c.flow ? ' <span class="pill ok" style="font-size:10px;padding:1px 5px">flow</span>' : ""}</b><small>${esc(c.role)}</small></div>`).join("")}</div>
-    <details class="gem" style="margin-top:8px"><summary class="t">🧑‍🎨 캐릭터 카드 · Flow 이미지 올리기</summary>
+  return `<div class="cast">${b.characters.map((c) => `<div>${c.img ? `<img src="${imgUrl(c.img)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}<b>${esc(c.name)}${c.flow ? ' <span class="pill ok" style="font-size:10px;padding:1px 5px">flow</span>' : ""}</b><small>${esc(c.role)}</small></div>`).join("")}</div>
+    <details class="gem" style="margin-top:8px"><summary class="t">캐릭터 카드 · Flow 이미지 올리기</summary>
     <div class="m">Flow에서 받은 캐릭터 이미지를 올리면 자동 사진보다 먼저 쓰고, 모든 회차·장면에 같은 얼굴·옷으로 넣어요</div>
     ${b.characters.map((c) => `<div class="gem-sc"><div class="grow"><div class="t">${esc(c.name)} <small>(${esc(c.id || "")})</small> ${c.flow ? "✓ Flow 원본" : "자동 생성 사진"}</div>
       <div class="gem-refs">${(c.extra || []).map((x) => `<img src="${imgUrl(x.img)}" alt="${esc(x.kind)}" title="${esc(x.kind)}${x.flow ? " · flow" : ""}">`).join("")}</div>
-      <div class="m wrap" style="font-size:11px">🔒 ${esc(c.lock || "")}</div>
-      <div class="btns" style="grid-template-columns:repeat(4,1fr);margin-top:6px">${CHAR_KINDS.map(([k, lab]) => `<label class="btn small ghost" style="text-align:center;font-size:11px">⬆️ ${lab}<input type="file" accept="image/*" hidden
+      <div class="m wrap" style="font-size:11px">${esc(c.lock || "")}</div>
+      <div class="btns" style="grid-template-columns:repeat(4,1fr);margin-top:6px">${CHAR_KINDS.map(([k, lab]) => `<label class="btn small ghost" style="text-align:center;font-size:11px">${lab}<input type="file" accept="image/*" hidden
         data-charslug="${esc(b.slug)}" data-charid="${esc(c.id || "")}" data-charkind="${k}"></label>`).join("")}</div></div></div>`).join("")}</details>`;
 }
 function checkBox(b) {
   const C = b.check, T = b.threads || [];
   if (!C && !T.length) return "";
-  return `<div class="gem" style="margin-top:8px"><div class="t">🧭 일관성 점검 ${C ? `(${C.n}화 · ${esc(C.by)})` : ""}</div>
-    ${C ? `<div class="m">${C.ok ? "✅ 설정집·장부와 맞아요" : `⚠️ ${C.issues.length}건 발견${C.rewrote ? " → AI가 고쳐 다시 씀" : ""}`} · 검사: ${esc((C.items || []).join("·"))}</div>
+  return `<div class="gem" style="margin-top:8px"><div class="t">일관성 점검 ${C ? `(${C.n}화 · ${esc(C.by)})` : ""}</div>
+    ${C ? `<div class="m">${C.ok ? "설정집·장부와 맞아요" : `${C.issues.length}건 발견${C.rewrote ? " → AI가 고쳐 다시 씀" : ""}`} · 검사: ${esc((C.items || []).join("·"))}</div>
     ${(C.issues || []).map((x) => `<div class="m wrap" style="font-size:12px">• [${esc(x.type || "")}${x.scene ? " " + x.scene + "장면" : ""}] ${esc(x.detail || "")}</div>`).join("")}` : ""}
-    ${T.length ? `<div class="m wrap" style="margin-top:4px">🧵 남은 떡밥: ${T.map(esc).join(" · ")}</div>` : ""}</div>`;
+    ${T.length ? `<div class="m wrap" style="margin-top:4px">남은 떡밥: ${T.map(esc).join(" · ")}</div>` : ""}</div>`;
 }
 function toJpeg(f, max = 1280) {  // 폰 사진(png·webp·heic 미리보기 등) → jpg로 줄여서
   return new Promise((ok, no) => { const u = URL.createObjectURL(f), im = new Image();
@@ -598,11 +655,11 @@ async function uploadChar(input) {
   const f = input.files[0]; if (!f) return;
   if (!token()) return openSheet(noTokenSheet(""));
   const d = input.dataset, base = `stories/${d.charslug}/chars/${d.charid}${d.charkind ? "-" + d.charkind : ""}`;
-  toast("⬆️ 캐릭터 이미지 올리는 중…");
+  toast("캐릭터 이미지 올리는 중…");
   try {
     await putRepo(`${base}.jpg`, await toJpeg(f), `story char ${base}.jpg (flow)`);
     await putRepo(`${base}.flow`, btoa(new Date().toISOString() + " flow\n"), `story char flow mark ${base}`);
-    toast("✅ Flow 캐릭터 이미지 올림 — 다음 장면부터 이 얼굴을 써요");
+    toast("Flow 캐릭터 이미지 올림 — 다음 장면부터 이 얼굴을 써요");
   } catch (e) {
     openSheet(`<h3>올리기 실패</h3><p class="sub">${esc(e.message)}</p><p class="sub">토큰에 Contents: Read and write 권한이 필요해요</p>`);
   }
@@ -615,22 +672,22 @@ function viewVideos() {
   const V = D.videos || [], views = V.reduce((a, v) => a + v.views, 0);
   const best = V.slice().sort((a, b) => b.views - a.views)[0];
   const yid = (v) => encodeURIComponent(v.id);
-  return `<h1 class="page">▶️ 영상 확인</h1><p class="sub">누르면 바로 재생 · 조회수는 매일 아침 갱신</p>
+  return `<h1 class="page">확인·올리기</h1><p class="sub">올리기 대기 영상 확인 · 누르면 바로 재생 · 조회수는 매일 아침 갱신</p>
   ${upQueueBlock()}
-  <div class="kpis"><div class="card kpi"><div class="lbl">🎞️ 올린 영상</div><div class="num">${V.length}</div></div>
-    <div class="card kpi"><div class="lbl">👀 총 조회수</div><div class="num">${views.toLocaleString()}</div></div></div>
-  ${(D.previews || []).length ? `<div class="section-title"><h2>🆕 방금 만든 영상 (미리보기)</h2></div><div class="pv">${D.previews.map((p) => `
+  <div class="kpis"><div class="card kpi"><div class="lbl">올린 영상</div><div class="num">${V.length}</div></div>
+    <div class="card kpi"><div class="lbl">총 조회수</div><div class="num">${views.toLocaleString()}</div></div></div>
+  ${(D.previews || []).length ? `<div class="section-title"><h2>방금 만든 영상 (미리보기)</h2></div><div class="pv">${D.previews.map((p) => `
     <div class="pv-item"><div class="pv-wrap"><video src="previews/${encodeURIComponent(p.file)}" controls playsinline preload="metadata" data-pvfile="${esc(p.file)}"></video></div>
       <div class="t clamp2">${esc(p.title)}</div><div class="m">${esc(p.date)}</div>
-      <button class="btn small ghost" style="margin-top:6px;width:100%" data-pin="${esc(p.file)}">📍 고칠 곳 찍기</button></div>`).join("")}</div>
-    <p class="sub" style="margin-top:4px">📍 누르고 → 영상을 멈춘 화면에서 고칠 자리를 톡 → 한 줄 메모 · 다음 영상부터 반영돼요</p>` : ""}
-  ${best && best.views ? `<div class="card" style="margin-top:10px"><div class="m">🏆 최고 조회</div><div class="t">${esc(best.title)} · ${best.views.toLocaleString()}회</div></div>` : ""}
+      <button class="btn small ghost" style="margin-top:6px;width:100%" data-pin="${esc(p.file)}">고칠 곳 찍기</button></div>`).join("")}</div>
+    <p class="sub" style="margin-top:4px">누르고 → 영상을 멈춘 화면에서 고칠 자리를 톡 → 한 줄 메모 · 다음 영상부터 반영돼요</p>` : ""}
+  ${best && best.views ? `<div class="card" style="margin-top:10px"><div class="m">최고 조회</div><div class="t">${esc(best.title)} · ${best.views.toLocaleString()}회</div></div>` : ""}
   ${V.length ? `<div class="vgrid">${V.map((v, k) => `<a class="vcard" href="https://youtube.com/shorts/${yid(v)}" target="_blank" rel="noopener noreferrer" data-video="${k}">
       <div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${yid(v)}/oardefault.jpg" data-fb="https://i.ytimg.com/vi/${yid(v)}/hqdefault.jpg">
-      ${v.private ? '<span class="badge">🔒 비공개</span>' : ""}<span class="views">▶ ${v.views.toLocaleString()}</span></div>
-      <div class="t clamp2">${esc(v.title)}</div><div class="m">❤ ${v.likes}${v.date ? " · " + esc(v.date.slice(5)) : ""}${v.channel === "new" ? " · F ai-LAB" : v.channel === "story" ? " · 드라마 채널" : ""}</div></a>`).join("")}</div>`
-    : empty("🎞️", "아직 올린 영상이 없어요", "영상제작에서 만들기를 눌러보세요", { attr: 'data-go="#make"', label: "🎬 영상 만들러 가기" })}
-  <div class="btns"><a class="btn ghost" href="https://studio.youtube.com/" target="_blank" rel="noopener">📊 유튜브 스튜디오</a></div>`;
+      ${v.private ? '<span class="badge">비공개</span>' : ""}<span class="views">▶ ${v.views.toLocaleString()}</span></div>
+      <div class="t clamp2">${esc(v.title)}</div><div class="m">${v.likes}${v.date ? " · " + esc(v.date.slice(5)) : ""}${v.channel === "new" ? " · F ai-LAB" : v.channel === "story" ? " · 드라마 채널" : ""}</div></a>`).join("")}</div>`
+    : empty("", "아직 올린 영상이 없어요", "영상제작에서 만들기를 눌러보세요", { attr: 'data-go="#make"', label: "영상 만들러 가기" })}
+  <div class="btns"><a class="btn ghost" href="https://studio.youtube.com/" target="_blank" rel="noopener">유튜브 스튜디오</a></div>`;
 }
 
 /* ───────── 영상 올리기 대기열: 영상마다 민님이 '올리기'를 눌러야만 올라감 ───────── */
@@ -648,10 +705,10 @@ function upQueueBlock() {
       <div class="grow"><div class="t clamp2">${esc(it.title_edit || it.title)}</div>
       <div class="m"><span class="dot ${dot}"></span>${lb} · ${it.source === "dot" ? "도트 원리" : "로블록스"}${it.channel ? " · " + esc((UPCH.find((c) => c.key === it.channel) || {}).name || it.channel) : ""}</div>
       ${it.status === "failed" && it.error ? `<div class="m" style="color:var(--bad,#d33)">${esc(it.error)}</div>` : ""}
-      ${it.locked_private ? `<div class="m">🔒 구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
+      ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
-      ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">✅ 확인하고 올리기</button>`}</div>`; };
-  return `<div class="section-title"><h2>📤 올리기 대기 (${wait.length})</h2><button data-upbuild="1">🔄 새로고침</button></div>
+      ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
+  return `<div class="section-title"><h2>올리기 대기 (${wait.length})</h2><button data-upbuild="1">새로고침</button></div>
     ${wait.length ? wait.map(card).join("") : `<div class="card"><div class="m">올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요.</div></div>`}
     ${done.length ? `<details style="margin:6px 0 14px"><summary class="m">올린 영상 ${done.length}편</summary>${done.map(card).join("")}</details>` : ""}
     <p class="sub"><a href="#" data-uphelp="1">채널 연결하는 법</a></p>`;
@@ -661,22 +718,22 @@ function upSheet(id) {
   const def = it.channel || upDefaultCh(it);
   const chBtns = UPCH.map((c) => { const l = upLinked(c.key);
     return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
-  return `<h3>📤 올리기 전 확인</h3>
+  return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
   <div class="field"><label>제목</label><input id="upTitle" maxlength="100" value="${esc(it.title_edit || it.title)}"></div>
   <div class="field"><label>설명</label><div class="card md" style="max-height:160px;overflow:auto;white-space:pre-wrap">${esc(it.description || "(없음)")}</div></div>
   <div class="field"><label>태그</label><div class="m">${(it.tags || []).map((t) => "#" + esc(t)).join(" ") || "(없음)"}</div></div>
-  <div class="field"><label>설정</label><div class="m">🌐 공개 · 👶 아동용 아님 · 🤖 AI 제작 표시 켬</div></div>
+  <div class="field"><label>설정</label><div class="m">공개 · 아동용 아님 · AI 제작 표시 켬</div></div>
   <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">채널 목록이 없어요</span>'}</div></div>
-  <button class="btn" id="upGo" data-id="${esc(it.id)}" style="width:100%">✅ 이 영상 올리기</button>
-  <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">📱 폰 유튜브 앱으로 직접 올리기</button>
+  <button class="btn" id="upGo" data-id="${esc(it.id)}" style="width:100%">이 영상 올리기</button>
+  <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">폰 유튜브 앱으로 직접 올리기</button>
   <p class="note">'이 영상 올리기'는 이 한 편만 올려요. 같은 영상은 두 번 올라가지 않아요.</p>`;
 }
-const upHelpSheet = () => `<h3>🔗 채널 연결하는 법</h3>
+const upHelpSheet = () => `<h3>채널 연결하는 법</h3>
   <p class="sub" style="margin:0">예전 숏츠를 올리던 자비스 구글 통로를 그대로 써요. 채널마다 한 번씩만 하면 돼요.</p>
   <ol class="steps-ol">
   <li><b>PC에서:</b> 링크 메인 저장소 tools/google_login 폴더의 ${UPCH.filter((c) => c.sources && c.sources.length).map((c) => `<b>google_login_${esc(c.key)}.bat</b>`).join(", ")} 더블클릭 → 브라우저에서 그 채널 선택 → 허용</li>
-  <li>키는 GitHub에 자동 저장돼요. 자동 저장이 안 되면 창에 나온 값을 ${UPCH.map((c) => `<button class="btn small ghost" data-sec="YT_REFRESH_${esc(c.key.toUpperCase())}">🔑 YT_REFRESH_${esc(c.key.toUpperCase())}</button>`).join(" ")} 에 붙여넣기</li>
+  <li>키는 GitHub에 자동 저장돼요. 자동 저장이 안 되면 창에 나온 값을 ${UPCH.map((c) => `<button class="btn small ghost" data-sec="YT_REFRESH_${esc(c.key.toUpperCase())}">YT_REFRESH_${esc(c.key.toUpperCase())}</button>`).join(" ")} 에 붙여넣기</li>
   </ol>
   <p class="note">하루 약 6편까지 올라가요(구글 하루 한도). 폰 유튜브 앱으로 직접 올리기는 연결 없이 언제나 돼요.</p>`;
 async function upGo(id) {
@@ -697,7 +754,7 @@ async function upGo(id) {
     await gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST",
       body: JSON.stringify({ ref: "main", inputs: { action: "upload", item: id, channel: ch } }) });
     it.status = "uploading"; it.channel = ch; closeSheet(); render();
-    toast("🚀 올리기 시작 — 1~3분 뒤 새로고침하면 결과가 떠요");
+    toast("올리기 시작 — 1~3분 뒤 새로고침하면 결과가 떠요");
   } catch (e) { openSheet(tokenFixSheet(String(e.message).slice(0, 3))); }
 }
 async function upShare(id) {
@@ -714,104 +771,116 @@ async function upShare(id) {
   try {
     const r = await fetch(it.video_url); if (!r.ok) throw new Error(r.status);
     UPSHARE = { id, file: new File([await r.blob()], (it.id || "video") + ".mp4", { type: "video/mp4" }) };
-    b.disabled = false; b.textContent = "📱 유튜브 앱으로 보내기 (한 번 더 누르기)"; toast("제목·설명을 복사했어요");
-  } catch { b.disabled = false; b.textContent = "📱 폰 유튜브 앱으로 직접 올리기"; toast("영상을 못 받았어요 — 잠시 후 다시 해 주세요"); }
+    b.disabled = false; b.textContent = "유튜브 앱으로 보내기 (한 번 더 누르기)"; toast("제목·설명을 복사했어요");
+  } catch { b.disabled = false; b.textContent = "폰 유튜브 앱으로 직접 올리기"; toast("영상을 못 받았어요 — 잠시 후 다시 해 주세요"); }
 }
 async function upBuild() {
   if (!token()) return openSheet(noTokenSheet(""));
   try { await gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { action: "build", item: "", channel: "" } }) });
-    toast("🔄 대기열 새로고침 중 — 1분 뒤 화면을 당겨 새로고침하세요"); } catch (e) { openSheet(tokenFixSheet(String(e.message).slice(0, 3))); }
+    toast("대기열 새로고침 중 — 1분 뒤 화면을 당겨 새로고침하세요"); } catch (e) { openSheet(tokenFixSheet(String(e.message).slice(0, 3))); }
 }
 
-/* ───────── 화면: 파이프라인 (영상 외 자동화) ───────── */
-function viewPipes() {
+/* ───────── 화면: 판매·주문 / 파이프라인 ───────── */
+function viewSales() {
   if (D.empty) return `<div class="skeleton"></div>`;
-  return `<div class="card money-card"><div class="t">💼 크몽에서 바로 팔기 (판매 글 5개 준비 완료)</div>
-    <div class="m">리뷰 답글 · 외국인 안내문 번역 · 블로그 원고 · 상세페이지 · 전자책 — 제목·가격·설명은 복사 버튼, 썸네일은 길게 눌러 저장</div>
-    <button class="btn" data-open="kmong" style="margin-top:10px;width:100%">🛒 판매 글 열기</button></div>
-  <div class="card money-card"><div class="t">🌐 Agensi에서 스킬 팔기 (해외 · 판매가의 70%)</div>
-    <div class="m">우리 시스템에서 직접 만든 스킬 4개 포장 완료 — 쇼츠 자동화 $19 · AI 실사 드라마 $29 · 사업 생존 테스트 $15 · 훅 채점기 $9 · 답장 메일 포함</div>
-    <button class="btn" data-open="agensi" style="margin-top:10px;width:100%">🌐 판매 키트 열기</button></div>
-  <div class="card"><div class="t">📦 주문 들어오면 (결과물은 AI가 만들어요)</div>
+  return `<h1 class="page">판매·주문</h1><p class="sub">판매 글 복사 · 주문이 오면 납품본을 AI가 만들어요</p>
+  <div class="cols"><div class="col">
+  <div class="card money-card"><div class="t">크몽에서 바로 팔기 (판매 글 5개 준비 완료)</div>
+    <div class="m wrap">리뷰 답글 · 외국인 안내문 번역 · 블로그 원고 · 상세페이지 · 전자책 — 제목·가격·설명은 복사 버튼, 썸네일은 길게 눌러 저장</div>
+    <button class="btn" data-open="kmong" style="margin-top:10px;width:100%">판매 글 열기</button></div>
+  <div class="card money-card"><div class="t">Agensi에서 스킬 팔기 (해외 · 판매가의 70%)</div>
+    <div class="m wrap">우리 시스템에서 직접 만든 스킬 4개 포장 완료 — 쇼츠 자동화 $19 · AI 실사 드라마 $29 · 사업 생존 테스트 $15 · 훅 채점기 $9 · 답장 메일 포함</div>
+    <button class="btn" data-open="agensi" style="margin-top:10px;width:100%">판매 키트 열기</button></div>
+  </div><div class="col">
+  <div class="card"><div class="t">주문 들어오면 (결과물은 AI가 만들어요)</div>
     <div class="chips" id="odSvc">${[["review", "리뷰 답글"], ["translate", "안내문 번역"], ["blog", "블로그 원고"], ["detail", "상세페이지"], ["ppt", "PPT 원고"]]
       .map(([k, v], i) => `<button class="pill ${i ? "" : "accent"}" data-svc="${k}">${v}</button>`).join("")}</div>
-    <textarea id="odReq" rows="5" style="width:100%;margin-top:10px" placeholder="고객이 보낸 요청을 그대로 붙여넣기 (예: 리뷰 30개, 가게 이름, 원하는 말투 / 번역할 안내문과 언어)"></textarea>
-    <button class="btn" id="odBtn" style="margin-top:8px;width:100%">✨ 납품본 만들기</button>
-    <div class="m" style="margin-top:6px">2~3분 뒤 보고서 탭 맨 위에 완성본이 떠요 → 복사해서 고객에게 보내기</div></div>
-  <h1 class="page">⚙️ 파이프라인</h1><p class="sub">영상 말고 다른 자동화 · 하고 싶은 일을 말하면 팀·스킬·일정까지 자동으로</p>
+    <textarea id="odReq" rows="6" style="width:100%;margin-top:10px" placeholder="고객이 보낸 요청을 그대로 붙여넣기 (예: 리뷰 30개, 가게 이름, 원하는 말투 / 번역할 안내문과 언어)"></textarea>
+    <button class="btn" id="odBtn" style="margin-top:8px;width:100%">납품본 만들기</button>
+    <div class="m wrap" style="margin-top:6px">2~3분 뒤 보고서 맨 위에 완성본이 떠요 → 복사해서 고객에게 보내기</div></div>
+  </div></div>`;
+}
+function viewPipes() {
+  if (D.empty) return `<div class="skeleton"></div>`;
+  return `<h1 class="page">파이프라인</h1><p class="sub">영상 말고 다른 자동화 · 하고 싶은 일을 말하면 팀·스킬·일정까지 자동으로</p>
   <div class="quick">
-    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">⚙️</span>일일 자동운영</button>
-    <button class="qbtn" data-cmd="blog" data-label="블로그 글"><span class="ico">📝</span>블로그 글</button>
-    <button class="qbtn" data-cmd="news" data-label="정보 수집"><span class="ico">📰</span>트렌드 수집</button>
-    <button class="qbtn" data-open="scout"><span class="ico">🔎</span>사업 발굴</button>
-    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">📊</span>ROI 리뷰</button>
-    <button class="qbtn" data-open="addsite"><span class="ico">🌐</span>사이트 추가</button></div>
+    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">${I("gear")}</span>일일 자동운영</button>
+    <button class="qbtn" data-cmd="blog" data-label="블로그 글"><span class="ico">${I("pen")}</span>블로그 글</button>
+    <button class="qbtn" data-cmd="news" data-label="정보 수집"><span class="ico">${I("news")}</span>트렌드 수집</button>
+    <button class="qbtn" data-open="scout"><span class="ico">${I("search")}</span>사업 발굴</button>
+    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">${I("chart")}</span>ROI 리뷰</button>
+    <button class="qbtn" data-open="addsite"><span class="ico">${I("globe")}</span>사이트 추가</button></div>
   ${(D.channels || []).length ? `<div class="section-title"><h2>올리는 곳</h2></div><div class="card">${D.channels.map((c) => `<div class="row">
     <span class="dot ${c.ready ? "" : "warn"}"></span><div class="grow"><div class="t">${esc(c.name)}</div><div class="m">${c.ready ? "자동 업로드 중" : esc(c.need || "")}</div></div></div>`).join("")}</div>` : ""}
   <div class="section-title"><h2>내 파이프라인</h2><button data-open="newpipe">＋ 만들기</button></div>
-  ${(D.pipelines || []).length ? D.pipelines.map((pp) => `<div class="card"><div class="row"><div class="grow">
+  ${(D.pipelines || []).length ? `<div class="list-grid">${D.pipelines.map((pp) => `<div class="card"><div class="row"><div class="grow">
       <div class="t">${esc(pp.title)}</div><div class="m">${{ daily: "매일", weekly: "매주 월", manual: "수동" }[pp.schedule] || ""} · ${pp.steps.length}단계 · 실행 ${pp.runs}회${pp.enabled ? "" : " · 꺼짐"}</div>
-      ${pp.viability ? `<div class="m">🧪 ${pp.viability.pass ? "생존" : "탈락"} · 흑자 확률 ${Math.round(pp.viability.sim.p_profit * 100)}%</div>` : ""}
-      ${pp.upgraded_from ? `<div class="m">🔧 탈락한 파이프라인을 개선해서 만든 새 버전</div>` : ""}
-      ${!pp.enabled && pp.disabled_reason ? `<div class="m">⏸ ${esc(pp.disabled_reason)}</div>` : ""}</div>
-      <button class="btn small" data-cmd="pipeline run ${esc(pp.name)}" data-label="${esc(pp.title)}">▶ 실행</button></div>
-      <div class="chips">${pp.steps.map((st) => `<span class="pill">${esc(st.command || st.agent)}</span>`).join("")}${(pp.skills_equipped || []).map((k) => `<span class="pill accent">⚡${esc(k.split("←")[1] || k)}</span>`).join("")}</div></div>`).join("")
-    : empty("⚙️", "아직 파이프라인이 없어요", "하고 싶은 일을 말하면 팀·스킬·일정까지 알아서 만들어요", { attr: 'data-open="newpipe"', label: "＋ 파이프라인 만들기" })}`;
+      ${pp.viability ? `<div class="m">${pp.viability.pass ? "생존" : "탈락"} · 흑자 확률 ${Math.round(pp.viability.sim.p_profit * 100)}%</div>` : ""}
+      ${pp.upgraded_from ? `<div class="m">탈락한 파이프라인을 개선해서 만든 새 버전</div>` : ""}
+      ${!pp.enabled && pp.disabled_reason ? `<div class="m">멈춤: ${esc(pp.disabled_reason)}</div>` : ""}</div>
+      <button class="btn small" data-cmd="pipeline run ${esc(pp.name)}" data-label="${esc(pp.title)}">실행</button></div>
+      <div class="chips">${pp.steps.map((st) => `<span class="pill">${esc(st.command || st.agent)}</span>`).join("")}${(pp.skills_equipped || []).map((k) => `<span class="pill accent">${esc(k.split("←")[1] || k)}</span>`).join("")}</div></div>`).join("")}</div>`
+    : empty("flow", "아직 파이프라인이 없어요", "하고 싶은 일을 말하면 팀·스킬·일정까지 알아서 만들어요", { attr: 'data-open="newpipe"', label: "＋ 파이프라인 만들기" })}`;
 }
 
-/* ───────── 화면: 더보기 ───────── */
-function viewMore() {
-  const item = (attr, ico, t, m) => `<div class="row tap" ${attr}><div class="score" style="font-size:20px">${ico}</div>
-    <div class="grow"><div class="t">${t}</div><div class="m">${m}</div></div><span class="m">›</span></div>`;
-  return `<h1 class="page">더보기</h1><div class="card">
-    ${item('data-go="#biz"', "💼", "사업", "발굴 · 생존 테스트 · ROI")}
-    ${item('data-go="#team"', "🧠", "팀", "에이전트 점수 · 자동 업그레이드")}
-    ${item('data-go="#ai"', "🤖", "AI", "연결된 AI · 모델 점수 · AI 대결")}
-    ${item('data-go="#reports"', "📄", "보고서", "매일 쌓이는 결과물")}</div>
-  <div class="card">
-    ${item('data-open="hubsearch"', "🔎", "통합 검색", "회사 스킬·프롬프트·에이전트 + skills.sh + 깃허브 + 웹을 한 번에")}
-    ${item('data-open="keys"', "🔑", "키 도우미", "API 키 이름 복사 · 발급 링크")}
-    ${item('data-open="google"', "🔗", "구글 연결", "유튜브 · 블로그 1회 연결")}
-    ${item('data-open="settings"', "⚙️", "설정", "토큰 · 테마")}</div>
-  <div class="section-title"><h2>🖥 PC 전용</h2><span class="m">${PC() ? "이 PC에서 바로 실행" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</span></div><div class="card">
-    ${item('data-pc="render" data-label="PC 영상공장 렌더"', "🏭", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
-    ${item('data-pc="insta" data-label="인스타 저장소 확인"', "📥", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
-    ${item('data-pc="update" data-label="자비스 업데이트"', "⬇️", "자비스 업데이트", "PC 자비스를 최신 버전으로")}
-    ${PC() ? item('data-pc="keys" data-label="PC 키 넣기"', "🔑", "PC 키 넣기", "이 PC 전용 키 파일(.env)을 메모장으로 열기 — 저장소엔 안 올라감") : ""}
-    <div class="row"><input id="pcCmd" placeholder='PC에서 실행할 명령 (예: film "블랙홀" --aspect 9:16)' style="flex:1">
-      <button class="btn small" id="pcCmdBtn">보내기</button></div>
-    ${(PCT.tasks || []).slice(-5).reverse().map((t) => `<div class="row"><div class="score" style="font-size:16px">${t.status === "done" ? "✅" : t.status === "failed" ? "⚠️" : "⏳"}</div>
-      <div class="grow"><div class="t">${esc(t.label)}</div><div class="m">${esc((t.ts || "").slice(5, 16).replace("T", " "))} · ${t.status === "pending" ? "PC 대기 중" : t.status === "running" ? "PC 실행 중" : esc((t.result || "").trim().split("\n").pop().slice(0, 60))}</div></div></div>`).join("")}</div>
-  ${PC() ? "" : `<p class="note">📱 버튼을 누르면 PC의 JARVIS 프로그램(JARVIS.bat)이 1분 안에 받아 실행하고 결과가 여기 떠요. PC가 켜져 있어야 해요.</p>`}
-  ${SERVICES.length ? `<div class="section-title"><h2>🧩 모든 서비스 ${SERVICES.length}개</h2></div>${[...new Set(SERVICES.map((x) => x.group))].map((g) => `
-    <div class="m" style="margin:10px 4px 4px">${esc(g)}</div><div class="card">${SERVICES.filter((x) => x.group === g).map((x) =>
-      x.go ? item(`data-go="${esc(x.go)}"`, x.ico, esc(x.name), esc(x.desc))
-      : x.report ? item(`data-go="#report=${encodeURIComponent(x.report)}"`, x.ico, esc(x.name), esc(x.desc))
-      : `<a class="row tap" href="${esc(x.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="score" style="font-size:20px">${x.ico}</div>
-        <div class="grow"><div class="t">${esc(x.name)}</div><div class="m">${esc(x.desc)}</div></div><span class="m">↗</span></a>`).join("")}</div>`).join("")}` : ""}`;
+/* ───────── 화면: 도구 (PC 원격 · 모든 서비스) ───────── */
+const item = (attr, ico, t, m, tail = I("chev", "chev")) => `<div class="row tap" ${attr}><div class="score ic">${I(ico)}</div>
+  <div class="grow"><div class="t">${t}</div><div class="m">${m}</div></div>${tail}</div>`;
+function viewPc() {
+  return `<h1 class="page">PC 원격</h1><p class="sub">${PC() ? "이 PC에서 바로 실행돼요" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</p>
+  <div class="cols"><div class="col"><div class="card">
+    ${item('data-pc="render" data-label="PC 영상공장 렌더"', "fac", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
+    ${item('data-pc="insta" data-label="인스타 저장소 확인"', "inbox", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
+    ${item('data-pc="update" data-label="자비스 업데이트"', "refresh", "자비스 업데이트", "PC 자비스를 최신 버전으로")}
+    ${PC() ? item('data-pc="keys" data-label="PC 키 넣기"', "key", "PC 키 넣기", "이 PC 전용 키 파일(.env)을 메모장으로 열기 — 저장소엔 안 올라감") : ""}</div>
+    <div class="card"><div class="t">직접 명령 보내기</div>
+    <div class="row" style="margin-top:10px"><input id="pcCmd" class="inp" placeholder='PC에서 실행할 명령 (예: film "블랙홀" --aspect 9:16)' style="flex:1">
+      <button class="btn small" id="pcCmdBtn">보내기</button></div></div>
+    ${PC() ? "" : `<p class="note">버튼을 누르면 PC의 JARVIS 프로그램(JARVIS.bat)이 1분 안에 받아 실행하고 결과가 여기 떠요. PC가 켜져 있어야 해요.</p>`}
+  </div><div class="col">
+    <div class="section-title" style="margin-top:0"><h2>최근 PC 작업</h2></div>
+    ${(PCT.tasks || []).length ? `<div class="card">${(PCT.tasks || []).slice(-8).reverse().map((t) => `<div class="row"><span class="dot ${t.status === "done" ? "" : t.status === "failed" ? "bad" : "warn"}"></span>
+      <div class="grow"><div class="t">${esc(t.label)}</div><div class="m">${esc((t.ts || "").slice(5, 16).replace("T", " "))} · ${t.status === "pending" ? "PC 대기 중" : t.status === "running" ? "PC 실행 중" : esc((t.result || "").trim().split("\n").pop().slice(0, 60))}</div></div></div>`).join("")}</div>`
+      : empty("pc", "아직 보낸 작업이 없어요", "왼쪽 버튼으로 PC에 일을 보내 보세요")}
+  </div></div>`;
 }
+function viewServices() {
+  return `<h1 class="page">모든 서비스</h1><p class="sub">자비스와 연결된 도구 · 설정 · 바로가기</p>
+  <div class="cols"><div class="col"><div class="card">
+    ${item('data-open="hubsearch"', "search", "통합 검색", "회사 스킬·프롬프트·에이전트 + skills.sh + 깃허브 + 웹을 한 번에")}
+    ${item('data-open="keys"', "key", "키 도우미", "API 키 이름 복사 · 발급 링크 · 폰에서 바로 넣기")}
+    ${item('data-open="google"', "link", "구글 연결", "유튜브 · 블로그 1회 연결")}
+    ${item('data-open="settings"', "gear", "설정", "토큰 · 테마 · 앱 새 버전")}</div></div>
+  <div class="col">${SERVICES.length ? [...new Set(SERVICES.map((x) => x.group))].map((g) => `
+    <div class="grp-t">${esc(g)}</div><div class="card">${SERVICES.filter((x) => x.group === g).map((x) =>
+      x.go ? item(`data-go="${esc(x.go)}"`, svcIcon(x), esc(x.name), esc(x.desc))
+      : x.report ? item(`data-go="#report=${encodeURIComponent(x.report)}"`, "doc", esc(x.name), esc(x.desc))
+      : `<a class="row tap" href="${esc(x.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><div class="score ic">${I(svcIcon(x))}</div>
+        <div class="grow"><div class="t">${esc(x.name)}</div><div class="m">${esc(x.desc)}</div></div>${I("ext", "chev")}</a>`).join("")}</div>`).join("") : ""}</div></div>`;
+}
+const svcIcon = (x) => (x.go && PAGE[x.go.slice(1)] && PAGE[x.go.slice(1)].icon) || ({ "자비스": "pc", "영상": "film", "사업": "brief", "생활·교육": "team", "도구": "grid" }[x.group]) || "grid";
 function videoSheet(k) {
   const v = (D.videos || [])[+k]; if (!v) return "";
   const id = encodeURIComponent(v.id);
-  return `<h3 class="wrap">${esc(v.title)}</h3><div class="chips">${v.private ? '<span class="pill candidate">🔒 비공개</span>' : '<span class="pill ok">공개</span>'}
-    <span class="pill">▶ ${v.views.toLocaleString()}</span><span class="pill">❤ ${v.likes}</span>${v.date ? `<span class="pill">${esc(v.date)}</span>` : ""}</div>
-    <div class="player${v.private ? " small" : ""}">${v.private ? `<div class="player-msg">🔒 비공개 영상은 앱 안에서 재생이 안 돼요<br>아래 버튼으로 유튜브 앱에서 보세요</div>`
+  return `<h3 class="wrap">${esc(v.title)}</h3><div class="chips">${v.private ? '<span class="pill candidate">비공개</span>' : '<span class="pill ok">공개</span>'}
+    <span class="pill">▶ ${v.views.toLocaleString()}</span><span class="pill">${v.likes}</span>${v.date ? `<span class="pill">${esc(v.date)}</span>` : ""}</div>
+    <div class="player${v.private ? " small" : ""}">${v.private ? `<div class="player-msg">비공개 영상은 앱 안에서 재생이 안 돼요<br>아래 버튼으로 유튜브 앱에서 보세요</div>`
       : `<iframe src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0" title="영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`}</div>
-    ${v.cover ? `<div class="note">🏷 표지 문구: ${esc(v.cover.replace(/\n/g, " / "))}</div>` : ""}
-    <div class="btns"><a class="btn" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">▶️ 유튜브 앱에서</a>
-      <a class="btn ghost" href="https://studio.youtube.com/video/${id}/edit" target="_blank" rel="noopener">✏️ 스튜디오 수정</a></div>`;
+    ${v.cover ? `<div class="note">표지 문구: ${esc(v.cover.replace(/\n/g, " / "))}</div>` : ""}
+    <div class="btns"><a class="btn" href="https://youtube.com/shorts/${id}" target="_blank" rel="noopener">▶유튜브 앱에서</a>
+      <a class="btn ghost" href="https://studio.youtube.com/video/${id}/edit" target="_blank" rel="noopener">스튜디오 수정</a></div>`;
 }
-const storyChanSheet = () => `<h3>🎬 AI 실사 드라마 채널 따로 만들기</h3><ol class="steps-ol">
+const storyChanSheet = () => `<h3>AI 실사 드라마 채널 따로 만들기</h3><ol class="steps-ol">
   <li><a target="_blank" rel="noopener" href="https://www.youtube.com/channel_switcher">유튜브 채널 전환</a> → <b>채널 만들기</b> → 이름 정하기 (예: AI 실사 드라마)</li>
   <li>PC에서 <b>C:\\link\\tools\\google_login\\google_login_story.bat</b> 더블클릭</li>
   <li>브라우저에서 <b>방금 만든 드라마 채널</b> 선택 → 허용 → 끝</li></ol>
   <p class="sub">정보 숏츠는 F ai-LAB, 움직이는 AI 드라마는 이 채널로 따로 올라가요. 채널 이름을 정하면 알려주세요(설명란 문구에 넣어요).</p>`;
-const newChanSheet = () => `<h3>📺 새 채널 F ai-LAB 연결</h3><ol class="steps-ol">
+const newChanSheet = () => `<h3>새 채널 F ai-LAB 연결</h3><ol class="steps-ol">
   <li><a target="_blank" rel="noopener" href="https://www.youtube.com/channel_switcher">유튜브 채널 전환</a> → <b>채널 만들기</b> → 이름 <b>F ai-LAB</b></li>
   <li>PC에서 <b>C:\\link\\tools\\google_login\\google_login_youtube.bat</b> 더블클릭</li>
   <li>브라우저에서 <b>F ai-LAB</b> 선택 → 허용 → 끝 (다음 제작부터 새 채널에 공개)</li></ol>
   <p class="sub">연결 전엔 기존 채널에 비공개로만 올라가요</p>`;
-const musicSheet = () => `<h3>🎵 배경음악·효과음 등록</h3><ol class="steps-ol">
+const musicSheet = () => `<h3>배경음악·효과음 등록</h3><ol class="steps-ol">
   <li><a target="_blank" rel="noopener" href="https://studio.youtube.com/">유튜브 스튜디오</a> → 오디오 보관함 → <b>저작자 표시 필요 없음</b> 필터</li>
   <li>음악 10곡 → <b>C:\\link\\audio_src\\music</b>, 효과음 → <b>audio_src\\sfx</b> (이름에 whoosh·pop·ding 있으면 자리 맞춰 들어가요)</li>
   <li>PC에서 <b>C:\\link\\tools\\audio_pack\\audio_pack.bat</b> 더블클릭 → 자동 암호화·업로드</li></ol>
@@ -823,22 +892,22 @@ function viewAI() {
   const days = D.budget.days, max = Math.max(...days.map((d) => d.usd), 0.0001);
   const total = days.reduce((a, d) => a + d.usd, 0);
   const conn = D.providers.filter((p) => p.connected).length;
-  return `<h1 class="page">AI 통합</h1><p class="sub">${conn}/${D.providers.length}개 연결 · 무료 AI 먼저, 막히면 다음 AI로 자동 전환</p>
+  return `<h1 class="page">AI 연결</h1><p class="sub">${conn}/${D.providers.length}개 연결 · 무료 AI 먼저, 막히면 다음 AI로 자동 전환</p>
   <div class="card"><div class="row"><div class="grow"><div class="m">최근 14일 AI 비용</div>
     <div class="num" style="font-family:var(--display);font-size:22px;font-weight:800">${usd(total)}</div></div>
     <span class="pill accent">오늘 ${usd(D.budget.today)}</span></div>
     <div class="chart">${days.map((d) => `<div class="${d.usd ? "" : "zero"}" style="height:${Math.max(4, (d.usd / max) * 100)}%" title="${esc(d.d)} ${usd(d.usd)}"></div>`).join("")}</div>
     <div class="axis"><span>${esc(days[0].d.slice(5))}</span><span>오늘</span></div></div>
-  <div class="section-title"><h2>🚀 자동 업로드</h2><button data-open="google">구글 연결 방법</button></div>
+  <div class="section-title"><h2>자동 업로드</h2><button data-open="google">구글 연결 방법</button></div>
   <div class="card">${(D.channels || []).map((c) => `<div class="row"><span class="dot ${c.ready ? "" : "off"}"></span>
     <div class="grow"><div class="t">${esc(c.name)}</div><div class="m">${c.ready ? "자동 업로드 중" : esc(c.need)}</div></div></div>`).join("")}</div>
-  <div class="section-title"><h2>연결된 AI</h2><button data-open="keys">🔑 키 발급 도우미</button></div>
-  <button class="btn ghost" style="margin-bottom:10px" data-cmd="ai check" data-label="연결 점검">🩺 연결 점검 (AI마다 실제 호출해서 진단)</button>
+  <div class="section-title"><h2>연결된 AI</h2><button data-open="keys">키 발급 도우미</button></div>
+  <button class="btn ghost" style="margin-bottom:10px" data-cmd="ai check" data-label="연결 점검">연결 점검 (AI마다 실제 호출해서 진단)</button>
   <div class="pgrid">${[...D.providers].sort((a, b) => b.connected - a.connected || b.free - a.free).map((p) => `
     <div class="card prov tap" data-prov="${esc(p.id)}"><span class="dot ${p.connected ? "" : "off"}"></span>
     <div class="grow"><div class="t">${esc(NAMES[p.id] || p.id)}</div><div class="m">${p.connected ? "키 등록됨" : "미연결"} · ${p.free ? "무료" : "유료"}</div>
     ${checkOf(p.id) ? `<div class="m wrap">${esc(checkOf(p.id))}</div>` : ""}</div></div>`).join("")}</div>
-  ${D.ai_check && D.ai_check.ts ? `<p class="note">🩺 마지막 연결 점검 ${ago(D.ai_check.ts)}</p>` : ""}
+  ${D.ai_check && D.ai_check.ts ? `<p class="note">마지막 연결 점검 ${ago(D.ai_check.ts)}</p>` : ""}
   <div class="section-title"><h2>정보 출처 ${(D.sources || []).filter((x) => !x.removed).length}곳</h2><button data-open="addsite">＋ 사이트 추가</button></div>
   <div class="card">${(D.sources || []).filter((x) => !x.removed).slice(0, 8).map((x) => `<div class="row"><div class="grow">
     <div class="t">${esc(x.name)}</div><div class="m">${esc(x.category)} · ${esc(x.origin)} · ${esc(x.added || "")}</div></div>
@@ -847,15 +916,15 @@ function viewAI() {
   ${D.models.length ? `<div class="card">${D.models.map((m) => `<div class="row"><div class="grow">
       <div class="t">${esc(m.model)}</div><div class="bar ${m.dropped ? "bad" : ""}"><i style="width:${m.avg * 10}%"></i></div></div>
       <div style="text-align:right"><b>${m.avg}</b><div class="m">${m.n}회</div></div>${m.dropped ? '<span class="pill bad">탈락</span>' : ""}</div>`).join("")}</div>`
-    : empty("🏆", "아직 평가 기록이 없어요", "AI 대결을 돌리면 같은 문제로 채점해 순위를 매겨요", { attr: 'data-open="arena"', label: "⚔️ AI 대결 시작" })}`;
+    : empty("", "아직 평가 기록이 없어요", "AI 대결을 돌리면 같은 문제로 채점해 순위를 매겨요", { attr: 'data-open="arena"', label: "AI 대결 시작" })}`;
 }
 
-function checkOf(id) {  // 'ai check' 결과에서 이 AI 줄 찾기 → "✅ 정상 (모델)" / "⚠️ 이유"
+function checkOf(id) {  // 'ai check' 결과에서 이 AI 줄 찾기 → "정상 (모델)" / "이유"
   const want = id === "anthropic" ? "claude" : id;
   const r = ((D.ai_check && D.ai_check.rows) || []).find((x) => x.replace(/^✅\s*/, "").toLowerCase().startsWith(want + ":"));
   if (!r) return "";
   const body = r.replace(/^✅\s*/, "").slice(want.length + 1).trim();
-  return (r.startsWith("✅") ? "✅ " : "") + body.slice(0, 90);
+  return (r.startsWith("✅") ? "정상 · " : "") + body.slice(0, 90);
 }
 
 /* ───────── 화면: 보고서 ───────── */
@@ -863,30 +932,30 @@ function viewReports() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const made = D.ideas.filter((i) => i.product);
   return `<h1 class="page">보고서</h1><p class="sub">결과만 깔끔하게 — 매일 자동으로 쌓여요</p>
-  ${made.length ? `<div class="section-title"><h2>📦 만든 상품</h2></div><div class="card">${made.map((i) => `<div class="row tap" data-idea="${esc(i.id)}">
-    <div class="score" style="font-size:17px">📕</div><div class="grow"><div class="t">${esc(i.product.title)}</div><div class="m">${esc(i.id)} · ${esc(i.platform)} · ${esc(i.product.made)}</div></div></div>`).join("")}</div>
+  ${made.length ? `<div class="section-title"><h2>만든 상품</h2></div><div class="card">${made.map((i) => `<div class="row tap" data-idea="${esc(i.id)}">
+    <div class="score ic">${I("box")}</div><div class="grow"><div class="t">${esc(i.product.title)}</div><div class="m">${esc(i.id)} · ${esc(i.platform)} · ${esc(i.product.made)}</div></div></div>`).join("")}</div>
     <div class="section-title"><h2>보고서</h2></div>` : ""}
-  ${D.reports.length ? `<div class="card">${D.reports.map(reportRow).join("")}</div>` : empty("📄", "보고서가 아직 없어요", "일일 자동운영을 실행해 보세요", { attr: 'data-cmd="daily" data-label="일일 자동운영"', label: "⚙️ 지금 실행" })}`;
+  ${D.reports.length ? `<div class="card">${D.reports.map(reportRow).join("")}</div>` : empty("", "보고서가 아직 없어요", "일일 자동운영을 실행해 보세요", { attr: 'data-cmd="daily" data-label="일일 자동운영"', label: "지금 실행" })}`;
 }
 async function viewReport(file) {
   const v = $("#view");
   v.innerHTML = `<button class="back" data-go="#reports">‹ 보고서 목록</button><div class="skeleton"></div>`;
-  try { v.innerHTML = `<button class="back" data-go="#reports">‹ 보고서 목록</button><article class="card md view-enter">${md(await fetchText(file))}</article>`; }
-  catch { v.innerHTML += empty("😵", "보고서를 열 수 없어요", "잠시 후 다시 시도해 주세요"); }
+  try { v.innerHTML = `<button class="back" data-go="#reports">‹ 보고서 목록</button><article class="card md view-enter">${unemoji(md(await fetchText(file)))}</article>`; }
+  catch { v.innerHTML += empty("", "보고서를 열 수 없어요", "잠시 후 다시 시도해 주세요"); }
 }
 
 /* ───────── 시트들 ───────── */
-const commandSheet = () => `<h3>⚡ 무엇을 할까요?</h3><p class="sub" style="margin:0">CEO AI가 팀에 나눠서 처리하고 결과만 보고해요</p>
+const commandSheet = () => `<h3>무엇을 할까요?</h3><p class="sub" style="margin:0">CEO AI가 팀에 나눠서 처리하고 결과만 보고해요</p>
   <div class="field"><textarea id="goal" placeholder="예) 일본 BOOTH에서 팔 AI 프롬프트 템플릿 만들어줘"></textarea></div>
   <div class="suggest">${["미국 쇼츠 바이럴 공식 분석", "스마트스토어용 상품 3개 기획", "깃허브에서 쓸만한 마케팅 스킬 찾아 장착", "이번 주 수익 개선 계획"].map((s) =>
     `<button data-fill="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-  <div style="margin-top:16px"><button class="btn" id="goBtn">🚀 실행</button></div>
+  <div style="margin-top:16px"><button class="btn" id="goBtn">실행</button></div>
   <button class="btn ghost" id="codeBtn" style="width:100%;margin-top:8px">클로드 코드처럼 만들기</button>
   <p class="sub" style="margin:6px 0 0">계획→만들기→실행 검사→고치기를 서로 다른 AI가 나눠 해요. 한도 걸리면 다음 AI로 넘기고, 키는 링크 메인에서 자동으로 찾아요.</p>`;
-const scoutSheet = () => `<h3>🔎 사업 발굴</h3><p class="sub" style="margin:0">시장별로 30일 안에 첫 매출 가능한 사업을 찾아 채점해요</p>
+const scoutSheet = () => `<h3>사업 발굴</h3><p class="sub" style="margin:0">시장별로 30일 안에 첫 매출 가능한 사업을 찾아 채점해요</p>
   <div class="quick" style="margin-top:14px">${(D.markets || ["KR", "US", "JP", "GLOBAL"]).map((m) =>
-    `<button class="qbtn" data-cmd="biz scout --market ${esc(m)}" data-label="${esc(m)} 사업 발굴"><span class="ico">${{ KR: "🇰🇷", US: "🇺🇸", JP: "🇯🇵" }[m] || "🌍"}</span>${esc(m)}</button>`).join("")}</div>`;
-const logSheet = (id) => `<h3>💵 매출 · 비용 기록</h3>
+    `<button class="qbtn" data-cmd="biz scout --market ${esc(m)}" data-label="${esc(m)} 사업 발굴"><span class="ico mk">${esc(m.slice(0, 2))}</span>${esc(m)}</button>`).join("")}</div>`;
+const logSheet = (id) => `<h3>매출 · 비용 기록</h3>
   <div class="field"><label>사업</label><select id="lid">${D.ideas.filter((i) => i.status !== "killed").map((i) =>
     `<option value="${esc(i.id)}" ${i.id === id ? "selected" : ""}>${esc(i.id)} · ${esc(i.title)}</option>`).join("") || "<option value=''>진행 중인 사업 없음</option>"}</select></div>
   <div class="field"><label>종류</label><div class="seg" id="ltype"><button class="on" data-v="revenue">매출</button><button data-v="cost">비용</button></div></div>
@@ -898,18 +967,18 @@ const newAgentSheet = () => `<h3>＋ 새 팀 만들기</h3><p class="sub" style=
   <div class="field"><label>팀 이름 (영문)</label><input id="aname" placeholder="tiktok_ops"></div>
   <div class="field"><label>하는 일</label><textarea id="adesc" placeholder="틱톡 계정 운영: 트렌드 분석, 대본, 해시태그"></textarea></div>
   <div style="margin-top:16px"><button class="btn" id="agentBtn">만들기</button></div>`;
-const arenaSheet = () => `<h3>⚔️ AI 대결</h3><p class="sub" style="margin:0">연결된 모든 AI에게 같은 문제를 내고 Claude가 이름을 가린 채 채점해요. 낮은 점수의 AI는 자동 탈락</p>
+const arenaSheet = () => `<h3>AI 대결</h3><p class="sub" style="margin:0">연결된 모든 AI에게 같은 문제를 내고 Claude가 이름을 가린 채 채점해요. 낮은 점수의 AI는 자동 탈락</p>
   <div class="field"><textarea id="arenaTask" placeholder="예) 20대 대상 다이어트 쇼츠 훅 문장 5개"></textarea></div>
   <div style="margin-top:16px"><button class="btn" id="arenaBtn">대결 시작</button></div>`;
 const addSiteSheet = () => `<h3>＋ 사이트 추가</h3><p class="sub" style="margin:0">일반 주소를 넣어도 RSS를 자동으로 찾아 검증 후 매일 수집해요. 새 사이트는 매일 자동으로도 추가되고, 일주일 계속 안 되면 자동으로 빠져요</p>
   <div class="field"><input id="siteUrl" type="url" inputmode="url" placeholder="https://example.com"></div>
   <div style="margin-top:16px"><button class="btn" id="siteBtn">추가하기</button></div>`;
-const newPipeSheet = () => `<h3>⚙️ 파이프라인 만들기</h3><p class="sub" style="margin:0">하고 싶은 자동화를 말하면 단계 설계 → 필요한 팀 생성 → 깃허브에서 스킬 자동 장착 → 매일/매주 자동 실행까지 해요</p>
+const newPipeSheet = () => `<h3>파이프라인 만들기</h3><p class="sub" style="margin:0">하고 싶은 자동화를 말하면 단계 설계 → 필요한 팀 생성 → 깃허브에서 스킬 자동 장착 → 매일/매주 자동 실행까지 해요</p>
   <div class="field"><textarea id="pipeDesc" placeholder="예) 매일 미국 트렌드로 영어 숏츠 1개 만들어 올리고, 주간 성과 보고"></textarea></div>
   <div class="suggest">${["매일 트렌드로 블로그 글 1편 자동 게시", "매주 새 사업 발굴하고 상위 1개 상품까지 제작", "매일 숏츠 1개 제작·업로드하고 성과로 다음 대본 개선"].map((x) => `<button data-fill2="${esc(x)}">${esc(x)}</button>`).join("")}</div>
   <div style="margin-top:16px"><button class="btn" id="pipeBtn">만들기</button></div>`;
-const googleSheet = () => `<h3>🔑 구글 1회 연결 (유튜브·블로그 자동 업로드)</h3>
-  <div class="card" style="margin-top:8px"><div class="t">💻 PC에서 제일 쉬운 방법 (추천)</div><div class="note"><ol>
+const googleSheet = () => `<h3>구글 1회 연결 (유튜브·블로그 자동 업로드)</h3>
+  <div class="card" style="margin-top:8px"><div class="t">PC에서 제일 쉬운 방법 (추천)</div><div class="note"><ol>
   <li><a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">YouTube Data API</a>·<a target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/blogger.googleapis.com">Blogger API</a> <b>사용</b></li>
   <li><a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/overview">동의 화면</a>: 외부 → 내 이메일 테스트 사용자 → <b>앱 게시</b></li>
   <li><a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/clients/create">OAuth 클라이언트</a>: <b>데스크톱 앱</b> → JSON 다운로드 → <b>client_secret.json</b></li>
@@ -920,31 +989,31 @@ const googleSheet = () => `<h3>🔑 구글 1회 연결 (유튜브·블로그 자
   <li><a target="_blank" rel="noopener" href="https://console.cloud.google.com/projectcreate">구글 클라우드</a>에서 새 프로젝트 → <b>YouTube Data API v3</b>, <b>Blogger API v3</b> 사용 설정</li>
   <li>OAuth 동의 화면: 외부 → 내 이메일을 테스트 사용자로 추가 → <b>게시 상태를 '프로덕션'</b>으로 (7일 만료 방지)</li>
   <li>사용자 인증 정보 → OAuth 클라이언트 ID → <b>웹 애플리케이션</b>, 리디렉션 URI: <b>https://developers.google.com/oauthplayground</b></li>
-  <li><a target="_blank" rel="noopener" href="https://developers.google.com/oauthplayground">OAuth Playground</a> ⚙️ → Use your own OAuth credentials → ID·비밀번호 입력 → 범위에
+  <li><a target="_blank" rel="noopener" href="https://developers.google.com/oauthplayground">OAuth Playground</a> → Use your own OAuth credentials → ID·비밀번호 입력 → 범위에
    <b>https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/blogger</b>
    <button class="btn small ghost" data-copy="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/blogger">범위 복사</button>
    입력 → Authorize → Exchange → <b>Refresh token</b> 복사</li>
   <li><a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/settings/secrets/actions/new">Secrets</a>에 <b>GOOGLE_OAUTH_CLIENT_ID</b>, <b>GOOGLE_OAUTH_CLIENT_SECRET</b>, <b>GOOGLE_OAUTH_REFRESH_TOKEN</b>, <b>BLOGGER_BLOG_ID</b>(blogger.com 주소의 blogID 숫자) 저장</li>
   </ol>끝나면 매일 아침 자동으로 숏츠·블로그가 올라가요.</div>
-  <button class="btn ghost" style="margin-top:10px" data-open="keys">🔑 키 이름 복사·붙여넣기 도우미</button>`;
+  <button class="btn ghost" style="margin-top:10px" data-open="keys">키 이름 복사·붙여넣기 도우미</button>`;
 const KEYS = [
-  ["🚀 자동 업로드 (가장 중요 · ROI 0% 해결)", [
+  ["자동 업로드 (가장 중요 · ROI 0% 해결)", [
     ["GOOGLE_OAUTH_CLIENT_ID", "구글 1회 연결 ①", "#google"], ["GOOGLE_OAUTH_CLIENT_SECRET", "구글 1회 연결 ②", "#google"],
     ["GOOGLE_OAUTH_REFRESH_TOKEN", "구글 1회 연결 ③", "#google"], ["BLOGGER_BLOG_ID", "blogger.com 내 블로그 주소의 blogID 숫자", "https://www.blogger.com/"],
     ["YOUTUBE_STORY_REFRESH_TOKEN", "AI 실사 드라마 채널 전용 · PC에서 google_login_story.bat 실행하면 자동 저장", "https://www.youtube.com/channel_switcher"],
     ["YOUTUBE_OAUTH_REFRESH_TOKEN", "새 채널(F ai-LAB) 전용 · PC에서 google_login_youtube.bat 실행하면 자동 저장", "https://www.youtube.com/channel_switcher"]]],
-  ["🆓 무료 AI (막히면 자동 전환)", [
+  ["무료 AI (막히면 자동 전환)", [
     ["GEMINI_API_KEY", "Get API key → Create", "https://aistudio.google.com/apikey"], ["GROQ_API_KEY", "Create API Key", "https://console.groq.com/keys"],
     ["CEREBRAS_API_KEY", "API Keys → Generate", "https://cloud.cerebras.ai/"], ["NVIDIA_API_KEY", "무료 · 여러 회사 AI 모델 (생존 테스트 AI 경쟁에 도움)", "https://build.nvidia.com/settings/api-keys"], ["OPENROUTER_API_KEY", "Create Key (무료 모델만 사용)", "https://openrouter.ai/settings/keys"],
     ["MISTRAL_API_KEY", "Create new key (무료 체험 등급)", "https://console.mistral.ai/api-keys"]]],
-  ["🎬 영상 품질 (무료 · 추천)", [
+  ["영상 품질 (무료 · 추천)", [
     ["PEXELS_API_KEY", "고화질 세로 실사 영상 · 무료", "https://www.pexels.com/api/new/"],
     ["PIXABAY_API_KEY", "실사 영상 · 무료 (Pexels 신규 발급 중단 → 이것 추천)", "https://pixabay.com/api/docs/"],
     ["AUDIO_KEY", "배경음악·효과음 · PC에서 audio_pack.bat 실행하면 자동 저장 (유튜브 오디오 보관함)", "https://studio.youtube.com/"],
     ["HF_TOKEN", "사진→움직이는 영상(무료) · huggingface.co 가입 → Settings → Access Tokens → Create(Read)", "https://huggingface.co/settings/tokens"],
     ["POLLINATIONS_TOKEN", "무료 이미지 AI · 로고 없이·더 빠르게 (선택, 없어도 무료로 그림)", "https://auth.pollinations.ai/"],
     ["GEMINI_API_KEY", "AI 영상(Veo: 사진→움직이는 영상)·이미지도 이 키로 · AI Studio 결제 연결하면 스토리 앞 장면을 자동으로 영상화 (월 $5 한도, config에서 조정)", "https://aistudio.google.com/usage"]]],
-  ["⭐ 품질·분석 (선택)", [
+  ["품질·분석 (선택)", [
     ["ANTHROPIC_API_KEY", "Claude · 유료 · 계획·검수 품질↑ (CLAUDE_API_KEY 이름도 인식)", "https://console.anthropic.com/settings/keys"],
     ["OPENAI_API_KEY", "ChatGPT · 유료 (CHATGPT_API_KEY 이름도 인식)", "https://platform.openai.com/api-keys"],
     ["LLAMA_API_KEY", "Meta AI 라마 공식 API · API Keys → Create", "https://llama.developer.meta.com/"],
@@ -955,10 +1024,10 @@ const keysSheet = () => {
   const set = { ...((D && D.keys_set) || {}) };
   if (SECRETS) Object.keys(set).forEach((k) => { set[k] = !!SECRETS[k]; });
   const done = Object.values(set).filter(Boolean).length;
-  return `<h3>🔑 키 넣기</h3><p class="sub" style="margin:0">키마다 ① 발급 → ② 폰에서 바로 넣기. 등록됨 ${done}/${Object.keys(set).length || 12}${SECRETS ? " (실시간)" : ""}</p>
+  return `<h3>키 넣기</h3><p class="sub" style="margin:0">키마다 ① 발급 → ② 폰에서 바로 넣기. 등록됨 ${done}/${Object.keys(set).length || 12}${SECRETS ? " (실시간)" : ""}</p>
   ${KEYS.map(([group, rows]) => `<div class="section-title"><h2>${group}</h2></div><div class="card">${rows.map(([name, how, url]) => `
     <div class="row" style="flex-wrap:wrap"><span class="dot ${set[name] ? "" : "off"}"></span>
-      <div class="grow"><div class="t" style="font-family:monospace;font-size:13px">${name}</div><div class="m wrap">${set[name] ? `✅ 등록됨${SECRETS && SECRETS[name] ? " · " + ago(SECRETS[name]) : ""}` : esc(how)}</div></div>
+      <div class="grow"><div class="t" style="font-family:monospace;font-size:13px">${name}</div><div class="m wrap">${set[name] ? `등록됨${SECRETS && SECRETS[name] ? " · " + ago(SECRETS[name]) : ""}` : esc(how)}</div></div>
       ${set[name] ? `<button class="btn small ghost" data-sec="${name}">바꾸기</button>` : `<div style="display:flex;gap:6px;width:100%;margin-top:8px">
         ${url.startsWith("#") ? `<button class="btn small ghost kb" data-open="google">① 방법</button>` : `<a class="btn small ghost kb" target="_blank" rel="noopener" href="${url}">① 발급</a>`}
         <button class="btn small kb" data-sec="${name}">② 폰에서 넣기</button></div>`}</div>`).join("")}</div>`).join("")}
@@ -967,10 +1036,10 @@ const keysSheet = () => {
 const noTokenSheet = (text) => `<h3>실행하려면 한 번만 연결해 주세요</h3>
   <p class="note">명령 <b>“${esc(text)}”</b> 을(를) 복사했어요. 지금은 깃허브 앱에서 <b>Run workflow</b>를 눌러 실행할 수 있어요.</p>
   <a class="btn" style="display:block;text-align:center;margin-top:12px" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/actions/workflows/mother.yml">깃허브에서 실행</a>
-  <button class="btn ghost" style="margin-top:8px" data-open="settings">⚙️ 앱에서 바로 실행하도록 연결</button>`;
+  <button class="btn ghost" style="margin-top:8px" data-open="settings">앱에서 바로 실행하도록 연결</button>`;
 const settingsSheet = () => {
   const th = store.get("theme", "auto");
-  return `<h3>⚙️ 설정</h3>
+  return `<h3>설정</h3>
   <div class="field"><label>화면 테마</label><div class="seg" id="theme">${[["auto", "자동"], ["dark", "다크"], ["light", "라이트"]].map(([v, l]) =>
     `<button data-v="${v}" class="${th === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
   <div class="field"><label>깃허브 토큰 (앱에서 바로 실행용 · 이 휴대폰에만 저장)</label>
@@ -979,49 +1048,105 @@ const settingsSheet = () => {
   <div class="note"><b>토큰 만들기(1분):</b><ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new">새 토큰 만들기</a> 열기</li>
     <li>Repository access → <b>Only select</b> → <b>${esc(REPO.split("/")[1])}</b></li><li>Permissions → <b>Actions: Read and write</b> + <b>Contents: Read and write</b>(스토리 영상 올리기용)</li><li>생성된 토큰을 위에 붙여넣기</li></ol></div>
   <div class="note"><b>홈 화면에 앱으로 추가:</b> 아이폰은 Safari 공유 버튼 → 홈 화면에 추가 · 안드로이드는 Chrome 메뉴 → 앱 설치</div>
-  <button class="btn ghost" style="margin-top:10px" id="appUpdate">🔄 앱 새 버전 받기 (화면이 옛날 그대로일 때)</button>
+  <button class="btn ghost" style="margin-top:10px" id="appUpdate">앱 새 버전 받기 (화면이 옛날 그대로일 때)</button>
   <div class="note">앱 v${APP_V} · 저장소: <a target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}">${esc(REPO)}</a> · 데이터 ${ago(D && D.updated)}</div>`;
 };
 const tokenFixSheet = (code) => code === "401"
-  ? `<h3>🔑 토큰이 맞지 않아요</h3><p class="note">토큰이 만료됐거나 잘못 복사됐어요. 새로 만들어 ⚙️ 설정에 다시 붙여넣어 주세요.</p>
-     <button class="btn" style="margin-top:12px" data-open="settings">⚙️ 설정 열기</button>`
+  ? `<h3>토큰이 맞지 않아요</h3><p class="note">토큰이 만료됐거나 잘못 복사됐어요. 새로 만들어 설정에 다시 붙여넣어 주세요.</p>
+     <button class="btn" style="margin-top:12px" data-open="settings">설정 열기</button>`
   : code === "403"
-  ? `<h3>🔒 토큰 권한이 부족해요</h3><p class="note">토큰은 맞는데 <b>실행 권한</b>이 빠져 있어요. 토큰을 고치면 다시 붙여넣을 필요 없이 바로 돼요.</p>
+  ? `<h3>토큰 권한이 부족해요</h3><p class="note">토큰은 맞는데 <b>실행 권한</b>이 빠져 있어요. 토큰을 고치면 다시 붙여넣을 필요 없이 바로 돼요.</p>
      <div class="note"><ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens">내 토큰 목록</a>에서 만든 토큰 누르기 → <b>Edit</b></li>
      <li>Repository access: <b>Only select repositories</b> → <b>${esc(REPO.split("/")[1])}</b> 선택</li>
      <li>Permissions → Repository permissions → <b>Actions: Read and write</b></li><li>맨 아래 <b>Update</b> → 앱에서 다시 실행</li></ol></div>`
-  : `<h3>⚠️ 잠시 후 다시 시도해 주세요</h3><p class="note">깃허브 응답이 원활하지 않아요 (코드 ${esc(code)}).</p>`;
+  : `<h3>잠시 후 다시 시도해 주세요</h3><p class="note">깃허브 응답이 원활하지 않아요 (코드 ${esc(code)}).</p>`;
 const provSheet = (id) => {
   const p = D.providers.find((x) => x.id === id);
   return `<h3>${esc(NAMES[id] || id)}</h3><div class="chips"><span class="pill ${p.connected ? "ok" : ""}">${p.connected ? "연결됨" : "미연결"}</span><span class="pill">${p.free ? "무료 등급" : "유료"}</span></div>
-  <p class="note">${esc(p.note)}</p>${p.connected ? "" : keysSheet().replace("<h3>🔑 AI 키 넣는 법</h3>", "")}`;
+  <p class="note">${esc(p.note)}</p>${p.connected ? "" : keysSheet().replace("<h3>AI 키 넣는 법</h3>", "")}`;
 };
+
+/* ───────── 왼쪽 메뉴 · 아래 탭 · 페이지 탭 · 상태줄 ───────── */
+function paintChrome(pg) {
+  const badge = (id) => { if (id === "videos") { const n = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length; return n ? `<em>${n}</em>` : ""; }
+    if (id === "home" && D && !D.empty && D.errors.length) return `<em class="bad">${D.errors.length}</em>`; return ""; };
+  $("#sideNav").innerHTML = GROUPS.map((g) => `<div class="nav-g">${g.pages.length > 1 ? `<div class="nav-h">${g.name}</div>` : ""}
+    ${g.pages.map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
+  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === pg.group.id));
+  document.querySelectorAll(".tabs a").forEach((a) => { const g = GROUPS.find((x) => x.id === a.dataset.tab); if (g && pg.group.id !== g.id) a.href = "#" + (store.get("last_" + g.id) || g.pages[0][0]); });
+  store.set("last_" + pg.group.id, pg.id);
+  const sub = pg.group.pages.length > 1 ? `<div class="subnav-in">${pg.group.pages.map(([id, name]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${name}</a>`).join("")}</div>` : "";
+  $("#subnav").innerHTML = sub; $("#subnav").hidden = !sub;
+  $("#crumb").innerHTML = pg.group.pages.length > 1 ? `<span>${pg.group.name}</span>${I("chev", "sep")}<b>${pg.name}</b>` : `<b>${pg.name}</b>`;
+  document.title = `${pg.name} · JARVIS`;
+  paintStatus();
+}
+function paintStatus() {
+  const el = $("#statusbar"); if (!el) return;
+  if (!D || D.empty) { el.innerHTML = `<span><span class="dot warn"></span>데이터 불러오는 중</span>`; return; }
+  const conn = D.providers.filter((p) => p.connected).length, errs = D.errors.length;
+  el.innerHTML = `<button data-go="#home"><span class="dot ${errs ? "bad" : conn ? "" : "warn"}"></span>${errs ? `문제 ${errs}건` : "정상"}</button>
+    <button data-go="#ai">AI ${conn}/${D.providers.length}</button>
+    <button data-go="#pc">PC ${PC() ? "이 PC" : PCT.seen ? ago(PCT.seen) : "응답 없음"}</button>
+    <span class="grow"></span>
+    <span>데이터 ${ago(D.updated)}</span><span>${token() ? "실행 연결됨" : "실행 미연결"}</span><span>v${APP_V}</span>`;
+}
+
+/* ───────── 명령 팔레트 (Ctrl+K): 모든 화면·명령을 이름으로 찾아 실행 ───────── */
+function paletteItems() {
+  const go = GROUPS.flatMap((g) => g.pages.map(([id, name, icon]) => ({ k: "화면", t: g.pages.length > 1 ? `${g.name} · ${name}` : name, icon, a: `data-go="#${id}"` })));
+  const run = [["명령 내리기 (CEO AI)", "bolt", 'data-open="cmd"'], ["클로드 코드처럼 만들기", "bolt", 'data-open="cmd"'],
+    ["일일 자동운영", "gear", 'data-cmd="daily" data-label="일일 자동운영"'], ["사업 발굴", "search", 'data-open="scout"'],
+    ["ROI 리뷰", "chart", 'data-cmd="biz review" data-label="ROI 리뷰"'], ["팀 업그레이드", "dna", 'data-cmd="agent upgrade" data-label="팀 업그레이드"'],
+    ["매출 기록", "money", 'data-open="log"'], ["작업큐 처리", "inbox", 'data-cmd="jobs" data-label="작업큐 처리"'],
+    ["전체 생존 테스트", "pulse", 'data-cmd="test all" data-label="전체 생존 테스트"'], ["인기 영상 분석", "trend", 'data-cmd="benchmark" data-label="인기 영상 분석"'],
+    ["블로그 글", "pen", 'data-cmd="blog" data-label="블로그 글"'], ["트렌드 수집", "news", 'data-cmd="news" data-label="정보 수집"'],
+    ["AI 연결 점검", "cpu", 'data-cmd="ai check" data-label="연결 점검"'], ["AI 대결", "cpu", 'data-open="arena"'],
+    ["새 팀 만들기", "team", 'data-open="newagent"'], ["파이프라인 만들기", "flow", 'data-open="newpipe"'], ["사이트 추가", "globe", 'data-open="addsite"'],
+    ["올리기 대기열 새로고침", "upload", 'data-upbuild="1"'], ["음악 등록 방법", "music", 'data-open="music"'], ["크몽 판매 글", "cart", 'data-open="kmong"'],
+    ["Agensi 판매 키트", "cart", 'data-open="agensi"'], ["통합 검색", "search", 'data-open="hubsearch"'], ["키 넣기", "key", 'data-open="keys"'],
+    ["구글 연결", "link", 'data-open="google"'], ["설정", "gear", 'data-open="settings"'], ["데이터 새로고침", "refresh", 'data-reload="1"']]
+    .map(([t, icon, a]) => ({ k: "명령", t, icon, a }));
+  return go.concat(run);
+}
+let PAL = { q: "", i: 0 };
+function openPalette() {
+  $("#palette").hidden = false; PAL = { q: "", i: 0 }; $("#palQ").value = ""; paintPalette(); setTimeout(() => $("#palQ").focus(), 20);
+}
+function closePalette() { $("#palette").hidden = true; }
+function paintPalette() {
+  const q = PAL.q.trim().replace(/\s+/g, "").toLowerCase();
+  const list = paletteItems().filter((x) => !q || (x.k + x.t).replace(/\s+/g, "").toLowerCase().includes(q));
+  PAL.i = Math.max(0, Math.min(PAL.i, list.length - 1));
+  $("#palList").innerHTML = list.length ? list.map((x, n) => `<button class="pal-it ${n === PAL.i ? "on" : ""}" ${x.a} data-pal="${n}">${I(x.icon)}<span class="grow">${esc(x.t)}</span><small>${x.k}</small></button>`).join("")
+    : `<div class="pal-none">'${esc(PAL.q)}' 와 맞는 항목이 없어요 — Enter로 CEO AI에게 그대로 시키기</div>`;
+}
 
 /* ───────── 라우터 & 이벤트 ───────── */
 function render() {
   if ((location.hash || "").startsWith("#flow=")) {  // 내 Flow 프로젝트 링크를 이 폰에만 저장(저장소에는 안 올라감)
     const u = decodeURIComponent(location.hash.slice(6));
-    if (/^https:\/\/(flow\.google\.com|labs\.google)\//.test(u)) { store.set("flow_url", u); toast("✅ 내 Flow 프로젝트 연결됨 — 스토리 장면에서 바로 열려요"); }
+    if (/^https:\/\/(flow\.google\.com|labs\.google)\//.test(u)) { store.set("flow_url", u); toast("내 Flow 프로젝트 연결됨 — 스토리 장면에서 바로 열려요"); }
     history.replaceState(null, "", "#story");
   }
   const hash = location.hash || "#home";
-  const tab = /^#(biz|team|ai|report)/.test(hash) ? "more" : hash === "#story" ? "make" : hash.slice(1);
-  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", tab === a.dataset.tab));
+  const pg = pageOf(hash);
+  paintChrome(pg);
   if (!D) { $("#view").innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`; return; }
   if (hash.startsWith("#report=")) return viewReport(decodeURIComponent(hash.slice(8)));
   const quick = { "#cmd": commandSheet, "#google": googleSheet, "#keys": keysSheet };  // 홈 화면 아이콘 바로가기
-  if (quick[hash]) { history.replaceState(null, "", "#home"); $("#view").innerHTML = `<div class="view-enter">${viewHome()}</div>`; return openSheet(quick[hash]()); }
-  const v = { "#home": viewHome, "#make": viewMake, "#story": viewStory, "#videos": viewVideos, "#pipes": viewPipes, "#more": viewMore,
-    "#biz": viewBiz, "#team": viewTeam, "#ai": viewAI, "#reports": viewReports }[hash] || viewHome;
+  if (quick[hash]) { history.replaceState(null, "", "#home"); paintChrome(PAGE.home); $("#view").innerHTML = `<div class="view-enter">${viewHome()}</div>`; return openSheet(quick[hash]()); }
+  const v = { home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
+    biz: viewBiz, team: viewTeam, ai: viewAI, reports: viewReports }[pg.id] || viewHome;
   const stale = D.app_version && D.app_version > APP_V
-    ? `<button class="card tap" id="appUpdate" style="border-color:var(--accent);width:100%;text-align:left"><b id="appUpdate2">🔄 새 버전이 있어요</b><span class="m" style="display:block" id="appUpdate3">눌러서 최신 화면 받기 (키 등록 상태·새 기능 반영)</span></button>` : "";
-  $("#view").innerHTML = `<div class="view-enter">${stale}${v()}</div>`;
+    ? `<button class="card tap update-card" id="appUpdate"><b id="appUpdate2">새 버전이 있어요</b><span class="m" style="display:block" id="appUpdate3">눌러서 최신 화면 받기 (키 등록 상태·새 기능 반영)</span></button>` : "";
+  $("#view").innerHTML = unemoji(`<div class="view-enter page-${pg.id}">${stale}${v()}</div>`);
 }
 const KMC = {};
-async function kmongSheet(src = "kmong", head = "🛒 크몽 판매 글") {
+async function kmongSheet(src = "kmong", head = "크몽 판매 글") {
   let KM;
   try { KM = KMC[src] = KMC[src] || await (await fetch(`${src}/listings.json?t=` + Date.now())).json(); } catch { return "<h3>판매 글을 불러오지 못했어요</h3>"; }
-  const cp = (t, label) => `<button class="btn small ghost" data-copy="${esc(t)}">📋 ${label}</button>`;
+  const cp = (t, label) => `<button class="btn small ghost" data-copy="${esc(t)}">${label}</button>`;
   return `<h3>${head}</h3><ol class="steps-ol">${KM.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
     ${KM.items.map((x) => `<div class="card km">${x.thumb ? `<img src="${esc(x.thumb)}" alt="썸네일 — 길게 눌러 저장" loading="lazy">` : ""}
       <div class="t wrap">${esc(x.title)}</div><div class="m">카테고리: ${esc(x.category)}</div>
@@ -1030,14 +1155,18 @@ async function kmongSheet(src = "kmong", head = "🛒 크몽 판매 글") {
         <div class="m">작업 ${p.days}일 · 수정 ${p.revisions}회</div></div>${cp(String(p.price), "가격")}</div>`).join("")}
       <div class="note wrap">${esc(x.description).replace(/\n/g, "<br>")}</div>
       <div class="btns">${cp(x.description, "설명 전체")}${cp(x.faq.map((f) => "Q. " + f[0] + "\nA. " + f[1]).join("\n\n"), "FAQ")}</div>
-      ${x.file ? `<a class="btn ghost small" style="margin-top:8px;display:block;text-align:center" href="${esc(x.file)}" target="_blank" rel="noopener" download>${x.file.endsWith(".zip") ? "📦 올릴 zip 받기" : "📕 판매할 PDF 받기"}</a>` : ""}</div>`).join("")}`;
+      ${x.file ? `<a class="btn ghost small" style="margin-top:8px;display:block;text-align:center" href="${esc(x.file)}" target="_blank" rel="noopener" download>${x.file.endsWith(".zip") ? "올릴 zip 받기" : "판매할 PDF 받기"}</a>` : ""}</div>`).join("")}`;
 }
-const hubSheet = () => `<h3>🔎 통합 검색</h3><p class="sub" style="margin:0">이미 있는 스킬·프롬프트·에이전트부터 찾고, 없으면 skills.sh(설치 수 순)·깃허브·웹까지 찾아요</p>
+const hubSheet = () => `<h3>통합 검색</h3><p class="sub" style="margin:0">이미 있는 스킬·프롬프트·에이전트부터 찾고, 없으면 skills.sh(설치 수 순)·깃허브·웹까지 찾아요</p>
   <div class="field"><input id="hubQ" maxlength="120" placeholder="예: 블로그 글 상위노출 / 영상 대본 훅 / 엑셀 자동화"></div>
   <button class="btn" id="hubBtn" style="width:100%">검색</button><p class="sub">1~2분 뒤 홈 '최근 명령 결과'에서 결과를 눌러 보세요</p>`;
-const SHEETS = { storychan: storyChanSheet, hubsearch: hubSheet, kmong: () => "<h3>불러오는 중…</h3>", newchan: newChanSheet, music: musicSheet, newpipe: newPipeSheet, google: googleSheet, addsite: addSiteSheet, scout: scoutSheet, log: logSheet, newagent: newAgentSheet, arena: arenaSheet, keys: keysSheet, settings: settingsSheet };
+const SHEETS = { cmd: commandSheet, storychan: storyChanSheet, hubsearch: hubSheet, kmong: () => "<h3>불러오는 중…</h3>", newchan: newChanSheet, music: musicSheet, newpipe: newPipeSheet, google: googleSheet, addsite: addSiteSheet, scout: scoutSheet, log: logSheet, newagent: newAgentSheet, arena: arenaSheet, keys: keysSheet, settings: settingsSheet };
 
 document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-palclose]")) return closePalette();
+  if (e.target.closest(".pal-it")) closePalette();  // 팔레트 항목: 닫고 아래 공통 처리(이동·실행·시트)로
+  if (e.target.closest("[data-palette]")) return openPalette();
+  if (e.target.closest("[data-reload]")) return load();
   const pin = e.target.closest("[data-pin]");
   if (pin) { PIN = pin.dataset.pin; const v = document.querySelector(`video[data-pvfile="${CSS.escape(PIN)}"]`); if (v) { v.pause(); v.controls = false; v.parentElement.classList.add("pinning"); }
     return toast("멈춘 화면에서 고칠 자리를 톡 눌러 주세요"); }
@@ -1082,16 +1211,16 @@ document.addEventListener("click", (e) => {
   if (ds.go) { closeSheet(); location.hash = ds.go; return; }
   if (ds.cmd) return dispatch(ds.cmd, "", ds.label);
   if (ds.open === "kmong" || ds.open === "agensi") { openSheet("<h3>불러오는 중…</h3>");
-    (ds.open === "agensi" ? kmongSheet("agensi", "🌐 Agensi 스킬 판매 (해외 · 달러)") : kmongSheet()).then((h) => { $("#sheetBody").innerHTML = h; }); return; }
+    (ds.open === "agensi" ? kmongSheet("agensi", "Agensi 스킬 판매 (해외 · 달러)") : kmongSheet()).then((h) => { $("#sheetBody").innerHTML = h; }); return; }
   if (ds.open === "hubsearch") return openSheet(hubSheet());
   if (ds.open === "keys") { openSheet(keysSheet()); refreshSecrets().then(() => { if (!$("#sheet").hidden && $("#sheetBody h3") && /키 넣기/.test($("#sheetBody h3").textContent)) $("#sheetBody").innerHTML = keysSheet(); }); return; }
   if (ds.open) { if (D && !D.empty) openSheet(SHEETS[ds.open](ds.id)); else if (ds.open === "settings") openSheet(settingsSheet()); return; }
   if (ds.idea) return openSheet(ideaSheet(ds.idea));
   if (ds.errlog !== undefined) { const r = D.errors[+ds.errlog];
-    return openSheet(`<h3>⚠️ ${esc(r.msg)}</h3><p class="sub" style="margin:0">${ago(r.ts)} · ${esc(r.cmd || "")}</p>
+    return openSheet(`<h3>${esc(r.msg)}</h3><p class="sub" style="margin:0">${ago(r.ts)} · ${esc(r.cmd || "")}</p>
       <div class="field"><label>원문</label><div class="card md"><pre><code>${esc(r.error)}</code></pre></div></div>`); }
   if (ds.cmdlog !== undefined) { const c = D.commands[+ds.cmdlog];
-    return openSheet(`<h3>${c.ok ? "✅" : "⚠️"} ${esc(cmdName(c.cmd))}</h3><p class="sub" style="margin:0">${ago(c.ts)} · ${esc(c.cmd)}</p>
+    return openSheet(`<h3>${esc(cmdName(c.cmd))}${c.ok ? "" : " · 실패"}</h3><p class="sub" style="margin:0">${ago(c.ts)} · ${esc(c.cmd)}</p>
       <div class="field"><div class="card md"><pre><code>${esc(c.output)}</code></pre></div></div>`); }
   if (ds.prov) return openSheet(provSheet(ds.prov));
   if (ds.filter) { bizFilter = ds.filter; return render(); }
@@ -1159,7 +1288,7 @@ document.addEventListener("click", async (e) => {
     try { await gh(`/repos/${REPO}/actions/workflows/permission-probe.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main" }) }); }
     catch (err) {
       const code = String(err.message).slice(0, 3);
-      if (code === "404" || code === "422") { toast("✅ 연결 성공! 이제 앱에서 바로 실행돼요"); return closeSheet(); }
+      if (code === "404" || code === "422") { toast("연결 성공! 이제 앱에서 바로 실행돼요"); return closeSheet(); }
       return openSheet(tokenFixSheet(code));
     }
   }
@@ -1169,18 +1298,38 @@ document.addEventListener("error", (e) => { const t = e.target; if (t.tagName !=
   if (t.dataset.fb) { t.src = t.dataset.fb; delete t.dataset.fb; } else t.remove(); }, true);
 document.addEventListener("load", (e) => { const t = e.target;  // 유튜브의 '썸네일 없음' 회색 그림(120px)도 대체
   if (t.tagName === "IMG" && t.closest(".thumb") && t.naturalWidth <= 120) t.dispatchEvent(new Event("error")); }, true);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); return $("#palette").hidden ? openPalette() : closePalette(); }
+  if (!$("#palette").hidden) {
+    if (e.key === "Escape") return closePalette();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); PAL.i += e.key === "ArrowDown" ? 1 : -1; paintPalette();
+      const on = $("#palList .on"); if (on) on.scrollIntoView({ block: "nearest" }); return; }
+    if (e.key === "Enter") { e.preventDefault(); const on = $("#palList .on");
+      if (on) return on.click();
+      const g = PAL.q.trim(); closePalette(); if (g) { openSheet(commandSheet()); $("#goal").value = g; } return; }
+    return;
+  }
+  if (e.key === "Escape") return closeSheet();
+  if (!typing && $("#sheet").hidden && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === "/") { e.preventDefault(); return openPalette(); }
+    const n = +e.key; if (n >= 1 && n <= GROUPS.length) { const g = GROUPS[n - 1]; location.hash = "#" + (store.get("last_" + g.id) || g.pages[0][0]); }
+  }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "palQ") { PAL.q = e.target.value; PAL.i = 0; paintPalette(); } });
 $("#fab").onclick = () => openSheet(commandSheet());
+$("#cmdTop").onclick = () => openSheet(commandSheet());
+$("#searchBtn").onclick = () => openPalette();
 $("#settingsBtn").onclick = () => openSheet(settingsSheet());
 $("#refreshBtn").onclick = () => load();
-window.addEventListener("hashchange", () => { closeSheet(); window.scrollTo(0, 0); render(); });
+window.addEventListener("hashchange", () => { closeSheet(); closePalette(); window.scrollTo(0, 0); $("#view").scrollTop = 0; render(); });
 
 function applyTheme() {
   const t = store.get("theme");
   t ? document.documentElement.setAttribute("data-theme", t) : document.documentElement.removeAttribute("data-theme");
 }
 applyTheme();
-setInterval(() => { const c = $("#clock"); if (c) c.textContent = new Date().toTimeString().slice(0, 5); }, 15000);
+setInterval(() => { const c = $("#clock"); if (c) c.textContent = new Date().toTimeString().slice(0, 5); paintStatus(); }, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(true); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 render();
