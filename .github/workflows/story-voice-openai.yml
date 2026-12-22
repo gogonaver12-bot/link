@@ -28,7 +28,7 @@ jobs:
           import json, os, time, urllib.request, urllib.error
           from pathlib import Path
           jobs = json.loads(Path("lines.json").read_text(encoding="utf-8"))
-          KEYS = [k for k in (os.environ.get("OPENAI_API_KEY"), os.environ.get("CHATGPT_API_KEY"), os.environ.get("GPT_API_KEY")) if k]
+          KEYS = [k.strip() for k in (os.environ.get("OPENAI_API_KEY"), os.environ.get("CHATGPT_API_KEY"), os.environ.get("GPT_API_KEY")) if k and k.strip()]
           STYLE = {"calm": "20대 여성 내레이터. 차분하지만 몰입감 있게, 또렷한 표준 한국어로 짧은 이야기를 들려주듯 읽는다.",
                    "upbeat": "20대 여성 내레이터. 당당하고 장난기 있는 여왕님 같은 말투로, 경쾌하고 또렷한 표준 한국어로 읽는다.",
                    "horror": "20대 여성 내레이터. 낮고 긴장된 목소리로 공포 이야기를 들려주듯, 그러나 또렷하고 충분히 크게 표준 한국어로 읽는다."}
