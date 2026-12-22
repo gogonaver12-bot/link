@@ -9,6 +9,75 @@ TTF = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
 MAX_W = {'cap': 510, 'sub': 510, 'tag': 230, 'speed': 510}   # 출력 540px 기준, 양옆 여백
 SIZES = {'cap': 32, 'sub': 19, 'tag': 24, 'speed': 42}
 HANGUL = re.compile('[가-힣]')
+NUM = re.compile(r'\d[\d,.]*')
+ROOT = os.path.dirname(HERE)
+
+def norm(t):
+    """숫자를 {n}으로: 장면 코드가 숫자를 끼워 만드는 글('1,000번')도 같은 번역 틀로 찾게."""
+    return NUM.sub('{n}', t)
+
+def scene_templates():
+    """장면 코드(episodes_code/ep3_*.py, lab3d.py) 안 한글 글자를 틀로 모음. f-string의 {식}과 숫자는 {n}."""
+    import tokenize, io, glob
+    files = sorted(glob.glob(os.path.join(ROOT, 'episodes_code', 'ep3_*.py'))) + [os.path.join(ROOT, 'lab3d.py')]
+    out = []
+    for f in files:
+        toks = list(tokenize.generate_tokens(io.StringIO(open(f, encoding='utf-8').read()).readline))
+        i = 0
+        while i < len(toks):
+            t = toks[i]
+            if t.type == tokenize.STRING:
+                try: v = eval(t.string)
+                except Exception: v = ''
+                if isinstance(v, str): out.append(v)
+            elif t.type == getattr(tokenize, 'FSTRING_START', -1):
+                depth, parts, j = 0, [], i + 1
+                while j < len(toks):
+                    u = toks[j]
+                    if u.type == tokenize.FSTRING_END and depth == 0: break
+                    if u.type == tokenize.FSTRING_MIDDLE and depth == 0: parts.append(u.string.replace('{{', '{').replace('}}', '}'))
+                    elif u.type == tokenize.OP and u.string == '{':
+                        if depth == 0: parts.append('{n}')
+                        depth += 1
+                    elif u.type == tokenize.OP and u.string == '}': depth -= 1
+                    j += 1
+                out.append(''.join(parts)); i = j
+            i += 1
+    res, seen = [], set()
+    for v in out:
+        for piece in v.split('|'):
+            if not HANGUL.search(piece) or '\n' in piece or len(piece) > 40 or (piece.rstrip().endswith('.') and len(piece) > 12): continue   # 설명문(docstring) 제외
+            k = norm(piece).strip()
+            if k and k not in seen: seen.add(k); res.append(k)
+    return res
+
+def install_scene_hook(tb, lang):
+    """장면 안 글자(부품 이름 등)는 그리는 순간(PIL 글꼴)에서 번역. 표에 없는 한글은 missing 파일에 적고 원문대로."""
+    S = tb['strings']; T = {norm(k): v for k, v in tb.get('scene', {}).items()}
+    T.update({norm(k): norm(v) for k, v in S.items()})
+    miss_path = os.path.join(HERE, 'i18n', f'missing_{lang}.txt'); cache = {}
+    def tr(text):
+        if not isinstance(text, str) or not HANGUL.search(text): return text
+        if text in cache: return cache[text]
+        r = S.get(text)
+        if r is None:
+            tpl = T.get(norm(text))
+            if tpl is not None:
+                nums = NUM.findall(text); it = iter(nums)
+                r = re.sub(r'\{n\}', lambda m: next(it, ''), tpl)
+        if r is None:
+            r = text
+            try: open(miss_path, 'a', encoding='utf-8').write(text + '\n')
+            except Exception: pass
+        cache[text] = r; return r
+    FT = ImageFont.FreeTypeFont
+    for name in ('getmask2', 'getbbox', 'getlength', 'getmask'):
+        orig = getattr(FT, name, None)
+        if orig is None or getattr(orig, '_i18n', False): continue
+        def wrap(o):
+            def f(self, text, *a, **k): return o(self, tr(text), *a, **k)
+            f._i18n = True; return f
+        setattr(FT, name, wrap(orig))
 
 def table(lang):
     p = os.path.join(HERE, 'i18n', lang + '.json')
@@ -67,3 +136,4 @@ def apply(mod, core, lang):
         if m: return sp['fast'].format(n=m.group(1))
         return tr(k)
     core.Episode.speed_label = speed_label
+    install_scene_hook(tb, lang)

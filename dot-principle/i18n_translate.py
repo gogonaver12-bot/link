@@ -10,6 +10,7 @@ LANGS = {'ja': ('Japanese', '自然な日本語。漢字かな混じり。'), 'e
          'pt': ('Portuguese (Brazilian)', 'Brazilian Portuguese')}
 LIMIT = {'ja': {'cap': 14, 'sub': 26, 'tag': 9, 'speed': 12}, 'es': {'cap': 26, 'sub': 46, 'tag': 15, 'speed': 22},
          'pt': {'cap': 26, 'sub': 46, 'tag': 15, 'speed': 22}}
+def scene_limit(lang, t): return max(2, len(t)) if lang == 'ja' else max(4, int(len(t) * 1.7))
 P = {
   'gemini': ('https://generativelanguage.googleapis.com/v1beta/openai', ['GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'], ['gemini-3.7-flash', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-pro-latest']),
   'groq': ('https://api.groq.com/openai/v1', ['GROQ_API_KEY'], ['openai/gpt-oss-120b']),
@@ -43,10 +44,10 @@ def chat(order, prompt):
 
 def translate_batch(lang, items, hints):
     ln, style = LANGS[lang]; lim = LIMIT[lang]
-    lines = [{'ko': t, 'kind': k, 'max_chars': lim[k], 'english_hint': hints.get(t, '')} for t, k in items]
+    lines = [{'ko': t, 'kind': k, 'max_chars': (scene_limit(lang, t) if k == 'scene' else lim[k]), 'english_hint': hints.get(t, '')} for t, k in items]
     prompt = (f"Translate these on-screen captions of an 8-bit pixel-art science short (how machines work) from Korean into {ln} ({style}).\n"
               "Rules: keep each translation within max_chars characters; short punchy caption style; keep numbers and units exact; "
-              "kind=cap is one line of a two-line caption, kind=tag is a part-name label, kind=sub is a small subtitle, kind=speed is a speed label. "
+              "kind=cap is one line of a two-line caption, kind=tag is a part-name label, kind=sub is a small subtitle, kind=speed is a speed label, kind=scene is a tiny label drawn inside the picture (part names, units; abbreviate if needed). {n} is a number placeholder: keep exactly the same number of {n} in the same order. "
               "No quotes, no emojis.\nReturn JSON only: {\"t\": {\"<korean>\": \"<translation>\", ...}}\n" + json.dumps(lines, ensure_ascii=False))
     out, who = chat(['gemini', 'groq', 'nvidia'], prompt)
     return out.get('t', out), who
@@ -100,6 +101,16 @@ def main(langs):
             fx, who = review_batch(lang, pairs[i:i + 80]); used.add('review:' + who)
             for k, v in fx.items():
                 if k in S and isinstance(v, str) and v.strip() and not i18n.too_wide(v, items[k]): S[k] = v; fixes += 1
+        # 장면 안 글자(부품 이름 등): 틀({n}=숫자) 단위로
+        SC = tb.get('scene', {})
+        normS = {i18n.norm(k) for k in S}
+        stodo = [(t, 'scene') for t in i18n.scene_templates() if t not in SC and t not in normS]
+        for i in range(0, len(stodo), 60):
+            got, who = translate_batch(lang, stodo[i:i + 60], {}); used.add('scene:' + who)
+            for k, v in got.items():
+                if isinstance(v, str) and v.strip() and k.count('{n}') == v.count('{n}'): SC[k] = v
+            json.dump(dict(tb, strings=S, scene=SC), open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        smiss = [t for t, _ in stodo if t not in SC]
         missing = [t for t in items if t not in S]
         wide = [t for t in items if t in S and i18n.too_wide(S[t], items[t])]
         # 제목·설명·썸네일
@@ -113,9 +124,9 @@ def main(langs):
                       "thumb1/thumb2 are two thumbnail lines, each under " + str(LIMIT[lang]['cap']) + " characters. Keep numbers exact. description and facts are lists: return lists of the same length, line by line. "
                       "Also add 'hashtags': 5 relevant hashtags in that language including #shorts.\nReturn JSON only with the same keys plus hashtags.\n" + json.dumps(src, ensure_ascii=False))
             got, who = chat(['gemini', 'groq', 'nvidia'], prompt); used.add(who); E[d] = got
-        tb = {'lang': lang, 'keep_english_line': lang == 'ja', 'speed': tb.get('speed') or SPEED[lang], 'strings': S, 'episodes': E}
+        tb = {'lang': lang, 'keep_english_line': lang == 'ja', 'speed': tb.get('speed') or SPEED[lang], 'strings': S, 'scene': SC, 'episodes': E}
         json.dump(tb, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        log[lang] = {'strings': len(S), 'missing': len(missing), 'too_wide': wide[:10], 'review_fixes': fixes, 'ai': sorted(used)}
+        log[lang] = {'strings': len(S), 'missing': len(missing), 'too_wide': wide[:10], 'review_fixes': fixes, 'scene': len(SC), 'scene_missing': smiss[:20], 'ai': sorted(used)}
         print(lang, json.dumps(log[lang], ensure_ascii=False))
     json.dump(log, open(os.path.join(HERE, 'i18n', 'last_run.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if any(v['missing'] for v in log.values()): sys.exit(1)
