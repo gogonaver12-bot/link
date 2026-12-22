@@ -1,0 +1,62 @@
+name: ai-agent
+# 클로드 코드처럼 일하는 다른 AI (python -m mother code).
+# 키: 링크 메인 Secrets 전부를 자동으로 연다(새 키를 추가해도 이 파일은 안 고쳐도 됨). 값은 Actions 밖으로 안 나감.
+# 실행 방법 3가지:
+#  1) jarvis/agent_tasks/*.txt 에 할 일을 써서 푸시 (어느 브랜치든) → 결과는 같은 브랜치에 저장
+#  2) Actions 화면 / 앱에서 workflow_dispatch (task 입력)
+#  3) 다른 워크플로에서 uses: ./.github/workflows/ai-agent.yml + secrets: inherit
+on:
+  push:
+    paths: ["jarvis/agent_tasks/**"]
+  workflow_dispatch:
+    inputs:
+      task: { description: "맡길 일", required: true }
+      rounds: { description: "고치기 최대 회차", default: "3" }
+  workflow_call:
+    inputs:
+      task: { type: string, required: true }
+      rounds: { type: string, default: "3" }
+
+permissions: { contents: write }
+concurrency: { group: ai-agent-${{ github.ref }}, cancel-in-progress: false }
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt pytest
+      - name: 링크 메인 키 전부 열기 (이름만 기록)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m mother keys load
+      - name: 할 일 고르기
+        env:
+          IN_TASK: ${{ inputs.task }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$IN_TASK" ]; then printf '%s' "$IN_TASK" > /tmp/task.txt; else
+            f=$(git diff --name-only "$BEFORE" HEAD -- jarvis/agent_tasks 2>/dev/null | grep -v '\.done' | tail -1)
+            [ -z "$f" ] && f=$(ls -t jarvis/agent_tasks/*.txt 2>/dev/null | head -1)
+            [ -n "$f" ] && cp "$f" /tmp/task.txt && echo "TASK_FILE=$f" >> "$GITHUB_ENV"
+          fi
+          test -s /tmp/task.txt || { echo "할 일이 비어 있어요"; exit 1; }
+      - name: 클로드 코드처럼 실행
+        env:
+          PYTHONUNBUFFERED: "1"
+          ROUNDS: ${{ inputs.rounds || '3' }}
+        run: |
+          set -o pipefail
+          python -c 'import os; from mother import coder; t=open("/tmp/task.txt",encoding="utf-8").read(); r=coder.run(t, rounds=int(os.environ.get("ROUNDS","3"))); print(r); raise SystemExit(0 if r["pass"] else 3)' 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 결과 저장
+        if: always()
+        run: |
+          git config user.name "ai-agent"
+          git config user.email "ai-agent@users.noreply.github.com"
+          [ -n "$TASK_FILE" ] && [ -f "$TASK_FILE" ] && git mv "$TASK_FILE" "$TASK_FILE.done" || true
+          git add -A -- $(ls -d data reports workspace jarvis 2>/dev/null) || true
+          git diff --cached --quiet || git commit -qm "ai-agent: 결과 $(date -u +%F-%H%M)"
+          for i in 1 2 3; do git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break || { git rebase --abort 2>/dev/null; sleep 5; }; done

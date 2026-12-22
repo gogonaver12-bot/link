@@ -10,7 +10,7 @@ import os
 
 import requests
 
-from . import llm, store, tools
+from . import keys, llm, store, tools
 
 NOT_FOR_CHAT = ("whisper", "tts", "audio", "realtime", "guard", "safety", "embed", "moderation", "transcribe",
                 "image", "vision-only", "search-preview", "dall", "sora", "veo", "imagen", "rerank", "ocr",
@@ -29,7 +29,7 @@ def cfgp():
 
 def _key(p):
     env = cfgp()[p].get("key")
-    return os.getenv(env) if env else ""
+    return keys.get(env) if env else ""  # 다른 이름으로 저장된 키도 자동으로 찾음
 
 
 def available(p):
