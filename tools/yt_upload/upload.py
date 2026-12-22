@@ -2,8 +2,9 @@
 """대기열(data/upload_queue.json)의 영상 한 편을 골라 유튜브 채널에 올린다. 앱에서 '올리기'를 누른 영상만 실행된다.
 
 방법 (GitHub Secrets에 있는 것 순서대로):
-  1) Upload-Post (UPLOADPOST_API_KEY) — 무료 월 10편, 검증된 구글 앱이라 '공개'로 올라감.
-  2) 내 구글 앱 (YT_REFRESH_<채널키 대문자> + GOOGLE_OAUTH_CLIENT_ID/SECRET) — 구글 심사 전에는 '비공개'로 잠김.
+  1) 기존 자비스 구글 앱 (YT_REFRESH_<채널키 대문자> + GOOGLE_OAUTH_CLIENT_ID/SECRET) — 예전 숏츠가 공개로 올라간 그 통로.
+     토큰은 PC에서 tools/google_login/google_login_<채널키>.bat 로 만든다. 하루 약 6편(구글 API 하루 한도 10,000점, 1편 1,600점).
+  2) Upload-Post (UPLOADPOST_API_KEY) — 무료 월 10편, 1)이 없을 때만.
 키 값은 출력·파일 어디에도 남기지 않는다. 표준 라이브러리만 쓴다.
 사용: python tools/yt_upload/upload.py --id bs-story6_mirror_town --channel blocksull
 """
@@ -118,7 +119,7 @@ def main():
             it.update({"status": "failed", "error": f"영상 파일을 못 받음 ({code})", "channel": a.channel})
         else:
             try:
-                res = via_uploadpost(it, ch, video, upkey) if upkey else via_google(it, ch, video, refresh)
+                res = via_google(it, ch, video, refresh) if refresh else via_uploadpost(it, ch, video, upkey)
                 it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
                 it.pop("error", None)
                 if res.get("youtube_id"):

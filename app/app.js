@@ -673,12 +673,12 @@ function upSheet(id) {
   <p class="note">'이 영상 올리기'는 이 한 편만 올려요. 같은 영상은 두 번 올라가지 않아요.</p>`;
 }
 const upHelpSheet = () => `<h3>🔗 채널 연결하는 법</h3>
-  <p class="sub" style="margin:0">둘 중 하나만 하면 돼요. 키는 앱의 🔑 키 넣기로만 넣어요.</p>
+  <p class="sub" style="margin:0">예전 숏츠를 올리던 자비스 구글 통로를 그대로 써요. 채널마다 한 번씩만 하면 돼요.</p>
   <ol class="steps-ol">
-  <li><b>공개로 바로 올리기 (추천, 무료 월 10편):</b> <a target="_blank" rel="noopener" href="https://www.upload-post.com/">upload-post.com</a> 가입 → 프로필 이름을 채널 키(${UPCH.map((c) => esc(c.uploadpost_user || c.key)).join(", ")})로 만들고 유튜브 채널 연결 → API 키 복사 → <button class="btn small ghost" data-sec="UPLOADPOST_API_KEY">🔑 UPLOADPOST_API_KEY 넣기</button></li>
-  <li><b>내 구글 앱으로 올리기 (무료, 무제한에 가까움):</b> PC에서 tools/google_login 도우미를 --youtube 로 실행해 채널 선택 → 나온 값을 ${UPCH.map((c) => `<button class="btn small ghost" data-sec="YT_REFRESH_${esc(c.key.toUpperCase())}">🔑 YT_REFRESH_${esc(c.key.toUpperCase())}</button>`).join(", ")} 에 넣기. 구글 심사를 받기 전에는 비공개로 잠겨요.</li>
+  <li><b>PC에서:</b> 링크 메인 저장소 tools/google_login 폴더의 ${UPCH.filter((c) => c.sources && c.sources.length).map((c) => `<b>google_login_${esc(c.key)}.bat</b>`).join(", ")} 더블클릭 → 브라우저에서 그 채널 선택 → 허용</li>
+  <li>키는 GitHub에 자동 저장돼요. 자동 저장이 안 되면 창에 나온 값을 ${UPCH.map((c) => `<button class="btn small ghost" data-sec="YT_REFRESH_${esc(c.key.toUpperCase())}">🔑 YT_REFRESH_${esc(c.key.toUpperCase())}</button>`).join(" ")} 에 붙여넣기</li>
   </ol>
-  <p class="note">폰 유튜브 앱으로 직접 올리기는 연결 없이 언제나 돼요(제목·설명이 복사돼요).</p>`;
+  <p class="note">하루 약 6편까지 올라가요(구글 하루 한도). 폰 유튜브 앱으로 직접 올리기는 연결 없이 언제나 돼요.</p>`;
 async function upGo(id) {
   const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
   if (!it || !ch) return toast("채널을 골라 주세요");
