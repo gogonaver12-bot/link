@@ -7,7 +7,15 @@ def ep(n, *a): E.append(episode(n, f"story{n + 4}_{a[0]}", *a[1:4], V[n % 2 == 1
 # ep(n, tagname, title, bar, thumb, music, cta, tags, desc, hl, beats)  — 목소리: 짝수 현수, 홀수 인준
 
 N = NIGHT; D = DUSK; F = NIGHTF; RED = dict(NIGHT, red_sky=0.01)
-CTA_END = "{0}면 좋아요, {1}면 댓글! 구독도 꾹!"
+_CTA = "{0} 좋아요, {1} 댓글! 구독도 꾹!"
+def _if(w):   # 진짜다→진짜라면, 감동이다→감동이라면, 웃는다→웃는다면
+    for n in ("진짜다", "가짜다", "사기다"):
+        if w.endswith(n): return w[:-1] + "라면"
+    if w.endswith("이다"): return w[:-2] + "이라면"
+    return w + "면"
+class _C:
+    def format(self, a, b): return _CTA.format(_if(a), _if(b))
+CTA_END = _C()
 
 ep(8, "no_laugh", "웃으면 절대 안 되는 마을", ["웃으면 사라지는", "이상한 마을"], "웃음 금지", "dark", ["웃는다", "안 웃는다"],
    ["이 마을은", "공포", "반전"], "이 마을에선 절대 웃으면 안 된다", ["웃으면", "웃었다", "사라졌다"], [
@@ -124,11 +132,11 @@ ep(15, "doppel", "나랑 똑같은 얼굴이 하나 더 있는 마을", ["나랑
    ("narr", "그런데 그 애가 내 이름을 불렀다.", close(D, "hero2", "shock", side=-0.4)),
    ("rank", "안녕, 나야. 오늘부터 내가 너 할게.", talk(D | {}, "hero2", "hero2", "smirk", "shock") | {"cast": [{"who": "hero2", "id": "twin", "at": [-1.6, 5], "face_to": "me", "pose": "point", "face": "smirk", "talk": [0.05, 0.9]}, {"who": "hero2", "id": "me", "at": [1.6, 3], "face_to": "twin", "face": "shock"}], "cam": {"shot": "ots", "on": "me", "to": "twin", "side": 1}}, {"speaker": "또 다른 나"}),
    ("narr", "다음 날, 엄마는 그 애를 나라고 불렀다.", group(D, "hero2", "murmur", "sad")),
-   ("narr", "친구들도, 선생님도 전부.", close(N, "hero2", "sad")),
+   ("narr", "친구들도, 선생님도 전부.", wide(N, [{"who": "teacher", "at": [-3, 4], "face_to": 60, "pose": "point", "face": "neutral"}, {"who": "friend", "at": [-1, 6], "face_to": 60, "pose": "wave", "face": "laugh"}, {"who": "hero2", "id": "twin", "at": [2, 3], "face_to": 240, "face": "smirk"}, {"who": "hero2", "id": "me", "at": [4.5, 7], "face_to": 240, "pose": "tremble", "face": "sad"}]), {"sfx": ["murmur"]}),
    ("narr", "나는 거울을 보고 깨달았다.", med(dict(N, mirror=[0, -3, 0]), "hero2", "shock", side=0.5)),
    ("narr", "거울 속의 나는, 웃고 있었다.", reveal(dict(N, mirror_glow=True, mirror=[0, -3, 0]), "hero2", "smirk", glow=0.6, col=(255, 40, 40)), {"sfx": ["boom@0.25"]}),
-   ("narr", "어쩌면 가짜는, 처음부터 나였다.", close(N, "hero2", "shock", side=-0.3, dark=0.12), {"sfx": ["sting"]}),
-   ("narr", "당신이 본 나는, 진짜다? 가짜다?", close(N, "hero2", "neutral")),
+   ("narr", "어쩌면 가짜는, 처음부터 나였다.", low(N, "hero2", "shock", "tremble"), {"sfx": ["sting"]}),
+   ("narr", "당신이 본 나는, 진짜다? 가짜다?", wide(N, [{"who": "hero2", "id": "a", "at": [-1.4, 3], "face_to": 12, "face": "neutral"}, {"who": "hero2", "id": "b", "at": [1.4, 3], "face_to": -12, "face": "smirk", "glow_eyes": 0.5}], cam={"shot": "free", "eye": [0, 4.6, 13], "tgt": [0, 3.9, 3], "eye2": [0, 4.4, 11.2], "fov": 40}), {"sfx": ["heart"]}),
    ("narr", CTA_END.format("진짜다", "가짜다"), close(N, "hero2", "smirk", side=0.3)),
 ])
 
@@ -285,7 +293,7 @@ ep(25, "last_two", "매일 줄어드는 서버, 마지막 남은 두 명", ["매
 ep(26, "money_skill", "1초마다 1원 버는 능력을 뽑은 아이", ["1초마다 1원 버는", "능력의 결말"], "1초에 1원", "upbeat", ["갖고 싶다", "필요 없다"],
    ["능력", "웃긴", "반전"], "1초마다 1원 버는 능력, 그 결말은?", ["1원", "부자"], [
    ("narr", "능력 뽑기에서 나온 건, 일 초마다 일 원 버는 능력.", h_orb(HALL, "white", "light"), {"sfx": ["coins"]}),
-   ("rank", "일 원? 그걸로 뭐 하냐! 과자도 못 사겠다.", talk(dict(HALL, set="hall", orb={"color": "light"}), "rich2", "newbie", "laugh", "sad", "point"), {"speaker": "부자"}),
+   ("rank", "일 원? 그걸로 뭐 하냐! 과자도 못 사겠다.", talk(D, "rich2", "newbie", "laugh", "sad", "point"), {"speaker": "부자"}),
    ("narr", "다들 웃었다. 나도 그냥 웃었다.", group(D, "newbie", "laugh", "laugh"), {"sfx": ["laugh"]}),
    ("narr", "하루 지나니 팔만 육천 원.", hand(D, "newbie", "neutral", (255, 220, 120)), {"sfx": ["coins"]}),
    ("narr", "한 달 지나니 이백오십만 원.", hand(D, "newbie", "shock", (255, 220, 120)), {"sfx": ["coins", "chime"]}),

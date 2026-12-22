@@ -68,10 +68,7 @@
    "role": "rank",
    "line": "일 원? 그걸로 뭐 하냐! 과자도 못 사겠다.",
    "scene3d": {
-    "set": "hall",
-    "orb": {
-     "color": "light"
-    },
+    "set": "town",
     "cast": [
      {
       "who": "rich2",
