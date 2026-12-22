@@ -56,7 +56,40 @@ async function call(name, cfg) {
   return { name, status: 'failed' };
 }
 
+// .video 파일이 있으면: 제미나이 기본 API로 영상(소리 포함)을 하나씩 보여 주고 답을 모음
+async function geminiVideo() {
+  const list = path.join(__dirname, 'prompts', promptName + '.video');
+  if (!fs.existsSync(list)) return null;
+  const vids = fs.readFileSync(list, 'utf8').split('\n').map(s => s.trim()).filter(Boolean);
+  const keys = [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY].filter(Boolean);
+  const models = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-pro-latest'];
+  let out = '';
+  for (const v of vids) {
+    const data = fs.readFileSync(path.join(__dirname, 'prompts', v)).toString('base64');
+    let done = false;
+    for (const key of keys) { for (const model of models) {
+      if (done) break;
+      try {
+        const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 240000);
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: 'video/mp4', data } }, { text: prompt }] }] }) });
+        clearTimeout(tm);
+        if (!r.ok) { console.log(`video ${v} ${model}: HTTP ${r.status}`); continue; }
+        const j = await r.json();
+        const text = (((j.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || '').join('') || '';
+        if (!text) { console.log(`video ${v} ${model}: empty`); continue; }
+        out += `\n\n## ${v} (${model})\n` + text; done = true;
+      } catch (e) { console.log(`video ${v} ${model}: error ${e.name}`); }
+    } }
+  }
+  fs.writeFileSync(path.join(outDir, `${promptName}.gemini.md`), out || 'no answer');
+  return out ? [{ name: 'gemini-video', status: 'ok' }] : [{ name: 'gemini-video', status: 'failed' }];
+}
+
 (async () => {
+  const vres = await geminiVideo();
+  if (vres) { console.log(JSON.stringify(vres)); if (vres[0].status !== 'ok') process.exit(1); return; }
   const names = which === 'all' ? Object.keys(P) : which.split(',');
   const results = [];
   for (const n of names) if (P[n]) results.push(await call(n, P[n]));
