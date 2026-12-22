@@ -140,4 +140,15 @@ def apply(mod, core, lang):
         if m: return sp['fast'].format(n=m.group(1))
         return tr(k)
     core.Episode.speed_label = speed_label
-    install_scene_hook(tb, lang)
+    tr = install_scene_hook(tb, lang)
+    # 글자 판 크기를 원문 글자 수(len(s))로 잡는 장면 함수는, 번역을 먼저 넘겨 긴 번역이 잘리지 않게
+    import inspect
+    for name, fn in list(vars(mod).items()):
+        if not inspect.isfunction(fn) or fn.__module__ != mod.__name__: continue
+        try: src = inspect.getsource(fn)
+        except Exception: continue
+        if fn.__code__.co_varnames[:1] == ('s',) and 'len(s)' in src:
+            def wrap(f):
+                def g(s, *a, **k): return f(tr(s), *a, **k)
+                return g
+            setattr(mod, name, wrap(fn))
