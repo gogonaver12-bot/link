@@ -1,0 +1,469 @@
+{
+ "series": "로블록스 스토리 단편",
+ "episode": 4,
+ "clip_tag": "story4_bunker1",
+ "out_name": "story4_bunker1",
+ "title": "지하 벙커 생존자 8명, 감염자가 숨어 있다 #1｜로블록스 스토리",
+ "title_bar": [
+  "지하 벙커 생존자 8명",
+  "감염자가 숨어 있다 #1"
+ ],
+ "thumb_text": "감염자가 숨어 있다",
+ "voice": {
+  "backend": "none"
+ },
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "scenes": [
+  {
+   "id": "s01",
+   "line": "지상이 멸망하고, 8명만 살아남았다.",
+   "dur": 2.8,
+   "rec": 2.8,
+   "scene3d": {
+    "set": "bunker",
+    "alarm": true,
+    "props": [
+     {
+      "pos": [
+       0,
+       5,
+       21.5
+      ],
+      "to": [
+       0,
+       5,
+       21.5
+      ],
+      "size": [
+       8,
+       10,
+       0.6
+      ],
+      "color": [
+       90,
+       94,
+       98
+      ],
+      "mat": 5
+     }
+    ],
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "survivor",
+     "orb": "dim"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      12,
+      11.5,
+      19
+     ],
+     "tgt": [
+      0,
+      2,
+      0
+     ],
+     "eye2": [
+      9,
+      10.5,
+      15
+     ],
+     "fov": 52,
+     "shake": [
+      0,
+      0.2
+     ],
+     "shake_amp": 0.3
+    }
+   },
+   "sfx": [
+    "boom@0.1",
+    "siren"
+   ],
+   "cap_at": 0.15
+  },
+  {
+   "id": "s02",
+   "line": "생존 3일째,",
+   "dur": 2.0,
+   "rec": 2.0,
+   "scene3d": {
+    "set": "bunker",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "chime"
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "식량이 전부 사라졌다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       -10,
+       -12
+      ],
+      "face_to": 200,
+      "pose": "tremble",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -3,
+      5,
+      -4
+     ],
+     "tgt": [
+      -10.5,
+      3,
+      -12.5
+     ],
+     "eye2": [
+      -4,
+      5,
+      -6
+     ],
+     "fov": 50,
+     "punch": [
+      0.2,
+      0.12
+     ]
+    }
+   },
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "네가 숨겼지?",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "bunker",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": "friend",
+      "pose": "point",
+      "face": "determined",
+      "talk": [
+       0.05,
+       0.7
+      ]
+     },
+     {
+      "who": "friend",
+      "at": [
+       2.5,
+       8.5
+      ],
+      "face_to": "survivor",
+      "pose": "point",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "friend",
+     "to": "survivor",
+     "side": -1
+    }
+   },
+   "speaker": "생존자",
+   "sfx": [
+    "murmur"
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "서로를 의심하던 그때,",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "bunker",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": 180,
+      "face": "determined"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "shock",
+     "look_at": "survivor",
+     "orb": "dim"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -9,
+      10,
+      16
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      9,
+      10,
+      16
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "murmur"
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "[경고: 생존자 중 감염체가 있습니다]",
+   "dur": 3.0,
+   "rec": 3.0,
+   "scene3d": {
+    "set": "bunker",
+    "monitor": 0.2,
+    "power_off": 0.6,
+    "alarm": true,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       -6
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      2,
+      6,
+      0
+     ],
+     "tgt": [
+      0,
+      7,
+      -21
+     ],
+     "fov": 50,
+     "shake": [
+      0.6,
+      0.8
+     ],
+     "shake_amp": 0.2
+    }
+   },
+   "sfx": [
+    "glitch@0.5",
+    "siren@1.8"
+   ]
+  },
+  {
+   "id": "s07",
+   "line": "누군가, 이미 감염됐다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "alarm": true,
+    "cast": [
+     {
+      "who": "s3",
+      "at": [
+       -12,
+       10
+      ],
+      "face_to": 120,
+      "pose": "tremble",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "s3",
+     "side": 0.5,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "",
+   "dur": 1.4,
+   "rec": 1.4,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "dark": 0.9,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor"
+    }
+   },
+   "sfx": [
+    "scream@0.2"
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "불이 켜졌을 때 내 앞에 있던 건…",
+   "dur": 2.8,
+   "rec": 2.8,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": "friend",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        250,
+        230
+       ]
+      },
+      "pose": "hold",
+      "hide": true
+     },
+     {
+      "who": "friend",
+      "at": [
+       0,
+       8
+      ],
+      "face_to": 180,
+      "face": "neutral",
+      "glow_eyes": 0.3
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "push": true,
+     "punch": [
+      0.32,
+      0.2
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.4
+   },
+   "sfx": [
+    "sting@0.6",
+    "heart"
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "(2화에 계속)",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       8
+      ],
+      "face_to": 180,
+      "face": "smirk",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": 0.2,
+     "push": true,
+     "shake": [
+      0.5,
+      1
+     ],
+     "shake_amp": 0.15
+    },
+    "fade_out": true
+   },
+   "sfx": [
+    "boom@0.4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,642 @@
+{
+ "series": "로블록스 스토리 단편",
+ "episode": 1,
+ "clip_tag": "story1_admin",
+ "out_name": "story1_admin",
+ "title": "0원짜리 옷을 입은 신입, 알고 보니 서버 관리자｜로블록스 스토리",
+ "title_bar": [
+  "0원짜리 옷을 입은 신입",
+  "알고 보니 서버 관리자"
+ ],
+ "thumb_text": "알고 보니 관리자",
+ "voice": {
+  "backend": "none"
+ },
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "scenes": [
+  {
+   "id": "s01",
+   "line": "새 서버 첫날,",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       14
+      ],
+      "walk_to": [
+       5,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "follow",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "cap_at": 0.1
+  },
+  {
+   "id": "s02",
+   "line": "나는 큰 실수를 했다.",
+   "dur": 2.0,
+   "rec": 2.0,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       4
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.1,
+      0.15
+     ]
+    }
+   },
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "야, 무료 옷이냐? ㅋㅋ",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       4
+      ],
+      "face_to": "rich1",
+      "face": "sad"
+     },
+     {
+      "who": "rich1",
+      "at": [
+       6.5,
+       9
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.8
+      ]
+     },
+     {
+      "who": "rich2",
+      "at": [
+       3.2,
+       9.5
+      ],
+      "face_to": "newbie",
+      "pose": "laugh",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "rich1",
+     "side": 1
+    }
+   },
+   "speaker": "랭커",
+   "sfx": [
+    "laugh@0.3"
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "기본 옷 하나로",
+   "dur": 2.2,
+   "rec": 2.2,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       4
+      ],
+      "face_to": 0,
+      "face": "sad"
+     },
+     {
+      "who": "rich1",
+      "at": [
+       7.6,
+       -0.5
+      ],
+      "face_to": "newbie",
+      "pose": "laugh",
+      "face": "laugh"
+     },
+     {
+      "who": "rich2",
+      "at": [
+       2.4,
+       -1
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6.5,
+      5.2,
+      13
+     ],
+     "tgt": [
+      5,
+      3.6,
+      2
+     ],
+     "eye2": [
+      6,
+      5,
+      11
+     ],
+     "fov": 46
+    }
+   },
+   "sfx": [
+    "laugh"
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "랭커들의 표적이 됐다.",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       6.5,
+       9
+      ],
+      "face_to": 180,
+      "pose": "laugh",
+      "face": "laugh"
+     },
+     {
+      "who": "rich2",
+      "at": [
+       3.2,
+       9.5
+      ],
+      "face_to": 180,
+      "pose": "dance",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "low",
+     "on": "rich1",
+     "side": -0.7
+    }
+   },
+   "sfx": [
+    "laugh"
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "매일 이어진 괴롭힘…",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       5,
+       7.2
+      ],
+      "face_to": "newbie",
+      "pose": "shove",
+      "hit_at": 0.45,
+      "face": "smirk"
+     },
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       4.6
+      ],
+      "face_to": "rich1",
+      "pose": "stagger",
+      "hit_at": 0.45,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "two",
+     "on": "newbie",
+     "to": "rich1",
+     "side": 1,
+     "shake": [
+      0.45,
+      0.7
+     ],
+     "shake_amp": 0.3
+    }
+   },
+   "sfx": [
+    "shove@1.1",
+    "boom@1.15"
+   ]
+  },
+  {
+   "id": "s07",
+   "line": "하지만 그들은 몰랐다.",
+   "dur": 2.2,
+   "rec": 2.2,
+   "scene3d": {
+    "set": "street",
+    "dark": 0.25,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5
+    }
+   },
+   "music_duck": true,
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "내가 이 도시를",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       3
+      ],
+      "walk_to": [
+       5,
+       5.5
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0.2,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "low",
+     "on": "newbie",
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "만든 서버 관리자라는 걸.",
+   "dur": 2.2,
+   "rec": 2.2,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       5.5
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.15,
+      0.2
+     ]
+    },
+    "flash": 0.15,
+    "flash_amt": 0.4
+   },
+   "sfx": [
+    "boom@0.3"
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "[관리자 명령 실행]",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       5.5
+      ],
+      "face_to": 0,
+      "pose": "raise_item",
+      "face": "determined",
+      "item": {
+       "color": [
+        255,
+        210,
+        60
+       ]
+      }
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       5,
+       7.8,
+       6
+      ],
+      "color": [
+       255,
+       215,
+       80
+      ],
+      "n": 50,
+      "ring_y": 0.15,
+      "seed": 4
+     }
+    ],
+    "cam": {
+     "shot": "low",
+     "on": "newbie",
+     "shake": [
+      0.3,
+      0.6
+     ],
+     "shake_amp": 0.3,
+     "punch": [
+      0.32,
+      0.15
+     ]
+    },
+    "flash": 0.32,
+    "flash_amt": 0.6,
+    "flash_col": [
+     255,
+     230,
+     150
+    ]
+   },
+   "sfx": [
+    "glitch@0.4",
+    "boom@0.75"
+   ]
+  },
+  {
+   "id": "s11",
+   "line": "[가해자 전원 영구 추방]",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       6.5,
+       10
+      ],
+      "face_to": 180,
+      "pose": "tremble",
+      "face": "shock",
+      "vanish_at": 0.62
+     },
+     {
+      "who": "rich2",
+      "at": [
+       3.2,
+       10.5
+      ],
+      "face_to": 180,
+      "pose": "tremble",
+      "face": "shock",
+      "vanish_at": 0.62
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.6,
+      "pos": [
+       6.5,
+       3,
+       10
+      ],
+      "color": [
+       255,
+       80,
+       60
+      ],
+      "n": 40,
+      "ring": false,
+      "seed": 6
+     },
+     {
+      "at": 0.6,
+      "pos": [
+       3.2,
+       3,
+       10.5
+      ],
+      "color": [
+       255,
+       80,
+       60
+      ],
+      "n": 40,
+      "ring": false,
+      "seed": 8
+     }
+    ],
+    "cam": {
+     "shot": "two",
+     "on": "rich1",
+     "to": "rich2",
+     "side": -1,
+     "shake": [
+      0.6,
+      0.85
+     ],
+     "shake_amp": 0.35
+    }
+   },
+   "sfx": [
+    "glitch",
+    "boom@1.6"
+   ]
+  },
+  {
+   "id": "s12",
+   "line": "겉모습만 보고 판단하면",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       5,
+       5.5
+      ],
+      "walk_to": [
+       2,
+       10
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "smirk"
+     }
+    ],
+    "crowd": {
+     "layout": "walls",
+     "mood": "shock",
+     "look_at": "newbie",
+     "orb": "dim"
+    },
+    "cam": {
+     "shot": "wide",
+     "on": "newbie",
+     "push": true
+    }
+   },
+   "sfx": [
+    "steps",
+    "murmur"
+   ]
+  },
+  {
+   "id": "s13",
+   "line": "이렇게 됩니다.",
+   "dur": 2.0,
+   "rec": 2.0,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       2,
+       10
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "chime"
+   ]
+  },
+  {
+   "id": "s14",
+   "line": "용서한다 vs 절대 안 한다, 댓글로!",
+   "dur": 3.0,
+   "rec": 3.0,
+   "scene3d": {
+    "set": "street",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       2,
+       10
+      ],
+      "face_to": 0,
+      "pose": "wave",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie"
+    },
+    "fade_out": true
+   },
+   "sfx": [
+    "chime3"
+   ]
+  }
+ ]
+}

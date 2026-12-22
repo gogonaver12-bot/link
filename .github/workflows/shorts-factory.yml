@@ -1,0 +1,72 @@
+name: shorts-factory
+on:
+  push:
+    branches: [shorts-factory]
+    paths: ["roblox-story-shorts/**", ".github/workflows/shorts-factory.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  plan:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    outputs:
+      eps: ${{ steps.q.outputs.eps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: echo "eps=$(jq -c . roblox-story-shorts/factory/queue.json)" >> "$GITHUB_OUTPUT"
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJson(needs.plan.outputs.eps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-wqy-zenhei
+          pip install -q --prefer-binary numpy pillow edge-tts faster-whisper
+          cd roblox-story-shorts/tools/raster && gcc -O3 -shared -fPIC -o libraster.so raster.c -lm -lpthread
+      - name: voice
+        working-directory: roblox-story-shorts
+        run: python factory/voice.py episodes/${{ matrix.ep }}.json
+      - name: render scenes
+        working-directory: roblox-story-shorts
+        run: python tools/render_clips.py episodes/${{ matrix.ep }}.json
+      - name: assemble
+        working-directory: roblox-story-shorts
+        run: |
+          python tools/make_video_episode.py episodes/${{ matrix.ep }}.json --voice wav
+          f=$(ls out/*_${{ matrix.ep }}_wav.mp4 | head -1)
+          python factory/cta.py "$f" out/${{ matrix.ep }}.mp4 --ep episodes/${{ matrix.ep }}.json
+          cp "${f%.mp4}.jpg" out/${{ matrix.ep }}.jpg
+      - name: check
+        working-directory: roblox-story-shorts
+        run: python factory/check.py out/${{ matrix.ep }}.mp4 episodes/${{ matrix.ep }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ep }}
+          path: |
+            roblox-story-shorts/out/${{ matrix.ep }}.mp4
+            roblox-story-shorts/out/${{ matrix.ep }}.jpg
+            roblox-story-shorts/out/${{ matrix.ep }}.check.json
+            roblox-story-shorts/episodes/${{ matrix.ep }}.json
+  publish:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - name: push to blocksull-media
+        run: |
+          git clone --depth 1 -b blocksull-media "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" media
+          mkdir -p media/shorts
+          find art -type f \( -name '*.mp4' -o -name '*.jpg' -o -name '*.check.json' -o -name '*.json' \) -exec cp {} media/shorts/ \;
+          cd media && git add shorts && git -c user.name=factory -c user.email=factory@users.noreply.github.com commit -m "shorts: ${{ github.sha }}" && git push || echo "nothing new"

@@ -1,0 +1,562 @@
+{
+ "series": "로블록스 스토리 단편",
+ "episode": 5,
+ "clip_tag": "story5_bunker2",
+ "out_name": "story5_bunker2",
+ "title": "지하 벙커 생존자 8명, 가면 뒤의 괴물 #2｜로블록스 스토리",
+ "title_bar": [
+  "지하 벙커 생존자 8명",
+  "가면 뒤의 괴물 #2"
+ ],
+ "thumb_text": "진짜 감염자는",
+ "voice": {
+  "backend": "none"
+ },
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "scenes": [
+  {
+   "id": "s01",
+   "line": "1화에 이어, 내 앞에 선 건…",
+   "dur": 2.8,
+   "rec": 2.8,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       8
+      ],
+      "face_to": 180,
+      "face": "shock",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "punch": [
+      0.1,
+      0.15
+     ]
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "cap_at": 0.15
+  },
+  {
+   "id": "s02",
+   "line": "친구는 감염된 게 아니었다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       8
+      ],
+      "face_to": 180,
+      "pose": "lie",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      0,
+      10,
+      1
+     ],
+     "tgt": [
+      0,
+      0.5,
+      8.5
+     ],
+     "eye2": [
+      0,
+      8.5,
+      3
+     ],
+     "fov": 62
+    },
+    "props": [
+     {
+      "pos": [
+       1.0,
+       8.5,
+       2.2
+      ],
+      "size": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "color": [
+       255,
+       250,
+       230
+      ],
+      "glow": true,
+      "light": 1.2
+     }
+    ]
+   },
+   "sfx": [
+    "boom@0.3"
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "이미 습격당해 쓰러진 거였다.",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       5
+      ],
+      "face_to": 0,
+      "pose": "touch",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "survivor",
+     "side": 0.8
+    }
+   },
+   "sfx": [
+    "chime"
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "진짜 감염자는, 의무관!",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "alarm": true,
+    "cast": [
+     {
+      "who": "medic",
+      "at": [
+       -10,
+       12
+      ],
+      "walk_to": [
+       -2,
+       6
+      ],
+      "pose": "run",
+      "walk_span": [
+       0.2,
+       1
+      ],
+      "face": "laugh",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "medic",
+     "punch": [
+      0.25,
+      0.2
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.25
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     30
+    ]
+   },
+   "sfx": [
+    "scream@0.5",
+    "boom@0.6"
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "녀석의 목적은 생존자 사냥.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "alarm": true,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       3,
+       6
+      ],
+      "walk_to": [
+       10,
+       -14
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "shock"
+     },
+     {
+      "who": "medic",
+      "at": [
+       -2,
+       12
+      ],
+      "walk_to": [
+       6,
+       -6
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -6,
+      7,
+      14
+     ],
+     "tgt": [
+      6,
+      2,
+      -6
+     ],
+     "eye2": [
+      -2,
+      7,
+      8
+     ],
+     "tgt2": [
+      10,
+      2,
+      -12
+     ],
+     "fov": 55
+    }
+   },
+   "sfx": [
+    "steps",
+    "heart"
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "식량을 없앤 것도 녀석이었다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "alarm": true,
+    "props": [
+     {
+      "pos": [
+       10,
+       5,
+       -22
+      ],
+      "to": [
+       10,
+       5,
+       -17
+      ],
+      "span": [
+       0,
+       0.4
+      ],
+      "size": [
+       6,
+       10,
+       0.6
+      ],
+      "color": [
+       90,
+       94,
+       98
+      ],
+      "mat": 5
+     }
+    ],
+    "cast": [
+     {
+      "who": "medic",
+      "at": [
+       10,
+       -10
+      ],
+      "face_to": 180,
+      "pose": "tremble",
+      "face": "laugh",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1,
+      6,
+      -2
+     ],
+     "tgt": [
+      10,
+      4,
+      -13
+     ],
+     "fov": 50,
+     "shake": [
+      0.35,
+      0.6
+     ],
+     "shake_amp": 0.3
+    }
+   },
+   "sfx": [
+    "boom@0.9",
+    "creak@1.4"
+   ]
+  },
+  {
+   "id": "s07",
+   "line": "가까스로 환기구에 숨었지만",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "vent": true,
+    "power_off": 0.0,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       6
+      ],
+      "walk_to": [
+       0,
+       -2
+      ],
+      "walk_span": [
+       0,
+       1
+      ],
+      "y": 4.4,
+      "hide": true,
+      "face_to": 180,
+      "pose": "crawl"
+     }
+    ],
+    "cam": {
+     "shot": "pov",
+     "on": "survivor"
+    },
+    "props": [
+     {
+      "pos": [
+       0,
+       10.7,
+       -2
+      ],
+      "size": [
+       0.6,
+       0.1,
+       0.6
+      ],
+      "color": [
+       255,
+       170,
+       90
+      ],
+      "glow": true,
+      "light": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    "creak"
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "[산소 공급 중단: 10분]",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "monitor": 0.0,
+    "power_off": 0.0,
+    "alarm": true,
+    "cam": {
+     "shot": "free",
+     "eye": [
+      0,
+      7,
+      -12
+     ],
+     "tgt": [
+      0,
+      7.5,
+      -21
+     ],
+     "fov": 46,
+     "shake": [
+      0,
+      0.3
+     ],
+     "shake_amp": 0.15
+    }
+   },
+   "sfx": [
+    "siren",
+    "glitch@0.2"
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "저 끝에… 빛이 보였다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "bunker",
+    "vent": true,
+    "power_off": 0.0,
+    "props": [
+     {
+      "pos": [
+       0,
+       9.5,
+       -7
+      ],
+      "size": [
+       3.2,
+       3.0,
+       0.2
+      ],
+      "color": [
+       190,
+       180,
+       150
+      ],
+      "glow": true,
+      "light": 0.5
+     },
+     {
+      "pos": [
+       0,
+       10.7,
+       -2
+      ],
+      "size": [
+       0.6,
+       0.1,
+       0.6
+      ],
+      "color": [
+       255,
+       170,
+       90
+      ],
+      "glow": true,
+      "light": 0.5
+     }
+    ],
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "walk_to": [
+       0,
+       1
+      ],
+      "walk_span": [
+       0,
+       1
+      ],
+      "y": 4.4,
+      "hide": true,
+      "face_to": 180
+     }
+    ],
+    "cam": {
+     "shot": "pov",
+     "on": "survivor"
+    }
+   },
+   "sfx": [
+    "chime3@0.8"
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "탈출할 수 있을까? 댓글에 '생존'!",
+   "dur": 3.0,
+   "rec": 3.0,
+   "scene3d": {
+    "set": "bunker",
+    "power_off": 0.0,
+    "alarm": true,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       4
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "push": true
+    },
+    "fade_out": true
+   },
+   "sfx": [
+    "heart",
+    "boom@2.4"
+   ]
+  }
+ ]
+}

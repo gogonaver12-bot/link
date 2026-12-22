@@ -1,0 +1,504 @@
+{
+ "series": "로블록스 스토리 단편",
+ "episode": 2,
+ "clip_tag": "story2_mirror",
+ "out_name": "story2_mirror",
+ "title": "폐병원 3층, 빨간 불이 켜지면 절대 뛰지 마라｜로블록스 공포 스토리",
+ "title_bar": [
+  "빨간 불이 켜지면",
+  "절대 뛰지 마라"
+ ],
+ "thumb_text": "절대 뛰지 마라",
+ "voice": {
+  "backend": "none"
+ },
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "scenes": [
+  {
+   "id": "s01",
+   "line": "경고문엔 이렇게 적혀 있었다.",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       18
+      ],
+      "walk_to": [
+       0,
+       6
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "hide": true,
+      "face_to": 180
+     }
+    ],
+    "cam": {
+     "shot": "pov",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "heart",
+    "steps"
+   ],
+   "cap_at": 0.1
+  },
+  {
+   "id": "s02",
+   "line": "빨간 불이 켜지면, 절대 뛰지 마라.",
+   "dur": 2.8,
+   "rec": 2.8,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.35,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       6
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      9,
+      0
+     ],
+     "tgt": [
+      0,
+      12,
+      -8
+     ],
+     "eye2": [
+      2,
+      8,
+      4
+     ],
+     "tgt2": [
+      0,
+      11,
+      -6
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "glitch@0.9",
+    "heart"
+   ]
+  },
+  {
+   "id": "s03",
+   "line": "나는 그 자리에 멈췄다.",
+   "dur": 2.2,
+   "rec": 2.2,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       8
+      ],
+      "walk_to": [
+       0,
+       5
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       0.4
+      ],
+      "face": "shock",
+      "face_to": 180
+     }
+    ],
+    "cam": {
+     "shot": "follow",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "id": "s04",
+   "line": "복도 끝에서 웃음소리가 들렸다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "doors_rattle": 0.2,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       5
+      ],
+      "face_to": 180,
+      "pose": "tremble",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.3,
+      0.12
+     ]
+    }
+   },
+   "sfx": [
+    "creak",
+    "laugh@1.0"
+   ]
+  },
+  {
+   "id": "s05",
+   "line": "비상구까지, 숨죽이고 걸어야 했다.",
+   "dur": 2.8,
+   "rec": 2.8,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "doors_rattle": 0.0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       5
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "hide": true,
+      "face_to": 180
+     }
+    ],
+    "cam": {
+     "shot": "pov",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "steps",
+    "heart"
+   ]
+  },
+  {
+   "id": "s06",
+   "line": "그때, 뒤에서",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       -4
+      ],
+      "face_to": 180,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "at": [
+       0.5,
+       14
+      ],
+      "walk_to": [
+       0,
+       3.5
+      ],
+      "pose": "crawl",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      4.6,
+      3.4,
+      -9.5
+     ],
+     "tgt": [
+      0,
+      1.8,
+      6
+     ],
+     "eye2": [
+      4.2,
+      3.2,
+      -8
+     ],
+     "fov": 46
+    }
+   },
+   "sfx": [
+    "creak",
+    "heart"
+   ]
+  },
+  {
+   "id": "s07",
+   "line": "…뒤돌아봐…",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       -4
+      ],
+      "face_to": 180,
+      "face": "shock",
+      "pose": "tremble"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "speaker": "???",
+   "sfx": [
+    "sting@0.2"
+   ]
+  },
+  {
+   "id": "s08",
+   "line": "나는 뒤를 돌아봤다.",
+   "dur": 1.8,
+   "rec": 1.8,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       -4
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.25
+     ],
+     "shake": [
+      0.2,
+      0.5
+     ],
+     "shake_amp": 0.3
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     30
+    ]
+   },
+   "sfx": [
+    "whoosh",
+    "boom@0.4"
+   ]
+  },
+  {
+   "id": "s09",
+   "line": "괴물은 뒤에 없었다.",
+   "dur": 2.6,
+   "rec": 2.6,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "mirror": -12,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       -8
+      ],
+      "face_to": 180,
+      "face": "shock"
+     },
+     {
+      "who": "hero2",
+      "id": "mirror",
+      "at": [
+       0,
+       -13.4
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.5
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "mirror",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "heart"
+   ]
+  },
+  {
+   "id": "s10",
+   "line": "거울 속의, 나였다.",
+   "dur": 2.4,
+   "rec": 2.4,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "mirror": -12,
+    "cast": [
+     {
+      "who": "hero2",
+      "id": "mirror",
+      "at": [
+       0,
+       -13.4
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "mirror",
+     "punch": [
+      0.1,
+      0.18
+     ]
+    }
+   },
+   "sfx": [
+    "sting"
+   ]
+  },
+  {
+   "id": "s11",
+   "line": "오늘 밤, 거울 보지 마세요.",
+   "dur": 2.8,
+   "rec": 2.8,
+   "scene3d": {
+    "set": "hospital",
+    "flicker": true,
+    "red_at": 0.0,
+    "mirror": -12,
+    "cast": [
+     {
+      "who": "hero2",
+      "id": "mirror",
+      "at": [
+       0,
+       -13.4
+      ],
+      "walk_to": [
+       0,
+       -12.3
+      ],
+      "walk_span": [
+       0,
+       0.5
+      ],
+      "face_to": 0,
+      "pose": "raise_item",
+      "face": "laugh",
+      "glow_eyes": 0.0
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "mirror",
+     "shake": [
+      0.4,
+      0.8
+     ],
+     "shake_amp": 0.4,
+     "punch": [
+      0.45,
+      0.25
+     ]
+    },
+    "flash": 0.5,
+    "flash_amt": 0.7,
+    "flash_col": [
+     255,
+     30,
+     20
+    ],
+    "fade_out": true
+   },
+   "sfx": [
+    "scream@0.9",
+    "boom@1.1"
+   ]
+  }
+ ]
+}

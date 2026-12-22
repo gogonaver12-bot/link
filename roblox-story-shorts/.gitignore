@@ -1,0 +1,6 @@
+libraster.so
+out/
+clips/
+voice/
+__pycache__/
+test_frame.png

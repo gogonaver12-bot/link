@@ -1,0 +1,773 @@
+{
+ "series": "블록sull",
+ "episode": 3,
+ "clip_tag": "story7_zero_skill",
+ "out_name": "story7_zero_skill",
+ "title": "능력 뽑기에서 0을 뽑은 아이의 정체｜로블록스 스토리",
+ "title_bar": [
+  "능력 뽑기 꼴찌",
+  "알고 보니 최강"
+ ],
+ "thumb_text": "능력 0의 정체",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "용서한다면",
+  "절대 안 되면"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "각성",
+  "반전",
+  "shorts"
+ ],
+ "description": "능력 0을 뽑은 아이, 알고 보니?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을 아이들은 열 살이 되면",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -1.2,
+       4.2
+      ],
+      "walk_to": [
+       0.4,
+       7.2
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      0.6,
+      5.2,
+      11
+     ],
+     "tgt": [
+      -0.6,
+      5.2,
+      5
+     ],
+     "eye2": [
+      0.4,
+      5,
+      10.2
+     ],
+     "tgt2": [
+      0.3,
+      5.2,
+      7
+     ],
+     "fov": 46
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "능력을 하나 뽑는다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white"
+    },
+    "cast": [],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur"
+    },
+    "cam": {
+     "shot": "bigorb"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s03",
+   "role": "sys",
+   "line": "능력, 불꽃. 등급 에스.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white",
+     "to": "fire",
+     "at": 0.15
+    },
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       3.4
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "laugh",
+      "fx": "fire_hand",
+      "fx_at": 0.3
+     }
+    ],
+    "crowd": {
+     "layout": "line",
+     "mood": "shock",
+     "look_at": "leader"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      3.0,
+      9.4
+     ],
+     "tgt": [
+      0,
+      6.4,
+      3.4
+     ],
+     "eye2": [
+      0.6,
+      3.2,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "fire",
+    "boom@0.3"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그런데 내 차례에 나온 숫자는,",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": 180,
+      "pose": "touch",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "touch",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "영이었다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white",
+     "to": "off",
+     "at": 0.05
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.15,
+      0.2
+     ]
+    }
+   },
+   "sfx": [
+    "shove"
+   ],
+   "rec": 1.6,
+   "dur": 1.6
+  },
+  {
+   "id": "s06",
+   "role": "rank",
+   "line": "영? 능력이 없다는 거잖아!",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "off"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": "leader",
+      "face": "sad"
+     },
+     {
+      "who": "leader",
+      "at": [
+       3.5,
+       7
+      ],
+      "face_to": "hero",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.85
+      ]
+     }
+    ],
+    "crowd": {
+     "layout": "line",
+     "mood": "laugh",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "leader",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "laugh@0.4"
+   ],
+   "speaker": "에스급",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그날부터 나는 마을의 웃음거리가 됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       2,
+       12
+      ],
+      "walk_to": [
+       2,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "sad"
+     },
+     {
+      "who": "s2",
+      "at": [
+       -5,
+       6
+      ],
+      "face_to": "hero",
+      "pose": "laugh",
+      "face": "laugh"
+     },
+     {
+      "who": "s6",
+      "at": [
+       -6.5,
+       8
+      ],
+      "face_to": "hero",
+      "pose": "point",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.5
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그러다 괴물이 마을을 덮친 날,",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       -14
+      ],
+      "walk_to": [
+       0,
+       -5
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 0,
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "low",
+     "on": "monster",
+     "shake": [
+      0,
+      1
+     ],
+     "shake_amp": 0.15
+    }
+   },
+   "sfx": [
+    "boom",
+    "sting"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "불꽃도, 얼음도, 아무것도 통하지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       -5
+      ],
+      "face_to": 0,
+      "glow_eyes": 0.9
+     },
+     {
+      "who": "leader",
+      "at": [
+       -3,
+       3
+      ],
+      "face_to": "monster",
+      "pose": "raise",
+      "face": "determined",
+      "fx": "fire_hand",
+      "fx_at": 0.1
+     },
+     {
+      "who": "seori",
+      "at": [
+       3,
+       3.5
+      ],
+      "face_to": "monster",
+      "pose": "raise",
+      "face": "shock",
+      "fx": "ice_burst",
+      "fx_at": 0.45
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.25,
+      "pos": [
+       0,
+       3,
+       -4.5
+      ],
+      "color": [
+       255,
+       140,
+       60
+      ]
+     },
+     {
+      "at": 0.6,
+      "pos": [
+       0,
+       3,
+       -4.5
+      ],
+      "color": [
+       150,
+       210,
+       255
+      ]
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      13,
+      6.5,
+      4
+     ],
+     "tgt": [
+      0,
+      3,
+      -1
+     ],
+     "eye2": [
+      12,
+      6,
+      2
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "fire@0.2",
+    "fire@0.55"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "내가 손을 대는 순간,",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       -5
+      ],
+      "face_to": 0,
+      "glow_eyes": 0.9
+     },
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "walk_to": [
+       0,
+       -3
+      ],
+      "walk_span": [
+       0,
+       0.6
+      ],
+      "pose": "walk",
+      "face_to": 180,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6.5,
+      3.6,
+      -9
+     ],
+     "tgt": [
+      0,
+      3,
+      -1
+     ],
+     "eye2": [
+      5.5,
+      3.4,
+      -8
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "steps",
+    "sting"
+   ],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "괴물의 능력이 영이 됐다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       -5
+      ],
+      "face_to": 0,
+      "glow_eyes": 0.0,
+      "vanish_at": 0.55
+     },
+     {
+      "who": "hero",
+      "at": [
+       0,
+       -3
+      ],
+      "face_to": 180,
+      "pose": "touch",
+      "face": "determined"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       0,
+       3,
+       -5
+      ],
+      "color": [
+       230,
+       230,
+       240
+      ],
+      "n": 70
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      8,
+      4.5,
+      -0.5
+     ],
+     "tgt": [
+      0,
+      3.4,
+      -4.2
+     ],
+     "eye2": [
+      7,
+      4.2,
+      -1.2
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.7
+   },
+   "sfx": [
+    "boom@0.55"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s12",
+   "role": "sys",
+   "line": "능력, 무효화. 등급 측정 불가.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "off",
+     "to": "light",
+     "at": 0.1
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3.4
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "determined"
+     }
+    ],
+    "crowd": {
+     "layout": "line",
+     "mood": "shock",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -1.2,
+      3.0,
+      9.4
+     ],
+     "tgt": [
+      0,
+      6.4,
+      3.4
+     ],
+     "eye2": [
+      -0.6,
+      3.2,
+      8.6
+     ],
+     "fov": 50
+    },
+    "flash": 0.2,
+    "flash_amt": 0.4,
+    "flash_col": [
+     255,
+     220,
+     120
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.2"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s13",
+   "role": "narr",
+   "line": "날 놀렸던 애들, 용서한다? 안 한다?",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "light"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     },
+     {
+      "who": "leader",
+      "at": [
+       2.5,
+       7
+      ],
+      "face_to": "hero",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s14",
+   "role": "narr",
+   "line": "용서한다면 좋아요, 절대 안 되면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "light"
+    },
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.3
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}
