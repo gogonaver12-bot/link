@@ -1,0 +1,11 @@
+# 매일 도트 원리 5편 세이브본 만들기 (루틴 프롬프트 초안)
+링크 메인 저장소 gogonaver12-bot/link 의 dot-principle-src 브랜치를 받아서 일한다(이 루틴엔 프로젝트 폴더가 안 붙을 수 있음).
+1. dot-principle/topics.json에서 "done"이 없는 주제 5개를 고른다(기계식·전자식 짝이 있으면 둘 다 한 편 안에서 비교).
+2. 편마다 dot-principle/episodes/epNNN-<id>/spec.json 작성: 질문형 제목, 4~6줄 설명, 단계 이름표 3~4개 자막, facts(주장·출처 URL·계산식), 태그 12~15개, 노래 설정(bpm·스타일·시드).
+   사실은 웹에서 출처 페이지를 직접 읽고 쓴다. 숫자는 calc에 식으로.
+3. 장면 코드 render_<id>.py 작성: render_c.py 구조 그대로(135x240 도트, 8배 확대, SONG 박자표 읽어 핵심 동작을 박·마디에 맞춤, 모든 장면 움직임, 1/N 느린 화면 구간, 단계 이름표, 위 자막 2줄+영어 1줄, 단순화 문구).
+4. python3 dot-principle/make_package.py dot-principle/episodes/epNNN-<id> 실행. check.json에서 pass_motion·pass_loudness가 false면 고치고 다시.
+5. 원리 점검 의견: crosscheck_prompt.md를 링크 메인 Actions의 AI 키로 ChatGPT(사실 오류)·Gemini(오해 소지)·NVIDIA(계산)에 역할 나눠 돌리고, 지적이 있으면 고친 뒤 check.json에 결과 저장. 키는 채팅·파일에 옮기지 않는다.
+6. 화면 몇 장을 직접 보고 글자 겹침·잘림이 없는지 확인.
+7. 완성 video.mp4, thumb.png, upload.txt를 dot-principle-media 브랜치 epNNN-<id>/ 에 올리고, 코드·spec은 dot-principle-src에 올린다. topics.json에 done 표시.
+8. 업로드는 하지 않는다(민님이 직접 올림). 보고는 "오늘 5편 준비됨"과 편 제목 5개, 막힌 것만.
