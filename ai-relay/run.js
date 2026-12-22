@@ -5,6 +5,11 @@ const promptName = process.argv[2] || 'roblox-story-shorts';
 const which = (process.argv[3] || 'all').toLowerCase();
 // all = gemini, chatgpt, nvidia
 const prompt = fs.readFileSync(path.join(__dirname, 'prompts', promptName + '.md'), 'utf8');
+// 같은 이름의 .images 파일이 있으면 그 그림들을 함께 보냄(그림을 읽는 AI만)
+const imgList = path.join(__dirname, 'prompts', promptName + '.images');
+const images = fs.existsSync(imgList) ? fs.readFileSync(imgList, 'utf8').split('\n').map(s => s.trim()).filter(Boolean)
+  .map(f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'prompts', f)).toString('base64')) : [];
+const content = images.length ? [{ type: 'text', text: prompt }, ...images.map(u => ({ type: 'image_url', image_url: { url: u } }))] : prompt;
 const outDir = path.join(__dirname, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -36,7 +41,7 @@ async function call(name, cfg) {
           signal: ac.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-          body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }),
+          body: JSON.stringify({ model, messages: [{ role: 'user', content }] }),
         });
         clearTimeout(tm);
         if (!r.ok) { console.log(`${name}/${model}: HTTP ${r.status}`); if ((r.status === 429 || r.status === 503) && !cfg._retried) { cfg._retried = 1; await new Promise(z => setTimeout(z, 20000)); } continue; }
