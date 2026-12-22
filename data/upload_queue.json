@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:11:21+00:00",
+ "updated": "2026-12-22T17:15:26+00:00",
  "items": [
   {
    "id": "bs-story10_training",
@@ -22,10 +22,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "failed",
+   "status": "uploaded",
    "added": "2026-12-22T07:57:11+00:00",
    "channel": "blocksull",
-   "error": "채널 '블록sull (로블록스 썰)' 연결 키가 아직 없어요"
+   "uploaded_at": "2026-12-22T17:15:26+00:00",
+   "method": "google",
+   "youtube_id": "3ATcLjbO2yw",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/3ATcLjbO2yw"
   },
   {
    "id": "bs-story6_mirror_town",
