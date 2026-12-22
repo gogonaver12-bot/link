@@ -24,7 +24,7 @@ async function ask(p, prompt) {
 }
 (async () => {
   const sum = { years: F.years.map(y => ({ y: y.year, pick: y.pick, train: y.trainRet, ret: y.ret, hold: y.hold })), verify: V, note: F.note,
-    method: '매년 직전 2년 성적으로 28개 팩터 방식 중 1개 고름, 매월 리밸런싱, 10~20종목 동일비중, 유니버스=현재 상장 종목 중 당시 거래대금 상위 100' };
+    method: '매년 직전 2년 성적으로 28개 팩터 방식 중 1개 고름, 매월 리밸런싱, 10~20종목 동일비중. 유니버스는 note에 적힌 대로', fixedTotals: F.totalFixed, walkTotal: F.totalWalk, holdTotal: F.totalHold };
   const [g, n] = await Promise.all([
     ask(PROV.gemini, '맡은 일: 데이터와 편향만 점검(생존 편향, 데이터 오류, 표본 크기). 숫자 해석은 하지 마라.\n' + JSON.stringify(sum)),
     ask(PROV.nvidia, '맡은 일: 숫자 해석만(과적합, 우연일 가능성, 해마다 방식이 바뀌는 문제). 데이터 출처는 따지지 마라.\n' + JSON.stringify(sum)),
