@@ -1,0 +1,59 @@
+"""다른 AI로 화면 퀄리티 교차 점검. 영상마다 8장 모아 한 장으로 만들어 점수(1~10)를 받는다.
+Gemini 먼저, 한도(429)·오류면 OpenAI로 넘김(민님 12-22 '한도막히면 다른 AI로'). 키는 Actions secrets."""
+import base64, json, os, subprocess, sys, time, urllib.request
+from pathlib import Path
+
+PROMPT = ("You are a strict YouTube Shorts art director. The image is a contact sheet of 8 frames (in time order) from one vertical "
+          "Roblox-style story short made with code-rendered blocky 3D characters. Score 1-10 each: composition, lighting_color, "
+          "character_expression, environment_detail, caption_readability, looks_professional (as good as top Roblox story channels). "
+          "Then give the 3 most important concrete fixes. Reply ONLY JSON: {\"scores\":{...},\"fixes\":[...]}")
+
+def sheet(mp4, out):
+    dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-vf", f"fps=8/{dur:.2f},scale=270:480,tile=4x2", "-frames:v", "1", out], check=True)
+
+def gemini(img):
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_AI_API_KEY")
+    if not key:
+        raise RuntimeError("no gemini key")
+    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        body = {"contents": [{"parts": [{"text": PROMPT}, {"inline_data": {"mime_type": "image/jpeg", "data": img}}]}],
+                "generationConfig": {"responseMimeType": "application/json"}}
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}",
+                                     data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=90))
+            return model, r["candidates"][0]["content"]["parts"][0]["text"]
+        except Exception as e:
+            print("gemini", model, "실패:", str(e)[:120]); time.sleep(3)
+    raise RuntimeError("gemini all failed")
+
+def openai(img):
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        raise RuntimeError("no openai key")
+    body = {"model": "gpt-4o-mini", "response_format": {"type": "json_object"},
+            "messages": [{"role": "user", "content": [{"type": "text", "text": PROMPT},
+                                                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
+    req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+    r = json.load(urllib.request.urlopen(req, timeout=90))
+    return "gpt-4o-mini", r["choices"][0]["message"]["content"]
+
+def main():
+    items = json.loads(Path(sys.argv[1]).read_text())
+    res = {}
+    for name in items:
+        mp4 = f"media/shorts/{name}.mp4"
+        sheet(mp4, f"/tmp/{name}.jpg")
+        img = base64.b64encode(open(f"/tmp/{name}.jpg", "rb").read()).decode()
+        for fn in (gemini, openai):
+            try:
+                model, txt = fn(img); res[name] = {"model": model, **json.loads(txt)}; break
+            except Exception as e:
+                res[name] = {"error": str(e)[:200]}
+        print(name, json.dumps(res[name], ensure_ascii=False))
+    print("JUDGE_RESULT " + json.dumps(res, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()

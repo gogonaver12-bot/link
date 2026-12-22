@@ -1,0 +1,20 @@
+name: shorts-judge
+on:
+  push:
+    branches: [shorts-factory]
+    paths: ["shorts-judge/**"]
+  workflow_dispatch:
+jobs:
+  judge:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          git clone -q --depth 1 -b blocksull-media "https://github.com/${{ github.repository }}" media
+          python3 shorts-judge/judge.py shorts-judge/list.json
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
