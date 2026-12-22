@@ -10,7 +10,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const P = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.5-flash'], auto: /^gemini-[\d.]+-(pro|flash)(-preview)?$/ },
-  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['nvidia/llama-3.3-nemotron-super-49b-v1.5', 'meta/llama-3.3-70b-instruct', 'deepseek-ai/deepseek-v3.1'], noList: true },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['openai/gpt-oss-120b', 'qwen/qwen3-235b-a22b', 'meta/llama-4-maverick-17b-128e-instruct', 'deepseek-ai/deepseek-v3.1', 'meta/llama-3.3-70b-instruct'], auto: /^(?!.*(vision|embed|guard|reward|vl|nemoretriever|rerank|parse|safety)).*(instruct|gpt-oss|qwen3|deepseek-v3|deepseek-r1)/i },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
 
@@ -26,7 +26,7 @@ async function call(name, cfg) {
       ids = (j.data || []).map(m => String(m.id).replace(/^models\//, ''));
     } catch (e) { console.log(`${name}: model list failed`); }
     let order = cfg.pref.filter(m => !ids.length || cfg.noList || ids.includes(m));
-    if (cfg.auto && ids.length) { const extra = ids.filter(m => cfg.auto.test(m)).sort().reverse(); order = [...new Set(extra.filter(m => /pro/.test(m)).concat(order, extra))]; }
+    if (cfg.auto && ids.length) { const extra = ids.filter(m => cfg.auto.test(m)).sort().reverse(); order = name === 'gemini' ? [...new Set(extra.filter(m => /pro/.test(m)).concat(order, extra))] : [...new Set(order.concat(extra.slice(0, 8)))]; }
     for (const model of order.length ? order : cfg.pref) {
       try {
         const r = await fetch(cfg.base + '/chat/completions', {
