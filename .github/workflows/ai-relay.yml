@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       prompt: { description: "ai-relay/prompts 안의 지시문 이름", default: "roblox-story-shorts" }
-      ai: { description: "all, gemini, chatgpt 중 하나", default: "all" }
+      ai: { description: "all 또는 gemini,chatgpt,nvidia,grok (쉼표)", default: "all" }
 permissions: { contents: read }
 jobs:
   run:
@@ -22,6 +22,7 @@ jobs:
           CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
           GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           PROMPT: ${{ github.event.inputs.prompt }}
           AI: ${{ github.event.inputs.ai }}
         run: node ai-relay/run.js "$PROMPT" "$AI"

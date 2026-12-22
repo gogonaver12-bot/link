@@ -1,0 +1,22 @@
+[
+  {
+    "name": "gemini",
+    "status": "skipped",
+    "reason": "no key"
+  },
+  {
+    "name": "nvidia",
+    "status": "skipped",
+    "reason": "no key"
+  },
+  {
+    "name": "grok",
+    "status": "skipped",
+    "reason": "no key"
+  },
+  {
+    "name": "chatgpt",
+    "status": "skipped",
+    "reason": "no key"
+  }
+]
