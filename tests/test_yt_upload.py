@@ -40,3 +40,15 @@ def test_no_double_upload(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["x", "--id", "x", "--channel", "dot"])
     with pytest.raises(SystemExit):
         up.main()
+
+
+def test_whatif_ko_en_split(monkeypatch):
+    bq = load("build_queue")
+    files = "w01/video.mp4\nw01/upload.txt\nw01/video_en.mp4\nw01/upload_en.txt\nw02/video.mp4\nw02/upload.txt"
+    monkeypatch.setattr(bq, "git", lambda *a, **k: files)
+    monkeypatch.setattr(bq, "show", lambda ref, p: ("What if Earth stopped?\n\ndesc\n#whatif #science" if p.endswith("_en.txt") else "지구가 멈추면?\n\n설명\n#만약에"))
+    items = {i["id"]: i for i in bq.items_dot("r", "beatscience-media", "bsci", "whatif")}
+    assert set(items) == {"bsci-w01", "bsci-w01-en", "bsci-w02"}
+    assert items["bsci-w01-en"]["source"] == "whatif_en" and items["bsci-w01-en"]["lang"] == "en"
+    assert items["bsci-w01-en"]["path"] == "w01/video_en.mp4" and items["bsci-w01-en"]["tags"] == ["whatif", "science"]
+    assert items["bsci-w02"]["source"] == "whatif_ko"

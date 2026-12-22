@@ -85,19 +85,26 @@ def items_blocksull(ref, branch):
 
 
 def items_dot(ref, branch, prefix="dp", source="dot"):
+    """폴더마다 video.mp4 + upload.txt. 만약에(whatif)는 한국어판(upload.txt)과
+    영어판(video_en.mp4 + upload_en.txt, 있을 때만)을 따로 만든다."""
     files = git("ls-tree", "-r", "--name-only", ref).split()
     for f in files:
         if not f.endswith("/video.mp4"):
             continue
         folder = f.rsplit("/", 1)[0]
-        title, desc, tags = folder, "", []
-        t = show(ref, folder + "/upload.txt")
-        if t:
-            title, desc, tags = parse_upload_txt(t)
         thumb = next((folder + "/" + n for n in ("thumb.png", "thumb.jpg") if folder + "/" + n in files), "")
-        yield {"id": f"{prefix}-{folder}", "source": source, "branch": branch, "path": f,
-               "video_url": raw(branch, f), "thumb_url": raw(branch, thumb) if thumb else "",
-               "title": title, "description": desc, "tags": tags}
+        langs = [("ko", f, "upload.txt", "")]
+        if source == "whatif" and folder + "/video_en.mp4" in files and folder + "/upload_en.txt" in files:
+            langs.append(("en", folder + "/video_en.mp4", "upload_en.txt", "-en"))
+        for lang, vid, txt, suf in langs:
+            title, desc, tags = folder, "", []
+            t = show(ref, folder + "/" + txt)
+            if t:
+                title, desc, tags = parse_upload_txt(t)
+            src = f"{source}_{lang}" if source == "whatif" else source
+            yield {"id": f"{prefix}-{folder}{suf}", "source": src, "lang": lang, "branch": branch, "path": vid,
+                   "video_url": raw(branch, vid), "thumb_url": raw(branch, thumb) if thumb else "",
+                   "title": title, "description": desc, "tags": tags}
 
 
 def main():

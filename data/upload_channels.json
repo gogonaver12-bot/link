@@ -1,8 +1,8 @@
 {
-  "_note": "올릴 유튜브 채널 목록. 키 값은 여기 넣지 않아요(GitHub Secrets에만). key는 영문 소문자. 영상 종류(sources)마다 기본 채널이 정해져요.",
+  "_note": "올릴 유튜브 채널 목록. 키 값은 여기 넣지 않아요(GitHub Secrets에만). key는 영문 소문자. 영상 종류(sources)마다 기본 채널이 정해져요. 만약에 시리즈: 한국어판 whatif_ko=비트 머신, 영어판 whatif_en=비트 사이언스(외국인 대상).",
   "channels": [
-    {"key": "beatmachine", "name": "비트 머신 (도트 원리·비트)", "sources": ["dot"], "uploadpost_user": "beatmachine"},
+    {"key": "beatmachine", "name": "비트 머신 (도트 원리·만약에 한국어판)", "sources": ["dot", "whatif_ko"], "uploadpost_user": "beatmachine"},
     {"key": "blocksull", "name": "블록sull (로블록스 썰)", "sources": ["blocksull"], "uploadpost_user": "blocksull"},
-    {"key": "beatscience", "name": "비트 사이언스 (만약에 시리즈)", "sources": ["whatif"], "uploadpost_user": "beatscience"}
+    {"key": "beatscience", "name": "Beat Science (만약에 영어판, 외국인 대상)", "sources": ["whatif_en"], "uploadpost_user": "beatscience", "lang": "en"}
   ]
 }

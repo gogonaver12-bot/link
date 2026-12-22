@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:06:29+00:00",
+ "updated": "2026-12-22T18:16:41+00:00",
  "items": [
   {
    "id": "bs-story6_mirror_town",
@@ -52,6 +52,7 @@
   {
    "id": "dp-ep001-heart",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep001-heart/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep001-heart/video.mp4",
@@ -82,6 +83,7 @@
   {
    "id": "dp-ep002-watch",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep002-watch/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep002-watch/video.mp4",
@@ -112,6 +114,7 @@
   {
    "id": "dp-ep003-keyboard",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep003-keyboard/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep003-keyboard/video.mp4",
@@ -142,6 +145,7 @@
   {
    "id": "dp-ep009-transformer",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep009-transformer/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep009-transformer/video.mp4",
@@ -173,7 +177,8 @@
   },
   {
    "id": "bsci-whatif01",
-   "source": "whatif",
+   "source": "whatif_ko",
+   "lang": "ko",
    "branch": "beatscience-media",
    "path": "whatif01/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif01/video.mp4",
@@ -332,6 +337,7 @@
   {
    "id": "dp-ep005-lock",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep005-lock/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep005-lock/video.mp4",
@@ -367,6 +373,7 @@
   {
    "id": "dp-ep012-fan",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep012-fan/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep012-fan/video.mp4",
@@ -402,6 +409,7 @@
   {
    "id": "dp-ep013-engine",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep013-engine/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep013-engine/video.mp4",
@@ -437,6 +445,7 @@
   {
    "id": "dp-ep014-brake",
    "source": "dot",
+   "lang": "ko",
    "branch": "dot-principle-media",
    "path": "ep014-brake/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep014-brake/video.mp4",
