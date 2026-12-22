@@ -83,7 +83,7 @@ const I = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidde
 /* ───────── 화면 구성: 그룹(왼쪽 메뉴 / 아래 탭) → 페이지 ───────── */
 const GROUPS = [
   { id: "home", name: "홈", icon: "home", pages: [["home", "홈", "home"]] },
-  { id: "video", name: "영상", icon: "film", pages: [["make", "영상 만들기", "film"], ["story", "드라마 만들기", "story"], ["videos", "보기·올리기", "play"]] },
+  { id: "video", name: "영상", icon: "film", pages: [["make", "영상 만들기", "film"], ["story", "드라마 만들기", "story"], ["upload", "영상 올리기", "upload"], ["videos", "영상 보기", "play"]] },
   { id: "biz", name: "돈벌기", icon: "money", pages: [["biz", "사업 아이디어", "brief"], ["sales", "판매·주문", "cart"], ["pipes", "자동 작업", "flow"]] },
   { id: "more", name: "더보기", icon: "grid", hub: true, pages: [["more", "더보기", "grid"], ["ai", "AI 연결", "cpu"], ["team", "AI 팀", "team"],
     ["reports", "결과 보고서", "doc"], ["pc", "내 PC로 보내기", "pc"], ["services", "바로가기", "link"]] },
@@ -348,7 +348,7 @@ function viewHome() {
   const wait = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length;
   const now = new Date();
   const todo = [
-    wait ? `<div class="todo tap" data-go="#videos"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</div>` : "",
+    wait ? `<div class="todo tap" data-go="#upload"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</div>` : "",
     errs ? `<div class="todo tap" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>문제 ${errs}건 — 자동으로 고치는 중</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</div>` : "",
     D.progress && D.progress.blocker ? `<div class="todo tap" ${{ google: 'data-open="google"', scout: 'data-open="scout"', log: 'data-open="log"' }[D.progress.action] || 'data-go="#biz"'}><span class="dot warn"></span><div class="grow"><b>막힌 곳이 있어요</b><span class="clamp1">${esc(D.progress.blocker)}</span></div>${I("chev", "chev")}</div>` : "",
   ].join("");
@@ -362,8 +362,10 @@ function viewHome() {
   <div class="section-title"><h2>자주 쓰는 것</h2></div>
   <div class="bigs">
     ${big('data-open="cmd"', "bolt", "명령 내리기", "AI에게 할 일 맡기기")}
-    ${big('data-go="#make"', "film", "영상 만들기", "주제만 넣으면 끝")}
-    ${big('data-go="#videos"', "play", "영상 보기·올리기", wait ? `올릴 영상 ${wait}편` : "만든 영상 확인")}
+    ${big('data-go="#make"', "film", "영상 만들기", "쇼츠·다큐·공포/뉴스")}
+    ${big('data-go="#story"', "story", "드라마 만들기", "회차형 AI 드라마")}
+    ${big('data-go="#upload"', "upload", "영상 올리기", wait ? `올릴 영상 ${wait}편` : "확인하고 올리기")}
+    ${big('data-go="#videos"', "play", "영상 보기", "만든 영상·조회수")}
     ${big('data-open="log"', "money", "매출 기록", "번 돈·쓴 돈 적기")}
   </div>
   <div class="section-title"><h2>숫자 한눈에</h2></div>
@@ -520,30 +522,30 @@ function viewMake() {
   const chip = (ok, on, off, open) => `<span class="pill ${ok ? "ok" : "candidate"} ${!ok && open ? "tap" : ""}" ${!ok && open ? `data-open="${open}"` : ""}>${ok ? "✓ " + on : "✗ " + off}</span>`;
   const li = L ? (D.commands || []).findIndex((c) => c.ts === L.ts) : -1;
   return `<div id="runbox">${runCard()}</div><h1 class="page">영상 만들기</h1><p class="sub">${esc(S.channel || "")} · 매일 아침 ${S.per_day || 1}개는 알아서 만들어져요</p>
-  <div class="section-title"><h2>쇼츠 하나 만들기</h2></div>
+  <div class="section-title"><h2>1. 정보 쇼츠 만들기</h2></div>
   <div class="card"><div class="field" style="margin-top:0"><label>주제 (비우면 AI가 인기 영상 분석해서 골라요)</label>
     <input id="vTopic" maxlength="120" placeholder="예: AI한테 내 하루 일정 짜달라 했더니"></div>
     <div class="btns"><button class="btn ghost" id="vTest">비공개로 시험</button><button class="btn" id="vMake">만들기</button></div>
-    <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘보기·올리기’에 떠요</div></div>
-  <details class="more-box"><summary>다른 종류 영상 <span>다큐 · PC로 만드는 공포·뉴스</span></summary>
+    <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘영상 보기’에 떠요</div></div>
+  <div class="section-title"><h2>2. 다큐 영상 만들기</h2></div>
   <div class="card"><div class="t">시네마틱 다큐 (얼굴 없는 채널)</div>
-    <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘보기·올리기’에 떠요(업로드는 안 함)</div>
+    <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘영상 보기’에 떠요(업로드는 안 함)</div>
     <input id="fmTopic" maxlength="120" style="margin-top:8px;width:100%" placeholder="예: 커피 한 잔이 만들어지기까지">
     <div class="chips" id="fmAsp" style="margin-top:8px"><button class="pill accent" data-lk="16:9">가로 16:9</button><button class="pill" data-lk="9:16">세로 9:16</button></div>
     <div class="chips" id="fmLook" style="margin-top:6px"><button class="pill accent" data-lk="studio">스튜디오</button><button class="pill" data-lk="night">밤</button><button class="pill" data-lk="blueprint">설계도</button><button class="pill" data-lk="paper">종이</button><button class="pill" data-lk="charcoal">차콜</button></div>
-    <div class="btns" style="margin-top:8px"><button class="btn ghost" id="fmPc">PC 영상공장</button><button class="btn" id="fmBtn">클라우드 제작</button></div>
+    <div class="btns" style="margin-top:8px"><button class="btn ghost" id="fmPc">내 PC로 만들기</button><button class="btn" id="fmBtn">다큐 만들기</button></div>
     <div class="m" style="margin-top:6px">PC 영상공장 = 대본은 여기서, 렌더·목소리(Supertonic)는 PC에서 → '방금 만든 영상'</div></div>
+  <div class="section-title"><h2>3. 공포·뉴스 쇼츠 만들기 (PC)</h2></div>
   <div class="card"><div class="t">PC 렌더 쇼츠 (호러 3D · AI 뉴스)</div>
     <div class="m">대본은 여기서 만들고, 렌더는 PC(영상 공장)에서 — PC에서 run_local_jobs.bat 실행하면 '방금 만든 영상'으로 와요</div>
     <div class="chips" id="lcKind"><button class="pill accent" data-lk="horror">호러 3D</button><button class="pill" data-lk="ainews">AI 뉴스</button></div>
     <input id="lcBrief" maxlength="160" style="margin-top:8px;width:100%" placeholder="브리프 (예: 아파트 복도 불이 하나씩 켜지는 이야기)">
-    <button class="btn small" id="lcBtn" style="margin-top:8px;width:100%">대본 만들고 PC 대기열에</button>
+    <button class="btn" id="lcBtn" style="margin-top:8px;width:100%">공포·뉴스 쇼츠 만들기</button>
     ${(D.local_jobs || []).length ? D.local_jobs.slice(0, 4).map((j) => `<div class="row" style="padding:6px 0"><span class="pill ${j.status === "done" ? "ok" : j.status === "failed" ? "bad" : "candidate"}">${{ done: "완료", failed: "실패", pending: "PC 대기" }[j.status] || j.status}</span>
       <div class="grow"><div class="t">${esc(j.title)}</div><div class="m">${esc(j.kind)}${j.mb ? " · " + j.mb + "MB" : ""}</div></div></div>`).join("") : ""}</div>
-  </details>
   <div class="quick" style="margin-top:10px">
     <button class="qbtn" data-cmd="benchmark" data-label="인기 영상 분석"><span class="ico">${I("trend")}</span>인기 영상 분석</button>
-    <button class="qbtn" data-go="#videos"><span class="ico">${I("play")}</span>영상 확인</button>
+    <button class="qbtn" data-go="#videos"><span class="ico">${I("play")}</span>영상 보기</button>
     <button class="qbtn" data-open="music"><span class="ico">${I("music")}</span>음악 등록</button></div>
   ${L ? `<div class="section-title"><h2>최근 제작 결과</h2></div><div class="card">${li >= 0 ? cmdRow(L, li)
     : `<div class="row"><span class="dot ${L.ok ? "" : "bad"}"></span><div class="grow"><div class="t">${esc(cmdName(L.cmd))}</div><div class="m">${ago(L.ts)}</div></div></div>`}</div>` : ""}
@@ -684,14 +686,18 @@ async function uploadChar(input) {
 }
 document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.charslug) uploadChar(e.target); });
 
+/* ───────── 화면: 영상 올리기 ───────── */
+function viewUpload() {
+  if (D.empty) return `<div class="skeleton"></div>`;
+  return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${upQueueBlock()}`;
+}
 /* ───────── 화면: 영상 확인 ───────── */
 function viewVideos() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const V = D.videos || [], views = V.reduce((a, v) => a + v.views, 0);
   const best = V.slice().sort((a, b) => b.views - a.views)[0];
   const yid = (v) => encodeURIComponent(v.id);
-  return `<h1 class="page">영상 보기·올리기</h1><p class="sub">위에서 올릴 영상을 확인하고, 아래에서 올린 영상 성적을 봐요</p>
-  ${upQueueBlock()}
+  return `<h1 class="page">영상 보기</h1><p class="sub">방금 만든 영상과 올린 영상 성적 · 누르면 바로 재생</p>
   <div class="kpis"><div class="card kpi"><div class="lbl">올린 영상</div><div class="num">${V.length}</div></div>
     <div class="card kpi"><div class="lbl">총 조회수</div><div class="num">${views.toLocaleString()}</div></div></div>
   ${(D.previews || []).length ? `<div class="section-title"><h2>방금 만든 영상 (미리보기)</h2></div><div class="pv">${D.previews.map((p) => `
@@ -1087,7 +1093,7 @@ const provSheet = (id) => {
 
 /* ───────── 왼쪽 메뉴 · 아래 탭 · 페이지 탭 · 상태줄 ───────── */
 function paintChrome(pg) {
-  const badge = (id) => { if (id === "videos") { const n = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length; return n ? `<em>${n}</em>` : ""; }
+  const badge = (id) => { if (id === "upload") { const n = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length; return n ? `<em>${n}</em>` : ""; }
     if (id === "home" && D && !D.empty && D.errors.length) return `<em class="bad">${D.errors.length}</em>`; return ""; };
   $("#sideNav").innerHTML = GROUPS.map((g) => `<div class="nav-g">${g.pages.length > 1 ? `<div class="nav-h">${g.name}</div>` : ""}
     ${g.pages.filter(([id]) => id !== "more").map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
@@ -1155,7 +1161,7 @@ function render() {
   if (hash.startsWith("#report=")) return viewReport(decodeURIComponent(hash.slice(8)));
   const quick = { "#cmd": commandSheet, "#google": googleSheet, "#keys": keysSheet };  // 홈 화면 아이콘 바로가기
   if (quick[hash]) { history.replaceState(null, "", "#home"); paintChrome(PAGE.home); $("#view").innerHTML = `<div class="view-enter">${viewHome()}</div>`; return openSheet(quick[hash]()); }
-  const v = { more: viewMoreHub, home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
+  const v = { upload: viewUpload, more: viewMoreHub, home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
     biz: viewBiz, team: viewTeam, ai: viewAI, reports: viewReports }[pg.id] || viewHome;
   const stale = D.app_version && D.app_version > APP_V
     ? `<button class="card tap update-card" id="appUpdate"><b id="appUpdate2">새 버전이 있어요</b><span class="m" style="display:block" id="appUpdate3">눌러서 최신 화면 받기 (키 등록 상태·새 기능 반영)</span></button>` : "";

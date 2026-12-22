@@ -468,7 +468,7 @@ h1.page { font-size: 26px; }
 .more-box > .card:first-of-type, .more-box > summary + .card { margin-top: 10px; }
 .qbtn { font-size: 13.5px; min-height: 92px; }
 .kpi .lbl { font-size: 13px; } .kpi .num { font-size: 24px; }
-@media (min-width: 640px) { .bigs { grid-template-columns: repeat(4, 1fr); } .tiles { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .bigs { grid-template-columns: repeat(3, 1fr); } .tiles { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 960px) {
   .view-enter.page-home, .view-enter.page-make, .view-enter.page-story, .view-enter.page-more { max-width: 980px; }
   .tiles { grid-template-columns: repeat(3, 1fr); }
