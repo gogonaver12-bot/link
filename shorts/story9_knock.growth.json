@@ -1,9 +1,9 @@
 {
  "duration_s": 33.93,
- "first_sound_s": 0.0005442176870748299,
+ "first_sound_s": 0.0015873015873015873,
  "first_motion_s": 0.03333333333333333,
  "longest_still_frames": 1,
- "end3s_sound_ratio": 0.29,
+ "end3s_sound_ratio": 0.44,
  "loop_seam_diff": 63.5,
  "lufs": -14.7,
  "pass_length": true,

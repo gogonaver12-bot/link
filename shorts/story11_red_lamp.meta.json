@@ -66,7 +66,7 @@
   },
   {
    "t": 9.34,
-   "len": 1.61,
+   "len": 1.62,
    "scene": "s05",
    "shot": "close",
    "on": "friend",
@@ -78,7 +78,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 10.95,
+   "t": 10.96,
    "len": 1.64,
    "scene": "s06",
    "shot": "free",
@@ -91,7 +91,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 12.59,
+   "t": 12.6,
    "len": 2.08,
    "scene": "s07",
    "shot": "close",
@@ -103,7 +103,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 14.67,
+   "t": 14.68,
    "len": 2.27,
    "scene": "s08",
    "shot": "medium",
@@ -117,7 +117,7 @@
    "transition": "match cut"
   },
   {
-   "t": 16.94,
+   "t": 16.95,
    "len": 2.35,
    "scene": "s09",
    "shot": "free",
@@ -130,7 +130,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 19.29,
+   "t": 19.3,
    "len": 1.55,
    "scene": "s10",
    "shot": "close",
@@ -142,7 +142,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 20.84,
+   "t": 20.85,
    "len": 1.54,
    "scene": "s11",
    "shot": "close",
@@ -157,7 +157,7 @@
    "transition": "sound lead-in"
   },
   {
-   "t": 22.38,
+   "t": 22.39,
    "len": 1.37,
    "scene": "s11",
    "shot": "medium",
@@ -170,7 +170,7 @@
    "transition": "hard cut (inner)"
   },
   {
-   "t": 23.75,
+   "t": 23.76,
    "len": 1.63,
    "scene": "s12",
    "shot": "close",
@@ -183,7 +183,7 @@
    "transition": "sound lead-in"
   },
   {
-   "t": 25.38,
+   "t": 25.39,
    "len": 2.26,
    "scene": "s12",
    "shot": "medium",
@@ -196,7 +196,7 @@
    "transition": "hard cut (inner)"
   },
   {
-   "t": 27.64,
+   "t": 27.65,
    "len": 6.5,
    "scene": "s13",
    "shot": "close",

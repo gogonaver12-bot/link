@@ -294,25 +294,73 @@
     "time": "night",
     "cast": [
      {
-      "who": "hero2",
+      "who": "teacher",
       "at": [
-       0,
-       2
+       -3,
+       4
       ],
-      "face_to": 0,
+      "face_to": 60,
+      "pose": "point",
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       -1,
+       6
+      ],
+      "face_to": 60,
+      "pose": "wave",
+      "face": "laugh"
+     },
+     {
+      "who": "hero2",
+      "id": "twin",
+      "at": [
+       2,
+       3
+      ],
+      "face_to": 240,
+      "face": "smirk"
+     },
+     {
+      "who": "hero2",
+      "id": "me",
+      "at": [
+       4.5,
+       7
+      ],
+      "face_to": 240,
+      "pose": "tremble",
       "face": "sad"
      }
     ],
     "cam": {
-     "shot": "close",
-     "on": "hero2",
-     "side": 0.0,
-     "push": true
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52,
+     "side": -0.5
     },
     "life": true,
     "walkers": 5
    },
-   "sfx": [],
+   "sfx": [
+    "murmur"
+   ],
    "rec": 2.32,
    "dur": 2.32,
    "voice_len": 2.0
@@ -423,22 +471,36 @@
        2
       ],
       "face_to": 0,
+      "pose": "tremble",
       "face": "shock"
      }
     ],
     "cam": {
-     "shot": "close",
-     "on": "hero2",
-     "side": -0.3,
-     "push": true
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
     },
-    "dark": 0.12,
     "life": true,
     "walkers": 5,
     "cam2": {
-     "shot": "medium",
+     "shot": "close",
      "on": "hero2",
-     "side": 0.6
+     "side": 0.3,
+     "push": true
     },
     "cut_at": 0.56
    },
@@ -460,30 +522,58 @@
     "cast": [
      {
       "who": "hero2",
+      "id": "a",
       "at": [
-       0,
-       2
+       -1.4,
+       3
       ],
-      "face_to": 0,
+      "face_to": 12,
       "face": "neutral"
+     },
+     {
+      "who": "hero2",
+      "id": "b",
+      "at": [
+       1.4,
+       3
+      ],
+      "face_to": -12,
+      "face": "smirk",
+      "glow_eyes": 0.5
      }
     ],
     "cam": {
-     "shot": "close",
-     "on": "hero2",
-     "side": 0.0,
-     "push": true
+     "shot": "free",
+     "eye": [
+      0,
+      4.6,
+      13
+     ],
+     "tgt": [
+      0,
+      3.9,
+      3
+     ],
+     "eye2": [
+      0,
+      4.4,
+      11.2
+     ],
+     "fov": 40,
+     "side": -0.5
     },
     "life": true,
     "walkers": 5,
     "cam2": {
-     "shot": "medium",
-     "on": "hero2",
-     "side": -0.6
+     "shot": "close",
+     "on": "a",
+     "side": 0.3,
+     "push": true
     },
     "cut_at": 0.42
    },
    "sfx": [
+    "heart",
     "whoosh@1.66"
    ],
    "rec": 3.96,
@@ -493,7 +583,7 @@
   {
    "id": "s11",
    "role": "narr",
-   "line": "진짜다면 좋아요, 가짜다면 댓글! 구독도 꾹!",
+   "line": "진짜라면 좋아요, 가짜라면 댓글! 구독도 꾹!",
    "scene3d": {
     "set": "town",
     "time": "night",
@@ -518,9 +608,9 @@
     "walkers": 5
    },
    "sfx": [],
-   "rec": 6.36,
-   "dur": 6.36,
-   "voice_len": 4.64
+   "rec": 6.26,
+   "dur": 6.26,
+   "voice_len": 4.54
   }
  ],
  "look": {

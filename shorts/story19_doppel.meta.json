@@ -107,13 +107,14 @@
    "t": 14.61,
    "len": 2.32,
    "scene": "s06",
-   "shot": "close",
-   "on": "hero2",
-   "action": "",
+   "shot": "free",
+   "on": null,
+   "action": ",point,tremble,wave",
    "audio": [
-    "narr"
+    "narr",
+    "murmur"
    ],
-   "transition": "hard cut"
+   "transition": "match cut"
   },
   {
    "t": 16.93,
@@ -125,7 +126,7 @@
    "audio": [
     "narr"
    ],
-   "transition": "match cut"
+   "transition": "hard cut"
   },
   {
    "t": 18.93,
@@ -144,9 +145,9 @@
    "t": 21.29,
    "len": 1.52,
    "scene": "s09",
-   "shot": "close",
-   "on": "hero2",
-   "action": "",
+   "shot": "free",
+   "on": null,
+   "action": "tremble",
    "audio": [
     "narr",
     "sting",
@@ -158,9 +159,9 @@
    "t": 22.81,
    "len": 1.2,
    "scene": "s09",
-   "shot": "medium",
+   "shot": "close",
    "on": "hero2",
-   "action": "",
+   "action": "tremble",
    "audio": [
     "cut-whoosh",
     "narr"
@@ -171,21 +172,22 @@
    "t": 24.01,
    "len": 1.66,
    "scene": "s10",
-   "shot": "close",
-   "on": "hero2",
+   "shot": "free",
+   "on": null,
    "action": "",
    "audio": [
     "narr",
+    "heart",
     "whoosh"
    ],
-   "transition": "sound lead-in"
+   "transition": "match cut"
   },
   {
    "t": 25.67,
    "len": 2.3,
    "scene": "s10",
-   "shot": "medium",
-   "on": "hero2",
+   "shot": "close",
+   "on": "a",
    "action": "",
    "audio": [
     "cut-whoosh",
@@ -195,7 +197,7 @@
   },
   {
    "t": 27.97,
-   "len": 6.36,
+   "len": 6.26,
    "scene": "s11",
    "shot": "close",
    "on": "hero2",
@@ -203,12 +205,12 @@
    "audio": [
     "narr"
    ],
-   "transition": "match cut"
+   "transition": "hard cut"
   }
  ],
  "cuts": 16,
- "avg_cut_s": 2.15,
- "low_variation_cuts": 4,
+ "avg_cut_s": 2.14,
+ "low_variation_cuts": 1,
  "continuity": {
   "look": {
    "warm": -0.012,
@@ -225,7 +227,7 @@
    "narr",
    "rank"
   ],
-  "sfx": 8,
+  "sfx": 10,
   "music": "dark"
  },
  "meta": {
@@ -254,11 +256,11 @@
   }
  },
  "self_check": {
-  "variation_ok": false,
+  "variation_ok": true,
   "dup_ok": true,
   "audio_layers_ok": true,
   "length_ok": true,
   "avg_cut_ok": true,
-  "verdict": "hold"
+  "verdict": "pass"
  }
 }
