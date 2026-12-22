@@ -1,14 +1,75 @@
 {
- "ja": {
+ "es": {
   "strings": 320,
   "missing": 0,
   "too_wide": [],
-  "review_fixes": 3,
-  "scene": 86,
-  "scene_missing": [],
+  "review_fixes": 34,
+  "scene": 60,
+  "scene_missing": [
+   "아랫핀",
+   "스프링",
+   "실린더",
+   "안 돌아가요!",
+   "캠",
+   "문틀",
+   "윗핀은 남고",
+   "몸통",
+   "번호판",
+   "딱 {n}개!",
+   "건전지",
+   "자속 Φ",
+   "{n}차 전압",
+   "{n}V 선",
+   "집 {n}V",
+   "철심(규소강판)",
+   "{n}차 {n}번",
+   "{n}차",
+   "변화 없음 {n} {n}V",
+   "{n}차 감은 수 Np"
+  ],
   "ai": [
+   "groq/openai/gpt-oss-120b",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "review:groq/openai/gpt-oss-120b",
    "review:nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
-   "scene:gemini/gemini-flash-latest",
+   "scene:groq/openai/gpt-oss-120b",
+   "scene:none",
+   "scene:nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  ]
+ },
+ "pt": {
+  "strings": 200,
+  "missing": 120,
+  "too_wide": [],
+  "review_fixes": 15,
+  "scene": 54,
+  "scene_missing": [
+   "실제 속도",
+   "압력은 어디서나 같다",
+   "확대 · 느리게",
+   "패드와 디스크",
+   "패드가 디스크를 잡아",
+   "움직임을 열로 바꿈",
+   "디스크가 달아오르고",
+   "날개·구멍으로 식힘",
+   "마찰 {n} 열",
+   "바람이 열을 식힘",
+   "ABS 없으면",
+   "바퀴가 잠김",
+   "ABS 없으면 바퀴 잠김",
+   "미끄러져 조향 불가",
+   "잠김: 미끄러짐",
+   "ABS · {n}박 = {n}번",
+   "ABS가 {n}초에 {n}번까지",
+   "풀었다 잡았다",
+   "바퀴가 계속 굴러서",
+   "핸들로 피할 수 있다"
+  ],
+  "ai": [
+   "none",
+   "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "review:nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+   "scene:none",
    "scene:nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b"
   ]
  }
