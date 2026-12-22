@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-22T17:43:20+00:00",
+ "updated": "2026-12-22T17:54:42+00:00",
  "items": [
-  {
-   "id": "bs-story11_red_lamp",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story11_red_lamp.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story11_red_lamp.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story11_red_lamp.jpg",
-   "title": "가로등이 빨개지면 절대 말하면 안 되는 마을｜로블록스 스토리",
-   "description": "가로등이 빨갛게 켜지면, 이 마을에선 절대 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "이 마을은",
-    "공포",
-    "괴담",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-22T17:34:18+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-22T17:43:20+00:00",
-   "method": "google",
-   "youtube_id": "XQmwA0PM778",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/XQmwA0PM778"
-  },
   {
    "id": "bs-story6_mirror_town",
    "source": "blocksull",
@@ -277,6 +247,35 @@
    "channel": "blocksull",
    "method": "google",
    "uploaded_at": "2026-12-22T17:15:26+00:00"
+  },
+  {
+   "id": "bs-story11_red_lamp",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story11_red_lamp.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story11_red_lamp.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story11_red_lamp.jpg",
+   "title": "가로등이 빨개지면 절대 말하면 안 되는 마을｜로블록스 스토리",
+   "description": "가로등이 빨갛게 켜지면, 이 마을에선 절대 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "이 마을은",
+    "공포",
+    "괴담",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-22T17:34:18+00:00",
+   "youtube_id": "XQmwA0PM778",
+   "youtube_url": "https://youtube.com/shorts/XQmwA0PM778",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-22T17:43:20+00:00"
   },
   {
    "id": "bs-story7_zero_skill",
