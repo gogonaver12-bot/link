@@ -3,13 +3,24 @@
   "topic": "선풍기 원리",
   "group": "전기·기계",
   "episode_module": "ep_fan",
-  "song": {"bpm": 100, "bars": 8, "style": "bright", "seed": 21},
-  "thumb": {"frame": 100, "line1": "선풍기는 어떻게", "line2": "바람을 만들까?"},
+  "song": {
+    "bpm": 100,
+    "bars": 12,
+    "style": "bright",
+    "seed": 21,
+    "use_shared_beat": true,
+    "from": "beats/x-fan"
+  },
+  "thumb": {
+    "frame": 100,
+    "line1": "선풍기는 어떻게",
+    "line2": "바람을 만들까?"
+  },
   "title": "선풍기는 어떻게 바람을 만들까? 1/36 속도로 봤어요",
   "description": [
     "선풍기 날개는 강풍에서 1분에 약 1,200바퀴, 1초에 약 20바퀴 돕니다. 1/36 속도로 늦춰 봤어요.",
     "날개는 비스듬히 기울어 있어서 옆으로 지나가며 공기를 앞으로 밀어요. 공기가 날개를 뒤로 미는 힘이 반작용이에요.",
-    "날개를 돌리는 건 안쪽의 교류 모터. 코일 두 묶음 중 하나를 콘덴서가 늦춰 주면 자기장이 빙글 돌고, 알루미늄 막대가 박힌 회전자가 그 자기장을 따라 돌아요.",
+    "날개를 돌리는 건 안쪽의 교류 모터. 코일 두 묶음 중 한쪽 전류를 콘덴서가 앞당겨 주면 자기장이 빙글 돌고, 알루미늄 막대가 박힌 회전자가 그 자기장을 따라 돌아요.",
     "고개 돌리기는 모터 축 끝의 웜기어가 속도를 크게 줄이고, 크랭크와 연결봉이 머리를 좌우로 흔드는 방식이에요.",
     "",
     "HOW A FAN WORKS",
@@ -19,18 +30,85 @@
     "그림과 음악은 모두 코드로 만들었습니다."
   ],
   "facts": [
-    {"claim": "가정용 스탠드 선풍기 날개 3장, 약 900~1,300rpm(3단 예: 900·1,100·1,300rpm)", "source": "https://docs.rs-online.com/8d02/A700000015830679.pdf", "calc": null},
-    {"claim": "400mm 선풍기 1,350rpm 예(파나소닉)", "source": "https://lsin.panasonic.com/fan-and-vantillation/product/fancy-1", "calc": null},
-    {"claim": "약 1,200rpm = 1초에 20바퀴", "source": "계산", "calc": "1200/60"},
-    {"claim": "날개 3장: 한 장이 다음 자리로 가는 시간(초)", "source": "계산", "calc": "60/1200/3"},
-    {"claim": "1/36 속도(한 박 0.6초에 날개 한 칸)", "source": "계산", "calc": "(60/100)/(60/1200/3)"},
-    {"claim": "날개는 비틀려 있고, 공기를 가속하면 그 반작용으로 힘이 생김(뉴턴 제3법칙)", "source": "https://www.grc.nasa.gov/WWW/K-12/airplane/propeller.html", "calc": null},
-    {"claim": "한국 전기 220V 60Hz", "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140048", "calc": null},
-    {"claim": "고정자 교류가 자기장을 돌리고, 콘덴서가 두 번째 코일 전류를 90° 늦춤, 회전자는 자기장보다 조금 느리게 돔", "source": "https://en.wikipedia.org/wiki/Induction_motor", "calc": null},
-    {"claim": "선풍기용 모터 예: 콘덴서형(PSC) 단상 유도 모터", "source": "https://witmermotor.com/products/10372200-leeson-1-2hp-pedestal-fan-electric-motor-1200rpm", "calc": null},
-    {"claim": "농형 회전자: 얇은 철판 철심 + 알루미늄(또는 구리) 막대 + 양 끝 고리", "source": "https://en.wikipedia.org/wiki/Squirrel-cage_rotor", "calc": null},
-    {"claim": "모터 그림 1/144 속도(2극 그림: 자기장 한 바퀴 = 교류 1주기 1/60초 → 4박 2.4초)", "source": "계산", "calc": "(4*60/100)/(1/60)"},
-    {"claim": "고개 돌리기: 모터 축 → 웜기어 → 감속 기어 → 링크(크랭크·연결봉)가 머리를 흔듦", "source": "https://cloud.wikis.utexas.edu/wiki/spaces/RMD/pages/51053780/1+SolidWorks+Model", "calc": null}
+    {
+      "claim": "가정용 스탠드 선풍기 날개 3장, 약 900~1,300rpm(3단 예: 900·1,100·1,300rpm)",
+      "source": "https://docs.rs-online.com/8d02/A700000015830679.pdf",
+      "calc": null
+    },
+    {
+      "claim": "400mm 선풍기 1,350rpm 예(파나소닉)",
+      "source": "https://lsin.panasonic.com/fan-and-vantillation/product/fancy-1",
+      "calc": null
+    },
+    {
+      "claim": "약 1,200rpm = 1초에 20바퀴",
+      "source": "계산",
+      "calc": "1200/60"
+    },
+    {
+      "claim": "날개 3장: 한 장이 다음 자리로 가는 시간(초)",
+      "source": "계산",
+      "calc": "60/1200/3"
+    },
+    {
+      "claim": "1/36 속도(한 박 0.6초에 날개 한 칸)",
+      "source": "계산",
+      "calc": "(60/100)/(60/1200/3)"
+    },
+    {
+      "claim": "날개는 비틀려 있고, 공기를 가속하면 그 반작용으로 힘이 생김(뉴턴 제3법칙)",
+      "source": "https://www.grc.nasa.gov/WWW/K-12/airplane/propeller.html",
+      "calc": null
+    },
+    {
+      "claim": "한국 전기 220V 60Hz",
+      "source": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140048",
+      "calc": null
+    },
+    {
+      "claim": "고정자 교류가 자기장을 돌리고, 콘덴서가 보조 코일 전류의 위상을 약 90° 앞당김, 회전자는 자기장보다 조금 느리게 돔",
+      "source": "https://en.wikipedia.org/wiki/Induction_motor",
+      "calc": null
+    },
+    {
+      "claim": "선풍기용 모터 예: 콘덴서형(PSC) 단상 유도 모터",
+      "source": "https://witmermotor.com/products/10372200-leeson-1-2hp-pedestal-fan-electric-motor-1200rpm",
+      "calc": null
+    },
+    {
+      "claim": "농형 회전자: 얇은 철판 철심 + 알루미늄(또는 구리) 막대 + 양 끝 고리",
+      "source": "https://en.wikipedia.org/wiki/Squirrel-cage_rotor",
+      "calc": null
+    },
+    {
+      "claim": "모터 그림 1/144 속도(2극 그림: 자기장 한 바퀴 = 교류 1주기 1/60초 → 4박 2.4초)",
+      "source": "계산",
+      "calc": "(4*60/100)/(1/60)"
+    },
+    {
+      "claim": "고개 돌리기: 모터 축 → 웜기어 → 감속 기어 → 링크(크랭크·연결봉)가 머리를 흔듦",
+      "source": "https://cloud.wikis.utexas.edu/wiki/spaces/RMD/pages/51053780/1+SolidWorks+Model",
+      "calc": null
+    }
   ],
-  "tags": ["선풍기", "선풍기원리", "작동원리", "원리", "모터", "유도전동기", "웜기어", "과학", "도트", "픽셀아트", "shorts", "pixelart", "howitworks", "electricfan"]
+  "tags": [
+    "선풍기",
+    "선풍기원리",
+    "작동원리",
+    "원리",
+    "모터",
+    "유도전동기",
+    "웜기어",
+    "과학",
+    "도트",
+    "픽셀아트",
+    "shorts",
+    "pixelart",
+    "howitworks",
+    "electricfan"
+  ],
+  "crosscheck": {
+    "facts": "Gemini(ChatGPT 키 거절로 대신) 2026-12-22: 콘덴서는 전류를 늦추는 게 아니라 앞당김 → 고침. 엔진·브레이크 문제 없음.",
+    "calc": "Groq gpt-oss-120b(NVIDIA 모델 중단으로 대신) 2026-12-22: 모든 식 값 일치. \"1/N 속도\"의 N을 식이 계산함(예: 60.6→1/61)."
+  }
 }

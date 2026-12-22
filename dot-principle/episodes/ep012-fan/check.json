@@ -1,7 +1,7 @@
 {
- "loudness_lufs": -14.0,
- "true_peak_db": -3.3,
- "frames": 576,
+ "loudness_lufs": -14.1,
+ "true_peak_db": -4.2,
+ "frames": 863,
  "longest_still_frames": 0,
  "pass_motion": true,
  "pass_loudness": true,

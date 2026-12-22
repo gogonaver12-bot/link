@@ -1,7 +1,7 @@
 {
- "loudness_lufs": -14.2,
+ "loudness_lufs": -14.3,
  "true_peak_db": -2.1,
- "frames": 600,
+ "frames": 818,
  "longest_still_frames": 0,
  "pass_motion": true,
  "pass_loudness": true,
@@ -12,14 +12,14 @@
    "value": 0.06
   },
   {
-   "claim": "느린 화면 1/83 (한 행정 2박, 96bpm)",
-   "calc": "(60/96*8)/(2*60/2000)",
-   "value": 83.333
+   "claim": "느린 화면 1/61 (한 행정 2박, 132bpm)",
+   "calc": "(60/132*8)/(2*60/2000)",
+   "value": 60.606
   },
   {
-   "claim": "4기통 화면 1/42 (한 행정 1박)",
-   "calc": "(60/96*4)/(2*60/2000)",
-   "value": 41.667
+   "claim": "4기통 화면 1/30 (한 행정 1박, 132bpm)",
+   "calc": "(60/132*4)/(2*60/2000)",
+   "value": 30.303
   }
  ],
  "needs_cross_ai_review": true

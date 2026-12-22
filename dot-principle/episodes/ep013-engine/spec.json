@@ -3,8 +3,19 @@
   "topic": "자동차 엔진(4행정) 원리",
   "group": "기계",
   "episode_module": "ep_engine",
-  "song": {"bpm": 96, "bars": 8, "style": "drive", "seed": 13, "use_shared_beat": false},
-  "thumb": {"frame": 160, "line1": "엔진은 어떻게", "line2": "바퀴를 돌릴까?"},
+  "song": {
+    "bpm": 132,
+    "bars": 15,
+    "style": "drive",
+    "seed": 13,
+    "use_shared_beat": true,
+    "from": "beats/x-engine"
+  },
+  "thumb": {
+    "frame": 160,
+    "line1": "엔진은 어떻게",
+    "line2": "바퀴를 돌릴까?"
+  },
   "title": "엔진 속 '쾅'을 느리게 보면? 4행정 엔진 원리",
   "description": [
     "가솔린 엔진은 흡입 → 압축 → 폭발 → 배기, 네 박자로 돕니다.",
@@ -19,12 +30,55 @@
     "그림과 음악은 모두 코드로 만들었습니다."
   ],
   "facts": [
-    {"claim": "4행정: 흡입·압축·폭발(동력)·배기, 크랭크 2바퀴에 한 사이클", "source": "https://en.wikipedia.org/wiki/Four-stroke_engine", "calc": null},
-    {"claim": "2,000rpm에서 한 사이클 0.06초", "source": "계산", "calc": "2*60/2000"},
-    {"claim": "느린 화면 1/83 (한 행정 2박, 96bpm)", "source": "계산", "calc": "(60/96*8)/(2*60/2000)"},
-    {"claim": "4기통 화면 1/42 (한 행정 1박)", "source": "계산", "calc": "(60/96*4)/(2*60/2000)"},
-    {"claim": "캠축은 크랭크축의 절반 속도로 돈다", "source": "https://en.wikipedia.org/wiki/Camshaft", "calc": null},
-    {"claim": "직렬 4기통 점화 순서 1-3-4-2가 흔함", "source": "https://en.wikipedia.org/wiki/Firing_order", "calc": null}
+    {
+      "claim": "4행정: 흡입·압축·폭발(동력)·배기, 크랭크 2바퀴에 한 사이클",
+      "source": "https://en.wikipedia.org/wiki/Four-stroke_engine",
+      "calc": null
+    },
+    {
+      "claim": "2,000rpm에서 한 사이클 0.06초",
+      "source": "계산",
+      "calc": "2*60/2000"
+    },
+    {
+      "claim": "느린 화면 1/61 (한 행정 2박, 132bpm)",
+      "source": "계산",
+      "calc": "(60/132*8)/(2*60/2000)"
+    },
+    {
+      "claim": "4기통 화면 1/30 (한 행정 1박, 132bpm)",
+      "source": "계산",
+      "calc": "(60/132*4)/(2*60/2000)"
+    },
+    {
+      "claim": "캠축은 크랭크축의 절반 속도로 돈다",
+      "source": "https://en.wikipedia.org/wiki/Camshaft",
+      "calc": null
+    },
+    {
+      "claim": "직렬 4기통 점화 순서 1-3-4-2가 흔함",
+      "source": "https://en.wikipedia.org/wiki/Firing_order",
+      "calc": null
+    }
   ],
-  "tags": ["엔진", "자동차", "엔진원리", "4행정", "피스톤", "크랭크축", "작동원리", "원리", "도트", "픽셀아트", "8비트", "shorts", "pixelart", "howitworks"]
+  "tags": [
+    "엔진",
+    "자동차",
+    "엔진원리",
+    "4행정",
+    "피스톤",
+    "크랭크축",
+    "작동원리",
+    "원리",
+    "도트",
+    "픽셀아트",
+    "8비트",
+    "shorts",
+    "pixelart",
+    "howitworks"
+  ],
+  "crosscheck": {
+    "facts": "Gemini(ChatGPT 키 거절로 대신) 2026-12-22: 사실 오류·오해 소지 없음.",
+    "calc": "Groq gpt-oss-120b(NVIDIA 모델 중단으로 대신) 2026-12-22: 모든 식 값 일치. \"1/N 속도\"의 N을 식이 계산함(예: 60.6→1/61)."
+  }
 }

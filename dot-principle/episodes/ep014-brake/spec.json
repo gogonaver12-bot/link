@@ -4,10 +4,12 @@
   "group": "기계",
   "episode_module": "ep_brake",
   "song": {
-    "bpm": 92,
-    "bars": 8,
+    "bpm": 112,
+    "bars": 13,
     "style": "drive",
-    "seed": 31
+    "seed": 31,
+    "use_shared_beat": true,
+    "from": "beats/x-brake"
   },
   "thumb": {
     "frame": 455,
@@ -79,9 +81,9 @@
       "calc": null
     },
     {
-      "claim": "ABS 장면: 92BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/10 속도",
+      "claim": "ABS 장면: 112BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/8 속도",
       "source": "계산",
-      "calc": "15/(92/60)"
+      "calc": "15/(112/60)"
     },
     {
       "claim": "첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속",
@@ -104,5 +106,9 @@
     "shorts",
     "pixelart",
     "howitworks"
-  ]
+  ],
+  "crosscheck": {
+    "facts": "Gemini(ChatGPT 키 거절로 대신) 2026-12-22: 사실 오류·오해 소지 없음.",
+    "calc": "Groq gpt-oss-120b(NVIDIA 모델 중단으로 대신) 2026-12-22: 모든 식 값 일치. \"1/N 속도\"의 N을 식이 계산함(예: 60.6→1/61)."
+  }
 }

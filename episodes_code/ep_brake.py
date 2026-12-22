@@ -16,26 +16,27 @@ SEGMENTS = [
     dict(id='real', bars=1, slow=4, label='실제 속도', sub='밟으면 바퀴가 멈춤',
          caps=[(0, '달리는 차를', '무엇이 멈출까?', 'What stops a car?')],
          tags=[(1, 4, '브레이크!', c('c83028'))]),
-    dict(id='flow', bars=2, slow=4, label='압력 전달', sub='실제론 순식간',
+    dict(id='flow', bars=3, slow=4, label='압력 전달', sub='실제론 순식간',
          caps=[(0, '페달을 밟으면', '액체가 압력을 전달', 'Pedal pushes the fluid'),
-               (4, '압력이 캘리퍼까지', '패드가 디스크를 꽉', 'Pressure clamps the pads')],
-         tags=[(0, 1, '1 밟기', c('2a6ad0')), (1, 3, '2 패드가 꽉', c('c83028')), (3, 4, '3 놓기', c('6a7080')),
-               (4, 5, '1 밟기', c('2a6ad0')), (5, 7, '2 패드가 꽉', c('c83028')), (7, 8, '3 놓기', c('6a7080'))]),
-    dict(id='pascal', bars=1, slow=2, label='원리 확대', sub='파스칼의 원리',
+               (4, '압력이 캘리퍼까지', '패드가 디스크를 꽉', 'Pressure clamps the pads'),
+               (8, '발을 떼면 압력이', '빠지고 패드가 풀림', 'Release: pads let go')],
+         tags=[t for k in range(3) for t in ((4 * k, 4 * k + 1, '1 밟기', c('2a6ad0')), (4 * k + 1, 4 * k + 3, '2 패드가 꽉', c('c83028')), (4 * k + 3, 4 * k + 4, '3 놓기', c('6a7080')))]),
+    dict(id='pascal', bars=2, slow=2, label='원리 확대', sub='파스칼의 원리',
          caps=[(0, '작게 밀어도', '면적 4배면 힘 4배', 'Area x4 = force x4'),
-               (2, '압력은 액체 어디나', '똑같이 퍼지니까', "Pascal's law")],
-         tags=[(0, 4, '압력은 어디서나 같다', c('b0781c'))]),
-    dict(id='clamp', bars=2, slow=4, label='확대 · 느리게', sub='패드와 디스크',
+               (3, '압력은 액체 어디나', '똑같이 퍼지니까', "Pascal's law"),
+               (6, '대신 큰 피스톤은', '조금만 움직인다', 'Big piston moves less')],
+         tags=[(0, 8, '압력은 어디서나 같다', c('b0781c'))]),
+    dict(id='clamp', bars=3, slow=4, label='확대 · 느리게', sub='패드와 디스크',
          caps=[(0, '패드가 디스크를 잡아', '움직임을 열로 바꿈', 'Friction: motion to heat'),
-               (4, '디스크가 달아오르고', '날개·구멍으로 식힘', 'Vents cool the disc')],
-         tags=[(0, 4, '마찰 → 열', c('c8501c')), (4, 8, '바람이 열을 식힘', c('2a6ad0'))]),
-    dict(id='lock', bars=0.5, slow=2, label='ABS 없으면', sub='바퀴가 잠김',
+               (5, '디스크가 달아오르고', '날개·구멍으로 식힘', 'Vents cool the disc')],
+         tags=[(0, 5, '마찰 → 열', c('c8501c')), (5, 12, '바람이 열을 식힘', c('2a6ad0'))]),
+    dict(id='lock', bars=1, slow=2, label='ABS 없으면', sub='바퀴가 잠김',
          caps=[(0, 'ABS 없으면 바퀴 잠김', '미끄러져 조향 불가', 'Locked wheel skids')],
-         tags=[(0, 2, '잠김: 미끄러짐', c('c83028'))]),
-    dict(id='abs', bars=1.5, slow=1, sub='ABS · 1박 = 1번',
+         tags=[(0, 4, '잠김: 미끄러짐', c('c83028'))]),
+    dict(id='abs', bars=3, slow=1, sub='ABS · 1박 = 1번',
          caps=[(0, 'ABS가 1초에 15번까지', '풀었다 잡았다', 'Up to 15 pulses a second'),
-               (3, '바퀴가 계속 굴러서', '핸들로 피할 수 있다', 'Wheel grips, you steer')],
-         tags=[(0, 6, 'ABS: 잡기·풀기 반복', c('2a9a4a'))]),
+               (6, '바퀴가 계속 굴러서', '핸들로 피할 수 있다', 'Wheel grips, you steer')],
+         tags=[(0, 12, 'ABS: 잡기·풀기 반복', c('2a9a4a'))]),
 ]
 SFX = {   # 세기는 음악 대비 낮게(트루 피크 -1dB 아래 유지)
     'real': [(0.0, 'whoosh', 0.42), (0.25, 'clunk', 0.38), (0.27, 'hiss', 0.38), (0.6, 'hiss', 0.21)],
@@ -516,7 +517,7 @@ def draw_clamp(img, cx):
     st = cx.state; u = cx.u; bar = cx.beat * 4
     ph = cx.ph
     clamp = float(np.clip(ph / 0.05, 0, 1)) if cx.cyc == 0 else 1.0
-    heat = min(0.95, 0.12 + 0.85 * (u / (2 * bar)) ** 0.8)
+    heat = min(0.95, 0.12 + 0.85 * min(1.0, u / cx.seg_len) ** 0.8)
     pulse = math.exp(-cx.beat_since / 0.18)
     if cx.cyc == 0:
         w = 30 * (1 - 0.45 * (u / bar))
@@ -541,7 +542,7 @@ def draw_clamp(img, cx):
             label(img, '패드', 112, 160, c('d8c8a8'))
     else:
         uu = u - bar
-        k = uu / bar
+        k = min(1.0, uu / max(bar, cx.seg_len - bar))
         w = 2.4 * (1 - k) ** 1.5 + 0.05 * math.sin(uu * 3)
         st['cl_ang'] = st.get('cl_ang', 0.0) + w / FPS
         wheel(img, 68, 152, 90, st['cl_ang'], heat=min(0.82, heat) * (0.92 + 0.08 * pulse), parts=('disc', 'caliper'), cal_glow=0.6)

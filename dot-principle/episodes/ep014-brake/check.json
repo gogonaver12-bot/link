@@ -1,7 +1,7 @@
 {
  "loudness_lufs": -14.0,
- "true_peak_db": -1.7,
- "frames": 626,
+ "true_peak_db": -2.0,
+ "frames": 835,
  "longest_still_frames": 1,
  "pass_motion": true,
  "pass_loudness": true,
@@ -22,9 +22,9 @@
    "value": 3.0
   },
   {
-   "claim": "ABS 장면: 92BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/10 속도",
-   "calc": "15/(92/60)",
-   "value": 9.783
+   "claim": "ABS 장면: 112BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/8 속도",
+   "calc": "15/(112/60)",
+   "value": 8.036
   },
   {
    "claim": "첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속",
