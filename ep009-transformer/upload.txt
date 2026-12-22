@@ -15,7 +15,7 @@ AC in the primary makes alternating flux in a laminated iron core; the changing 
 출처
 • 한전 배전선은 22.9kV: https://www.cigre.org/userfiles/files/Community/NC/2018_National-power-system_Korea.pdf
 • 단상 주상변압기(22.9kV급 50kVA) 1차 탭 13,800/13,200/12,600V, 2차 230V: https://koreascience.kr/article/JAKO201307651680514.pdf
-• 한 선과 중성선 사이 전압 ≈ 13,200V (22,900 ÷ √3): 22900/3××0.5
+• 한 선과 중성선 사이 전압 ≈ 13,200V (22,900 ÷ √3): 22900/√3
 • 권수비 약 57 : 1 (13,200V : 230V): 13200/230
 • 한국 가정 전기는 220V, 60Hz: https://en.wikipedia.org/wiki/Mains_electricity_by_country
 • 60Hz 교류는 1초에 방향이 120번 바뀜: 60×2

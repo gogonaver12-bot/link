@@ -14,7 +14,7 @@ Each cut lifts its key pin so the gap with the driver pin sits exactly on the sh
 출처
 • 핀 텀블러: 아랫핀(key pin)·윗핀(driver pin)·스프링, 틈이 경계선(shear line)에 맞으면 플러그가 돈다: https://en.wikipedia.org/wiki/Pin_tumbler_lock
 • 표준 실린더 플러그 지름 약 0.5인치(12.7mm), 핀 지름 0.115인치(약 2.92mm), 핀 간격 0.156인치(약 3.96mm, Schlage): https://en.wikipedia.org/wiki/Pin_tumbler_lock
-• 핀 5개, 홈 깊이 6단계라고 가정하면 열쇠 조합 7,776가지(실제로는 제조사 규칙으로 일부 제외): 6××5
+• 핀 5개, 홈 깊이 6단계라고 가정하면 열쇠 조합 7,776가지(실제로는 제조사 규칙으로 일부 제외): 6^5
 • 느린 화면 약 1/8 속도 (열쇠를 끝까지 꽂는 데 실제 약 0.4초로 가정, 화면은 5박 = 96bpm): (5×60/96)/0.4
 • 열쇠를 돌리면 플러그 뒤 캠(테일피스)이 빗장을 움직인다: https://en.wikipedia.org/wiki/Dead_bolt
 • 디지털 도어락: 키패드·RFID 입력 → 제어 회로 → 모터나 솔레노이드가 걸쇠를 움직인다: https://en.wikipedia.org/wiki/Electronic_lock
