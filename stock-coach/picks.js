@@ -1,0 +1,46 @@
+// 매달 담을 20종목 뽑기: '최근 오른 것(12-1개월) + 덜 흔들리는 것(60일)' 순위 합산, 거래대금 상위 100개 중.
+// 2015~2021(상장폐지 포함) +49.2% vs 들고 있기 +24.8%, 2022~2026 +66.4% vs +39.3% (가상 시뮬레이션). 진짜 주문 없음.
+// 알림(out/alert.txt)은 달이 바뀌어 담을 종목이 바뀔 때만 채운다.
+require('./guard.js')();
+const fs = require('fs');
+const UA = { 'User-Agent': 'Mozilla/5.0', Referer: 'https://m.stock.naver.com/' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function json(u) { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { headers: UA }); if (r.ok) return await r.json(); } catch (e) {} await sleep(1000); } return null; }
+async function daily(code) { const end = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  try { const t = await (await fetch(`https://api.finance.naver.com/siseJson.naver?symbol=${code}&requestType=1&startTime=20240101&endTime=${end}&timeframe=day`, { headers: UA })).text();
+    return [...t.matchAll(/\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)/g)].map(m => ({ d: m[1], c: +m[5], v: +m[6] })).filter(x => x.c > 0); } catch (e) { return []; } }
+const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length); };
+(async () => {
+  fs.mkdirSync('out', { recursive: true });
+  const U = new Map();
+  for (let p = 1; p <= 5; p++) { const j = await json(`https://m.stock.naver.com/api/stocks/marketValue/KOSPI?page=${p}&pageSize=100`);
+    for (const s of (j?.stocks || [])) if (/^\d{6}$/.test(s.itemCode || '') && !/우$|우B|스팩|리츠/.test(s.stockName || '')) U.set(s.itemCode, s.stockName); }
+  const rows = [];
+  const keys = [...U.keys()]; let i = 0;
+  await Promise.all(Array.from({ length: 8 }, async () => { while (i < keys.length) { const k = keys[i++]; const r = await daily(k); if (r.length >= 260) rows.push({ k, name: U.get(k), r }); } }));
+  const lastDay = rows.reduce((m, x) => x.r.at(-1).d > m ? x.r.at(-1).d : m, '');
+  const live = rows.filter(x => x.r.at(-1).d === lastDay);
+  const top = live.map(x => ({ ...x, tv: x.r.slice(-60).reduce((s, y) => s + y.c * y.v, 0) })).sort((a, b) => b.tv - a.tv).slice(0, 100);
+  for (const x of top) { const c = x.r.map(y => y.c), n = c.length; x.mom = c[n - 22] / c[n - 253] - 1; const rr = []; for (let j = n - 60; j < n; j++) rr.push(c[j] / c[j - 1] - 1); x.vol = sd(rr); }
+  const rank = (arr, key, asc) => { const s = [...arr].sort((a, b) => asc ? a[key] - b[key] : b[key] - a[key]); s.forEach((x, j) => x['r_' + key] = j); };
+  rank(top, 'mom', false); rank(top, 'vol', true);
+  const picks = top.map(x => ({ ...x, score: x.r_mom + x.r_vol })).sort((a, b) => a.score - b.score).slice(0, 20);
+  const P = v => (v * 100).toFixed(0) + '%';
+  const month = lastDay.slice(0, 6), prevF = 'out/picks.json';
+  const prev = fs.existsSync(prevF) ? JSON.parse(fs.readFileSync(prevF)) : null;
+  const names = picks.map(x => x.name);
+  const md = [`# 이번 달 담을 20종목 (${lastDay.slice(0, 4)}-${lastDay.slice(4, 6)}-${lastDay.slice(6)} 장 마감 기준)`, '',
+    '방식: 거래대금 상위 100개 중 "1년간 오른 정도(최근 1달 빼고)"와 "60일 동안 덜 흔들린 정도" 순위를 합쳐 상위 20개를 같은 금액으로. 한 달마다 다시 뽑음.', '',
+    ...picks.map((x, j) => `${j + 1}. ${x.name} (${x.k}) · 1년 오른 정도 ${P(x.mom)} · 하루 흔들림 ${(x.vol * 100).toFixed(1)}%`), '',
+    '과거 가상 결과: 2015~2021 +49.2%(들고 있기 +24.8%), 2022~2026 +66.4%(들고 있기 +39.3%). 해마다 이긴 건 아님(12년 중 8년).',
+    '숫자는 과거 시뮬레이션이지 앞으로의 보장이 아님. 투자 결정은 본인 몫, 손실 가능.'].join('\n');
+  fs.writeFileSync('out/picks.md', md);
+  let alert = '';
+  if (!prev || prev.month !== month) {
+    const added = prev ? names.filter(n => !prev.names.includes(n)) : names, removed = prev ? prev.names.filter(n => !names.includes(n)) : [];
+    alert = `이번 달 20종목이 정해졌어요. 새로 들어온 것: ${added.join(', ') || '없음'}${removed.length ? ' / 빠진 것: ' + removed.join(', ') : ''}. 과거 시뮬레이션 기준이며 투자 결정은 본인 몫, 손실 가능.`;
+    fs.writeFileSync(prevF, JSON.stringify({ month, day: lastDay, names }, null, 1));
+  }
+  fs.writeFileSync('out/alert.txt', alert);
+  console.log(md); console.log('알림:', alert || '(이번 달은 이미 보냄)');
+})();
