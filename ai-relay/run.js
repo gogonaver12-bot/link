@@ -16,10 +16,21 @@ fs.mkdirSync(outDir, { recursive: true });
 const P = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: [process.env.GEMINI_API_KEY, process.env.GOOGLE_AI_API_KEY], pref: ['gemini-pro-latest', 'gemini-flash-latest', 'gemini-2.5-pro', 'gemini-2.5-flash'], auto: /^gemini-[\d.]+-(pro|flash)(-preview)?$/ },
   nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['openai/gpt-oss-120b', 'qwen/qwen3-235b-a22b', 'meta/llama-4-maverick-17b-128e-instruct', 'deepseek-ai/deepseek-v3.1', 'meta/llama-3.3-70b-instruct'], auto: /^(?!.*(vision|embed|guard|reward|vl|nemoretriever|rerank|parse|safety|riva|translate|coder|math|medical|4b|8b|1b|3b|mini|nano)).*(llama-3\.3-70b|llama-4|gpt-oss|qwen3|deepseek-v3|nemotron-super|nemotron-ultra)/i },
-  groq: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'moonshotai/kimi-k2-instruct'] },
+  groq: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: [...(fs.existsSync(path.join(__dirname, 'prompts', (process.argv[2] || '') + '.images')) ? ['meta-llama/llama-4-maverick-17b-128e-instruct', 'meta-llama/llama-4-scout-17b-16e-instruct'] : []), 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'moonshotai/kimi-k2-instruct'] },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
 };
 
+const REPEAT = (() => { const f = path.join(__dirname, 'prompts', promptName + '.repeat'); return fs.existsSync(f) ? parseInt(fs.readFileSync(f, 'utf8')) || 1 : 1; })();
+async function callN(name, cfg) {
+  let last; const all = [];
+  for (let i = 0; i < REPEAT; i++) {
+    last = await call(name, cfg);
+    const f = path.join(outDir, `${promptName}.${name}.md`);
+    if (last.status === 'ok' && fs.existsSync(f)) { all.push(`### run ${i + 1}\n` + fs.readFileSync(f, 'utf8')); }
+  }
+  if (all.length) fs.writeFileSync(path.join(outDir, `${promptName}.${name}.md`), all.join('\n\n'));
+  return { ...last, runs: all.length };
+}
 async function call(name, cfg) {
   const keys = cfg.keys.filter(Boolean);
   if (!keys.length) return { name, status: 'skipped', reason: 'no key' };
@@ -92,7 +103,7 @@ async function geminiVideo() {
   if (vres) { console.log(JSON.stringify(vres)); if (vres[0].status !== 'ok') process.exit(1); return; }
   const names = which === 'all' ? Object.keys(P) : which.split(',');
   const results = [];
-  for (const n of names) if (P[n]) results.push(await call(n, P[n]));
+  for (const n of names) if (P[n]) results.push(await callN(n, P[n]));
   console.log(JSON.stringify(results));
   fs.writeFileSync(path.join(outDir, `${promptName}.summary.json`), JSON.stringify(results, null, 2));
   if (!results.some(r => r.status === 'ok')) process.exit(1);
