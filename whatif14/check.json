@@ -1,0 +1,67 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.13333333333333333,
+   "longest_still_frames": 9,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.1,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.13333333333333333,
+   "longest_still_frames": 9,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.1,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "population": 8200000000.0,
+  "area_km2": 4100.0,
+  "area_sqmi": 1583.0177,
+  "side_km": 64.0312,
+  "side_mi": 39.7872,
+  "land_pct": 0.0028,
+  "seoul_x": 6.7746,
+  "walk_hours": 12.8062,
+  "line_km": 4100000.0,
+  "moon_distances": 10.666,
+  "sqft_per_person": 5.3819,
+  "walk_mph": 3.1069,
+  "rhode_island_ratio": 1.0247,
+  "jeju_ratio": 2.2162
+ },
+ "checks": [
+  "8.2e9 people / 2 per m^2 = 4,100 km^2 -> square side sqrt = 64.0 km (39.8 mi)",
+  "4,100 km^2 / 148.94 million km^2 of land = 0.0028%",
+  "4,100 / Seoul 605.2 km^2 = 6.8x",
+  "Walking 64.0 km at 5 km/h (3.1 mph) = 12.8 h",
+  "Line at 0.5 m per person: 8.2e9 x 0.5 m = 4,100,000 km = 10.7 x the Moon distance (384,400 km)",
+  "0.5 m^2 each = 5.4 sq ft",
+  "Rhode Island total area 4,001 km^2 -> 1.02x; Jeju 1,850 km^2 -> 2.2x"
+ ]
+}

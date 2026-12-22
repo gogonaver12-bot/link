@@ -1,0 +1,68 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 10,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.2,
+   "lufs": -13.5,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 10,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.2,
+   "lufs": -13.5,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "impactor_mass_kg": 1361356816555577.0,
+  "energy_calc_J": 2.722713633111154e+23,
+  "energy_calc_Mt": 65074417.6174,
+  "tsar_bombas_calc": 1301488.3523,
+  "tsar_bombas_range": [
+   478011.4722753346,
+   4780114.722753346
+  ],
+  "speed_kmh": 72000.0,
+  "speed_mph": 44738.7258,
+  "speed_mi_s": 12.4274,
+  "crater_mi": [
+   111.84681460272012,
+   124.27423844746679
+  ],
+  "diameter_mi": 6.2137,
+  "atmosphere_cross_s_vertical": 5.0
+ },
+ "checks": [
+  "Mass = 4/3 pi (5,000 m)^3 x 2,600 kg/m^3 = 1.36e+15 kg; KE = 1/2 m v^2 at 20 km/s = 2.72e+23 J = 6.51e+07 Mt TNT",
+  "6.51e+07 Mt / 50 Mt (Tsar Bomba) = 1,301,488; literature range 1e23-1e24 J -> 478,011 to 4,780,115 Tsar Bombas, so \"about a million\"",
+  "20 km/s = 72,000 km/h = 44,739 mph; 10 km = 6.2 mi",
+  "Crater 180-200 km = 112-124 mi, wider than NYC-Philadelphia (~130 km) or Seoul-Daejeon (~140 km)",
+  "NASA DART (2022) shortened Dimorphos orbital period by 32 minutes; about 75% of species went extinct after Chicxulub"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 8,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.6,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 12,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.6,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "kola_m": 12262,
+  "kola_ft": 40229.6601,
+  "kola_mi": 7.6193,
+  "fraction_of_radius_pct": 0.1925,
+  "basketball_scratch_mm": 0.231,
+  "basketball_scratch_in": 0.0091,
+  "years_to_center_at_kola_pace": 9871.8806,
+  "kola_F": 356.0,
+  "core_F": 9392.0,
+  "center_mi": 3958.7559,
+  "everest_ft": 29032.1532,
+  "trench_ft": 35875.9854
+ },
+ "checks": [
+  "12.262 km / 6,371 km = 0.192% of the way to the center",
+  "Basketball radius 12 cm x 0.00192 = 0.23 mm (0.0091 in)",
+  "Kola took 1970-1989 = 19 years for 12.262 km -> 6,371 km at that pace = 9,872 years",
+  "12,262 m = 40,230 ft (= 7.62 mi); 180 C = 356 F; 5,200 C = 9,392 F",
+  "Deeper than Everest is tall (8849 m) and deeper than the Challenger Deep (10935 m)",
+  "Gravity at the exact center is zero because the mass pulls equally from all sides"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.5,
+   "lufs": -13.4,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.5,
+   "lufs": -13.4,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "schwarzschild_radius_mm": 8.8701,
+  "diameter_mm": 17.7402,
+  "diameter_in": 0.6984,
+  "squeeze_factor": 718255480.4659,
+  "density_kg_m3": 2.0429595319082288e+30,
+  "escape_now_km_s": 11.1862,
+  "escape_now_mph": 25022.7389,
+  "moon_km": 384400
+ },
+ "checks": [
+  "Schwarzschild radius r = 2GM/c^2 = 2 x 6.674e-11 x 5.972e24 / (2.998e8)^2 = 8.87 mm -> diameter 17.7 mm = 0.70 in (marble-sized)",
+  "6,371 km / 8.87 mm = 718 million times smaller in radius",
+  "Escape speed today sqrt(2GM/R) = 11.2 km/s = 25,023 mph; at the horizon it equals the speed of light",
+  "Gravity outside depends only on mass, so the Moon (384,400 km) keeps the same orbit"
+ ]
+}

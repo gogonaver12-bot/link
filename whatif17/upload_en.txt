@@ -1,0 +1,24 @@
+What if Earth spun 2x faster? A 12-hour day | What If #17
+
+If Earth spun twice as fast, a day would last 12 hours and the equator would whip around at 2,081 mph.
+
+Sunrise to sunset at the equator would take only about 6 hours.
+You would weigh about 1% less at the equator (the spin already takes off 0.35% today).
+Oceans would rush toward the equator, flooding low land there while high-latitude seas drain.
+Simplified visuals for education. All art and music are made with code.
+
+▶ Next: What If #18: What if the oceans drained?
+
+Subscribe so you never miss the next one.
+
+Sources
+• WGS84: equatorial radius 6,378.137 km; sidereal day 23 h 56 m 4 s -> equator speed 1,674 km/h (1,040 mph)
+• Centrifugal acceleration at the equator = omega^2 R = 0.0339 m/s^2 (0.35% of g); it scales with spin rate squared
+• NOAA Ocean Service: average ocean depth about 3,682 m; equilibrium sea level shift from extra spin computed from the centrifugal potential
+
+#earthspinfaster #12hourday #whatif #science #space
+
+태그: earth spin faster, 12 hour day, earth rotation, what if, science, space, earth, physics, pixel art, science shorts
+고정 댓글: Bonus: To float at the equator, Earth would need to spin 17x faster: a 1.4-hour day. What would you do with a 12-hour day? 👇 Next: What If #18: What if the oceans drained?
+관련 동영상: What If #18: What if the oceans drained?
+올릴 시간(KST): 22:00 또는 09:00

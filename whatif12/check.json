@@ -1,0 +1,61 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.1,
+   "longest_still_frames": 3,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.1,
+   "lufs": -13.9,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 98
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.1,
+   "longest_still_frames": 3,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.1,
+   "lufs": -13.9,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "schwarzschild_radius_km": 2.9533,
+  "horizon_diameter_km": 5.9067,
+  "horizon_diameter_mi": 3.6702,
+  "sun_diameter_km": 1392680,
+  "sun_diameter_mi": 865371.232,
+  "shrink_factor": 235780.5555,
+  "light_delay_s": 499.0048,
+  "earth_orbit_kms": 29.7848,
+  "earth_orbit_mi_s": 18.5074,
+  "year_days_kepler": 365.2514
+ },
+ "checks": [
+  "Rs = 2GM/c^2 = 2 x 6.6743e-11 x 1.98847e30 / (2.9979e8)^2 = 2953 m -> horizon diameter 5.91 km (3.67 mi)",
+  "Sun diameter 1,392,680 km / 5.907 km = 235,781x smaller",
+  "Light delay 149,597,870.7 km / c = 499 s = 8 min 19 s",
+  "Kepler: T = 2 pi sqrt(a^3/GM) with the same M gives 365.25 days, so Earth keeps the same orbit and year",
+  "The Sun has far too little mass to ever collapse into a black hole (it will end as a white dwarf)"
+ ]
+}

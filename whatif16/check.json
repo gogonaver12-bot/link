@@ -1,0 +1,61 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.5,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.6,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "spin_days": 243.025,
+  "year_days": 224.701,
+  "solar_day_days": 116.752,
+  "surface_C": 464,
+  "surface_F": 867.2,
+  "lead_melt_F": 621.5,
+  "pressure_bar": 92,
+  "sea_depth_m": 905.1772,
+  "sea_depth_ft": 2969.7416,
+  "venera13_min": 127
+ },
+ "checks": [
+  "Retrograde spin: solar day = 1/(1/224.701 + 1/243.025) = 116.75 days",
+  "Sidereal day 243.0 d > year 224.7 d",
+  "464 C = 867 F; lead melts at 327.5 C = 622 F",
+  "92 bar - 1 atm = 91.0 bar -> seawater depth 905 m (2,970 ft)",
+  "Venera 13 (1982) transmitted from the surface for 127 minutes"
+ ]
+}
