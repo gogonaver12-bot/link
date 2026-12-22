@@ -1,0 +1,101 @@
+name: story-voice-multi
+# 로블록스 스토리 쇼츠 대사 음성: 쓸 수 있는 음성 AI를 차례로 시도 (한 편에는 한 AI만). voice-tts 가지 전용
+on:
+  push:
+    branches: [voice-tts]
+    paths: [".github/workflows/story-voice-multi.yml"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: lines
+        run: |
+          cat > lines.json <<'JSON_EOF'
+          [{"ep": "ep01", "mood": "calm", "lines": [{"id": "c01", "text": "내 구슬만", "male": false}, {"id": "c02", "text": "꺼졌다.", "male": false}, {"id": "c03", "text": "스무 살 성인식 날,", "male": false}, {"id": "c04", "text": "모두", "male": false}, {"id": "c05", "text": "속성을", "male": false}, {"id": "c06", "text": "받는다.", "male": false}, {"id": "c07", "text": "불과 얼음은 상위 1%", "male": false}, {"id": "c08", "text": "빛은 무능력자.", "male": false}, {"id": "c09", "text": "그리고 내 차례.", "male": false}, {"id": "c10", "text": "손을 올렸다.", "male": false}, {"id": "c12", "text": "완전히 꺼졌다.", "male": false}, {"id": "c14", "text": "넌 그냥 투명인간이네?", "male": true}, {"id": "c16", "text": "그때,", "male": false}, {"id": "c17", "text": "무색은…", "male": true}, {"id": "c18", "text": "백 년 전에 사라졌는데.", "male": true}, {"id": "c19", "text": "그런데… 내 구슬이 떨렸다.", "male": false}]}, {"ep": "story2_mirror", "mood": "horror", "lines": [{"id": "s01", "text": "경고문엔 이렇게 적혀 있었다.", "male": false}, {"id": "s02", "text": "빨간 불이 켜지면, 절대 뛰지 마라.", "male": false}, {"id": "s03", "text": "나는 그 자리에 멈췄다.", "male": false}, {"id": "s04", "text": "복도 끝에서 웃음소리가 들렸다.", "male": false}, {"id": "s05", "text": "비상구까지, 숨죽이고 걸어야 했다.", "male": false}, {"id": "s06", "text": "그때, 뒤에서", "male": false}, {"id": "s07", "text": "…뒤돌아봐…", "male": false}, {"id": "s08", "text": "나는 뒤를 돌아봤다.", "male": false}, {"id": "s09", "text": "괴물은 뒤에 없었다.", "male": false}, {"id": "s10", "text": "거울 속의, 나였다.", "male": false}, {"id": "s11", "text": "오늘 밤, 거울 보지 마세요.", "male": false}]}, {"ep": "story3_fish", "mood": "upbeat", "lines": [{"id": "s01", "text": "그 낚싯대로 뭘 잡겠냐?", "male": true}, {"id": "s02", "text": "모두가 헛수고라고 비웃었다.", "male": false}, {"id": "s03", "text": "랭커들은 내 찌를 방해했다.", "male": false}, {"id": "s04", "text": "그때,", "male": false}, {"id": "s05", "text": "낚싯대가 부러질 듯 휘었다!", "male": false}, {"id": "s06", "text": "버텨…!", "male": false}, {"id": "s07", "text": "물고기가 아니었다.", "male": false}, {"id": "s08", "text": "0.001% 전설의 상자!", "male": false}, {"id": "s09", "text": "랭커들이 몰려왔지만", "male": false}, {"id": "s10", "text": "[칭호 획득: 전설의 대부호]", "male": false}, {"id": "s11", "text": "인생 역전, 다음은 당신일지도.", "male": false}]}, {"ep": "story4_bunker1", "mood": "horror", "lines": [{"id": "s01", "text": "지상이 멸망하고, 8명만 살아남았다.", "male": false}, {"id": "s02", "text": "생존 3일째,", "male": false}, {"id": "s03", "text": "식량이 전부 사라졌다.", "male": false}, {"id": "s04", "text": "네가 숨겼지?", "male": true}, {"id": "s05", "text": "서로를 의심하던 그때,", "male": false}, {"id": "s06", "text": "[경고: 생존자 중 감염체가 있습니다]", "male": false}, {"id": "s07", "text": "누군가, 이미 감염됐다.", "male": false}, {"id": "s09", "text": "불이 켜졌을 때 내 앞에 있던 건…", "male": false}, {"id": "s10", "text": "(2화에 계속)", "male": false}]}, {"ep": "story5_bunker2", "mood": "horror", "lines": [{"id": "s01", "text": "1화에 이어, 내 앞에 선 건…", "male": false}, {"id": "s02", "text": "친구는 감염된 게 아니었다.", "male": false}, {"id": "s03", "text": "이미 습격당해 쓰러진 거였다.", "male": false}, {"id": "s04", "text": "진짜 감염자는, 의무관!", "male": false}, {"id": "s05", "text": "녀석의 목적은 생존자 사냥.", "male": false}, {"id": "s06", "text": "식량을 없앤 것도 녀석이었다.", "male": false}, {"id": "s07", "text": "가까스로 환기구에 숨었지만", "male": false}, {"id": "s08", "text": "[산소 공급 중단: 10분]", "male": false}, {"id": "s09", "text": "저 끝에… 빛이 보였다.", "male": false}, {"id": "s10", "text": "탈출할 수 있을까? 댓글에 '생존'!", "male": false}]}]
+          JSON_EOF
+      - name: make voices
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          cat > make_voice.py <<'PY_EOF'
+          import base64, json, os, time, urllib.request, urllib.error
+          from pathlib import Path
+          jobs = json.loads(Path("lines.json").read_text(encoding="utf-8"))
+          env = lambda n: (os.environ.get(n) or "").strip()
+          RATE = {"calm": 1.0, "upbeat": 1.08, "horror": 0.94}
+          def post(url, body, headers, raw=False):
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
+              r = urllib.request.urlopen(req, timeout=120).read()
+              return r if raw else json.loads(r)
+          def google(key, voice_f, voice_m):
+              def f(text, mood, male):
+                  body = {"input": {"text": text}, "voice": {"languageCode": "ko-KR", "name": voice_m if male else voice_f},
+                          "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 24000, "speakingRate": RATE[mood]}}
+                  return base64.b64decode(post("https://texttospeech.googleapis.com/v1/text:synthesize", body, {"x-goog-api-key": key})["audioContent"])
+              return f
+          def eleven(key):
+              def f(text, mood, male):
+                  vid = "pNInz6obpgDQGcFmaJgB" if male else "21m00Tcm4TlvDq8ikWAM"
+                  body = {"text": text, "model_id": "eleven_multilingual_v2",
+                          "voice_settings": {"stability": 0.45 if mood != "horror" else 0.6, "similarity_boost": 0.8, "style": 0.35}}
+                  return post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128", body, {"xi-api-key": key}, raw=True)
+              return f
+          ENGINES = []
+          for kn in ("GOOGLE_API_KEY", "GOOGLE_AI_API_KEY", "GEMINI_API_KEY"):
+              if env(kn):
+                  ENGINES.append((f"google-chirp3-{kn}", google(env(kn), "ko-KR-Chirp3-HD-Kore", "ko-KR-Chirp3-HD-Puck")))
+                  ENGINES.append((f"google-neural2-{kn}", google(env(kn), "ko-KR-Neural2-A", "ko-KR-Neural2-C")))
+          if env("ELEVENLABS_API_KEY"):
+              ENGINES.append(("elevenlabs", eleven(env("ELEVENLABS_API_KEY"))))
+          print("engines to try:", [n for n, _ in ENGINES], flush=True)
+          out = Path("mv"); out.mkdir(exist_ok=True); report = {}; dead = set()
+          for j in jobs:
+              for name, fn in ENGINES:
+                  if name in dead: continue
+                  d = out / j["ep"]; d.mkdir(exist_ok=True); ok = True
+                  for l in j["lines"]:
+                      try:
+                          audio = fn(l["text"], j["mood"], l["male"])
+                          ext = "mp3" if name == "elevenlabs" else "wav"
+                          if ext == "wav":
+                              import wave, io
+                              pcm = audio[44:] if audio[:4] == b"RIFF" else audio
+                              with wave.open(str(d / f'{l["id"]}.wav'), "w") as w:
+                                  w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                          else:
+                              (d / f'{l["id"]}.mp3').write_bytes(audio)
+                          time.sleep(0.3)
+                      except urllib.error.HTTPError as e:
+                          print(" ", j["ep"], name, "HTTP", e.code, flush=True); ok = False
+                          if e.code in (400, 401, 403, 404): dead.add(name)
+                          break
+                      except Exception as e:
+                          print(" ", j["ep"], name, type(e).__name__, flush=True); ok = False; break
+                  if ok:
+                      report[j["ep"]] = name; print("ok", j["ep"], name, flush=True); break
+                  for p in d.glob("*"): p.unlink()
+              else:
+                  report[j["ep"]] = "fail"; print("fail", j["ep"], flush=True)
+          (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+          PY_EOF
+          python3 make_voice.py
+      - uses: actions/checkout@v4
+        with:
+          ref: voice-tts
+          path: repo
+      - name: save voices to this branch
+        run: |
+          mkdir -p repo/story_voices_multi
+          cd mv && for f in $(find . -name '*.wav' -o -name '*.mp3'); do mkdir -p ../repo/story_voices_multi/$(dirname $f); b=${f%.*}; ffmpeg -v error -y -i $f -ac 1 -ar 24000 -c:a libmp3lame -b:a 128k ../repo/story_voices_multi/$b.mp3; done
+          cp report.json ../repo/story_voices_multi/ && cd ../repo
+          git config user.name "github-actions[bot]" && git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase origin voice-tts || true
+          git add story_voices_multi && git commit -q -m "story voices (multi)" && git push -q origin voice-tts
