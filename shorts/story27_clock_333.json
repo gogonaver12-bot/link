@@ -1,0 +1,601 @@
+{
+ "series": "블록sull",
+ "episode": 23,
+ "clip_tag": "story27_clock_333",
+ "out_name": "story27_clock_333",
+ "title": "새벽 3시 33분, 광장 시계가 멈추면｜로블록스 스토리",
+ "title_bar": [
+  "새벽 3시 33분",
+  "시계가 멈추면"
+ ],
+ "thumb_text": "3시 33분",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "확인한다",
+  "잔다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "괴담",
+  "미스터리",
+  "shorts"
+ ],
+ "description": "새벽 3시 33분, 광장 시계가 멈추면 생기는 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "시계",
+  "멈췄다"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "새벽 세 시 삼십삼 분, 광장 시계가 멈췄다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "clock_strike": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       1,
+       4
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.46
+   },
+   "sfx": [
+    "chime",
+    "sting",
+    "whoosh@1.62"
+   ],
+   "rec": 3.52,
+   "dur": 3.52,
+   "voice_len": 3.2
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "그리고 서버 안 모든 사람이 굳어 버렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "s0",
+      "at": [
+       -4,
+       2
+      ],
+      "face_to": 0,
+      "pose": "walk",
+      "face": "neutral"
+     },
+     {
+      "who": "s1",
+      "at": [
+       3,
+       0
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "neutral"
+     },
+     {
+      "who": "s2",
+      "at": [
+       -1,
+       -3
+      ],
+      "face_to": 0,
+      "pose": "walk",
+      "face": "neutral"
+     },
+     {
+      "who": "s3",
+      "at": [
+       5,
+       4
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52,
+     "side": -0.5
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "s0",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.57
+   },
+   "sfx": [
+    "whoosh@1.50"
+   ],
+   "rec": 2.64,
+   "dur": 2.64,
+   "voice_len": 2.32
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "움직일 수 있는 건, 나 혼자였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.59
+   },
+   "sfx": [
+    "whoosh@1.52"
+   ],
+   "rec": 2.57,
+   "dur": 2.57,
+   "voice_len": 2.25
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그때 시계탑에서 누군가 내려왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "walk",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "steps",
+    "sting"
+   ],
+   "rec": 2.29,
+   "dur": 2.29,
+   "voice_len": 1.97
+  },
+  {
+   "id": "s05",
+   "role": "creep",
+   "line": "또 한 명 깨어 있네.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "monster",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "speaker": "시계탑",
+   "rec": 1.84,
+   "dur": 1.84,
+   "voice_len": 1.52
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "나는 굳은 사람들 사이로 숨었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "pose": "crawl"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.4
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 2.29,
+   "dur": 2.29,
+   "voice_len": 1.97
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "발소리가 점점 가까워졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ],
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "steps",
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 2.11,
+   "dur": 2.11,
+   "voice_len": 1.79
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그 순간 시계가 다시 움직였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "clock": [
+     0,
+     -26
+    ],
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       1,
+       4
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52,
+     "side": -0.5
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 2.25,
+   "dur": 2.25,
+   "voice_len": 1.93
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그런데 내 손목에 시계 자국이 남아 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        90,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.57
+   },
+   "sfx": [
+    "sting",
+    "whoosh@1.53"
+   ],
+   "rec": 2.68,
+   "dur": 2.68,
+   "voice_len": 2.36
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 내일도 확인한다? 그냥 잔다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.4
+   },
+   "sfx": [
+    "whoosh@1.75"
+   ],
+   "rec": 4.38,
+   "dur": 4.38,
+   "voice_len": 4.06
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "확인한다면 좋아요, 그냥 잔다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 6.43,
+   "dur": 6.43,
+   "voice_len": 4.71
+  }
+ ],
+ "look": {
+  "warm": 0.012,
+  "sat": 1.16
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.54,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "coins",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.54,
+   "len": 1.31,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.85,
+   "len": 1.6,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",wave",
+   "audio": [
+    "narr",
+    "coins",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.45,
+   "len": 1.87,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "s5",
+   "action": ",wave",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.32,
+   "len": 2.49,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "coins",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.81,
+   "len": 1.54,
+   "scene": "s04",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.36,
+   "len": 1.54,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.9,
+   "len": 2.31,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.21,
+   "len": 1.51,
+   "scene": "s06",
+   "shot": "close",
+   "on": "medic",
+   "action": "",
+   "audio": [
+    "res",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.72,
+   "len": 1.0,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "medic",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "res"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 16.72,
+   "len": 1.57,
+   "scene": "s07",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 18.3,
+   "len": 1.57,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.87,
+   "len": 1.57,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "coins",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 21.45,
+   "len": 1.57,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.02,
+   "len": 1.59,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 24.61,
+   "len": 1.72,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.33,
+   "len": 1.65,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 27.98,
+   "len": 2.29,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 30.27,
+   "len": 5.8,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 19,
+ "avg_cut_s": 1.9,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story23_old_npc",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "res"
+  ],
+  "sfx": 17,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "착한 일 하면 코인을 주는 마을 | 로블록스 썰 20화",
+   "description": "이 마을에선 착한 일을 하면 코인을 준다.\n\n끝까지 보면 반전이 있어요.\n너라면 모은다? 안 모은다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #이마을은",
+   "tags": [
+    "이 마을은",
+    "반전",
+    "공포",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 모은다야 안 모은다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을에선 착한 일을 하면 코인을 준다.\n\n너라면 모은다? 안 모은다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #이마을은 #릴스 #reels",
+   "cover_text": "코인의 비밀"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

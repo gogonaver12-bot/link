@@ -1,0 +1,258 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.26,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.26,
+   "len": 2.03,
+   "scene": "s02",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "shove"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 4.29,
+   "len": 2.46,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 6.75,
+   "len": 1.53,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero",
+   "action": "lie",
+   "audio": [
+    "narr",
+    "shove",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 8.28,
+   "len": 1.31,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero",
+   "action": "lie",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.59,
+   "len": 2.0,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 11.59,
+   "len": 1.57,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": ",tremble",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.16,
+   "len": 1.71,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero",
+   "action": ",tremble",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.87,
+   "len": 2.21,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 17.08,
+   "len": 2.47,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "whoosh",
+    "boom"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 19.55,
+   "len": 1.85,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 21.4,
+   "len": 2.78,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.18,
+   "len": 1.65,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.83,
+   "len": 2.29,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.12,
+   "len": 6.14,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 15,
+ "avg_cut_s": 2.29,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story34_no_back",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 14,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "중력을 뒤집는 능력을 숨긴 아이 | 로블록스 썰 31화",
+   "description": "나는 능력 뽑기에서 꼴찌를 했다.\n\n끝까지 보면 반전이 있어요.\n너라면 멋있다? 무섭다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "각성",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 멋있다야 무섭다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "나는 능력 뽑기에서 꼴찌를 했다.\n\n너라면 멋있다? 무섭다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "중력 반전"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

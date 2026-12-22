@@ -1,0 +1,297 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.53,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.53,
+   "len": 1.21,
+   "scene": "s01",
+   "shot": "close",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.74,
+   "len": 1.49,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",shove",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.23,
+   "len": 1.04,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "rich1",
+   "action": ",shove",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.27,
+   "len": 1.5,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 6.77,
+   "len": 1.53,
+   "scene": "s04",
+   "shot": "free",
+   "on": null,
+   "action": "raise",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.3,
+   "len": 1.31,
+   "scene": "s04",
+   "shot": "close",
+   "on": "rich1",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.61,
+   "len": 1.59,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "rich1",
+   "action": ",raise",
+   "audio": [
+    "narr",
+    "coins",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 11.2,
+   "len": 1.87,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "rich2",
+   "action": ",raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 13.07,
+   "len": 2.5,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "raise",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.57,
+   "len": 1.5,
+   "scene": "s07",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 17.07,
+   "len": 1.76,
+   "scene": "s08",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 18.83,
+   "len": 2.65,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.48,
+   "len": 1.5,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.98,
+   "len": 1.08,
+   "scene": "s09",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.06,
+   "len": 1.72,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.78,
+   "len": 2.59,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.37,
+   "len": 6.49,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 18,
+ "avg_cut_s": 1.94,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": -0.012,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story32_teacher_rule",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res",
+   "sys"
+  ],
+  "sfx": 13,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "무료 아바타라 무시당한 아이, 경매장에서 생긴 일 | 로블록스 썰 29화",
+   "description": "서버 경매장에 무료 아바타 아이가 들어왔다.\n\n끝까지 보면 반전이 있어요.\n너라면 통쾌? 불쌍? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #참교육",
+   "tags": [
+    "참교육",
+    "반전",
+    "빈부",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 통쾌야 불쌍야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "서버 경매장에 무료 아바타 아이가 들어왔다.\n\n너라면 통쾌? 불쌍? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #참교육 #릴스 #reels",
+   "cover_text": "경매장 반전"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

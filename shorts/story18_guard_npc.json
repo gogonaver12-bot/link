@@ -1,0 +1,592 @@
+{
+ "series": "블록sull",
+ "episode": 14,
+ "clip_tag": "story18_guard_npc",
+ "out_name": "story18_guard_npc",
+ "title": "매일 밤 혼자 남는 경비원 NPC의 비밀｜로블록스 스토리",
+ "title_bar": [
+  "매일 밤 혼자 남는",
+  "경비원 NPC의 비밀"
+ ],
+ "thumb_text": "경비원의 비밀",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "calm",
+ "cta": [
+  "감동",
+  "소름"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "감동",
+  "반전",
+  "NPC",
+  "shorts"
+ ],
+ "description": "모두가 무시한 경비원 NPC의 진짜 정체\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "경비원",
+  "지키고"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "우리 서버엔 밤마다 혼자 남는 경비원이 있다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "teacher",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.48
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.56"
+   ],
+   "rec": 3.25,
+   "dur": 3.25,
+   "voice_len": 2.93
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "다들 그냥 말 없는 NPC라고 생각했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "teacher",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "teacher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich2",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "teacher",
+     "to": "rich2",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "ots",
+     "on": "rich2",
+     "to": "teacher",
+     "side": -1
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "laugh@0.4",
+    "whoosh@1.55"
+   ],
+   "rec": 2.99,
+   "dur": 2.99,
+   "voice_len": 2.67
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "아저씨는 왜 맨날 여기 서 있어요? 버그예요?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "rich2",
+     "side": -0.6
+    },
+    "cut_at": 0.41
+   },
+   "sfx": [
+    "whoosh@1.67"
+   ],
+   "speaker": "플레이어",
+   "rec": 4.07,
+   "dur": 4.07,
+   "voice_len": 3.75
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "경비원은 대답 대신 하늘을 봤다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": -0.4,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.6
+    },
+    "cut_at": 0.58
+   },
+   "sfx": [
+    "whoosh@1.50"
+   ],
+   "rec": 2.58,
+   "dur": 2.58,
+   "voice_len": 2.26
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그날 밤, 서버에 괴물이 쳐들어왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ],
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "boom@0.45"
+   ],
+   "no_cut": true,
+   "rec": 2.96,
+   "dur": 2.96,
+   "voice_len": 2.64
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "모두가 도망칠 때, 경비원만 앞으로 걸어갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "teacher",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.45
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.63"
+   ],
+   "rec": 3.62,
+   "dur": 3.62,
+   "voice_len": 3.3
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그리고 혼자서 괴물을 막아 냈다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "determined",
+      "fx": "fire_hand",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       255,
+       200,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     200,
+     120
+    ],
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "teacher",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.58
+   },
+   "sfx": [
+    "fire",
+    "boom@0.3",
+    "whoosh@1.51"
+   ],
+   "rec": 2.6,
+   "dur": 2.6,
+   "voice_len": 2.28
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "서버 첫 번째 플레이어, 아직 접속 중.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     230,
+     160
+    ],
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": -0.6
+    },
+    "cut_at": 0.46
+   },
+   "sfx": [
+    "chime",
+    "whoosh@1.59"
+   ],
+   "rec": 3.45,
+   "dur": 3.45,
+   "voice_len": 3.13
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그는 십 년 동안 매일 밤, 이 서버를 지키고 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.3
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "teacher",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.44
+   },
+   "sfx": [
+    "whoosh@1.63"
+   ],
+   "rec": 3.7,
+   "dur": 3.7,
+   "voice_len": 3.38
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 이야기, 감동이다? 소름이다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": -0.6
+    },
+    "cut_at": 0.46
+   },
+   "sfx": [
+    "whoosh@1.60"
+   ],
+   "rec": 3.48,
+   "dur": 3.48,
+   "voice_len": 3.16
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "감동이다면 좋아요, 소름이다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "rec": 5.92,
+   "dur": 5.92,
+   "voice_len": 4.2
+  }
+ ],
+ "look": {
+  "warm": -0.036,
+  "sat": 1.16
+ }
+}

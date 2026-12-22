@@ -1,0 +1,324 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.53,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.53,
+   "len": 1.1,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.63,
+   "len": 2.6,
+   "scene": "s02",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.23,
+   "len": 1.57,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 6.8,
+   "len": 1.7,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "leader",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 8.5,
+   "len": 2.37,
+   "scene": "s04",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.87,
+   "len": 1.59,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",raise",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 12.46,
+   "len": 1.65,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "seori",
+   "action": ",raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.11,
+   "len": 1.58,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "seori",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "fire",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.69,
+   "len": 1.86,
+   "scene": "s06",
+   "shot": "close",
+   "on": "seori",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.55,
+   "len": 1.77,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": ",cross",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.32,
+   "len": 1.52,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "fire",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.84,
+   "len": 1.15,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.99,
+   "len": 1.78,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 23.77,
+   "len": 2.66,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.43,
+   "len": 1.53,
+   "scene": "s10",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 27.96,
+   "len": 1.3,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.26,
+   "len": 1.56,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 30.82,
+   "len": 1.5,
+   "scene": "s11",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 32.32,
+   "len": 5.71,
+   "scene": "s12",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 20,
+ "avg_cut_s": 1.91,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": 0.0,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story15_wall",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 16,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "능력 '복사'를 뽑은 아이 | 로블록스 썰 12화",
+   "description": "능력 뽑기 날, 내 차례가 왔다.\n\n끝까지 보면 반전이 있어요.\n너라면 멋있다? 사기다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "각성",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 멋있다야 사기다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "능력 뽑기 날, 내 차례가 왔다.\n\n너라면 멋있다? 사기다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "복사 능력"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

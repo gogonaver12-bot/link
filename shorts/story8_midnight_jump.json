@@ -64,14 +64,16 @@
      "shot": "medium",
      "on": "hero",
      "side": 0.5
-    }
+    },
+    "life": true,
+    "walkers": 2
    },
    "sfx": [
     "steps"
    ],
-   "rec": 2.63,
-   "dur": 2.63,
-   "voice_len": 2.18
+   "rec": 2.43,
+   "dur": 2.43,
+   "voice_len": 2.11
   },
   {
    "id": "s02",
@@ -115,14 +117,24 @@
       6
      ],
      "fov": 46
-    }
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.54
    },
    "sfx": [
     "chime",
-    "sting"
+    "sting",
+    "whoosh@1.53"
    ],
-   "rec": 2.97,
-   "dur": 2.97,
+   "rec": 2.84,
+   "dur": 2.84,
    "voice_len": 2.52
   },
   {
@@ -179,15 +191,26 @@
       8,
       10
      ],
-     "fov": 50
-    }
+     "fov": 50,
+     "side": -0.5
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.46
    },
    "sfx": [
-    "laugh"
+    "laugh",
+    "whoosh@1.61"
    ],
-   "rec": 3.75,
-   "dur": 3.75,
-   "voice_len": 3.3
+   "rec": 3.49,
+   "dur": 3.49,
+   "voice_len": 3.17
   },
   {
    "id": "s04",
@@ -231,12 +254,23 @@
      "on": "hero",
      "to": "ranker",
      "side": -1
-    }
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "ots",
+     "on": "ranker",
+     "to": "hero",
+     "side": 1
+    },
+    "cut_at": 0.51
    },
-   "sfx": [],
+   "sfx": [
+    "whoosh@1.57"
+   ],
    "speaker": "랭커",
-   "rec": 3.21,
-   "dur": 3.21,
+   "rec": 3.08,
+   "dur": 3.08,
    "voice_len": 2.76
   },
   {
@@ -299,15 +333,25 @@
      255,
      40,
      40
-    ]
+    ],
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.47
    },
    "sfx": [
     "glitch@0.3",
-    "boom@0.3"
+    "boom@0.3",
+    "whoosh@1.57"
    ],
-   "rec": 3.59,
-   "dur": 3.59,
-   "voice_len": 3.14
+   "rec": 3.35,
+   "dur": 3.35,
+   "voice_len": 3.03
   },
   {
    "id": "s06",
@@ -354,14 +398,24 @@
     "cam": {
      "shot": "medium",
      "on": "ranker"
-    }
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.5,
+     "push": true
+    },
+    "cut_at": 0.44
    },
    "sfx": [
-    "glitch@0.35"
+    "glitch@0.35",
+    "whoosh@1.61"
    ],
-   "rec": 3.93,
-   "dur": 3.93,
-   "voice_len": 3.48
+   "rec": 3.67,
+   "dur": 3.67,
+   "voice_len": 3.35
   },
   {
    "id": "s07",
@@ -393,14 +447,23 @@
     "cam": {
      "shot": "hand",
      "on": "hero"
-    }
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.5
    },
    "sfx": [
-    "chime@0.5"
+    "chime@0.5",
+    "whoosh@1.55"
    ],
-   "rec": 3.34,
-   "dur": 3.34,
-   "voice_len": 2.89
+   "rec": 3.1,
+   "dur": 3.1,
+   "voice_len": 2.78
   },
   {
    "id": "s08",
@@ -434,14 +497,23 @@
      "on": "hero",
      "push": true
     },
-    "dark": 0.15
+    "dark": 0.15,
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.58
    },
    "sfx": [
-    "sting"
+    "sting",
+    "whoosh@1.51"
    ],
    "speaker": "사라진 랭커",
-   "rec": 2.74,
-   "dur": 2.74,
+   "rec": 2.61,
+   "dur": 2.61,
    "voice_len": 2.29
   },
   {
@@ -572,15 +644,25 @@
       -10
      ],
      "fov": 58
-    }
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.48
    },
    "sfx": [
     "sting",
-    "boom@0.85"
+    "boom@0.85",
+    "whoosh@1.57"
    ],
-   "rec": 3.52,
-   "dur": 3.52,
-   "voice_len": 3.07
+   "rec": 3.27,
+   "dur": 3.27,
+   "voice_len": 2.95
   },
   {
    "id": "s10",
@@ -606,12 +688,22 @@
      "shot": "close",
      "on": "hero",
      "push": true
-    }
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.46
    },
-   "sfx": [],
-   "rec": 3.68,
-   "dur": 3.68,
-   "voice_len": 3.23
+   "sfx": [
+    "whoosh@1.58"
+   ],
+   "rec": 3.44,
+   "dur": 3.44,
+   "voice_len": 3.12
   },
   {
    "id": "s11",
@@ -637,12 +729,18 @@
      "shot": "close",
      "on": "hero",
      "side": 0.3
-    }
+    },
+    "life": true,
+    "walkers": 2
    },
    "sfx": [],
-   "rec": 6.37,
-   "dur": 6.37,
-   "voice_len": 4.52
+   "rec": 6.07,
+   "dur": 6.07,
+   "voice_len": 4.35
   }
- ]
+ ],
+ "look": {
+  "warm": -0.024,
+  "sat": 1.13
+ }
 }

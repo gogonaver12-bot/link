@@ -1,0 +1,548 @@
+{
+ "series": "블록sull",
+ "episode": 25,
+ "clip_tag": "story29_last_two",
+ "out_name": "story29_last_two",
+ "title": "매일 줄어드는 서버, 마지막 남은 두 명｜로블록스 스토리",
+ "title_bar": [
+  "매일 줄어드는 서버",
+  "마지막 남은 두 명"
+ ],
+ "thumb_text": "마지막 두 명",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "믿는다",
+  "의심한다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "미스터리",
+  "공포",
+  "반전",
+  "shorts"
+ ],
+ "description": "매일 한 명씩 사라지는 서버, 마지막 두 명\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "두 명",
+  "사라진"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 서버는 매일 한 명씩 사라졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "hero2"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 2.32,
+   "dur": 2.32,
+   "voice_len": 2.0
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "백 명이던 서버가, 오늘은 두 명.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       -2,
+       3
+      ],
+      "face_to": 30,
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       2.5,
+       4
+      ],
+      "face_to": 210,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52,
+     "side": -0.5
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.56
+   },
+   "sfx": [
+    "whoosh@1.51"
+   ],
+   "rec": 2.7,
+   "dur": 2.7,
+   "voice_len": 2.38
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "오늘 밤엔 둘 중 하나가 사라지겠네.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero2",
+      "pose": "cross",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "friend",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "ots",
+     "on": "friend",
+     "to": "hero2",
+     "side": -1
+    },
+    "cut_at": 0.56
+   },
+   "sfx": [
+    "whoosh@1.52"
+   ],
+   "speaker": "남은 한 명",
+   "rec": 2.72,
+   "dur": 2.72,
+   "voice_len": 2.4
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "우리는 밤새 서로를 지켜보기로 했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 2.32,
+   "dur": 2.32,
+   "voice_len": 2.0
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "새벽 세 시, 친구가 조용히 일어났다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "friend",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "close",
+     "on": "friend",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.5
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.58"
+   ],
+   "rec": 3.16,
+   "dur": 3.16,
+   "voice_len": 2.84
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그리고 서버 관리자 창을 열었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "smirk",
+      "item": {
+       "color": [
+        255,
+        90,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "friend"
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "rec": 2.17,
+   "dur": 2.17,
+   "voice_len": 1.85
+  },
+  {
+   "id": "s07",
+   "role": "sys",
+   "line": "플레이어 삭제 대기. 대상, 마지막 한 명.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.8
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ],
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "friend",
+     "side": -0.6
+    },
+    "cut_at": 0.4
+   },
+   "sfx": [
+    "boom@0.25",
+    "whoosh@1.92"
+   ],
+   "rec": 4.8,
+   "dur": 4.8,
+   "voice_len": 4.48
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "범인은 처음부터, 같이 남은 그 친구였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.47
+   },
+   "sfx": [
+    "whoosh@1.59"
+   ],
+   "rec": 3.39,
+   "dur": 3.39,
+   "voice_len": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "나는 마지막 남은 힘으로 로그아웃을 눌렀다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "determined",
+      "item": {
+       "color": [
+        150,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.54
+   },
+   "sfx": [
+    "whoosh",
+    "whoosh@1.52"
+   ],
+   "rec": 2.81,
+   "dur": 2.81,
+   "voice_len": 2.49
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 끝까지 믿는다? 의심한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.4
+   },
+   "sfx": [
+    "whoosh@1.71"
+   ],
+   "rec": 4.28,
+   "dur": 4.28,
+   "voice_len": 3.96
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "끝까지 믿는다면 좋아요, 의심한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 6.73,
+   "dur": 6.73,
+   "voice_len": 5.01
+  }
+ ],
+ "look": {
+  "warm": -0.024,
+  "sat": 1.13
+ }
+}

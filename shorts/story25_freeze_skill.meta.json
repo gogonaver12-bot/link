@@ -1,0 +1,271 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.05,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.05,
+   "len": 2.46,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",shove",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.51,
+   "len": 1.85,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 6.36,
+   "len": 1.58,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "leader",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "fire",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.94,
+   "len": 1.71,
+   "scene": "s04",
+   "shot": "close",
+   "on": "leader",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.65,
+   "len": 2.28,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": ",raise,tremble",
+   "audio": [
+    "narr",
+    "whoosh",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 11.93,
+   "len": 1.53,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.46,
+   "len": 1.2,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero2",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.66,
+   "len": 1.74,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 16.4,
+   "len": 2.6,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.0,
+   "len": 1.56,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 20.56,
+   "len": 1.5,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 22.06,
+   "len": 1.63,
+   "scene": "s09",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 23.69,
+   "len": 1.64,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.33,
+   "len": 2.36,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 27.69,
+   "len": 6.14,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 16,
+ "avg_cut_s": 2.12,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story24_coin_life",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 14,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "능력 '정지'를 숨긴 전학생 | 로블록스 썰 21화",
+   "description": "전학생은 능력이 없다고 했다.\n\n끝까지 보면 반전이 있어요.\n너라면 멋있다? 무섭다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "참교육",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 멋있다야 무섭다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "전학생은 능력이 없다고 했다.\n\n너라면 멋있다? 무섭다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "시간 정지"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

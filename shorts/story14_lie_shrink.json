@@ -1,0 +1,603 @@
+{
+ "series": "블록sull",
+ "episode": 10,
+ "clip_tag": "story14_lie_shrink",
+ "out_name": "story14_lie_shrink",
+ "title": "거짓말하면 키가 줄어드는 마을｜로블록스 스토리",
+ "title_bar": [
+  "거짓말하면",
+  "키가 줄어드는 마을"
+ ],
+ "thumb_text": "거짓말 금지",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "솔직하게",
+  "거짓말"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "이 마을은",
+  "웃긴",
+  "반전",
+  "shorts"
+ ],
+ "description": "이 마을에선 거짓말하면 키가 줄어든다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "거짓말",
+  "줄어든다"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을에선 거짓말하면 키가 줄어든다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.53
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.55"
+   ],
+   "rec": 2.92,
+   "dur": 2.92,
+   "voice_len": 2.6
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "그래서 다들 지나치게 솔직하다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "s3",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "s3",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "s3",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "ots",
+     "on": "s3",
+     "to": "newbie",
+     "side": -1
+    },
+    "cut_at": 0.59
+   },
+   "sfx": [
+    "laugh@0.5",
+    "whoosh@1.50"
+   ],
+   "rec": 2.55,
+   "dur": 2.55,
+   "voice_len": 2.23
+  },
+  {
+   "id": "s03",
+   "role": "res",
+   "line": "너 오늘 옷 진짜 별로다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "s3",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "s3",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "speaker": "주민",
+   "rec": 1.92,
+   "dur": 1.92,
+   "voice_len": 1.6
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그런데 마을 대장은 키가 제일 컸다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "leader",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.55
+   },
+   "sfx": [
+    "sting",
+    "whoosh@1.52"
+   ],
+   "rec": 2.77,
+   "dur": 2.77,
+   "voice_len": 2.45
+  },
+  {
+   "id": "s05",
+   "role": "rank",
+   "line": "나는 평생 거짓말을 한 번도 안 했지.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "raise",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "leader",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "leader",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "speaker": "대장",
+   "rec": 2.37,
+   "dur": 2.37,
+   "voice_len": 2.05
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "다들 박수를 쳤다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "leader"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 1.69,
+   "dur": 1.69,
+   "voice_len": 1.37
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그런데 내가 물었다. 대장님, 거짓말 한 번도 안 했어요?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "leader",
+      "pose": "point",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "leader",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "newbie",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "leader",
+     "to": "newbie",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "leader",
+     "side": -1
+    },
+    "cut_at": 0.4
+   },
+   "sfx": [
+    "whoosh@1.99"
+   ],
+   "rec": 4.98,
+   "dur": 4.98,
+   "voice_len": 4.66
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "그럼, 당연하지.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "leader",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "speaker": "대장",
+   "rec": 1.74,
+   "dur": 1.74,
+   "voice_len": 1.42
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그 순간, 대장의 키가 쑥 줄어들었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "leader",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12,
+     "side": -0.5
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     230,
+     120
+    ],
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "leader",
+     "side": 0.6
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "whoosh",
+    "boom@0.25",
+    "whoosh@1.55"
+   ],
+   "rec": 2.99,
+   "dur": 2.99,
+   "voice_len": 2.67
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "대장 키는 원래 내 무릎만 했던 거다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "leader"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "leader",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.56
+   },
+   "sfx": [
+    "laugh",
+    "whoosh@1.52"
+   ],
+   "rec": 2.71,
+   "dur": 2.71,
+   "voice_len": 2.39
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "당신이라면, 솔직하게 산다? 거짓말한다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.6
+    },
+    "cut_at": 0.42
+   },
+   "sfx": [
+    "whoosh@1.66"
+   ],
+   "rec": 3.95,
+   "dur": 3.95,
+   "voice_len": 3.63
+  },
+  {
+   "id": "s12",
+   "role": "narr",
+   "line": "솔직하게 산다면 좋아요, 거짓말한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "rec": 6.58,
+   "dur": 6.58,
+   "voice_len": 4.86
+  }
+ ],
+ "look": {
+  "warm": 0.036,
+  "sat": 1.13
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.32,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.32,
+   "len": 1.51,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 3.83,
+   "len": 1.19,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.02,
+   "len": 1.52,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",cross",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 6.54,
+   "len": 1.2,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",cross",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 7.74,
+   "len": 2.32,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 10.06,
+   "len": 1.58,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 11.64,
+   "len": 1.58,
+   "scene": "s05",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 13.22,
+   "len": 2.17,
+   "scene": "s06",
+   "shot": "hand",
+   "on": "friend",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "glitch"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 15.39,
+   "len": 1.92,
+   "scene": "s07",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "sys",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 17.31,
+   "len": 2.88,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.19,
+   "len": 1.59,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 21.78,
+   "len": 1.8,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.58,
+   "len": 1.52,
+   "scene": "s09",
+   "shot": "hand",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "whoosh",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.1,
+   "len": 1.29,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.39,
+   "len": 1.71,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 28.1,
+   "len": 2.57,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 30.67,
+   "len": 6.73,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 18,
+ "avg_cut_s": 2.08,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story28_locked_door",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 11,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "매일 줄어드는 서버, 마지막 남은 두 명 | 로블록스 썰 25화",
+   "description": "이 서버는 매일 한 명씩 사라졌다.\n\n끝까지 보면 반전이 있어요.\n너라면 믿는다? 의심한다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #미스터리",
+   "tags": [
+    "미스터리",
+    "공포",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 믿는다야 의심한다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 서버는 매일 한 명씩 사라졌다.\n\n너라면 믿는다? 의심한다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #미스터리 #릴스 #reels",
+   "cover_text": "마지막 두 명"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

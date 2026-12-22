@@ -1,0 +1,267 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.97,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.97,
+   "len": 1.65,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 3.62,
+   "len": 1.76,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.38,
+   "len": 1.66,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",laugh",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.04,
+   "len": 2.3,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",laugh",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.34,
+   "len": 1.61,
+   "scene": "s05",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "narr",
+    "glitch"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.95,
+   "len": 1.64,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 12.59,
+   "len": 2.08,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero",
+   "action": "tremble",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.67,
+   "len": 2.27,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "heart"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 16.94,
+   "len": 2.35,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": ",touch",
+   "audio": [
+    "narr",
+    "shove"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.29,
+   "len": 1.55,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": ",tremble",
+   "audio": [
+    "creep"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.84,
+   "len": 1.54,
+   "scene": "s11",
+   "shot": "close",
+   "on": "ghost",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.38,
+   "len": 1.37,
+   "scene": "s11",
+   "shot": "medium",
+   "on": "ghost",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.75,
+   "len": 1.63,
+   "scene": "s12",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.38,
+   "len": 2.26,
+   "scene": "s12",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 27.64,
+   "len": 6.5,
+   "scene": "s13",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 16,
+ "avg_cut_s": 2.14,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story10_training",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "creep",
+   "narr",
+   "rank"
+  ],
+  "sfx": 12,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "가로등이 빨개지면 절대 말하면 안 되는 마을 | 로블록스 썰 7화",
+   "description": "이 마을엔 규칙이 하나 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 대답하면? 끝까지 참으면? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #이마을은",
+   "tags": [
+    "이 마을은",
+    "공포",
+    "괴담",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 대답하면야 끝까지 참으면야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을엔 규칙이 하나 있다.\n\n너라면 대답하면? 끝까지 참으면? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #이마을은 #릴스 #reels",
+   "cover_text": "말하면 사라짐"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

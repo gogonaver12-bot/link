@@ -1,0 +1,297 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.36,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": ",walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.36,
+   "len": 2.26,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "raise",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.62,
+   "len": 1.52,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "hold",
+   "audio": [
+    "narr",
+    "shove",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 6.14,
+   "len": 1.05,
+   "scene": "s03",
+   "shot": "close",
+   "on": "s6",
+   "action": "hold",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 7.19,
+   "len": 1.64,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "s5",
+   "action": ",laugh",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 8.83,
+   "len": 2.08,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",laugh",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 10.91,
+   "len": 1.65,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "raise_item,run",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 12.56,
+   "len": 1.95,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",point",
+   "audio": [
+    "res"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.51,
+   "len": 2.38,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "shove"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.89,
+   "len": 3.25,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "glitch"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.14,
+   "len": 1.61,
+   "scene": "s09",
+   "shot": "ots",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 21.75,
+   "len": 1.81,
+   "scene": "s09",
+   "shot": "ots",
+   "on": "refl",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.56,
+   "len": 1.92,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 25.48,
+   "len": 1.62,
+   "scene": "s11",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 27.1,
+   "len": 2.07,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.17,
+   "len": 1.63,
+   "scene": "s12",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 30.8,
+   "len": 2.07,
+   "scene": "s12",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 32.87,
+   "len": 5.6,
+   "scene": "s13",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 18,
+ "avg_cut_s": 2.14,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": 0.012,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story1_admin",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res",
+   "sys"
+  ],
+  "sfx": 15,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "거울이 하나도 없는 마을의 비밀 | 로블록스 썰 2화",
+   "description": "이 마을에는 거울이 하나도 없다.\n\n끝까지 보면 반전이 있어요.\n너라면 본다면? 안 본다면? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #이마을은",
+   "tags": [
+    "이 마을은",
+    "공포",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 본다면야 안 본다면야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을에는 거울이 하나도 없다.\n\n너라면 본다면? 안 본다면? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #이마을은 #릴스 #reels",
+   "cover_text": "거울 금지 마을"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

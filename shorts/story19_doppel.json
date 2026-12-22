@@ -1,0 +1,530 @@
+{
+ "series": "블록sull",
+ "episode": 15,
+ "clip_tag": "story19_doppel",
+ "out_name": "story19_doppel",
+ "title": "나랑 똑같은 얼굴이 하나 더 있는 마을｜로블록스 스토리",
+ "title_bar": [
+  "나랑 똑같이 생긴",
+  "누군가가 산다"
+ ],
+ "thumb_text": "또 다른 나",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "진짜",
+  "가짜"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "도플갱어",
+  "반전",
+  "shorts"
+ ],
+ "description": "이 마을엔 나랑 똑같이 생긴 사람이 산다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "똑같이",
+  "진짜"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을엔 나랑 똑같이 생긴 사람이 산다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.53
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.55"
+   ],
+   "rec": 2.92,
+   "dur": 2.92,
+   "voice_len": 2.6
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "처음엔 그냥 닮은 사람인 줄 알았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       -2,
+       3
+      ],
+      "face_to": 30,
+      "face": "neutral"
+     },
+     {
+      "who": "hero2",
+      "id": "twin",
+      "at": [
+       3,
+       6
+      ],
+      "face_to": 210,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 2.48,
+   "dur": 2.48,
+   "voice_len": 2.16
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그런데 그 애가 내 이름을 불렀다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.4,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 2.3,
+   "dur": 2.3,
+   "voice_len": 1.98
+  },
+  {
+   "id": "s04",
+   "role": "rank",
+   "line": "안녕, 나야. 오늘부터 내가 너 할게.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "id": "twin",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "me",
+      "pose": "point",
+      "face": "smirk",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "id": "me",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "twin",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "me",
+     "to": "twin",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "ots",
+     "on": "twin",
+     "to": "me",
+     "side": -1
+    },
+    "cut_at": 0.43
+   },
+   "sfx": [
+    "whoosh@1.65"
+   ],
+   "speaker": "또 다른 나",
+   "rec": 3.84,
+   "dur": 3.84,
+   "voice_len": 3.52
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "다음 날, 엄마는 그 애를 나라고 불렀다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "hero2"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.51
+   },
+   "sfx": [
+    "whoosh@1.57"
+   ],
+   "rec": 3.07,
+   "dur": 3.07,
+   "voice_len": 2.75
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "친구들도, 선생님도 전부.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 2.32,
+   "dur": 2.32,
+   "voice_len": 2.0
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 거울을 보고 깨달았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "mirror": [
+     0,
+     -3,
+     0
+    ],
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.5
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 2.0,
+   "dur": 2.0,
+   "voice_len": 1.68
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "거울 속의 나는, 웃고 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "mirror_glow": true,
+    "mirror": [
+     0,
+     -3,
+     0
+    ],
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.6
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ],
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 2.36,
+   "dur": 2.36,
+   "voice_len": 2.04
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "어쩌면 가짜는, 처음부터 나였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.3,
+     "push": true
+    },
+    "dark": 0.12,
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.6
+    },
+    "cut_at": 0.56
+   },
+   "sfx": [
+    "sting",
+    "whoosh@1.52"
+   ],
+   "rec": 2.72,
+   "dur": 2.72,
+   "voice_len": 2.4
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이 본 나는, 진짜다? 가짜다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.42
+   },
+   "sfx": [
+    "whoosh@1.66"
+   ],
+   "rec": 3.96,
+   "dur": 3.96,
+   "voice_len": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "진짜다면 좋아요, 가짜다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 6.36,
+   "dur": 6.36,
+   "voice_len": 4.64
+  }
+ ],
+ "look": {
+  "warm": -0.012,
+  "sat": 1.1
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.92,
+   "scene": "s01",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "coins"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.92,
+   "len": 2.05,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 5.97,
+   "len": 3.07,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "rich2",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.04,
+   "len": 1.57,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.61,
+   "len": 1.77,
+   "scene": "s03",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 12.38,
+   "len": 2.18,
+   "scene": "s04",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "coins"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.56,
+   "len": 2.34,
+   "scene": "s05",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "coins",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 16.9,
+   "len": 1.62,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 18.52,
+   "len": 2.15,
+   "scene": "s06",
+   "shot": "close",
+   "on": "newbie",
+   "action": "cross",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.67,
+   "len": 2.44,
+   "scene": "s07",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",touch",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 23.11,
+   "len": 1.52,
+   "scene": "s08",
+   "shot": "close",
+   "on": "rich2",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.63,
+   "len": 1.05,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "rich2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 25.68,
+   "len": 1.62,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 27.3,
+   "len": 1.98,
+   "scene": "s09",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.28,
+   "len": 1.57,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 30.86,
+   "len": 1.57,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 32.43,
+   "len": 5.88,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 2.25,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.0,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story29_last_two",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 12,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "1초마다 1원 버는 능력을 뽑은 아이 | 로블록스 썰 26화",
+   "description": "능력 뽑기에서 나온 건, 일 초마다 일 원 버는 능력.\n\n끝까지 보면 반전이 있어요.\n너라면 갖고 싶다? 필요 없다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "웃긴",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 갖고 싶다야 필요 없다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "능력 뽑기에서 나온 건, 일 초마다 일 원 버는 능력.\n\n너라면 갖고 싶다? 필요 없다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "1초에 1원"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

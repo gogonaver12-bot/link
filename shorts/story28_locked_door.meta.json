@@ -1,0 +1,279 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.53,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "boom"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.53,
+   "len": 1.59,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero",
+   "action": "tremble",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 3.12,
+   "len": 1.8,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "hero",
+   "action": "tremble",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 4.92,
+   "len": 2.33,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "shove"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 7.25,
+   "len": 1.99,
+   "scene": "s04",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 9.24,
+   "len": 1.9,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 11.14,
+   "len": 1.53,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": ",walk",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 12.67,
+   "len": 1.25,
+   "scene": "s06",
+   "shot": "close",
+   "on": "monster",
+   "action": ",walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 13.92,
+   "len": 1.53,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.45,
+   "len": 1.31,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 16.76,
+   "len": 1.83,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",touch",
+   "audio": [
+    "res",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 18.59,
+   "len": 2.74,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",touch",
+   "audio": [
+    "cut-whoosh",
+    "res"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.33,
+   "len": 1.56,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.89,
+   "len": 1.44,
+   "scene": "s09",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.33,
+   "len": 1.64,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.97,
+   "len": 2.09,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.06,
+   "len": 6.12,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 2.02,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story27_clock_333",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "res"
+  ],
+  "sfx": 10,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "괴물에게 쫓기는데 친구가 문을 잠갔다 | 로블록스 썰 24화",
+   "description": "괴물이 쫓아왔다.\n\n끝까지 보면 반전이 있어요.\n너라면 용서? 절교? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #반전",
+   "tags": [
+    "반전",
+    "감동",
+    "공포",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 용서야 절교야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "괴물이 쫓아왔다.\n\n너라면 용서? 절교? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #반전 #릴스 #reels",
+   "cover_text": "배신의 이유"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

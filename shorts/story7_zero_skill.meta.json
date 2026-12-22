@@ -1,0 +1,329 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.03,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.03,
+   "len": 1.57,
+   "scene": "s02",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 3.6,
+   "len": 1.62,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "raise",
+   "audio": [
+    "sys",
+    "fire",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.22,
+   "len": 1.98,
+   "scene": "s03",
+   "shot": "close",
+   "on": "leader",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 7.2,
+   "len": 2.0,
+   "scene": "s04",
+   "shot": "touch",
+   "on": "hero",
+   "action": "touch",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 9.2,
+   "len": 1.5,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "shove"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 10.7,
+   "len": 1.52,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 12.22,
+   "len": 1.14,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "leader",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 13.36,
+   "len": 1.51,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero",
+   "action": "laugh,point,walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.87,
+   "len": 1.05,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero",
+   "action": "laugh,point,walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 15.92,
+   "len": 2.08,
+   "scene": "s08",
+   "shot": "low",
+   "on": "monster",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "boom",
+    "sting"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 18.0,
+   "len": 1.61,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": ",raise",
+   "audio": [
+    "narr",
+    "fire",
+    "fire",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.61,
+   "len": 2.04,
+   "scene": "s09",
+   "shot": "close",
+   "on": "monster",
+   "action": ",raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.65,
+   "len": 1.58,
+   "scene": "s10",
+   "shot": "free",
+   "on": null,
+   "action": ",walk",
+   "audio": [
+    "narr",
+    "steps",
+    "sting"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 23.23,
+   "len": 1.8,
+   "scene": "s11",
+   "shot": "free",
+   "on": null,
+   "action": ",touch",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 25.03,
+   "len": 1.66,
+   "scene": "s12",
+   "shot": "free",
+   "on": null,
+   "action": "raise",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 26.69,
+   "len": 2.48,
+   "scene": "s12",
+   "shot": "close",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.17,
+   "len": 1.73,
+   "scene": "s13",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 30.9,
+   "len": 2.59,
+   "scene": "s13",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 33.49,
+   "len": 6.69,
+   "scene": "s14",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 20,
+ "avg_cut_s": 2.01,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story6_mirror_town",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 23,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "능력 뽑기에서 0을 뽑은 아이의 정체 | 로블록스 썰 3화",
+   "description": "이 마을 아이들은 열 살이 되면\n\n끝까지 보면 반전이 있어요.\n너라면 용서한다면? 절대 안 되면? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "각성",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 용서한다면야 절대 안 되면야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을 아이들은 열 살이 되면\n\n너라면 용서한다면? 절대 안 되면? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "능력 0의 정체"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

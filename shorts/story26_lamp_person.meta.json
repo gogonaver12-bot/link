@@ -1,0 +1,252 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.56,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.56,
+   "len": 1.63,
+   "scene": "s01",
+   "shot": "close",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.19,
+   "len": 2.49,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.68,
+   "len": 2.36,
+   "scene": "s03",
+   "shot": "close",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 8.04,
+   "len": 1.97,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.01,
+   "len": 1.5,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 11.51,
+   "len": 1.51,
+   "scene": "s06",
+   "shot": "close",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "creep",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.02,
+   "len": 1.05,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "creep"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.07,
+   "len": 3.33,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "glitch",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.4,
+   "len": 1.55,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 18.95,
+   "len": 1.38,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.33,
+   "len": 2.29,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 22.62,
+   "len": 1.59,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.21,
+   "len": 1.87,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.08,
+   "len": 6.08,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 15,
+ "avg_cut_s": 2.15,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.012,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story25_freeze_skill",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "creep",
+   "narr"
+  ],
+  "sfx": 9,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "가로등 아래 서 있는 사람에게 말 걸지 마 | 로블록스 썰 22화",
+   "description": "이 마을엔 밤마다 가로등 아래 서 있는 사람이 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 말 건다? 지나친다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "괴담",
+    "이 마을은",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 말 건다야 지나친다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을엔 밤마다 가로등 아래 서 있는 사람이 있다.\n\n너라면 말 건다? 지나친다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "가로등 아래"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

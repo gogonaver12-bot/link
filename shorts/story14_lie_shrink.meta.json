@@ -1,0 +1,309 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.55,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.55,
+   "len": 1.37,
+   "scene": "s01",
+   "shot": "close",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.92,
+   "len": 1.5,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.42,
+   "len": 1.05,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "s3",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.47,
+   "len": 1.92,
+   "scene": "s03",
+   "shot": "close",
+   "on": "s3",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.39,
+   "len": 1.52,
+   "scene": "s04",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 8.91,
+   "len": 1.25,
+   "scene": "s04",
+   "shot": "close",
+   "on": "leader",
+   "action": "cross",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 10.16,
+   "len": 2.37,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",raise",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 12.53,
+   "len": 1.69,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.22,
+   "len": 1.99,
+   "scene": "s07",
+   "shot": "ots",
+   "on": "leader",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 16.21,
+   "len": 2.99,
+   "scene": "s07",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.2,
+   "len": 1.74,
+   "scene": "s08",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.94,
+   "len": 1.55,
+   "scene": "s09",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.49,
+   "len": 1.44,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.93,
+   "len": 1.52,
+   "scene": "s10",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 25.45,
+   "len": 1.19,
+   "scene": "s10",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.64,
+   "len": 1.66,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 28.3,
+   "len": 2.29,
+   "scene": "s11",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 30.59,
+   "len": 6.58,
+   "scene": "s12",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 19,
+ "avg_cut_s": 1.96,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story13_invisible",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 14,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "거짓말하면 키가 줄어드는 마을 | 로블록스 썰 10화",
+   "description": "이 마을에선 거짓말하면 키가 줄어든다.\n\n끝까지 보면 반전이 있어요.\n너라면 솔직하게? 거짓말? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #이마을은",
+   "tags": [
+    "이 마을은",
+    "웃긴",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 솔직하게야 거짓말야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을에선 거짓말하면 키가 줄어든다.\n\n너라면 솔직하게? 거짓말? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #이마을은 #릴스 #reels",
+   "cover_text": "거짓말 금지"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

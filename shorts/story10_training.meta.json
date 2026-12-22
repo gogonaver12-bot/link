@@ -1,0 +1,243 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.81,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "dance",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.81,
+   "len": 1.75,
+   "scene": "s02",
+   "shot": "tracking",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 3.56,
+   "len": 2.29,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",dance,point",
+   "audio": [
+    "rank",
+    "laugh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.85,
+   "len": 2.09,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 7.94,
+   "len": 1.77,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": ",cross",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 9.71,
+   "len": 2.37,
+   "scene": "s06",
+   "shot": "low",
+   "on": "ranker",
+   "action": "cross",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 12.08,
+   "len": 1.5,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "run",
+   "audio": [
+    "sys",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.58,
+   "len": 2.16,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.74,
+   "len": 1.52,
+   "scene": "s09",
+   "shot": "tracking",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "whoosh",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 17.26,
+   "len": 1.05,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 18.31,
+   "len": 2.25,
+   "scene": "s10",
+   "shot": "low",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "sys",
+    "chime",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.56,
+   "len": 1.55,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.11,
+   "len": 1.44,
+   "scene": "s11",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.55,
+   "len": 5.81,
+   "scene": "s12",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 14,
+ "avg_cut_s": 2.1,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story9_knock",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 13,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "모두가 놀 때 혼자 훈련한 신입의 결말 | 로블록스 썰 6화",
+   "description": "다들 밤새 파티할 때,\n\n끝까지 보면 반전이 있어요.\n너라면 노력파면? 재능파면? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #노력",
+   "tags": [
+    "노력",
+    "역전",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 노력파면야 재능파면야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "다들 밤새 파티할 때,\n\n너라면 노력파면? 재능파면? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #노력 #릴스 #reels",
+   "cover_text": "백 일의 결과"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.55,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.55,
+   "len": 1.32,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.87,
+   "len": 1.59,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.46,
+   "len": 1.73,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.19,
+   "len": 1.51,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "sit",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.7,
+   "len": 1.14,
+   "scene": "s03",
+   "shot": "close",
+   "on": "newbie",
+   "action": "sit",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 8.84,
+   "len": 1.5,
+   "scene": "s04",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.34,
+   "len": 1.09,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.43,
+   "len": 1.58,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 13.01,
+   "len": 1.64,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.65,
+   "len": 1.52,
+   "scene": "s06",
+   "shot": "hand",
+   "on": "hajun",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "glitch",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 16.17,
+   "len": 1.14,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.31,
+   "len": 1.57,
+   "scene": "s07",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 18.88,
+   "len": 1.7,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.58,
+   "len": 1.87,
+   "scene": "s08",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "res",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 22.45,
+   "len": 1.55,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.0,
+   "len": 1.48,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 25.48,
+   "len": 1.81,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 27.29,
+   "len": 2.71,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 30.0,
+   "len": 5.78,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 20,
+ "avg_cut_s": 1.8,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story31_birthday",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 12,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "선생님만 모르는 우리 반 규칙 | 로블록스 썰 28화",
+   "description": "우리 반엔 선생님만 모르는 규칙이 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 지킨다? 말한다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #학교",
+   "tags": [
+    "학교",
+    "공포",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 지킨다야 말한다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "우리 반엔 선생님만 모르는 규칙이 있다.\n\n너라면 지킨다? 말한다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #학교 #릴스 #reels",
+   "cover_text": "우리 반 규칙"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

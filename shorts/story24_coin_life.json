@@ -1,0 +1,576 @@
+{
+ "series": "블록sull",
+ "episode": 20,
+ "clip_tag": "story24_coin_life",
+ "out_name": "story24_coin_life",
+ "title": "착한 일 하면 코인을 주는 마을｜로블록스 스토리",
+ "title_bar": [
+  "착한 일 하면",
+  "코인을 주는 마을"
+ ],
+ "thumb_text": "코인의 비밀",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "모은다",
+  "안 모은다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "이 마을은",
+  "반전",
+  "공포",
+  "shorts"
+ ],
+ "description": "착한 일 하면 코인을 주는 마을, 그런데\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "코인",
+  "수명"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을에선 착한 일을 하면 코인을 준다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.54
+   },
+   "sfx": [
+    "steps",
+    "coins@0.6",
+    "whoosh@1.54"
+   ],
+   "rec": 2.85,
+   "dur": 2.85,
+   "voice_len": 2.53
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "길을 알려 주면 한 개, 짐을 들어 주면 세 개.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "s5",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "wave",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "s5",
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "s5",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "ots",
+     "on": "s5",
+     "to": "hero",
+     "side": -1
+    },
+    "cut_at": 0.46
+   },
+   "sfx": [
+    "coins",
+    "whoosh@1.60"
+   ],
+   "rec": 3.47,
+   "dur": 3.47,
+   "voice_len": 3.15
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "나는 하루 만에 천 개를 모았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [
+    "coins",
+    "chime"
+   ],
+   "rec": 2.49,
+   "dur": 2.49,
+   "voice_len": 2.17
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그런데 코인이 쌓일수록 주민들이 늙어 갔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.5
+   },
+   "sfx": [
+    "whoosh@1.54"
+   ],
+   "rec": 3.09,
+   "dur": 3.09,
+   "voice_len": 2.77
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "할머니 한 분이 내 손을 잡았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [],
+   "rec": 2.31,
+   "dur": 2.31,
+   "voice_len": 1.99
+  },
+  {
+   "id": "s06",
+   "role": "res",
+   "line": "얘야, 그 코인은 우리 시간이란다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "medic",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "medic",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "medic",
+     "side": -0.6
+    },
+    "cut_at": 0.6
+   },
+   "sfx": [
+    "whoosh@1.51"
+   ],
+   "speaker": "할머니",
+   "rec": 2.51,
+   "dur": 2.51,
+   "voice_len": 2.19
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "내가 받은 코인은, 주민들 수명이었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        220,
+        120
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.5
+   },
+   "sfx": [
+    "sting",
+    "whoosh@1.57"
+   ],
+   "rec": 3.15,
+   "dur": 3.15,
+   "voice_len": 2.83
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 코인을 전부 광장 분수에 던졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "determined",
+      "fx": "fire_hand",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       255,
+       220,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.5
+   },
+   "sfx": [
+    "coins",
+    "chime@0.4",
+    "whoosh@1.57"
+   ],
+   "rec": 3.15,
+   "dur": 3.15,
+   "voice_len": 2.83
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "다음 날, 마을에 다시 웃음소리가 들렸다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.48
+   },
+   "sfx": [
+    "laugh",
+    "whoosh@1.59"
+   ],
+   "rec": 3.31,
+   "dur": 3.31,
+   "voice_len": 2.99
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 코인을 모은다? 안 모은다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.42
+   },
+   "sfx": [
+    "whoosh@1.65"
+   ],
+   "rec": 3.94,
+   "dur": 3.94,
+   "voice_len": 3.62
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "모은다면 좋아요, 안 모은다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [],
+   "rec": 5.8,
+   "dur": 5.8,
+   "voice_len": 4.08
+  }
+ ],
+ "look": {
+  "warm": 0.024,
+  "sat": 1.16
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.54,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "sit",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.54,
+   "len": 1.36,
+   "scene": "s01",
+   "shot": "close",
+   "on": "teacher",
+   "action": "sit",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.9,
+   "len": 1.52,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "teacher",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.42,
+   "len": 1.05,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "rich1",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.47,
+   "len": 1.61,
+   "scene": "s03",
+   "shot": "close",
+   "on": "rich1",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.08,
+   "len": 2.13,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "rich1",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.21,
+   "len": 1.52,
+   "scene": "s04",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.73,
+   "len": 1.19,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.92,
+   "len": 2.4,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "teacher",
+   "action": ",wave",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 14.32,
+   "len": 1.58,
+   "scene": "s06",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.9,
+   "len": 1.85,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.75,
+   "len": 2.32,
+   "scene": "s07",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.07,
+   "len": 1.6,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 21.67,
+   "len": 1.96,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.63,
+   "len": 3.39,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 27.02,
+   "len": 1.7,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 28.72,
+   "len": 2.54,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 31.26,
+   "len": 6.29,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 18,
+ "avg_cut_s": 2.09,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.0,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story22_lv1_boss",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res",
+   "sys"
+  ],
+  "sfx": 11,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "모두가 무시한 NPC 할아버지의 정체 | 로블록스 썰 19화",
+   "description": "광장 벤치엔 늘 같은 할아버지가 앉아 있었다.\n\n끝까지 보면 반전이 있어요.\n너라면 예상함? 몰랐음? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #반전",
+   "tags": [
+    "반전",
+    "참교육",
+    "NPC",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 예상함야 몰랐음야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "광장 벤치엔 늘 같은 할아버지가 앉아 있었다.\n\n너라면 예상함? 몰랐음? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #반전 #릴스 #reels",
+   "cover_text": "할아버지의 정체"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

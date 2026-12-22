@@ -1,0 +1,254 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.5,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.5,
+   "len": 2.4,
+   "scene": "s02",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 3.9,
+   "len": 1.59,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 5.49,
+   "len": 1.79,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 7.28,
+   "len": 1.83,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero",
+   "action": "sit",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 9.11,
+   "len": 2.05,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 11.16,
+   "len": 2.46,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.62,
+   "len": 2.22,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 15.84,
+   "len": 1.6,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",wave",
+   "audio": [
+    "res",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 17.44,
+   "len": 1.88,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",wave",
+   "audio": [
+    "cut-whoosh",
+    "res"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.32,
+   "len": 1.51,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.83,
+   "len": 1.0,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.83,
+   "len": 1.61,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 23.44,
+   "len": 2.13,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 25.57,
+   "len": 6.4,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 15,
+ "avg_cut_s": 2.14,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story30_money_skill",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "res"
+  ],
+  "sfx": 11,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "생일에 아무도 안 온 아이의 반전 | 로블록스 썰 27화",
+   "description": "오늘은 내 생일이다.\n\n끝까지 보면 반전이 있어요.\n너라면 울었다? 안 울었다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "반전",
+    "우정",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 울었다야 안 울었다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "오늘은 내 생일이다.\n\n너라면 울었다? 안 울었다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "생일의 반전"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "hold"
+ }
+}

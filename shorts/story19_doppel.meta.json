@@ -1,0 +1,264 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.55,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.55,
+   "len": 1.37,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.92,
+   "len": 2.48,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.4,
+   "len": 2.3,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.7,
+   "len": 1.65,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "me",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 9.35,
+   "len": 2.19,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "twin",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.54,
+   "len": 1.57,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 13.11,
+   "len": 1.5,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.61,
+   "len": 2.32,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.93,
+   "len": 2.0,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 18.93,
+   "len": 2.36,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 21.29,
+   "len": 1.52,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.81,
+   "len": 1.2,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.01,
+   "len": 1.66,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.67,
+   "len": 2.3,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 27.97,
+   "len": 6.36,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 16,
+ "avg_cut_s": 2.15,
+ "low_variation_cuts": 4,
+ "continuity": {
+  "look": {
+   "warm": -0.012,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story18_guard_npc",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 8,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "나랑 똑같은 얼굴이 하나 더 있는 마을 | 로블록스 썰 15화",
+   "description": "이 마을엔 나랑 똑같이 생긴 사람이 산다.\n\n끝까지 보면 반전이 있어요.\n너라면 진짜? 가짜? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "도플갱어",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 진짜야 가짜야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을엔 나랑 똑같이 생긴 사람이 산다.\n\n너라면 진짜? 가짜? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "또 다른 나"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "hold"
+ }
+}

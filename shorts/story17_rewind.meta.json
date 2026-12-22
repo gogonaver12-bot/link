@@ -1,0 +1,310 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.55,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.55,
+   "len": 1.55,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.1,
+   "len": 1.56,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "run",
+   "audio": [
+    "narr",
+    "whoosh",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.67,
+   "len": 1.56,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero2",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.23,
+   "len": 1.52,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.75,
+   "len": 1.15,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 8.9,
+   "len": 1.51,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.41,
+   "len": 1.0,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.41,
+   "len": 1.59,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 13.0,
+   "len": 1.73,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.73,
+   "len": 1.54,
+   "scene": "s06",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 16.27,
+   "len": 1.26,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.53,
+   "len": 1.59,
+   "scene": "s07",
+   "shot": "hand",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "glitch",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.12,
+   "len": 1.72,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.84,
+   "len": 2.39,
+   "scene": "s08",
+   "shot": "hand",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 23.23,
+   "len": 2.5,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 25.73,
+   "len": 1.66,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 27.39,
+   "len": 2.3,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.69,
+   "len": 6.9,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 19,
+ "avg_cut_s": 1.93,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story16_copy_skill",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 14,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "10초를 되돌리는 능력을 얻은 날 | 로블록스 썰 13화",
+   "description": "어느 날, 시간을 십 초 되돌리는 능력이 생겼다.\n\n끝까지 보면 반전이 있어요.\n너라면 쓴다? 안 쓴다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "반전",
+    "미스터리",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 쓴다야 안 쓴다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "어느 날, 시간을 십 초 되돌리는 능력이 생겼다.\n\n너라면 쓴다? 안 쓴다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "10초 되감기"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

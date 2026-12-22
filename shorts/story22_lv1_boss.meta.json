@@ -1,0 +1,313 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.54,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.54,
+   "len": 1.43,
+   "scene": "s01",
+   "shot": "close",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.97,
+   "len": 1.65,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.62,
+   "len": 2.18,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "ranker",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.8,
+   "len": 1.6,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 8.4,
+   "len": 2.03,
+   "scene": "s03",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 10.43,
+   "len": 1.62,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 12.05,
+   "len": 1.97,
+   "scene": "s04",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.02,
+   "len": 1.94,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.96,
+   "len": 2.11,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 18.07,
+   "len": 1.56,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "run",
+   "audio": [
+    "narr",
+    "whoosh",
+    "whoosh",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 19.63,
+   "len": 1.44,
+   "scene": "s07",
+   "shot": "close",
+   "on": "newbie",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.07,
+   "len": 1.59,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 22.66,
+   "len": 1.87,
+   "scene": "s08",
+   "shot": "close",
+   "on": "newbie",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.53,
+   "len": 1.77,
+   "scene": "s09",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 26.3,
+   "len": 2.66,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.96,
+   "len": 1.58,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 30.54,
+   "len": 1.78,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 32.32,
+   "len": 5.52,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 19,
+ "avg_cut_s": 1.99,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story21_unknown_friend",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 17,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "레벨 1인데 최강 보스를 이긴 이유 | 로블록스 썰 18화",
+   "description": "나는 이 서버에서 유일한 레벨 일이다.\n\n끝까지 보면 반전이 있어요.\n너라면 인정? 운빨? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #노력",
+   "tags": [
+    "노력",
+    "역전",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 인정야 운빨야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "나는 이 서버에서 유일한 레벨 일이다.\n\n너라면 인정? 운빨? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #노력 #릴스 #reels",
+   "cover_text": "레벨 1의 반란"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

@@ -1,0 +1,660 @@
+{
+ "series": "블록sull",
+ "episode": 8,
+ "clip_tag": "story12_no_laugh",
+ "out_name": "story12_no_laugh",
+ "title": "웃으면 절대 안 되는 마을｜로블록스 스토리",
+ "title_bar": [
+  "웃으면 사라지는",
+  "이상한 마을"
+ ],
+ "thumb_text": "웃음 금지",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "웃는다",
+  "안 웃는다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "이 마을은",
+  "공포",
+  "반전",
+  "shorts"
+ ],
+ "description": "이 마을에선 절대 웃으면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "웃으면",
+  "웃었다",
+  "사라졌다"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을에선 절대 웃으면 안 된다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       -2.0,
+       13
+      ],
+      "walk_to": [
+       -2.0,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.49,
+   "dur": 2.49,
+   "voice_len": 2.17
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "주민들은 하루 종일 무표정이다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "s0",
+      "at": [
+       -4,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     },
+     {
+      "who": "s1",
+      "at": [
+       3,
+       0
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     },
+     {
+      "who": "s2",
+      "at": [
+       -1,
+       -3
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     },
+     {
+      "who": "s3",
+      "at": [
+       5,
+       4
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "s0",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.6
+   },
+   "sfx": [
+    "whoosh@1.51"
+   ],
+   "rec": 2.52,
+   "dur": 2.52,
+   "voice_len": 2.2
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "에이, 웃기면 웃는 거지. 이거 봐라!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero2",
+      "pose": "dance",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "friend",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "ots",
+     "on": "friend",
+     "to": "hero2",
+     "side": -1
+    },
+    "cut_at": 0.41
+   },
+   "sfx": [
+    "whoosh@1.66"
+   ],
+   "speaker": "친구",
+   "rec": 4.06,
+   "dur": 4.06,
+   "voice_len": 3.74
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "친구가 춤을 추며 크게 웃었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh",
+      "pose": "dance"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "friend",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 2.36,
+   "dur": 2.36,
+   "voice_len": 2.04
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그 순간, 주민들이 일제히 고개를 돌렸다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "shock",
+     "look_at": "friend"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "close",
+     "on": "friend",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.47
+   },
+   "sfx": [
+    "sting",
+    "whoosh@1.57"
+   ],
+   "rec": 3.35,
+   "dur": 3.35,
+   "voice_len": 3.03
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그리고 친구는 사라졌다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       50,
+       40
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50,
+     "side": -0.5
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     50,
+     40
+    ],
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [
+    "boom@0.55"
+   ],
+   "no_cut": true,
+   "rec": 2.09,
+   "dur": 2.09,
+   "voice_len": 1.77
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 입술을 깨물고 버텼다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.4,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [],
+   "rec": 2.2,
+   "dur": 2.2,
+   "voice_len": 1.88
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그날 밤, 사라진 친구한테서 메시지가 왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.47
+   },
+   "sfx": [
+    "chime@0.5",
+    "whoosh@1.61"
+   ],
+   "rec": 3.42,
+   "dur": 3.42,
+   "voice_len": 3.1
+  },
+  {
+   "id": "s09",
+   "role": "rank",
+   "line": "여기 진짜 재밌다. 너도 웃어 봐.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "dark": 0.15,
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.48
+   },
+   "sfx": [
+    "sting",
+    "whoosh@1.57"
+   ],
+   "speaker": "사라진 친구",
+   "rec": 3.27,
+   "dur": 3.27,
+   "voice_len": 2.95
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "창밖에서, 친구가 활짝 웃고 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh",
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ],
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "friend",
+     "side": -0.6
+    },
+    "cut_at": 0.51
+   },
+   "sfx": [
+    "boom@0.25",
+    "whoosh@1.56"
+   ],
+   "rec": 3.06,
+   "dur": 3.06,
+   "voice_len": 2.74
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "당신이라면, 웃는다? 안 웃는다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.6
+    },
+    "cut_at": 0.47
+   },
+   "sfx": [
+    "whoosh@1.59"
+   ],
+   "rec": 3.39,
+   "dur": 3.39,
+   "voice_len": 3.07
+  },
+  {
+   "id": "s12",
+   "role": "narr",
+   "line": "웃는다면 좋아요, 끝까지 참는다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 2
+   },
+   "sfx": [],
+   "rec": 6.19,
+   "dur": 6.19,
+   "voice_len": 4.47
+  }
+ ],
+ "look": {
+  "warm": -0.012,
+  "sat": 1.16
+ }
+}

@@ -1,0 +1,662 @@
+{
+ "series": "블록sull",
+ "episode": 18,
+ "clip_tag": "story22_lv1_boss",
+ "out_name": "story22_lv1_boss",
+ "title": "레벨 1인데 최강 보스를 이긴 이유｜로블록스 스토리",
+ "title_bar": [
+  "레벨 1이",
+  "최강 보스를 이긴 방법"
+ ],
+ "thumb_text": "레벨 1의 반란",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "인정",
+  "운빨"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "노력",
+  "역전",
+  "반전",
+  "shorts"
+ ],
+ "description": "레벨 1이 최강 보스를 이긴 진짜 이유\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "레벨",
+  "보스"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "나는 이 서버에서 유일한 레벨 일이다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.54"
+   ],
+   "rec": 2.97,
+   "dur": 2.97,
+   "voice_len": 2.65
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "레벨 일이 보스방엔 왜 왔냐? 구경하러?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "ranker",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "ranker",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "ots",
+     "on": "ranker",
+     "to": "newbie",
+     "side": -1
+    },
+    "cut_at": 0.43
+   },
+   "sfx": [
+    "whoosh@1.65"
+   ],
+   "speaker": "랭커",
+   "rec": 3.83,
+   "dur": 3.83,
+   "voice_len": 3.51
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다들 비웃었지만, 나는 매일 보스방 앞에 갔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.44
+   },
+   "sfx": [
+    "laugh",
+    "whoosh@1.60"
+   ],
+   "rec": 3.63,
+   "dur": 3.63,
+   "voice_len": 3.31
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "보스의 공격 패턴을, 하나도 빠짐없이 외웠다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.4
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.5,
+     "push": true
+    },
+    "cut_at": 0.45
+   },
+   "sfx": [
+    "whoosh@1.62"
+   ],
+   "rec": 3.59,
+   "dur": 3.59,
+   "voice_len": 3.27
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그리고 보스 레이드 날.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       -4
+      ],
+      "face_to": 0,
+      "glow_eyes": 0.9
+     },
+     {
+      "who": "ranker",
+      "at": [
+       -3,
+       4
+      ],
+      "face_to": 180,
+      "face": "shock"
+     },
+     {
+      "who": "newbie",
+      "at": [
+       2.5,
+       5
+      ],
+      "face_to": 180,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "boom"
+   ],
+   "rec": 1.94,
+   "dur": 1.94,
+   "voice_len": 1.62
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "랭커들이 한 방에 쓰러졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "ranker",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       200,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50,
+     "side": -0.5
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     200,
+     120
+    ],
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "boom@0.55"
+   ],
+   "no_cut": true,
+   "rec": 2.11,
+   "dur": 2.11,
+   "voice_len": 1.79
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 한 대도 맞지 않고, 계속 피했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     },
+     {
+      "who": "monster",
+      "at": [
+       0.5,
+       22
+      ],
+      "walk_to": [
+       0.5,
+       5
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "glow_eyes": 0.8
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "whoosh",
+    "whoosh@0.6",
+    "whoosh@1.56"
+   ],
+   "rec": 3.0,
+   "dur": 3.0,
+   "voice_len": 2.68
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그리고 보스가 지친 순간, 딱 한 번 때렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "determined",
+      "fx": "fire_hand",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       255,
+       220,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.46
+   },
+   "sfx": [
+    "boom@0.3",
+    "whoosh@1.59"
+   ],
+   "rec": 3.46,
+   "dur": 3.46,
+   "voice_len": 3.14
+  },
+  {
+   "id": "s09",
+   "role": "sys",
+   "line": "보스 처치. 최초 클리어, 레벨 일.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.6
+    },
+    "cut_at": 0.4
+   },
+   "sfx": [
+    "chime",
+    "boom@0.25",
+    "whoosh@1.77"
+   ],
+   "rec": 4.43,
+   "dur": 4.43,
+   "voice_len": 4.11
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "레벨 일의 승리, 인정? 운빨?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4,
+    "cam2": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.6
+    },
+    "cut_at": 0.47
+   },
+   "sfx": [
+    "whoosh@1.58"
+   ],
+   "rec": 3.36,
+   "dur": 3.36,
+   "voice_len": 3.04
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "인정면 좋아요, 운빨면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "rec": 5.52,
+   "dur": 5.52,
+   "voice_len": 3.8
+  }
+ ],
+ "look": {
+  "warm": -0.024,
+  "sat": 1.1
+ }
+}

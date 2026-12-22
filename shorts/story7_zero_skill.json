@@ -94,9 +94,9 @@
    "sfx": [
     "steps"
    ],
-   "rec": 2.23,
-   "dur": 2.23,
-   "voice_len": 1.78
+   "rec": 2.03,
+   "dur": 2.03,
+   "voice_len": 1.71
   },
   {
    "id": "s02",
@@ -119,9 +119,9 @@
    "sfx": [
     "chime"
    ],
-   "rec": 1.74,
-   "dur": 1.74,
-   "voice_len": 1.29
+   "rec": 1.57,
+   "dur": 1.57,
+   "voice_len": 1.25
   },
   {
    "id": "s03",
@@ -171,14 +171,22 @@
       8.6
      ],
      "fov": 50
-    }
+    },
+    "cam2": {
+     "shot": "close",
+     "on": "leader",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.45
    },
    "sfx": [
     "fire",
-    "boom@0.3"
+    "boom@0.3",
+    "whoosh@1.62"
    ],
-   "rec": 3.73,
-   "dur": 3.73,
+   "rec": 3.6,
+   "dur": 3.6,
    "voice_len": 3.28
   },
   {
@@ -210,9 +218,9 @@
    "sfx": [
     "sting"
    ],
-   "rec": 2.2,
-   "dur": 2.2,
-   "voice_len": 1.75
+   "rec": 2.0,
+   "dur": 2.0,
+   "voice_len": 1.68
   },
   {
    "id": "s05",
@@ -250,7 +258,7 @@
    ],
    "rec": 1.5,
    "dur": 1.5,
-   "voice_len": 0.6
+   "voice_len": 0.58
   },
   {
    "id": "s06",
@@ -296,14 +304,22 @@
      "on": "hero",
      "to": "leader",
      "side": 1
-    }
+    },
+    "cam2": {
+     "shot": "ots",
+     "on": "leader",
+     "to": "hero",
+     "side": -1
+    },
+    "cut_at": 0.57
    },
    "sfx": [
-    "laugh@0.4"
+    "laugh@0.4",
+    "whoosh@1.52"
    ],
    "speaker": "에스급",
-   "rec": 2.79,
-   "dur": 2.79,
+   "rec": 2.66,
+   "dur": 2.66,
    "voice_len": 2.34
   },
   {
@@ -355,14 +371,24 @@
      "shot": "medium",
      "on": "hero",
      "side": 0.5
-    }
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.59
    },
    "sfx": [
-    "steps"
+    "steps",
+    "whoosh@1.51"
    ],
-   "rec": 2.77,
-   "dur": 2.77,
-   "voice_len": 2.32
+   "rec": 2.56,
+   "dur": 2.56,
+   "voice_len": 2.24
   },
   {
    "id": "s08",
@@ -400,15 +426,17 @@
       1
      ],
      "shake_amp": 0.15
-    }
+    },
+    "life": true,
+    "walkers": 5
    },
    "sfx": [
     "boom",
     "sting"
    ],
-   "rec": 2.27,
-   "dur": 2.27,
-   "voice_len": 1.82
+   "rec": 2.08,
+   "dur": 2.08,
+   "voice_len": 1.76
   },
   {
    "id": "s09",
@@ -499,15 +527,25 @@
       2
      ],
      "fov": 52
-    }
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "monster",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.44
    },
    "sfx": [
     "fire@0.2",
-    "fire@0.55"
+    "fire@0.55",
+    "whoosh@1.61"
    ],
-   "rec": 3.92,
-   "dur": 3.92,
-   "voice_len": 3.47
+   "rec": 3.65,
+   "dur": 3.65,
+   "voice_len": 3.33
   },
   {
    "id": "s10",
@@ -563,16 +601,19 @@
       3.4,
       -8
      ],
-     "fov": 50
-    }
+     "fov": 50,
+     "side": -0.5
+    },
+    "life": true,
+    "walkers": 5
    },
    "sfx": [
     "steps",
     "sting"
    ],
-   "rec": 1.76,
-   "dur": 1.76,
-   "voice_len": 1.31
+   "rec": 1.58,
+   "dur": 1.58,
+   "voice_len": 1.26
   },
   {
    "id": "s11",
@@ -640,14 +681,16 @@
      "fov": 50
     },
     "flash": 0.55,
-    "flash_amt": 0.7
+    "flash_amt": 0.7,
+    "life": true,
+    "walkers": 5
    },
    "sfx": [
     "boom@0.55"
    ],
-   "rec": 1.97,
-   "dur": 1.97,
-   "voice_len": 1.52
+   "rec": 1.8,
+   "dur": 1.8,
+   "voice_len": 1.48
   },
   {
    "id": "s12",
@@ -694,7 +737,8 @@
       3.2,
       8.6
      ],
-     "fov": 50
+     "fov": 50,
+     "side": -0.5
     },
     "flash": 0.2,
     "flash_amt": 0.4,
@@ -702,14 +746,22 @@
      255,
      220,
      120
-    ]
+    ],
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.4
    },
    "sfx": [
     "chime",
-    "boom@0.2"
+    "boom@0.2",
+    "whoosh@1.66"
    ],
-   "rec": 4.27,
-   "dur": 4.27,
+   "rec": 4.14,
+   "dur": 4.14,
    "voice_len": 3.82
   },
   {
@@ -745,12 +797,20 @@
      "shot": "close",
      "on": "hero",
      "push": true
-    }
+    },
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.4
    },
-   "sfx": [],
-   "rec": 4.6,
-   "dur": 4.6,
-   "voice_len": 4.15
+   "sfx": [
+    "whoosh@1.73"
+   ],
+   "rec": 4.32,
+   "dur": 4.32,
+   "voice_len": 4.0
   },
   {
    "id": "s14",
@@ -779,9 +839,13 @@
     }
    },
    "sfx": [],
-   "rec": 7.02,
-   "dur": 7.02,
-   "voice_len": 5.17
+   "rec": 6.69,
+   "dur": 6.69,
+   "voice_len": 4.97
   }
- ]
+ ],
+ "look": {
+  "warm": 0.036,
+  "sat": 1.1
+ }
 }

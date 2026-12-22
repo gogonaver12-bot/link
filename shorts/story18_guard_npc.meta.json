@@ -1,0 +1,325 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.56,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.56,
+   "len": 1.69,
+   "scene": "s01",
+   "shot": "close",
+   "on": "teacher",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.25,
+   "len": 1.55,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "teacher",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.8,
+   "len": 1.44,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "rich2",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.24,
+   "len": 1.67,
+   "scene": "s03",
+   "shot": "close",
+   "on": "rich2",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.91,
+   "len": 2.4,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "rich2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 10.31,
+   "len": 1.5,
+   "scene": "s04",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 11.81,
+   "len": 1.08,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 12.89,
+   "len": 2.96,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.85,
+   "len": 1.63,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.48,
+   "len": 1.99,
+   "scene": "s06",
+   "shot": "close",
+   "on": "teacher",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.47,
+   "len": 1.51,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "fire",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.98,
+   "len": 1.09,
+   "scene": "s07",
+   "shot": "close",
+   "on": "teacher",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 22.07,
+   "len": 1.59,
+   "scene": "s08",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "sys",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 23.66,
+   "len": 1.86,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 25.52,
+   "len": 1.63,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 27.15,
+   "len": 2.07,
+   "scene": "s09",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.22,
+   "len": 1.6,
+   "scene": "s10",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 30.82,
+   "len": 1.88,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 32.7,
+   "len": 5.92,
+   "scene": "s11",
+   "shot": "close",
+   "on": "teacher",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 20,
+ "avg_cut_s": 1.94,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story17_rewind",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 16,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "매일 밤 혼자 남는 경비원 NPC의 비밀 | 로블록스 썰 14화",
+   "description": "우리 서버엔 밤마다 혼자 남는 경비원이 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 감동? 소름? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "반전",
+    "NPC",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 감동야 소름야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "우리 서버엔 밤마다 혼자 남는 경비원이 있다.\n\n너라면 감동? 소름? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "경비원의 비밀"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

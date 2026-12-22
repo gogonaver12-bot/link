@@ -1,0 +1,283 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.49,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.49,
+   "len": 1.04,
+   "scene": "s01",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.53,
+   "len": 1.53,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "survivor",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 4.06,
+   "len": 1.42,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "rich1",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.48,
+   "len": 2.49,
+   "scene": "s03",
+   "shot": "close",
+   "on": "rich1",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.97,
+   "len": 2.07,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "crawl",
+   "audio": [
+    "narr",
+    "shove",
+    "shove"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.04,
+   "len": 1.55,
+   "scene": "s05",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "narr",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 11.59,
+   "len": 1.44,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 13.03,
+   "len": 2.26,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.29,
+   "len": 1.95,
+   "scene": "s07",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.24,
+   "len": 1.57,
+   "scene": "s08",
+   "shot": "close",
+   "on": "rich1",
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 18.81,
+   "len": 1.64,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "rich1",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.45,
+   "len": 1.55,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 22.0,
+   "len": 1.44,
+   "scene": "s09",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 23.44,
+   "len": 1.67,
+   "scene": "s10",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.11,
+   "len": 2.5,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 27.61,
+   "len": 6.39,
+   "scene": "s11",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 2.0,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story14_lie_shrink",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 13,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "부자 동네와 가난한 동네 사이의 벽 | 로블록스 썰 11화",
+   "description": "이 서버는 거대한 벽 하나로 나뉘어 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 넘는다? 안 넘는다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #빈부",
+   "tags": [
+    "빈부",
+    "반전",
+    "감동",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 넘는다야 안 넘는다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 서버는 거대한 벽 하나로 나뉘어 있다.\n\n너라면 넘는다? 안 넘는다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #빈부 #릴스 #reels",
+   "cover_text": "벽의 비밀"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

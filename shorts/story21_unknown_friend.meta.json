@@ -1,0 +1,252 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.55,
+   "scene": "s01",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.55,
+   "len": 1.43,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.98,
+   "len": 2.41,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.39,
+   "len": 1.99,
+   "scene": "s03",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 7.38,
+   "len": 1.68,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "creep"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 9.06,
+   "len": 1.64,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.7,
+   "len": 1.51,
+   "scene": "s06",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 12.21,
+   "len": 1.24,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 13.45,
+   "len": 2.49,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero",
+   "action": "tremble",
+   "audio": [
+    "creep"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 15.94,
+   "len": 1.57,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.51,
+   "len": 1.65,
+   "scene": "s09",
+   "shot": "close",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 19.16,
+   "len": 2.48,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.64,
+   "len": 1.63,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 23.27,
+   "len": 2.07,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 25.34,
+   "len": 6.05,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 15,
+ "avg_cut_s": 2.1,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story20_number4",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "creep",
+   "narr"
+  ],
+  "sfx": 9,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "친구 목록에 모르는 이름이 생긴 날 | 로블록스 썰 17화",
+   "description": "자고 일어나니 친구 목록에 모르는 이름이 있었다.\n\n끝까지 보면 반전이 있어요.\n너라면 수락? 차단? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "미스터리",
+    "괴담",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 수락야 차단야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "자고 일어나니 친구 목록에 모르는 이름이 있었다.\n\n너라면 수락? 차단? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "모르는 친구"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}
