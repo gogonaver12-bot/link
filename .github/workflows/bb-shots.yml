@@ -13,14 +13,14 @@ jobs:
         with: { node-version: 20 }
       - name: play and screenshot
         working-directory: game-review
-        run: npm i --no-save --silent playwright-core@1.49.1 && node bb-shots.js
+        run: npm i --no-save --silent playwright-core@1.49.1 && node bb-fx.js
       - name: art review
         if: always()
         working-directory: game-review
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
-        run: node bb-review.js || true
+        run: node bb-fx-review.js || true
       - name: show review
         if: always()
         run: cat game-review/out-bb/page-errors.txt game-review/out-bb/gemini-art-review.md 2>/dev/null; true
