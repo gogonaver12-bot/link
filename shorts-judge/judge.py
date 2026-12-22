@@ -33,17 +33,44 @@ def gemini(img):
             print("gemini", model, "실패:", str(e)[:120]); time.sleep(12)
     raise RuntimeError("gemini all failed")
 
-def openai(img):
-    key = (os.environ.get("OPENAI_API_KEY") or os.environ.get("GPT_API_KEY") or os.environ.get("CHATGPT_API_KEY") or "").strip()
-    if not key:
-        raise RuntimeError("no openai key")
-    body = {"model": "gpt-4o-mini", "response_format": {"type": "json_object"},
+def _chat(url, key, model, img, extra=None):
+    body = {"model": model, "max_tokens": 800,
             "messages": [{"role": "user", "content": [{"type": "text", "text": PROMPT},
                                                        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
-    req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
-    r = json.load(urllib.request.urlopen(req, timeout=90))
-    return "gpt-4o-mini", r["choices"][0]["message"]["content"]
+    body.update(extra or {})
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
+    t = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"]
+    return t[t.find("{"):t.rfind("}") + 1]
+
+def openai(img):
+    err = None
+    for name in ("OPENAI_API_KEY", "GPT_API_KEY", "CHATGPT_API_KEY"):
+        key = (os.environ.get(name) or "").strip()
+        if not key:
+            continue
+        try:
+            return "openai:gpt-4o-mini", _chat("https://api.openai.com/v1/chat/completions", key, "gpt-4o-mini", img)
+        except Exception as e:
+            err = e; print("openai", name, "실패:", str(e)[:100])
+    raise RuntimeError(f"openai all failed {err}")
+
+def groq(img):
+    key = (os.environ.get("GROQ_API_KEY") or "").strip()
+    if not key:
+        raise RuntimeError("no groq key")
+    m = "meta-llama/llama-4-scout-17b-16e-instruct"
+    return "groq:" + m, _chat("https://api.groq.com/openai/v1/chat/completions", key, m, img)
+
+def openrouter(img):
+    key = (os.environ.get("OPENROUTER_API_KEY") or "").strip()
+    if not key:
+        raise RuntimeError("no openrouter key")
+    for m in ("google/gemma-3-27b-it:free", "meta-llama/llama-4-maverick:free", "qwen/qwen2.5-vl-72b-instruct:free"):
+        try:
+            return "openrouter:" + m, _chat("https://openrouter.ai/api/v1/chat/completions", key, m, img)
+        except Exception as e:
+            print("openrouter", m, "실패:", str(e)[:100])
+    raise RuntimeError("openrouter all failed")
 
 def nvidia(img):
     key = (os.environ.get("NVIDIA_API_KEY") or "").strip()
@@ -51,16 +78,10 @@ def nvidia(img):
         raise RuntimeError("no nvidia key")
     ms = json.load(urllib.request.urlopen(urllib.request.Request("https://integrate.api.nvidia.com/v1/models",
                                                                  headers={"Authorization": "Bearer " + key}), timeout=30))
-    cand = [m["id"] for m in ms.get("data", []) if any(w in m["id"] for w in ("vision", "llama-4", "vl", "multimodal"))]
+    cand = [m["id"] for m in ms.get("data", []) if any(w in m["id"] for w in ("vision", "llama-4", "-vl", "multimodal")) and "embed" not in m["id"]]
     print("nvidia 후보:", cand[:6])
-    body = {"model": cand[0] if cand else "meta/llama-4-maverick-17b-128e-instruct", "max_tokens": 700,
-            "messages": [{"role": "user", "content": [{"type": "text", "text": PROMPT},
-                                                       {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
-    req = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
-    r = json.load(urllib.request.urlopen(req, timeout=120))
-    t = r["choices"][0]["message"]["content"]
-    return "nvidia:" + body["model"], t[t.find("{"):t.rfind("}") + 1]
+    model = cand[0] if cand else "meta/llama-4-maverick-17b-128e-instruct"
+    return "nvidia:" + model, _chat("https://integrate.api.nvidia.com/v1/chat/completions", key, model, img)
 
 def main():
     items = json.loads(Path(sys.argv[1]).read_text())
@@ -69,7 +90,7 @@ def main():
         mp4 = f"media/shorts/{name}.mp4"
         sheet(mp4, f"/tmp/{name}.jpg")
         img = base64.b64encode(open(f"/tmp/{name}.jpg", "rb").read()).decode()
-        for fn in (gemini, openai, nvidia):
+        for fn in (gemini, groq, nvidia, openrouter, openai):
             try:
                 model, txt = fn(img); res[name] = {"model": model, **json.loads(txt)}; break
             except Exception as e:
