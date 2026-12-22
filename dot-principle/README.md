@@ -7,6 +7,6 @@
 4. 썸네일 thumb.png (1080x1920, 큰 질문 제목)
 5. 올리기용 upload.txt (제목, 설명, 출처, 태그)
 다른 노래에 맞출 땐: ../beat_analyze.py 노래파일 결과.json (박 오차 약 25ms 이내로 시험함).
-원리 점검 의견: crosscheck_prompt.md를 링크 메인 Actions에서 ChatGPT·Gemini·NVIDIA에 역할 나눠 돌림.
+원리 점검 의견(한도 걸리면 routine_prompt.md 9번대로 다른 AI로 넘김): crosscheck_prompt.md를 링크 메인 Actions에서 ChatGPT·Gemini·NVIDIA에 역할 나눠 돌림.
 주제 목록: topics.json (기계식 vs 전자식 짝 26개).
 업로드는 민님이 직접. 완성 묶음은 재생 페이지 + 링크 메인 dot-principle-media 브랜치(폰에서 받기용).

@@ -5,3 +5,4 @@
 3. 숫자 계산이 맞나요? (facts의 calc)
 답 형식: JSON {"errors": [...], "misleading": [...], "calc_ok": true/false}
 역할 나눔(겹치지 않게): ChatGPT=사실 오류, Gemini=오해 소지 표현, NVIDIA 무료 모델=숫자 계산만.
+한도에 걸린 AI가 있으면 그 역할만 다음 AI로 넘긴다(routine_prompt.md 9번). 같은 역할을 두 AI가 동시에 하지 않는다.
