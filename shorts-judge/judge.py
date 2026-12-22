@@ -30,11 +30,11 @@ def gemini(img):
             r = json.load(urllib.request.urlopen(req, timeout=90))
             return model, r["candidates"][0]["content"]["parts"][0]["text"]
         except Exception as e:
-            print("gemini", model, "실패:", str(e)[:120]); time.sleep(3)
+            print("gemini", model, "실패:", str(e)[:120]); time.sleep(12)
     raise RuntimeError("gemini all failed")
 
 def openai(img):
-    key = os.environ.get("OPENAI_API_KEY") or os.environ.get("GPT_API_KEY") or os.environ.get("CHATGPT_API_KEY")
+    key = (os.environ.get("OPENAI_API_KEY") or os.environ.get("GPT_API_KEY") or os.environ.get("CHATGPT_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("no openai key")
     body = {"model": "gpt-4o-mini", "response_format": {"type": "json_object"},
@@ -46,17 +46,21 @@ def openai(img):
     return "gpt-4o-mini", r["choices"][0]["message"]["content"]
 
 def nvidia(img):
-    key = os.environ.get("NVIDIA_API_KEY")
+    key = (os.environ.get("NVIDIA_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("no nvidia key")
-    body = {"model": "meta/llama-3.2-90b-vision-instruct", "max_tokens": 700,
+    ms = json.load(urllib.request.urlopen(urllib.request.Request("https://integrate.api.nvidia.com/v1/models",
+                                                                 headers={"Authorization": "Bearer " + key}), timeout=30))
+    cand = [m["id"] for m in ms.get("data", []) if any(w in m["id"] for w in ("vision", "llama-4", "vl", "multimodal"))]
+    print("nvidia 후보:", cand[:6])
+    body = {"model": cand[0] if cand else "meta/llama-4-maverick-17b-128e-instruct", "max_tokens": 700,
             "messages": [{"role": "user", "content": [{"type": "text", "text": PROMPT},
                                                        {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + img}}]}]}
     req = urllib.request.Request("https://integrate.api.nvidia.com/v1/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": "Bearer " + key})
     r = json.load(urllib.request.urlopen(req, timeout=120))
     t = r["choices"][0]["message"]["content"]
-    return "nvidia-llama-3.2-90b-vision", t[t.find("{"):t.rfind("}") + 1]
+    return "nvidia:" + body["model"], t[t.find("{"):t.rfind("}") + 1]
 
 def main():
     items = json.loads(Path(sys.argv[1]).read_text())

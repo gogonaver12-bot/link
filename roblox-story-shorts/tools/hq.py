@@ -155,13 +155,19 @@ def render_hq(sc, cam, W, H, SS=1.5):
                      env.get("ao", 0.32), env.get("ao_rad", 0.9), env.get("exposure", 1.0), *look, env.get("shadow_ext", 34)],
                     np.float32)
     lights = []
+    rim = getattr(sc, "rim", 1.0)
+    if rim > 0:   # 테두리 빛: 카메라 반대쪽 위에서 인물 윤곽을 밝혀 배경과 떼어 놓음
+        tgt = getattr(cam, "target", cam.eye + cam.f * 8)
+        rp = tgt + cam.f * 4.5 + np.array([0, 4.5, 0]) + cam.r * 1.5
+        rc = np.array(getattr(sc, "rim_col", (190, 210, 255)), float) / 255.0
+        lights += [*rp, *rc, 1.6 * rim]
     for lp, lc, st in sc.lights:
         lights += [*lp, *(np.array(lc) / 255.0), st * 2.2]
     L = np.array(lights or [0] * 7, np.float32)
     focal = cam.focal * (RH / (H * 1.5))
     camv = np.array([*cam.eye, *cam.f, *cam.r, *cam.u, focal], np.float32)
     out = np.zeros((RH, RW, 3), np.float32); oe = np.zeros((RH, RW), np.float32); od = np.zeros((RH, RW), np.float32)
-    _lib.render(len(T), _p(T), _p(N), _p(C), _p(M), _p(camv), _p(envv), len(sc.lights), _p(L), RW, RH,
+    _lib.render(len(T), _p(T), _p(N), _p(C), _p(M), _p(camv), _p(envv), len(L) // 7, _p(L), RW, RH,
                 _p(out), _p(oe), _p(od), 2048)
     # 하늘
     bgm = out[:, :, 0] < 0

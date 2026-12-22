@@ -41,7 +41,7 @@ jobs:
       - name: render scenes (reuse cached clips when scenes did not change)
         working-directory: roblox-story-shorts
         run: |
-          H=$(python -c "import json,hashlib;d=json.load(open('episodes/${{ matrix.ep }}.json'));print(hashlib.sha1(json.dumps([[s['id'],s['line'],s['scene3d']] for s in d['scenes']],sort_keys=True).encode()).hexdigest()[:12])")
+          H=$(python -c "import json,hashlib;d=json.load(open('episodes/${{ matrix.ep }}.json'));t=b''.join(open('tools/'+f,'rb').read() for f in ('storyscene.py','sets2.py','blockrender.py','hq.py'));print(hashlib.sha1(t+json.dumps([[s['id'],s['line'],s['scene3d']] for s in d['scenes']],sort_keys=True).encode()).hexdigest()[:12])")
           echo "H=$H" >> "$GITHUB_ENV"
           TAG=$(python -c "import json;print(json.load(open('episodes/${{ matrix.ep }}.json'))['clip_tag'])")
           if git fetch -q --depth 1 origin shorts-clips 2>/dev/null && git show "FETCH_HEAD:${{ matrix.ep }}-$H.tar" > /tmp/c.tar 2>/dev/null; then
