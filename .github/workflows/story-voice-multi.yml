@@ -24,6 +24,16 @@ jobs:
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOVA_API_KEY: ${{ secrets.CLOVA_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
         run: |
           cat > make_voice.py <<'PY_EOF'
           import base64, json, os, time, urllib.request, urllib.error
@@ -48,7 +58,27 @@ jobs:
                           "voice_settings": {"stability": 0.45 if mood != "horror" else 0.6, "similarity_boost": 0.8, "style": 0.35}}
                   return post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128", body, {"xi-api-key": key}, raw=True)
               return f
+
+          def dashscope(key, host):
+              def f(text, mood, male):
+                  body = {"model": "qwen3-tts-flash", "input": {"text": text, "voice": "Ethan" if male else "Cherry", "language_type": "Korean"}}
+                  r = post(f"https://{host}/api/v1/services/aigc/multimodal-generation/generation", body, {"Authorization": "Bearer " + key})
+                  url = r["output"]["audio"]["url"]
+                  return urllib.request.urlopen(url, timeout=60).read()
+              return f
+          def together(key):
+              def f(text, mood, male):
+                  body = {"model": "cartesia/sonic-2", "input": text, "voice": "sweet lady" if not male else "reflective man",
+                          "language": "ko", "response_format": "wav", "sample_rate": 24000}
+                  return post("https://api.together.xyz/v1/audio/speech", body, {"Authorization": "Bearer " + key}, raw=True)
+              return f
           ENGINES = []
+          print("keys present:", [k for k in ("DASHSCOPE_API_KEY","TOGETHER_API_KEY","HF_TOKEN","NVIDIA_API_KEY","GROQ_API_KEY","CLOVA_API_KEY","XAI_API_KEY","MISTRAL_API_KEY","OPENROUTER_API_KEY","UPSTAGE_API_KEY") if env(k)], flush=True)
+          if env("DASHSCOPE_API_KEY"):
+              ENGINES.append(("dashscope-intl", dashscope(env("DASHSCOPE_API_KEY"), "dashscope-intl.aliyuncs.com")))
+              ENGINES.append(("dashscope-cn", dashscope(env("DASHSCOPE_API_KEY"), "dashscope.aliyuncs.com")))
+          if env("TOGETHER_API_KEY"):
+              ENGINES.append(("together-sonic2", together(env("TOGETHER_API_KEY"))))
           for kn in ("GOOGLE_API_KEY", "GOOGLE_AI_API_KEY", "GEMINI_API_KEY"):
               if env(kn):
                   ENGINES.append((f"google-chirp3-{kn}", google(env(kn), "ko-KR-Chirp3-HD-Kore", "ko-KR-Chirp3-HD-Puck")))
@@ -64,12 +94,14 @@ jobs:
                   for l in j["lines"]:
                       try:
                           audio = fn(l["text"], j["mood"], l["male"])
-                          ext = "mp3" if name == "elevenlabs" else "wav"
+                          ext = "mp3" if name == "elevenlabs" else ("raw" if name.startswith("dashscope") or name.startswith("together") else "wav")
                           if ext == "wav":
                               import wave, io
                               pcm = audio[44:] if audio[:4] == b"RIFF" else audio
                               with wave.open(str(d / f'{l["id"]}.wav'), "w") as w:
                                   w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+                          elif ext == "raw":
+                              (d / f'{l["id"]}.wav').write_bytes(audio)
                           else:
                               (d / f'{l["id"]}.mp3').write_bytes(audio)
                           time.sleep(0.3)
