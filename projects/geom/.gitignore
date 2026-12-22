@@ -1,0 +1,13 @@
+*.zip
+*.mp4
+__pycache__/
+.pytest_cache/
+node_modules/
+*.pyc
+.env
+.env.*
+!.env.example
+obj/
+bin/
+outputs/*
+!outputs/.gitkeep

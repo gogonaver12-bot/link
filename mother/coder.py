@@ -56,6 +56,14 @@ class Seat:
             Seat.dead.add(self.p)
             self.history.append(f"{self.p}:{self.m} ✗ {reason[:80]}")
         others = {v for k, v in Seat.taken.items() if k != self.role}
+        force = os.environ.get(f"CODER_{self.role.upper()}", "")  # 예: CODER_BUILDER=mistral:mistral-medium-latest
+        if force and ":" in force:
+            fp, fm = force.split(":", 1)
+            if fp not in Seat.dead and self._usable(fp):
+                self.p, self.m = fp, fm
+                Seat.taken[self.role] = fp
+                return
+            self.history.append(f"{force} 못 씀(키 없음·한도) → 기본 순서")
         order = ROLE_ORDER[self.role]
         pool = [p for p in order if self._usable(p) and p not in others] or [p for p in order if self._usable(p)]
         for p in pool:  # 겹치지 않는 AI 먼저, 없으면 겹쳐서라도 계속
