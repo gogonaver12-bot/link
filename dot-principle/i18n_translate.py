@@ -26,7 +26,7 @@ def chat(order, prompt):
             if not key: continue
             for model in models:
                 if DEAD.get((name, model, env), 0) >= 2: continue
-                for attempt in range(1):
+                for attempt in range(2):
                     try:
                         req = urllib.request.Request(base + '/chat/completions', json.dumps({'model': model, 'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.2}).encode(),
                                                      {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key, 'User-Agent': 'dp-i18n/1.0'})
@@ -37,10 +37,12 @@ def chat(order, prompt):
                     except urllib.error.HTTPError as e:
                         print(f'{name}/{model}: HTTP {e.code}', flush=True)
                         DEAD[(name, model, env)] = DEAD.get((name, model, env), 0) + (2 if e.code in (400, 401, 403, 404, 410) else 1)
+                        if e.code == 429 and attempt == 0 and name == 'groq': time.sleep(45); continue   # Groq는 분당 한도라 잠깐 쉬면 풀림
                     except Exception as e:
                         print(f'{name}/{model}: {type(e).__name__}')
                     break
-    raise SystemExit('모든 AI 실패')
+    print('모든 AI 실패 — 이 묶음은 건너뜀(다음 실행에서 채움)', flush=True)
+    return {}, 'none'
 
 def translate_batch(lang, items, hints):
     ln, style = LANGS[lang]; lim = LIMIT[lang]
@@ -84,10 +86,10 @@ def main(langs):
         S = tb.get('strings', {})
         todo = [(t, k) for t, k in items.items() if t not in S]
         used = set()
-        for i in range(0, len(todo), 50):
-            got, who = translate_batch(lang, todo[i:i + 50], hints); used.add(who)
+        for i in range(0, len(todo), 25):
+            got, who = translate_batch(lang, todo[i:i + 25], hints); used.add(who)
             S.update({k: v for k, v in got.items() if k in items and isinstance(v, str) and v.strip()})
-            print(lang, 'batch', i // 50 + 1, who, len(S), flush=True)
+            print(lang, 'batch', i // 25 + 1, who, len(S), flush=True)
             json.dump(dict(tb, strings=S), open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)   # 중간 저장
         # 화면 폭 넘는 줄은 더 짧게 다시
         for rnd in range(2):
@@ -97,16 +99,16 @@ def main(langs):
             S.update({k: v for k, v in got.items() if k in S and isinstance(v, str) and v.strip()})
         # 검수(다른 AI)
         pairs = [{'ko': t, 'tr': S[t]} for t in items if t in S]; fixes = 0
-        for i in range(0, len(pairs), 80):
-            fx, who = review_batch(lang, pairs[i:i + 80]); used.add('review:' + who)
+        for i in range(0, len(pairs), 60):
+            fx, who = review_batch(lang, pairs[i:i + 60]); used.add('review:' + who)
             for k, v in fx.items():
                 if k in S and isinstance(v, str) and v.strip() and not i18n.too_wide(v, items[k]): S[k] = v; fixes += 1
         # 장면 안 글자(부품 이름 등): 틀({n}=숫자) 단위로
         SC = tb.get('scene', {})
         normS = {i18n.norm(k) for k in S}
         stodo = [(t, 'scene') for t in i18n.scene_templates() if t not in SC and t not in normS]
-        for i in range(0, len(stodo), 60):
-            got, who = translate_batch(lang, stodo[i:i + 60], {}); used.add('scene:' + who)
+        for i in range(0, len(stodo), 30):
+            got, who = translate_batch(lang, stodo[i:i + 30], {}); used.add('scene:' + who)
             for k, v in got.items():
                 if isinstance(v, str) and v.strip() and k.count('{n}') == v.count('{n}'): SC[k] = v
             json.dump(dict(tb, strings=S, scene=SC), open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -123,7 +125,8 @@ def main(langs):
             prompt = (f"Translate this YouTube Shorts metadata from Korean into {LANGS[lang][0]}. Title under 70 characters, catchy but accurate; "
                       "thumb1/thumb2 are two thumbnail lines, each under " + str(LIMIT[lang]['cap']) + " characters. Keep numbers exact. description and facts are lists: return lists of the same length, line by line. "
                       "Also add 'hashtags': 5 relevant hashtags in that language including #shorts.\nReturn JSON only with the same keys plus hashtags.\n" + json.dumps(src, ensure_ascii=False))
-            got, who = chat(['gemini', 'groq', 'nvidia'], prompt); used.add(who); E[d] = got
+            got, who = chat(['gemini', 'groq', 'nvidia'], prompt); used.add(who)
+            if got.get('title'): E[d] = got
         tb = {'lang': lang, 'keep_english_line': lang == 'ja', 'speed': tb.get('speed') or SPEED[lang], 'strings': S, 'scene': SC, 'episodes': E}
         json.dump(tb, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         log[lang] = {'strings': len(S), 'missing': len(missing), 'too_wide': wide[:10], 'review_fixes': fixes, 'scene': len(SC), 'scene_missing': smiss[:20], 'ai': sorted(used)}
