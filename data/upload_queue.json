@@ -1,36 +1,6 @@
 {
- "updated": "2026-12-22T17:15:26+00:00",
+ "updated": "2026-12-22T17:16:06+00:00",
  "items": [
-  {
-   "id": "bs-story10_training",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story10_training.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story10_training.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story10_training.jpg",
-   "title": "모두가 놀 때 혼자 훈련한 신입의 결말｜로블록스 스토리",
-   "description": "모두가 놀 때 혼자 훈련한 신입, 대회 날 생긴 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "노력",
-    "역전",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-22T07:57:11+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-22T17:15:26+00:00",
-   "method": "google",
-   "youtube_id": "3ATcLjbO2yw",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/3ATcLjbO2yw"
-  },
   {
    "id": "bs-story6_mirror_town",
    "source": "blocksull",
@@ -214,8 +184,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-22T10:50:58+00:00"
+   "status": "uploaded",
+   "added": "2026-12-22T10:50:58+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-22T17:16:06+00:00",
+   "method": "google",
+   "youtube_id": "Xh0AiOop7WQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/Xh0AiOop7WQ"
   },
   {
    "id": "dp-ep014-brake",
@@ -264,6 +240,35 @@
    "youtube_id": "Q_UgWQuFFS0",
    "channel": "blocksull",
    "method": "windsor"
+  },
+  {
+   "id": "bs-story10_training",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story10_training.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story10_training.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story10_training.jpg",
+   "title": "모두가 놀 때 혼자 훈련한 신입의 결말｜로블록스 스토리",
+   "description": "모두가 놀 때 혼자 훈련한 신입, 대회 날 생긴 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "노력",
+    "역전",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "youtube_id": "3ATcLjbO2yw",
+   "youtube_url": "https://youtube.com/shorts/3ATcLjbO2yw",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-22T17:15:26+00:00"
   }
  ]
 }
