@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:38:48+00:00",
+ "updated": "2026-12-22T17:42:01+00:00",
  "items": [
   {
    "id": "bs-story11_red_lamp",
@@ -48,36 +48,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-22T07:57:11+00:00"
-  },
-  {
-   "id": "bs-story8_midnight_jump",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story8_midnight_jump.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story8_midnight_jump.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story8_midnight_jump.jpg",
-   "title": "밤 12시에 절대 점프하면 안 되는 서버｜로블록스 스토리",
-   "description": "밤 12시, 이 서버에서 점프하면 생기는 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "공포",
-    "괴담",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-22T07:57:11+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-22T17:38:48+00:00",
-   "method": "google",
-   "youtube_id": "zXl7JDfY-C4",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/zXl7JDfY-C4"
   },
   {
    "id": "bs-story9_knock",
@@ -220,8 +190,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-22T17:34:24+00:00"
+   "status": "uploaded",
+   "added": "2026-12-22T17:34:24+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-22T17:42:01+00:00",
+   "method": "google",
+   "youtube_id": "v0KiGciNHuU",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/v0KiGciNHuU"
   },
   {
    "id": "dp-ep009-transformer",
@@ -360,6 +336,35 @@
    "channel": "blocksull",
    "method": "google",
    "uploaded_at": "2026-12-22T17:38:19+00:00"
+  },
+  {
+   "id": "bs-story8_midnight_jump",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story8_midnight_jump.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story8_midnight_jump.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story8_midnight_jump.jpg",
+   "title": "밤 12시에 절대 점프하면 안 되는 서버｜로블록스 스토리",
+   "description": "밤 12시, 이 서버에서 점프하면 생기는 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "공포",
+    "괴담",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "youtube_id": "zXl7JDfY-C4",
+   "youtube_url": "https://youtube.com/shorts/zXl7JDfY-C4",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-22T17:38:48+00:00"
   },
   {
    "id": "dp-ep012-fan",
