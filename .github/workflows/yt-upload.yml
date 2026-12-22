@@ -33,7 +33,7 @@ jobs:
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           YT_REFRESH_BEATMACHINE: ${{ secrets.YT_REFRESH_BEATMACHINE }}
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
-          YT_REFRESH_NEW: ${{ secrets.YT_REFRESH_NEW }}
+          YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
         run: |
           [[ "$ITEM" =~ ^[A-Za-z0-9._-]+$ && "$CHANNEL" =~ ^[a-z0-9_]+$ ]] || { echo "잘못된 id/채널"; exit 1; }
           python3 tools/yt_upload/upload.py --id "$ITEM" --channel "$CHANNEL"

@@ -721,7 +721,7 @@ function upQueueBlock() {
     return `<div class="card" style="margin-bottom:10px"><div class="row" style="padding:0;gap:10px">
       ${it.thumb_url ? `<img src="${esc(it.thumb_url)}" alt="" loading="lazy" style="width:54px;height:96px;object-fit:cover;border-radius:8px">` : ""}
       <div class="grow"><div class="t clamp2">${esc(it.title_edit || it.title)}</div>
-      <div class="m"><span class="dot ${dot}"></span>${lb} · ${it.source === "dot" ? "도트 원리" : "로블록스"}${it.channel ? " · " + esc((UPCH.find((c) => c.key === it.channel) || {}).name || it.channel) : ""}</div>
+      <div class="m"><span class="dot ${dot}"></span>${lb} · ${({ dot: "도트 원리", whatif: "만약에", blocksull: "로블록스" })[it.source] || esc(it.source)}${it.channel ? " · " + esc((UPCH.find((c) => c.key === it.channel) || {}).name || it.channel) : ""}</div>
       ${it.status === "failed" && it.error ? `<div class="m" style="color:var(--bad,#d33)">${esc(it.error)}</div>` : ""}
       ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>

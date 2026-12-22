@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
 REPO = "gogonaver12-bot/link"
-SOURCES = {"blocksull": "blocksull-media", "dot": "dot-principle-media"}
+SOURCES = {"blocksull": "blocksull-media", "dot": "dot-principle-media", "whatif": "beatscience-media"}
 ALREADY = {"bs-ep01_admin": "Q_UgWQuFFS0"}  # 2026-12-22 Windsor로 블록sull에 올린 1화
 
 
@@ -38,16 +38,29 @@ def raw(branch, path):
     return f"https://raw.githubusercontent.com/{REPO}/{branch}/{path}"
 
 
+META_LINES = ("태그:", "고정 댓글", "관련 동영상", "올릴 시간")
+
+
 def parse_upload_txt(txt):
-    """도트 원리 upload.txt: 첫 줄 제목, 빈 줄 뒤 설명, 마지막 # 줄은 태그."""
+    """upload.txt: 첫 줄 제목, 다음은 설명(# 해시태그 줄 포함). '태그:' 줄이 있으면 그걸 태그로,
+    없으면 마지막 # 줄을 태그로. '고정 댓글·관련 동영상·올릴 시간' 같은 메모 줄은 설명에서 뺀다."""
     lines = txt.strip("\n").split("\n")
     title = lines[0].strip()
-    body = "\n".join(lines[1:]).strip()
-    tags = []
-    last = body.split("\n")[-1] if body else ""
-    if last.strip().startswith("#"):
-        tags = [t.lstrip("#") for t in last.split() if t.startswith("#")]
-    return title, body, tags
+    body, tags = [], []
+    for ln in lines[1:]:
+        t = ln.strip()
+        if t.startswith("태그:"):
+            tags = [x.strip().lstrip("#") for x in t[3:].replace("，", ",").split(",") if x.strip()]
+            continue
+        if t.startswith(META_LINES):
+            continue
+        body.append(ln)
+    desc = "\n".join(body).strip()
+    if not tags:
+        hl = [x for x in desc.split("\n") if x.strip().startswith("#")]
+        if hl:
+            tags = [w.lstrip("#") for w in hl[-1].split() if w.startswith("#")]
+    return title, desc, tags
 
 
 def items_blocksull(ref, branch):
@@ -71,7 +84,7 @@ def items_blocksull(ref, branch):
                "tags": meta.get("tags", [])}
 
 
-def items_dot(ref, branch):
+def items_dot(ref, branch, prefix="dp", source="dot"):
     files = git("ls-tree", "-r", "--name-only", ref).split()
     for f in files:
         if not f.endswith("/video.mp4"):
@@ -82,7 +95,7 @@ def items_dot(ref, branch):
         if t:
             title, desc, tags = parse_upload_txt(t)
         thumb = next((folder + "/" + n for n in ("thumb.png", "thumb.jpg") if folder + "/" + n in files), "")
-        yield {"id": f"dp-{folder}", "source": "dot", "branch": branch, "path": f,
+        yield {"id": f"{prefix}-{folder}", "source": source, "branch": branch, "path": f,
                "video_url": raw(branch, f), "thumb_url": raw(branch, thumb) if thumb else "",
                "title": title, "description": desc, "tags": tags}
 
@@ -96,7 +109,7 @@ def main():
         if not ref:
             print(f"⚠️ {branch} 브랜치를 못 받음 — 건너뜀")
             continue
-        gen = items_blocksull(ref, branch) if src == "blocksull" else items_dot(ref, branch)
+        gen = items_blocksull(ref, branch) if src == "blocksull" else items_dot(ref, branch, "dp" if src == "dot" else "bsci", src)
         for it in gen:
             seen.add(it["id"])
             prev = keep.get(it["id"], {})

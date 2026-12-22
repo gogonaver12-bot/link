@@ -61,7 +61,7 @@ def via_uploadpost(it, ch, video, key):
     fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("platform[]", "youtube"),
               ("title", shorts_title(it)), ("youtube_title", shorts_title(it)),
               ("description", it.get("description", "")), ("privacyStatus", it.get("privacy", "public")),
-              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", "20" if it["source"] == "blocksull" else "27")]
+              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", {"blocksull": "20", "whatif": "28"}.get(it["source"], "27"))]
     fields += [("tags[]", t) for t in it.get("tags", [])]
     body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
     code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
@@ -80,7 +80,7 @@ def via_google(it, ch, video, refresh):
         raise RuntimeError(f"구글 로그인 갱신 실패 {code} — 채널을 다시 연결해 주세요")
     access = json.loads(r)["access_token"]
     meta = {"snippet": {"title": shorts_title(it), "description": it.get("description", ""), "tags": it.get("tags", []),
-                        "categoryId": "20" if it["source"] == "blocksull" else "27", "defaultLanguage": "ko"},
+                        "categoryId": {"blocksull": "20", "whatif": "28"}.get(it["source"], "27"), "defaultLanguage": "ko"},
             "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     code, h, r = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                       json.dumps(meta).encode(), {"Authorization": f"Bearer {access}", "Content-Type": "application/json; charset=UTF-8",

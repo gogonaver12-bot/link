@@ -3,6 +3,6 @@
   "channels": [
     {"key": "beatmachine", "name": "비트 머신 (도트 원리·비트)", "sources": ["dot"], "uploadpost_user": "beatmachine"},
     {"key": "blocksull", "name": "블록sull (로블록스 썰)", "sources": ["blocksull"], "uploadpost_user": "blocksull"},
-    {"key": "new", "name": "세 번째 채널 (정하면 바꾸기)", "sources": [], "uploadpost_user": "new"}
+    {"key": "beatscience", "name": "비트 사이언스 (만약에 시리즈)", "sources": ["whatif"], "uploadpost_user": "beatscience"}
   ]
 }
