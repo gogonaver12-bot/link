@@ -11,7 +11,8 @@ function newsOn(newsList, day, back = 5) { // day 장 마감 뒤 판단: day까�
   return { good: g, bad: b, covered: newsList.length && newsList.at(-1).at <= end };
 }
 function features(rows, t, newsList, p = {}) {
-  const c = rows.slice(0, t + 1).map(r => r.close), v = rows.slice(0, t + 1).map(r => r.vol);
+  const s0 = Math.max(0, t - 320); // 계산에 필요한 최근 320일만 (속도)
+  const c = rows.slice(s0, t + 1).map(r => r.close), v = rows.slice(s0, t + 1).map(r => r.vol);
   const k = p.flowDays || 3, w = rows.slice(Math.max(0, t - k + 1), t + 1);
   const frgn = w.reduce((s, r) => s + (r.frgn || 0), 0), inst = w.reduce((s, r) => s + (r.inst || 0), 0);
   const nw = newsList ? newsOn(newsList, rows[t].d) : { good: [], bad: [], covered: false };

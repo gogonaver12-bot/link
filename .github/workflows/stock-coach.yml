@@ -11,7 +11,7 @@ jobs:
   run:
     if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,7 +26,7 @@ jobs:
           GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
         run: |
-          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js && node review.js;; review) node review.js;; probe) node probe.js;; *) node daily.js;; esac
+          case "${{ github.event.inputs.job }}" in backtest) node backtest2y.js && node review.js;; review) node review.js;; yearly) node yearly.js;; probe) node probe.js;; *) node daily.js;; esac
       - name: save results
         run: |
           git config user.name "stock-coach-bot"
