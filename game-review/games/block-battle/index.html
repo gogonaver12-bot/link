@@ -1363,14 +1363,14 @@ R.partyStrike = async C => { const hs = D.heroes; for (let i = 0; i < C.hits.len
 //  4) 공통 원인: 흔들림·바람은 하나의 시계(D.t)에서
 const Q = v => Math.round(v * RES) / RES, U = 1 / RES;
 function px(c, x, y, w = U, h = U) { c.fillRect(Q(x), Q(y), w, h); }
-function lineQ(c, x0, y0, x1, y1, w = U) { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * RES)); for (let i = 0; i <= n; i++) { const t = i / n; px(c, x0 + (x1 - x0) * t - w / 2 + U / 2, y0 + (y1 - y0) * t - w / 2 + U / 2, w, w); } }
+function lineQ(c, x0, y0, x1, y1, w = 2 * U) { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) * RES)); for (let i = 0; i <= n; i++) { const t = i / n; px(c, x0 + (x1 - x0) * t - w / 2 + U / 2, y0 + (y1 - y0) * t - w / 2 + U / 2, w, w); } }
 function polyQ(c, pts) { // 다각형 채우기 (기기 픽셀 줄 단위)
   let y0 = 1e9, y1 = -1e9; for (const p of pts) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
   for (let y = Q(y0); y <= y1; y += U) { const xs = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if ((a[1] <= y && b[1] > y) || (b[1] <= y && a[1] > y)) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); }
     xs.sort((p, q) => p - q); for (let i = 0; i + 1 < xs.length; i += 2) c.fillRect(Q(xs[i]), y, Math.max(U, Q(xs[i + 1]) - Q(xs[i])), U); }
 }
 function discQ(c, x, y, r, sq = 1) { for (let yy = -r; yy <= r; yy += U) { const w = Math.sqrt(Math.max(0, r * r - yy * yy)); c.fillRect(Q(x - w), Q(y + yy * sq), Math.max(U, Q(w * 2)), U); } }
-function ringQ(c, x, y, r, th = U, sq = 1, gap = 0, rot = 0) { const n = Math.max(16, Math.round(r * 6.3 * RES)); for (let i = 0; i < n; i++) { const a = rot + i / n * Math.PI * 2; if (gap && ((i * 13) % 17) / 17 < gap) continue; px(c, x + Math.cos(a) * r, y + Math.sin(a) * r * sq, th, th); } }
+function ringQ(c, x, y, r, th = 2 * U, sq = 1, gap = 0, rot = 0) { const n = Math.max(16, Math.round(r * 6.3 * RES)); for (let i = 0; i < n; i++) { const a = rot + i / n * Math.PI * 2; if (gap && ((i * 13) % 17) / 17 < gap) continue; px(c, x + Math.cos(a) * r, y + Math.sin(a) * r * sq, th, th); } }
 const hold2 = (t, fps = 30) => Math.floor(t * fps) / fps; // 계단식 시간 (두 칸 유지)
 function addU(fn, life) { const e = { t: 'custom', fn, life, age: 0 }; FX.S.under.push(e); return e; }
 const add2 = (fn, life) => FX.custom(fn, life);
@@ -1378,7 +1378,7 @@ const add2 = (fn, life) => FX.custom(fn, life);
 // ---- 고운 입자 (기기 1px) ----
 const VP = []; let vpT = 0;
 function vp(x, y, o = {}) { const n = o.n || 10; for (let i = 0; i < n; i++) { const a = o.dir == null ? Math.random() * 6.283 : o.dir + (Math.random() - 0.5) * (o.spread == null ? 1 : o.spread); const s = rnd((o.spd || 80) * 0.3, o.spd || 80);
-  VP.push({ x: x + rnd(-(o.jx || 0), o.jx || 0), y: y + rnd(-(o.jy || 0), o.jy || 0), vx: Math.cos(a) * s + (o.vx || 0), vy: Math.sin(a) * s + (o.vy || 0), g: o.grav == null ? 40 : o.grav, drag: o.drag == null ? 2 : o.drag, age: -(o.delay ? rnd(0, o.delay) : 0), life: rnd(o.life || 0.6, (o.life || 0.6) * 1.5), ramp: o.ramp || 'light', sz: o.size || 1, streak: o.streak || 0, add: o.add !== false, shape: o.shape, floor: o.floor, to: o.to, spin: rnd(-6, 6), rot: rnd(0, 6.28) }); } if (VP.length > 1600) VP.splice(0, VP.length - 1600); }
+  VP.push({ x: x + rnd(-(o.jx || 0), o.jx || 0), y: y + rnd(-(o.jy || 0), o.jy || 0), vx: Math.cos(a) * s + (o.vx || 0), vy: Math.sin(a) * s + (o.vy || 0), g: o.grav == null ? 40 : o.grav, drag: o.drag == null ? 2 : o.drag, age: -(o.delay ? rnd(0, o.delay) : 0), life: rnd(o.life || 0.6, (o.life || 0.6) * 1.5), ramp: o.ramp || 'light', sz: o.size || 2, streak: o.streak || 0, add: o.add !== false, shape: o.shape, floor: o.floor, to: o.to, spin: rnd(-6, 6), rot: rnd(0, 6.28) }); } if (VP.length > 1600) VP.splice(0, VP.length - 1600); }
 function vpSuck(x, y, r, o = {}) { // 바깥에서 한 점으로 빨려드는 입자 (예비동작)
   const n = o.n || 3; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, rr = r * rnd(0.7, 1.2); VP.push({ x: x + Math.cos(a) * rr, y: y + Math.sin(a) * rr * (o.sq || 0.8), vx: 0, vy: 0, g: 0, drag: 0, age: 0, life: o.life || 0.32, ramp: o.ramp, sz: o.size || 1, streak: 1, add: true, to: [x, y] }); } }
 function vpStep() { const t = FX.S.time; let dt = t - vpT; vpT = t; if (dt <= 0 || dt > 0.1) return;
@@ -1411,7 +1411,7 @@ function glyph(c, k, x, y, s, rot = 0) { const R2 = (px_, py_) => [x + (px_ * Ma
 function sigil(x, y, o = {}) { const life = o.life || 1, r = o.r || 20, sq = o.sq == null ? 0.4 : o.sq, kind = o.kind || 'light', ramp = o.ramp || 'light';
   const draw = (c, t) => { const g = Math.min(1, t / 0.25), out = t > 0.8 ? (1 - t) / 0.2 : 1; c.globalCompositeOperation = 'lighter'; const rot = hold2(t * life, 15) * (o.spin || 0.8) * (o.dir || 1); c.globalAlpha = out;
     const col = RAMPS[ramp]; const n = Math.round(r * 6.3 * RES * g);
-    for (let i = 0; i < n; i++) { const a = rot + i / (r * 6.3 * RES) * 6.283; c.fillStyle = col[2]; px(c, x + Math.cos(a) * r, y + Math.sin(a) * r * sq); c.fillStyle = col[3]; px(c, x + Math.cos(a) * r * 0.78, y + Math.sin(a) * r * 0.78 * sq); }
+    for (let i = 0; i < n; i++) { const a = rot + i / (r * 6.3 * RES) * 6.283; c.fillStyle = col[3]; px(c, x + Math.cos(a) * r - U, y + Math.sin(a) * r * sq - U, U * 3, U * 2); c.fillStyle = col[1]; px(c, x + Math.cos(a) * r, y + Math.sin(a) * r * sq, U, U); c.fillStyle = col[2]; px(c, x + Math.cos(a) * r * 0.78, y + Math.sin(a) * r * 0.78 * sq, U * 2, U * 2); }
     if (g >= 1) { c.fillStyle = col[1];
       const P = (a, rr) => [x + Math.cos(a + rot * -1.5) * rr, y + Math.sin(a + rot * -1.5) * rr * sq];
       if (kind === 'light') { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; const p = P(a, r * 0.76), q = P(a + Math.PI / 4 * 3, r * 0.76); lineQ(c, p[0], p[1], q[0], q[1]); } }
@@ -1447,9 +1447,11 @@ async function back2(C) { const h = C.h; if (!h) return; const lx = h.lx, ly = h
 function climax(x, y, ramp, p = 1, o = {}) {
   FX.hitstop(55 + 55 * p); FX.flash(1 + Math.round(p), '#ffffff'); FX.shake(0.25 + 0.4 * p); SFX.boom(0.4 + 0.5 * p);
   add2((c, t) => { c.globalCompositeOperation = 'lighter'; const col = RAMPS[ramp]; // 들쭉날쭉 번쩍 (1~2프레임)
-    if (t < 0.18) { c.fillStyle = '#ffffff'; const n = 9, pts = []; for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n + 0.2, r = (i % 2 ? 0.35 : 1) * 26 * p * (0.7 + 0.3 * ((i * 7) % 5) / 5); pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r * 0.85]); } polyQ(c, pts); }
-    const r = 6 + 44 * p * ease.out(t); c.fillStyle = col[t < 0.4 ? 1 : 3]; ringQ(c, x, y, r, U * (t < 0.5 ? 3 : 2), 0.9, t > 0.5 ? (t - 0.5) * 1.8 : 0);
-    c.fillStyle = col[2]; ringQ(c, x, y, r * 0.62, U, 0.9, t > 0.3 ? t : 0, 1); c.globalCompositeOperation = 'source-over'; }, 0.42);
+    const fr = Math.floor(t * 0.42 * 60 / 3); if (fr < 4) { const L = 26 * p * [1, 0.8, 0.55, 0.3][fr], th = Math.max(2, Math.round(5 * p * [1, 0.8, 0.6, 0.4][fr])) * U;
+      c.fillStyle = fr < 2 ? '#ffffff' : col[1]; c.fillRect(Q(x - L), Q(y - th / 2), Q(L * 2), th); c.fillRect(Q(x - th / 2), Q(y - L * 0.85), th, Q(L * 1.7)); c.fillStyle = col[2]; const d = L * 0.45; for (const [sx2, sy2] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) lineQ(c, x, y, x + sx2 * d, y + sy2 * d * 0.85, th * 0.7);
+      c.fillStyle = '#ffffff'; discQ(c, x, y, (8 - fr * 2) * p); }
+    const r = 6 + 44 * p * ease.out(t); c.fillStyle = col[t < 0.4 ? 1 : 3]; ringQ(c, x, y, r, U * (t < 0.5 ? 4 : 2), 0.9, t > 0.5 ? (t - 0.5) * 1.8 : 0);
+    c.fillStyle = col[2]; ringQ(c, x, y, r * 0.62, U * 2, 0.9, t > 0.3 ? t : 0, 1); c.globalCompositeOperation = 'source-over'; }, 0.42);
   vp(x, y, { n: Math.round(30 * p), spd: 230 * p, ramp, life: 0.5, streak: 1.4, grav: 60 });
   vp(x, y, { n: Math.round(10 * p), spd: 120 * p, ramp: o.debris || 'stone', life: 0.9, shape: 'shard', size: 2, grav: 260, floor: o.floor || y + 20, add: false });
   vp(x, y, { n: Math.round(12 * p), spd: 40, ramp: 'smoke', life: 1.1, size: 3, grav: -18, add: false, jx: 6, jy: 4 }); }
@@ -1489,8 +1491,10 @@ function beam(x, y1, o = {}) { const life = o.life || 0.8, w0 = o.w || 16, ramp 
     c.fillStyle = col[2]; ringQ(c, x, y1, w * 0.9 + t * 14, U * 2, 0.28); c.fillStyle = col[1]; discQ(c, x, y1, w * 0.55 * open, 0.3); c.globalCompositeOperation = 'source-over'; }, life); }
 // 실루엣 (불새·용 머리·거인 손…): 점 목록을 크기·위치에 맞춰 그리고 색은 위아래로 단계
 function silhouette(pts, x, y, s, o = {}) { const life = o.life || 0.8, ramp = o.ramp || 'fire'; add2((c, t) => { const k = o.move ? o.move(t) : [0, 0, 1]; const ss = s * k[2]; const P = pts.map(p => [x + k[0] + p[0] * ss * (o.flip ? -1 : 1), y + k[1] + p[1] * ss]);
-    c.globalCompositeOperation = 'lighter'; c.globalAlpha = t > 0.75 ? (1 - t) / 0.25 : 1; const col = RAMPS[ramp]; c.fillStyle = col[4]; polyQ(c, P.map(p => [p[0], p[1] + U * 2])); c.fillStyle = col[3]; polyQ(c, P); c.fillStyle = col[2]; polyQ(c, P.map(p => [x + k[0] + (p[0] - x - k[0]) * 0.7, y + k[1] + (p[1] - y - k[1]) * 0.7]));
-    c.fillStyle = col[1]; polyQ(c, P.map(p => [x + k[0] + (p[0] - x - k[0]) * 0.38, y + k[1] + (p[1] - y - k[1]) * 0.38])); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; if (o.each) o.each(P, t); }, life); }
+    c.globalAlpha = t > 0.75 ? (1 - t) / 0.25 : 1; const col = o.pal || RAMPS[ramp]; const S_ = f => P.map(p => [x + k[0] + (p[0] - x - k[0]) * f, y + k[1] + (p[1] - y - k[1]) * f + (1 - f) * (o.solid ? 2 : 0)]);
+    if (o.solid) { c.fillStyle = '#0e0a12'; polyQ(c, P.map(p => [p[0] + U * 2, p[1] + U * 2])); c.fillStyle = col[2]; polyQ(c, P); c.fillStyle = col[3]; polyQ(c, S_(0.9)); c.fillStyle = col[4]; polyQ(c, S_(0.55)); }
+    else { c.globalCompositeOperation = 'lighter'; c.fillStyle = col[4]; polyQ(c, P.map(p => [p[0], p[1] + U * 2])); c.fillStyle = col[3]; polyQ(c, P); c.fillStyle = col[2]; polyQ(c, S_(0.7)); c.fillStyle = col[1]; polyQ(c, S_(0.38)); }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; if (o.each) o.each(P, t); }, life); }
 const PHOENIX = [[-14, 0], [-6, -3], [-2, -8], [0, -4], [4, -14], [8, -10], [6, -4], [12, -2], [16, 0], [10, 2], [4, 3], [0, 8], [-4, 4], [-10, 5]];
 const DRAGON = [[-12, -2], [-4, -6], [2, -10], [3, -6], [8, -7], [14, -3], [18, -1], [12, 1], [16, 4], [8, 4], [2, 6], [-6, 6], [-12, 3]];
 const WOLFTREE = [[-3, 0], [-2, -10], [-6, -14], [-2, -13], [0, -18], [2, -13], [6, -14], [2, -10], [3, 0]];
@@ -1502,12 +1506,12 @@ R2.holySlash = async C => { const f = C.main, [x, y] = foeCenter(f); await antic
   vp(x, y, { n: 10, spd: 1, ramp: 'light', life: 0.3, grav: 0, shape: 'star4', size: 3, jx: 14, jy: 10 }); await comet(sx, sy, x, y, { time: 0.2, ramp: 'light', size: 3, arc: 8 });
   glyphBurst(x, y, 'star', 'light', 1.4); C.impact(1); crescent(x, y, { r: 18 * C.s, ramp: 'light', a0: -2.4, a1: 0.7 }); vp(x, y, { n: 14, spd: 70, ramp: 'light', shape: 'star4', size: 2, grav: -10, life: 0.8 }); await wait(260); };
 R2.pillar = async C => { const f = C.main, [x] = foeCenter(f); sigil(f.x, groundOf(f), { r: 22 * C.s, kind: 'light', ramp: 'light', life: 1.3, under: 1 }); await antic(C, 360, { kind: 'light' }); release(C, 1.3);
-  add2((c, t) => { c.globalCompositeOperation = 'lighter'; c.fillStyle = '#fff0a0'; const yy = -10 + 40 * ease.out(Math.min(1, t * 2)); glyph(c, 'crescent', x, yy, 2.2); c.globalCompositeOperation = 'source-over'; }, 0.6); SFX.holy(); await wait(300);
-  beam(x, groundOf(f), { w: 18 * C.s, life: 0.85, ramp: 'light' }); climax(x, f.y - fh(f) * 0.4, 'light', 0.9 * C.s, { debris: 'light' }); FX.invert(1); C.impact(1, { power: 0.9, dir: -Math.PI / 2 }); scorch(f.x, groundOf(f), 'light', 18);
+  add2((c, t) => { c.globalCompositeOperation = 'lighter'; c.fillStyle = '#fff0a0'; const yy = -10 + 40 * ease.out(Math.min(1, t * 2)); c.fillStyle = '#e8faff'; glyph(c, 'crescent', x, yy, 3.4); c.fillStyle = '#ffffff'; glyph(c, 'crescent', x - 1, yy - 1, 2.6); c.globalCompositeOperation = 'source-over'; }, 0.6); SFX.holy(); await wait(300);
+  beam(x, groundOf(f), { w: 28 * C.s, life: 0.85, ramp: 'water' }); climax(x, f.y - fh(f) * 0.4, 'light', 0.9 * C.s, { debris: 'light' }); FX.invert(1); C.impact(1, { power: 0.9, dir: -Math.PI / 2 }); scorch(f.x, groundOf(f), 'light', 18);
   for (let i = 0; i < 5; i++) { vp(x, groundOf(f), { n: 6, spd: 70, dir: -Math.PI / 2, spread: 0.5, ramp: 'light', shape: 'star4', size: 2, grav: -40, life: 0.9, jx: 8 }); await wait(70); } await wait(150); };
 R2.archangel = async C => { FX.dim(0.7, 0.3); SFX.holy(); await antic(C, 300, { kind: 'light', r: 22 }); release(C, 1.5);
-  add2((c, t) => { c.globalCompositeOperation = 'lighter'; const cx = 120, cy = 50, rot = hold2(t, 20) * 3; for (let arm = 0; arm < 4; arm++) for (let i = 0; i < 90; i++) { const f2 = i / 90, a = rot + arm * 1.571 + f2 * 4.2, r = f2 * 70 * Math.min(1, t * 2.5); c.fillStyle = RAMPS.shadow[1 + Math.floor(f2 * 3)]; if (i % 3 === 0) c.fillStyle = RAMPS.light[1]; px(c, cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.45, U * 2, U); } c.fillStyle = '#ffffff'; discQ(c, cx, cy, 4 * Math.min(1, t * 3), 0.6); c.globalCompositeOperation = 'source-over'; }, 1.6);
-  await wait(450); for (const f of C.tgts) { const [x, y] = foeCenter(f); comet(x + 50, -20, x, y, { time: 0.32, ramp: 'light', size: 4, trail: 'shadow' }).then(() => { climax(x, y, 'light', 0.8 * C.s); C.impactFoe(f, { power: 0.9 }); scorch(f.x, groundOf(f), 'light', 16); }); await wait(140); }
+  add2((c, t) => { c.globalCompositeOperation = 'lighter'; const cx = 120, cy = 50, rot = hold2(t, 20) * 3; for (let arm = 0; arm < 4; arm++) for (let i = 0; i < 90; i++) { const f2 = i / 90, a = rot + arm * 1.571 + f2 * 4.2, r = f2 * 70 * Math.min(1, t * 2.5); const shrink = t > 0.45 ? Math.max(0, 1 - (t - 0.45) / 0.2) : 1; const rr2 = r * shrink; c.fillStyle = ['#7b2cbf', '#9a5af0', '#e0aaff', '#fff0a0'][Math.floor(f2 * 4)]; px(c, cx + Math.cos(a) * rr2 - U, cy + Math.sin(a) * rr2 * 0.45 - U, U * (4 - Math.floor(f2 * 2)), U * 3); } c.fillStyle = '#ffffff'; discQ(c, cx, cy, (5 + 4 * Math.sin(hold2(t, 15) * 20)) * Math.min(1, t * 3) * (t > 0.6 ? Math.max(0, 1 - (t - 0.6) * 4) : 1), 0.6); c.globalCompositeOperation = 'source-over'; }, 1.6);
+  await wait(450); for (const f of C.tgts) { const [x, y] = foeCenter(f); comet(120, 50, x, y, { time: 0.26, ramp: 'shadow', size: 6, trail: 'light' }).then(() => { climax(x, y, 'shadow', 1.1 * C.s); C.impactFoe(f, { power: 0.9 }); scorch(f.x, groundOf(f), 'light', 16); }); await wait(140); }
   await wait(420); for (let i = 0; i < 26; i++) vp(rnd(20, 220), -4, { n: 1, dir: Math.PI / 2, spread: 0.3, spd: 50, grav: 25, ramp: 'light', life: 1.4, shape: 'star4', size: 2 }); await wait(300); };
 function glyphBurst(x, y, k, ramp, s) { add2((c, t) => { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - t; c.fillStyle = RAMPS[ramp][t < 0.3 ? 0 : 2]; glyph(c, k, x, y, s * (1 + t * 1.5), t * 1.5); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }, 0.35); }
 // --- 리라 (음유시인, 빛·회복) ---
@@ -1521,19 +1525,19 @@ R2.sanctuary = async C => { await antic(C, 260, { kind: 'light' }); release(C); 
   notes(cx - 30, cy + 10, cx, cy - 30, 6, 'light', 16); await wait(380); const f = C.main, [x, y] = foeCenter(f); zap(cx + 20, cy - 10, x, y, { ramp: 'light', life: 0.22, jit: 4, branch: 0 }); C.impact(1, { power: 0.5 }); await wait(520); };
 R2.miracle = async C => { FX.dim(0.55, 0.3); await antic(C, 320, { kind: 'light', r: 22 }); release(C, 1.4); SFX.holy(); const [cx, cy] = partyCenter();
   for (let k = 0; k < 3; k++) add2((c, t) => { c.globalCompositeOperation = 'lighter'; c.fillStyle = RAMPS.light[1 + k]; ringQ(c, cx, cy - 46 - k * 3, 14 + k * 6, U * 2, 0.3, 0, t * (k % 2 ? -3 : 3)); c.globalCompositeOperation = 'source-over'; }, 1.6);
-  add2((c, t) => { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.25 * Math.sin(Math.PI * t); for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (i - 4) * 0.16 + Math.sin(hold2(t, 10) * 4) * 0.03; c.fillStyle = '#fff0a0'; lineQ(c, cx, cy - 52, cx + Math.cos(a) * 160, cy - 52 + Math.sin(a) * -160, U * 6); } c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }, 1.6);
+  for (const hh of D.heroes) beam(hh.x, hh.y + 1, { w: 12, life: 1.1, ramp: 'heal', y0: -10 });
   await wait(300); for (let i = 0; i < 18; i++) { vp(rnd(10, 230), -6, { n: 1, dir: Math.PI / 2, spread: 0.2, spd: 60, grav: 20, ramp: 'light', life: 1.4, shape: 'note', size: 2 }); }
-  for (const f of C.tgts) { const [x, y] = foeCenter(f); beam(x, groundOf(f), { w: 10, life: 0.5, ramp: 'light' }); C.impactFoe(f, { power: 0.6 }); await wait(110); } notes(cx, cy - 50, cx, cy, 8, 'heal', 26); await wait(700); };
+  for (const f of C.tgts) { const [x, y] = foeCenter(f); beam(x, groundOf(f), { w: 20, life: 0.6, ramp: 'light' }); climax(x, y, 'light', 0.6); C.impactFoe(f, { power: 0.6 }); await wait(110); } notes(cx, cy - 50, cx, cy, 8, 'heal', 26); await wait(700); };
 // --- 벨라 (화염 소환사) ---
 R2.fireball = async C => { await antic(C, 240, { kind: 'fire' }); release(C); const [sx, sy] = sock(C.h); const T = C.tgts.length ? C.tgts : [C.main]; SFX.fire();
   glyphBurst(sx, sy, 'star', 'fire', 0.8); const ps = T.map((f, i) => { const [x, y] = foeCenter(f); return wait(i * 70).then(() => comet(sx, sy, x, y, { time: 0.26, ramp: 'fire', size: 4, arc: 14 + i * 6, trail: 'ember' })).then(() => { climax(x, y, 'fire', 0.55); C.impactFoe(f, { power: 0.5 }); scorch(f.x, groundOf(f), 'fire', 11); }); });
   await Promise.all(ps); await wait(220); };
-R2.meteor = async C => { FX.dim(0.5, 0.3); FX.tint('#ff3a10', 0.25); await antic(C, 320, { kind: 'fire', r: 20 }); release(C, 1.3); const T = C.tgts.length ? C.tgts : [C.main];
-  sigil(150, 26, { r: 34, kind: 'fire', ramp: 'fire', life: 1.4, sq: 0.35, spin: 1.5 }); for (let i = 0; i < 3; i++) glyphBurst(130 + i * 20, 22, 'bat', 'shadow', 1); await wait(380);
+R2.meteor = async C => { FX.dim(0.5, 0.3); FX.tint('#ff3a10', 0.25); await antic(C, 240, { kind: 'fire', r: 20 }); release(C, 1.3); const T = C.tgts.length ? C.tgts : [C.main];
+  sigil(170, 24, { r: 38, kind: 'fire', ramp: 'fire', life: 1.2, sq: 0.35, spin: 1.5 }); for (let i = 0; i < 4; i++) glyphBurst(140 + i * 20, 20, 'bat', 'blood', 1.6); await wait(200);
   for (const f of T) { const [x, y] = foeCenter(f); sigil(f.x, groundOf(f), { r: 14, kind: 'fire', ramp: 'fire', life: 0.6, under: 1 }); }
-  await wait(160); const ps = T.map((f, i) => { const [x, y] = foeCenter(f); return wait(i * 120).then(() => comet(x + 40, 20, x, y, { time: 0.3, ramp: 'fire', size: 6, trail: 'ember' })).then(() => { climax(x, y, 'fire', 1 * C.s, { floor: groundOf(f) }); C.impactFoe(f, { power: 0.85 }); scorch(f.x, groundOf(f), 'fire', 18); }); }); await Promise.all(ps); await wait(320); };
+  await wait(60); const ps = T.map((f, i) => { const [x, y] = foeCenter(f); return wait(i * 110).then(() => comet(x + 60, -20, x, y, { time: 0.28, ramp: 'blood', size: 9, trail: 'ember' })).then(() => { climax(x, y, 'fire', 1 * C.s, { floor: groundOf(f) }); C.impactFoe(f, { power: 0.85 }); scorch(f.x, groundOf(f), 'fire', 18); }); }); await Promise.all(ps); await wait(320); };
 R2.phoenix = async C => { FX.dim(0.65, 0.3); FX.tint('#ff6a10', 0.4); await antic(C, 340, { kind: 'fire', r: 22 }); release(C, 1.6); SFX.fire();
-  silhouette(PHOENIX, -30, 120, 3.2, { life: 1.1, ramp: 'fire', move: t => [ease.inOut(t) * 300, -Math.sin(t * Math.PI) * 20, 1 + 0.1 * Math.sin(hold2(t, 15) * 30)], each: (P, t) => { if (Math.random() < 0.9) vp(P[0][0], P[0][1], { n: 3, spd: 40, ramp: 'ember', life: 0.6, grav: -20 }); } });
+  silhouette(PHOENIX, -40, 118, 4.4, { life: 1.1, ramp: 'fire', move: t => [ease.inOut(t) * 320, -Math.sin(t * Math.PI) * 22, 1 + 0.14 * (Math.floor(t * 12) % 2)], each: (P, t) => { if (Math.random() < 0.9) vp(P[0][0], P[0][1], { n: 5, spd: 50, ramp: 'ember', life: 0.7, grav: -20, size: 3 }); vp(P[4][0], P[4][1], { n: 2, spd: 30, ramp: 'fire', life: 0.5, grav: -10 }); } });
   const T = C.tgts.length ? C.tgts : [C.main]; await wait(360); for (const f of T) { const [x, y] = foeCenter(f); climax(x, y, 'fire', 0.8 * C.s); C.impactFoe(f, { power: 0.9 }); scorch(f.x, groundOf(f), 'fire', 16); await wait(110); }
   await wait(380); vp(120, 100, { n: 40, spd: 120, ramp: 'ember', life: 1, grav: 30, size: 2 }); await wait(200); };
 // --- 드락 (용기사, 불·창) ---
@@ -1543,7 +1547,7 @@ R2.axeSpin = async C => { const f = C.main; await dash2(C, f); const [x, y] = fo
   spearThrust(x, y, 'fire'); climax(x, y, 'fire', 0.5); C.rest(); scorch(f.x, groundOf(f), 'fire', 10); await wait(160); await back2(C); };
 R2.rageStrike = async C => { const f = C.main, h = C.h, [x, y] = foeCenter(f); FX.tint('#ff2a2a', 0.3); await antic(C, 240, { kind: 'fire' }); release(C, 1.4);
   if (h) { const lx0 = h.lx; for (let i = 1; i <= 8; i++) { ghost(h, { col: '#ff6a2a' }); h.lx = (f.x - 24 - h.x) * ease.out(i / 8); h.ly = -40 * Math.sin(i / 8 * Math.PI * 0.9); await wait(18); } }
-  silhouette(DRAGON, x - 30, y - 6, 1.8, { life: 0.45, ramp: 'fire', move: t => [ease.out(t) * 30, 0, 1] }); await wait(90);
+  silhouette(DRAGON, x - 34, y - 6, 2.4, { life: 0.5, ramp: 'fire', move: t => [ease.out(t) * 30, 0, 1] }); await wait(90);
   beam(x, groundOf(f), { w: 14, life: 0.5, ramp: 'fire', y0: y - 50 }); climax(x, y, 'fire', 1 * C.s, { floor: groundOf(f) }); C.impact(1, { power: 1, dir: Math.PI / 2 }); scorch(f.x, groundOf(f), 'fire', 20); await wait(240); if (h) { h.ly = 0; await back2(C); } };
 R2.bloodFrenzy = async C => { FX.dim(0.6, 0.2); FX.tint('#ff1a2a', 0.5); const f0 = C.main; await dash2(C, f0); for (let i = 0; i < C.hits.length; i++) { const f = foeD(C.hits[i].foe) || C.main, [x, y] = foeCenter(f);
   if (i % 2) spearThrust(x, y + rnd(-6, 6), 'fire', 28); else crescent(x, y, { r: 18, a0: -3 + i, a1: i, ramp: 'blood', th: 4, life: 0.18 }); SFX.whoosh(); C.impact(1, { power: 0.4 }); if (C.h) ghost(C.h, { col: '#ff3a2a' }); await wait(90); }
@@ -1593,7 +1597,7 @@ R2.worldTree = async C => { FX.dim(0.4, 0.3); await antic(C, 260, { kind: 'wind'
   await wait(420); for (let i = 0; i < 24; i++) vp(rnd(0, 130), 100 + rnd(-20, 10), { n: 1, dir: Math.PI / 2, spread: 0.6, spd: 30, grav: 20, ramp: 'heal', shape: 'leaf', size: 2, life: 1.2 });
   for (const f of C.tgts) { for (let v = 0; v < 2; v++) vineGrow(f.x + (v - 0.5) * 8, groundOf(f), fh(f) * 0.6, 0.8, 0.8); C.impactFoe(f, { power: 0.5 }); await wait(90); } await wait(500); };
 R2.earthGiant = async C => { FX.dim(0.65, 0.3); await antic(C, 300, { kind: 'wind', r: 22 }); release(C, 1.5); FX.shake(0.5); SFX.stone(); const T = C.tgts.length ? C.tgts : [C.main];
-  silhouette(WOLFTREE, 196, 196, 6, { life: 1.2, ramp: 'wind', move: t => [0, (1 - ease.outBack(Math.min(1, t * 2))) * 90, 1] }); for (let i = 0; i < 8; i++) vp(rnd(140, 240), 194, { n: 2, spd: 90, dir: -Math.PI / 2, spread: 1, ramp: 'stone', shape: 'shard', size: 3, grav: 260, floor: 196, add: false, life: 0.9 });
+  silhouette(WOLFTREE, 196, 196, 6, { life: 1.2, ramp: 'wind', solid: 1, pal: ['#e8ffc0', '#c0f08a', '#6a5032', '#4a3622', '#2e2214'], move: t => [0, (1 - ease.outBack(Math.min(1, t * 2))) * 90, 1] }); for (let i = 0; i < 8; i++) vp(rnd(140, 240), 194, { n: 2, spd: 90, dir: -Math.PI / 2, spread: 1, ramp: 'stone', shape: 'shard', size: 3, grav: 260, floor: 196, add: false, life: 0.9 });
   await wait(520); for (const f of T) { const [x, y] = foeCenter(f); climax(x, y, 'wind', 1 * C.s, { floor: groundOf(f) }); C.impactFoe(f, { power: 0.9 }); scorch(f.x, groundOf(f), 'leaf', 18, 2); for (let v = 0; v < 3; v++) vineGrow(f.x + (v - 1) * 8, groundOf(f), fh(f) * 0.9, 1.2, 1); await wait(100); } await wait(500); };
 // --- 녹스 (공허 술사, 어둠) ---
 function voidHole(x, y, r, life, o = {}) { add2((c, t) => { const g = ease.out(Math.min(1, t * 3)), out = t > 0.8 ? 1 - (t - 0.8) / 0.2 : 1, rr = r * g * out; c.fillStyle = '#05020c'; discQ(c, x, y, rr * 0.7, 0.8); c.globalCompositeOperation = 'lighter';
@@ -1964,9 +1968,10 @@ function drawText(dt) {
 }
 function skillDesc(s) { const k = { single: '한 명', aoe: '전체', multi: s.hits + '연타', chain: '연쇄' }[s.k] || ''; const ex = []; if (s.heal) ex.push('회복'); if (s.shield) ex.push('보호막'); if (s.freeze) ex.push('동결'); if (s.bind) ex.push('묶기'); if (s.drain) ex.push('흡혈'); if (s.crit) ex.push('치명타'); if (s.rage) ex.push('분노'); return [k, ...ex].join(' · '); }
 
+const HERO_BAND = { adel: '#1a1a3e', elis: '#5a2a4a', luka: '#3a0a1e', bron: '#4a160c', seryl: '#0e2a4e', zero: '#10204a', fin: '#143a20', mora: '#1a3a16', kai: '#1e0a36', morgan: '#2a0c0c' }; // 영웅마다 컷인 띠 색
 // 컷인 띠 (저해상도에 그림)
 function drawCutins(c) { for (const e of FX.S.list) { if (e.t !== 'cutin') continue; const t = Math.min(1, e.age / e.life); const open = t < 0.12 ? ease.out(t / 0.12) : t > 0.85 ? 1 - (t - 0.85) / 0.15 : 1; const h = Math.round(64 * open); if (h < 1) continue; const y = 96 - (h >> 1);
-  c.fillStyle = '#140c1c'; c.fillRect(0, y - 2, LW, h + 4); c.fillStyle = RAMPS[e.ramp][4]; c.fillRect(0, y, LW, h); c.fillStyle = RAMPS[e.ramp][3]; for (let i = 0; i < 18; i++) { const lx = ((i * 53 - e.age * 600) % (LW + 40) + LW + 40) % (LW + 40) - 20; c.fillRect(Math.round(lx), y + (i * 7) % Math.max(1, h), 24 + (i % 3) * 10, 1); }
+  c.fillStyle = '#140c1c'; c.fillRect(0, y - 2, LW, h + 4); c.fillStyle = HERO_BAND[e.spr] || RAMPS[e.ramp][4]; c.fillRect(0, y, LW, h); c.fillStyle = RAMPS[e.ramp][3]; for (let i = 0; i < 18; i++) { const lx = ((i * 53 - e.age * 600) % (LW + 40) + LW + 40) % (LW + 40) - 20; c.fillRect(Math.round(lx), y + (i * 7) % Math.max(1, h), 24 + (i % 3) * 10, 1); }
   c.fillStyle = RAMPS[e.ramp][2]; c.fillRect(0, y, LW, 1); c.fillRect(0, y + h - 1, LW, 1);
   if (e.spr && HIC.cut[e.spr]) { const A = HIC.cut[e.spr], aw = sw(A), ah = sh(A); const sx = rr(-aw + (aw + 26) * ease.out(Math.min(1, t * 5)) + t * 12); c.save(); c.beginPath(); c.rect(0, y, LW, h); c.clip(); dI(c, A, sx, rr(y + h / 2 - ah * 0.36)); c.fillStyle = RAMPS[e.ramp][1]; c.fillRect(sx + aw, y, 1, h); c.fillStyle = '#140c1c'; c.fillRect(sx + aw + 1, y, 1, h); c.restore(); }
   else if (e.spr && SPR.heroAw[e.spr]) { const s = SPR.heroAw[e.spr]; const k = 3; const sx = -60 + 100 * ease.out(Math.min(1, t * 5)) + t * 10; c.save(); c.beginPath(); c.rect(0, y, LW, h); c.clip(); c.drawImage(s, Math.round(sx), Math.round(y + h - s.height * k * 0.72), s.width * k, s.height * k); c.restore(); } } }
