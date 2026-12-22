@@ -16,6 +16,7 @@ P = {
   'nvidia': ('https://integrate.api.nvidia.com/v1', ['NVIDIA_API_KEY'], ['nvidia/nemotron-3.5-super-vl-120b-a12b']),
 }
 
+DEAD = {}   # 한 번 한도(429)·없는 모델이면 이번 실행 동안 건너뜀
 def chat(order, prompt):
     for name in order:
         base, envs, models = P[name]
@@ -23,17 +24,18 @@ def chat(order, prompt):
             key = os.environ.get(env, '').strip()
             if not key: continue
             for model in models:
-                for attempt in range(2):
+                if DEAD.get((name, model, env), 0) >= 2: continue
+                for attempt in range(1):
                     try:
                         req = urllib.request.Request(base + '/chat/completions', json.dumps({'model': model, 'messages': [{'role': 'user', 'content': prompt}], 'temperature': 0.2}).encode(),
                                                      {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
-                        j = json.load(urllib.request.urlopen(req, timeout=180))
+                        j = json.load(urllib.request.urlopen(req, timeout=120))
                         txt = j['choices'][0]['message']['content']
                         m = re.search(r'\{.*\}', txt, re.S)
                         if m: return json.loads(m.group(0)), f'{name}/{model}'
                     except urllib.error.HTTPError as e:
-                        print(f'{name}/{model}: HTTP {e.code}');
-                        if e.code in (429, 503) and attempt == 0: time.sleep(20); continue
+                        print(f'{name}/{model}: HTTP {e.code}', flush=True)
+                        DEAD[(name, model, env)] = DEAD.get((name, model, env), 0) + (2 if e.code in (400, 401, 403, 404, 410) else 1)
                     except Exception as e:
                         print(f'{name}/{model}: {type(e).__name__}')
                     break
@@ -84,6 +86,8 @@ def main(langs):
         for i in range(0, len(todo), 50):
             got, who = translate_batch(lang, todo[i:i + 50], hints); used.add(who)
             S.update({k: v for k, v in got.items() if k in items and isinstance(v, str) and v.strip()})
+            print(lang, 'batch', i // 50 + 1, who, len(S), flush=True)
+            json.dump(dict(tb, strings=S), open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)   # 중간 저장
         # 화면 폭 넘는 줄은 더 짧게 다시
         for rnd in range(2):
             wide = [(t, items[t]) for t in items if t in S and i18n.too_wide(S[t], items[t])]
