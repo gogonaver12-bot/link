@@ -14,9 +14,24 @@ from dp_core import Episode, Ctx, c
 NW, NH = 270, 480          # 그림 해상도
 OW, OH = 540, 960          # 글자 해상도(출력)
 FPS = 30
+SNAP_POW = 3.5   # 클수록 박 직후에 더 몰아서 움직임
 TTF = '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'
 def font(sz, sharp=False): return ImageFont.truetype(TTF, sz, index=1 if sharp else 0)
 F_SPEED, F_CAP, F_EN, F_SUB, F_TAG, F_TAG2 = font(46), font(33), font(20), font(20), font(24), font(15)
+
+# 사람 도트 화가들이 많이 쓰는 32색 팔레트(Endesga 32) + 파랑 2색. 장면 전체를 이 팔레트로 맞춰 색이 한 벌처럼 보이게.
+PAL_HEX = ['be4a2f','d77643','ead4aa','e4a672','b86f50','733e39','3e2731','a22633','e43b44','f77622','feae34','fee761','63c74d','3e8948',
+           '265c42','193c3e','124e89','0099db','2ce8f5','ffffff','c0cbdc','8b9bb4','5a6988','3a4466','262b44','181425','ff0044','68386c',
+           'b55088','f6757a','e8b796','c28569','2f6db8','86c8f0']
+PAL = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in PAL_HEX], float)
+def quantize(a):
+    flat = a.reshape(-1, 3)
+    key = (flat[:, 0].astype(np.int64) << 16) | (flat[:, 1].astype(np.int64) << 8) | flat[:, 2].astype(np.int64)
+    u, inv = np.unique(key, return_inverse=True)
+    uc = np.stack([(u >> 16) & 255, (u >> 8) & 255, u & 255], 1).astype(float)
+    r = (uc[:, None, 0] + PAL[None, :, 0]) / 2
+    d = (2 + r / 256) * (uc[:, None, 0] - PAL[None, :, 0]) ** 2 + 4 * (uc[:, None, 1] - PAL[None, :, 1]) ** 2 + (2 + (255 - r) / 256) * (uc[:, None, 2] - PAL[None, :, 2]) ** 2
+    return PAL[d.argmin(1)][inv].reshape(a.shape)
 
 def textlayer(items):
     """items: [(글, x, y, 글자색, 테두리색, 폰트, 테두리굵기, 가운데)] -> (mask_fill(H,W,3), alpha) 이진."""
@@ -37,11 +52,20 @@ class Episode3(Episode):
     def frame(self, fi, state):
         t = fi / FPS
         i, s, u, ph, cyc, mt = self.mech(t)
+        # 박자 강세: 박마다 움직임이 '탁' 튀고 박 사이엔 천천히(박 경계 위치는 그대로라 효과음·위상은 안 바뀜)
+        if s.get('label') != '실제 속도' and not s.get('no_snap'):
+            nb = u / self.beat; k = math.floor(nb + 1e-9); f = nb - k
+            wf = 1 - (1 - f) ** SNAP_POW
+            t_w = min(s["t1"] - 1e-6, s["t0"] + (k + wf) * self.beat)
+            i, s, _, ph, cyc, mt = self.mech(t_w)
         cx = Ctx(); cx.t = t; cx.seg = s; cx.si = i; cx.u = u; cx.ph = ph; cx.cyc = cyc; cx.mt = mt
         cx.beat = self.beat; cx.seg_len = s['t1'] - s['t0']; cx.dt_cyc = (1 / FPS) / self.cyc_len(s)
         cx.state = state; cx.beat_since = (t % self.beat); cx.beat_idx = int(t / self.beat + 1e-6)
         cx.ep = self; cx.tag_xy = None; cx.fi = fi
-        nat = np.asarray(self.m.draw3(cx), float)
+        nat = quantize(np.clip(np.asarray(self.m.draw3(cx), float), 0, 255).round())
+        # 박 치는 순간 장면이 1칸 툭 내려앉았다 돌아옴
+        bump = 1 if cx.beat_since < 2.5 / FPS else 0
+        if bump: nat = np.vstack([nat[:1], nat[:-1]])
         img = nat.repeat(2, 0).repeat(2, 1)
         # 위쪽 글자 자리 어둡게(장면은 그대로 보이게 계단식)
         top = 300
@@ -85,7 +109,7 @@ class Episode3(Episode):
                 f2, m2 = textlayer(its); img[m2] = f2[m2]
         # 진행 막대
         img[944:948, 40:500] = (30, 36, 64); img[944:948, 40:40 + int(460 * t / self.dur)] = (255, 176, 64)
-        img = img + math.exp(-cx.beat_since / 0.06) * 7
+        img = img * (1 + 0.10 * math.exp(-cx.beat_since / 0.07)) + math.exp(-cx.beat_since / 0.07) * 14
         return np.clip(img, 0, 255).astype(np.uint8)
 
 def render(mod_name, song, out, frames=None, workers=4):

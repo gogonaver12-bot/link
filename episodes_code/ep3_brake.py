@@ -75,8 +75,8 @@ M.update({
 })
 M['_shiny'] = set(MATS['_shiny']) | {'lens', 'glass'}
 GLOW = MATS['glow']; FIRE = MATS['fire']
-FONT = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 12, index=1)
-FONTS = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 11, index=1)
+FONT = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 14, index=1)
+FONTS = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 13, index=1)
 
 # ---------------- 치수(1 = 0.1 m) ----------------
 RT = 3.17                     # 타이어 반지름(634mm/2)
@@ -434,14 +434,14 @@ def line_meshes(front, pres_on, clip):
     for i in range(len(pts) - 1):
         a, b = pts[i], pts[i + 1]
         mat = 'steel' if i < 3 else 'rubber'
-        r = 0.12 if i < 3 else 0.15
+        r = 0.17 if i < 3 else 0.2
         ms.append(tube(r, r - 0.05, L[i], 10, mat, y0=0.0, oid=95, clip=clip, cap='cut').xf(chain(T(*a), align(b - a))))
         s0, s1 = S[i], S[i + 1]
         cut = np.clip((front - s0) / max(1e-6, s1 - s0), 0, 1) if pres_on else 0.0
         if cut > 0.01: ms.append(rod(a, a + (b - a) * cut, r - 0.055, 'fluidp', 8, oid=96, outline=False))
         if cut < 0.99: ms.append(rod(a + (b - a) * cut, b, r - 0.055, 'fluid', 8, oid=96, outline=False))
     for p in pts[1:-1]:
-        ms.append(sphere(0.12 if p[1] > 2.8 else 0.15, 10, 'steel', oid=95, clip=clip, cap='cut').xf(T(*p)))
+        ms.append(sphere(0.17 if p[1] > 2.8 else 0.2, 10, 'steel', oid=95, clip=clip, cap='cut').xf(T(*p)))
     return cut_all(ms, clip), pts, S
 
 def line_point(pts, S, u):
@@ -630,6 +630,7 @@ def merge_same(ms):
     return out
 
 def R3(ms, cam, bg=BG):
+    ms = [m.copy(bold=True) if (m is not None and m.mat == 'red') else m for m in ms]
     fr = render(merge_same(ms), cam, M, bg=bg); rehatch(fr.col); return fr
 
 # ---------------- 움직임(상태 없이 시간에서 계산) ----------------

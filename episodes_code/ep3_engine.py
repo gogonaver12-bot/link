@@ -201,8 +201,8 @@ def moving(ph1, mt, clip_mov=None):
         yp = pin_y(thk); s = CR * math.sin(thk); cy = CR * math.cos(thk)
         # 로드: 크랭크핀(z=-s, y=Y0+cy) → 피스톤핀(z=0, y=yp)
         ang = math.atan2(s, yp - (Y0 + cy))   # z 방향 기울기
-        ms.append(extrude(ROD, 0.15, 'alu2', oid=30 + k, clip=clip_mov).xf(chain(T(x, Y0 + cy, -s), Ry(math.pi / 2), Rz(-ang))))
-        ms.append(lathe(PISTON, 28, 'alu2', oid=40 + k, clip=clip_mov, cap='cut').xf(T(x, yp, 0)))
+        ms.append(extrude(ROD, 0.15, 'alu2', oid=30 + k, clip=clip_mov).copy(bold=True).xf(chain(T(x, Y0 + cy, -s), Ry(math.pi / 2), Rz(-ang))))
+        ms.append(lathe(PISTON, 28, 'alu2', oid=40 + k, clip=clip_mov, cap='cut').copy(bold=True).xf(T(x, yp, 0)))
         ms.append(cyl(0.09, 0.62, 10, 'steel', oid=50 + k, clip=clip_mov).xf(chain(T(x, yp, 0), Rz(math.pi / 2))))
     return ms
 
@@ -268,7 +268,7 @@ def springs(fr, ph1, clip_x=None, only=None):
 
 def gas_dots(fr, ph1, mode):
     """흡입·압축·배기 때 연소실 안 알갱이(연료+공기는 파랑·초록, 배기는 회색)."""
-    N = 150
+    N = 36
     i = np.arange(N)
     for k, x in enumerate(XS):
         if mode == 'x' and k != 0: continue
@@ -289,7 +289,7 @@ def gas_dots(fr, ph1, mode):
             px = x + r * np.cos(a); pz = -np.abs(r * np.sin(a))
         P = np.stack([px, y, pz], 1)
         C = np.array(cols)[(i[:n] % 3)]
-        points(fr, P, C, 1)
+        points(fr, P, C, 2)
 
 def gas(ph1, clip, which):
     """연소실 가스 덩어리(빛나는 재질). 위상에 따라 색."""
@@ -333,7 +333,7 @@ def oshot(target, yaw, elev, half):
 SHOT = {
     'real': oshot((0.2, 3.7, 0.0), -45, 30, 4.7),
     'slow': oshot((-1.44, 4.75, 0.15), -90, 14.4775, 4.15),
-    'cams': oshot((-1.44, 5.35, 0.0), -90, 14.4775, 1.95),
+    'cams': oshot((-1.44, 5.2, 0.0), -90, 14.4775, 2.45),
     'crank': oshot((-1.44, 3.1, 0.0), -90, 14.4775, 2.9),
     'four': oshot((0.35, 4.0, 0.0), 0, 14.4775, 4.9),
 }
@@ -368,14 +368,14 @@ def cam_for(cx):
         sh = SHOT['real']; k = u / cx.seg_len
         return Cam(*drift(sh, t, 0.15, 0.08)[:2], fov=sh[2] * (1 - 0.06 * k))
     if sid == 'slow':
-        if u < b: return cam_blend(SHOT['real'], SHOT['slow'], u / b)
-        if 15.5 * b <= u < 16.5 * b: return cam_blend(SHOT['slow'], SHOT['cams'], (u - 15.5 * b) / b)
-        if u >= 16.5 * b:
-            if u > cx.seg_len - b: return cam_blend(SHOT['cams'], SHOT['crank'], (u - (cx.seg_len - b)) / b)
+        if u < b: return cam_blend(SHOT['real'], SHOT['slow'], 1 - (1 - u / b) ** 3)
+        if 15 * b <= u < 16 * b: return cam_blend(SHOT['slow'], SHOT['cams'], 1 - (1 - (u - 15 * b) / b) ** 3)
+        if u >= 16 * b:
+            if u > cx.seg_len - b: return cam_blend(SHOT['cams'], SHOT['crank'], 1 - (1 - (u - (cx.seg_len - b)) / b) ** 3)
             sh = drift(SHOT['cams'], t, 0.03, 0.02); return Cam(*sh[:2], fov=sh[2])
         sh = drift(SHOT['slow'], t); return Cam(*sh[:2], fov=sh[2])
     if sid == 'crank':
-        if u > cx.seg_len - b: return cam_blend(SHOT['crank'], SHOT['four'], (u - (cx.seg_len - b)) / b)
+        if u > cx.seg_len - b: return cam_blend(SHOT['crank'], SHOT['four'], 1 - (1 - (u - (cx.seg_len - b)) / b) ** 3)
         sh = drift(SHOT['crank'], t); return Cam(*sh[:2], fov=sh[2])
     sh = drift(SHOT['four'], t, 0.12, 0.05); return Cam(*sh[:2], fov=sh[2])
 
@@ -426,7 +426,21 @@ def draw3(cx):
             pts = [(cxp + rr * math.cos(a0 + a), cyp + rr * math.sin(a0 + a) * 0.95) for a in np.linspace(0, 1.4, 14)]
             for i in range(len(pts) - 1): line2(img, *pts[i], *pts[i + 1], hx('ffd23c'))
             arrow2(img, *pts[-2], *pts[-1], hx('ffd23c'), 5, 1)
-    if sid == 'slow' and cx.u >= 16.5 * cx.beat and cx.u < cx.seg_len - cx.beat:
+    # 박마다 '탁': 지금 일하는 부품(크랭크핀, 캠과 밸브가 닿는 곳)에 노란 번쩍
+    if cx.beat_since < 0.11 and mode == 'x' and sid in ('slow', 'crank'):
+        th = 4 * math.pi * ph1
+        pts = [(-1.44, Y0 + CR * math.cos(th), -CR * math.sin(th))]
+        if sid == 'slow' and cx.u >= 16 * cx.beat:
+            for zs in (-1, 1):
+                tilt = zs * VTILT; base = np.array([0, DECK + 0.14, zs * 0.26]); dv = np.array([0, math.cos(tilt), zs * math.sin(tilt)])
+                pts.append((-1.44, *(base + dv * 1.1)[1:]))
+        S2, _ = cam.proj(np.array(pts))
+        k = 1 - cx.beat_since / 0.11
+        for (sx, sy) in S2:
+            r = 3 + 6 * (1 - k)
+            for a in np.linspace(0, 2 * math.pi, 8, endpoint=False):
+                line2(img, sx + 2 * math.cos(a), sy + 2 * math.sin(a), sx + r * math.cos(a), sy + r * math.sin(a), hx('fee761'))
+    if sid == 'slow' and cx.u >= 16 * cx.beat and cx.u < cx.seg_len - cx.beat:
         cx.tag_xy = (8, 330)
     if sid == 'four':
         S, Z = cam.proj(np.array([[x, CTOP + 0.35, 0.0] for x in XS] + [[x, DECK - 0.4, 0.0] for x in XS]))
@@ -437,26 +451,26 @@ def draw3(cx):
             sx, sy = S[k]
             on = (k == firing)
             col = (hx('ff5a3c') if on else hx('2a3358'))
-            img[int(sy) - 8:int(sy) + 8, int(sx) - 7:int(sx) + 7] = hx('05060c')
-            img[int(sy) - 7:int(sy) + 7, int(sx) - 6:int(sx) + 6] = col
-            digit(img, int(sx) - 2, int(sy) - 4, k + 1, hx('ffffff'))
+            img[int(sy) - 11:int(sy) + 11, int(sx) - 10:int(sx) + 10] = hx('05060c')
+            img[int(sy) - 10:int(sy) + 10, int(sx) - 9:int(sx) + 9] = col
+            digit(img, int(sx) - 4, int(sy) - 7, k + 1, hx('ffffff'), 3)
         # 아래 점화 순서 띠
-        bx = 135 - 60; by = 410
+        bx = 135 - 78; by = 405
         for j, kk in enumerate(order):
             on = kk == firing
-            img[by - 1:by + 17, bx + j * 32 - 1:bx + j * 32 + 25] = hx('05060c')
-            img[by:by + 16, bx + j * 32:bx + j * 32 + 24] = hx('ff5a3c') if on else hx('222a4a')
-            digit(img, bx + j * 32 + 10, by + 4, kk + 1, hx('ffffff'))
-            if j < 3: arrow2(img, bx + j * 32 + 26, by + 8, bx + j * 32 + 30, by + 8, hx('8a93a6'), 2)
+            img[by - 1:by + 23, bx + j * 42 - 1:bx + j * 42 + 33] = hx('05060c')
+            img[by:by + 22, bx + j * 42:bx + j * 42 + 32] = hx('ff5a3c') if on else hx('222a4a')
+            digit(img, bx + j * 42 + 12, by + 4, kk + 1, hx('ffffff'), 3)
+            if j < 3: arrow2(img, bx + j * 42 + 34, by + 11, bx + j * 42 + 40, by + 11, hx('c0cbdc'), 3)
     return img
 
 def pix3d_render(ms, cam):
     return render(ms, cam, MATS, bg=BG)
 
 DIG = {1: ['01', '11', '01', '01', '11'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '111', '001', '111'], 4: ['101', '101', '111', '001', '001']}
-def digit(img, x, y, n, col):
+def digit(img, x, y, n, col, s=2):
     rows = DIG[n]
     for j, r in enumerate(rows):
         for i, ch in enumerate(r):
             if ch == '1':
-                img[y + j * 2:y + j * 2 + 2, x + i * 2:x + i * 2 + 2] = col
+                img[y + j * s:y + j * s + s, x + i * s:x + i * s + s] = col

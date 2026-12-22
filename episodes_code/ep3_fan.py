@@ -73,6 +73,7 @@ M.update({
     'sblue': ramp('0a1840', '12307a', '1c4eb4', '2e76e0', '58a4ff', 'c0e2ff'),
     'capbk': ramp('08080c', '121219', '1c1d26', '282a35', '3a3d4c', '6a6e80'),
     'cord':  ramp('060608', '0c0c10', '15151b', '1f1f27', '2c2c36', '4a4a58'),
+    'win':   ramp('0b0f22', '121a36', '1a2650', '24346a', 'd77643', 'feae34'),
 })
 M['_shiny'] = set(MATS['_shiny']) | {'fanbl', 'chrome', 'cophot', 'auxhot'}
 
@@ -251,29 +252,29 @@ def guard_lines():
     segs0, segs1, kind = [], [], []
     def add(P, kd):
         P = np.asarray(P); segs0.append(P[:-1]); segs1.append(P[1:]); kind.append(np.full(len(P) - 1, kd))
-    # 앞: 고리 4개 + 바큇살(바깥 48, 안쪽 24) 살짝 비틀림
-    for rr in (5.4, 10.5, 15.8, 20.2):
+    # 앞: 고리 3개 + 바큇살(바깥 32, 안쪽 16) 살짝 비틀림 — 휴대폰에서 촘촘한 철사가 노이즈로 보이지 않게 실제보다 성기게
+    for rr in (6.2, 13.0, 19.6):
         a = np.linspace(0, 2 * math.pi, 97)
         add(np.stack([rr * np.cos(a), rr * np.sin(a), np.full_like(a, gz_front(rr))], 1), 0)
-    for (n, r0, r1) in ((24, 5.4, 10.5), (48, 10.5, R_G)):
+    for (n, r0, r1) in ((16, 6.2, 13.0), (32, 13.0, R_G)):
         for i in range(n):
             rs = np.linspace(r0, r1, 10)
-            a = 2 * math.pi * (i + (0.5 if n == 48 else 0)) / n + 0.22 * rs / R_G
+            a = 2 * math.pi * (i + (0.5 if n == 32 else 0)) / n + 0.22 * rs / R_G
             add(np.stack([rs * np.cos(a), rs * np.sin(a), [gz_front(r) for r in rs]], 1), 0)
-    # 뒤: 고리 3개 + 바큇살 36
-    for rr in (9.5, 14.5, 19.2):
+    # 뒤: 고리 2개 + 바큇살 24
+    for rr in (11.0, 18.0):
         a = np.linspace(0, 2 * math.pi, 85)
         add(np.stack([rr * np.cos(a), rr * np.sin(a), np.full_like(a, gz_back(rr))], 1), 1)
-    for i in range(36):
-        rs = np.linspace(6.6, R_G, 9); a = 2 * math.pi * i / 36
+    for i in range(24):
+        rs = np.linspace(6.6, R_G, 9); a = 2 * math.pi * (i + 0.5) / 24
         add(np.stack([rs * np.cos(a), rs * np.sin(a), [gz_back(r) for r in rs]], 1), 1)
     return np.concatenate(segs0), np.concatenate(segs1), np.concatenate(kind)
 
 _GL = None
-WIRE_F = [hx('4c5568'), hx('8892a6'), hx('c6cede'), hx('f2f6fc')]
-WIRE_B = [hx('262c3a'), hx('3c4456'), hx('586276'), hx('7c879c')]
+WIRE_F = [hx('5a6988'), hx('8b9bb4'), hx('8b9bb4'), hx('8b9bb4')]      # 흰 반짝이 없이 중간 톤 두 단계
+WIRE_B = [hx('262b44'), hx('3a4466'), hx('3a4466'), hx('3a4466')]
 
-def draw_wires(fr, P0, P1, cols, tol=0.012, step=0.7):
+def draw_wires(fr, P0, P1, cols, tol=0.012, step=0.45):
     """깊이 비교하는 3D 선분 여러 개를 한 번에. cols: (N,3)."""
     if len(P0) == 0: return
     S0, Z0 = fr.cam.proj(P0); S1, Z1 = fr.cam.proj(P1)
@@ -337,12 +338,27 @@ def cord_line():
 # =====================================================================
 # 무대(뒤·앞 벽)
 # =====================================================================
+def city_calm(Pw):
+    """창밖 도시: 불 켜진 창을 드물게(뒤 배경이 기계를 가리지 않게)."""
+    x = Pw[:, 0]; y = Pw[:, 1]
+    bh = 1.4 + 1.2 * np.abs(np.sin(np.floor(x * 3.1) * 1.7)) + 0.5 * np.abs(np.sin(np.floor(x * 7.3) * 2.3))
+    bld = y < bh
+    cx_, cy_ = np.floor(x * 10), np.floor(y * 7)
+    lit = bld & ((cx_ + cy_) % 2 == 0) & (np.sin(cx_ * 12.9898 + cy_ * 78.233) * 43758.5 % 1.0 > 0.86)
+    sky = np.clip(((3.6 - y) * 1.2).astype(int) - 3, -4, -2)
+    return np.where(lit, 0, np.where(bld, -4, sky))
+
 def room():
-    ms = lab(width=20, depth=21, wall_z=-6.5)
+    ms = lab(width=20, depth=21, wall_z=-6.5, windows=False)
+    for i, x in enumerate(np.arange(-10 + 1.2, 10 - 0.8, 2.0)):
+        ms.append(box(1.5, 2.2, 0.05, 'win', emit=True, pattern=city_calm, oid=910 + i, outline=False).xf(T(x, 2.6, -6.5 + 0.02)))
+        for dx in (-0.78, 0.78):
+            ms.append(box(0.08, 2.4, 0.2, 'trim', oid=930 + i).xf(T(x + dx, 2.6, -6.5 + 0.08)))
+        ms.append(box(1.66, 0.1, 0.25, 'trim', oid=950 + i).xf(T(x, 1.45, -6.5 + 0.1)))
     zw = 14.0
     ms.append(box(20, 6, 0.3, 'wall', pattern=wall_panels, outline=False, oid=903).xf(T(0, 3, zw + 0.15)))
     for i, x in enumerate(np.arange(-10 + 1.2, 10 - 0.8, 2.0)):
-        ms.append(box(1.5, 2.2, 0.05, 'win', emit=True, pattern=city, oid=990 + i, outline=False).xf(T(x, 2.6, zw - 0.02)))
+        ms.append(box(1.5, 2.2, 0.05, 'win', emit=True, pattern=city_calm, oid=990 + i, outline=False).xf(T(x, 2.6, zw - 0.02)))
         for dx in (-0.78, 0.78):
             ms.append(box(0.08, 2.4, 0.2, 'trim', oid=1010 + i).xf(T(x + dx, 2.6, zw - 0.08)))
         ms.append(box(1.66, 0.1, 0.25, 'trim', oid=1030 + i).xf(T(x, 1.45, zw - 0.1)))
@@ -577,33 +593,76 @@ def swing_parts(psi, yaw, worm_rot):
 # 글자(270 해상도 도트)
 # =====================================================================
 _FT = {}
-def ptext(img, s, x, y, col, size=12, box=True, center=False, border=None):
+_GM = {}
+def _glyphs(s, size, bold=True):
+    """도트 글자 마스크(굵게: 세로획 2칸). 캐시."""
+    key = (s, size, bold)
+    if key in _GM: return _GM[key]
     f = _FT.get(size)
-    if f is None: f = _FT[size] = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', size, index=1)
-    im = Image.new('L', (len(s) * size + 8, size + 6), 0); d = ImageDraw.Draw(im); d.text((1, 0), s, font=f, fill=255)
-    a = np.asarray(im) > 45
+    if f is None: f = _FT[size] = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', size, index=0)
+    im = Image.new('L', (len(s) * size + 8, size + 8), 0); d = ImageDraw.Draw(im); d.text((1, 0), s, font=f, fill=255)
+    a = np.asarray(im) > 110
+    if bold: a = a | np.roll(a, 1, 1)
     ys, xs = np.nonzero(a)
-    if len(xs) == 0: return
+    if len(xs): ys = ys - ys.min(); xs = xs - xs.min()
+    _GM[key] = (ys, xs)
+    return ys, xs
+
+def ptext(img, s, x, y, col, size=12, box=True, center=False, border=None, bold=True):
+    """이름표: 굵은 15px 도트 글자 + 꽉 찬 어두운 상자(테두리 색 1칸 + 검은 1칸)."""
+    size = 15 if size <= 12 else size
+    ys, xs = _glyphs(s, size, bold)
+    if len(xs) == 0: return 0
     w = xs.max() + 1; h = ys.max() + 1
     x = int(round(x - (w / 2 if center else 0))); y = int(round(y))
     H, W = img.shape[:2]
-    x = int(min(max(x, 3), W - w - 3)); y = int(min(max(y, 3), H - h - 3))
+    x = int(min(max(x, 6), W - w - 6)); y = int(min(max(y, 5), H - h - 5))
+    col = np.asarray(col, float)
     if box:
-        img[y - 3:y + h + 2, x - 3:x + w + 2] = INK
-        img[y - 2:y + h + 1, x - 2:x + w + 1] = hx('101626') if border is None else border
-        img[y - 1:y + h, x - 1:x + w] = hx('101626')
+        bc = col * 0.7 if border is None else np.asarray(border, float)
+        img[y - 5:y + h + 5, x - 6:x + w + 6] = INK
+        img[y - 4:y + h + 4, x - 5:x + w + 5] = bc
+        img[y - 3:y + h + 3, x - 4:x + w + 4] = hx('0e1222')
     else:
-        Y = ys + y + 1; X = xs + x + 1; ok = (Y >= 0) & (Y < H) & (X >= 0) & (X < W); img[Y[ok], X[ok]] = INK
+        for (oy, ox) in ((1, 0), (0, 1), (1, 1), (-1, 0), (0, -1)):
+            Y = ys + y + oy; X = xs + x + ox; ok = (Y >= 0) & (Y < H) & (X >= 0) & (X < W); img[Y[ok], X[ok]] = INK
     Y = ys + y; X = xs + x; ok = (Y >= 0) & (Y < H) & (X >= 0) & (X < W)
     img[Y[ok], X[ok]] = col
     return w
 
+def label_box(img, s, x, y, col, center=True):
+    return ptext(img, s, x, y, col, 15, box=True, center=center)
+
+def _pil(img): return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+def _back(img, im): img[:] = np.asarray(im, float)
+def _c(v): return tuple(int(round(t)) for t in np.asarray(v, float))
+INKC = _c(INK)
+
+def tline(d, pts, col, w=2, ink=True):
+    if ink: d.line(pts, fill=INKC, width=w + 2)
+    d.line(pts, fill=_c(col), width=w)
+
+def tarrow(d, x0, y0, x1, y1, col, w=3, head=None, ink=True):
+    """굵은 화살표(검은 테두리)."""
+    head = head or (w * 2 + 3)
+    a = math.atan2(y1 - y0, x1 - x0); ca, sa = math.cos(a), math.sin(a)
+    bx, by = x1 - head * ca, y1 - head * sa
+    hw = head * 0.8
+    tri = [(x1, y1), (bx - hw * sa, by + hw * ca), (bx + hw * sa, by - hw * ca)]
+    if ink:
+        d.line([(x0, y0), (bx, by)], fill=INKC, width=w + 2)
+        for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+            d.polygon([(px + ox, py + oy) for px, py in tri], fill=INKC)
+    d.line([(x0, y0), (bx + ca, by + sa)], fill=_c(col), width=w)
+    d.polygon(tri, fill=_c(col))
+
 def callout(img, s, tx, ty, px, py, col):
-    """이름표 + 점선 지시선(대상 점에 작은 고리)."""
-    line2(img, tx, ty, px, py, INK, dash=0)
-    line2(img, tx, ty - 1, px, py - 1, col, dash=2)
-    circle2(img, px, py, 2, col, 1)
-    ptext(img, s, tx, ty - 7, col, 12, box=True, center=True, border=col * 0.55)
+    """이름표 + 굵은 지시선(대상 점에 2칸 점)."""
+    im = _pil(img); d = ImageDraw.Draw(im)
+    tline(d, [(tx, ty), (px, py)], col * 0.85, w=1)
+    d.rectangle([px - 2, py - 2, px + 2, py + 2], fill=INKC); d.rectangle([px - 1, py - 1, px + 1, py + 1], fill=_c(col))
+    _back(img, im)
+    ptext(img, s, tx, ty - 9, col, 15, box=True, center=True)
 
 def dither_mix(a, b, k):
     """a→b 디더 녹아듦(도트 느낌)."""
@@ -676,8 +735,8 @@ def shot(target, yaw, elev, dist, fov):
     return (tuple(np.asarray(target, float) + dist * d), tuple(target), fov)
 
 SHOT = {
-    'real0': shot((0.0, 3.30, 0.2), 30, 12, 7.8, 46),
-    'real1': shot((0.0, 3.45, 0.2), 25, 10, 7.0, 46),
+    'real0': shot((0.0, 3.62, 0.2), 30, 12, 9.0, 46),
+    'real1': shot((0.0, 3.70, 0.2), 25, 10, 8.6, 46),
     'blades': shot((0.05, 4.95, 0.45), 38, 13, 6.8, 36),
     'twist': shot((0.05, 4.95, 0.45), 56, 9, 6.6, 36),
     'motor': shot((-0.14, 4.6, -0.16), 33, 21, 2.75, 32),
@@ -708,6 +767,11 @@ def head_static(yaw):
 
 def rend(ms, cam): return render(ms, cam, M, bg=BG)
 
+def dim_room(fr, k=0.55):
+    """방(바닥·벽·창)만 어둡게: 기계가 주인공."""
+    m = (fr.oid >= 899) & (fr.oid < 1100)
+    fr.col[m] = fr.col[m] * k + hx('0e1222') * (1 - k) * 0.6
+
 def cord_pts():
     P = cord_line()
     cols = np.tile(hx('2c2c36'), (len(P) - 1, 1)); cols[::3] = hx('4a4a58')
@@ -728,14 +792,49 @@ def scene_full(cam, rot, yaw=0.0, blur=False):
 
 def rot_for(cx): return -(2 * math.pi / 3) * cx.mt      # 앞에서 보면 시계 방향, 한 박에 날개 한 칸
 
+def dash3(fr, P0w, P1w, cols, maxlen=6.0, tol=0.02, n=6):
+    """깊이 비교하는 2칸 굵기 짧은 줄(바람 대시·고리). 길이는 화면에서 maxlen 칸까지만."""
+    if len(P0w) == 0: return
+    cam = fr.cam
+    S0, Z0 = cam.proj(np.asarray(P0w, float)); S1, Z1 = cam.proj(np.asarray(P1w, float))
+    v = S1 - S0; L = np.linalg.norm(v, axis=1) + 1e-6
+    k = np.minimum(1.0, maxlen / L)
+    S0 = S1 - v * k[:, None]; Z0 = Z1 - (Z1 - Z0) * k
+    H, W = fr.col.shape[:2]; cols = np.asarray(cols, float)
+    if cols.ndim == 1: cols = np.tile(cols, (len(S0), 1))
+    for t in np.linspace(0, 1, n):
+        S_ = S0 + (S1 - S0) * t; Z = Z0 + (Z1 - Z0) * t
+        x = np.floor(S_[:, 0]).astype(int); y = np.floor(S_[:, 1]).astype(int)
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            X = x + dx; Y = y + dy; ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H) & (Z > 0.05)
+            ok[ok] &= Z[ok] <= fr.z[Y[ok], X[ok]] + tol
+            fr.col[Y[ok], X[ok]] = cols[ok]
+
+AIR_DIM, AIR_MID, AIR_HI = hx('3a6c9c'), hx('6aa6d6'), hx('c0e8ff')
+
+def puff_ring(fr, Mh, cx, z0=10.0, z1=60.0, r0=13.0, r1=23.0, life=0.62):
+    """박마다 안전망 앞에서 터져 앞으로 퍼지는 바람 고리(끊긴 굵은 원)."""
+    k = cx.beat_since / cx.beat
+    if k > life: return
+    e = 1 - (1 - k / life) ** 2
+    z = z0 + (z1 - z0) * e; r = r0 + (r1 - r0) * e
+    a = np.linspace(0, 2 * math.pi, 73) + 0.3 * e
+    P = np.stack([r * np.cos(a), r * np.sin(a), np.full_like(a, z)], 1)
+    keep = (np.arange(72) // 3) % 2 == 0
+    col = hx('ffffff') if k < 0.16 else AIR_HI if k < 0.36 else AIR_MID
+    Pw = xf_pts(Mh, P)
+    dash3(fr, Pw[:-1][keep], Pw[1:][keep], col, maxlen=99, tol=0.03, n=5)
+
 def air_overlay(fr, Mh, cx, fast=False):
-    P, Pb, z = air_paths(cx.t, n=90 if fast else 130, rate=1.4 if fast else 0.6, dl=0.01 if fast else 0.016)
-    zf = 4 + 150 * cx.beat_since                       # 박마다 앞으로 퍼지는 바람 띠
-    wave = np.abs(z - zf) < 7
-    tone = np.clip((np.clip(z / 30, 0, 1) * 2.2).astype(int) + wave * 2, 0, 3)
-    pal = np.array([hx('3a6c9c'), hx('6aa6d6'), hx('a8dcfa'), hx('ffffff')])
-    vis = (z > -32) & (z < 66)
-    draw_wires(fr, xf_pts(Mh, Pb[vis]), xf_pts(Mh, P[vis]), pal[tone][vis], tol=0.01)
+    """바람: 1칸 노이즈 대신 2칸 굵기 짧은 대시 몇 개 + 박마다 바람 고리."""
+    P, Pb, z = air_paths(cx.t, n=56 if fast else 64, rate=1.4 if fast else 0.6, dl=0.03 if fast else 0.035)
+    r = np.hypot(P[:, 0], P[:, 1])
+    inside = (z > -9) & (z < 10) & (r < R_G + 1)          # 안전망 안은 비움
+    vis = (z > -30) & (z < 62) & ~inside
+    tone = np.where(z < -8, 0, np.where(z < 30, 1, 2))
+    pal = np.array([AIR_DIM, AIR_MID, AIR_HI])
+    dash3(fr, xf_pts(Mh, Pb[vis]), xf_pts(Mh, P[vis]), pal[tone][vis], maxlen=7 if fast else 5)
+    puff_ring(fr, Mh, cx)
 
 def proj1(cam, P):
     Sx, _ = cam.proj(np.asarray(P, float)[None]); return Sx[0]
@@ -755,9 +854,8 @@ def draw_real(cx):
         p1 = proj1(cam, xf_pts(Mh, np.array([R_G * 0.7, R_G * 0.72, gz_front(R_G * 0.95)])))
         p2 = proj1(cam, xf_pts(Mh, np.array([-12.0, -8.0, 1.0])))
         p3 = proj1(cam, np.array([0, 0.25, 0.42]))
-        callout(img, '안전망', p1[0] + 30, p1[1] - 22, p1[0], p1[1], hx('dfe6f0'))
+        callout(img, '안전망', p1[0] + 34, p1[1] - 18, p1[0], p1[1], hx('dfe6f0'))
         callout(img, '날개', p2[0] - 26, p2[1] + 40, p2[0], p2[1], hx('8ecaf2'))
-        callout(img, '조작 버튼', p3[0] + 52, p3[1] - 34, p3[0], p3[1], hx('dfe6f0'))
     return img
 
 # =====================================================================
@@ -765,22 +863,21 @@ def draw_real(cx):
 # =====================================================================
 def twist_inset():
     if 'twist' in _ST: return _ST['twist']
-    Wd = 100; im = Image.new('RGB', (Wd, Wd), (12, 18, 38)); d = ImageDraw.Draw(im)
-    for g in range(0, Wd, 10):
-        d.line([(g, 0), (g, Wd)], fill=(20, 28, 54)); d.line([(0, g), (Wd, g)], fill=(20, 28, 54))
-    for yy in range(0, Wd, 6): d.line([(50, yy), (50, yy + 3)], fill=(90, 100, 130))      # 회전면
-    for (q, fc, oc) in ((0.06, (150, 110, 20), (255, 210, 60)), (0.88, (40, 110, 160), (160, 224, 255))):
+    Wd = 100; im = Image.new('RGB', (Wd, Wd), (14, 18, 34)); d = ImageDraw.Draw(im)
+    for yy in range(0, Wd, 8): d.line([(50, yy), (50, yy + 3)], fill=(58, 68, 102), width=2)     # 회전면
+    for (q, fc, hc, oc) in ((0.06, (254, 174, 52), (254, 231, 97), (62, 39, 49)), (0.88, (0, 153, 219), (134, 200, 240), (18, 78, 137))):
         P = []
-        for side, ss in ((0.32, np.linspace(0, 1, 14)), (-0.32, np.linspace(1, 0, 14))):
+        for side, ss in ((0.42, np.linspace(0, 1, 16)), (-0.42, np.linspace(1, 0, 16))):
             for s01 in ss:
                 x, y, z = blade_point(q, s01, side)
                 r = math.hypot(x, y); th = math.atan2(y, x) - theta_c(q)
-                P.append((z, r * th))
+                P.append((z, -r * th))
         P = np.array(P); P -= P.mean(0)
-        sc = 72 / max(chord(q), 1)
-        d.polygon([(50 + px * sc, 50 + py * sc) for (px, py) in P], fill=fc, outline=oc)
-    d.text((6, 4), '뒤', fill=(140, 150, 180), font=ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 12, index=1))
-    d.text((84, 4), '앞', fill=(140, 150, 180), font=ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 12, index=1))
+        sc = 66 / max(chord(q), 1)
+        pts = [(50 + px * sc, 50 + py * sc) for (px, py) in P]
+        d.polygon([(x0 - 1, y0 - 1) for (x0, y0) in pts], fill=hc)
+        d.polygon(pts, fill=fc)
+        d.line(pts + [pts[0]], fill=oc, width=1)
     _ST['twist'] = np.asarray(im, float)
     return _ST['twist']
 
@@ -796,31 +893,33 @@ def draw_blades(cx):
     img = fr.col
     air_overlay(fr, Mh, cx)
     fl = math.exp(-cx.beat_since / 0.18)
-    for (x, y) in ((0, 11), (0, -11), (11, 0), (-11, 0)):
-        A = proj1(cam, xf_pts(Mh, np.array([x, y, 13.0]))); B = proj1(cam, xf_pts(Mh, np.array([x * 1.15, y * 1.15, 46.0])))
-        chevrons(img, A[0], A[1], B[0], B[1], cx.t * 0.7, hx('ffffff') if fl > 0.5 else hx('9fe0ff'), gap=10, size=3)
-    # 맨 위를 지나는 날개
+    im = _pil(img); d = ImageDraw.Draw(im)
+    # 바람 방향 큰 화살표(박마다 길어짐)
+    A = proj1(cam, xf_pts(Mh, np.array([0.0, -6.0, 16.0]))); B = proj1(cam, xf_pts(Mh, np.array([0.0, -6.0, 34.0 + 10 * fl])))
+    tarrow(d, A[0], A[1], B[0], B[1], hx('ffffff') if fl > 0.45 else hx('86c8f0'), w=4, head=9)
+    # 맨 위를 지나는 날개: 박마다 반짝
     top = proj1(cam, xf_pts(Mh, np.array([0.0, 15.0, 2.0])))
     if fl > 0.2:
-        rr = 6 + 12 * (1 - fl)
-        for aa in np.linspace(0, 2 * math.pi, 10, endpoint=False):
-            line2(img, top[0] + rr * 0.6 * math.cos(aa), top[1] + rr * 0.6 * math.sin(aa), top[0] + rr * math.cos(aa), top[1] + rr * math.sin(aa), hx('ffffff'))
+        rr = 7 + 12 * (1 - fl)
+        for aa in np.linspace(0, 2 * math.pi, 8, endpoint=False):
+            tline(d, [(top[0] + rr * 0.55 * math.cos(aa), top[1] + rr * 0.55 * math.sin(aa)), (top[0] + rr * math.cos(aa), top[1] + rr * math.sin(aa))], hx('ffffff'), w=2)
+    _back(img, im)
     if u < 4 * b:
         pq = proj1(cam, xf_pts(chain(Mh, Rz(blade_ang(1, rot))), np.array(blade_point(0.62, 0.5))))
         callout(img, '날개', pq[0] - 28, pq[1] + 46, pq[0], pq[1], hx('8ecaf2'))
-        ph = proj1(cam, xf_pts(Mh, np.array([0, 0, 6.6])))
-        callout(img, '스피너', ph[0] + 46, ph[1] + 58, ph[0], ph[1], hx('dfe6f0'))
     elif u < 8 * b:
         pass
     else:
+        im = _pil(img); d = ImageDraw.Draw(im)
         for k in range(3):
             Mk = chain(Mh, Rz(blade_ang(k, rot)))
-            for (q, col) in ((0.06, hx('ffd23c')), (0.88, hx('9fe0ff'))):
+            for (q, col) in ((0.06, hx('feae34')), (0.88, hx('86c8f0'))):
                 A = proj1(cam, xf_pts(Mk, np.array(blade_point(q, -0.1, 0.4)))); B = proj1(cam, xf_pts(Mk, np.array(blade_point(q, 1.1, 0.4))))
-                line2(img, A[0] + 1, A[1] + 1, B[0] + 1, B[1] + 1, INK); line2(img, A[0], A[1], B[0], B[1], col)
-        magnifier(img, twist_inset(), 212, 196, 38)
-        ptext(img, '뿌리 34도', 184, 240, hx('ffd23c'), 12, border=hx('ffd23c') * 0.5)
-        ptext(img, '끝 21도', 190, 258, hx('9fe0ff'), 12, border=hx('9fe0ff') * 0.5)
+                tline(d, [(A[0], A[1]), (B[0], B[1])], col, w=2)
+        _back(img, im)
+        magnifier(img, twist_inset(), 214, 196, 40)
+        ptext(img, '뿌리 34도', 214, 246, hx('feae34'), 12, center=True)
+        ptext(img, '끝 21도', 214, 270, hx('86c8f0'), 12, center=True)
     cx.tag_xy = (8, 405)
     return img
 
@@ -843,8 +942,7 @@ def sec_poly(r, r_ref, thick=1.8, n=16):
 
 def sec_pat(Pw):
     face = Pw[:, 2] > -0.06
-    h = ((Pw[:, 0] - Pw[:, 1]) / 0.9) % 1.0
-    return np.where(face, np.where(h < 0.22, -1, 1), 0)
+    return np.where(face, 1, 0)
 
 def blade_slab():
     if 'slab' in _ST: return _ST['slab']
@@ -861,88 +959,126 @@ def blade_slab():
     _ST['slab'] = m
     return m
 
-def side_cam(cx):
-    t = cx.t
-    eye = (-9 + 2.0 * math.sin(t * 0.8), 12 + 1.2 * math.sin(t * 0.6), 68)
-    return Cam(eye, (0.4, 7.4, -1.5), fov=31)
+SIDE_K = 7.0                      # 단면 그림: 1cm = 7.6칸
+SIDE_X0 = 124                     # 회전면(날개 단면 중심) x
+SIDE_PANEL = (5, 150, 265, 430)   # 실험실 모니터 판
+
+def side_panel(img):
+    x0, y0, x1, y1 = SIDE_PANEL
+    img[:] = BG
+    img[y0 - 1:y1 + 1, x0 - 1:x1 + 1] = INK
+    img[y0:y1, x0:x1] = hx('3a4466')
+    img[y0:y0 + 1, x0:x1] = hx('5a6988'); img[y0:y1, x0:x0 + 1] = hx('5a6988')
+    img[y0 + 3:y1 - 3, x0 + 3:x1 - 3] = INK
+    img[y0 + 4:y1 - 4, x0 + 4:x1 - 4] = hx('101626')
+    for (sx, sy) in ((x0 + 1, y0 + 1), (x1 - 3, y0 + 1), (x0 + 1, y1 - 3), (x1 - 3, y1 - 3)):
+        img[sy:sy + 2, sx:sx + 2] = hx('8b9bb4')
+
+_SBP = {}
+def side_blade_pts(cy):
+    """반지름 14cm 단면: 실제 시위선·휨(blade_point 가운데 면) + 둥근 앞전·얇은 뒷전 두께(도트로 보이게 2.2cm로 키움)."""
+    if 'p' not in _SBP:
+        q = (SEC_R - R_HUB + 0.3) / (R_BL - R_HUB + 0.3)
+        th0 = theta_c(q)
+        ss = 0.5 - 0.5 * np.cos(np.linspace(0, math.pi, 22))
+        C = []
+        for s01 in ss:
+            x, y, z = blade_point(q, s01, 0.0)
+            C.append((z, -SEC_R * (math.atan2(y, x) - th0)))
+        C = np.array(C)
+        tg = np.gradient(C, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True)
+        nv = np.stack([-tg[:, 1], tg[:, 0]], 1)
+        T_ = 2.2
+        th = T_ * (1.4845 * np.sqrt(ss) - 0.63 * ss - 1.758 * ss ** 2 + 1.4215 * ss ** 3 - 0.5075 * ss ** 4) / 2 / 0.6
+        th = np.maximum(th, 0.12)
+        Up = C + nv * th[:, None]; Lo = C - nv * th[:, None]
+        P = np.concatenate([Up, Lo[::-1]]); P -= P.mean(0)
+        _SBP['p'] = P
+    P = _SBP['p']
+    return [(SIDE_X0 + px * SIDE_K, cy - py * SIDE_K) for (px, py) in P]
 
 def draw_side(cx):
-    cam = side_cam(cx)
-    b = cx.beat
+    """날개를 반지름 14cm에서 자른 단면(실제 날개 모양·각도), 회전 방향 = 위, 앞 = 오른쪽.
+    2D 도트 판에 크게: 단면 판은 두께감(뒤로 밀린 어두운 면) + 평평한 칠 + 검은 테두리."""
+    b = cx.beat; u = cx.u
+    H, W = 480, 270
+    img = np.zeros((H, W, 3)); side_panel(img)
+    x0p, y0p, x1p, y1p = SIDE_PANEL
     frac = cx.mt % 1.0
-    ms = []
-    ys = []
-    for j in range(-1, 3):
-        y = SEC_SP * (j - 1 + frac)
-        ys.append(y)
-        ms.append(blade_slab().xf(T(0, y, 0)).copy(oid=600 + j + 1))
-
-    # 회전면(날개가 도는 면) 표시 판: 얇은 점선은 2D로
-    fr = render(ms, cam, M, bg=hx('080c1c'))
-    img = fr.col
-    H, W = img.shape[:2]
-    grid = (fr.oid == 0)
-    gy, gx = np.mgrid[0:H, 0:W]
-    gl = grid & (((gx % 16) == 0) | ((gy % 16) == 0))
-    img[gl] = hx('111a34')
-    # 회전면 점선(X=0)
-    pa = proj1(cam, (0, -60, -3.5)); pb = proj1(cam, (0, 60, -3.5))
-    line2(img, pa[0], pa[1], pb[0], pb[1], hx('3a4670'), dash=3)
-    # 공기 알갱이: 왼쪽(뒤)에서 들어와 오른쪽(앞)으로, 지나면서 빨라지고 회전 방향(위)으로 휨
-    n = 80; i = np.arange(n)
-    y0 = (hash01(i, 21) - 0.5) * 90
-    sp = 0.5 + 0.2 * hash01(i, 22)
-    s = (cx.t * sp + hash01(i, 23)) % 1.0
-    def pos(s):
-        X = -19 + 40 * s ** 1.45
-        Y = y0 * 0.42 + 5 * np.clip(X / 10, 0, 1) ** 0.8
-        return np.stack([X, Y, np.full(n, -1.8)], 1)
-    P = pos(s); Pb = pos(np.maximum(s - 0.035, 0)); ok = s > 0.035
-    tone = np.clip((np.clip(P[:, 0] / 8, 0, 1) * 2.4).astype(int), 0, 2)
-    pal = np.array([hx('5a8ec0'), hx('a8dcfa'), hx('ffffff')])
-    draw_wires(fr, Pb[ok], P[ok], pal[tone][ok], tol=0.05)
-    # 날개마다 화살표
-    pulse = math.exp(-cx.beat_since / 0.22)
-    cy0 = np.mean([p[1] for p in sec_poly(SEC_R, SEC_R)])
-    for y in ys:
-        c0 = proj1(cam, (0.0, y + cy0, 0.0))
-        if not (120 < c0[1] < 470): continue
-        up0 = proj1(cam, (-3.6, y + cy0 + 7.0, 0.0)); up1 = proj1(cam, (-3.6, y + cy0 + 10.5, 0.0))
-        for o, col in ((1, INK), (0, hx('ffd23c'))):
-            arrow2(img, up0[0] + o, up0[1] + o, up1[0] + o, up1[1] + o, col, 5, 3)
-        if cx.u >= 2 * b:
-            L = 4.5 + 2.0 * pulse
-            r0 = proj1(cam, (-3.0, y + cy0 - 1, 0.0)); r1 = proj1(cam, (-3.0 - L, y + cy0 - 1, 0.0))
-            b0 = proj1(cam, (3.4, y + cy0 - 1, 0.0)); b1 = proj1(cam, (3.4 + L, y + cy0 - 1, 0.0))
-            for o, col in ((1, INK), (0, hx('ff5a44'))): arrow2(img, r0[0] + o, r0[1] + o, r1[0] + o, r1[1] + o, col, 6, 3)
-            for o, col in ((1, INK), (0, hx('58a4ff'))): arrow2(img, b0[0] + o, b0[1] + o, b1[0] + o, b1[1] + o, col, 6, 3)
-        else:
-            # 기울기: 회전면(점선)과 날개 시위선 사이 각
-            beta_c = beta((SEC_R - R_HUB + 0.3) / (R_BL - R_HUB + 0.3))
-            arc = [proj1(cam, (4.2 * math.sin(-aa), y + cy0 - 4.2 * math.cos(aa), 0.3)) for aa in np.linspace(0, beta_c, 8)]
-            for j in range(len(arc) - 1): line2(img, arc[j][0], arc[j][1], arc[j + 1][0], arc[j + 1][1], hx('ffd23c'))
-            ptext(img, f'{math.degrees(beta_c):.0f}도', arc[-1][0] - 20, arc[-1][1] + 2, hx('ffd23c'), 12, box=False)
-    pa2 = proj1(cam, (0, 13.0, -1.8))
-    ptext(img, '회전면', pa2[0] + 4, 136, hx('6a76a6'), 12, box=False)
-    if cx.u < 2 * b:
-        yc = min(ys, key=lambda y: abs(y + cy0 - 2))
-        pc_ = proj1(cam, (1.0, yc + cy0 - 2.0, 0.0))
-        callout(img, '자른 면', pc_[0] + 50, pc_[1] + 40, pc_[0], pc_[1], hx('8ecaf2'))
-    if cx.u >= 2 * b:
-        ptext(img, '날개는 뒤로', 12, 446, hx('ff6a50'), 12, border=hx('ff6a50') * 0.5)
-        ptext(img, '공기를 앞으로', 172, 446, hx('58a4ff'), 12, border=hx('58a4ff') * 0.5)
-    else:
-        ptext(img, '회전 방향', 100, 446, hx('ffd23c'), 12, border=hx('ffd23c') * 0.5)
-    if cx.u >= 5 * b:
-        a0 = proj1(cam, (-13, -12, -1.8)); a1 = proj1(cam, (-7, -12, -1.8))
-        c0 = proj1(cam, (5, -12 + 3, -1.8)); c1 = proj1(cam, (13, -12 + 6, -1.8))
-        for o, col in ((1, INK), (0, hx('9fe0ff'))): arrow2(img, a0[0] + o, a0[1] + o, a1[0] + o, a1[1] + o, col, 5, 2)
-        for o, col in ((1, INK), (0, hx('ffffff'))): arrow2(img, c0[0] + o, c0[1] + o, c1[0] + o, c1[1] + o, col, 6, 3)
-        ptext(img, '느리게', a0[0] - 2, a0[1] + 6, hx('9fe0ff'), 12, box=False)
-        ptext(img, '빠르게', c1[0] - 40, c1[1] + 8, hx('ffffff'), 12, box=False)
-    ptext(img, '뒤', 6, 300, hx('8a93b6'), 12, box=False)
-    ptext(img, '앞', 254, 300, hx('8a93b6'), 12, box=False)
-    magnifier(img, side_inset(cx.mt), 222, 168, 36)
+    SP = SEC_SP * SIDE_K
+    kb = cx.beat_since / b
+    pulse = math.exp(-cx.beat_since / 0.2)
+    base = 290
+    cys = [base + SP * (j - frac) for j in range(-2, 3)]
+    beta_c = beta((SEC_R - R_HUB + 0.3) / (R_BL - R_HUB + 0.3))
+    keep = img.copy()
+    im = _pil(img); d = ImageDraw.Draw(im)
+    # 회전면(점선)
+    for yy in range(y0p + 8, y1p - 8, 10): d.line([(SIDE_X0, yy), (SIDE_X0, yy + 4)], fill=_c(hx('3a4466')), width=2)
+    # 바람 줄(뒤=왼쪽에서 느리게 → 날개를 지나 앞=오른쪽으로 빠르게, 회전 방향으로 살짝 휨)
+    lanes = np.arange(y0p + 30, y1p - 10, 21)
+    for li, ly in enumerate(lanes):
+        for kk in range(2):
+            ph = (cx.t * 0.55 + kk * 0.5 + hash01(li, 31) * 0.5) % 1.0
+            xs = x0p + 8 + (x1p - x0p - 16) * ph ** 1.35
+            spd = 0.6 + 1.6 * np.clip((xs - SIDE_X0 + 10) / 40, 0, 1)
+            yy = ly - 7 * np.clip((xs - SIDE_X0) / 60, 0, 1)
+            L = 4 + 5 * spd
+            col = AIR_MID if xs < SIDE_X0 - 30 else AIR_MID if xs < SIDE_X0 + 40 else AIR_HI
+            d.line([(xs - L, yy + 7 * min(L / 60, 1) * (xs > SIDE_X0)), (xs, yy)], fill=_c(col), width=2)
+    # 날개 단면들
+    for j, cy in enumerate(cys):
+        if cy < y0p - 70 or cy > y1p + 70: continue
+        pts = side_blade_pts(cy)
+        for k in range(8, 0, -1):                       # 반지름 안쪽으로 이어진 날개 판(두께감)
+            d.polygon([(x + k, y - k * 0.75) for (x, y) in pts], fill=_c(M['fanbl'][0] if k == 8 else M['fanbl'][1]))
+        hi = M['fanbl'][5] if kb < 0.12 else M['fanbl'][4]
+        d.polygon([(x - 1, y - 1) for (x, y) in pts], fill=_c(hi))
+        d.polygon(pts, fill=_c(M['fanbl'][3] if kb < 0.12 else M['fanbl'][2]))
+        d.line(pts + [pts[0]], fill=INKC, width=1)
+        # 박마다: 뒤 가장자리에서 앞으로 퍼지는 바람 물결
+        te = max(pts, key=lambda p: p[0])
+        if kb < 0.6:
+            rr = 8 + 34 * (kb / 0.6)
+            colr = hx('ffffff') if kb < 0.18 else AIR_HI if kb < 0.38 else AIR_MID
+            d.arc([te[0] - rr, te[1] - rr * 1.2, te[0] + rr, te[1] + rr * 1.2], -50, 50, fill=_c(colr), width=2)
+        le = min(pts, key=lambda p: p[1])
+        # 회전 방향(위)
+        tarrow(d, le[0] - 4, le[1] - 6, le[0] - 4, le[1] - 26 - 4 * pulse, hx('fee761'), w=3, head=8)
+        if u >= 2 * b:
+            mx = np.mean([p[0] for p in pts]); my = np.mean([p[1] for p in pts]) + 12
+            L = 30 + 10 * pulse
+            tarrow(d, mx + 10, my, mx + 10 + L, my, hx('0099db'), w=4, head=9)           # 공기를 앞으로
+            tarrow(d, mx - 10, my, mx - 10 - L * 0.8, my, hx('e43b44'), w=4, head=9)     # 날개는 뒤로
+    # 각도 표시(처음 2박)
+    if u < 2 * b:
+        cy = min(cys, key=lambda c: abs(c - 330))
+        pts = side_blade_pts(cy)
+        top = min(pts, key=lambda p: p[1]); bot = max(pts, key=lambda p: p[1])
+        tline(d, [top, bot], hx('fee761'), w=1)
+        R_ = 34; c0 = bot
+        a0 = -90; a1 = -90 - math.degrees(beta_c)
+        d.arc([c0[0] - R_, c0[1] - R_, c0[0] + R_, c0[1] + R_], a1, a0, fill=_c(hx('fee761')), width=2)
+    _back(img, im)
+    inner = np.zeros((H, W), bool); inner[y0p + 4:y1p - 4, x0p + 4:x1p - 4] = True
+    img[~inner] = keep[~inner]
+    if u < 2 * b:
+        ptext(img, f'{math.degrees(beta_c):.0f}도', bot[0] - 62, bot[1] - 40, hx('fee761'), 12, center=True)
+        ptext(img, '회전면', SIDE_X0, y0p + 12, hx('8b9bb4'), 12, center=True)
+    ptext(img, '뒤', x0p + 12, y0p + 12, hx('8b9bb4'), 12)
+    ptext(img, '앞', x1p - 26, y0p + 12, hx('8b9bb4'), 12)
+    if 2 * b <= u < 5 * b:
+        ptext(img, '← 날개는 뒤로', 70, 446, hx('f6757a'), 12, center=True)
+        ptext(img, '공기는 앞으로 →', 200, 446, hx('86c8f0'), 12, center=True)
+    elif u >= 5 * b:
+        im = _pil(img); d = ImageDraw.Draw(im)
+        tarrow(d, 50, 452, 90, 452, AIR_MID, w=4, head=8)
+        tarrow(d, 168, 452, 250, 452, hx('ffffff'), w=5, head=11)
+        _back(img, im)
+        ptext(img, '느리게', 10, 444, AIR_MID, 12)
+        ptext(img, '빠르게', 128, 444, hx('ffffff'), 12)
+    if u < 2 * b:
+        magnifier(img, side_inset(cx.mt), 226, 214, 32)
     cx.tag_xy = (8, 118)
     return img
 
@@ -1001,48 +1137,58 @@ def draw_motor(cx):
     for m in bell_mesh(None):
         mm = m.xf(Mh); mm.clip = [((-1, 0, 0), 0.0)]; mm.cap = 'cut' if m.mat == 'alu' else 'brass'; ms.append(mm)
     fr = rend(ms, cam)
+    dim_room(fr, 0.5)
     img = fr.col
     # 콘덴서 전선
     for wv, col in ((np.array([[-3.2, -4.6, -21.8], [-3.0, -4.4, -20.8], [-2.9, -3.7, -20.4]]), hx('cc3030')),
                     (np.array([[-4.0, -4.6, -21.8], [-4.6, -4.0, -21.0], [-4.1, -3.2, -20.4]]), hx('e6e6ee'))):
         P = xf_pts(Mh, wv); draw_wires(fr, P[:-1], P[1:], np.tile(col, (len(P) - 1, 1)), tol=0.02)
-    # N/S 글자
+    fl = math.exp(-cx.beat_since / 0.12)               # 박마다 자기장이 45° 넘어가는 순간 번쩍
+    # 자기장 방향(굵은 노랑 호) / 회전자 표시(굵은 흰 선)
+    im = _pil(img); d = ImageDraw.Draw(im)
+    arc = [tuple(proj1(cam, xf_pts(Mh, np.array([(R_SI - 0.2) * math.cos(thf + aa), (R_SI - 0.2) * math.sin(thf + aa), ZCUT + 0.1])))) for aa in np.linspace(0.7, -0.5, 12)]
+    tline(d, arc, hx('ffffff') if fl > 0.4 else hx('fee761'), w=2)
+    e0 = proj1(cam, xf_pts(Mh, np.array([(R_SI - 0.2) * math.cos(thf - 0.5), (R_SI - 0.2) * math.sin(thf - 0.5), ZCUT + 0.1])))
+    e1 = proj1(cam, xf_pts(Mh, np.array([(R_SI - 0.2) * math.cos(thf - 0.75), (R_SI - 0.2) * math.sin(thf - 0.75), ZCUT + 0.1])))
+    tarrow(d, e0[0], e0[1], e1[0], e1[1], hx('ffffff') if fl > 0.4 else hx('fee761'), w=2, head=6)
+    p0 = proj1(cam, xf_pts(Mh, np.array([0, 0, ZCUT + 0.1]))); p1 = proj1(cam, xf_pts(Mh, np.array([1.9 * math.cos(thr), 1.9 * math.sin(thr), ZCUT + 0.1])))
+    tline(d, [tuple(p0), tuple(p1)], hx('ffffff'), w=2)
+    _back(img, im)
+    # N/S 글자(박마다 크게 튐)
     for j in range(4):
         a = thf + j * math.pi / 2
         p = proj1(cam, xf_pts(Mh, np.array([(R_SO + 1.9) * math.cos(a), (R_SO + 1.9) * math.sin(a), ZCUT + 0.05])))
         isN = j % 2 == 0
-        ptext(img, 'N' if isN else 'S', p[0], p[1] - 6, hx('ffffff'), 12, center=True, border=hx('dc3a36') if isN else hx('2e76e0'))
-    # 자기장 방향(노랑 호) / 회전자 표시(흰 선)
-    arc = [proj1(cam, xf_pts(Mh, np.array([(R_SI - 0.15) * math.cos(thf + aa), (R_SI - 0.15) * math.sin(thf + aa), ZCUT + 0.1]))) for aa in np.linspace(0.6, -0.6, 12)]
-    for j in range(len(arc) - 1): line2(img, arc[j][0], arc[j][1], arc[j + 1][0], arc[j + 1][1], hx('ffd23c'))
-    arrow2(img, arc[-2][0], arc[-2][1], arc[-1][0], arc[-1][1], hx('ffd23c'), 4)
-    p0 = proj1(cam, xf_pts(Mh, np.array([0, 0, ZCUT + 0.1]))); p1 = proj1(cam, xf_pts(Mh, np.array([1.9 * math.cos(thr), 1.9 * math.sin(thr), ZCUT + 0.1])))
-    line2(img, p0[0], p0[1], p1[0], p1[1], hx('ffffff')); img[int(p1[1]) - 1:int(p1[1]) + 2, int(p1[0]) - 1:int(p1[0]) + 2] = hx('ffffff')
+        bc = hx('ffffff') if fl > 0.4 else (hx('e43b44') if isN else hx('2f6db8'))
+        ptext(img, 'N' if isN else 'S', p[0], p[1] - 8 - 3 * fl, hx('ffffff'), 16 if fl > 0.4 else 15, center=True, border=bc)
     P_st = proj1(cam, xf_pts(Mh, np.array([-R_SO * 0.6, R_SO * 0.75, ZCUT])))
     P_ro = proj1(cam, xf_pts(Mh, np.array([R_RO * 0.55, -R_RO * 0.55, ZCUT])))
     P_ca = proj1(cam, xf_pts(Mh, np.array([-3.6, -5.6, -25.0])))
     P_co = proj1(cam, xf_pts(Mh, np.array([-4.7, 0.5, Z_ST0 - 0.8])))
     P_be = proj1(cam, xf_pts(Mh, np.array([-1.0, 0.0, -25.6])))
-    if u < 4 * b:
+    if u < 2 * b:
         callout(img, '고정자', P_st[0] - 34, P_st[1] - 46, P_st[0], P_st[1], hx('aab4ca'))
         callout(img, '회전자', P_ro[0] - 16, P_ro[1] + 72, P_ro[0], P_ro[1], hx('d8e0ec'))
-        if u >= 2 * b: callout(img, '코일', P_co[0] - 30, P_co[1] + 30, P_co[0], P_co[1], hx('ffb464'))
+    elif u < 4 * b:
+        callout(img, '코일', P_co[0] - 30, P_co[1] + 30, P_co[0], P_co[1], hx('ffb464'))
     elif u < 6 * b:
         callout(img, '회전자', P_ro[0] - 16, P_ro[1] + 72, P_ro[0], P_ro[1], hx('d8e0ec'))
     else:
         callout(img, '콘덴서', P_ca[0] - 10, P_ca[1] + 44, P_ca[0], P_ca[1], hx('ffe27a') if ha else hx('e2e6ee'))
     if u >= 6 * b:
-        bx, by = 10, 424
-        for j, (nm, val, col) in enumerate((('주권선', i_main, hx('ec8a3e')), ('보조권선', i_aux, hx('e2c25a')))):
+        bx, by = 12, 158
+        img[by - 6:by + 44, bx - 6:bx + 146] = INK
+        img[by - 5:by + 43, bx - 5:bx + 145] = hx('3a4466')
+        img[by - 4:by + 42, bx - 4:bx + 144] = hx('0e1222')
+        for j, (nm, val, col) in enumerate((('주권선', i_main, hx('f77622')), ('보조권선', i_aux, hx('feae34')))):
             y0 = by + j * 20
-            img[y0 - 3:y0 + 15, bx - 3:bx + 128] = INK
             ptext(img, nm, bx, y0, col, 12, box=False)
-            x0 = bx + 60
-            img[y0 + 1:y0 + 12, x0:x0 + 64] = hx('101626')
-            mid = x0 + 32; L = int(round(30 * val))
-            if L > 0: img[y0 + 3:y0 + 10, mid:mid + L] = col
-            elif L < 0: img[y0 + 3:y0 + 10, mid + L:mid] = col
-            img[y0 + 1:y0 + 12, mid] = hx('8a93b6')
+            x0 = bx + 72
+            img[y0 + 1:y0 + 15, x0:x0 + 66] = hx('181425')
+            mid = x0 + 33; L = int(round(31 * val))
+            if L > 0: img[y0 + 3:y0 + 13, mid:mid + L] = col
+            elif L < 0: img[y0 + 3:y0 + 13, mid + L:mid] = col
+            img[y0 + 1:y0 + 15, mid] = hx('8b9bb4')
     if u >= 4 * b:
         magnifier(img, cage_inset(thr), 214, 410, 40, src_xy=(int(P_ro[0]), int(P_ro[1])))
         if u < 6 * b:
@@ -1070,8 +1216,8 @@ def swing_state(cx):
     return nb, psi, yaw_from_psi(psi)
 
 def swing_cam(cx, yaw):
-    G = xf_pts(head_M(yaw * 0.5), np.array([1.5, -3.0, -28.0]))
-    sh = shot(G + np.array([0, 0.22, 0]), 206 + 5 * math.sin(cx.t * 0.45), 34 + 2 * math.sin(cx.t * 0.7), 2.5, 40)
+    G = xf_pts(head_M(yaw), np.array([1.6, -4.0, -30.0]))
+    sh = shot(G + np.array([0.0, 0.20, 0]), 216 + 3 * math.sin(cx.t * 0.45), 34 + 2 * math.sin(cx.t * 0.7), 1.6, 40)
     return camof(sh)
 
 def worm_inset(psi, worm_rot):
@@ -1118,43 +1264,54 @@ def draw_swing(cx):
     fr = render(ms, cam, M, bg=BG, light=lt)
     img = fr.col
     guard_wires(fr, Mh, which=(1,))
-    blur_disc(fr, Mh, rot, strength=0.9)
+    blur_disc(fr, Mh, rot, strength=0.5)
     guard_wires(fr, Mh, which=(0,))
-    # 떼어 낸 뚜껑 자리(점선)
-    for (zr, rr) in ((-31.5, 7.6), (-34.0, 7.0), (-35.6, 5.6)):
-        aa = np.linspace(0, 2 * math.pi, 73)
+    # 기어 상자만 또렷하게: 나머지(날개 원판·몸통·방)는 어둡고 차분하게
+    mech = np.isin(fr.oid, [500, 501, 502, 503, 504, 505, 506, 507, 510, 511, 512, 513, 242])
+    far = ~mech
+    img[far] = img[far] * 0.42 + hx('101626') * 0.35
+    im = _pil(img); d = ImageDraw.Draw(im)
+    # 떼어 낸 뚜껑 자리(굵은 점선)
+    for (zr, rr) in ((-31.5, 7.6), (-35.6, 5.6)):
+        aa = np.linspace(0, 2 * math.pi, 49)
         Pq = xf_pts(Mh, np.stack([rr * np.cos(aa), rr * np.sin(aa), np.full_like(aa, zr)], 1))
         Sq, _ = cam.proj(Pq)
-        for j in range(0, 72, 2): line2(img, Sq[j][0], Sq[j][1], Sq[j + 1][0], Sq[j + 1][1], hx('6a7496'))
+        for j in range(0, 48, 2): d.line([tuple(Sq[j]), tuple(Sq[j + 1])], fill=_c(hx('5a6988')), width=1)
+    _back(img, im)
     # 웜 나사산(돌아가는 나선)
-    tt = np.linspace(0, 1, 200); ah = -worm_rot + tt * 2 * math.pi * 5
+    tt = np.linspace(0, 1, 260); ah = -worm_rot + tt * 2 * math.pi * 5
     Pw = np.stack([WORM_R * np.cos(ah), WORM_R * np.sin(ah), WORM_Z0 + (WORM_Z1 - WORM_Z0) * tt], 1)
-    cols = np.where((np.sin(ah) > 0)[:, None], hx('f2f6fc'), hx('6c7488'))
+    cols = np.where((np.sin(ah) > 0)[:, None], hx('ffffff'), hx('5a6988'))
     draw_wires(fr, xf_pts(Mh, Pw[:-1]), xf_pts(Mh, Pw[1:]), cols[:-1], tol=0.008)
-    # 이 하나 맞물릴 때(박·반박) 반짝
-    fl = math.exp(-((nb * 2) % 1.0) / 0.12)
+    im = _pil(img); d = ImageDraw.Draw(im)
+    # 박·반박마다 이 하나가 맞물림: 맞물린 자리에 굵은 반짝 + 웜휠 테두리 번쩍
+    ph2 = (nb * 2) % 1.0
+    fl = math.exp(-ph2 / 0.12)
     pm = proj1(cam, xf_pts(Mh, np.array([WORM_R + 0.2, 0.5, WH_C[2]])))
     if fl > 0.15:
-        rr = 3 + 5 * (1 - fl)
+        rr = 4 + 7 * (1 - fl)
         for aa in np.linspace(0, 2 * math.pi, 8, endpoint=False):
-            line2(img, pm[0] + rr * 0.5 * math.cos(aa), pm[1] + rr * 0.5 * math.sin(aa), pm[0] + rr * math.cos(aa), pm[1] + rr * math.sin(aa), hx('fff4b0'))
-    # 앞으로 가는 바람
-    for (x, y) in ((0, 0), (12, 5), (-12, 5)):
-        A = proj1(cam, xf_pts(Mh, np.array([x, y, 14.0]))); B = proj1(cam, xf_pts(Mh, np.array([x * 1.3, y * 1.3, 70.0])))
-        chevrons(img, A[0], A[1], B[0], B[1], cx.t * 0.6, hx('9fe0ff'), gap=11, size=3)
+            tline(d, [(pm[0] + rr * 0.45 * math.cos(aa), pm[1] + rr * 0.45 * math.sin(aa)), (pm[0] + rr * math.cos(aa), pm[1] + rr * math.sin(aa))], hx('fee761'), w=2)
+    if fl > 0.4:
+        aa = np.linspace(0, 2 * math.pi, 41)
+        Pr = xf_pts(Mh, np.stack([WH_C[0] + (WH_R + 0.45) * np.cos(aa), np.full_like(aa, 0.45), WH_C[2] + (WH_R + 0.45) * np.sin(aa)], 1))
+        Sr, _ = cam.proj(Pr)
+        d.line([tuple(p) for p in Sr], fill=_c(hx('fee761')), width=1)
+    # 고개가 도는 방향(큰 굵은 화살표)
+    dyaw = yaw_from_psi(psi + 0.02) - yaw
+    _back(img, im)
     Pw_ = proj1(cam, xf_pts(Mh, np.array([0.0, 0.9, (WORM_Z0 + WORM_Z1) / 2])))
     Pwh = proj1(cam, xf_pts(Mh, np.array([WH_C[0] + 1.2, 0.4, WH_C[2] - 1.4])))
     Pcr = proj1(cam, xf_pts(Mh, pin))
     Pli = proj1(cam, (pA + pP) / 2 * S)
     if u < 4 * b:
-        callout(img, '웜', Pw_[0] - 40, Pw_[1] + 36, Pw_[0], Pw_[1], hx('dfe6f0'))
-        callout(img, '웜휠', Pwh[0] + 34, Pwh[1] + 40, Pwh[0], Pwh[1], hx('e6ba48'))
+        callout(img, '웜', Pw_[0] + 26, Pw_[1] + 72, Pw_[0], Pw_[1], hx('dfe6f0'))
+        callout(img, '웜휠', Pwh[0] - 58, Pwh[1] + 46, Pwh[0], Pwh[1], hx('feae34'))
     else:
-        callout(img, '크랭크', Pcr[0] - 24, Pcr[1] + 50, Pcr[0], Pcr[1], hx('dfe6f0'))
-        callout(img, '연결봉', Pli[0] + 56, Pli[1] + 34, Pli[0], Pli[1], hx('ffd23c'))
-    dyaw = yaw_from_psi(psi + 0.02) - yaw
-    ptext(img, f'고개 {"→" if dyaw > 0 else "←"} {abs(math.degrees(yaw)):2.0f}도', 160, 446, hx('ffd23c'), 12, border=hx('ffd23c') * 0.5)
-    magnifier(img, worm_inset(psi, worm_rot), 222, 170, 36, src_xy=(int(Pwh[0]), int(Pwh[1])))
+        callout(img, '크랭크', 52, 404, Pcr[0], Pcr[1], hx('dfe6f0'))
+        callout(img, '연결봉', 214, 396, Pli[0], Pli[1], hx('fee761'))
+    ptext(img, f'고개 {"→" if dyaw > 0 else "←"} {abs(math.degrees(yaw)):2.0f}도', 200, 446, hx('fee761'), 12, center=True)
+    magnifier(img, worm_inset(psi, worm_rot), 52, 214, 40, src_xy=(int(Pw_[0]), int(Pw_[1])))
     cx.tag_xy = (8, 118)
     return img
 

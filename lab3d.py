@@ -27,7 +27,7 @@ MATS = {
     'yellow': ramp('3a2804', '6e4c08', 'a8780e', 'e0aa1c', 'ffd23c', 'fff4b0'),
     'green': ramp('0a2010', '12381a', '1c5a28', '2a823a', '44aa52', 'a8f0a0'),
     'oil':   ramp('2a1404', '4a2406', '6e380a', '98520e', 'c47418', 'f0b048'),
-    'cut':   ramp('1e2130', '2c3142', '3a4156', '535c74', '6e7890', 'a4aec4'),
+    'cut':   ramp('3e2731', '5a3a3a', '733e39', '8b5a4a', 'b86f50', 'e4a672'),
     'cutw':  ramp('4a1e10', '7a361a', 'b05a2a', 'd88446', 'f0b070', 'fff0d6'),
     'cut2':  ramp('1a2a4a', '24406a', '345c8e', '4a7cb0', '6a9cd0', 'c8e0ff'),
     # 빛나는 것
@@ -59,7 +59,7 @@ def city(Pw):
     x = Pw[:, 0]; y = Pw[:, 1]
     bh = 1.4 + 1.2 * np.abs(np.sin(np.floor(x * 3.1) * 1.7)) + 0.5 * np.abs(np.sin(np.floor(x * 7.3) * 2.3))
     bld = y < bh
-    lit = bld & ((np.floor(x * 14) + np.floor(y * 9)) % 3 == 0) & (np.sin(np.floor(x * 14) * 12.9898 + np.floor(y * 9) * 78.233) > 0.1)
+    lit = bld & ((np.floor(x * 14) + np.floor(y * 9)) % 3 == 0) & (np.sin(np.floor(x * 14) * 12.9898 + np.floor(y * 9) * 78.233) > 0.6)
     sky = np.clip(((3.6 - y) * 1.2).astype(int) - 3, -4, -2)
     return np.where(lit, 0, np.where(bld, -4, sky))
 

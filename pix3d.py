@@ -19,9 +19,11 @@ class Mesh:
     def xf(self, M):
         V = np.c_[self.V, np.ones(len(self.V))] @ np.asarray(M).T
         m = Mesh(V[:, :3], self.F, self.mat, self.clip, self.cap, self.oid, self.pattern, self.outline, self.emit)
+        m.bold = getattr(self, 'bold', False)
         return m
     def copy(self, **kw):
         m = Mesh(self.V.copy(), self.F, self.mat, self.clip, self.cap, self.oid, self.pattern, self.outline, self.emit)
+        m.bold = getattr(self, 'bold', False)
         for k, v in kw.items(): setattr(m, k, v)
         return m
 
@@ -315,7 +317,7 @@ def render(meshes, cam, mats, bg=None, light=LIGHT, outline_all=True):
     darkest = {}
     for k, m in enumerate(meshes):
         if m is None: continue
-        darkest[m.oid if m.oid is not None else k + 1] = (mats[m.mat][0], m.outline)
+        darkest[m.oid if m.oid is not None else k + 1] = (mats[m.mat][0], m.outline, getattr(m, 'bold', False))
     edge = np.zeros((H, W), bool)
     for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)):
         o2 = np.roll(np.roll(ob, -dy, 0), -dx, 1); z2 = np.roll(np.roll(zb, -dy, 0), -dx, 1)
@@ -329,9 +331,13 @@ def render(meshes, cam, mats, bg=None, light=LIGHT, outline_all=True):
         edge |= e
     edge[0, :] = edge[-1, :] = False; edge[:, 0] = edge[:, -1] = False
     if outline_all:
-        for o, (dk, use) in darkest.items():
+        for o, (dk, use, bold) in darkest.items():
             if not use: continue
             sel = edge & (ob == o)
+            if bold:
+                g = sel.copy()
+                for dy, dx in ((0, 1), (1, 0), (0, -1), (-1, 0)): g |= np.roll(np.roll(sel, dy, 0), dx, 1)
+                sel = g & (ob == o)
             col[sel] = np.minimum(dk * 0.6, OUTLINE)
     fr = Frame(); fr.col = col; fr.z = zb; fr.oid = ob; fr.cam = cam; fr.P = pwb.reshape(H, W, 3)
     return fr
