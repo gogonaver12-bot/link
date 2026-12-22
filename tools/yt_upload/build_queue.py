@@ -102,7 +102,11 @@ def items_dot(ref, branch, prefix="dp", source="dot"):
             if t:
                 title, desc, tags = parse_upload_txt(t)
             src = f"{source}_{lang}" if source == "whatif" else source
-            yield {"id": f"{prefix}-{folder}{suf}", "source": src, "lang": lang, "branch": branch, "path": vid,
+            iid = f"{prefix}-{folder}{suf}"
+            m = re.match(r"i18n/([a-z]{2})/(.+)$", folder)   # 다국어판(dp-i18n): i18n/<lang>/<편>/
+            if m:
+                lang = m.group(1); src = f"{source}_{lang}"; iid = f"{prefix}-{lang}-{m.group(2)}"
+            yield {"id": iid, "source": src, "lang": lang, "branch": branch, "path": vid,
                    "video_url": raw(branch, vid), "thumb_url": raw(branch, thumb) if thumb else "",
                    "title": title, "description": desc, "tags": tags}
 

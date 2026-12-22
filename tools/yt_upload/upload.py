@@ -72,6 +72,29 @@ def via_uploadpost(it, ch, video, key):
     return {"method": "uploadpost", "youtube_id": m.group(1) if m else "", "locked_private": False, "note": "" if m else txt[:200]}
 
 
+def cross_post(it, ch, video, key):
+    """유튜브에 올린 같은 영상을 틱톡·인스타 릴스에도 (채널의 cross_platforms에 적힌 곳만, Upload-Post 계정에 연결돼 있어야 함).
+    실패해도 유튜브 업로드는 그대로 성공으로 둔다."""
+    plats = [p for p in ch.get("cross_platforms", []) if p in ("tiktok", "instagram")]
+    if not plats or not key:
+        return {}
+    title = shorts_title(it)
+    caption = (title + "\n" + " ".join("#" + t.replace(" ", "") for t in it.get("tags", [])[:6])).strip()
+    fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("title", caption)]
+    fields += [("platform[]", p) for p in plats]
+    if "instagram" in plats:
+        fields += [("media_type", "REELS"), ("share_to_feed", "true")]
+    if "tiktok" in plats:
+        fields += [("privacy_level", "PUBLIC_TO_EVERYONE"), ("is_aigc", "true")]
+    body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
+    try:
+        code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
+        txt = resp.decode("utf-8", "replace")
+        return {"cross": {"platforms": plats, "ok": code < 300, "at": now(), "note": "" if code < 300 else txt[:200]}}
+    except Exception as e:
+        return {"cross": {"platforms": plats, "ok": False, "at": now(), "note": str(e).replace(key, "***")[:200]}}
+
+
 def via_google(it, ch, video, refresh):
     tok = urllib.parse.urlencode({"client_id": os.environ["GOOGLE_OAUTH_CLIENT_ID"], "client_secret": os.environ["GOOGLE_OAUTH_CLIENT_SECRET"],
                                   "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
@@ -124,6 +147,7 @@ def main():
                 it.pop("error", None)
                 if res.get("youtube_id"):
                     it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
+                it.update(cross_post(it, ch, video, upkey))
             except Exception as e:  # 키 값은 메시지에 들어가지 않음
                 msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
                 it.update({"status": "failed", "error": msg[:300], "channel": a.channel})

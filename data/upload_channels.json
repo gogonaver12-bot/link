@@ -1,8 +1,68 @@
 {
-  "_note": "올릴 유튜브 채널 목록. 키 값은 여기 넣지 않아요(GitHub Secrets에만). key는 영문 소문자. 영상 종류(sources)마다 기본 채널이 정해져요. 만약에 시리즈: 한국어판 whatif_ko=비트 머신, 영어판 whatif_en=비트 사이언스(외국인 대상).",
-  "channels": [
-    {"key": "beatmachine", "name": "비트 머신 (도트 원리·만약에 한국어판)", "sources": ["dot", "whatif_ko"], "uploadpost_user": "beatmachine"},
-    {"key": "blocksull", "name": "블록sull (로블록스 썰)", "sources": ["blocksull"], "uploadpost_user": "blocksull"},
-    {"key": "beatscience", "name": "Beat Science (만약에 영어판, 외국인 대상)", "sources": ["whatif_en"], "uploadpost_user": "beatscience", "lang": "en"}
-  ]
+ "_note": "올릴 유튜브 채널 목록. 키 값은 여기 넣지 않아요(GitHub Secrets에만). key는 영문 소문자. 영상 종류(sources)마다 기본 채널이 정해져요. 만약에 시리즈: 한국어판 whatif_ko=비트 머신, 영어판 whatif_en=비트 사이언스(외국인 대상).",
+ "channels": [
+  {
+   "key": "beatmachine",
+   "name": "비트 머신 (도트 원리·만약에 한국어판)",
+   "sources": [
+    "dot",
+    "whatif_ko"
+   ],
+   "uploadpost_user": "beatmachine",
+   "cross_platforms": []
+  },
+  {
+   "key": "blocksull",
+   "name": "블록sull (로블록스 썰)",
+   "sources": [
+    "blocksull"
+   ],
+   "uploadpost_user": "blocksull",
+   "cross_platforms": []
+  },
+  {
+   "key": "beatscience",
+   "name": "Beat Science (만약에 영어판, 외국인 대상)",
+   "sources": [
+    "whatif_en"
+   ],
+   "uploadpost_user": "beatscience",
+   "lang": "en",
+   "cross_platforms": []
+  },
+  {
+   "key": "dot_ja",
+   "name": "도트 원리 일본어판 (채널 만들기 전)",
+   "sources": [
+    "dot_ja"
+   ],
+   "uploadpost_user": "dot_ja",
+   "lang": "ja",
+   "cross_platforms": [],
+   "pending": true
+  },
+  {
+   "key": "dot_es",
+   "name": "도트 원리 스페인어판 (채널 만들기 전)",
+   "sources": [
+    "dot_es"
+   ],
+   "uploadpost_user": "dot_es",
+   "lang": "es",
+   "cross_platforms": [],
+   "pending": true
+  },
+  {
+   "key": "dot_pt",
+   "name": "도트 원리 포르투갈어판 (채널 만들기 전)",
+   "sources": [
+    "dot_pt"
+   ],
+   "uploadpost_user": "dot_pt",
+   "lang": "pt",
+   "cross_platforms": [],
+   "pending": true
+  }
+ ],
+ "_note_cross": "cross_platforms: 유튜브에 올린 영상을 같이 올릴 곳(tiktok, instagram). Upload-Post 대시보드에서 그 채널 이름(uploadpost_user)에 틱톡·인스타 계정을 연결한 뒤에만 넣기. 비어 있으면 유튜브만."
 }
