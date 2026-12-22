@@ -2,7 +2,7 @@
   "id": "ep012-fan",
   "topic": "선풍기 원리",
   "group": "전기·기계",
-  "episode_module": "ep_fan",
+  "episode_module": "ep3_fan",
   "song": {
     "bpm": 100,
     "bars": 12,

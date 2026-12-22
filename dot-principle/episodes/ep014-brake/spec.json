@@ -2,7 +2,7 @@
   "id": "ep014-brake",
   "topic": "자동차 브레이크 원리",
   "group": "기계",
-  "episode_module": "ep_brake",
+  "episode_module": "ep3_brake",
   "song": {
     "bpm": 112,
     "bars": 13,

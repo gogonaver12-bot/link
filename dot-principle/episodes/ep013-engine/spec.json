@@ -2,7 +2,7 @@
   "id": "ep013-engine",
   "topic": "자동차 엔진(4행정) 원리",
   "group": "기계",
-  "episode_module": "ep_engine",
+  "episode_module": "ep3_engine",
   "song": {
     "bpm": 132,
     "bars": 15,
@@ -39,6 +39,11 @@
       "claim": "2,000rpm에서 한 사이클 0.06초",
       "source": "계산",
       "calc": "2*60/2000"
+    },
+    {
+      "claim": "2,000rpm 4기통은 1초에 약 67번 폭발",
+      "source": "계산(4행정은 크랭크 2바퀴에 실린더당 1번)",
+      "calc": "2000/60/2*4"
     },
     {
       "claim": "느린 화면 1/61 (한 행정 2박, 132bpm)",
