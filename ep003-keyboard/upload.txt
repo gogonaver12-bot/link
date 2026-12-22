@@ -1,0 +1,25 @@
+키보드 '딸깍' 소리의 정체는? 기계식 vs 멤브레인 원리
+
+키를 누르면 스템이 스프링을 누르며 내려가고, 약 2mm 지점에서 금속 잎(판스프링)이 맞닿아 회로가 연결됩니다.
+그런데 클릭형 스위치의 '딸깍' 소리는 접점이 아니라 따로 있는 클릭 부품에서 나요.
+멤브레인 키보드는 고무 돔이 찌그러지며 위 필름을 스페이서 구멍 속으로 눌러 아래 필름의 접점에 닿게 합니다.
+키마다 선을 따로 깔지 않고 가로줄 × 세로줄 격자(키 매트릭스)로 묶고, 칩이 줄마다 차례로 검사해 눌린 칸을 찾아요.
+
+WHAT MAKES A KEYBOARD CLICK?
+Mechanical: metal leaf contacts close about halfway down; the click comes from a separate part. Membrane: a rubber dome presses two films together. A key matrix is scanned row by row.
+
+이해를 돕기 위해 단순화한 그림입니다. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 빠른 타이핑 1분 100단어(1단어=5타)는 1초에 약 8타: https://en.wikipedia.org/wiki/Words_per_minute
+• 체리 MX 청축(클릭형): 전체 4.0mm 중 2.2mm에서 작동, 작동 힘 50cN: https://en.wikipedia.org/wiki/Cherry_(keyboards)
+• 기계식 스위치는 평소 금속 접점이 떨어져 있다가 누르면 닿음. 대부분 움직이는 접점이 금속 판스프링(잎): https://en.wikipedia.org/wiki/Keyboard_technology
+• 스위치 안에 접점과 별도로 촉감·클릭용 부품(tactile leaf 또는 clickbar)이 있음: https://en.wikipedia.org/wiki/Keyboard_technology
+• 멤브레인은 흔히 3겹: 위·아래 전도성 회로 필름 사이에 스페이서. 고무 돔이 복귀 스프링 역할을 하며 위 필름을 누름: https://en.wikipedia.org/wiki/Keyboard_technology
+• 키 매트릭스: 가로·세로 선 격자, 교차점마다 스위치. 61키를 16가닥으로 구분 가능: https://en.wikipedia.org/wiki/Keyboard_matrix_circuit
+• 키보드 상태 검사·보고는 흔히 1초에 약 1,000번(1ms마다, USB 최대 1000Hz) 수준: https://deskthority.net/wiki/Polling_rate
+• 느린 화면 1/8 (한 타를 2박에, 128bpm): (60/128×2)/(60/(100×5))
+• 매트릭스 화면 스캔 1/234 (1ms 한 번 스캔을 반 박에, 128bpm): (60/128/2)/(1/1000)
+
+#키보드 #기계식키보드 #멤브레인 #청축 #키보드원리 #키매트릭스 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks

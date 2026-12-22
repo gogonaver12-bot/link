@@ -1,0 +1,26 @@
+전봇대 위 회색 통의 정체? 변압기 원리 (22,900V → 220V)
+
+전봇대 위 회색 원통은 주상변압기예요. 22,900V 배전선에서 집에서 쓰는 220V를 만듭니다.
+단상 주상변압기는 세 선 중 한 선과 중성선 사이(22,900 ÷ √3 ≈ 13,200V)에 걸려, 2차 정격 230V로 낮춰요.
+속에는 얇은 규소강판을 쌓은 철심과 코일 두 개. 1차 코일에 교류가 흐르면 철심 속 자속이 1초에 120번 방향을 바꾸고,
+변하는 자속이 2차 코일에 전압을 만듭니다(전자기 유도). 두 코일은 전선으로 닿아 있지 않아요.
+직류를 넣으면 자속이 변하지 않아 2차 전압은 0V. 그리고 감은 수의 비 = 전압의 비(Vs/Vp = Ns/Np), 약 57 : 1.
+
+HOW A TRANSFORMER WORKS
+AC in the primary makes alternating flux in a laminated iron core; the changing flux induces voltage in the secondary. DC gives 0 V. Vs/Vp = Ns/Np.
+
+이해를 돕기 위해 단순화한 그림입니다(두 코일을 나눠 그리고 감은 수를 줄임). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 한전 배전선은 22.9kV: https://www.cigre.org/userfiles/files/Community/NC/2018_National-power-system_Korea.pdf
+• 단상 주상변압기(22.9kV급 50kVA) 1차 탭 13,800/13,200/12,600V, 2차 230V: https://koreascience.kr/article/JAKO201307651680514.pdf
+• 한 선과 중성선 사이 전압 ≈ 13,200V (22,900 ÷ √3): 22900/3××0.5
+• 권수비 약 57 : 1 (13,200V : 230V): 13200/230
+• 한국 가정 전기는 220V, 60Hz: https://en.wikipedia.org/wiki/Mains_electricity_by_country
+• 60Hz 교류는 1초에 방향이 120번 바뀜: 60×2
+• 화면 1/60 속도 (반 주기 1박, 120bpm): (60/120×2)/(1/60)
+• 이상 변압기: Vs/Vp = Ns/Np, 변하는 자속이 2차 전압을 유도(직류는 정상 상태에서 유도 없음): https://en.wikipedia.org/wiki/Transformer
+• 철심을 얇은 절연 강판으로 쌓아 와전류 손실을 줄임: https://en.wikipedia.org/wiki/Transformer
+
+#변압기 #주상변압기 #변압기원리 #전자기유도 #권수비 #전기기능사 #전기기사 #220V #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks

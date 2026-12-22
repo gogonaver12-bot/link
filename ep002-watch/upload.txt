@@ -1,0 +1,26 @@
+시계 속 '똑딱'을 느리게 보면? 기계식 vs 쿼츠 원리
+
+기계식 시계는 태엽의 힘이 바퀴 4개를 지나 탈진기로 갑니다.
+밸런스 휠이 헤어스프링에 매달려 1초에 4번 왕복하고, 지날 때마다 앵커가 탈진바퀴를 톱니 반 칸씩 놓아줘요. 그래서 1초에 8번 '똑딱'.
+쿼츠 시계는 소리굽쇠 모양 수정이 1초에 32,768번(2의 15제곱) 떱니다.
+회로가 이걸 반으로 15번 나누면 딱 1번. 1초마다 전기를 한 번 보내 모터가 반 바퀴, 초침이 한 칸 갑니다.
+초침이 스르륵 가면 기계식, 1초에 한 칸씩 뚝뚝 끊기면 쿼츠예요.
+
+HOW A WATCH KNOWS ONE SECOND
+Mechanical: a balance wheel swings 4 times a second (28,800 vph), the escapement releases the train 8 times a second. Quartz: a 32,768 Hz crystal is halved 15 times to 1 Hz, and a stepper motor moves the hand once a second.
+
+이해를 돕기 위해 단순화한 그림입니다. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 스위스 레버 탈진기: 탈진바퀴·팔레트 포크(앵커)·밸런스 휠, 밸런스가 한 번 왕복할 때 탈진바퀴가 톱니 한 칸(똑딱 두 번에 반 칸씩): https://en.wikipedia.org/wiki/Lever_escapement
+• 28,800진동/시 = 1초에 8번 똑딱: 28800/3600
+• 28,800진동/시 = 밸런스 4Hz(1초에 4번 왕복): 계산(왕복 한 번 = 진동 2번)
+• 탈진 화면 1/4 속도 (왕복 한 번 2박, 120bpm): (60/120×2)/(1/4)
+• 탈진바퀴 15톱니: 똑 한 번에 12° (왕복 한 번에 한 톱니): 계산(스위스 레버 탈진바퀴는 보통 15톱니)
+• 시계용 수정 진동자 32,768Hz = 2의 15제곱, 15단 나누기로 1Hz: https://en.wikipedia.org/wiki/Crystal_oscillator
+• 쿼츠 초침: 라베형 스테퍼 모터가 1초에 한 번 반 바퀴, 초침 6°: https://en.wikipedia.org/wiki/Lavet-type_stepping_motor
+• 보통 쿼츠 시계 오차 한 달 약 ±15초: https://en.wikipedia.org/wiki/Quartz_clock
+• 기계식 크로노미터(COSC) 기준 하루 -4~+6초: https://en.wikipedia.org/wiki/Chronometer_watch
+
+#시계 #기계식시계 #쿼츠 #탈진기 #시계원리 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks #watch
