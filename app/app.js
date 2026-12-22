@@ -82,14 +82,15 @@ const I = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidde
 
 /* ───────── 화면 구성: 그룹(왼쪽 메뉴 / 아래 탭) → 페이지 ───────── */
 const GROUPS = [
-  { id: "home", name: "대시보드", icon: "chart", pages: [["home", "대시보드", "home"]] },
-  { id: "video", name: "영상", icon: "film", pages: [["make", "제작", "film"], ["story", "AI 스토리", "story"], ["videos", "확인·올리기", "play"]] },
-  { id: "biz", name: "사업", icon: "brief", pages: [["biz", "사업·수익", "brief"], ["sales", "판매·주문", "cart"], ["pipes", "파이프라인", "flow"]] },
-  { id: "ops", name: "운영", icon: "cpu", pages: [["ai", "AI 연결", "cpu"], ["team", "팀", "team"], ["reports", "보고서", "doc"]] },
-  { id: "tools", name: "도구", icon: "grid", pages: [["pc", "PC 원격", "pc"], ["services", "모든 서비스", "grid"]] },
+  { id: "home", name: "홈", icon: "home", pages: [["home", "홈", "home"]] },
+  { id: "video", name: "영상", icon: "film", pages: [["make", "영상 만들기", "film"], ["story", "드라마 만들기", "story"], ["videos", "보기·올리기", "play"]] },
+  { id: "biz", name: "돈벌기", icon: "money", pages: [["biz", "사업 아이디어", "brief"], ["sales", "판매·주문", "cart"], ["pipes", "자동 작업", "flow"]] },
+  { id: "more", name: "더보기", icon: "grid", hub: true, pages: [["more", "더보기", "grid"], ["ai", "AI 연결", "cpu"], ["team", "AI 팀", "team"],
+    ["reports", "결과 보고서", "doc"], ["pc", "내 PC로 보내기", "pc"], ["services", "바로가기", "link"]] },
 ];
+const MORE_DESC = { ai: "어떤 AI가 연결됐는지 · 비용", team: "일하는 AI 팀 점수", reports: "매일 쌓이는 결과물", pc: "집 PC에 일 시키기", services: "다른 앱·페이지 모음" };
 const PAGE = {}; GROUPS.forEach((g) => g.pages.forEach(([id, name, icon]) => { PAGE[id] = { id, name, icon, group: g }; }));
-const ALIAS = { more: "services" };  // 예전 주소(#more) → 새 화면
+const ALIAS = {};
 const pageOf = (hash) => { const h = (hash || "#home").replace(/^#/, ""); if (h.startsWith("report=")) return PAGE.reports; return PAGE[ALIAS[h] || h] || PAGE.home; };
 
 /* ───────── 안전한 마크다운 렌더러 (HTML 전부 이스케이프 후 변환) ───────── */
@@ -343,59 +344,72 @@ function viewHome() {
   const b = D.budget, money = D.money, act = D.ideas.filter((i) => i.status === "active");
   const scored = D.team.filter((t) => t.avg != null);
   const teamAvg = scored.length ? (scored.reduce((a, t) => a + t.avg, 0) / scored.length).toFixed(1) : "–";
-  const errs = D.errors.length;
-  const conn = D.providers.filter((p) => p.connected).length;
+  const errs = D.errors.length, conn = D.providers.filter((p) => p.connected).length;
+  const wait = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length;
   const now = new Date();
-  const wait = (UPQ.items || []).filter((i) => i.status !== "uploaded").length;
-  const left = `<section class="card hero">
-    <div class="ring">${ringSvg(b.today / b.daily, usd(b.today))}</div>
-    <div class="hero-info">
-      <div class="clock" id="clock">${now.toTimeString().slice(0, 5)}</div>
-      <div class="date">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })}</div>
-      <span class="state"><span class="dot ${errs ? "bad" : conn ? "" : "warn"}"></span>${errs ? `문제 ${errs}건 · 자동 해결 중` : conn ? `시스템 정상 · AI ${conn}개 연결` : "AI 키 연결 필요"}</span>
-      <div class="upd">예산 ${usd(b.daily)}/일 · 갱신 ${ago(D.updated)}</div>
-    </div>
-  </section>
+  const todo = [
+    wait ? `<div class="todo tap" data-go="#videos"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</div>` : "",
+    errs ? `<div class="todo tap" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>문제 ${errs}건 — 자동으로 고치는 중</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</div>` : "",
+    D.progress && D.progress.blocker ? `<div class="todo tap" ${{ google: 'data-open="google"', scout: 'data-open="scout"', log: 'data-open="log"' }[D.progress.action] || 'data-go="#biz"'}><span class="dot warn"></span><div class="grow"><b>막힌 곳이 있어요</b><span class="clamp1">${esc(D.progress.blocker)}</span></div>${I("chev", "chev")}</div>` : "",
+  ].join("");
+  const big = (attr, icon, t, m) => `<button class="bigbtn" ${attr}><span class="ico">${I(icon)}</span><b>${t}</b><span>${m}</span></button>`;
+  return `<div id="runbox">${runCard()}</div>
+  <h1 class="page">오늘 자비스</h1>
+  <p class="sub">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })} · ${ago(D.updated)} 갱신</p>
+  <div class="card status-card"><span class="dot big ${errs ? "bad" : conn ? "" : "warn"}"></span>
+    <div class="grow"><b>${errs ? "문제가 있지만 자동으로 고치는 중이에요" : conn ? "모두 정상이에요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 · 오늘 AI 비용 ${usd(b.today)} / 하루 ${usd(b.daily)}</span></div></div>
+  ${todo ? `<div class="section-title"><h2>지금 확인할 것</h2></div><div class="card todo-card">${todo}</div>` : ""}
+  <div class="section-title"><h2>자주 쓰는 것</h2></div>
+  <div class="bigs">
+    ${big('data-open="cmd"', "bolt", "명령 내리기", "AI에게 할 일 맡기기")}
+    ${big('data-go="#make"', "film", "영상 만들기", "주제만 넣으면 끝")}
+    ${big('data-go="#videos"', "play", "영상 보기·올리기", wait ? `올릴 영상 ${wait}편` : "만든 영상 확인")}
+    ${big('data-open="log"', "money", "매출 기록", "번 돈·쓴 돈 적기")}
+  </div>
+  <div class="section-title"><h2>숫자 한눈에</h2></div>
   <div class="kpis">
-    <div class="card kpi"><div class="lbl">${I("money")}총매출</div><div class="num">${usd(money.revenue)}</div></div>
-    <div class="card kpi"><div class="lbl">${I("trend")}순이익</div><div class="num ${money.profit >= 0 ? "pos" : "neg"}">${usd(money.profit)}</div></div>
-    <div class="card kpi tap" data-go="#biz"><div class="lbl">${I("brief")}진행 사업</div><div class="num">${act.length}<small>/ ${D.ideas.length}</small></div></div>
-    <div class="card kpi tap" data-go="#team"><div class="lbl">${I("team")}팀 평균</div><div class="num">${teamAvg}<small>점</small></div></div>
+    <div class="card kpi"><div class="lbl">총매출</div><div class="num">${usd(money.revenue)}</div></div>
+    <div class="card kpi"><div class="lbl">순이익</div><div class="num ${money.profit >= 0 ? "pos" : "neg"}">${usd(money.profit)}</div></div>
+    <div class="card kpi tap" data-go="#biz"><div class="lbl">진행 중인 사업</div><div class="num">${act.length}<small>/ ${D.ideas.length}개</small></div></div>
+    <div class="card kpi tap" data-go="#team"><div class="lbl">AI 팀 점수</div><div class="num">${teamAvg}<small>/ 10</small></div></div>
   </div>
-  ${errs ? `<div class="card alert tap" data-errlog="0"><div class="t">${I("alert")} 해결 중인 문제</div><div class="m wrap clamp2">${esc(D.errors[0].msg || D.errors[0].error)}</div></div>` : ""}
+  <div class="section-title"><h2>최근 결과 보고서</h2><a href="#reports">전체 보기</a></div>
+  ${D.reports.length ? `<div class="card">${D.reports.slice(0, 3).map(reportRow).join("")}</div>` : empty("doc", "보고서가 아직 없어요", "하루 자동 운영을 실행하면 매일 쌓여요")}
+  <details class="more-box"><summary>자세히 보기 <span>진행 단계 · 다른 실행 버튼 · 최근 활동 · 트렌드</span></summary>
   ${D.progress ? `<div class="card"><div class="t">진행 단계</div>
-    <div class="steps">${D.progress.steps.map((st, k) => `<div class="step ${st.done ? "on" : ""}"><b>${st.done ? "✓" : k + 1}</b><span>${esc(st.name)}</span><small>${k === 4 ? usd(st.n) : st.n}</small></div>`).join("")}</div>
-    ${D.progress.blocker ? `<div class="note" style="color:var(--fg)">막힌 곳: ${esc(D.progress.blocker)}</div>
-      ${{ google: '<button class="btn small" style="margin-top:8px" data-open="google">구글 연결 방법</button>',
-          scout: '<button class="btn small" style="margin-top:8px" data-open="scout">사업 발굴</button>',
-          log: '<button class="btn small" style="margin-top:8px" data-open="log">매출 기록</button>' }[D.progress.action] || ""}` : ""}</div>` : ""}
-  <div class="section-title"><h2>빠른 실행</h2><button data-palette="1">모든 명령 보기</button></div>
+    <div class="steps">${D.progress.steps.map((st, k) => `<div class="step ${st.done ? "on" : ""}"><b>${st.done ? "✓" : k + 1}</b><span>${esc(st.name)}</span><small>${k === 4 ? usd(st.n) : st.n}</small></div>`).join("")}</div></div>` : ""}
+  <div class="section-title"><h2>다른 실행 버튼</h2><button data-palette="1">모든 명령 찾기</button></div>
   <div class="quick">
-    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">${I("gear")}</span>일일 자동운영</button>
-    <button class="qbtn" data-open="scout"><span class="ico">${I("search")}</span>사업 발굴</button>
-    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">${I("chart")}</span>ROI 리뷰</button>
-    <button class="qbtn" data-cmd="agent upgrade" data-label="팀 업그레이드"><span class="ico">${I("dna")}</span>팀 업그레이드</button>
-    <button class="qbtn" data-open="log"><span class="ico">${I("money")}</span>매출 기록</button>
-    <button class="qbtn" data-cmd="jobs" data-label="작업큐 처리"><span class="ico">${I("inbox")}</span>작업큐 처리</button>
+    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">${I("gear")}</span>하루 자동 운영</button>
+    <button class="qbtn" data-open="scout"><span class="ico">${I("search")}</span>새 사업 찾기</button>
+    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">${I("chart")}</span>수익 점검</button>
+    <button class="qbtn" data-cmd="agent upgrade" data-label="팀 업그레이드"><span class="ico">${I("dna")}</span>AI 팀 개선</button>
+    <button class="qbtn" data-cmd="jobs" data-label="작업큐 처리"><span class="ico">${I("inbox")}</span>쌓인 일 처리</button>
+    <button class="qbtn" data-go="#pc"><span class="ico">${I("pc")}</span>내 PC로 보내기</button>
   </div>
-  ${(D.commands || []).length ? `<div class="section-title"><h2>최근 명령 결과</h2></div><div class="card">${D.commands.slice(0, 4).map(cmdRow).join("")}</div>` : ""}`;
-  const right = `${D.studio ? (() => { const S = D.studio, V = D.videos || [], L = S.last;
-    return `<div class="card tap" data-go="#videos"><div class="row"><div class="score ic">${I("film")}</div>
-      <div class="grow"><div class="t">영상 · ${esc(S.channel)}</div><div class="m">올린 영상 ${V.length}개 · 조회 ${V.reduce((a, v) => a + v.views, 0).toLocaleString()}회 · 대기 대본 ${S.queue_total}개</div>
-      <div class="m">${wait ? `<b class="hl">올리기 대기 ${wait}편</b> · ` : ""}${L ? `최근 제작 ${ago(L.ts)}${L.ok ? "" : " · 실패"}` : ""}</div></div>${I("chev", "chev")}</div></div>`; })() : ""}
-  <div class="section-title"><h2>최근 활동</h2></div>
-  ${D.runs.length ? `<div class="card">${D.runs.slice(0, 5).map((r) => `
+  ${(D.commands || []).length ? `<div class="section-title"><h2>최근 명령 결과</h2></div><div class="card">${D.commands.slice(0, 4).map(cmdRow).join("")}</div>` : ""}
+  ${D.runs.length ? `<div class="section-title"><h2>최근 활동</h2></div><div class="card">${D.runs.slice(0, 5).map((r) => `
     <div class="row"><div class="avatar" style="--h:${hue(r.agent)}">${esc(r.agent[0].toUpperCase())}</div>
-    <div class="grow"><div class="t">${esc(r.task)}</div><div class="m">${esc(r.agent)} · ${esc(r.model || "실패")} · ${ago(r.ts)}</div></div></div>`).join("")}</div>`
-    : empty("pulse", "아직 활동이 없어요", "명령 버튼으로 첫 목표를 내려보세요")}
-  <div class="section-title"><h2>최근 보고서</h2><a href="#reports">전체</a></div>
-  ${D.reports.length ? `<div class="card">${D.reports.slice(0, 3).map(reportRow).join("")}</div>` : empty("doc", "보고서가 아직 없어요", "일일 자동운영을 실행하면 매일 쌓여요")}
+    <div class="grow"><div class="t">${esc(r.task)}</div><div class="m">${esc(r.agent)} · ${esc(r.model || "실패")} · ${ago(r.ts)}</div></div></div>`).join("")}</div>` : ""}
   ${(D.news || []).length ? `<div class="section-title"><h2>오늘의 트렌드</h2></div><div class="card">${D.news.slice(0, 8).map((n) => `
     <div class="row"><span class="pill ${n.category === "trend" ? "accent" : ""}">${esc(n.source.startsWith("구글 트렌드 ") ? n.source.slice(7) : n.source.split(" ")[0])}</span>
-    <div class="grow"><a class="t" style="display:block;color:var(--fg)" href="${/^https?:\/\//.test(n.url) ? esc(n.url) : "#"}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></div></div>`).join("")}</div>` : ""}`;
-  return `<div id="runbox">${runCard()}</div>
-  <h1 class="page">대시보드</h1><p class="sub">${esc(D.company || "LINK AI Company")} · 오늘 상황과 바로 할 일</p>
-  <div class="cols"><div class="col">${left}</div><div class="col">${right}</div></div>`;
+    <div class="grow"><a class="t" style="display:block;color:var(--fg)" href="${/^https?:\/\//.test(n.url) ? esc(n.url) : "#"}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></div></div>`).join("")}</div>` : ""}
+  </details>`;
+}
+
+/* ───────── 화면: 더보기 (큰 타일 메뉴) ───────── */
+function viewMoreHub() {
+  const tiles = GROUPS.find((g) => g.id === "more").pages.slice(1);
+  const tile = (attr, icon, t, m) => `<a class="tile" ${attr}><span class="ico">${I(icon)}</span><b>${t}</b><span>${m}</span></a>`;
+  return `<h1 class="page">더보기</h1><p class="sub">자주 안 쓰는 메뉴와 설정은 모두 여기 있어요</p>
+  <div class="tiles">${tiles.map(([id, name, icon]) => tile(`href="#${id}"`, icon, name, MORE_DESC[id] || "")).join("")}</div>
+  <div class="section-title"><h2>설정·연결</h2></div>
+  <div class="tiles">
+    ${tile('data-open="keys"', "key", "키 넣기", "AI·서비스 키를 폰에서 바로")}
+    ${tile('data-open="google"', "link", "구글 연결", "유튜브·블로그 1회 연결")}
+    ${tile('data-open="hubsearch"', "search", "스킬 찾기", "이미 있는 스킬·도구 검색")}
+    ${tile('data-open="settings"', "gear", "설정", "토큰 · 밝기 · 새 버전")}
+  </div>`;
 }
 const CMDNAME = [[/^feedback add/, "영상 피드백"], [/^local plan/, "PC 렌더 쇼츠 대본"], [/^search all/, "통합 검색"], [/^hub$/, "스킬 통합"], [/^story plan/, "Flow 장면용 대본"], [/^story render/, "스토리 완성"], [/^order /, "주문 납품본 만들기"], [/^story new/, "새 AI 스토리 + 1화"], [/^story next/, "AI 스토리 다음 화"], [/^shorts --skip/, "대본 빼기"], [/^shorts.*--private/, "영상 테스트 제작"], [/^shorts/, "영상 제작"],
   [/^benchmark/, "인기 영상 분석"], [/^test all/, "생존 토너먼트"], [/^test /, "생존 테스트·개선"], [/^blog/, "블로그 글"], [/^pipeline run/, "파이프라인 실행"], [/^pipeline new/, "파이프라인 만들기"], [/^daily$|^schedule$/, "일일 자동운영"], [/^biz scout/, "사업 발굴"], [/^biz review/, "ROI 리뷰"], [/^biz approve/, "사업 승인"],
@@ -413,7 +427,7 @@ function viewBiz() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const list = D.ideas.filter((i) => bizFilter === "all" || i.status === bizFilter).sort((a, b) => b.score - a.score);
   const cnt = (s) => D.ideas.filter((i) => s === "all" || i.status === s).length;
-  return `<h1 class="page">사업·수익</h1><p class="sub">발굴 → 생존 테스트 → 실행 → ROI 판정 · 살아남은 것만 진행</p>
+  return `<h1 class="page">사업 아이디어</h1><p class="sub">발굴 → 생존 테스트 → 실행 → ROI 판정 · 살아남은 것만 진행</p>
   <button class="btn ghost" style="margin-bottom:12px" data-cmd="test all" data-label="전체 생존 테스트">전체 생존 테스트 (사업·파이프라인)</button>
   <div class="seg">${["all", "active", "candidate", "killed"].map((s) =>
     `<button data-filter="${s}" class="${bizFilter === s ? "on" : ""}">${s === "all" ? "전체" : STATUS[s]} ${cnt(s)}</button>`).join("")}</div>
@@ -487,7 +501,7 @@ function ideaSheet(id) {
 /* ───────── 화면: 팀 ───────── */
 function viewTeam() {
   if (D.empty) return `<div class="skeleton"></div>`;
-  return `<h1 class="page">팀</h1><p class="sub">점수가 낮은 팀은 프롬프트가 자동으로 업그레이드돼요</p>
+  return `${backMore}<h1 class="page">AI 팀</h1><p class="sub">점수가 낮은 팀은 프롬프트가 자동으로 업그레이드돼요</p>
   ${D.team.map((t) => `<div class="card"><div class="row">
     <div class="avatar" style="--h:${hue(t.name)}">${esc(t.title[0])}</div>
     <div class="grow"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.name)} · v${t.version} · ${t.model === "auto" ? "무료 AI 우선" : esc(t.model)}</div></div>
@@ -505,20 +519,15 @@ function viewMake() {
   const S = D.studio || {}, av = S.ai_video || {}, L = S.last;
   const chip = (ok, on, off, open) => `<span class="pill ${ok ? "ok" : "candidate"} ${!ok && open ? "tap" : ""}" ${!ok && open ? `data-open="${open}"` : ""}>${ok ? "✓ " + on : "✗ " + off}</span>`;
   const li = L ? (D.commands || []).findIndex((c) => c.ts === L.ts) : -1;
-  return `<div id="runbox">${runCard()}</div><h1 class="page">영상 제작</h1><p class="sub">${esc(S.channel || "")} · 매일 아침 ${S.per_day || 1}개 자동 제작</p>
-  <div class="card"><div class="t">준비 상태</div><div class="chips">
-    ${chip(S.new_channel, "새 채널 연결됨", "새 채널 미연결 → 비공개로 올림", "newchan")}
-    ${chip(S.music, "배경음악", "배경음악 없음(효과음만)", "music")}
-    ${chip(av.on, `AI 영상 ${usd(av.spent)}/${usd(av.budget)}`, "AI 영상 꺼짐")}
-    ${chip(S.ai_images, "AI 이미지", "AI 이미지 꺼짐")}</div>
-    ${S.concept ? `<div class="note">${esc(S.concept)}</div>` : ""}</div>
-  <div class="section-title"><h2>지금 만들기</h2></div>
+  return `<div id="runbox">${runCard()}</div><h1 class="page">영상 만들기</h1><p class="sub">${esc(S.channel || "")} · 매일 아침 ${S.per_day || 1}개는 알아서 만들어져요</p>
+  <div class="section-title"><h2>쇼츠 하나 만들기</h2></div>
   <div class="card"><div class="field" style="margin-top:0"><label>주제 (비우면 AI가 인기 영상 분석해서 골라요)</label>
     <input id="vTopic" maxlength="120" placeholder="예: AI한테 내 하루 일정 짜달라 했더니"></div>
-    <div class="btns"><button class="btn ghost" id="vTest">테스트</button><button class="btn" id="vMake">만들기</button></div>
-    <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘영상확인’에 떠요</div></div>
+    <div class="btns"><button class="btn ghost" id="vTest">비공개로 시험</button><button class="btn" id="vMake">만들기</button></div>
+    <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘보기·올리기’에 떠요</div></div>
+  <details class="more-box"><summary>다른 종류 영상 <span>다큐 · PC로 만드는 공포·뉴스</span></summary>
   <div class="card"><div class="t">시네마틱 다큐 (얼굴 없는 채널)</div>
-    <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘영상확인’에 떠요(업로드는 안 함)</div>
+    <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘보기·올리기’에 떠요(업로드는 안 함)</div>
     <input id="fmTopic" maxlength="120" style="margin-top:8px;width:100%" placeholder="예: 커피 한 잔이 만들어지기까지">
     <div class="chips" id="fmAsp" style="margin-top:8px"><button class="pill accent" data-lk="16:9">가로 16:9</button><button class="pill" data-lk="9:16">세로 9:16</button></div>
     <div class="chips" id="fmLook" style="margin-top:6px"><button class="pill accent" data-lk="studio">스튜디오</button><button class="pill" data-lk="night">밤</button><button class="pill" data-lk="blueprint">설계도</button><button class="pill" data-lk="paper">종이</button><button class="pill" data-lk="charcoal">차콜</button></div>
@@ -531,6 +540,7 @@ function viewMake() {
     <button class="btn small" id="lcBtn" style="margin-top:8px;width:100%">대본 만들고 PC 대기열에</button>
     ${(D.local_jobs || []).length ? D.local_jobs.slice(0, 4).map((j) => `<div class="row" style="padding:6px 0"><span class="pill ${j.status === "done" ? "ok" : j.status === "failed" ? "bad" : "candidate"}">${{ done: "완료", failed: "실패", pending: "PC 대기" }[j.status] || j.status}</span>
       <div class="grow"><div class="t">${esc(j.title)}</div><div class="m">${esc(j.kind)}${j.mb ? " · " + j.mb + "MB" : ""}</div></div></div>`).join("") : ""}</div>
+  </details>
   <div class="quick" style="margin-top:10px">
     <button class="qbtn" data-cmd="benchmark" data-label="인기 영상 분석"><span class="ico">${I("trend")}</span>인기 영상 분석</button>
     <button class="qbtn" data-go="#videos"><span class="ico">${I("play")}</span>영상 확인</button>
@@ -542,7 +552,15 @@ function viewMake() {
       <div class="grow"><div class="t">${esc(x.title)}</div><div class="m clamp2">${esc(x.hook)} · ${x.lines}문장</div></div>
       <button class="btn small ghost" data-cmd="shorts --skip ${esc(x.id)}" data-label="대본 빼기">빼기</button></div>`).join("")}
     <div class="note">숫자 = 훅 점수 · 50점 미만은 AI가 고쳐 쓰고 만들어요 · 최신 대본부터 제작</div></div>`
-    : empty("", "대기 중인 대본이 없어요", "만들기를 누르면 AI가 대본부터 써요")}`;
+    : empty("", "대기 중인 대본이 없어요", "만들기를 누르면 AI가 대본부터 써요")}
+  <details class="more-box"><summary>준비 상태 <span>채널 · 음악 · AI 영상 연결</span></summary>
+  <div class="card"><div class="t">준비 상태</div><div class="chips">
+    ${chip(S.new_channel, "새 채널 연결됨", "새 채널 미연결 → 비공개로 올림", "newchan")}
+    ${chip(S.music, "배경음악", "배경음악 없음(효과음만)", "music")}
+    ${chip(av.on, `AI 영상 ${usd(av.spent)}/${usd(av.budget)}`, "AI 영상 꺼짐")}
+    ${chip(S.ai_images, "AI 이미지", "AI 이미지 꺼짐")}</div>
+    ${S.concept ? `<div class="note">${esc(S.concept)}</div>` : ""}</div>
+  </details>`;
 }
 
 const GENRES = ["판타지", "SCP 인터뷰", "로맨스", "호러", "SF", "학원물", "어린이 동화"];
@@ -552,7 +570,7 @@ function viewStory() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const SS = D.stories || [], S = D.studio || {};
   const imgUrl = (p) => `../${p.split("/").map(encodeURIComponent).join("/")}`;
-  return `<div id="runbox">${runCard()}</div><h1 class="page">AI 실사 스토리</h1>
+  return `<div id="runbox">${runCard()}</div><h1 class="page">드라마 만들기</h1>
   <p class="sub">인물 사진을 먼저 만들고 장면마다 같은 얼굴로 그려요 · 대본 Fable(없으면 무료 AI) · 그림 Gemini · 인물별 목소리</p>
   ${(() => { const ch = (D.channels || []).find((c) => c.id === "youtube_story");
     return ch ? `<div class="chips"><span class="pill ${ch.ready ? "ok" : "candidate"} ${ch.ready ? "" : "tap"}" ${ch.ready ? "" : 'data-open="storychan"'}>${ch.ready ? "✓ " + esc(ch.name) + " 연결됨" : "✗ 스토리 채널 미연결 → 비공개로 올림 (눌러서 방법 보기)"}</span></div>` : ""; })()}
@@ -672,7 +690,7 @@ function viewVideos() {
   const V = D.videos || [], views = V.reduce((a, v) => a + v.views, 0);
   const best = V.slice().sort((a, b) => b.views - a.views)[0];
   const yid = (v) => encodeURIComponent(v.id);
-  return `<h1 class="page">확인·올리기</h1><p class="sub">올리기 대기 영상 확인 · 누르면 바로 재생 · 조회수는 매일 아침 갱신</p>
+  return `<h1 class="page">영상 보기·올리기</h1><p class="sub">위에서 올릴 영상을 확인하고, 아래에서 올린 영상 성적을 봐요</p>
   ${upQueueBlock()}
   <div class="kpis"><div class="card kpi"><div class="lbl">올린 영상</div><div class="num">${V.length}</div></div>
     <div class="card kpi"><div class="lbl">총 조회수</div><div class="num">${views.toLocaleString()}</div></div></div>
@@ -686,7 +704,7 @@ function viewVideos() {
       <div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${yid(v)}/oardefault.jpg" data-fb="https://i.ytimg.com/vi/${yid(v)}/hqdefault.jpg">
       ${v.private ? '<span class="badge">비공개</span>' : ""}<span class="views">▶ ${v.views.toLocaleString()}</span></div>
       <div class="t clamp2">${esc(v.title)}</div><div class="m">${v.likes}${v.date ? " · " + esc(v.date.slice(5)) : ""}${v.channel === "new" ? " · F ai-LAB" : v.channel === "story" ? " · 드라마 채널" : ""}</div></a>`).join("")}</div>`
-    : empty("", "아직 올린 영상이 없어요", "영상제작에서 만들기를 눌러보세요", { attr: 'data-go="#make"', label: "영상 만들러 가기" })}
+    : empty("", "아직 올린 영상이 없어요", "영상 만들기에서 만들기를 눌러 보세요", { attr: 'data-go="#make"', label: "영상 만들러 가기" })}
   <div class="btns"><a class="btn ghost" href="https://studio.youtube.com/" target="_blank" rel="noopener">유튜브 스튜디오</a></div>`;
 }
 
@@ -802,13 +820,13 @@ function viewSales() {
 }
 function viewPipes() {
   if (D.empty) return `<div class="skeleton"></div>`;
-  return `<h1 class="page">파이프라인</h1><p class="sub">영상 말고 다른 자동화 · 하고 싶은 일을 말하면 팀·스킬·일정까지 자동으로</p>
+  return `<h1 class="page">자동 작업</h1><p class="sub">하고 싶은 일을 말하면 매일·매주 알아서 돌아가게 만들어요</p>
   <div class="quick">
-    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">${I("gear")}</span>일일 자동운영</button>
+    <button class="qbtn" data-cmd="daily" data-label="일일 자동운영"><span class="ico">${I("gear")}</span>하루 자동 운영</button>
     <button class="qbtn" data-cmd="blog" data-label="블로그 글"><span class="ico">${I("pen")}</span>블로그 글</button>
     <button class="qbtn" data-cmd="news" data-label="정보 수집"><span class="ico">${I("news")}</span>트렌드 수집</button>
-    <button class="qbtn" data-open="scout"><span class="ico">${I("search")}</span>사업 발굴</button>
-    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">${I("chart")}</span>ROI 리뷰</button>
+    <button class="qbtn" data-open="scout"><span class="ico">${I("search")}</span>새 사업 찾기</button>
+    <button class="qbtn" data-cmd="biz review" data-label="ROI 리뷰"><span class="ico">${I("chart")}</span>수익 점검</button>
     <button class="qbtn" data-open="addsite"><span class="ico">${I("globe")}</span>사이트 추가</button></div>
   ${(D.channels || []).length ? `<div class="section-title"><h2>올리는 곳</h2></div><div class="card">${D.channels.map((c) => `<div class="row">
     <span class="dot ${c.ready ? "" : "warn"}"></span><div class="grow"><div class="t">${esc(c.name)}</div><div class="m">${c.ready ? "자동 업로드 중" : esc(c.need || "")}</div></div></div>`).join("")}</div>` : ""}
@@ -824,10 +842,11 @@ function viewPipes() {
 }
 
 /* ───────── 화면: 도구 (PC 원격 · 모든 서비스) ───────── */
+const backMore = `<a class="back" href="#more">${I("chev", "flip")} 더보기</a>`;
 const item = (attr, ico, t, m, tail = I("chev", "chev")) => `<div class="row tap" ${attr}><div class="score ic">${I(ico)}</div>
   <div class="grow"><div class="t">${t}</div><div class="m">${m}</div></div>${tail}</div>`;
 function viewPc() {
-  return `<h1 class="page">PC 원격</h1><p class="sub">${PC() ? "이 PC에서 바로 실행돼요" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</p>
+  return `${backMore}<h1 class="page">내 PC로 보내기</h1><p class="sub">${PC() ? "이 PC에서 바로 실행돼요" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</p>
   <div class="cols"><div class="col"><div class="card">
     ${item('data-pc="render" data-label="PC 영상공장 렌더"', "fac", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
     ${item('data-pc="insta" data-label="인스타 저장소 확인"', "inbox", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
@@ -845,7 +864,7 @@ function viewPc() {
   </div></div>`;
 }
 function viewServices() {
-  return `<h1 class="page">모든 서비스</h1><p class="sub">자비스와 연결된 도구 · 설정 · 바로가기</p>
+  return `${backMore}<h1 class="page">바로가기</h1><p class="sub">자비스와 연결된 도구 · 설정 · 바로가기</p>
   <div class="cols"><div class="col"><div class="card">
     ${item('data-open="hubsearch"', "search", "통합 검색", "회사 스킬·프롬프트·에이전트 + skills.sh + 깃허브 + 웹을 한 번에")}
     ${item('data-open="keys"', "key", "키 도우미", "API 키 이름 복사 · 발급 링크 · 폰에서 바로 넣기")}
@@ -892,7 +911,7 @@ function viewAI() {
   const days = D.budget.days, max = Math.max(...days.map((d) => d.usd), 0.0001);
   const total = days.reduce((a, d) => a + d.usd, 0);
   const conn = D.providers.filter((p) => p.connected).length;
-  return `<h1 class="page">AI 연결</h1><p class="sub">${conn}/${D.providers.length}개 연결 · 무료 AI 먼저, 막히면 다음 AI로 자동 전환</p>
+  return `${backMore}<h1 class="page">AI 연결</h1><p class="sub">${conn}/${D.providers.length}개 연결 · 무료 AI 먼저, 막히면 다음 AI로 자동 전환</p>
   <div class="card"><div class="row"><div class="grow"><div class="m">최근 14일 AI 비용</div>
     <div class="num" style="font-family:var(--display);font-size:22px;font-weight:800">${usd(total)}</div></div>
     <span class="pill accent">오늘 ${usd(D.budget.today)}</span></div>
@@ -931,7 +950,7 @@ function checkOf(id) {  // 'ai check' 결과에서 이 AI 줄 찾기 → "정상
 function viewReports() {
   if (D.empty) return `<div class="skeleton"></div>`;
   const made = D.ideas.filter((i) => i.product);
-  return `<h1 class="page">보고서</h1><p class="sub">결과만 깔끔하게 — 매일 자동으로 쌓여요</p>
+  return `${backMore}<h1 class="page">결과 보고서</h1><p class="sub">결과만 깔끔하게 — 매일 자동으로 쌓여요</p>
   ${made.length ? `<div class="section-title"><h2>만든 상품</h2></div><div class="card">${made.map((i) => `<div class="row tap" data-idea="${esc(i.id)}">
     <div class="score ic">${I("box")}</div><div class="grow"><div class="t">${esc(i.product.title)}</div><div class="m">${esc(i.id)} · ${esc(i.platform)} · ${esc(i.product.made)}</div></div></div>`).join("")}</div>
     <div class="section-title"><h2>보고서</h2></div>` : ""}
@@ -939,7 +958,7 @@ function viewReports() {
 }
 async function viewReport(file) {
   const v = $("#view");
-  v.innerHTML = `<button class="back" data-go="#reports">‹ 보고서 목록</button><div class="skeleton"></div>`;
+  v.innerHTML = `<button class="back" data-go="#reports">‹ 보고서 목록으로</button><div class="skeleton"></div>`;
   try { v.innerHTML = `<button class="back" data-go="#reports">‹ 보고서 목록</button><article class="card md view-enter">${unemoji(md(await fetchText(file)))}</article>`; }
   catch { v.innerHTML += empty("", "보고서를 열 수 없어요", "잠시 후 다시 시도해 주세요"); }
 }
@@ -1071,13 +1090,13 @@ function paintChrome(pg) {
   const badge = (id) => { if (id === "videos") { const n = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length; return n ? `<em>${n}</em>` : ""; }
     if (id === "home" && D && !D.empty && D.errors.length) return `<em class="bad">${D.errors.length}</em>`; return ""; };
   $("#sideNav").innerHTML = GROUPS.map((g) => `<div class="nav-g">${g.pages.length > 1 ? `<div class="nav-h">${g.name}</div>` : ""}
-    ${g.pages.map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
+    ${g.pages.filter(([id]) => id !== "more").map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === pg.group.id));
-  document.querySelectorAll(".tabs a").forEach((a) => { const g = GROUPS.find((x) => x.id === a.dataset.tab); if (g && pg.group.id !== g.id) a.href = "#" + (store.get("last_" + g.id) || g.pages[0][0]); });
+  document.querySelectorAll(".tabs a").forEach((a) => { const g = GROUPS.find((x) => x.id === a.dataset.tab); if (g && pg.group.id !== g.id) a.href = "#" + (g.hub ? g.pages[0][0] : store.get("last_" + g.id) || g.pages[0][0]); });
   store.set("last_" + pg.group.id, pg.id);
-  const sub = pg.group.pages.length > 1 ? `<div class="subnav-in">${pg.group.pages.map(([id, name]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${name}</a>`).join("")}</div>` : "";
+  const sub = pg.group.pages.length > 1 && !pg.group.hub ? `<div class="subnav-in">${pg.group.pages.map(([id, name]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${name}</a>`).join("")}</div>` : "";
   $("#subnav").innerHTML = sub; $("#subnav").hidden = !sub;
-  $("#crumb").innerHTML = pg.group.pages.length > 1 ? `<span>${pg.group.name}</span>${I("chev", "sep")}<b>${pg.name}</b>` : `<b>${pg.name}</b>`;
+  $("#crumb").innerHTML = `<b>${pg.name}</b>`;
   document.title = `${pg.name} · JARVIS`;
   paintStatus();
 }
@@ -1094,17 +1113,17 @@ function paintStatus() {
 
 /* ───────── 명령 팔레트 (Ctrl+K): 모든 화면·명령을 이름으로 찾아 실행 ───────── */
 function paletteItems() {
-  const go = GROUPS.flatMap((g) => g.pages.map(([id, name, icon]) => ({ k: "화면", t: g.pages.length > 1 ? `${g.name} · ${name}` : name, icon, a: `data-go="#${id}"` })));
+  const go = GROUPS.flatMap((g) => g.pages.map(([id, name, icon]) => ({ k: "화면", t: name, icon, a: `data-go="#${id}"` })));
   const run = [["명령 내리기 (CEO AI)", "bolt", 'data-open="cmd"'], ["클로드 코드처럼 만들기", "bolt", 'data-open="cmd"'],
-    ["일일 자동운영", "gear", 'data-cmd="daily" data-label="일일 자동운영"'], ["사업 발굴", "search", 'data-open="scout"'],
-    ["ROI 리뷰", "chart", 'data-cmd="biz review" data-label="ROI 리뷰"'], ["팀 업그레이드", "dna", 'data-cmd="agent upgrade" data-label="팀 업그레이드"'],
-    ["매출 기록", "money", 'data-open="log"'], ["작업큐 처리", "inbox", 'data-cmd="jobs" data-label="작업큐 처리"'],
-    ["전체 생존 테스트", "pulse", 'data-cmd="test all" data-label="전체 생존 테스트"'], ["인기 영상 분석", "trend", 'data-cmd="benchmark" data-label="인기 영상 분석"'],
+    ["하루 자동 운영", "gear", 'data-cmd="daily" data-label="일일 자동운영"'], ["새 사업 찾기", "search", 'data-open="scout"'],
+    ["수익 점검", "chart", 'data-cmd="biz review" data-label="ROI 리뷰"'], ["AI 팀 개선", "dna", 'data-cmd="agent upgrade" data-label="팀 업그레이드"'],
+    ["매출 기록", "money", 'data-open="log"'], ["쌓인 일 처리", "inbox", 'data-cmd="jobs" data-label="작업큐 처리"'],
+    ["사업 될지 전부 테스트", "pulse", 'data-cmd="test all" data-label="전체 생존 테스트"'], ["인기 영상 분석", "trend", 'data-cmd="benchmark" data-label="인기 영상 분석"'],
     ["블로그 글", "pen", 'data-cmd="blog" data-label="블로그 글"'], ["트렌드 수집", "news", 'data-cmd="news" data-label="정보 수집"'],
     ["AI 연결 점검", "cpu", 'data-cmd="ai check" data-label="연결 점검"'], ["AI 대결", "cpu", 'data-open="arena"'],
-    ["새 팀 만들기", "team", 'data-open="newagent"'], ["파이프라인 만들기", "flow", 'data-open="newpipe"'], ["사이트 추가", "globe", 'data-open="addsite"'],
+    ["새 팀 만들기", "team", 'data-open="newagent"'], ["자동 작업 만들기", "flow", 'data-open="newpipe"'], ["사이트 추가", "globe", 'data-open="addsite"'],
     ["올리기 대기열 새로고침", "upload", 'data-upbuild="1"'], ["음악 등록 방법", "music", 'data-open="music"'], ["크몽 판매 글", "cart", 'data-open="kmong"'],
-    ["Agensi 판매 키트", "cart", 'data-open="agensi"'], ["통합 검색", "search", 'data-open="hubsearch"'], ["키 넣기", "key", 'data-open="keys"'],
+    ["Agensi 판매 키트", "cart", 'data-open="agensi"'], ["스킬 찾기", "search", 'data-open="hubsearch"'], ["키 넣기", "key", 'data-open="keys"'],
     ["구글 연결", "link", 'data-open="google"'], ["설정", "gear", 'data-open="settings"'], ["데이터 새로고침", "refresh", 'data-reload="1"']]
     .map(([t, icon, a]) => ({ k: "명령", t, icon, a }));
   return go.concat(run);
@@ -1136,7 +1155,7 @@ function render() {
   if (hash.startsWith("#report=")) return viewReport(decodeURIComponent(hash.slice(8)));
   const quick = { "#cmd": commandSheet, "#google": googleSheet, "#keys": keysSheet };  // 홈 화면 아이콘 바로가기
   if (quick[hash]) { history.replaceState(null, "", "#home"); paintChrome(PAGE.home); $("#view").innerHTML = `<div class="view-enter">${viewHome()}</div>`; return openSheet(quick[hash]()); }
-  const v = { home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
+  const v = { more: viewMoreHub, home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
     biz: viewBiz, team: viewTeam, ai: viewAI, reports: viewReports }[pg.id] || viewHome;
   const stale = D.app_version && D.app_version > APP_V
     ? `<button class="card tap update-card" id="appUpdate"><b id="appUpdate2">새 버전이 있어요</b><span class="m" style="display:block" id="appUpdate3">눌러서 최신 화면 받기 (키 등록 상태·새 기능 반영)</span></button>` : "";
@@ -1159,7 +1178,7 @@ async function kmongSheet(src = "kmong", head = "크몽 판매 글") {
 }
 const hubSheet = () => `<h3>통합 검색</h3><p class="sub" style="margin:0">이미 있는 스킬·프롬프트·에이전트부터 찾고, 없으면 skills.sh(설치 수 순)·깃허브·웹까지 찾아요</p>
   <div class="field"><input id="hubQ" maxlength="120" placeholder="예: 블로그 글 상위노출 / 영상 대본 훅 / 엑셀 자동화"></div>
-  <button class="btn" id="hubBtn" style="width:100%">검색</button><p class="sub">1~2분 뒤 홈 '최근 명령 결과'에서 결과를 눌러 보세요</p>`;
+  <button class="btn" id="hubBtn" style="width:100%">검색</button><p class="sub">1~2분 뒤 홈 맨 아래 '자세히 보기 → 최근 명령 결과'에서 볼 수 있어요</p>`;
 const SHEETS = { cmd: commandSheet, storychan: storyChanSheet, hubsearch: hubSheet, kmong: () => "<h3>불러오는 중…</h3>", newchan: newChanSheet, music: musicSheet, newpipe: newPipeSheet, google: googleSheet, addsite: addSiteSheet, scout: scoutSheet, log: logSheet, newagent: newAgentSheet, arena: arenaSheet, keys: keysSheet, settings: settingsSheet };
 
 document.addEventListener("click", (e) => {
