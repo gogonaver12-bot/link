@@ -1,0 +1,60 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.2,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.2,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "exit_m": 38969.4,
+  "exit_ft": 127852.3622,
+  "exit_mi": 24.2145,
+  "vmax_kmh": 1357.6,
+  "vmax_mph": 843.5735,
+  "freefall_m": 36402.6,
+  "karman_mi": 62.1371,
+  "pct_of_karman": 38.9694,
+  "iss_kmh": 27576.0,
+  "iss_mph": 17134.932
+ },
+ "checks": [
+  "FAI: exit altitude 38,969.4 m = 127,852 ft = 24.2 miles; max vertical speed 1,357.6 km/h = 843.6 mph (Mach 1.25)",
+  "Karman line 100 km = 62 miles; 38.97 / 100 = 39% of the way to space",
+  "ISS ~400 km, 7.66 km/s = 27,576 km/h = 17,135 mph sideways, so a jumper keeps orbiting",
+  "Airliners cruise around 11 km (36,000 ft)"
+ ]
+}

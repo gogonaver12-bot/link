@@ -1,0 +1,62 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 8,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.6,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 8,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.6,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 100
+ },
+ "facts": {
+  "moon_km_now": 384400.0,
+  "moon_km_new": 192200.0,
+  "moon_mi_new": 119427.5431,
+  "ang_deg_now": 0.5179,
+  "ang_deg_new": 1.0358,
+  "tidal_x": 8.0,
+  "spring_tide_x": 5.7945,
+  "area_x": 3.9998,
+  "sidereal_days_new": 9.6597,
+  "synodic_days_new": 9.9221,
+  "synodic_days_now": 29.5306
+ },
+ "checks": [
+  "Half of 384,400 km = 192,200 km = 119,428 miles",
+  "Angular size 2*atan(1737.4/384400) = 0.518 deg -> at half distance 1.036 deg (2x wider, 4.00x area)",
+  "Tidal force ~ M/r^3 -> (2)^3 = 8x",
+  "Equilibrium spring tide: (8 + 0.46)/(1 + 0.46) = 5.79x today (Sun tide = 0.46 of Moon tide, NOAA)",
+  "Kepler: 27.32 d * 0.5^1.5 = 9.66 d sidereal; synodic 1/(1/9.66 - 1/365.256) = 9.92 d (now 29.53 d)"
+ ]
+}

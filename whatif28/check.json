@@ -1,0 +1,59 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.7,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.7,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "lod_ms_per_century_measured": 1.78,
+  "lod_ms_per_century_tidal": 2.3,
+  "years_to_plus_1h_measured": 202247191.0112,
+  "years_to_plus_1h_tidal": 156521739.1304,
+  "spin_slower_fraction": 0.04,
+  "days_per_year_if_25h": 350.6325,
+  "dino_day_h": 23.5,
+  "dino_year_days": 372
+ },
+ "checks": [
+  "1 hour = 3,600,000 ms; at 1.78 ms per century -> 3,600,000/1.78 = 2,022,472 centuries = 202 million years",
+  "At the tidal-only rate 2.3 ms per century -> 157 million years (so roughly 150-200 million years, assuming a steady rate)",
+  "25 h day means spinning 24/25 as fast = 4% slower",
+  "Same year length: 365.2422 days * 24 h / 25 h = 350.6 days",
+  "70 million years ago: about 372 days per year -> 365.2422*24/372 = 23.56 h per day (de Winter et al. 2020)"
+ ]
+}

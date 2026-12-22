@@ -1,0 +1,58 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.7,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.7,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "t_effective_K": 254.5781,
+  "t_effective_C": -18.5719,
+  "t_effective_F": -1.4293,
+  "greenhouse_C": 33.5719,
+  "t_now_F": 59.0,
+  "meteor_tons_per_day": 48.5,
+  "meteor_kg_per_day": 44000,
+  "conscious_s": 15
+ },
+ "checks": [
+  "Effective temperature T = (S(1-A)/(4 sigma))^0.25 with S = 1361 W/m^2, A = 0.30 -> 254.6 K = -18.6 C = -1 F",
+  "Today average about 15 C (59 F), so the greenhouse effect adds about 34 C; shown as 15 C -> about -18 C (59 F -> about 0 F), albedo kept at 0.30",
+  "NASA: about 48.5 US tons (44,000 kg) of meteoritic material falls on Earth each day; without air it would hit at full speed (11-72 km/s)",
+  "NASA: in vacuum a person stays conscious for only about 15 seconds; sound cannot travel without a medium"
+ ]
+}

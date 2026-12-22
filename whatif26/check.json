@@ -1,0 +1,63 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 8,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.3,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 8,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.3,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "tilt_deg": 23.44,
+  "sun_var_from_orbit": 0.0691,
+  "New York_noon_summer": 72.73,
+  "New York_noon_winter": 25.85,
+  "New York_noon_notilt": 49.29,
+  "New York_day_summer_h": 14.9206,
+  "New York_day_winter_h": 9.0794,
+  "서울_noon_summer": 75.87,
+  "서울_noon_winter": 28.99,
+  "서울_noon_notilt": 52.43,
+  "서울_day_summer_h": 14.5978,
+  "서울_day_winter_h": 9.4022
+ },
+ "checks": [
+  "New York lat 40.71: noon Sun 90-40.71+-23.44 = 25.8 to 72.7 deg; no tilt 49.3 deg",
+  "New York day length 2*acos(-tan(lat)tan(dec))/15 = 9.08 h to 14.92 h (geometric, refraction adds ~0.1-0.2 h); dec 0 -> 12.00 h",
+  "서울 lat 37.57: noon Sun 90-37.57+-23.44 = 29.0 to 75.9 deg; no tilt 52.4 deg",
+  "서울 day length 2*acos(-tan(lat)tan(dec))/15 = 9.40 h to 14.60 h (geometric, refraction adds ~0.1-0.2 h); dec 0 -> 12.00 h",
+  "Orbit eccentricity 0.0167 -> sunlight ((1.0167/0.9833)^2 - 1) = 6.9% more in January than July"
+ ]
+}

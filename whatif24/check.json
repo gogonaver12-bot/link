@@ -1,0 +1,61 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 5.6,
+   "lufs": -13.6,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 5.1,
+   "lufs": -13.6,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "air_temp_F": 50000.0,
+  "air_temp_C": 27760.0,
+  "sun_surface_F": 9929.93,
+  "hotter_x": 5.0353,
+  "bolt_energy_J": 1000000000.0,
+  "bulb_100W_days": 115.7407,
+  "gasoline_L": 29.2398,
+  "gasoline_gal": 7.7243,
+  "flashes_per_s": 44,
+  "flashes_per_day": 3801600
+ },
+ "checks": [
+  "50,000 F = (50000-32)*5/9 = 27,760 C",
+  "Sun surface 5,772 K = 5,499 C = 9,930 F; 50,000/9,930 = 5.04 -> about 5x",
+  "1e9 J / 100 W = 1e7 s = 115.7 days (NWS: more than 3 months)",
+  "1e9 J / 34.2 MJ per liter = 29.2 L = 7.72 US gallons",
+  "44 flashes/s * 86,400 s = 3,801,600 per day"
+ ]
+}

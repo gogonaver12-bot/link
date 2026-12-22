@@ -1,0 +1,59 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.8,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 98
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 1.8,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "alt_km": 420.0,
+  "speed_km_s": 7.6613,
+  "speed_kmh": 27580.6502,
+  "speed_mph": 17137.8215,
+  "period_min": 92.824,
+  "laps_per_day": 15.5132,
+  "gravity_fraction": 0.8801,
+  "ny_la_min": 8.5625,
+  "seoul_busan_s": 42.421
+ },
+ "checks": [
+  "v = sqrt(GM/r) = sqrt(3.986e14 / 6.791e6 m) = 7661 m/s = 27,581 km/h = 17,138 mph",
+  "Period = 2*pi*r/v = 92.8 min; 1440/92.8 = 15.5 laps per day (NASA: about 16 sunrises a day)",
+  "Gravity at 420 km = (6371/6791)^2 = 0.880 (at 400 km: 0.885) -> about 90%",
+  "New York-Los Angeles 3,936 km / 27,581 km/h = 8.6 min; Seoul-Busan 325 km -> 42 s"
+ ]
+}

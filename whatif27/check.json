@@ -1,0 +1,56 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 4,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.4,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 4,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 0.4,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 100
+ },
+ "facts": {
+  "oneway_min_min": 3.0354,
+  "oneway_max_min": 22.2932,
+  "roundtrip_max_min": 44.5864,
+  "rover_top_m_per_h": 152.0,
+  "rover_top_mph": 0.0944,
+  "roll_during_roundtrip_m": 112.9522,
+  "roll_ft": 370.5781
+ },
+ "checks": [
+  "54.6 million km / 299,792 km/s = 182 s = 3.04 min one way",
+  "401 million km / 299,792 km/s = 1338 s = 22.3 min one way; round trip 44.6 min",
+  "Perseverance top speed 152 m/h = 0.094 mph; in 44.6 min it rolls 152*44.6/60 = 113 m = 371 ft (a US football field is 100 yd = 91.4 m)"
+ ]
+}

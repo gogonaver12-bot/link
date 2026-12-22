@@ -1,0 +1,56 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 4.9,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.0,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 4.8,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true
+  },
+  "title_score": 94
+ },
+ "facts": {
+  "ice_density": 0.9167,
+  "water_density_0C": 0.9998,
+  "expand_fraction": 0.0907,
+  "submerged_fresh": 0.9168,
+  "submerged_sea": 0.8943,
+  "max_density_C": 3.98,
+  "max_density_F": 39.164
+ },
+ "checks": [
+  "0.99984 / 0.9167 - 1 = 9.1% bigger when frozen",
+  "Floating: submerged fraction = rho_ice / rho_water = 91.7% in fresh water, 89.4% in seawater (1.025) -> about 90%",
+  "Water is densest at 3.98 C = 39.2 F, so lake bottoms stay near 4 C under the ice"
+ ]
+}
