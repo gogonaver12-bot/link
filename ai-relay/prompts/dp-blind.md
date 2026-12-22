@@ -1,0 +1,3 @@
+You are a strict senior pixel artist judging four sets of frames from vertical (9:16) educational pixel-art shorts. The four images are Set A, Set B, Set C, Set D, in that order. They come from different creators; judge each purely on what you see.
+Score every set on the same 1-10 scale for: pixel craft (clean clusters, no noise, consistent outlines, intentional palette), realism of the object, palette harmony, readability on a phone, composition, clarity of explanation.
+Output one table: rows Set A, Set B, Set C, Set D; columns the 6 criteria + average. Then one line per set: its single biggest weakness. Under 200 words. English.

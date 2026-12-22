@@ -43,7 +43,8 @@ async function call(name, cfg) {
       ids = (j.data || []).map(m => String(m.id).replace(/^models\//, ''));
     } catch (e) { console.log(`${name}: model list failed`); }
     if (name === 'groq' && images.length) { const vis = ids.filter(m => /llama-4|vision|scout|maverick|vl|gemma|pixtral|kimi/i.test(m)); console.log('groq vision candidates:', vis.join(', ')); cfg.pref = [...vis, ...cfg.pref]; }
-    if (name === 'nvidia') console.log('nvidia models matching:', ids.filter(m => cfg.auto.test(m)).slice(0, 30).join(', '));
+    if (name === 'nvidia' && images.length) { const vis = ids.filter(m => /vision|vl|multimodal|gemma-3|llama-4|phi-4-multimodal|kimi-vl|qwen2\.5-vl|qwen3-vl/i.test(m)); console.log('nvidia vision candidates:', vis.slice(0, 20).join(', ')); cfg.pref = [...vis.slice(0, 6)]; cfg.auto = null; }
+    if (name === 'nvidia' && cfg.auto) console.log('nvidia models matching:', ids.filter(m => cfg.auto.test(m)).slice(0, 30).join(', '));
     let order = cfg.pref.filter(m => !ids.length || cfg.noList || ids.includes(m));
     if (cfg.auto && ids.length) { const extra = ids.filter(m => cfg.auto.test(m)).sort().reverse(); order = name === 'gemini' ? [...new Set(extra.filter(m => /pro/.test(m)).concat(order, extra))] : [...new Set(order.concat(extra.slice(0, 8)))]; }
     for (const model of order.length ? order : cfg.pref) {
