@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        ep: ["ep007-bulb", "ep008-breaker", "ep010-motor", "ep011-camera", "ep012-fan", "ep013-engine"]
+        ep: ["ep007-bulb", "ep019-toilet", "ep020-lungs", "ep023-zipper", "ep024-soap-pump", "ep032-differential", "ep036-elevator", "ep040-bike"]
     steps:
       - uses: actions/checkout@v4
       - name: deps

@@ -116,6 +116,21 @@ def _zoom(a, z, cy=0.5, cx=0.5):
     ys = np.clip((y0 + (np.arange(H) + 0.5) * h / H).astype(int), 0, H - 1)
     xs = np.clip((x0 + (np.arange(W) + 0.5) * w / W).astype(int), 0, W - 1)
     return a[ys][:, xs]
+BEAT_DROP = int(os.environ.get('DP_BEAT_DROP', '2'))   # 박 첫 프레임 장면이 내려앉는 칸 수(2면 박자 강세 더 또렷)
+DUST = os.environ.get('DP_DUST', '1') != '0'          # 양옆 여백에 천천히 떠다니는 도트 먼지(느린 곡에서 화면이 멈춰 보이지 않게)
+def margin_dust(img, t):
+    """장면 양옆 여백(최종 x<135, x>945)에 도트 먼지 18개가 천천히 위로 떠오름. 위치는 시간만으로 정해져 프레임마다 독립."""
+    H = img.shape[0]
+    for k in range(18):
+        side = k % 2; r = (k * 7919) % 1000 / 1000; r2 = (k * 104729) % 1000 / 1000
+        x = int(12 + r * 96) if side == 0 else int(FW - 120 + r * 96)
+        sp = 38 + 46 * r2                                   # 초당 위로 38~84px
+        y = int((H - (t * sp + r2 * H)) % H)
+        sz = 6 if k % 3 else 9
+        a = 0.35 + 0.35 * (0.5 + 0.5 * math.sin(t * (1.3 + r) + k))
+        col = np.array([255, 214, 140], float) if k % 4 == 0 else np.array([140, 170, 255], float)
+        y0, y1 = max(0, y), min(H, y + sz)
+        img[y0:y1, x:x + sz] = img[y0:y1, x:x + sz] * (1 - a) + col * a
 import re as _re0
 def new_shot(a, b):
     """구간 a→b가 다른 장면인가: id 끝 숫자만 다르거나 b에 cont=True면 같은 장면."""
@@ -180,6 +195,7 @@ class Episode3(Episode):
             nat_prev = self._scene(gl[0], fi, state)[0]
             nat = glide_mix(nat_prev, nat, gl[1])
         # 박 치는 순간 장면이 1칸 툭 내려앉았다 돌아옴(넘어가는 중엔 생략)
+        elif cx.beat_since < 1.5 / FPS and BEAT_DROP > 1: nat = np.vstack([nat[:2], nat[:-2]])
         elif cx.beat_since < 2.5 / FPS: nat = np.vstack([nat[:1], nat[:-1]])
         return self.compose(nat, cx, s, i, u, loop)
 
@@ -197,6 +213,7 @@ class Episode3(Episode):
         img = np.empty((FH, FW, 3), float); img[:] = PAD
         cta = self.cta_state(cx.t if not loop else self.dur)
         if cta: nat = cta_draw(nat.copy(), *cta)
+        if DUST: margin_dust(img, cx.t)
         img[sy:sy + NH * SC, SX:SX + NW * SC] = nat.repeat(SC, 0).repeat(SC, 1)
         # 위쪽 글자 자리 어둡게(계단식)
         top = TEXT_BOTTOM + 40
