@@ -66,6 +66,9 @@ def check(p, timeline=None):
     pk = peak_db(p); res['peak_db'] = pk; res['qa_no_clip'] = pk is not None and pk < -0.5
     c = cuts(p); res['cuts'] = len(c)
     pts = [0.0] + c + [dur]
+    # 끝 장면(구독·댓글 판, 마지막 4.5초 안에서 시작)은 글자 화면이라 컷 간격에서 뺌
+    if len(pts) > 2 and pts[-2] >= dur - 4.5:
+        pts = pts[:-1]
     segs = np.diff(pts)
     res['cut_gap_max_s'] = round(float(segs.max()), 2); res['cut_gap_mean_s'] = round(float(segs.mean()), 2)
     res['qa_cut_pace'] = segs.max() <= 3.5 and segs.mean() <= 2.6

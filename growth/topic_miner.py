@@ -6,7 +6,7 @@
 사용: python3 topic_miner.py "@handle1,@handle2,UCxxxx" [--out out/topics.json]
 결과: 채널별 중간값 대비 배수(ratio), 터짐(ratio≥2), 레전드(올린 지 120일↑ & ratio≥3), 그리고 role:script 에 줄 '소재 바꾸기' 지시문.
 """
-import datetime as dt, json, os, re, statistics, sys, urllib.request
+import datetime as dt, json, os, re, statistics, sys, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; topic-miner/1.0)', 'Accept-Language': 'en-US,en;q=0.8'}
@@ -20,7 +20,7 @@ def channel_id(h):
     h = h.strip()
     if re.fullmatch(r'UC[\w-]{22}', h):
         return h
-    url = 'https://www.youtube.com/' + (h if h.startswith('@') else '@' + h)
+    url = 'https://www.youtube.com/' + urllib.parse.quote(h if h.startswith('@') else '@' + h)
     html = get(url)
     m = re.search(r'"externalId":"(UC[\w-]{22})"', html) or re.search(r'channel/(UC[\w-]{22})', html)
     if not m:
@@ -50,7 +50,7 @@ def score(vids, now=None):
         age = (now - dt.datetime.fromisoformat(v['published'].replace('Z', '+00:00'))).days
         v['age_days'] = age
         v['ratio'] = round(v['views'] / med, 2) if med else 0
-        v['outlier'] = v['ratio'] >= 2 and age >= 2
+        v['outlier'] = v['ratio'] >= 2 and age >= 1
         v['legend'] = v['ratio'] >= 3 and age >= 120
     return med, sorted(vids, key=lambda v: -v['ratio'])
 
