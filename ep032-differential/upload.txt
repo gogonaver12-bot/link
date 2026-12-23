@@ -1,0 +1,34 @@
+차동기어, 90도 돌면 바깥 바퀴가 2.5m 더 간다? | 원리 #32
+
+다음 원리: 자동변속기는 어떻게 혼자 기어를 바꿀까?
+
+차가 90도 꺾으면 바깥 바퀴는 안쪽 바퀴보다 '차 폭 × π/2'만큼 더 굴러갑니다. 뒤 트레드 1,598mm 차라면 약 2.5m.
+그런데 엔진 힘은 드라이브축 하나로 옵니다. 피니언이 링기어(지름 약 190mm)를 돌리고, 링기어에 붙은 캐리어 안에 스파이더 기어 2개와 사이드 기어 2개가 들어 있어요.
+직진할 땐 스파이더가 제자리에서 돌지 않고 통째로 같이 돌아 두 바퀴 속도가 같습니다. 코너에선 스파이더가 핀 위에서 돌며 바깥은 빨라지고 안쪽은 느려지지만, 두 바퀴 평균은 늘 링기어 속도예요(예: 반지름 5m 코너에서 116%와 84%).
+반전: 오픈 디퍼렌셜은 양쪽에 늘 같은 토크를 줍니다. 한쪽이 빙판이면 그 바퀴가 버틸 수 있는 만큼만 양쪽에 가서, 빙판 바퀴는 헛돌고(링기어의 2배 속도) 반대쪽은 멈춥니다.
+
+HOW AN OPEN DIFFERENTIAL WORKS
+Pinion drives the ring gear and carrier; two spider gears on a cross pin drive two side gears. Straight: spiders don't spin. Turning: they spin so the outer wheel speeds up and the inner slows, average = ring speed. Equal torque both sides, so one wheel on ice just spins.
+
+실제 비율 기준: Ford 7.5인치 액슬(Mustang). 이해를 돕기 위해 단순화한 그림입니다(하이포이드 오프셋 없이 직선 베벨 기어, 베어링·심 생략, 잇수 41/11·16/10과 코너 반지름 5m는 예시). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• Ford 7.5인치 액슬: 링기어 지름 7.5인치(190.5mm), 액슬축 28스플라인 1.21인치(30.7mm), 액슬 튜브 2.80인치, Mustang 1979-2011 사용, 기어비 중 3.73 있음: https://www.therangerstation.com/tech/ford-7-5-inch-rear-axle-history-specs
+• 링기어 지름(mm): 7.5×25.4
+• 그림의 잇수 링 41 / 피니언 11 = 3.73:1(예시): 41/11
+• Ford 7.5 오픈 디퍼렌셜 안: 사이드 기어 2개, 피니언(스파이더) 기어 2개, 크로스 핀: https://americanmuscle.com/usa-standard-gear-mustang-open-differential-standard-spider-gear-set-zikf75-s-28.html
+• 2010 Ford Mustang V6: 뒤 트레드 62.9인치, 타이어 P215/60R17: https://www.edmunds.com/ford/mustang/2010/st-101142273/features-specs
+• 90도 꺾으면 바깥 바퀴가 안쪽보다 더 가는 거리 = 트레드 × π/2 (m, 반지름과 상관없음): 3.14159/2×62.9×0.0254
+• P215/60R17 타이어 지름(mm): 17×25.4+2×215×0.60
+• 60km/h에서 바퀴(직진 시 링기어도) 1초에 도는 바퀴 수: (60/3.6)/(3.14159×0.6898)
+• 느린 화면 1/16 속도 (링기어 1바퀴 = 4박, 112bpm, 60km/h 기준): (4×60/112)×(60/3.6)/(3.14159×0.6898)
+• 반지름 5m(예시) 코너: 바깥 바퀴 속도 = 링기어의 116%: (5+0.799)/5
+• 반지름 5m(예시) 코너: 안쪽 바퀴 속도 = 링기어의 84%: (5-0.799)/5
+• 평균 (116+84)/2 = 100%: 디퍼렌셜에서 한 축 속도는 다른 두 축 속도의 평균(링기어 = 두 바퀴 평균): https://en.wikipedia.org/wiki/Differential_(mechanical_device)
+• 코너에서 바깥 바퀴가 안쪽 바퀴보다 더 먼 거리를 가야 한다: https://en.wikipedia.org/wiki/Differential_(mechanical_device)
+• 오픈 디퍼렌셜은 늘 양쪽 바퀴에 같은 토크를 준다. 한쪽이 빙판이면 미끄러지는 바퀴가 버티는 작은 토크만 반대쪽에도 간다: https://auto.howstuffworks.com/differential3.htm
+• 한쪽 바퀴가 멈추면 다른 쪽은 링기어의 2배 속도 (두 바퀴 평균 = 링기어): 2×1-0
+• 코너에서 스파이더 회전(캐리어 기준) = 사이드 기어 속도 차 × 16/10 (그림 잇수 예시): 0.16×16/10
+
+#차동기어 #디퍼렌셜 #자동차원리 #픽셀아트 #howitworks

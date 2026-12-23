@@ -1,0 +1,32 @@
+자동변속기는 어떻게 혼자 기어를 바꿀까? 1단 3.2배 | 원리 #33
+
+다음 원리: 증기기관차는 어떻게 바퀴를 굴릴까?
+
+자동변속기 속에는 유성기어가 있습니다. 가운데 태양 기어, 둘레의 유성 기어(캐리어에 꽂힘), 바깥의 링 기어.
+셋 중 하나를 밴드나 클러치로 붙잡고 다른 하나를 돌리면 기어비가 바뀝니다.
+링을 잡고 태양으로 넣으면 캐리어가 느리게 돕니다: 1 + 66÷30 = 3.2 (그림의 잇수). 둘을 묶으면 통째로 1 : 1, 캐리어를 잡으면 링이 거꾸로 -2.2 : 1(후진).
+TCU(변속 컴퓨터)가 밸브 보디의 밸브를 바꾸면 기름 압력이 밴드·클러치 피스톤을 밀어, 하나 풀고 하나 잡으며 가속 페달을 밟은 채로 변속합니다.
+엔진과 변속기 사이는 토크 컨버터: 기름으로 힘을 전해 신호 대기 중에도 시동이 꺼지지 않습니다.
+ZF 8단 자동변속기는 유성기어 4세트와 클러치/브레이크 5개로 8단 + 후진을 만듭니다(기어마다 3개 잠김).
+
+HOW AN AUTOMATIC GEARBOX SHIFTS
+A planetary set: sun, planets on a carrier, ring. Hold one member, drive another, and the ratio changes. Valves and oil pressure swap clutches without lifting off.
+
+이해를 돕기 위해 단순화한 그림입니다(한 세트로 1단·직결·후진을 모두 보여 줌, 밴드 틈은 과장, 8단 장면의 세트 배치는 실제와 다름). 잇수·모듈은 그림 가정값. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 태양 기어가 2,000rpm이면 1초에 약 33바퀴(첫 화면, 입력 회전수 2,000rpm은 가정): 2000/60
+• 윌리스 식: (태양-캐리어)/(링-캐리어) = -Zr/Zs. 링 고정·태양 입력·캐리어 출력이면 1 + Zr/Zs, 캐리어 고정이면 -Zr/Zs. 조립 조건 Zr = Zs + 2Zp: https://ingmec.ual.es/tmm/_sources/L08_02_planetary_gears.md
+• 자동변속기는 밴드 브레이크·클러치로 태양·캐리어·링 중 하나를 잡고 풀어 기어비를 바꾼다: https://en.wikipedia.org/wiki/Epicyclic_gearing
+• 그림의 1단(링 고정): 1 + 66/30: 1+66/30
+• 그림의 후진(캐리어 고정): -66/30: -66/30
+• 그림의 잇수 조립 조건: 링 66 = 태양 30 + 2 × 유성 18: 30+2×18
+• 유성 4개 등간격 조건: (30+66)/4 이 정수: (30+66)/4
+• 그림 가정 모듈 1.75mm일 때 링 피치 지름(mm): 1.75×66
+• 토크 컨버터: 임펠러가 기름을 밀어 터빈을 돌리고 스테이터가 기름 방향을 돌림. 정지 시 토크 1.8~2.5배: https://en.wikipedia.org/wiki/Torque_converter
+• ZF 8단 자동변속기: 유성기어 4세트, 시프트 요소 5개: https://press.zf.com/press/en/releases/release_9857.html
+• ZF 8HP 잠김 조합: 1단 ABC, 2단 ABE, 3단 BCE, 4단 BDE, 5단 BCD, 6단 CDE, 7단 ACD, 8단 ADE (기어마다 3개 잠김): https://en.wikipedia.org/wiki/ZF_8HP_transmission
+• 느린 화면 1/83 속도 (태양 0.8바퀴 = 4박, 120bpm, 입력 2,000rpm): (4×60/120)/(0.8×60/2000)
+
+#자동변속기 #유성기어 #작동원리 #픽셀아트 #howitworks

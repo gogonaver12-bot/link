@@ -1,0 +1,34 @@
+에니그마는 어떻게 암호를 만들었을까? | 원리 #37
+
+다음 원리: 스피커는 어떻게 소리를 낼까?
+
+에니그마의 키는 스위치입니다. 키를 누르면 전지 → 플러그판(글자 쌍 교환) → 입력판 → 회전자 3개 → 반사판 → 다시 회전자 3개 → 플러그판 → 램프로 회로가 닫히고, 불이 켜진 글자가 암호 글자가 됩니다.
+회전자 하나는 26개 접점을 뒤섞어 잇는 배선판입니다. 키를 누를 때마다 오른쪽 회전자가 먼저 한 칸 돌기 때문에, 같은 A를 쳐도 매번 다른 길로 전기가 흘러 다른 글자가 켜집니다. 홈(노치)에 걸리면 옆 회전자도 한 칸 돕니다(자동차 주행거리계처럼).
+반사판 덕분에 같은 설정이면 암호문을 그대로 치기만 해도 원문이 나옵니다. 그런데 같은 이유로 어떤 글자도 자기 자신으로는 절대 바뀌지 않았고, 블레츨리 파크의 앨런 튜링이 설계한 '봄베'는 이 약점으로 짐작한 글(크립)이 들어갈 수 없는 자리를 지워 나갔습니다.
+회전자 5개 중 3개 순서 60가지 × 시작 위치 17,576가지 × 플러그 10쌍 약 150조 가지 = 약 1해 5,896경(158,962,555,217,826,360,000) 가지 설정.
+
+HOW THE ENIGMA WORKED
+Each key is a switch: battery, plugboard, entry wheel, three rotors, reflector, back through the rotors and plugboard to a lamp. The right rotor steps before every keystroke, so the same letter encrypts differently each time. The reflector makes the machine self-reciprocal, but also means no letter ever encrypts to itself, a flaw the Bletchley Park bombes exploited. Army 3-rotor Enigma with 10 plug leads: about 1.59 x 10^20 settings.
+
+기술의 역사를 설명하는 교육용 그림입니다. 화면의 글자(A를 네 번 → EGVY)는 실제 회전자 I·II·III, 반사판 B 배선으로 계산한 예시 설정(시작 AAA, 링 A, 플러그 AQ BJ CE DT FL GN HU IY KM OR)이며, 회전자 두께·키 간격은 사진 비율로 맞춘 근삿값, 실제 속도의 키 간격 0.5초는 가정입니다. 덮개를 열고 안쪽 덮개를 뺀 모습으로 그렸습니다. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• Enigma I 크기 28 x 34 x 15cm, 무게 약 12kg, 회전자 지름 약 10cm: https://en.wikipedia.org/wiki/Enigma_machine
+• 회전자 지름 약 4인치, 오른면 스프링 접점 26개·왼면 평판 접점 26개, 노치 I=Q·II=E·III=V(창 글자), 오른쪽 회전자는 키마다 한 칸, 이중 스텝: https://www.ciphermachinesandcryptology.com/en/enigmatech.htm
+• 플러그판은 키보드와 입력판 사이, 키를 누르면 오른쪽 회전자가 스위치가 닫히기 전에 한 칸 돎, 반사판 때문에 글자가 자기 자신으로 암호화되지 않음, 암호화와 복호화가 같은 과정(자기 역원): https://cryptomuseum.com/crypto/enigma/working.htm
+• 1938년 12월부터 회전자 5개 중 3개 사용, 전선 12개 중 10개를 플러그판에 쓰도록 지시: https://cryptomuseum.com/crypto/enigma/i
+• 회전자 I·II·III, 반사판 B 배선(화면 글자 계산에 사용, AAA에서 AAAAA → BDZGO로 검증): https://cryptomuseum.com/crypto/enigma/wiring.htm
+• 육군 3회전자 + 플러그 10쌍 설정 수 158,962,555,217,826,360,000 = 60 x 17,576 x 150,738,274,937,250: https://brilliant.org/wiki/enigma-machine/
+• 회전자 고르기·순서(5개 중 3개): 5×4×3
+• 회전자 시작 위치: 26^3
+• 플러그 10쌍 경우의 수 26!/(6! x 10! x 2^10): (26×25×24×23×22×21×20×19×18×17×16×15×14×13×12×11×10×9×8×7)//(3628800×1024)
+• 전체 설정 수: 60×26^3×150738274937250
+• 전체 설정 수를 '해'(10^20) 단위로: 약 1해 5,896경: 158962555217826360000/10^20
+• 튜링이 봄베를 만듦, 독일어 '날씨' 같은 단어를 짐작해 설정을 찾음, 글자가 자기 자신으로 암호화되지 않아 경우를 줄임: https://www.mub.eps.manchester.ac.uk/science-engineering/?p=1380
+• 봄베 첫 설계 1939년 튜링(웰치먼이 개량), 평문과 암호문 같은 자리 글자가 같으면 그 크립 자리는 불가능('crash'): https://en.wikipedia.org/wiki/Bombe
+• 화면 1박 길이(116bpm) = 실제 속도 구간의 키 한 번(가정한 실제 간격 0.5초와 거의 같음): 60/116
+• '키 8번' 구간: 1박 0.517초 / 가정 0.5초 = 실제와 거의 같은 속도: 60/116/0.5
+• 전류 길 구간은 순식간에 끝나는 흐름을 12박(6.2초)에 나눠 보여 줌: 12×60/116
+
+#에니그마 #암호 #작동원리 #픽셀아트 #howitworks

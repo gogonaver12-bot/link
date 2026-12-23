@@ -1,0 +1,34 @@
+귀는 어떻게 들을까? 가장 작은 뼈 3.3mm | 원리 #35
+
+소리는 공기의 떨림입니다. 귀길(약 25mm)을 지나 고막을 흔들면, 고막에 붙은 망치뼈 → 모루뼈 → 등자뼈가 차례로 떨림을 안쪽으로 넘겨요. 등자뼈는 높이 약 3.3mm로 우리 몸에서 가장 작은 뼈입니다.
+반전: 달팽이관 속은 액체라서, 공기 떨림이 물에 바로 닿으면 약 99.9%가 튕겨 나갑니다. 그래서 귀는 넓은 고막(등자뼈 발판의 약 20배 넓이)으로 받은 힘을 좁은 발판 한 점에 모아 압력을 높여요. 망치뼈 팔이 모루뼈보다 약 1.3배 길어 지렛대 효과도 더해집니다.
+등자뼈가 타원창을 밀면 달팽이관 속 액체가 출렁이고, 아래 둥근창이 부풀어 압력을 빼 줍니다.
+달팽이관을 쭉 펴면 약 3cm. 안의 기저막은 입구(바닥) 쪽이 좁고 단단해서 높은 소리에, 끝(꼭대기) 쪽이 넓고 부드러워서 낮은 소리에 가장 크게 흔들립니다. 소리 높이마다 흔들리는 자리가 정해져 있는 셈이에요.
+흔들린 자리의 털세포의 털이 휘면 전기 신호가 생기고, 청신경을 타고 뇌로 갑니다. 사람은 대략 20Hz부터 20,000Hz까지 들을 수 있어요.
+
+HOW DO YOU HEAR?
+Sound shakes the eardrum; the hammer, anvil and stirrup pass it inward (the stirrup, ~3.3 mm, is the smallest bone in the body). Air-to-fluid would reflect ~99.9% of the energy, so the middle ear funnels force from the eardrum (~20x the footplate area) onto the oval window. Inside the uncoiled ~3 cm cochlea, the basilar membrane is tuned: high pitches peak near the base, low pitches near the apex. Bending hair cells fire the auditory nerve. Humans hear roughly 20 Hz to 20 kHz.
+
+귀길·고막·뼈·달팽이관 크기는 실제 비율(mm)에 가깝게 그렸고, 떨림 크기는 실제(나노미터 수준)보다 훨씬 크게 그렸어요. 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 귀길(외이도) 길이 약 25mm, 지름 약 7mm: https://en.wikipedia.org/wiki/Ear_canal
+• 소리(약 343m/s, 20°C 공기)가 귀길 25mm를 지나는 시간 약 0.07ms: 0.025/343×1000
+• 등자뼈 높이 3.28±0.21mm, 발판 2.81×1.27mm, 발판 넓이 3.03mm²: https://pmc.ncbi.nlm.nih.gov/articles/PMC3660917
+• 등자뼈는 사람 몸에서 가장 작고 가벼운 뼈: https://en.wikipedia.org/wiki/Stapes
+• 고막 넓이는 등자뼈 발판의 약 20배, 망치뼈 팔이 모루뼈보다 약 1.3배 김: https://en.wikipedia.org/wiki/Middle_ear
+• 그림 속 고막 넓이 약 60mm² = 발판 3.03mm² × 20: 3.03×20
+• 공기 음향 임피던스 약 420 Pa·s/m, 물 약 1.48 MPa·s/m: https://animations.physics.unsw.edu.au/jw/sound-impedance-intensity.htm
+• 공기→물 경계에서 튕겨 나가는 소리 에너지 약 99.9% (1 − 4Z₁Z₂/(Z₁+Z₂)²): 1-4×420×1.48e6/(420+1.48e6)^2
+• 달팽이관 길이 약 30mm, 2.75바퀴 (그림 모형은 32mm): https://en.wikipedia.org/wiki/Cochlea
+• 기저막: 바닥 쪽 폭 0.08~0.16mm·단단(높은 소리), 꼭대기 쪽 0.42~0.65mm·부드러움(낮은 소리), 안쪽 털세포 약 3,500개: https://en.wikipedia.org/wiki/Basilar_membrane
+• 자리-소리 높이 공식(Greenwood, 사람): f = 165.4·(10^(2.1x) − 0.88), x = 꼭대기부터 비율: https://en.wikipedia.org/wiki/Greenwood_function
+• Greenwood 공식: 꼭대기(x=0) 약 20Hz: 165.4×(10^(2.1×0)-0.88)
+• Greenwood 공식: 바닥(x=1) 약 20,700Hz: 165.4×(10^(2.1×1)-0.88)
+• 1kHz 자리: 꼭대기부터 약 40%(바닥부터 약 60%): __import__('math').log10(1000/165.4+0.88)/2.1
+• 사람이 듣는 범위 약 20Hz~20kHz: https://hyperphysics.gsu.edu/hbase/Sound/earsens.html
+• 느린 화면: 160Hz 한 번 떨림(6.25ms)을 1박(96bpm, 0.625초)으로 → 1/100 속도: 0.625×160
+• 실제 속도 구간: 노크 한 번 = 1박 0.625초(96bpm), 소리는 그 사이 귀길·고막·달팽이관을 1ms 안에 지남: 60/96
+
+#귀 #청각 #달팽이관 #작동원리 #픽셀아트
