@@ -4,7 +4,7 @@
   - 몸 위아래(발 닿을 때 낮게), 팔은 다리보다 살짝 늦게, 멈추는 순간 몸이 앞으로 쏠렸다 돌아옴
   - 서 있을 때 숨쉬기·체중 이동, 시선(눈 먼저, 고개는 늦게 절반)
   - 눈 깜빡임 2~6초 불규칙(가끔 두 번), 반응 직후 깜빡
-  - 반응: cast 항목에 "react": ["surprise", 0.45] (종류, 장면 진행 k) — surprise laugh sad nod no flinch cheer think
+  - 반응: cast 항목에 "react": ["surprise", 0.45] (종류, 장면 진행 k) 또는 여러 개 [["look", 0.7], ["surprise", 0.85]] — surprise laugh sad nod no flinch cheer think look point
 """
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -34,13 +34,14 @@ def enhance(pose, c, t, k, dur, positions=None):
     if moving:
         s0, s1 = walk_span_s(c, dur); up, down = A_updown(c, s1 - s0)
         d = math.hypot(c['walk_to'][0] - c['at'][0], c['walk_to'][1] - c['at'][1])
-        run = kind == 'run'; amp = 0.6 * (1.55 if run else 1.0)
+        run = kind == 'run'; amp = 0.72 * (1.55 if run else 1.0)
         stride = 4 * LEG * math.sin(min(1.2, amp * 0.85))                 # 한 주기(두 걸음) 이동량
         peak = d / max(1e-6, A._trap_integral(s1 + 10, s0, s1, up, down))  # 최고 속도(단위/초)
         cad = peak / stride / (1.45 if run else 1.0)
-        w = A.walk(t, s0, s1, cadence=cad, amp=0.6, up=up, down=down, run=run, seed=sd)
+        w = A.walk(t, s0, s1, cadence=cad, amp=0.72, up=up, down=down, run=run, seed=sd)
         p['swing'] = w['leg_l']
-        p['bob'] = p.get('bob', 0.0) + w['bob'] * 2.6
+        p['bob'] = p.get('bob', 0.0) + w['bob'] * 3.2
+        p['head_pitch'] = p.get('head_pitch', 0.0) + A.follow(lambda q_: A.walk(q_, s0, s1, cadence=cad, up=up, down=down, run=run, seed=sd)['bob'], t, 0.08, 6) * 1.2   # 머리가 몸 반동을 늦게 따라감
         p['body_pitch'] = p.get('body_pitch', 0.0) * 0 + w['lean'] + (0.18 if run else 0) * w['speed']
         p['head_pitch'] = p.get('head_pitch', 0.0) + w['head_pitch'] * 0.6
         # 멈추는 순간 앞으로 쏠렸다 출렁 멈춤
@@ -57,8 +58,9 @@ def enhance(pose, c, t, k, dur, positions=None):
     force = ()
     r = c.get('react')
     if r:
-        rk, rat = r[0], r[1]; t0 = rat * dur
-        z = A.react(rk, t, t0, r[2] if len(r) > 2 else 1.0)
+        beats = r if isinstance(r[0], (list, tuple)) else [r]          # 여러 반응: [["surprise", 0.28], ["laugh", 0.62]]
+        beats = [(b[0], b[1] * dur) + tuple(b[2:]) for b in beats]; t0 = max([b[1] for b in beats if b[1] <= t] or [beats[0][1]])
+        z = A.react_many(beats, t)
         p['bob'] = p.get('bob', 0.0) + z['lift'] * 1.2
         p['body_pitch'] = p.get('body_pitch', 0.0) - z['lean'] * 0.6
         p['head_pitch'] = p.get('head_pitch', 0.0) + z['head_pitch']
