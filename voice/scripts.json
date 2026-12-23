@@ -587,6 +587,2229 @@
      "src": "https://www.ucl.ac.uk/news/2019/nov/hiccups-could-help-babies-regulate-their-breathing"
     }
    ]
+  },
+  {
+   "id": "bs06_yawn",
+   "title": [
+    "하품이",
+    "옮는 진짜 이유"
+   ],
+   "bar": "읽기만 해도 옮는 하품의 비밀",
+   "lines": [
+    {
+     "say": "이 영상 보다가 하품 나와도 놀라지 마세요.",
+     "cap": "보다가 하품 나와도\n놀라지 마세요",
+     "hl": [
+      "하품"
+     ],
+     "shot": "yawn_face_wave"
+    },
+    {
+     "say": "하품하는 영상을 보여 주면",
+     "cap": "하품 영상을\n보여 주면",
+     "hl": [
+      "하품 영상"
+     ],
+     "shot": "eye_watch_screen"
+    },
+    {
+     "say": "보통 30에서 60퍼센트가 따라 해요.",
+     "cap": "30~60%가\n따라 해요",
+     "hl": [
+      "30~60%"
+     ],
+     "shot": "crowd_yawn_ripple"
+    },
+    {
+     "say": "하품 글만 읽어도",
+     "cap": "하품 글만\n읽어도",
+     "hl": [
+      "글만"
+     ],
+     "shot": "brain_reading_glow"
+    },
+    {
+     "say": "30퍼센트가 하품했다는 실험도 있죠.",
+     "cap": "30%가 하품한\n실험도 있죠",
+     "hl": [
+      "30%"
+     ],
+     "shot": "jaw_stretch_open"
+    },
+    {
+     "say": "그럼 왜 이렇게 옮을까요?",
+     "cap": "왜 이렇게\n옮을까요?",
+     "hl": [
+      "왜"
+     ],
+     "shot": "question_brain_spark"
+    },
+    {
+     "say": "가장 유명한 설명은 공감이에요.",
+     "cap": "가장 유명한 설명은\n공감",
+     "hl": [
+      "공감"
+     ],
+     "shot": "two_brains_link"
+    },
+    {
+     "say": "한 관찰 연구에선 낯선 사람보다",
+     "cap": "관찰 연구에선\n낯선 사람보다",
+     "hl": [
+      "낯선 사람"
+     ],
+     "shot": "stranger_faces_far"
+    },
+    {
+     "say": "가족, 친구끼리 더 잘 옮았거든요.",
+     "cap": "가족·친구끼리\n더 잘 옮았어요",
+     "hl": [
+      "가족·친구끼리"
+     ],
+     "shot": "family_yawn_chain"
+    },
+    {
+     "say": "하지만 공감과 상관없다는 연구도 많아서",
+     "cap": "공감과 상관없다는\n연구도 많아요",
+     "hl": [
+      "상관없다는"
+     ],
+     "shot": "empathy_meter_flat"
+    },
+    {
+     "say": "아직 결론은 나지 않았어요.",
+     "cap": "아직 결론은\n안 났어요",
+     "hl": [
+      "결론"
+     ],
+     "shot": "balance_scale_tilt"
+    },
+    {
+     "say": "개와 침팬지에게서도 관찰되고요.",
+     "cap": "개·침팬지에게서도\n관찰돼요",
+     "hl": [
+      "개·침팬지"
+     ],
+     "shot": "dog_chimp_yawn"
+    },
+    {
+     "say": "한 연구에선 하품 전염을 가장 잘 맞힌 게 피곤함이었어요.",
+     "cap": "가장 잘 맞힌 건\n피곤함이었어요",
+     "hl": [
+      "피곤함"
+     ],
+     "shot": "tired_battery_drain"
+    },
+    {
+     "say": "보기만 해도 옮는 하품, 이유는 아직 연구 중이에요.",
+     "cap": "보기만 해도 옮지만\n이유는 연구 중",
+     "hl": [
+      "연구 중"
+     ],
+     "shot": "yawn_ripple_out"
+    }
+   ],
+   "share": "하품 잘하는 친구에게 알려줘야겠네..",
+   "ask": "여러분은 지금 하품했어요?",
+   "facts": [
+    {
+     "claim": "하품 영상·소리를 보여 주는 실험에서 따라 하품하는 비율은 보통 30~60% (이 연구 온라인 표본 N=458에선 62.7%)",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8664845"
+    },
+    {
+     "claim": "Provine: 하품에 관한 글을 읽은 사람 30%가 5분 안에 하품(딸꾹질 글 11%); 하품 영상 55% vs 미소 영상 21%",
+     "src": "https://www.americanscientist.org/sites/americanscientist.org/files/200510314450_646.pdf"
+    },
+    {
+     "claim": "Norscia & Palagi 2011(PLoS ONE) 관찰 연구 109명: 하품 전염이 친족>친구>지인>낯선 사람 순, 저자는 공감과 연결해 해석",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580"
+    },
+    {
+     "claim": "Massen & Gallup 2017 리뷰: 하품 전염과 공감의 연결 증거는 '일관되지 않고 결론 없음', 시각 주의·사회적 억제 같은 다른 요인 가능",
+     "src": "https://scholarlypublications.universiteitleiden.nl/access/item%3A2977503/download"
+    },
+    {
+     "claim": "Gallup 외 2021(Sci Rep, N=458): 공감 관련 선행 연구 결과는 엇갈리며 대부분 뚜렷한 관계 없음; 이 연구 모든 모델에서 하품 전염을 가장 잘 예측한 건 스스로 평가한 피곤함(성별·나이·수면·주의는 유의하지 않음); 대형 유인원·개·돼지·새 등에서도 관찰",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8664845"
+    },
+    {
+     "claim": "여러 연구에서 남녀 차이 없음 — 공감 연결을 약하게 하는 근거로 제시",
+     "src": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5043303/"
+    }
+   ]
+  },
+  {
+   "id": "bs07_sneeze_eyes",
+   "title": [
+    "재채기할 때",
+    "눈이 감기는 이유"
+   ],
+   "bar": "눈알이 튀어나온다는 건 사실일까",
+   "lines": [
+    {
+     "say": "재채기할 때 눈 뜨면 눈알이 튀어나온다고요?",
+     "cap": "재채기할 때 눈 뜨면\n눈알이 튀어나온다?",
+     "hl": [
+      "눈알"
+     ],
+     "shot": "eyeball_pop_myth"
+    },
+    {
+     "say": "결론부터, 근거 없는 속설이에요.",
+     "cap": "근거 없는\n속설이에요",
+     "hl": [
+      "속설"
+     ],
+     "shot": "myth_stamp_crack"
+    },
+    {
+     "say": "그런데 눈은 왜 저절로 감길까요?",
+     "cap": "눈은 왜\n저절로 감길까?",
+     "hl": [
+      "저절로"
+     ],
+     "shot": "eyelid_close_slow"
+    },
+    {
+     "say": "코 속에 먼지나 꽃가루가 닿으면",
+     "cap": "코 속에 먼지나\n꽃가루가 닿으면",
+     "hl": [
+      "먼지",
+      "꽃가루"
+     ],
+     "shot": "pollen_nose_lining"
+    },
+    {
+     "say": "삼차신경이 뇌의 재채기 중추로 신호를 보내요.",
+     "cap": "삼차신경이\n뇌로 신호를 보내요",
+     "hl": [
+      "삼차신경"
+     ],
+     "shot": "trigeminal_signal_run"
+    },
+    {
+     "say": "그러면 숨을 크게 들이마시고",
+     "cap": "숨을 크게\n들이마시고",
+     "hl": [
+      "들이마시고"
+     ],
+     "shot": "lungs_inhale_big"
+    },
+    {
+     "say": "목을 잠깐 닫아 압력을 모았다가",
+     "cap": "목을 닫아\n압력을 모았다가",
+     "hl": [
+      "압력"
+     ],
+     "shot": "pressure_build_chest"
+    },
+    {
+     "say": "한 번에 확 터뜨려요.",
+     "cap": "한 번에\n확 터뜨려요",
+     "hl": [
+      "터뜨려요"
+     ],
+     "shot": "sneeze_burst_air"
+    },
+    {
+     "say": "침방울이 최대 4만 개나 튀어 나가죠.",
+     "cap": "침방울이\n최대 4만 개",
+     "hl": [
+      "4만 개"
+     ],
+     "shot": "droplet_cloud_spray"
+    },
+    {
+     "say": "이 반사가 눈꺼풀 근육도 움직여서",
+     "cap": "반사가 눈꺼풀\n근육도 움직여서",
+     "hl": [
+      "눈꺼풀"
+     ],
+     "shot": "eyelid_muscle_squeeze"
+    },
+    {
+     "say": "눈이 저절로 질끈 감기는 거예요.",
+     "cap": "눈이 저절로\n질끈 감겨요",
+     "hl": [
+      "질끈"
+     ],
+     "shot": "eyes_shut_tight"
+    },
+    {
+     "say": "이유는 아직 확실하지 않지만",
+     "cap": "이유는 아직\n확실하지 않지만",
+     "hl": [],
+     "shot": "eye_shield_question"
+    },
+    {
+     "say": "자극물로부터 눈을 지킨다는 설이 유력해요.",
+     "cap": "눈을 지킨다는\n설이 유력해요",
+     "hl": [
+      "지킨다는"
+     ],
+     "shot": "eye_shield_block"
+    },
+    {
+     "say": "눈 뜨고 재채기하는 것도 가능해요.",
+     "cap": "눈 뜨고 재채기도\n가능해요",
+     "hl": [
+      "가능"
+     ],
+     "shot": "open_eye_sneeze"
+    },
+    {
+     "say": "감기는 건 반사일 뿐, 눈알은 안 튀어나와요.",
+     "cap": "감기는 건 반사일 뿐\n눈알은 안전해요",
+     "hl": [
+      "반사",
+      "안전"
+     ],
+     "shot": "eyeball_safe_glow"
+    }
+   ],
+   "share": "재채기 크게 하는 친구에게 알려줘야겠네..",
+   "ask": "여러분도 이 속설 믿었어요?",
+   "facts": [
+    {
+     "claim": "재채기할 때 눈이 감기는 건 자동 반사; 눈을 뜬 채 재채기하는 것도 가능하고 눈알이 튀어나오지 않음; 재채기 한 번에 침방울 최대 약 4만 개",
+     "src": "https://my.clevelandclinic.org/health/body/sneezing"
+    },
+    {
+     "claim": "눈알이 튀어나온다는 건 근거 없는 속설(Texas A&M 알레르기 전문의 David Huston); 재채기 반사가 눈꺼풀 근육도 움직이며, 자극물이 눈에 들어가지 않게 하는 보호 역할일 '가능성이 높다'; 눈 뜨고 재채기 가능",
+     "src": "https://www.livescience.com/32108-why-do-my-eyes-close-when-i-sneeze.html"
+    },
+    {
+     "claim": "재채기 반사는 주로 삼차신경 감각섬유로 시작해 연수(숨뇌)의 재채기 유발 영역으로 전달; 들숨→압축(입천장이 비인두를 막음)→성문이 열리며 폭발적 날숨의 단계; 한 번에 침방울 최대 4만 개",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12098519"
+    },
+    {
+     "claim": "과학자들은 재채기 때 눈이 감기는 게 세균이 눈에 닿을 가능성을 줄이기 위한 것이라 봄; 눈알 튀어나옴은 속설(Purdue 대학 Meg Sorg, The Conversation 재게재)",
+     "src": "https://www.yahoo.com/news/articles/why-sneeze-why-eyes-close-145844081.html"
+    }
+   ]
+  },
+  {
+   "id": "bs08_leg_asleep",
+   "title": [
+    "다리가 저릴 때",
+    "찌릿한 진짜 이유"
+   ],
+   "bar": "찌릿함은 신경이 깨어나는 신호",
+   "lines": [
+    {
+     "say": "저린 다리 펼 때 그 찌릿함, 사실 신경이 깨어나는 신호예요.",
+     "cap": "그 찌릿함은\n신경이 깨는 신호",
+     "hl": [
+      "찌릿함",
+      "신경"
+     ],
+     "shot": "leg_zap_glow"
+    },
+    {
+     "say": "다리를 오래 꼬거나 쪼그려 앉으면",
+     "cap": "오래 다리 꼬거나\n쪼그려 앉으면",
+     "hl": [
+      "쪼그려"
+     ],
+     "shot": "crossed_legs_press"
+    },
+    {
+     "say": "몸무게가 신경을 꾹 눌러요.",
+     "cap": "몸무게가\n신경을 꾹 눌러요",
+     "hl": [
+      "신경"
+     ],
+     "shot": "nerve_squeeze_closeup"
+    },
+    {
+     "say": "신경에 피를 대는 혈관도 눌려서",
+     "cap": "신경 쪽 혈관도\n같이 눌려서",
+     "hl": [
+      "혈관"
+     ],
+     "shot": "vessel_kink_hose"
+    },
+    {
+     "say": "신경에 피가 잘 안 가요.",
+     "cap": "신경에 피가\n잘 안 가요",
+     "hl": [
+      "안 통해요"
+     ],
+     "shot": "blood_flow_slow"
+    },
+    {
+     "say": "산소와 영양이 모자란 신경은",
+     "cap": "산소·영양이\n모자란 신경은",
+     "hl": [
+      "산소·영양"
+     ],
+     "shot": "neuron_fuel_low"
+    },
+    {
+     "say": "에너지가 떨어져 신호를 멈춰요.",
+     "cap": "에너지가 떨어져\n신호를 멈춰요",
+     "hl": [
+      "멈춰요"
+     ],
+     "shot": "signal_fade_out"
+    },
+    {
+     "say": "그래서 감각이 사라져요.",
+     "cap": "그래서 감각이\n사라져요",
+     "hl": [
+      "감각"
+     ],
+     "shot": "leg_numb_grey"
+    },
+    {
+     "say": "일어나서 압박이 풀리면",
+     "cap": "일어나서\n압박이 풀리면",
+     "hl": [
+      "풀리면"
+     ],
+     "shot": "pressure_release_pop"
+    },
+    {
+     "say": "피와 산소가 한꺼번에 돌아오고",
+     "cap": "피와 산소가\n한꺼번에 돌아오고",
+     "hl": [
+      "한꺼번에"
+     ],
+     "shot": "blood_rush_back"
+    },
+    {
+     "say": "깨어난 신경이 너무 예민해져서",
+     "cap": "깨어난 신경이\n너무 예민해져서",
+     "hl": [
+      "예민"
+     ],
+     "shot": "neuron_wake_jitter"
+    },
+    {
+     "say": "건드리지 않아도 신호를 마구 쏴요.",
+     "cap": "건드리지 않아도\n신호를 마구 쏴요",
+     "hl": [
+      "마구"
+     ],
+     "shot": "signal_burst_random"
+    },
+    {
+     "say": "특히 촉감을 맡는 굵은 신경이 그래요.",
+     "cap": "촉감 맡는\n굵은 신경이 그래요",
+     "hl": [
+      "굵은 신경"
+     ],
+     "shot": "thick_fiber_spark"
+    },
+    {
+     "say": "뇌는 이 신호를 찌릿함으로 느껴요.",
+     "cap": "뇌는 이 신호를\n찌릿함으로 느껴요",
+     "hl": [
+      "찌릿함"
+     ],
+     "shot": "brain_tingle_map"
+    },
+    {
+     "say": "신경이 진정되면 보통 몇 분 안에 사라져요.",
+     "cap": "신경이 진정되면\n몇 분 안에 사라져요",
+     "hl": [
+      "몇 분"
+     ],
+     "shot": "leg_calm_fade"
+    }
+   ],
+   "share": "다리 자주 저리는 친구에게 알려줘야겠네..",
+   "ask": "여러분은 어디가 제일 잘 저려요?",
+   "facts": [
+    {
+     "claim": "일시적 저림은 자세가 신경을 누르거나 혈류를 제한해 생김(호스가 꺾인 것처럼); 다리를 펴면 정상으로 돌아오며 치료 불필요",
+     "src": "https://my.clevelandclinic.org/health/symptoms/24932-paresthesia"
+    },
+    {
+     "claim": "한 자세로 오래 있으면 신경이 눌리고 혈류가 막혀 감각이 없어짐; 움직이면 피가 돌아오고 신경 신호가 한꺼번에 발화해 찌릿함; 보통 몇 분 안에 서서히 사라짐(Cleveland Clinic 신경근육 전문의 Kerry Levin)",
+     "src": "https://health.clevelandclinic.org/worry-pins-needles"
+    },
+    {
+     "claim": "핵심은 신경 압박; 눌리면 세포가 산소·포도당을 못 받아 ATP가 줄고 나트륨 펌프가 약해져 신호를 멈춤(감각 없음); 압박이 풀리면 이온 변화로 세포가 더 흥분하기 쉬워져 자극 없이 비정상 발화 → 찌릿함; 주로 가벼운 압력을 느끼는 굵은 유수 축삭; 건강한 신경은 곧 문턱을 올려 멈춤(MD Anderson Andrew Shepherd)",
+     "src": "https://www.the-scientist.com/what-causes-the-pins-and-needles-sensation-73518"
+    },
+    {
+     "claim": "Bostock 외 1991(J Physiol): 허혈 중·후 신경 흥분성 증가가 허혈 후 저림과 밀접; 한 피험자에서 커프 아래 눌렸던 신경이 저림의 출처, 커프를 풀 때 강한 저림",
+     "src": "https://epub.ub.uni-muenchen.de/5500/1/Grafe_Peter_5500.pdf"
+    }
+   ]
+  },
+  {
+   "id": "bs09_taller_morning",
+   "title": [
+    "아침에 키가",
+    "더 큰 진짜 이유"
+   ],
+   "bar": "저녁엔 키가 1~2cm 줄어든다",
+   "lines": [
+    {
+     "say": "저녁엔 키가 아침보다 1센티 넘게 작을 수 있어요.",
+     "cap": "저녁엔 아침보다\n1cm 넘게 작아요",
+     "hl": [
+      "1cm"
+     ],
+     "shot": "height_ruler_drop"
+    },
+    {
+     "say": "키가 줄었다 늘었다 하는 건",
+     "cap": "키가 줄었다\n늘었다 하는 건",
+     "hl": [],
+     "shot": "spine_stretch_breathe"
+    },
+    {
+     "say": "등뼈 사이 디스크 때문이에요.",
+     "cap": "등뼈 사이\n디스크 때문",
+     "hl": [
+      "디스크"
+     ],
+     "shot": "disc_between_vertebrae"
+    },
+    {
+     "say": "디스크는 척추 길이의 약 4분의 1,",
+     "cap": "척추 길이의\n약 4분의 1",
+     "hl": [
+      "4분의 1"
+     ],
+     "shot": "spine_disc_stack"
+    },
+    {
+     "say": "가운데는 물이 약 70퍼센트인 젤리예요.",
+     "cap": "가운데는\n물 70% 젤리",
+     "hl": [
+      "물 70%"
+     ],
+     "shot": "nucleus_jelly_core"
+    },
+    {
+     "say": "낮에 몸무게가 누르면",
+     "cap": "낮에 몸무게가\n누르면",
+     "hl": [
+      "몸무게"
+     ],
+     "shot": "weight_press_down"
+    },
+    {
+     "say": "디스크 속 물이 조금씩 빠져나가요.",
+     "cap": "디스크 속 물이\n조금씩 빠져요",
+     "hl": [
+      "물"
+     ],
+     "shot": "water_squeeze_out"
+    },
+    {
+     "say": "그래서 하루에 약 1에서 2센티 줄어요.",
+     "cap": "하루에 키가\n약 1~2cm 줄어요",
+     "hl": [
+      "1~2cm"
+     ],
+     "shot": "day_height_graph"
+    },
+    {
+     "say": "한 연구에선 절반 넘게가",
+     "cap": "한 연구에선\n절반 넘게가",
+     "hl": [
+      "절반"
+     ],
+     "shot": "half_pie_fill"
+    },
+    {
+     "say": "일어나고 한 시간 안에 줄었어요.",
+     "cap": "일어나고\n1시간 안에 줄었어요",
+     "hl": [
+      "1시간"
+     ],
+     "shot": "morning_clock_spin"
+    },
+    {
+     "say": "밤에 누우면 무게가 사라지고",
+     "cap": "밤에 누우면\n무게가 사라지고",
+     "hl": [
+      "누우면"
+     ],
+     "shot": "lying_spine_relax"
+    },
+    {
+     "say": "디스크가 물을 다시 빨아들여요.",
+     "cap": "디스크가 물을\n다시 빨아들여요",
+     "hl": [
+      "빨아들여요"
+     ],
+     "shot": "disc_refill_swell"
+    },
+    {
+     "say": "우주에선 키가 약 3퍼센트 커지기도 해요.",
+     "cap": "우주에선 키가\n약 3% 커지기도",
+     "hl": [
+      "3%"
+     ],
+     "shot": "astronaut_spine_float"
+    },
+    {
+     "say": "아침 키가 큰 건 뼈가 자라서가 아니라",
+     "cap": "아침 키는 뼈가\n자라서가 아니라",
+     "hl": [
+      "뼈"
+     ],
+     "shot": "bone_vs_disc_compare"
+    },
+    {
+     "say": "밤새 디스크가 물을 채워서예요.",
+     "cap": "밤새 디스크가\n물을 채워서예요",
+     "hl": [
+      "디스크"
+     ],
+     "shot": "disc_full_glow"
+    }
+   ],
+   "share": "키에 예민한 친구에게 알려줘야겠네..",
+   "ask": "아침저녁 키 차이, 재 본 적 있어요?",
+   "facts": [
+    {
+     "claim": "Tyrrell·Reilly·Troup 1985(Spine): 하루 키 변화 평균 19.3mm(키의 1.1%), 그중 54%가 일어난 뒤 첫 1시간에 줄고, 밤 전반부에 약 70% 회복",
+     "src": "https://scilit.com/publications/54cf6a90b28c1186def73df917b79ed6"
+    },
+    {
+     "claim": "Leatt·Reilly·Troup 1986: 하루 키 변화 평균 14.4mm, 밤잠 동안 회복",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1478354"
+    },
+    {
+     "claim": "Jentzsch 외 2020(Sci Rep): 디스크는 척추 높이의 약 25%; 서 있을 때 압력으로 디스크 물이 빠져 하루 동안 최대 거의 2cm(키의 약 1%) 줄고 밤에 회복; 수핵은 약 70%가 물",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7462995"
+    },
+    {
+     "claim": "NASA: 무중력에서 첫 3~4일 동안 키가 약 3% 커지며 거의 전부 척추 변화; 지구로 돌아오면 곧 원래 키로",
+     "src": "https://www.nasa.gov/wp-content/uploads/2018/05/whatisyourspaceheight.pdf"
+    },
+    {
+     "claim": "계산 확인: 19.3mm≈1.9cm, 14.4mm≈1.4cm → '약 1~2cm', '1cm 넘게' 범위와 일치; 175cm×1.1%=1.9cm",
+     "src": "https://scilit.com/publications/54cf6a90b28c1186def73df917b79ed6"
+    }
+   ]
+  },
+  {
+   "id": "bs10_bruise_colors",
+   "title": [
+    "멍 색깔이",
+    "변하는 진짜 이유"
+   ],
+   "bar": "초록 멍은 몸이 피를 치우는 중",
+   "lines": [
+    {
+     "say": "멍이 초록색으로 변하면 걱정되셨죠?",
+     "cap": "멍이 초록색이 되면\n걱정되셨죠?",
+     "hl": [
+      "초록색"
+     ],
+     "shot": "bruise_green_shift"
+    },
+    {
+     "say": "그 색은 몸이 피를 치우는 순서예요.",
+     "cap": "그 색은 몸이\n피를 치우는 순서",
+     "hl": [
+      "순서"
+     ],
+     "shot": "color_steps_row"
+    },
+    {
+     "say": "부딪히면 피부 속 혈관이 터지고",
+     "cap": "부딪히면 피부 속\n혈관이 터지고",
+     "hl": [
+      "혈관"
+     ],
+     "shot": "capillary_burst_skin"
+    },
+    {
+     "say": "새어 나온 피가 고여 붉은 멍이 돼요.",
+     "cap": "새어 나온 피가 고여\n붉은 멍이 돼요",
+     "hl": [
+      "붉은 멍"
+     ],
+     "shot": "blood_pool_red"
+    },
+    {
+     "say": "헤모글로빈이 산소를 잃으면",
+     "cap": "헤모글로빈이\n산소를 잃으면",
+     "hl": [
+      "산소"
+     ],
+     "shot": "hemoglobin_oxygen_leave"
+    },
+    {
+     "say": "검푸른 보라색이 되고",
+     "cap": "검푸른\n보라색이 되고",
+     "hl": [
+      "검푸른"
+     ],
+     "shot": "bruise_dark_purple"
+    },
+    {
+     "say": "청소부 면역세포가 몰려와",
+     "cap": "청소부 면역세포가\n몰려와",
+     "hl": [
+      "면역세포"
+     ],
+     "shot": "immune_cells_arrive"
+    },
+    {
+     "say": "효소로 헤모글로빈을 부숴요.",
+     "cap": "효소로 헤모글로빈을\n부숴요",
+     "hl": [
+      "효소"
+     ],
+     "shot": "enzyme_break_heme"
+    },
+    {
+     "say": "이때 생기는 초록 색소가 빌리베르딘,",
+     "cap": "초록 색소\n빌리베르딘",
+     "hl": [
+      "빌리베르딘"
+     ],
+     "shot": "biliverdin_green_glow"
+    },
+    {
+     "say": "이게 바뀐 노란 색소가 빌리루빈이에요.",
+     "cap": "이게 바뀐 노란 색소\n빌리루빈",
+     "hl": [
+      "빌리루빈"
+     ],
+     "shot": "bilirubin_yellow_glow"
+    },
+    {
+     "say": "쥐 실험에선 이 효소가 1에서 3일째 최고였어요.",
+     "cap": "쥐 실험에선 효소가\n1~3일째 최고",
+     "hl": [
+      "1~3일째"
+     ],
+     "shot": "rat_enzyme_graph"
+    },
+    {
+     "say": "끝엔 철 성분이 갈색으로 남기도 해요.",
+     "cap": "끝엔 철 성분이\n갈색으로 남기도",
+     "hl": [
+      "갈색"
+     ],
+     "shot": "iron_brown_dust"
+    },
+    {
+     "say": "보통 2주쯤이면 사라져요.",
+     "cap": "보통 2주쯤이면\n사라져요",
+     "hl": [
+      "2주"
+     ],
+     "shot": "bruise_fade_skin"
+    },
+    {
+     "say": "다만 색만 보고 며칠 됐는지 맞히긴 어려워요.",
+     "cap": "색만 보고 며칠인지\n맞히긴 어려워요",
+     "hl": [
+      "어려워요"
+     ],
+     "shot": "calendar_blur_guess"
+    },
+    {
+     "say": "멍 색 변화는 고인 피를 차례로 분해하는 과정이에요.",
+     "cap": "고인 피를 차례로\n분해하는 과정",
+     "hl": [
+      "분해"
+     ],
+     "shot": "breakdown_chain_flow"
+    }
+   ],
+   "share": "멍 잘 드는 친구에게 알려줘야겠네..",
+   "ask": "여러분은 멍이 어디에 제일 잘 들어요?",
+   "facts": [
+    {
+     "claim": "멍: 터진 모세혈관에서 나온 피가 고여 붉게 보이고, 혈관 밖 헤모글로빈이 산소를 잃어 검푸르게; 면역세포 효소가 헤모글로빈을 초록 색소 빌리베르딘으로, 다시 노란 빌리루빈으로 바꿈; 마지막엔 철 성분이 남아 갈색; 크기·깊이·지방·피부색 등 여러 요인이 색에 영향",
+     "src": "https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383"
+    },
+    {
+     "claim": "Langlois 외 2015: 헴 산화효소가 헤모글로빈 분해 첫 효소로 빌리베르딘을 만들고 빌리루빈으로 환원, 노란색 원인; 쥐 멍 모델에서 HO-1이 6시간부터 오르고 1~3일째 최고, 주로 대식세포가 발현; 노란색이 늦게 나오는 건 대식세포가 모일 시간이 필요해서일 수 있음",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/25772118/"
+    },
+    {
+     "claim": "Langlois 2007 리뷰: 눈으로 본 색으로 멍 나이를 추정하는 데는 한계가 크고 근거가 부족; 노란색은 최근 멍이 아님을 시사하는 정도",
+     "src": "https://link.springer.com/article/10.1007/s12024-007-9019-3"
+    },
+    {
+     "claim": "멍은 분홍·빨강 → 짙은 파랑·보라 → 보라 → 초록 → 짙은 노랑 → 옅은 노랑으로 사라지며 보통 2주면 완전히 나음",
+     "src": "https://medlineplus.gov/ency/presentations/100207_3.htm"
+    },
+    {
+     "claim": "혈관이 깨져 피가 조직에 고여 멍; 처음엔 빨강·보라, 나으며 갈색·초록·노랑; 대부분 2주 안에 사라짐",
+     "src": "https://my.clevelandclinic.org/health/diseases/15235-bruises"
+    }
+   ]
+  },
+  {
+   "id": "bs11_bone_renewal",
+   "title": [
+    "뼈가 몰래",
+    "새것으로 바뀐다"
+   ],
+   "bar": "뼈 속에선 지금도 공사 중",
+   "lines": [
+    {
+     "say": "10년 전의 뼈, 지금은 대부분 사라졌다는 거 아세요?",
+     "cap": "10년 전 뼈 대부분\n이미 사라졌다?",
+     "hl": [
+      "10년"
+     ],
+     "shot": "skeleton_fade_swap"
+    },
+    {
+     "say": "뼈는 돌 같지만, 사실 살아 있는 조직이에요.",
+     "cap": "돌 같지만 사실\n살아 있는 조직",
+     "hl": [
+      "살아 있는"
+     ],
+     "shot": "bone_living_glow"
+    },
+    {
+     "say": "파골세포가 낡은 뼈를 녹여 없애면",
+     "cap": "파골세포가\n낡은 뼈를 녹이고",
+     "hl": [
+      "파골세포"
+     ],
+     "shot": "osteoclast_dig"
+    },
+    {
+     "say": "그 자리를 조골세포가 새 뼈로 채워요.",
+     "cap": "조골세포가\n새 뼈로 채워요",
+     "hl": [
+      "조골세포"
+     ],
+     "shot": "osteoblast_fill"
+    },
+    {
+     "say": "녹이는 데 몇 주, 채우는 데 몇 달.",
+     "cap": "녹이는 데 몇 주\n채우는 데 몇 달",
+     "hl": [
+      "몇 주",
+      "몇 달"
+     ],
+     "shot": "remodel_timer"
+    },
+    {
+     "say": "이런 공사가 1년에 300만 곳 넘게 시작되고",
+     "cap": "1년에\n300만 곳 넘게",
+     "hl": [
+      "300만 곳"
+     ],
+     "shot": "remodel_sites_map"
+    },
+    {
+     "say": "지금 이 순간에도 약 100만 곳이 공사 중이에요.",
+     "cap": "지금 이 순간\n100만 곳 공사 중",
+     "hl": [
+      "100만 곳"
+     ],
+     "shot": "bone_cross_section_busy"
+    },
+    {
+     "say": "왜 멀쩡한 뼈를 갈아엎을까요?",
+     "cap": "왜 멀쩡한 뼈를\n갈아엎을까?",
+     "hl": [
+      "갈아엎을까"
+     ],
+     "shot": "question_bone"
+    },
+    {
+     "say": "반복되는 힘에 생긴 미세한 손상을 고치고",
+     "cap": "반복된 힘에 생긴\n미세한 손상을 고치고",
+     "hl": [
+      "미세한 손상"
+     ],
+     "shot": "microcrack_repair"
+    },
+    {
+     "say": "칼슘 은행 역할도 하거든요.",
+     "cap": "칼슘을 꺼내 쓰는\n은행 역할도 해요",
+     "hl": [
+      "칼슘",
+      "은행"
+     ],
+     "shot": "calcium_bank"
+    },
+    {
+     "say": "그래서 해마다 뼈의 약 10%가 바뀌어요.",
+     "cap": "해마다 뼈의\n약 10%가 바뀌어요",
+     "hl": [
+      "10%"
+     ],
+     "shot": "percent_fill_bar"
+    },
+    {
+     "say": "이 속도면 약 10년 만에",
+     "cap": "이 속도면\n약 10년 만에",
+     "hl": [
+      "10년"
+     ],
+     "shot": "calendar_decade"
+    },
+    {
+     "say": "어른 뼈의 대부분이 새 뼈로 바뀌는 셈이에요.",
+     "cap": "어른 뼈 대부분이\n새 뼈로 바뀌는 셈",
+     "hl": [
+      "새 뼈"
+     ],
+     "shot": "skeleton_renew_glow"
+    }
+   ],
+   "share": "뼈 튼튼하다고 자랑하는 친구에게 알려줘야겠네..",
+   "ask": "지금 내 뼈는 몇 살일까요?",
+   "facts": [
+    {
+     "claim": "뼈 리모델링: 파골세포가 무기질을 녹이고 기질을 분해해 뼈를 없애고, 조골세포가 새 뼈를 층층이 쌓음. 반복된 스트레스로 생긴 손상을 고치고 칼슘·인의 '은행' 역할. 흡수 단계 약 2~3주, 형성은 최대 3~4개월. '어른 뼈대의 대부분이 약 10년마다 바뀜'",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK45504/"
+    },
+    {
+     "claim": "흡수 약 2~4주, 형성 약 4~6개월(몇 주/몇 달로 표현). 리모델링은 오래된 뼈를 녹이고 새 뼈를 만들어 미세 손상이 쌓이는 것을 막음. 피질골 연 2~3%(해면골은 더 빠름)",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3152283"
+    },
+    {
+     "claim": "1년에 리모델링 단위 300만~400만 개 시작, 어느 순간이든 약 100만 개가 활동 중. 어른 뼈대는 약 10년마다 리모델링으로 새로워짐",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322859"
+    },
+    {
+     "claim": "뼈대 전체 교체율 약 10%/년(피질골 평균 4%/년 바탕 근사, Manolagas 2000·Parfitt 1994). 계산: 10%/년 × 10년 = 100% 이지만 부위마다 속도가 달라 '대부분'으로 표기",
+     "src": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109908"
+    }
+   ]
+  },
+  {
+   "id": "bs12_muscle_cramp",
+   "title": [
+    "근육에 쥐가",
+    "나는 진짜 이유"
+   ],
+   "bar": "물 부족 때문만은 아니었다",
+   "lines": [
+    {
+     "say": "자다가, 운동하다가 쥐 나서 고생한 적 있죠?",
+     "cap": "자다가 운동하다가\n쥐 난 적 있죠?",
+     "hl": [
+      "쥐"
+     ],
+     "shot": "calf_cramp_grab"
+    },
+    {
+     "say": "미국 조사에선 어른 열에 셋이 밤에 다리 쥐를 겪었대요.",
+     "cap": "어른 열에 셋이\n밤에 다리 쥐 경험",
+     "hl": [
+      "열에 셋"
+     ],
+     "shot": "survey_people_grid"
+    },
+    {
+     "say": "쥐는 근육이 내 뜻과 상관없이",
+     "cap": "근육이 내 뜻과\n상관없이",
+     "hl": [],
+     "shot": "muscle_fiber_zoom"
+    },
+    {
+     "say": "꽉 수축한 채 안 풀리는 상태예요.",
+     "cap": "꽉 수축한 채\n안 풀리는 상태",
+     "hl": [
+      "수축"
+     ],
+     "shot": "muscle_lock"
+    },
+    {
+     "say": "흔히 물이나 소금 부족 탓이라고 하죠.",
+     "cap": "흔히 물·소금이\n부족해서라고 하죠",
+     "hl": [
+      "물·소금"
+     ],
+     "shot": "water_salt_drop"
+    },
+    {
+     "say": "그런 경우도 있지만 그것만으론 부족해요.",
+     "cap": "그런 경우도 있지만\n그것만으론 부족",
+     "hl": [
+      "부족"
+     ],
+     "shot": "evidence_scale"
+    },
+    {
+     "say": "특히 운동 중 쥐는 신경 피로설이 유력해요.",
+     "cap": "운동 중 쥐는\n신경 피로설이 유력",
+     "hl": [
+      "신경 피로설"
+     ],
+     "shot": "nerve_fatigue_label"
+    },
+    {
+     "say": "근육엔 '더 당겨' 하는 센서와",
+     "cap": "'더 당겨' 센서와",
+     "hl": [
+      "더 당겨"
+     ],
+     "shot": "spindle_sensor_green"
+    },
+    {
+     "say": "'그만 당겨' 하는 센서가 있는데",
+     "cap": "'그만 당겨' 센서가\n있는데",
+     "hl": [
+      "그만 당겨"
+     ],
+     "shot": "tendon_sensor_red"
+    },
+    {
+     "say": "근육이 지치면 '그만' 신호가 약해져요.",
+     "cap": "지치면 '그만'\n신호가 약해져요",
+     "hl": [
+      "약해져요"
+     ],
+     "shot": "inhibit_signal_fade"
+    },
+    {
+     "say": "그러면 척수의 수축 명령이 멈추지 않아",
+     "cap": "척수의 수축 명령이\n멈추지 않아",
+     "hl": [
+      "척수"
+     ],
+     "shot": "spinal_signal_loop"
+    },
+    {
+     "say": "근육이 그대로 굳어요.",
+     "cap": "근육이 그대로\n굳어요",
+     "hl": [
+      "굳어요"
+     ],
+     "shot": "muscle_knot_tight"
+    },
+    {
+     "say": "원인은 아직 연구 중이고 여러 가지일 수 있어요.",
+     "cap": "원인은 아직 연구 중\n여러 가지일 수도",
+     "hl": [
+      "연구 중"
+     ],
+     "shot": "research_page"
+    },
+    {
+     "say": "유력한 답은 지친 근육의 브레이크가 약해졌다는 거예요.",
+     "cap": "지친 근육의\n브레이크가 약해진 것",
+     "hl": [
+      "브레이크"
+     ],
+     "shot": "brake_release_muscle"
+    }
+   ],
+   "share": "쥐 자주 나는 친구에게 알려줘야겠네..",
+   "ask": "쥐 제일 잘 나는 곳 어디예요?",
+   "facts": [
+    {
+     "claim": "미국 NHANES 2005~2008 성인 조사: 지난 한 달 '잠들려 할 때 다리 쥐'를 경미(<15일/월) 24~25%, 중등도 이상(≥15일/월) 6% 보고 → 합쳐 약 30%('열에 셋') — 대본엔 '한 달 사이 밤에 다리 쥐'로 표기",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5460850"
+    },
+    {
+     "claim": "근육 쥐 = 일시적이지만 강하고 아픈 골격근의 불수의 수축. 운동 중 쥐의 원인·해결책은 아직 불확실; 일부는 수분·염분 균형과 관련된 근거, 일부는 근육 피로로 인한 비정상적 척수 반사 활동이 관여; 종류마다 기전이 다를 가능성",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/31696455/"
+    },
+    {
+     "claim": "전향적 코호트 4건은 탈수·전해질 고갈 가설을 지지하지 않음; '신경근 조절 변화'가 주된 기전이라는 자료가 쌓이는 중(추가 근거 필요)",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/18981039/"
+    },
+    {
+     "claim": "신경근 이론: 피로 등이 α 운동신경에서 흥분·억제 자극의 불균형을 만듦; 피로가 근방추·골지건기관 발화율을 바꾸고 골지건기관의 억제가 줄어듦; 쥐는 여러 관절에 걸친 근육(종아리 비복근·햄스트링·대퇴사두근)에 흔함; 기전은 아직 논쟁 중",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8775277"
+    }
+   ]
+  },
+  {
+   "id": "bs13_head_rush",
+   "title": [
+    "벌떡 일어나면",
+    "핑 도는 이유"
+   ],
+   "bar": "피가 다리로 쏠리는 10초",
+   "lines": [
+    {
+     "say": "벌떡 일어나면 눈앞이 핑 돌 때 있죠?",
+     "cap": "벌떡 일어나면\n눈앞이 핑!",
+     "hl": [
+      "핑"
+     ],
+     "shot": "standup_dizzy_spin"
+    },
+    {
+     "say": "그 순간 피 300에서 800mL가",
+     "cap": "그 순간 피\n300~800mL가",
+     "hl": [
+      "300~800mL"
+     ],
+     "shot": "blood_volume_meter"
+    },
+    {
+     "say": "중력 때문에 다리 쪽으로 쏠려요.",
+     "cap": "중력 때문에\n다리로 쏠려요",
+     "hl": [
+      "중력"
+     ],
+     "shot": "blood_pool_legs"
+    },
+    {
+     "say": "작은 우유팩 최대 네 개 분량이죠.",
+     "cap": "작은 우유팩\n최대 4개 분량",
+     "hl": [
+      "4개"
+     ],
+     "shot": "milk_carton_compare"
+    },
+    {
+     "say": "심장으로 돌아오는 피가 줄면",
+     "cap": "심장으로 돌아오는\n피가 줄면",
+     "hl": [
+      "심장"
+     ],
+     "shot": "heart_return_low"
+    },
+    {
+     "say": "혈압이 뚝, 뇌로 가는 피도 잠깐 모자라요.",
+     "cap": "혈압이 뚝\n뇌로 가는 피도 부족",
+     "hl": [
+      "혈압",
+      "뇌"
+     ],
+     "shot": "bp_drop_brain_dim"
+    },
+    {
+     "say": "이때 목과 가슴 혈관의 압력 센서가",
+     "cap": "목·가슴 혈관의\n압력 센서가",
+     "hl": [
+      "압력 센서"
+     ],
+     "shot": "baroreceptor_ping"
+    },
+    {
+     "say": "혈관이 덜 늘어난 걸 눈치채고",
+     "cap": "혈관이 덜 늘어난 걸\n눈치채고",
+     "hl": [
+      "눈치채고"
+     ],
+     "shot": "artery_stretch_less"
+    },
+    {
+     "say": "심장을 빨리 뛰게 하고 혈관을 조여요.",
+     "cap": "심장은 빨리\n혈관은 꽉",
+     "hl": [
+      "빨리",
+      "꽉"
+     ],
+     "shot": "heart_fast_vessel_squeeze"
+    },
+    {
+     "say": "보통 혈압은 약 10초에 바닥을 찍고",
+     "cap": "약 10초에\n혈압이 바닥",
+     "hl": [
+      "10초"
+     ],
+     "shot": "bp_curve_dip"
+    },
+    {
+     "say": "30초 안에 돌아와요.",
+     "cap": "30초 안에 회복",
+     "hl": [
+      "30초"
+     ],
+     "shot": "bp_curve_recover"
+    },
+    {
+     "say": "건강한 10대도 흔히 겪지만",
+     "cap": "건강한 10대도\n흔히 겪어요",
+     "hl": [
+      "10대"
+     ],
+     "shot": "teen_standup"
+    },
+    {
+     "say": "자주 그렇거나 쓰러진 적 있으면 병원에서 확인하세요.",
+     "cap": "자주 그렇거나\n쓰러지면 병원 확인",
+     "hl": [
+      "병원"
+     ],
+     "shot": "clinic_check_sign"
+    },
+    {
+     "say": "핑 도는 건 몸이 혈압을 따라잡는 몇 초의 틈이에요.",
+     "cap": "혈압을 따라잡는\n몇 초의 틈",
+     "hl": [
+      "몇 초"
+     ],
+     "shot": "reflex_catchup_timer"
+    }
+   ],
+   "share": "맨날 벌떡 일어나는 친구에게 알려줘야겠네..",
+   "ask": "핑 도는 거 나만 그런 거 아니죠?",
+   "facts": [
+    {
+     "claim": "누운 자세에서 일어서면 약 300~800mL의 피가 다리에 고임; 교감신경이 혈관을 조이고 미주신경 긴장이 줄어듦; 증상은 어지럼·현기증·실신",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK448192/"
+    },
+    {
+     "claim": "건강한 사람이 일어서면 약 500~700mL가 횡격막 아래로 이동, 혈압은 약 10초에 가장 낮고 보통 30초 안에 회복; 부교감 억제로 심박이 빨라지고 교감성 혈관수축은 약 10초 늦게 옴; 건강한 청소년의 약 절반이 경미하거나 뚜렷한 초기 기립성 저혈압을 보임(이 연구 대조군에선 뚜렷한 경우 13%), 짧은 '핑' 어지럼은 대개 저절로 풀림",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7517422"
+    },
+    {
+     "claim": "초기 기립성 저혈압: 일어선 뒤 15초 안에 일시적으로 혈압이 떨어지며 뇌 혈류 부족 증상(어지럼)이 생김; 젊은 사람·노인 모두에서 일어설 때 흔한 유발 요인",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/17199559/"
+    },
+    {
+     "claim": "압력 센서(압수용체)는 목의 경동맥과 대동맥궁에 있음; 빨리 일어서면 혈관벽이 덜 늘어난 걸 감지하고 뇌가 혈관을 조이게 함; 심장 박동 몇 번 사이의 빠른 반사",
+     "src": "https://my.clevelandclinic.org/health/body/24556-baroreceptor-reflex"
+    },
+    {
+     "claim": "일어설 때 자주 어지러우면 의료진에게 연락, 쓰러짐·넘어짐 등은 즉시 진료",
+     "src": "https://my.clevelandclinic.org/health/diseases/9385-orthostatic-hypotension"
+    },
+    {
+     "claim": "계산: 작은 우유팩 200mL × 4 = 800mL(범위 최대값)",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK448192/"
+    }
+   ]
+  },
+  {
+   "id": "bs14_brain_freeze",
+   "title": [
+    "아이스크림 먹고",
+    "머리가 띵한 이유"
+   ],
+   "bar": "차가운 건 입인데 왜 이마가?",
+   "lines": [
+    {
+     "say": "입이 차가운데, 왜 이마가 아플까요?",
+     "cap": "입이 차가운데\n왜 이마가 아프지?",
+     "hl": [
+      "이마"
+     ],
+     "shot": "icecream_bite_forehead"
+    },
+    {
+     "say": "정식 이름은 한랭 자극 두통이에요.",
+     "cap": "정식 이름은\n한랭 자극 두통",
+     "hl": [
+      "한랭 자극 두통"
+     ],
+     "shot": "icd_label_flip"
+    },
+    {
+     "say": "차가운 게 입천장이나 목 뒤에 닿으면",
+     "cap": "입천장이나\n목 뒤에 닿으면",
+     "hl": [
+      "입천장"
+     ],
+     "shot": "palate_cold_touch"
+    },
+    {
+     "say": "그곳 작은 혈관이 확 조였다가",
+     "cap": "작은 혈관이\n확 조였다가",
+     "hl": [
+      "조였다가"
+     ],
+     "shot": "palate_vessel_constrict"
+    },
+    {
+     "say": "다시 빠르게 넓어진다는 설이 유력해요.",
+     "cap": "빠르게 넓어진다는\n설이 유력해요",
+     "hl": [
+      "넓어진다는"
+     ],
+     "shot": "vessel_rebound_dilate"
+    },
+    {
+     "say": "이 신호가 삼차신경을 타고 뇌로 가는데",
+     "cap": "삼차신경을 타고\n뇌로 가는데",
+     "hl": [
+      "삼차신경"
+     ],
+     "shot": "trigeminal_path"
+    },
+    {
+     "say": "뇌는 이걸 머리에서 온 신호로 착각해요.",
+     "cap": "머리에서 온 신호로\n착각해요",
+     "hl": [
+      "착각"
+     ],
+     "shot": "brain_misread"
+    },
+    {
+     "say": "이걸 연관통이라고 해요.",
+     "cap": "이걸 '연관통'\n이라고 해요",
+     "hl": [
+      "연관통"
+     ],
+     "shot": "referred_pain_map"
+    },
+    {
+     "say": "2012년 하버드 연구진의 작은 실험에선",
+     "cap": "2012년 하버드\n작은 실험에선",
+     "hl": [
+      "2012년"
+     ],
+     "shot": "lab_ice_straw"
+    },
+    {
+     "say": "어른 13명이 빨대로 얼음물을 마시자",
+     "cap": "어른 13명이\n얼음물을 마시자",
+     "hl": [
+      "13명"
+     ],
+     "shot": "straw_palate"
+    },
+    {
+     "say": "뇌 앞쪽 동맥이 갑자기 넓어졌고",
+     "cap": "뇌 앞쪽 동맥이\n갑자기 넓어졌고",
+     "hl": [
+      "동맥"
+     ],
+     "shot": "anterior_artery_dilate"
+    },
+    {
+     "say": "다시 좁아지자 통증이 사라졌대요.",
+     "cap": "다시 좁아지자\n통증이 사라졌대요",
+     "hl": [
+      "사라졌대요"
+     ],
+     "shot": "artery_constrict_relief"
+    },
+    {
+     "say": "보통 1~2분이면 사라지는 무해한 두통이고요.",
+     "cap": "보통 1~2분이면\n사라지는 두통",
+     "hl": [
+      "1~2분"
+     ],
+     "shot": "timer_fade_out"
+    },
+    {
+     "say": "이마가 띵한 건, 입천장 신호를 뇌가 헷갈린 거예요.",
+     "cap": "입천장 신호를\n뇌가 헷갈린 것",
+     "hl": [
+      "헷갈린"
+     ],
+     "shot": "forehead_pain_fade"
+    }
+   ],
+   "share": "아이스크림 급하게 먹는 친구에게 알려줘야겠네..",
+   "ask": "띵한 거 알면서도 또 먹죠?",
+   "facts": [
+    {
+     "claim": "ICHD-3: 이전 이름 '아이스크림 두통·브레인프리즈'. 차가운 물질이 입천장·인두 뒤벽을 지날 때 생기는 짧은 이마·관자놀이 통증, 자극을 없애면 10분 안에 사라짐, 일반인에게 흔하고 편두통 있는 사람에게 더 흔함",
+     "src": "https://ichd-3.org/other-primary-headache-disorders/4-5-cold-stimulus-headache/4-5-2-headache-attributed-to-ingestion-or-inhalation-of-a-cold-stimulus/"
+    },
+    {
+     "claim": "유력 이론: 입천장·목 뒤의 작은 혈관이 조였다가 빠르게 다시 넓어지고, 신호가 삼차신경으로 가며 뇌가 머리에서 온 감각으로 읽음(원인은 아직 논쟁); 보통 2분 안에 끝나고 무해",
+     "src": "https://www.harvardhealth.org/pain/what-happens-during-a-brain-freeze-and-is-it-harmful"
+    },
+    {
+     "claim": "입천장 감각신경·삼차신경 가설, 연관통으로 이마·관자놀이에서 느낌; 약 10~20초에 정점, 대개 1~2분이면 사라짐",
+     "src": "https://www.uclahealth.org/news/article/physiology-ice-cream-headache"
+    },
+    {
+     "claim": "2012년 하버드 의대 Serrador 등 학회 초록(Experimental Biology 2012): 건강한 성인 13명이 빨대로 얼음물을 입천장에 대고 마시자 전대뇌동맥이 빠르게 넓어지고, 동맥이 다시 좁아지면 두통이 사라짐(소규모·학회 발표라 '작은 실험'으로 표기, 뇌 보호 해석은 넣지 않음)",
+     "src": "https://sciencedaily.com/releases/2012/04/120422231742.htm"
+    }
+   ]
+  },
+  {
+   "id": "bs15_nail_growth",
+   "title": [
+    "손톱이 발톱보다",
+    "빨리 자라는 이유"
+   ],
+   "bar": "손톱은 발톱보다 2배 빠르다",
+   "lines": [
+    {
+     "say": "손톱이 새로 다 자라려면 최소 6개월,",
+     "cap": "손톱 새로 자라는 데\n최소 6개월",
+     "hl": [
+      "6개월"
+     ],
+     "shot": "nail_regrow_timelapse"
+    },
+    {
+     "say": "발톱은 1년에서 1년 반이 걸려요.",
+     "cap": "발톱은\n1년~1년 반",
+     "hl": [
+      "1년~1년 반"
+     ],
+     "shot": "toenail_slow_clock"
+    },
+    {
+     "say": "미국 젊은 성인 22명의 손발톱을 재 봤더니",
+     "cap": "젊은 성인 22명\n손발톱을 재 봤더니",
+     "hl": [
+      "22명"
+     ],
+     "shot": "nail_mark_measure"
+    },
+    {
+     "say": "손톱은 한 달에 약 3.5mm,",
+     "cap": "손톱 한 달\n약 3.5mm",
+     "hl": [
+      "3.5mm"
+     ],
+     "shot": "ruler_fingernail"
+    },
+    {
+     "say": "발톱은 약 1.6mm 자랐어요.",
+     "cap": "발톱은\n약 1.6mm",
+     "hl": [
+      "1.6mm"
+     ],
+     "shot": "ruler_toenail"
+    },
+    {
+     "say": "두 배 넘게 차이가 나죠.",
+     "cap": "2배 넘게 차이",
+     "hl": [
+      "2배"
+     ],
+     "shot": "race_finger_toe"
+    },
+    {
+     "say": "손발톱은 뿌리 쪽 조갑기질에서 만들어져요.",
+     "cap": "뿌리 쪽 조갑기질에서\n만들어져요",
+     "hl": [
+      "조갑기질"
+     ],
+     "shot": "nail_matrix_cells"
+    },
+    {
+     "say": "새 케라틴이 손톱을 계속 앞으로 밀어내죠.",
+     "cap": "새 케라틴이\n손톱을 밀어내요",
+     "hl": [
+      "케라틴"
+     ],
+     "shot": "keratin_push"
+    },
+    {
+     "say": "그럼 왜 손톱만 빠를까요?",
+     "cap": "그럼 왜 손톱만\n빠를까?",
+     "hl": [
+      "손톱만"
+     ],
+     "shot": "question_nail"
+    },
+    {
+     "say": "정확한 이유는 아직 연구 중이지만",
+     "cap": "정확한 이유는\n아직 연구 중",
+     "hl": [
+      "연구 중"
+     ],
+     "shot": "research_page"
+    },
+    {
+     "say": "작은 충격을 받으면 더 빨리 자란다고 알려져 있어요.",
+     "cap": "작은 충격을 받으면\n더 빨리 자라요",
+     "hl": [
+      "작은 충격"
+     ],
+     "shot": "tap_impact_nail"
+    },
+    {
+     "say": "손은 종일 쓰고 두드리고 부딪히죠.",
+     "cap": "손은 종일 쓰고\n두드리고 부딪혀요",
+     "hl": [
+      "두드리고"
+     ],
+     "shot": "typing_hands"
+    },
+    {
+     "say": "발은 그만큼 자주 쓰진 않고요.",
+     "cap": "발은 손만큼\n자주 안 쓰죠",
+     "hl": [],
+     "shot": "foot_rest_shoe"
+    },
+    {
+     "say": "많이 쓰는 손톱이 더 빨리 자란다는 해석이죠.",
+     "cap": "많이 쓰는 손톱이\n더 빨리 자라는 셈",
+     "hl": [
+      "많이 쓰는"
+     ],
+     "shot": "nail_grow_race_finish"
+    }
+   ],
+   "share": "손톱 자주 깎는 친구에게 알려줘야겠네..",
+   "ask": "손톱이랑 발톱, 뭘 더 자주 깎아요?",
+   "facts": [
+    {
+     "claim": "손톱은 한 달 약 3mm, 발톱 약 1.5mm; 다시 다 자라는 데 손톱 최소 6개월, 발톱 12~18개월",
+     "src": "https://my.clevelandclinic.org/health/body/nail-anatomy"
+    },
+    {
+     "claim": "Yaemsiri 외 2010(JEADV): 건강한 미국 젊은 성인 22명, 손톱 3.47mm/월 vs 발톱 1.62mm/월(P<0.01). 계산: 3.47/1.62 ≈ 2.14배 → '두 배 넘게'",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/19744178/"
+    },
+    {
+     "claim": "조갑기질(matrix)이 새 케라틴을 계속 만들어 손발톱을 앞으로 밀어냄; 손톱 약 3mm/월, 발톱은 조금 느림",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK513133/"
+    },
+    {
+     "claim": "작은 외상(minor trauma), 낮, 임신, 여름 등에 손발톱이 더 빨리 자람(Oppel·Korting 2003)",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2703226/"
+    },
+    {
+     "claim": "손발톱 속도 차이는 쓰임(사용·충격) 차이로 설명하는 편이 낫다는 해석 — 근거는 정황적이고 확정 아님(NYU Clinical Correlations, 동료 검토 글) → 대본에선 '연구 중·설명이 유력'으로 표기",
+     "src": "https://www.clinicalcorrelations.org/2014/11/14/why-do-toenails-grow-more-slowly-than-fingernails/"
+    }
+   ]
+  },
+  {
+   "id": "bs16_cry_runny_nose",
+   "title": [
+    "울면 콧물이",
+    "나는 이유"
+   ],
+   "bar": "눈물은 사실 코로 흘러간다",
+   "lines": [
+    {
+     "say": "울 때 나오는 콧물, 사실 눈물이 섞인 거예요.",
+     "cap": "울 때 나오는 콧물\n사실 눈물이 섞였어요",
+     "hl": [
+      "눈물이"
+     ],
+     "shot": "crying_face_nose_drip"
+    },
+    {
+     "say": "눈물은 평소에도 계속 만들어져요.",
+     "cap": "눈물은 평소에도\n계속 만들어져요",
+     "hl": [
+      "평소에도"
+     ],
+     "shot": "lacrimal_gland_drip"
+    },
+    {
+     "say": "1분에 약 1에서 2마이크로리터씩.",
+     "cap": "1분에 약 1~2\n마이크로리터씩",
+     "hl": [
+      "1~2"
+     ],
+     "shot": "droplet_counter"
+    },
+    {
+     "say": "남은 눈물은 눈 안쪽 구석,",
+     "cap": "남은 눈물은\n눈 안쪽 구석",
+     "hl": [
+      "안쪽 구석"
+     ],
+     "shot": "eye_inner_corner_zoom"
+    },
+    {
+     "say": "0.2에서 0.3밀리 작은 구멍으로 빠져요.",
+     "cap": "0.2~0.3mm\n작은 구멍으로 빠져요",
+     "hl": [
+      "0.2~0.3mm"
+     ],
+     "shot": "punctum_drain"
+    },
+    {
+     "say": "가는 관을 지나 눈물주머니에 모였다가",
+     "cap": "가는 관을 지나\n눈물주머니로",
+     "hl": [
+      "눈물주머니"
+     ],
+     "shot": "canaliculi_to_sac"
+    },
+    {
+     "say": "코로 이어진 관을 타고 내려가요.",
+     "cap": "코로 이어진 관을\n타고 내려가요",
+     "hl": [
+      "코로"
+     ],
+     "shot": "nasolacrimal_duct_flow"
+    },
+    {
+     "say": "이 관의 끝이 바로 콧속 아래쪽 통로예요.",
+     "cap": "관의 끝은\n콧속 아래 통로",
+     "hl": [
+      "콧속"
+     ],
+     "shot": "inferior_meatus_exit"
+    },
+    {
+     "say": "평소엔 양이 적어 아무도 모르지만",
+     "cap": "평소엔 양이 적어\n아무도 모르지만",
+     "hl": [],
+     "shot": "tiny_trickle"
+    },
+    {
+     "say": "펑펑 울면 눈물이 훨씬 많이 쏟아지죠.",
+     "cap": "펑펑 울면 눈물이\n훨씬 많이 쏟아져요",
+     "hl": [
+      "펑펑"
+     ],
+     "shot": "tear_flood"
+    },
+    {
+     "say": "눈이 머금는 양은 3에서 10마이크로리터뿐.",
+     "cap": "눈이 머금는 양은\n3~10마이크로리터",
+     "hl": [
+      "3~10"
+     ],
+     "shot": "tear_film_fill"
+    },
+    {
+     "say": "넘친 눈물은 뺨으로 흐르고",
+     "cap": "넘친 눈물은\n뺨으로 흐르고",
+     "hl": [
+      "넘친"
+     ],
+     "shot": "tears_overflow_cheek"
+    },
+    {
+     "say": "나머지는 코로 쏟아져 콧물과 섞여요.",
+     "cap": "나머지는 코로 가\n콧물과 섞여요",
+     "hl": [
+      "콧물"
+     ],
+     "shot": "nose_flood_mix"
+    },
+    {
+     "say": "울 때 콧물은 코로 간 눈물이었던 거죠.",
+     "cap": "울 때 콧물은\n코로 간 눈물이었어요",
+     "hl": [
+      "눈물"
+     ],
+     "shot": "cry_nose_reveal"
+    }
+   ],
+   "share": "잘 우는 친구에게 알려줘야겠네..",
+   "ask": "울면 콧물부터 나는 편이에요?",
+   "facts": [
+    {
+     "claim": "눈물은 아래·위 눈물점(puncta, 지름 0.2~0.3mm) → 눈물소관 → 눈물주머니 → 코눈물관을 거쳐 코의 아래콧길(inferior meatus)로 열린다",
+     "src": "https://statpearls.com/point-of-care/23996"
+    },
+    {
+     "claim": "눈물은 눈물점으로 빠져 눈물소관·눈물주머니·코눈물관으로 간다",
+     "src": "https://www.msdmanuals.com/professional/eye-disorders/symptoms-of-ophthalmologic-disorders/tearing"
+    },
+    {
+     "claim": "눈물막은 분당 1~2μL로 분비되고 부피는 약 3~10μL; 반사 눈물은 기초 눈물보다 많이 만들어진다",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK572136/"
+    },
+    {
+     "claim": "눈물은 코 뒤쪽으로 비워지는 눈물관으로 빠진다; 눈물 종류(기초·반사·감정)",
+     "src": "https://my.clevelandclinic.org/health/body/tears"
+    },
+    {
+     "claim": "평소엔 눈물이 코로 조금씩 빠져 모르지만, 울어서 눈물이 쏟아지면 많은 양이 코로 흘러 분비물을 적셔 콧물이 된다(인디애나대 A Moment of Science)",
+     "src": "https://indianapublicmedia.org/amomentofscience/why-does-crying-make-your-nose-run.php"
+    },
+    {
+     "claim": "남는 눈물이 코로 이어진 배수관을 넘치게 해 콧물이 나고, 넘친 눈물은 뺨으로 흐른다(안과의 Penny Asbell 인용)",
+     "src": "https://www.popsci.com/article/science/why-does-crying-make-my-nose-run/"
+    }
+   ]
+  },
+  {
+   "id": "bs17_ear_pop",
+   "title": [
+    "귀가 먹먹한",
+    "진짜 이유"
+   ],
+   "bar": "귀 속 3.6cm 관의 비밀",
+   "lines": [
+    {
+     "say": "귀 먹먹함의 범인은 약 3.6센티 관이에요.",
+     "cap": "귀 먹먹함의 범인\n약 3.6cm 관",
+     "hl": [
+      "3.6cm"
+     ],
+     "shot": "ear_cutaway_tube_glow"
+    },
+    {
+     "say": "고막 안쪽엔 공기 찬 작은 방이 있는데",
+     "cap": "고막 안쪽엔\n공기 찬 작은 방",
+     "hl": [
+      "고막"
+     ],
+     "shot": "middle_ear_cutaway"
+    },
+    {
+     "say": "이관이라는 관으로 코 뒤쪽과 이어져요.",
+     "cap": "이관을 통해\n코 뒤쪽과 연결",
+     "hl": [
+      "이관"
+     ],
+     "shot": "eustachian_tube_path"
+    },
+    {
+     "say": "평소엔 닫혀 있다가 삼키거나 하품할 때",
+     "cap": "평소엔 닫혀 있다가\n삼키거나 하품할 때",
+     "hl": [
+      "하품"
+     ],
+     "shot": "swallow_yawn"
+    },
+    {
+     "say": "근육이 당겨 살짝 열려요.",
+     "cap": "근육이 당겨\n살짝 열려요",
+     "hl": [
+      "열려요"
+     ],
+     "shot": "tensor_muscle_open"
+    },
+    {
+     "say": "공기가 드나들며 압력을 맞추는데",
+     "cap": "공기가 드나들며\n압력을 맞춰요",
+     "hl": [
+      "압력"
+     ],
+     "shot": "air_equalize"
+    },
+    {
+     "say": "귀에서 '뽁' 하는 소리가 바로 그거예요.",
+     "cap": "귀에서 '뽁'\n바로 그 소리",
+     "hl": [
+      "뽁"
+     ],
+     "shot": "pop_burst"
+    },
+    {
+     "say": "비행기가 오르내리면 기압이 확 변해요.",
+     "cap": "비행기가 오르내리면\n기압이 확 변해요",
+     "hl": [
+      "기압"
+     ],
+     "shot": "cabin_pressure_gauge"
+    },
+    {
+     "say": "관이 못 따라가면 고막 양쪽 압력이 달라지고",
+     "cap": "관이 못 따라가면\n양쪽 압력이 달라져요",
+     "hl": [
+      "양쪽"
+     ],
+     "shot": "pressure_imbalance"
+    },
+    {
+     "say": "고막이 평소처럼 떨리지 못해요.",
+     "cap": "고막이 평소처럼\n못 떨려요",
+     "hl": [
+      "고막"
+     ],
+     "shot": "eardrum_stiff"
+    },
+    {
+     "say": "그래서 소리가 먹먹하게 들리는 거예요.",
+     "cap": "그래서 소리가\n먹먹하게 들려요",
+     "hl": [
+      "먹먹하게"
+     ],
+     "shot": "muffled_soundwave"
+    },
+    {
+     "say": "특히 내려갈 때가 더 힘든데",
+     "cap": "특히 내려갈 때가\n더 힘들어요",
+     "hl": [
+      "내려갈 때"
+     ],
+     "shot": "plane_descent"
+    },
+    {
+     "say": "압력 차를 거슬러 관을 열어야 하거든요.",
+     "cap": "압력 차를 거슬러\n관을 열어야 해요",
+     "hl": [
+      "거슬러"
+     ],
+     "shot": "tube_push_open"
+    },
+    {
+     "say": "고속열차 터널에서도 같은 원리예요.",
+     "cap": "고속열차 터널도\n같은 원리",
+     "hl": [
+      "같은 원리"
+     ],
+     "shot": "train_tunnel_wave"
+    },
+    {
+     "say": "먹먹함의 정체는 고막 안팎 압력 차예요.",
+     "cap": "먹먹함의 정체는\n고막 안팎 압력 차",
+     "hl": [
+      "압력 차"
+     ],
+     "shot": "eardrum_balance_glow"
+    }
+   ],
+   "share": "비행기 자주 타는 친구에게 알려줘야겠네..",
+   "ask": "귀가 제일 먹먹했던 곳은 어디예요?",
+   "facts": [
+    {
+     "claim": "이관(유스타키오관)은 고막 뒤 중이와 비인두를 잇는 관, 길이 약 36mm·폭 2~3mm, 평소 닫혀 있고 삼키기·하품 때 구개범장근 등이 열어 중이 압력을 대기압과 맞춘다('뽁' 소리)",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK532284/"
+    },
+    {
+     "claim": "이륙·착륙 때 기압이 이관이 반응하는 것보다 빠르게 변해 귀가 막힌 느낌·잘 안 들림; 엘리베이터에서도 생길 수 있다",
+     "src": "https://my.clevelandclinic.org/health/diseases/17929-airplane-ear"
+    },
+    {
+     "claim": "중이와 기내 압력이 맞지 않으면 고막이 평소처럼 움직이지 못한다; 증상에 먹먹한 청력; 삼키거나 하품하면 이관이 열린다",
+     "src": "https://www.mayoclinic.org/diseases-conditions/airplane-ear/symptoms-causes/syc-20351701"
+    },
+    {
+     "claim": "하강 때 이관은 압력 차를 거슬러 열려야 해 문제가 되고, 상승 때는 공기가 중이에서 더 쉽게 빠져나간다(StatPearls Aerospace Pressure Effects)",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK470190/"
+    },
+    {
+     "claim": "고속열차가 터널을 지날 때 실내 압력 변동으로 승객 귀 불편이 흔하다(IJERPH 2019)",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6480231"
+    }
+   ]
+  },
+  {
+   "id": "bs18_blinking",
+   "title": [
+    "눈 깜빡임은",
+    "하루 몇 번?"
+   ],
+   "bar": "하루 1만 번이 훌쩍 넘는다",
+   "lines": [
+    {
+     "say": "하루 눈 깜빡임, 1만 번이 훌쩍 넘는 거 아세요?",
+     "cap": "하루 눈 깜빡임\n1만 번이 훌쩍",
+     "hl": [
+      "1만 번"
+     ],
+     "shot": "eye_blink_counter"
+    },
+    {
+     "say": "어른은 보통 1분에 약 15에서 20번.",
+     "cap": "어른은 1분에\n약 15~20번",
+     "hl": [
+      "15~20번"
+     ],
+     "shot": "minute_timer_blinks"
+    },
+    {
+     "say": "깨어 있는 16시간으로 계산하면",
+     "cap": "깨어 있는\n16시간으로 계산하면",
+     "hl": [
+      "16시간"
+     ],
+     "shot": "day_clock_16h"
+    },
+    {
+     "say": "하루 약 1만 4천에서 1만 9천 번이에요.",
+     "cap": "하루 약 1만 4천~\n1만 9천 번",
+     "hl": [
+      "1만 9천 번"
+     ],
+     "shot": "counter_roll"
+    },
+    {
+     "say": "사람마다 차이는 커요.",
+     "cap": "사람마다\n차이는 커요",
+     "hl": [
+      "차이"
+     ],
+     "shot": "people_compare"
+    },
+    {
+     "say": "한 번 깜빡이는 데는 0.1에서 0.4초.",
+     "cap": "한 번에\n0.1~0.4초",
+     "hl": [
+      "0.1~0.4초"
+     ],
+     "shot": "eyelid_slowmo"
+    },
+    {
+     "say": "눈꺼풀이 와이퍼처럼 눈물을 펴 발라 줘요.",
+     "cap": "눈꺼풀이 와이퍼처럼\n눈물을 펴 발라요",
+     "hl": [
+      "와이퍼"
+     ],
+     "shot": "eyelid_wiper_tearfilm"
+    },
+    {
+     "say": "그런데 눈을 적시는 데 필요한 것보다",
+     "cap": "그런데 눈 적시는 데\n필요한 것보다",
+     "hl": [],
+     "shot": "tear_need_meter"
+    },
+    {
+     "say": "더 자주 깜빡인다고 해요.",
+     "cap": "더 자주\n깜빡인대요",
+     "hl": [
+      "더 자주"
+     ],
+     "shot": "blink_surplus"
+    },
+    {
+     "say": "2013년 뇌 연구에선 영상을 볼 때",
+     "cap": "2013년 뇌 연구\n영상을 볼 때",
+     "hl": [
+      "2013년"
+     ],
+     "shot": "brain_scan_video"
+    },
+    {
+     "say": "장면이 끊기는 틈에 맞춰 깜빡였어요.",
+     "cap": "장면이 끊기는 틈\n맞춰 깜빡였어요",
+     "hl": [
+      "끊기는 틈"
+     ],
+     "shot": "scene_break_blink"
+    },
+    {
+     "say": "그 순간 집중 회로는 잠잠해지고",
+     "cap": "집중 회로는\n잠깐 잠잠해지고",
+     "hl": [
+      "집중 회로"
+     ],
+     "shot": "attention_network_dim"
+    },
+    {
+     "say": "멍때릴 때 쓰는 회로가 켜졌어요.",
+     "cap": "멍때릴 때 회로가\n켜졌어요",
+     "hl": [
+      "멍때릴 때"
+     ],
+     "shot": "default_mode_glow"
+    },
+    {
+     "say": "하루 1만 번 넘는 깜빡임은",
+     "cap": "하루 1만 번 넘는\n깜빡임은",
+     "hl": [
+      "1만 번"
+     ],
+     "shot": "blink_montage"
+    },
+    {
+     "say": "눈을 닦고 뇌도 숨 돌리는 틈일 수 있어요.",
+     "cap": "눈을 닦고\n뇌도 숨 돌리는 틈",
+     "hl": [
+      "숨 돌리는 틈"
+     ],
+     "shot": "eye_brain_glow"
+    }
+   ],
+   "share": "화면 오래 보는 친구에게 알려줘야겠네..",
+   "ask": "지금 몇 번 깜빡였는지 세어 봤어요?",
+   "facts": [
+    {
+     "claim": "성인 10명 평균 자발 깜빡임 17.6±2.4회/분(약 15~20회), 개인 범위 6.9~25.5회/분",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156585"
+    },
+    {
+     "claim": "대부분 성인은 분당 약 14~17회 깜빡이며 깨어 있는 동안 하루 약 13,440~16,320회(8시간 수면 가정); 사람마다 다르다; 깜빡임은 눈물을 펴 바르고 자극물로부터 눈을 보호",
+     "src": "https://my.clevelandclinic.org/health/articles/blinking"
+    },
+    {
+     "claim": "계산: 15~20회/분 × 60분 × 16시간 = 14,400~19,200회(약 1만 4천~1만 9천)",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156585"
+    },
+    {
+     "claim": "자발 깜빡임 횟수는 여성 19회/분, 남성 11회/분으로 차이(사람마다 차이)",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/18565090/"
+    },
+    {
+     "claim": "깜빡임으로 보는 눈꺼풀 움직임 시간은 보통 100~400ms",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3577009"
+    },
+    {
+     "claim": "Nakano 외 2013(PNAS): 사람은 눈 적시는 데 필요한 것보다 자주 깜빡이며, 영상 시청 중 암묵적 끊김 지점에서 깜빡이고, 깜빡임 순간 디폴트 모드 네트워크가 잠깐 활성·배측 주의 네트워크는 비활성 → 주의를 잠깐 내려놓는 데 관여한다는 해석",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/23267078/"
+    }
+   ]
+  },
+  {
+   "id": "bs19_food_coma",
+   "title": [
+    "배부르면",
+    "졸린 이유"
+   ],
+   "bar": "피가 위로 몰려서가 아니었다",
+   "lines": [
+    {
+     "say": "밥 먹고 졸린 이유, 흔한 설명은 틀렸대요.",
+     "cap": "밥 먹고 졸린 이유\n흔한 설명은 틀렸다",
+     "hl": [
+      "틀렸다"
+     ],
+     "shot": "lunch_drowsy_office"
+    },
+    {
+     "say": "피가 위로 몰려 뇌에 모자란다는 말,",
+     "cap": "피가 위로 몰려\n뇌에 모자란다?",
+     "hl": [
+      "피"
+     ],
+     "shot": "blood_to_stomach_myth"
+    },
+    {
+     "say": "지금은 정확하지 않다고 봐요.",
+     "cap": "지금은 정확하지\n않다고 봐요",
+     "hl": [
+      "않다고"
+     ],
+     "shot": "myth_cross"
+    },
+    {
+     "say": "고기 속 트립토판 때문이라는 말도",
+     "cap": "고기 속\n트립토판 때문?",
+     "hl": [
+      "트립토판"
+     ],
+     "shot": "tryptophan_molecule"
+    },
+    {
+     "say": "한 끼 양으론 효과가 작대요.",
+     "cap": "한 끼 양으론\n효과가 작아요",
+     "hl": [
+      "작아요"
+     ],
+     "shot": "tryptophan_tiny"
+    },
+    {
+     "say": "몸엔 원래 오후에 졸린 리듬이 있어요.",
+     "cap": "몸엔 원래\n오후 졸음 리듬이",
+     "hl": [
+      "오후"
+     ],
+     "shot": "body_clock_dip"
+    },
+    {
+     "say": "점심을 안 먹어도 졸릴 수 있고",
+     "cap": "점심을 안 먹어도\n졸릴 수 있고",
+     "hl": [
+      "안 먹어도"
+     ],
+     "shot": "empty_plate_clock"
+    },
+    {
+     "say": "많이, 특히 탄수화물을 먹으면 더 심해져요.",
+     "cap": "많이 먹을수록\n더 심해져요",
+     "hl": [
+      "더 심해져요"
+     ],
+     "shot": "big_meal_carbs"
+    },
+    {
+     "say": "장의 신호와 혈당 변화가",
+     "cap": "장의 신호와\n혈당 변화가",
+     "hl": [
+      "신호"
+     ],
+     "shot": "gut_brain_signal"
+    },
+    {
+     "say": "뇌의 각성 회로를 건드린다는 설이 유력해요.",
+     "cap": "뇌 각성 회로를\n건드린다는 설",
+     "hl": [
+      "각성 회로"
+     ],
+     "shot": "arousal_circuit_dim"
+    },
+    {
+     "say": "쥐 뇌세포 실험에선 포도당이",
+     "cap": "쥐 뇌세포 실험에선\n포도당이",
+     "hl": [
+      "쥐"
+     ],
+     "shot": "mouse_neuron_glucose"
+    },
+    {
+     "say": "깨어 있게 돕는 오렉신 신경을 억눌렀고",
+     "cap": "각성 신경 오렉신을\n억눌렀고",
+     "hl": [
+      "오렉신"
+     ],
+     "shot": "orexin_neuron_off"
+    },
+    {
+     "say": "초파리는 단백질과 소금을 먹고 더 잤어요.",
+     "cap": "초파리는 단백질·소금\n먹고 더 잤어요",
+     "hl": [
+      "초파리"
+     ],
+     "shot": "fruitfly_nap"
+    },
+    {
+     "say": "오후 리듬에 식사 신호가 겹친 결과로 보여요.",
+     "cap": "오후 리듬에\n식사 신호가 겹친 것",
+     "hl": [
+      "겹친"
+     ],
+     "shot": "clock_meal_merge"
+    },
+    {
+     "say": "정확한 원리는 아직 연구 중이에요.",
+     "cap": "정확한 원리는\n아직 연구 중",
+     "hl": [
+      "연구 중"
+     ],
+     "shot": "research_page"
+    }
+   ],
+   "share": "점심 먹고 맨날 조는 친구에게 알려줘야겠네..",
+   "ask": "식후 졸음 제일 심한 메뉴는 뭐예요?",
+   "facts": [
+    {
+     "claim": "식후 피가 뇌에서 빠져 졸리다는 예전 설명은 부정확; 장-뇌 신호, 혈중 포도당·아미노산 변화, 뇌 각성 경로 변화 등이 거론; 이른 오후 생체시계 하강; 큰 고열량 식사 뒤 더 강함; 원인은 아직 확실하지 않음",
+     "src": "https://my.clevelandclinic.org/health/articles/food-coma"
+    },
+    {
+     "claim": "칠면조 1인분 트립토판(85g당 약 250mg)은 닭·소고기와 비슷하고 효과를 낼 만큼 많지 않다('turkey coma'는 의학적 미신) — Harvard Health",
+     "src": "https://www.health.harvard.edu/diet-and-nutrition/the-turkey-coma-fact-or-fiction"
+    },
+    {
+     "claim": "Monk 2005: 오후 하강(post-lunch dip)은 점심을 안 먹어도 생길 수 있는 생체리듬 현상이며 고탄수화물 점심이 더 심하게 한다",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/15892914/"
+    },
+    {
+     "claim": "Burdakov 외 2006(Neuron, 쥐): 각성을 돕는 오렉신 신경이 식사 사이 수준의 포도당 변화에 억제됨(식후 졸음과의 연결은 해석)",
+     "src": "https://www.pubmed.gov/16731510/"
+    },
+    {
+     "claim": "Murphy 외 2016(eLife): 초파리는 식후 20~40분 잠이 늘고, 먹은 양·단백질·소금이 잠을 늘림(설탕은 아님); 사람의 식후 졸음 연구 결과는 엇갈림",
+     "src": "https://elifesciences.org/articles/19334"
+    }
+   ]
+  },
+  {
+   "id": "bs20_cold_pee",
+   "title": [
+    "추우면 오줌이",
+    "마려운 이유"
+   ],
+   "bar": "피가 몸 한가운데로 몰린다",
+   "lines": [
+    {
+     "say": "추우면 화장실이 급해지는 현상, 이름까지 있어요.",
+     "cap": "추우면 화장실 급한\n현상, 이름도 있다",
+     "hl": [
+      "이름"
+     ],
+     "shot": "cold_wind_bladder"
+    },
+    {
+     "say": "바로 '한랭 이뇨'예요.",
+     "cap": "바로\n'한랭 이뇨'",
+     "hl": [
+      "한랭 이뇨"
+     ],
+     "shot": "label_cold_diuresis"
+    },
+    {
+     "say": "몸이 차가워지면 열을 지키려고",
+     "cap": "몸이 차가워지면\n열을 지키려고",
+     "hl": [
+      "열"
+     ],
+     "shot": "body_heat_map"
+    },
+    {
+     "say": "손발과 피부의 혈관을 꽉 조여요.",
+     "cap": "손발·피부 혈관을\n꽉 조여요",
+     "hl": [
+      "조여요"
+     ],
+     "shot": "skin_vessel_constrict"
+    },
+    {
+     "say": "그러면 그쪽 피가 몸 한가운데로 몰리죠.",
+     "cap": "그쪽 피가\n몸 중심으로 몰려요",
+     "hl": [
+      "몸 중심"
+     ],
+     "shot": "blood_shift_core"
+    },
+    {
+     "say": "심장 근처에 피가 많아지면",
+     "cap": "심장 근처에\n피가 많아지면",
+     "hl": [
+      "심장"
+     ],
+     "shot": "heart_volume_up"
+    },
+    {
+     "say": "심장과 큰 혈관의 센서가 알아채요.",
+     "cap": "심장·큰 혈관 센서가\n알아채요",
+     "hl": [
+      "센서"
+     ],
+     "shot": "baroreceptor_ping"
+    },
+    {
+     "say": "몸은 물이 남는다고 판단하고",
+     "cap": "몸은 물이\n남는다고 판단",
+     "hl": [
+      "남는다고"
+     ],
+     "shot": "body_think_excess"
+    },
+    {
+     "say": "소변을 붙잡아 두는 호르몬이 줄어들어요.",
+     "cap": "소변 붙잡는\n호르몬이 줄어요",
+     "hl": [
+      "호르몬"
+     ],
+     "shot": "hormone_drop"
+    },
+    {
+     "say": "콩팥은 물을 덜 붙잡고 더 내보내요.",
+     "cap": "콩팥은 물을\n더 내보내요",
+     "hl": [
+      "콩팥"
+     ],
+     "shot": "kidney_filter"
+    },
+    {
+     "say": "방광이 금방 차서 화장실이 급해지는 거예요.",
+     "cap": "방광이 금방 차서\n화장실이 급해져요",
+     "hl": [
+      "방광"
+     ],
+     "shot": "bladder_fill"
+    },
+    {
+     "say": "다만 어떤 호르몬이 주역인지는",
+     "cap": "어떤 호르몬이\n주역인지는",
+     "hl": [],
+     "shot": "hormone_question"
+    },
+    {
+     "say": "실험마다 결과가 달라 아직 연구 중이에요.",
+     "cap": "결과가 엇갈려\n아직 연구 중",
+     "hl": [
+      "연구 중"
+     ],
+     "shot": "research_page_cold"
+    },
+    {
+     "say": "추울 때 오줌은 열을 지키려 피를 안쪽에 모은 결과예요.",
+     "cap": "열 지키려고 피를\n안쪽에 모은 결과",
+     "hl": [
+      "안쪽에 모은"
+     ],
+     "shot": "core_warm_glow"
+    }
+   ],
+   "share": "겨울만 되면 화장실 찾는 친구에게 알려줘야겠네..",
+   "ask": "추운 날 화장실 더 자주 가요?",
+   "facts": [
+    {
+     "claim": "추위 초기에 말초 혈관이 수축해 중심 혈액량이 늘고, 경동맥·심장 압력수용체가 자극돼 ANP·바소프레신(AVP) 변화, AVP 분비 억제가 제안된 경로; 추위는 혈중 AVP를 낮춤(미 해군 항공우주의학연구소 1989 보고서)",
+     "src": "https://apps.dtic.mil/sti/pdfs/ADA218098.pdf"
+    },
+    {
+     "claim": "추위에 교감신경성 혈관 수축이 손발로 가는 피를 줄이고 피를 몸통·심부 쪽으로 옮겨 열 손실을 줄인다(Cheung 2015, Temperature)",
+     "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4843861"
+    },
+    {
+     "claim": "쥐 실험: 바소프레신을 일정하게 유지해도 추위 이뇨가 일어나 바소프레신 억제 외 다른 기전도 작동(1993)",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/8457004/"
+    },
+    {
+     "claim": "사람 물 잠김 실험: 차가운 물에서 이뇨는 AVP 선택적 억제 때문이 아니었고 ANP·유로딜라틴이 늘어 — 호르몬 주역은 연구마다 다름",
+     "src": "https://pubmed.ncbi.nlm.nih.gov/7836219/"
+    }
+   ]
   }
  ]
 }
