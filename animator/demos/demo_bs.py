@@ -49,6 +49,15 @@ def vessel(cv, t, flow=1.0):
     for i in range(14):   # 뒤 혈장 알갱이(흐름)
         xx = (i * 61 + t * 160 * flow) % (CW + 80) - 40; yy = 80 + (i * 97) % 400 + 10 * math.sin(t * 2 + i)
         X.sphere(cv, xx, yy, 10 + (i % 3) * 4, (0.55, 0.08, 0.12), 0.45, 0.3, 0.2)
+def bounce(t, hz):
+    """중력 있는 통통 튀기: 공중은 포물선(꼭대기에서 오래 머묾), 닿기 직전 늘어나고 닿으면 납작했다 튕김."""
+    ph = (t * hz) % 1.0; air = 0.82                   # 한 주기의 82%는 공중, 18%는 바닥에 눌림
+    if ph < air:
+        u = ph / air; hop = 4 * u * (1 - u); v = 1 - 2 * u      # 속도(+위, -아래)
+        sq = 0.35 * abs(v) ** 1.5                                 # 빠를수록 세로로 늘어남
+    else:
+        u = (ph - air) / (1 - air); hop = 0.0; sq = -0.55 * math.sin(math.pi * u)   # 납작 → 튕김
+    return hop, sq
 def pose(t, seed, react=None):
     p = dict(blink=A.blink(t, seed, () if react is None else (react[1] + 0.05,)), face='neutral', eye_x=0.0, eye_y=0.0)
     g = A.gaze(t, seed); p['eye_x'] = g['eye_x'] * 2
@@ -58,9 +67,9 @@ def pose(t, seed, react=None):
 def shot(name, u, t):
     cv = np.zeros((CH, CW, 3), np.float32); T = t
     if name == 'walk':   # 통통 튀며 들어옴: 튈 때 늘고 닿을 때 납작
-        vessel(cv, T, 0.6); x = A.lerp(120, 380, A.ease_out(A.ramp(T, 0, 1.4)))
-        ph = (T * 2.6) % 1.0; hop = math.sin(math.pi * ph); land = math.exp(-ph * 12) + math.exp(-(1 - ph) * 30)
-        rbc(cv, x, 360 - 90 * hop, 95, pose(T, 1), T, squash=0.9 * (hop - 0.5) - 1.0 * land * 0.5, look_x=0.6)
+        vessel(cv, T, 0.6); x = A.lerp(120, 340, A.ease_out(A.ramp(T, 0, 1.4)))
+        hop, sq = bounce(T, 2.4)
+        rbc(cv, x, 360 - 100 * hop, 95, pose(T, 1), T, squash=sq, look_x=0.6)
     elif name == 'flow':
         vessel(cv, T, 1.6)
         for i in range(5):   # 여러 적혈구가 흐름, 앞의 것은 출렁(늦게 따라오는 변형)
@@ -71,21 +80,22 @@ def shot(name, u, t):
         vessel(cv, T, 0.3); P = pose(T, 1, ('surprise', 0.45))
         gr = 24 * A.ease_out(A.ramp(T, 0.35, 0.6))
         if gr > 0.5: X.glow_dot(cv, 600, 120, gr, (1.0, 0.9, 0.5), 0.9)
-        rbc(cv, 340, 330 - 120 * P['lift'], 115, P, T, squash=P['sq'] * 4, look_x=1.0 if T > 0.5 else 0.0)
+        rbc(cv, 340, 345 - 120 * P['lift'], 105, P, T, squash=P['sq'] * 4, look_x=A.lerp(0.0, 1.0, A.ease_out(A.ramp(T, 0.45, 0.6))))
     elif name == 'chase':
-        vessel(cv, T, 2.0); rx = A.lerp(330, 560, A.ease_inout(A.ramp(T, 0.0, 1.5)))
-        ph = (T * 4.2) % 1.0; hop = math.sin(math.pi * ph)
+        vessel(cv, T, 2.0); rx = A.lerp(340, 560, A.ease_inout(A.ramp(T, 0.0, 1.5)))
+        hop, sq = bounce(T, 3.6)
         P = pose(T, 1); P['face'] = 'shock'
-        wx = A.follow(lambda q: A.lerp(60, 330, A.ease_inout(A.ramp(q, 0.0, 1.5))), T, 0.15)
+        wx = A.follow(lambda q: A.lerp(40, 330, A.ease_inout(A.ramp(q, 0.0, 1.5))), T, 0.25)   # 늦게 출발해 따라붙음(관성)
         pts = [(wx + 70 * math.cos(k * 1.26 + T * 3) * (1 + 0.15 * math.sin(T * 5 + k)), 330 + 60 * math.sin(k * 1.26 + T * 3), 48) for k in range(5)] + [(wx, 330, 70)]
         X.blobs(cv, pts, (0.92, 0.92, 0.88), 1.0, 0.5, 0.5, 1.0, 0.4)
         face(cv, wx + 20, 300, 70, dict(blink=A.blink(T, 9), face='laugh', eye_x=0.6, eye_y=0))
-        rbc(cv, rx, 340 - 60 * hop, 80, P, T, squash=0.8 * (hop - 0.5), look_x=-1.0)
+        rbc(cv, rx, 340 - 70 * hop, 80, P, T, squash=sq, look_x=-1.0)
     elif name == 'laugh':
         vessel(cv, T, 0.5); P = pose(T, 1, ('laugh', 0.1)); Q = pose(T, 9, ('laugh', 0.25))
         X.blobs(cv, [(200 + 55 * math.cos(k * 1.26 + T * 2), 330 + 50 * math.sin(k * 1.26 + T * 2) - 160 * Q['lift'], 46) for k in range(5)] + [(200, 330 - 160 * Q['lift'], 66)], (0.92, 0.92, 0.88), 1.0, 0.5, 0.5, 1.0, 0.4)
         face(cv, 220, 300 - 160 * Q['lift'], 66, Q, 0.8)
-        rbc(cv, 470, 340 - 180 * P['lift'], 95, P, T, squash=P['sq'] * 5, look_x=-0.8)
+        sway = 14 * math.sin(T * 7.5) * math.exp(-T * 0.6)
+        rbc(cv, 470 + sway, 340 - 180 * P['lift'], 95, P, T, squash=P['sq'] * 5, look_x=-0.8 + 0.3 * math.sin(T * 3))
     cam = A.Track([(0, 1.0), (1.6, 1.12)])
     z = cam.at(t); dx, dy = A.drift(t, 4, 0.5, 3)
     cv = A.warp_view(cv, dx / CW, dy / CH, z)

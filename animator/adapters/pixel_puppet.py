@@ -20,6 +20,8 @@ def puppet_pose(t, walk=None, react=None, talk=None, talk_t0=0.0, seed=0, run=Fa
     if walk:
         w = A.walk(t, walk['t0'], walk['t1'], cadence=walk.get('cadence', 1.9), amp=walk.get('amp', 0.6), run=run, seed=seed)
         for k in ('leg_l', 'leg_r', 'knee_l', 'knee_r', 'arm_l', 'arm_r', 'bob', 'lean', 'head_pitch', 'speed', 'dist'): p[k] = w[k]
+        p['squash'] += -0.04 * w['speed'] * max(0.0, -w['bob'] / 0.14)   # 발 닿을 때 몸이 살짝 눌림
+        p['head_pitch'] += A.follow(lambda q_: A.walk(q_, walk['t0'], walk['t1'], cadence=walk.get('cadence', 1.9))['bob'], t, 0.08, 6) * 1.5   # 머리는 몸보다 살짝 늦게 끄덕
         p['lean'] += A.settle(t, walk['t1'], 0.14, 2.0, 0.35); p['head_pitch'] += A.settle(t, walk['t1'] + 0.06, 0.12, 2.0, 0.35)
     still = p['speed'] < 0.05
     if still:
@@ -28,7 +30,8 @@ def puppet_pose(t, walk=None, react=None, talk=None, talk_t0=0.0, seed=0, run=Fa
         p['head_pitch'] += g['head_pitch'] * 0.4 + idl['head_pitch']; p['eye_x'], p['eye_y'] = g['eye_x'], g['eye_y']
     force = ()
     if react:
-        z = A.react(react[0], t, react[1], react[2] if len(react) > 2 else 1.0)
+        beats = react if isinstance(react[0], (list, tuple)) else [react]   # 여러 반응 이어 붙이기
+        z = A.react_many(beats, t); react = max([b for b in beats if b[1] <= t] or [beats[0]], key=lambda b: b[1])
         p['bob'] += z['lift']; p['lean'] -= z['lean'] * 0.8; p['head_pitch'] += z['head_pitch']; p['squash'] += z['squash']
         p['arms_up'] = z['arms']   # 음수 = 올리기 전 살짝 내림(예비 동작); p['head_yaw'] += z['head_yaw']
         if z['face']: p['face'] = z['face']
@@ -50,7 +53,7 @@ def draw_puppet(img, x, y_foot, height, pose, look=None, facing=1):
     lay = Image.new('RGBA', size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     ox, oy = size[0] / 2, size[1] - pad * 0.15
     sx_, sy_ = A.squash_stretch(P['squash'] * 4, 1.0, 0.25)
-    bob = P['bob'] * 14 * s
+    bob = P['bob'] * 20 * s
     def pt(px, py):   # 인형 좌표(오른쪽 보는 기준, 발=0, 위가 -) → 레이어
         return (ox + px * facing * sx_, oy + py * sy_ - bob)
     hip = (0.0, -22 * s); leg1 = 12 * s; leg2 = 11 * s

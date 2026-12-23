@@ -19,7 +19,7 @@ def building_row(img, camx, par, base, hmin, hmax, col, seed, win=None):
                     on = rng.random() < 0.55
                     if on and 0 <= xx < W - 2 and sx + w > 0 and sx < W: img[yy:yy + 3, xx:xx + 2] = win
         x += w + int(rng.integers(2, 8))
-WALK = dict(t0=0.35, t1=3.4, cadence=1.7)
+WALK = dict(t0=-0.3, t1=2.9, cadence=1.7)   # 첫 프레임부터 걷는 중
 def walker_x(t):   # 걷기 이동량(dist)을 실제 위치로: 발이 안 미끄러지게 보폭 기준
     w = A.walk(t, WALK['t0'], WALK['t1'], cadence=WALK['cadence']); return -10 + w['dist'] * 26.0
 def scene1(t):
@@ -36,8 +36,8 @@ def scene1(t):
     for x in range(-100, 600, 24):   # 보도 줄(카메라 따라감)
         sx = int(x - camx); 
         if 0 <= sx < W - 10: img[262, sx:sx + 10] = (80, 74, 100)
-    look_up = A.ease_inout(A.ramp(t, 3.8, 4.4))
-    pose = PP.puppet_pose(t, walk=WALK, seed=3)
+    look_up = A.ease_inout(A.ramp(t, 3.05, 3.6))
+    pose = PP.puppet_pose(t, walk=WALK, react=[('point', 3.75, 1.45)], seed=3)
     pose['head_pitch'] -= 0.35 * look_up; pose['eye_y'] = A.lerp(pose['eye_y'], -1.0, look_up)
     PP.draw_puppet(img, px - camx, 252, 84, pose, facing=1)
     return img
@@ -47,7 +47,7 @@ def scene2(t):
     for i in range(70):   # 별 반짝임
         x, y = int(rng.integers(0, W)), int(rng.integers(0, 220)); tw = 0.5 + 0.5 * math.sin(t * rng.uniform(2, 5) + i)
         img[y, x] = np.array((255, 250, 220)) * (0.35 + 0.65 * tw)
-    mt = 0.9   # 유성: 0.9초에 등장, 0.9초 동안 가로지름
+    mt = 0.55   # 유성: 0.55초에 등장, 0.9초 동안 가로지름
     u = A.ease_inout(A.ramp(t, mt, mt + 0.9))
     if 0 < u < 1:
         hx, hy = 200 - 230 * u, 40 + 90 * u
@@ -60,7 +60,7 @@ def scene2(t):
         g = abs(A.settle(t, mt + 0.9, 1.0, 1.5, 0.3)) * math.exp(-(t - mt - 0.9) * 0.8)
         img[:246] = img[:246] * (1 - g * 0.4) + np.array((255, 200, 140)) * g * 0.4
     img[246:] = (30, 26, 50); img[246:248] = (70, 60, 100)
-    pose = PP.puppet_pose(t, react=('surprise', mt + 0.25, 1.0), seed=5)
+    pose = PP.puppet_pose(t, react=[('look', -0.2), ('surprise', mt + 0.25, 1.0), ('point', mt + 1.9)], seed=5)
     if t > mt + 0.2: pose['eye_x'] = A.lerp(0.0, -1.0, A.ease_out(A.ramp(t, mt + 0.2, mt + 0.6)))
     PP.draw_puppet(img, 100, 252, 84, pose, facing=-1)
     cam = A.CamPath([(0.0, (0, 0, 1.0, 0)), (mt + 0.25, (0, 0, 1.0, 0)), (mt + 1.25, (0, 0.06, 1.18, 0)), (DUR, (0, 0.07, 1.22, 0))])

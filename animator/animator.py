@@ -268,10 +268,21 @@ def gaze(t, seed=0, spread=(0.35, 0.18), hold=(0.6, 2.2)):
     ex, ey = eye(t); hx, hy = follow(lambda q: np.array(eye(q)), t, 0.18, 8)
     return dict(eye_x=ex, eye_y=ey, head_yaw=hx * 0.55, head_pitch=hy * 0.5)
 
+def react_many(beats, t):
+    """반응 여러 개를 이어 붙임: beats = [(종류, 시작초[, 세기]), ...] → react 값 합(얼굴은 가장 최근 것)."""
+    tot = dict(lift=0.0, squash=0.0, lean=0.0, head_pitch=0.0, head_yaw=0.0, arms=0.0, shake=0.0, face=None)
+    for b in sorted(beats, key=lambda b: b[1]):
+        z = react(b[0], t, b[1], b[2] if len(b) > 2 else 1.0)
+        for k in tot:
+            if k == 'face':
+                if z['face']: tot['face'] = z['face']
+            else: tot[k] += z[k]
+    return tot
+
 def react(kind, t, t0, strength=1.0):
     """반응 동작. t0 = 반응 시작 시각. 돌려주는 값(없으면 0):
     lift(몸 위로), squash(세로 배율-1), lean(뒤로+/앞으로-), head_pitch, head_yaw, arms(팔 들기 0..1), shake(떨림), face(표정 이름)
-    kind: surprise(움찔→펄쩍→출렁 멈춤), laugh(어깨 들썩, 점점 잦아듦), sad(축 처짐), nod, no(도리도리), flinch(움찔 뒤로), cheer(만세), think(고개 갸웃)"""
+    kind: surprise(움찔→펄쩍→출렁 멈춤), laugh(어깨 들썩, 점점 잦아듦), sad(축 처짐), nod, no(도리도리), flinch(움찔 뒤로), cheer(만세), think(고개 갸웃), look(둘러보기), point(가리키기)"""
     u = t - t0; z = dict(lift=0.0, squash=0.0, lean=0.0, head_pitch=0.0, head_yaw=0.0, arms=0.0, shake=0.0, face=None)
     if u < -0.15: return z
     S = strength
@@ -280,7 +291,7 @@ def react(kind, t, t0, strength=1.0):
         pop = spring_step(u, 2.4, 0.38)
         z.update(lift=S * (0.35 * pop * math.exp(-max(0, u) * 1.4) - 0.18 * antic), squash=S * (-0.2 * antic + 0.12 * settle(u, 0, 1, 3.2, 0.35)),
                  lean=S * 0.18 * pop * math.exp(-max(0, u) * 0.9), head_pitch=-S * 0.25 * pop * math.exp(-max(0, u) * 0.8) + S * 0.12 * antic,
-                 arms=S * (0.75 * ease_out_back(ramp(u, 0.04, 0.3), 1.6) * math.exp(-max(0, u - 0.7) * 1.1) - 0.2 * antic),   # 팔도 먼저 살짝 내렸다 올림
+                 arms=S * (0.75 * ease_out_back(ramp(u, 0.03, 0.42), 1.4) * math.exp(-max(0, u - 0.9) * 1.0) - 0.25 * antic),   # 팔도 먼저 살짝 내렸다가 0.4초에 걸쳐 올림(1프레임에 확 올라가 보이지 않게)
                  shake=S * 0.03 * ramp(u, 0.25, 0.4) * math.exp(-max(0, u - 0.4) * 2.5), face='shock' if u > 0 else None)
     elif kind == 'laugh':
         env = ramp(u, 0, 0.15) * math.exp(-max(0, u) * 0.55)
@@ -299,6 +310,12 @@ def react(kind, t, t0, strength=1.0):
     elif kind == 'cheer':
         p = spring_step(u, 2.0, 0.4)
         z.update(lift=S * 0.25 * abs(math.sin(max(0, u) * 7)) * math.exp(-max(0, u) * 0.6), arms=S * p, squash=S * 0.06 * settle(u, 0, 1, 3.5, 0.3), face='laugh' if u > 0 else None)
+    elif kind == 'look':   # 고개를 크게 돌려 둘러보고 돌아옴(서 있는 구간에 넣는 연기)
+        k = ease_inout(ramp(u, 0, 0.45)) - ease_inout(ramp(u, 1.1, 1.6))
+        z.update(head_yaw=S * 0.45 * k + S * 0.06 * settle(u, 0.45, 1, 2.5, 0.4), head_pitch=-S * 0.08 * k, lean=S * 0.04 * k)
+    elif kind == 'point':  # 한쪽 팔로 가리키기(예비 동작 → 0.35초 뻗기 → 살짝 출렁)
+        a_ = ease_smooth(ramp(u, -0.12, 0.0)) * (1 - ease_smooth(ramp(u, 0.0, 0.1)))
+        z.update(arms=S * (0.55 * ease_out_back(ramp(u, 0.02, 0.37), 1.3) - 0.15 * a_), head_pitch=-S * 0.12 * ease_out(ramp(u, 0, 0.3)), lean=S * 0.05 * ease_out(ramp(u, 0, 0.4)))
     elif kind == 'think':
         k = ease_inout(ramp(u, 0, 0.6))
         z.update(head_yaw=S * 0.18 * k, head_pitch=S * 0.12 * k + 0.02 * math.sin(u * 2), arms=0.3 * k)

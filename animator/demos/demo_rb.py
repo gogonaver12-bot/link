@@ -8,11 +8,11 @@ sys.path.insert(0, TOOLS); os.chdir(TOOLS)
 import storyscene as S
 sys.path.insert(0, os.path.join(TOOLS, 'animator')); import animator as A
 SC1 = {"set": "yard", "animator": True, "cast": [
-    {"who": "hero", "at": [-1.5, -6], "walk_to": [0.3, 3.5], "pose": "walk", "walk_span": [0.04, 0.66], "face": "neutral"}],
+    {"who": "hero", "at": [-1.5, -6], "walk_to": [0.3, 3.5], "pose": "walk", "walk_span": [0.04, 0.7], "face": "neutral", "react": [["look", 0.74], ["think", 0.9]]}],
     "cam": {"shot": "free", "eye": [6.5, 5.0, 15], "tgt": [-0.6, 3.0, 0.0], "eye2": [5.0, 4.6, 12.5], "tgt2": [0.2, 3.4, 3.0], "fov": 48}}
 SC2 = {"set": "yard", "animator": True, "cast": [
-    {"who": "hero", "at": [1.7, 0.6], "face_to": "leader", "pose": "stand", "face": "neutral", "react": ["surprise", 0.28]},
-    {"who": "leader", "at": [-4.5, -1.5], "walk_to": [-1.8, 0.2], "pose": "walk", "walk_span": [0.0, 0.26], "face_to": "hero", "face": "smirk", "react": ["laugh", 0.45]}],
+    {"who": "hero", "at": [1.7, 0.6], "face_to": "leader", "pose": "stand", "face": "neutral", "react": [["surprise", 0.28], ["laugh", 0.62]]},
+    {"who": "leader", "at": [-4.5, -1.5], "walk_to": [-1.8, 0.2], "pose": "walk", "walk_span": [0.0, 0.26], "face_to": "hero", "face": "smirk", "react": [["laugh", 0.45], ["nod", 0.85]]}],
     "cam": {"shot": "free", "eye": [0.6, 5.4, 16.5], "tgt": [0.0, 3.6, 0.4], "eye2": [0.3, 5.1, 14.6], "fov": 48}}
 DUR = 4.8; FPS = 30
 def scene_frame(sc, t): return np.asarray(S.render_frame(sc, t, DUR).convert('RGB'), np.float32)
