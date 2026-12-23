@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:20:44+00:00",
+ "updated": "2026-12-23T06:03:46+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1586,8 +1586,8 @@
    "privacy": "public",
    "status": "failed",
    "added": "2026-12-23T02:53:41+00:00",
-   "error": "채널 'Bit science (만약에 영어판, 외국인 대상)' 연결 키가 아직 없어요",
-   "channel": "beatscience"
+   "channel": "beatscience",
+   "error": "채널 'Bit science (만약에 영어판, 외국인 대상)' 연결 키가 아직 없어요"
   },
   {
    "id": "bsci-whatif03-en",
@@ -3148,7 +3148,7 @@
     "privacy": "public",
     "duration_s": 41,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3180,13 +3180,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:15:26+00:00",
    "stats": {
-    "views": 1214,
+    "views": 1215,
     "likes": 4,
     "comments": 0,
     "privacy": "public",
     "duration_s": 32,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3224,7 +3224,7 @@
     "privacy": "public",
     "duration_s": 35,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3256,13 +3256,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:38:19+00:00",
    "stats": {
-    "views": 1196,
+    "views": 1198,
     "likes": 2,
     "comments": 0,
     "privacy": "public",
     "duration_s": 43,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3300,7 +3300,7 @@
     "privacy": "public",
     "duration_s": 40,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3338,7 +3338,7 @@
     "privacy": "public",
     "duration_s": 37,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3374,7 +3374,7 @@
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3404,13 +3404,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T03:59:23+00:00",
    "stats": {
-    "views": 11,
+    "views": 41,
     "likes": 0,
     "comments": 0,
     "privacy": "public",
     "duration_s": 27,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3446,7 +3446,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3476,13 +3476,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T04:00:42+00:00",
    "stats": {
-    "views": 2,
+    "views": 11,
     "likes": 0,
     "comments": 0,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3511,13 +3511,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:34:56+00:00",
    "stats": {
-    "views": 1154,
+    "views": 1150,
     "likes": 3,
     "comments": 0,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3547,13 +3547,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:16:06+00:00",
    "stats": {
-    "views": 1121,
+    "views": 1124,
     "likes": 2,
     "comments": 0,
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   },
   {
@@ -3589,7 +3589,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T05:20:44+00:00"
+    "at": "2026-12-23T06:03:46+00:00"
    }
   }
  ]
