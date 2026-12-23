@@ -1,0 +1,66 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -1.4,
+ "frames": 999,
+ "longest_still_frames": 10,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "막 이동 시간 약 4ms로 가정(1/250초 동기 카메라)",
+   "calc": "1/250*1000",
+   "value": 4.0
+  },
+  {
+   "claim": "1/1000초에서 두 막 사이 틈 = 24mm x 1ms / 4ms = 6mm",
+   "calc": "24*(1/1000)/(1/250)",
+   "value": 6.0
+  },
+  {
+   "claim": "1/8000초(가장 빠른 기계식 셔터 수준)라면 틈은 약 0.75mm",
+   "calc": "24*(1/8000)/(1/250)",
+   "value": 0.75
+  },
+  {
+   "claim": "느린 화면(1/125초 구간): 1박 0.833초 = 4ms → 약 1/208",
+   "calc": "(60/72)/0.004",
+   "value": 208.333
+  },
+  {
+   "claim": "느린 화면(1/1000초 구간): 1박 = 1.25ms → 약 1/667",
+   "calc": "(60/72)/0.00125",
+   "value": 666.667
+  },
+  {
+   "claim": "2,400만 화소(6000 x 4000) 풀프레임 픽셀 간격 약 6µm",
+   "calc": "36/6000*1000",
+   "value": 6.0
+  },
+  {
+   "claim": "2,400만 화소 = 6000 x 4000, 행 4,000줄",
+   "calc": "6000*4000",
+   "value": 24000000
+  },
+  {
+   "claim": "각 픽셀은 한 색만 재므로 나머지 두 색(2/3)은 디모자이킹으로 계산",
+   "calc": "2/3",
+   "value": 0.667
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.86,
+  "kick_offset_ms": -4.4,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.56,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "loudness_lufs": -14.5,
+ "true_peak_db": -4.0,
+ "frames": 1200,
+ "longest_still_frames": 9,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "12,300rpm = 1초에 약 205바퀴",
+   "calc": "12300/60",
+   "value": 205.0
+  },
+  {
+   "claim": "3극 회전자 + 브러시 2개 = 한 바퀴에 전류 전환 6번 → 1초에 약 1,230번",
+   "calc": "12300/60*6",
+   "value": 1230.0
+  },
+  {
+   "claim": "느린 화면 약 1/769 속도 (한 바퀴 6박, 96bpm)",
+   "calc": "(6*60/96)/(60/12300)",
+   "value": 768.75
+  },
+  {
+   "claim": "원리 모형 화면 약 1/256 속도 (한 바퀴 2박, 96bpm)",
+   "calc": "(2*60/96)/(60/12300)",
+   "value": 256.25
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.08,
+  "kick_offset_ms": -0.8,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.71,
+  "shot_min_s": 2.5,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

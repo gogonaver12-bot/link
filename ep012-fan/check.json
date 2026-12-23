@@ -1,0 +1,46 @@
+{
+ "loudness_lufs": -14.0,
+ "true_peak_db": -3.9,
+ "frames": 939,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "약 1,200rpm = 1초에 20바퀴",
+   "calc": "1200/60",
+   "value": 20.0
+  },
+  {
+   "claim": "날개 3장: 한 장이 다음 자리로 가는 시간(초)",
+   "calc": "60/1200/3",
+   "value": 0.017
+  },
+  {
+   "claim": "1/39 속도(92bpm 한 박 0.652초에 날개 한 칸)",
+   "calc": "(60/92)/(60/1200/3)",
+   "value": 39.13
+  },
+  {
+   "claim": "모터 그림 1/157 속도(2극 그림: 자기장 한 바퀴 = 교류 1주기 1/60초 → 92bpm 4박 2.61초)",
+   "calc": "(4*60/92)/(1/60)",
+   "value": 156.522
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.14,
+  "kick_offset_ms": -14.0,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 6.26,
+  "shot_min_s": 2.61,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -1.1,
+ "frames": 1173,
+ "longest_still_frames": 6,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "2,000rpm에서 한 사이클 0.06초",
+   "calc": "2*60/2000",
+   "value": 0.06
+  },
+  {
+   "claim": "2,000rpm 4기통은 1초에 약 67번 폭발",
+   "calc": "2000/60/2*4",
+   "value": 66.667
+  },
+  {
+   "claim": "느린 화면 1/87 (한 행정 2박, 92bpm)",
+   "calc": "(60/92*8)/(2*60/2000)",
+   "value": 86.957
+  },
+  {
+   "claim": "4기통 화면 1/43 (한 행정 1박, 92bpm)",
+   "calc": "(60/92*4)/(2*60/2000)",
+   "value": 43.478
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.59,
+  "kick_offset_ms": -13.0,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 9.78,
+  "shot_min_s": 2.61,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

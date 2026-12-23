@@ -1,0 +1,27 @@
+모터는 1초에 205바퀴? 정류자의 비밀 | 원리 #10
+
+다음 원리: 기어는 왜 바꿔야 할까?
+장난감에 들어가는 130 모터는 건전지 2개(3V)로 1초에 약 205바퀴 돕니다.
+쇠 깡통 안쪽 위아래에 영구자석 N·S, 가운데에 얇은 철판을 쌓은 회전자와 구리 코일이 있어요.
+코일에 전류가 흐르면 전자석이 되어 자석 쪽으로 끌려가는데, 맞붙는 순간 뒤쪽 정류자와 브러시가 전류 방향을 뒤집어 다시 밀어냅니다.
+그래서 힘은 늘 한 방향. 정류자가 없으면 반 바퀴 돌고 흔들리다 멈춰요.
+실제 130 모터는 코일이 3개라 한 바퀴에 6번 전류를 바꿉니다(1초에 약 1,230번). 브러시 없는 모터(BLDC)는 홀 센서와 칩이 이 일을 대신해요.
+
+HOW A BRUSHED DC MOTOR WORKS
+Magnets + coils on a laminated core. The commutator and brushes flip the coil current at alignment, so the torque keeps one direction. A 3-pole 130 motor switches 6 times per turn.
+
+이해를 돕기 위해 단순화한 그림입니다(코일 1개 원리 모형, BLDC 원리 그림). 작은 130 모터의 브러시는 보통 금속, 큰 모터는 탄소 브러시. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 130 크기 모터: 몸통 약 25 x 15 x 20mm, 축 지름 2mm: https://pololu.com/product/1117/specs
+• Mabuchi FA-130RA-18100: 3V 무부하 약 12,300rpm (금속 브러시 모터): https://forums.parallax.com/uploads/attachments/53807/56129.pdf
+• 12,300rpm = 1초에 약 205바퀴: 12300/60
+• 3극 회전자 + 브러시 2개 = 한 바퀴에 전류 전환 6번 → 1초에 약 1,230번: 계산(정류자 3조각, 브러시 2개가 60°마다 틈을 지남)
+• 느린 화면 약 1/769 속도 (한 바퀴 6박, 96bpm): (6×60/96)/(60/12300)
+• 원리 모형 화면 약 1/256 속도 (한 바퀴 2박, 96bpm): (2×60/96)/(60/12300)
+• 작은 브러시 DC 모터는 대부분 3극 이상, 2극은 맞붙은 자리에서 토크 0(죽은 점)이라 출발 못 할 수 있음, 철심은 얇은 판을 쌓은 적층 코어: https://www.precisionmicrodrives.com/a-short-illustrated-primer-on-brushed-dc-motors
+• 정류자는 회전 스위치: 2극 모터에서는 반 바퀴마다 코일 전류 방향을 뒤집어 토크 방향을 유지: https://en.wikipedia.org/wiki/Commutator_(electric)
+• BLDC는 브러시 대신 홀 센서 등으로 회전자 위치를 읽고 전자 회로가 코일 전류를 전환(6스텝): https://en.wikipedia.org/wiki/Brushless_DC_electric_motor
+
+#모터원리 #DC모터 #작동원리 #픽셀아트 #howitworks

@@ -1,0 +1,51 @@
+{
+ "loudness_lufs": -14.0,
+ "true_peak_db": -2.0,
+ "frames": 1000,
+ "longest_still_frames": 17,
+ "pass_motion": false,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "2,780K는 약 2,507℃ → '약 2,500℃'",
+   "calc": "2780-273.15",
+   "value": 2506.85
+  },
+  {
+   "claim": "58cm 철사를 약 2cm로 감음 → 약 29배 짧아짐",
+   "calc": "580/20",
+   "value": 29.0
+  },
+  {
+   "claim": "전구 속 불활성 가스(주로 아르곤 + 질소, 약 70kPa)가 필라멘트 증발과 산화를 줄임",
+   "calc": "70/101.325",
+   "value": 0.691
+  },
+  {
+   "claim": "같은 800lm: 60W 백열전구 → 75% 덜 쓰면 15W 이하",
+   "calc": "60*(1-0.75)",
+   "value": 15.0
+  },
+  {
+   "claim": "60Hz 교류 한 주기(1/60초)를 2박(72bpm, 1.6667초)으로 → 1/100 속도",
+   "calc": "(2*60/72)/(1/60)",
+   "value": 100.0
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.72,
+  "kick_offset_ms": null,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": false,
+  "pass_loudness": true,
+  "shot_mean_s": 4.17,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

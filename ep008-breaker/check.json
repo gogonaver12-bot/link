@@ -1,0 +1,51 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -2.3,
+ "frames": 1101,
+ "longest_still_frames": 10,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "60Hz 반 주기 = 8.33ms",
+   "calc": "1000/(2*60)",
+   "value": 8.333
+  },
+  {
+   "claim": "단락 화면 1/1,355 속도(반 주기 8.33ms를 16박에, 85bpm)",
+   "calc": "(16*60/85)/(1/120)",
+   "value": 1355.294
+  },
+  {
+   "claim": "과부하 화면: 최대 1시간을 6박(4.24초)에 → 최대 850배 빠르게",
+   "calc": "3600/(6*60/85)",
+   "value": 850.0
+  },
+  {
+   "claim": "철판 10장이 아크를 11조각으로 나눔",
+   "calc": "10+1",
+   "value": 11
+  },
+  {
+   "claim": "화면 예시: 20A 중 30mA가 새면 나오는 전류 19.97A",
+   "calc": "20-0.03",
+   "value": 19.97
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.75,
+  "kick_offset_ms": -11.5,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.59,
+  "shot_min_s": 2.82,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}
