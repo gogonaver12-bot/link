@@ -2,6 +2,7 @@
 놀람(움찔→펄쩍→출렁)·웃음 반응, 장면 4.8초 + 0.8초 부드러운 넘김(push).
 쓰기: python3 demo_rb.py video out.mp4 1   (TOOLS=로블록스 tools 폴더, 기본 shorts-factory 가지 체크아웃)"""
 import sys, os, time, subprocess, functools, numpy as np
+HERE = os.getcwd()
 TOOLS = os.environ.get('TOOLS', '/tmp/sf/roblox-story-shorts/tools')
 sys.path.insert(0, TOOLS); os.chdir(TOOLS)
 import storyscene as S
@@ -26,7 +27,7 @@ if __name__ == '__main__':
         t0 = time.time(); f = frame(int(float(sys.argv[2]) * FPS)); print(f.shape, round(time.time() - t0, 2), 's')
     if sys.argv[1] == 'video':
         from multiprocessing import Pool
-        out, anim = sys.argv[2], sys.argv[3] == '1'; NF = int(DUR * 2 * FPS)
+        out, anim = os.path.abspath(os.path.join(HERE, sys.argv[2])) if not os.path.isabs(sys.argv[2]) else sys.argv[2], sys.argv[3] == '1'; NF = int(DUR * 2 * FPS)
         p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         with Pool(4) as pool:
             for f in pool.imap(functools.partial(frame, anim=anim), range(NF), chunksize=2): p.stdin.write(np.clip(f, 0, 255).astype(np.uint8).tobytes())
