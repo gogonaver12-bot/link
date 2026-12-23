@@ -134,7 +134,7 @@ def main():
                 allf = OUT / f"{name}__ALL.wav"; concat(files, allf)
                 takes.append({"name": name, "model": used, "all": allf.name})
                 say("made", name, used)
-        scores = judge(key, jm, role, [OUT / t["all"] for t in takes], [l["text"] for l in lines]) if (key and jm and takes) else None
+        scores = judge(key, jm, role, [OUT / t["all"] for t in takes], [l["text"] for l in lines]) if (key and jm and takes and CFG.get("judge", True)) else None
         if scores:
             for t, s in zip(takes, scores): t["score"] = s
         report["roles"][role] = takes

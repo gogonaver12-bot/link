@@ -153,5 +153,12 @@
    ]
   ]
  },
- "sfx": []
+ "sfx": [],
+ "lang": "en",
+ "judge": false,
+ "check_picks": [
+  {
+   "narr": "narr_gemini_Charon"
+  }
+ ]
 }

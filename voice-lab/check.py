@@ -6,7 +6,7 @@ from pathlib import Path
 from faster_whisper import WhisperModel
 ROOT = Path(__file__).parent; OUT = ROOT / "out"
 cfg = json.loads((ROOT / "lines.json").read_text(encoding="utf-8"))
-picks_list = json.loads(os.getenv("CHECK_PICKS", "[]"))
+picks_list = cfg.get("check_picks") or json.loads(os.getenv("CHECK_PICKS", "[]"))
 if isinstance(picks_list, dict): picks_list = [picks_list]
 def norm(s): return "".join(ch for ch in s if ch.isalnum())
 def cer(a, b):
@@ -16,6 +16,7 @@ def cer(a, b):
         for j, cb in enumerate(b, 1):
             p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (ca != cb))
     return d[len(b)] / max(1, len(a))
+LANG = cfg.get("lang", "ko")
 m = WhisperModel("small", device="cpu", compute_type="int8")
 res = []
 for picks in picks_list:
@@ -24,7 +25,7 @@ for picks in picks_list:
     if not name or not f.exists(): continue
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-    segs, _ = m.transcribe(audio, language="ko", beam_size=5)
+    segs, _ = m.transcribe(audio, language=LANG, beam_size=5)
     heard = "".join(s.text for s in segs).strip()
     res.append({"id": l["id"], "take": name, "script": l["text"], "heard": heard, "cer": round(cer(l["text"], heard), 3)})
     print(res[-1], flush=True)
