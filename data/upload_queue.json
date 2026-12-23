@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:32:11+00:00",
+ "updated": "2026-12-23T18:32:16+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1832,33 +1832,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "bsci-whatif03-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif03/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif03/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif03/thumb.png",
-   "title": "What if the Sun vanished? 8 minutes of daylight left",
-   "description": "If the Sun vanished, we would not notice for 8 minutes 19 seconds. Then Earth would fly off in a straight line at 66,616 mph.\n\nSunlight and gravity both travel at the speed of light, so for 8 min 19 s nothing changes.\nAfter that Earth leaves its orbit in a straight line at about 66,616 mph. The Moon keeps orbiting Earth.\nMost places would drop below freezing within 2 to 3 days. Plants stop photosynthesis, but life near deep-sea vents could hang on.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #4: What if you fell through a tunnel through Earth?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Earth fact sheet: mean distance 149.6 million km, mean orbital speed 29.78 km/s\n• Light travel time: 149,597,870.7 km / 299,792.458 km/s = 499 s (8 min 19 s)\n• Live Science, \"What would happen to Earth if the sun suddenly vanished?\" (M. Summers, George Mason Univ.; T. Cronin, MIT): cools ~36 F (20 C) a day at first, almost the whole world below freezing in 2 to 3 days; vent microbes survive by chemosynthesis\n• NASA Science, Sun facts: the Sun holds 99.8% of the solar system’s mass\n\n#sundisappeared #nosun #whatif #science #space",
-   "tags": [
-    "sun disappeared",
-    "no sun",
-    "speed of light",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
   },
   {
    "id": "bsci-whatif05-en",
@@ -3964,6 +3937,39 @@
     "is_short": true,
     "at": "2026-12-23T17:51:17+00:00"
    }
+  },
+  {
+   "id": "bsci-whatif03-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif03/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif03/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif03/thumb.png",
+   "title": "What if the Sun vanished? 8 minutes of daylight left",
+   "description": "If the Sun vanished, we would not notice for 8 minutes 19 seconds. Then Earth would fly off in a straight line at 66,616 mph.\n\nSunlight and gravity both travel at the speed of light, so for 8 min 19 s nothing changes.\nAfter that Earth leaves its orbit in a straight line at about 66,616 mph. The Moon keeps orbiting Earth.\nMost places would drop below freezing within 2 to 3 days. Plants stop photosynthesis, but life near deep-sea vents could hang on.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #4: What if you fell through a tunnel through Earth?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Earth fact sheet: mean distance 149.6 million km, mean orbital speed 29.78 km/s\n• Light travel time: 149,597,870.7 km / 299,792.458 km/s = 499 s (8 min 19 s)\n• Live Science, \"What would happen to Earth if the sun suddenly vanished?\" (M. Summers, George Mason Univ.; T. Cronin, MIT): cools ~36 F (20 C) a day at first, almost the whole world below freezing in 2 to 3 days; vent microbes survive by chemosynthesis\n• NASA Science, Sun facts: the Sun holds 99.8% of the solar system’s mass\n\n#sundisappeared #nosun #whatif #science #space",
+   "tags": [
+    "sun disappeared",
+    "no sun",
+    "speed of light",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T18:32:16+00:00",
+   "method": "google",
+   "youtube_id": "Zz329adVhpQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/Zz329adVhpQ"
   },
   {
    "id": "bsci-whatif04-en",
