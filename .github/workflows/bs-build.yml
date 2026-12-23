@@ -1,0 +1,42 @@
+name: bs-build
+# 몸 상식 과학 자동 공장: PC 없이 돈다. 사실 관문 → 목소리(edge-tts) → 렌더 → 검수 → 통과한 편만 bodyscience-media(링크 앱 대기열). 업로드는 안 함(편마다 민님 확인).
+# 공개 저장소라 Actions 시간은 무료·무제한(표준 러너). 편당 약 4~6분.
+on:
+  push:
+    branches: [body-science]
+    paths: ["factory/scripts.json", "episodes/**"]
+  workflow_dispatch:
+    inputs:
+      ids: { description: "편 id 쉼표 구분, 또는 new(대기열에 없는 편 전부)", default: "new" }
+permissions: { contents: write }
+concurrency: { group: bs-build, cancel-in-progress: false }
+jobs:
+  build:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: growth-kit, path: gk, sparse-checkout: growth }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y fonts-unifont ffmpeg >/dev/null && pip install -q numpy pillow edge-tts
+      - name: 작업 폴더 준비
+        run: |
+          mkdir -p work && cp -r factory/* work/ && cp -r episodes fonts channel work/
+          git fetch -q origin bodyscience-media:bodyscience-media || true
+          echo "MEDIA_HAVE=$(git ls-tree --name-only bodyscience-media 2>/dev/null | tr '\n' ' ')" >> $GITHUB_ENV
+      - name: 만들기(사실 관문 → 목소리 → 렌더 → 검수)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          GROWTH_DIR: ${{ github.workspace }}/gk/growth
+        run: cd work && python auto_build.py "${{ github.event.inputs.ids || 'new' }}"
+      - name: 통과한 편만 bodyscience-media에 올리기
+        run: |
+          [ -d work/media ] && [ "$(ls -A work/media)" ] || { echo "올릴 편 없음"; exit 0; }
+          git config user.name bs-build-bot && git config user.email bs-build-bot@users.noreply.github.com
+          git worktree add -q med bodyscience-media 2>/dev/null || { git worktree add -q --orphan -b bodyscience-media med; }
+          cp -r work/media/* med/ && cd med && git add -A && git commit -qm "bs-build: $(ls ../work/media | tr '\n' ' ')" && git push -q origin bodyscience-media

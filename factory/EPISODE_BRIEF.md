@@ -20,3 +20,23 @@ Shot fn(ctx): draw into ctx.cv (720x550, float 0..1). ctx.u 0..1 progress in the
 7. Check yourself: for every shot run shotview at 0,0.5,1 and LOOK at the PNG; fix problems (cut-off subject, unreadable, ugly, wrong anatomy, too dark). Then render the whole episode:
    `python3 bs_core.py {ID} out/{ID}/video.mp4` (takes a few minutes; 4 CPU workers — other agents render too, be patient) and view 8+ frames from it via `python3 bs_core.py {ID} /tmp/{ID}/p.mp4 15,60,...` (writes /tmp/{ID}/p_0015.png ...). Fix and re-render until it looks great. Keep render time sane (< ~0.3 s per frame per core): use bounding boxes, avoid full-frame per-pixel loops in Python.
 8. Report (< 200 words): shot list (name → what moves), anything you could not make accurate, render length in seconds, path of video.
+
+## 새 단계 (2026-12-23, 얼굴 없는 쇼츠 작업법 7편 흡수 — growth/rules.json common.faceless_workflow)
+- Topic: pick only topics whose FORMAT beat a reference channel's median by 2x+ (growth/topic_miner.py → ai-relay `topics:`), change subject/words completely. If one of ours beats our median 2x, queue 2–3 narrower follow-ups next ("double down").
+- Script: 10 ideas → best by curiosity → 3 scripts A/B/C with different hook formulas → a different AI judges → keep 1 (growth/script_pick.py; write = ai-relay role:script, judge = role:judge). Hook line = stakes for the viewer + number or question; narrate in 2nd person (너/you); last 1–2 lines = clear answer, never a joke or a question.
+- Edit: the picture changes (cut / new angle / punch-in) at every caption change; no single framing longer than 3.5 s, average ≤ 2.6 s. Same-place shots continue from the previous shot's last state. First 3 s = fast motion. Characters show clear emotions.
+- Ranking variant (optional format): 5–7 items, shuffled order with #1 last (growth/rank_order.py), short name tag per item.
+- QA: after render run `python3 /mnt/project-files/growth/check_growth.py <video.mp4> --channel <ch>`; the new qa_* fields (format, dead air > 0.6 s, peak < -0.5 dBFS, cut pace, cuts on line starts) must all be true before the episode is shown to 민님.
+- Never use other creators' clips, footage or script text.
+
+## AI 역할(12-24)
+링크 메인 growth-kit ai-relay/roles.json. 사실 점검=role:facts, 계산=role:calc, 화면 평가=role:visual, 완성 영상 평가=role:video, 대본 초안=role:script, 제목·태그=role:meta. 한 역할엔 한 AI만 답하고, 한도·오류면 다음 AI로 자동 넘김(ai-relay.yml inputs ai=role:이름).
+- Camera (AI 고퀄 기법 흡수): write each shot's camera as move / speed / what stays framed / end pose; pick the move by emotion (push-in = realization, pull-back = loss, parallax dolly = real space); ease with a small overshoot; add slight handheld shake or a whip-pan as a cut accent; keep one element carrying across scenes. Key text/motion to the music's strong beats.
+- Sound: run narration through `python3 /mnt/project-files/growth/voice_chain.py voice in.wav out.wav` (or `mix voice music out` for ducking + mid-cut → -14 LUFS); layer impacts with `sfx` and line the loudest frame up with the strongest motion. Time captions/cuts from the rendered audio length.
+
+## 애니메이터 단계 (12-23, 새 편부터 — 이미 만든 편·렌더 중인 편은 그대로)
+민님 말 "따로 애니메이터 AI 에이전트를 좀 고용한 것처럼 제대로". 대본·장면 설계 뒤, 렌더 전에 `/mnt/project-files/animator/SKILL.md`를 읽고 움직임을 그 규칙대로 짠다(모듈 `animator.py`, 링크 메인 animator 가지).
+- 정지 그림 금지(줌·팬만 한 정지 화면도 금지): 장면마다 그림 속 무언가가 계속 움직임. 카메라 이동은 `CamPath`(0.8초 이상, smootherstep), 큰 동작은 예비 동작→오버슈트→`settle`, 매달린 것·바늘·머리카락은 `follow`, 튀는 것은 `squash_stretch`.
+- 캐릭터: 걷기 `walk`(속도 램프, 발 미끄럼 없음), 서 있을 때 `idle`+`gaze`, 불규칙 `blink`, 반응 `react`(surprise·laugh·sad·nod·no·flinch·cheer·think), 말할 땐 목소리 `envelope`로 입.
+- 장면 속도: 참고 쇼츠 그대로(컷 평균 1.3초, 하드컷 OK). 대신 컷마다 세포·캐릭터가 움직임(튀기·흐름·깜빡임·반응). 시연: animator/demos/demo_bs.py.
+- 렌더 뒤 `python3 /mnt/project-files/animator/stillcheck.py <영상> --profile body_science` 통과(✗ 구간은 고쳐 다시 렌더) → 링크 메인 growth-kit ai-relay `anim-review`(제미나이가 영상을 보고 점수, 한도면 다른 AI)로 움직임 평가 → 그다음 민님 확인.
