@@ -40,14 +40,15 @@ def enhance(pose, c, t, k, dur, positions=None):
         cad = peak / stride / (1.45 if run else 1.0)
         w = A.walk(t, s0, s1, cadence=cad, amp=0.6, up=up, down=down, run=run, seed=sd)
         p['swing'] = w['leg_l']
-        p['bob'] = p.get('bob', 0.0) + w['bob'] * 2.2
+        p['bob'] = p.get('bob', 0.0) + w['bob'] * 2.6
         p['body_pitch'] = p.get('body_pitch', 0.0) * 0 + w['lean'] + (0.18 if run else 0) * w['speed']
         p['head_pitch'] = p.get('head_pitch', 0.0) + w['head_pitch'] * 0.6
         # 멈추는 순간 앞으로 쏠렸다 출렁 멈춤
-        p['body_pitch'] += A.settle(t, s1, 0.06 if not run else 0.12, 2.2, 0.4)
+        p['body_pitch'] += A.settle(t, s1, 0.13 if not run else 0.2, 2.0, 0.35)   # 멈출 때 상체가 앞으로 쏠렸다 출렁
+        p['head_pitch'] = p.get('head_pitch', 0.0) + A.settle(t, s1 + 0.06, 0.1, 2.0, 0.35)
     if not moving or A.speed_trap(t, *walk_span_s(c, dur)) < 0.05:
         idl = A.idle(t, sd)
-        p['bob'] = p.get('bob', 0.0) + idl['bob']
+        p['bob'] = p.get('bob', 0.0) + idl['bob'] * 1.4
         if 'arm_r' not in pose: p['arm_r'] = idl['arm_r'] * 1.5
         if 'arm_l' not in pose: p['arm_l'] = -idl['arm_l'] * 1.5
         g = A.gaze(t, sd, spread=(0.5, 0.2))

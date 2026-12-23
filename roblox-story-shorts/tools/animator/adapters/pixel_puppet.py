@@ -20,11 +20,11 @@ def puppet_pose(t, walk=None, react=None, talk=None, talk_t0=0.0, seed=0, run=Fa
     if walk:
         w = A.walk(t, walk['t0'], walk['t1'], cadence=walk.get('cadence', 1.9), amp=walk.get('amp', 0.6), run=run, seed=seed)
         for k in ('leg_l', 'leg_r', 'knee_l', 'knee_r', 'arm_l', 'arm_r', 'bob', 'lean', 'head_pitch', 'speed', 'dist'): p[k] = w[k]
-        p['lean'] += A.settle(t, walk['t1'], 0.05, 2.2, 0.4)
+        p['lean'] += A.settle(t, walk['t1'], 0.14, 2.0, 0.35); p['head_pitch'] += A.settle(t, walk['t1'] + 0.06, 0.12, 2.0, 0.35)
     still = p['speed'] < 0.05
     if still:
         idl = A.idle(t, seed); g = A.gaze(t, seed, spread=(0.6, 0.35))
-        p['bob'] += idl['bob'] * 0.6; p['arm_l'] += idl['arm_l']; p['arm_r'] -= idl['arm_r']
+        p['bob'] += idl['bob'] * 1.6; p['arm_l'] += idl['arm_l'] * 2; p['arm_r'] -= idl['arm_r'] * 2; p['lean'] += idl['sway'] * 1.5
         p['head_pitch'] += g['head_pitch'] * 0.4 + idl['head_pitch']; p['eye_x'], p['eye_y'] = g['eye_x'], g['eye_y']
     force = ()
     if react:
@@ -50,7 +50,7 @@ def draw_puppet(img, x, y_foot, height, pose, look=None, facing=1):
     lay = Image.new('RGBA', size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     ox, oy = size[0] / 2, size[1] - pad * 0.15
     sx_, sy_ = A.squash_stretch(P['squash'] * 4, 1.0, 0.25)
-    bob = P['bob'] * 10 * s
+    bob = P['bob'] * 14 * s
     def pt(px, py):   # 인형 좌표(오른쪽 보는 기준, 발=0, 위가 -) → 레이어
         return (ox + px * facing * sx_, oy + py * sy_ - bob)
     hip = (0.0, -22 * s); leg1 = 12 * s; leg2 = 11 * s

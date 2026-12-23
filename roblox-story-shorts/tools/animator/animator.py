@@ -214,7 +214,7 @@ def walk(t, t0=-1e9, t1=1e9, cadence=1.9, amp=0.6, up=0.35, down=0.45, run=False
     ph = (dist * cadence + 0.25 * (seed % 4)) % 1.0
     s = math.sin(TAU * ph); s_arm = math.sin(TAU * (ph - 0.04))   # 팔은 다리보다 살짝 늦게(겹침)
     A = amp * (0.25 + 0.75 * sp) * min(1.0, sp / 0.2)   # 속도 0으로 갈 때 다리도 0으로(멈출 때 툭 끊김 방지)
-    bob_amp = (0.10 if not run else 0.22) * sp
+    bob_amp = (0.14 if not run else 0.24) * sp   # 걸음 닿을 때 몸 높이의 약 3~5% 내려감
     bob = bob_amp * (abs(math.cos(TAU * ph)) - 0.5) * 2 if not run else bob_amp * (abs(math.cos(TAU * ph)) ** 0.6 - 0.4)
     return dict(phase=ph, speed=sp, dist=dist,
                 leg_l=A * s, leg_r=-A * s,
@@ -225,11 +225,13 @@ def walk(t, t0=-1e9, t1=1e9, cadence=1.9, amp=0.6, up=0.35, down=0.45, run=False
                 head_pitch=-0.4 * bob)
 
 def idle(t, seed=0, energy=1.0):
-    """가만히 서 있을 때도 살아 있게: 숨쉬기(약 4초 주기), 체중 이동, 고개 미세 움직임."""
+    """가만히 서 있을 때도 살아 있게: 숨쉬기(약 4초 주기), 3~5초마다 체중 옮기기, 고개 미세 움직임.
+    (제미나이 평가 12-23: 너무 작으면 '멈춘 화면'으로 보임 → 몸 높이의 1~2%는 움직이게)"""
     br = math.sin(TAU * t / (3.6 + 0.6 * (seed % 3)) + seed)
-    return dict(breath=br * 0.5 + 0.5, bob=0.025 * br * energy, chest=0.02 * br * energy,
-                sway=0.03 * fbm(t * 0.22, seed) * energy, head_yaw=0.08 * fbm(t * 0.35, seed + 3) * energy,
-                head_pitch=0.04 * fbm(t * 0.3, seed + 5) * energy, arm_l=0.04 * br * energy, arm_r=0.04 * br * energy)
+    shift = math.sin(TAU * t / (4.2 + seed % 2) + seed * 1.7); shift = math.copysign(abs(shift) ** 0.6, shift)   # 한쪽에 머물다 옮김
+    return dict(breath=br * 0.5 + 0.5, bob=0.05 * br * energy, chest=0.03 * br * energy,
+                sway=(0.05 * shift + 0.02 * fbm(t * 0.3, seed)) * energy, head_yaw=0.14 * fbm(t * 0.35, seed + 3) * energy,
+                head_pitch=0.06 * fbm(t * 0.3, seed + 5) * energy, arm_l=0.08 * br * energy, arm_r=0.08 * br * energy)
 
 @functools.lru_cache(maxsize=64)
 def _blink_times(seed, horizon=120.0):
@@ -274,11 +276,12 @@ def react(kind, t, t0, strength=1.0):
     if u < -0.15: return z
     S = strength
     if kind == 'surprise':
-        antic = ease_smooth(ramp(u, -0.12, 0.0)) * (1 - ease_smooth(ramp(u, 0.0, 0.08)))
+        antic = ease_smooth(ramp(u, -0.15, 0.0)) * (1 - ease_smooth(ramp(u, 0.0, 0.07)))   # 0.15초 움츠림
         pop = spring_step(u, 2.4, 0.38)
-        z.update(lift=S * (0.35 * pop * math.exp(-max(0, u) * 1.4) - 0.08 * antic), squash=S * (-0.12 * antic + 0.1 * settle(u, 0, 1, 3.2, 0.35)),
-                 lean=S * 0.18 * pop * math.exp(-max(0, u) * 0.9), head_pitch=-S * 0.25 * pop * math.exp(-max(0, u) * 0.8),
-                 arms=S * 0.7 * spring_step(u - 0.03, 2.0, 0.45) * math.exp(-max(0, u - 0.6) * 1.2), face='shock' if u > 0 else None)
+        z.update(lift=S * (0.35 * pop * math.exp(-max(0, u) * 1.4) - 0.18 * antic), squash=S * (-0.2 * antic + 0.12 * settle(u, 0, 1, 3.2, 0.35)),
+                 lean=S * 0.18 * pop * math.exp(-max(0, u) * 0.9), head_pitch=-S * 0.25 * pop * math.exp(-max(0, u) * 0.8) + S * 0.12 * antic,
+                 arms=S * 0.75 * ease_out_back(ramp(u, 0.04, 0.3), 1.6) * math.exp(-max(0, u - 0.7) * 1.1),
+                 shake=S * 0.03 * ramp(u, 0.25, 0.4) * math.exp(-max(0, u - 0.4) * 2.5), face='shock' if u > 0 else None)
     elif kind == 'laugh':
         env = ramp(u, 0, 0.15) * math.exp(-max(0, u) * 0.55)
         z.update(lift=S * 0.08 * env * abs(math.sin(u * 15)), lean=S * 0.12 * env + S * 0.06 * env * math.sin(u * 7.5),
