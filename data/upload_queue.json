@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:12:47+00:00",
+ "updated": "2026-12-23T19:13:30+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -792,31 +792,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T03:39:58+00:00"
-  },
-  {
-   "id": "body-bs05_hiccups",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs05_hiccups/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs05_hiccups/video.mp4",
-   "thumb_url": "",
-   "title": "딸꾹질이 나는 진짜 이유 #쇼츠",
-   "description": "딸꾹질은 횡격막이 갑자기 경련해 숨이 확 들어오고, 약 0.035초 뒤 성대가 닫히며 나는 소리예요.\n\n딸꾹질을 68년 동안 한 사람이 있어요. 미국의 찰스 오스본, 기네스 기록이죠. 딸꾹질은 가슴 아래 근육, 횡격막이 갑자기 경련하면서 시작돼요. 숨이 확 들어오는 순간 약 0.035초 만에 성대가 탁 닫히고 그때 나는 소리가 딸꾹이에요. 놀랍게도 엄마 배 속 아기도 딸꾹질을 해요. 숨 쉬는 근육을 미리 연습한다는 가설도 있죠.\n\n출처\n• 찰스 오스본(미국) 1922~1990 68년간 딸꾹질, 기네스 기록: https://www.guinnessworldrecords.com/world-records/longest-attack-of-hiccups\n• 딸꾹질: 횡격막 등 흡기근의 불수의적 수축 후 약 35ms 뒤 성문이 닫혀 '딸꾹' 소리: https://www.ncbi.nlm.nih.gov/books/NBK538225/\n• 태아도 자궁 안에서 딸꾹질을 하며 호흡근 발달과 관련된 가설이 있음: https://www.ucl.ac.uk/news/2019/nov/hiccups-could-help-babies-regulate-their-breathing\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#딸꾹질 #인체상식 #과학",
-   "tags": [
-    "딸꾹질",
-    "횡격막",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "기네스",
-    "태아",
-    "호흡"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T18:02:52+00:00"
   },
   {
    "id": "dp-ep001-heart",
@@ -3531,6 +3506,37 @@
     "at": "2026-12-23T19:12:46+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "body-bs05_hiccups",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs05_hiccups/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs05_hiccups/video.mp4",
+   "thumb_url": "",
+   "title": "딸꾹질이 나는 진짜 이유 #쇼츠",
+   "description": "딸꾹질은 횡격막이 갑자기 경련해 숨이 확 들어오고, 약 0.035초 뒤 성대가 닫히며 나는 소리예요.\n\n딸꾹질을 68년 동안 한 사람이 있어요. 미국의 찰스 오스본, 기네스 기록이죠. 딸꾹질은 가슴 아래 근육, 횡격막이 갑자기 경련하면서 시작돼요. 숨이 확 들어오는 순간 약 0.035초 만에 성대가 탁 닫히고 그때 나는 소리가 딸꾹이에요. 놀랍게도 엄마 배 속 아기도 딸꾹질을 해요. 숨 쉬는 근육을 미리 연습한다는 가설도 있죠.\n\n출처\n• 찰스 오스본(미국) 1922~1990 68년간 딸꾹질, 기네스 기록: https://www.guinnessworldrecords.com/world-records/longest-attack-of-hiccups\n• 딸꾹질: 횡격막 등 흡기근의 불수의적 수축 후 약 35ms 뒤 성문이 닫혀 '딸꾹' 소리: https://www.ncbi.nlm.nih.gov/books/NBK538225/\n• 태아도 자궁 안에서 딸꾹질을 하며 호흡근 발달과 관련된 가설이 있음: https://www.ucl.ac.uk/news/2019/nov/hiccups-could-help-babies-regulate-their-breathing\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#딸꾹질 #인체상식 #과학",
+   "tags": [
+    "딸꾹질",
+    "횡격막",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "기네스",
+    "태아",
+    "호흡"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T18:02:52+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-23T19:13:30+00:00",
+   "method": "google",
+   "youtube_id": "aJ_eouQK2Lg",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/aJ_eouQK2Lg"
   },
   {
    "id": "dp-ep003-keyboard",
