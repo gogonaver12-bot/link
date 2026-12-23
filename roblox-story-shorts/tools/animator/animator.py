@@ -248,10 +248,10 @@ def blink(t, seed=0, force_at=()):
     best = 0.0
     for b in tuple(_blink_times(seed)) + tuple(force_at):
         u = t - b
-        if u < -0.06 or u > 0.2: continue
-        if u < 0: v = ease_in((u + 0.05) / 0.05)
-        elif u < 0.03: v = 1.0
-        else: v = 1 - ease_out((u - 0.03) / 0.09)
+        if u < -0.08 or u > 0.26: continue
+        if u < 0: v = ease_in((u + 0.07) / 0.07)          # 감기 0.07초
+        elif u < 0.06: v = 1.0                            # 감은 채 0.06초(초당 10장으로 봐도 보이게)
+        else: v = 1 - ease_out((u - 0.06) / 0.12)         # 뜨기 0.12초
         best = max(best, v)
     return best
 
@@ -280,7 +280,7 @@ def react(kind, t, t0, strength=1.0):
         pop = spring_step(u, 2.4, 0.38)
         z.update(lift=S * (0.35 * pop * math.exp(-max(0, u) * 1.4) - 0.18 * antic), squash=S * (-0.2 * antic + 0.12 * settle(u, 0, 1, 3.2, 0.35)),
                  lean=S * 0.18 * pop * math.exp(-max(0, u) * 0.9), head_pitch=-S * 0.25 * pop * math.exp(-max(0, u) * 0.8) + S * 0.12 * antic,
-                 arms=S * 0.75 * ease_out_back(ramp(u, 0.04, 0.3), 1.6) * math.exp(-max(0, u - 0.7) * 1.1),
+                 arms=S * (0.75 * ease_out_back(ramp(u, 0.04, 0.3), 1.6) * math.exp(-max(0, u - 0.7) * 1.1) - 0.2 * antic),   # 팔도 먼저 살짝 내렸다 올림
                  shake=S * 0.03 * ramp(u, 0.25, 0.4) * math.exp(-max(0, u - 0.4) * 2.5), face='shock' if u > 0 else None)
     elif kind == 'laugh':
         env = ramp(u, 0, 0.15) * math.exp(-max(0, u) * 0.55)

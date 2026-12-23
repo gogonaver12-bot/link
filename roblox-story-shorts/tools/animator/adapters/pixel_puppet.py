@@ -30,7 +30,7 @@ def puppet_pose(t, walk=None, react=None, talk=None, talk_t0=0.0, seed=0, run=Fa
     if react:
         z = A.react(react[0], t, react[1], react[2] if len(react) > 2 else 1.0)
         p['bob'] += z['lift']; p['lean'] -= z['lean'] * 0.8; p['head_pitch'] += z['head_pitch']; p['squash'] += z['squash']
-        p['arms_up'] = max(0.0, z['arms']); p['head_yaw'] += z['head_yaw']
+        p['arms_up'] = z['arms']   # 음수 = 올리기 전 살짝 내림(예비 동작); p['head_yaw'] += z['head_yaw']
         if z['face']: p['face'] = z['face']
         if react[0] == 'surprise' and t > react[1]: p['eye_y'] = -0.6
         force = (react[1] + 0.05,)

@@ -63,6 +63,8 @@ def enhance(pose, c, t, k, dur, positions=None):
         p['body_pitch'] = p.get('body_pitch', 0.0) - z['lean'] * 0.6
         p['head_pitch'] = p.get('head_pitch', 0.0) + z['head_pitch']
         p['head_yaw'] = p.get('head_yaw', 0.0) + z['head_yaw'] + z['shake'] * math.sin(t * 60)
+        if z['arms'] < -0.01:   # 팔 예비 동작: 살짝 뒤로 내렸다가
+            p['arm_r'] = p.get('arm_r', 0.0) - z['arms'] * 1.2; p['arm_l'] = p.get('arm_l', 0.0) - z['arms'] * 1.2
         if z['arms'] > 0.01:
             p['arm_r'] = A.lerp(p.get('arm_r', 0.0), -2.5, min(1, z['arms'])); p['arm_l'] = A.lerp(p.get('arm_l', 0.0), -2.5, min(1, z['arms']))
             p['arm_r_out'] = 0.35 * z['arms']; p['arm_l_out'] = 0.35 * z['arms']
