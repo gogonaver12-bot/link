@@ -109,7 +109,8 @@ def heuristic(var, lang):
 def pick(script_out, judge_out=None, channel_lang=None):
     data = load_variants(script_out)
     V = data['variants']
-    lang = channel_lang or ('ko' if re.search(r'[가-힣]', json.dumps(V, ensure_ascii=False)) else 'en')
+    says = ' '.join(x.get('say', '') for v in V.values() for x in v.get('lines', []))
+    lang = channel_lang or ('ko' if len(re.findall(r'[가-힣]', says)) > 0.2 * max(1, len(re.findall(r'[A-Za-z가-힣]', says))) else 'en')
     J = {}
     if judge_out:
         for b in _json_blocks(open(judge_out, encoding='utf8').read()):
