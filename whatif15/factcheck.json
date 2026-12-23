@@ -1,0 +1,93 @@
+{
+ "ep": 15,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "The asteroid was about 6 miles (10 km) wide",
+   "value": "~10 km",
+   "source": "Wikipedia: Chicxulub crater",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "It hit at about 44,700 mph (20 km/s); 12 miles every second",
+   "value": "20 km/s = 72,000 km/h = 44,739 mph",
+   "source": "Wikipedia: Chicxulub crater (2021 study) + Python",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Through the sky in seconds",
+   "value": "100 km / 20 km/s = 5 s vertical; ~6-7 s at 45-60 deg",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Crater about 110-125 miles (180-200 km) wide",
+   "value": "180-200 km",
+   "source": "Wikipedia: Chicxulub crater",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+   "ok": true,
+   "note": "Some studies suggest an outer ring near 300 km; 180-200 km is the standard figure"
+  },
+  {
+   "claim": "Wider than NYC to Philadelphia (~130 km) / Seoul to Daejeon (~140 km)",
+   "value": "129.6 km / 140.0 km",
+   "source": "Haversine from city-centre coordinates (Python)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Energy ~1 million Tsar Bombas (range ~0.5-5 million)",
+   "value": "2.7e23 J calc -> 1.3 million; 1e23-1e24 J -> 0.48-4.8 million",
+   "source": "Wikipedia: Chicxulub crater energy estimates + Python",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Tsar Bomba ~50 Mt, biggest bomb ever tested",
+   "value": "50 Mt, 30 Oct 1961",
+   "source": "Atomic Heritage Foundation",
+   "url": "https://ahf.nuclearmuseum.org/ahf/history/tsar-bomba/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Soot dims the Sun for 1-2 years",
+   "value": "little/no sunlight for over a year; photosynthesis inhibited 1-2 yr",
+   "source": "Bardeen et al. 2017, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694",
+   "ok": true,
+   "note": "Was \"for months\" - understated; fixed"
+  },
+  {
+   "claim": "Last time about 75% of species died",
+   "value": "75% of plant and animal species",
+   "source": "Wikipedia: Chicxulub crater",
+   "url": "https://en.wikipedia.org/wiki/Chicxulub_crater",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "NASA's DART (2022) cut an asteroid's orbit time by 32 min",
+   "value": "32 min (±2)",
+   "source": "NASA news release",
+   "url": "https://www.nasa.gov/news-release/nasa-confirms-dart-mission-impact-changed-asteroids-motion-in-space/",
+   "ok": true,
+   "note": "Reworded from \"nudged an asteroid's orbit by 32 min\" to name the orbital period"
+  }
+ ],
+ "fixes": [
+  "Scene 4 \"Soot blocks the Sun for months\" -> \"Soot dims the Sun for 1-2 years\" (Bardeen et al. 2017); description and ko matched",
+  "Scene 4 DART line reworded to \"cut an asteroid's orbit time by 32 min\"; ko \"공전 주기 32분 단축\"",
+  "Sources: DART ±2 min, soot study added"
+ ],
+ "hangul_scan_en": "OK"
+}

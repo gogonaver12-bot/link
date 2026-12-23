@@ -1,0 +1,51 @@
+{
+ "ep": 20,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Earth crushed to a black hole would be 0.7 in (1.8 cm) wide",
+   "value": "r_s = 2GM/c^2 = 8.87 mm, diameter 17.7 mm = 0.70 in",
+   "source": "computed with NASA Earth mass 5.9722e24 kg, CODATA G and c",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About 718 million times smaller in radius (3,959 mi -> 8.9 mm)",
+   "value": "6,371 km / 8.87 mm = 7.18e8",
+   "source": "NASA NSSDC Earth Fact Sheet (mean radius 6,371 km)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": "computed"
+  },
+  {
+   "claim": "Moon keeps the same orbit; Moon distance 238,855 mi (384,400 km)",
+   "value": "384,400 km",
+   "source": "NASA NSSDC Moon Fact Sheet; shell theorem",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Escape speed about 25,000 mph today -> light speed at the horizon",
+   "value": "11.186 km/s = 25,023 mph",
+   "source": "NASA NSSDC Earth Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Sun would need to be about 3.7 miles (6 km) across to be a black hole",
+   "value": "r_s = 2.95 km, diameter 5.9 km = 3.67 mi",
+   "source": "computed (GM_sun 1.327e20)",
+   "url": "https://en.wikipedia.org/wiki/Schwarzschild_radius",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Description \"keep orbiting exactly as before\" -> \"just as before\" (avoid overclaim); repackaged"
+ ],
+ "hangul_scan_en": "OK"
+}

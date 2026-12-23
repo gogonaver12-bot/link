@@ -1,0 +1,108 @@
+{
+ "ep": 13,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Deepest hole ever: Kola, 7.6 miles (12,262 m)",
+   "value": "12,262 m = 7.62 mi = 40,230 ft",
+   "source": "Wikipedia: Kola Superdeep Borehole",
+   "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+   "ok": true,
+   "note": "Deepest by true vertical depth; longer but shallower wells exist"
+  },
+  {
+   "claim": "Kola took 19 years",
+   "value": "1970 start -> 1989 reached 12,262 m",
+   "source": "Wikipedia: Kola Superdeep Borehole",
+   "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About 356 F (180 C) down there",
+   "value": "180 C at ~11.9 km",
+   "source": "Wikipedia: Kola Superdeep Borehole",
+   "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+   "ok": true,
+   "note": "Description now says \"nearly 12 km down\" instead of \"near the bottom\""
+  },
+  {
+   "claim": "Deeper than Everest is tall",
+   "value": "8,848.86 m",
+   "source": "NPR (China-Nepal 2020 survey)",
+   "url": "https://www.npr.org/2020/12/08/944152693/everest-gets-a-growth-spurt-as-china-nepal-revise-official-elevation-upward",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Deeper than the deepest ocean",
+   "value": "Challenger Deep ~10,900-11,000 m",
+   "source": "NOAA NCEI",
+   "url": "https://www.ncei.noaa.gov/node/239",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Only 0.19% of the way to the center",
+   "value": "12.262 / 6,371 = 0.192%",
+   "source": "Python calculation (mean radius 6,371 km)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Like a 0.009-inch scratch on a basketball",
+   "value": "12 cm x 0.00192 = 0.231 mm = 0.0091 in",
+   "source": "Python calculation (24 cm ball)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Layers: crust, mantle, liquid outer core, solid inner core (~2,900 km, ~5,150 km)",
+   "value": "CMB ~2,900 km; inner core ~5,100-5,150 km",
+   "source": "USGS This Dynamic Earth",
+   "url": "https://pubs.usgs.gov/gip/dynamic/inside.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Center about 9,400 F (5,200 C)",
+   "value": "5,200 C = 9,392 F",
+   "source": "National Geographic Education",
+   "url": "https://education.nationalgeographic.org/resource/core/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "3.6 million times air pressure",
+   "value": "nearly 3.6 million atm",
+   "source": "National Geographic Education",
+   "url": "https://education.nationalgeographic.org/resource/core/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "You would weigh nothing at the center",
+   "value": "shell theorem",
+   "source": "Physics",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "At Kola's pace about 9,900 years",
+   "value": "6,371/12.262 x 19 = 9,872 yr",
+   "source": "Python calculation (naive extrapolation)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Description: Kola temperature \"near the bottom\" -> \"nearly 12 km down\" (180 C was measured at 11,882 m) (en and ko)",
+  "Sources: Kola temperature depth, Everest 8,848.86 m (2020), Challenger Deep 10,900-11,000 m (NOAA NCEI 10,994 ± 40 m)"
+ ],
+ "hangul_scan_en": "OK"
+}

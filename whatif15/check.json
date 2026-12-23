@@ -63,6 +63,8 @@
   "6.51e+07 Mt / 50 Mt (Tsar Bomba) = 1,301,488; literature range 1e23-1e24 J -> 478,011 to 4,780,115 Tsar Bombas, so \"about a million\"",
   "20 km/s = 72,000 km/h = 44,739 mph; 10 km = 6.2 mi",
   "Crater 180-200 km = 112-124 mi, wider than NYC-Philadelphia (~130 km) or Seoul-Daejeon (~140 km)",
-  "NASA DART (2022) shortened Dimorphos orbital period by 32 minutes; about 75% of species went extinct after Chicxulub"
+  "NASA DART (2022) shortened Dimorphos orbital period by 32 minutes; about 75% of species went extinct after Chicxulub",
+  "Soot darkness: Bardeen et al. 2017 model, little sunlight for over a year, photosynthesis inhibited 1-2 years",
+  "NYC-Philadelphia great-circle ~130 km; Seoul-Daejeon ~140 km (haversine from city-centre coordinates)"
  ]
 }

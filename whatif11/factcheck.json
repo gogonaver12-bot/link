@@ -1,0 +1,101 @@
+{
+ "ep": 11,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Geostationary station is 22,236 miles (35,786 km) up",
+   "value": "35,786 km; Kepler check 35,786 km",
+   "source": "Wikipedia: Geostationary orbit",
+   "url": "https://en.wikipedia.org/wiki/Geostationary_orbit",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "At 124 mph (200 km/h) the ride takes about 7.5 days",
+   "value": "35,786/200 = 178.9 h = 7.46 d",
+   "source": "Python calculation (200 km/h is an assumed climber speed, stated on screen)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Plane height in 3 min",
+   "value": "10 km / 200 km/h = 3 min",
+   "source": "Python calculation (airliners cruise ~10-11 km)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Space begins after 30 min",
+   "value": "100 km (Karman line) / 200 km/h = 30 min",
+   "source": "Wikipedia: Karman line",
+   "url": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_line",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "ISS height after 2 hours",
+   "value": "400 km / 200 km/h = 2 h",
+   "source": "NASA ISS facts (~400-420 km)",
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/06/lg-2023-05-010-jsc-iss-litho-updates.pdf",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "At ISS height you still weigh about 88%",
+   "value": "(GM/r^2 - w^2 r)/(g0 - w^2 R) = 0.885",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The ISS flies about 17,500 mph",
+   "value": "NASA: 17,500 mph",
+   "source": "NASA ISS lithograph",
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/06/lg-2023-05-010-jsc-iss-litho-updates.pdf",
+   "ok": true,
+   "note": "Fixed from 17,000 mph to match NASA"
+  },
+  {
+   "claim": "The elevator cabin at 400 km moves only about 1,100 mph",
+   "value": "w x 6,778 km = 1,779 km/h = 1,106 mph",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "At geostationary height your weight is 0%",
+   "value": "gravity = centripetal need at 1 sidereal day",
+   "source": "Physics / Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The cable would be about 62,000 miles (100,000 km) long with a counterweight",
+   "value": "100,000 km",
+   "source": "Wikipedia: Space elevator (LiftPort/ISEC designs)",
+   "url": "https://en.wikipedia.org/wiki/Space_elevator",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "No cable strong enough exists yet",
+   "value": "current materials not strong/light enough",
+   "source": "Wikipedia: Space elevator",
+   "url": "https://en.wikipedia.org/wiki/Space_elevator",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Scene 2 text ISS speed \"17,000 mph\" -> \"~17,500 mph\" and description to match NASA",
+  "Hook \"Top floor: 22,236 miles up\" -> \"GEO station: 22,236 miles up\" (cable continues past GEO to a counterweight); same in description hook, ko b1/hook/title (꼭대기 -> 정지궤도)",
+  "Sources: ISS line now cites NASA 400-420 km / 17,500 mph; tether line cites ~100,000 km and \"no material strong enough today\""
+ ],
+ "hangul_scan_en": "OK"
+}

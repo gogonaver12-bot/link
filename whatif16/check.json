@@ -45,7 +45,7 @@
   "solar_day_days": 116.752,
   "surface_C": 464,
   "surface_F": 867.2,
-  "lead_melt_F": 621.5,
+  "lead_melt_F": 621.428,
   "pressure_bar": 92,
   "sea_depth_m": 905.1772,
   "sea_depth_ft": 2969.7416,
@@ -54,7 +54,7 @@
  "checks": [
   "Retrograde spin: solar day = 1/(1/224.701 + 1/243.025) = 116.75 days",
   "Sidereal day 243.0 d > year 224.7 d",
-  "464 C = 867 F; lead melts at 327.5 C = 622 F",
+  "464 C = 867 F; lead melts at 327.46 C = 621 F",
   "92 bar - 1 atm = 91.0 bar -> seawater depth 905 m (2,970 ft)",
   "Venera 13 (1982) transmitted from the surface for 127 minutes"
  ]

@@ -4,7 +4,7 @@ The asteroid that ended the dinosaurs was about 6 miles wide and hit at about 44
 
 It left a crater about 110–125 miles wide, wider than New York to Philadelphia.
 Its energy was roughly a million times the biggest bomb ever tested (estimates range about 0.5–5 million).
-Soot would block the Sun for months. Last time about 75% of species died. Good news: NASA’s DART mission showed we can nudge an asteroid.
+Soot could block most sunlight for a year or two. Last time about 75% of species died. Good news: NASA’s DART mission showed we can nudge an asteroid.
 Simplified visuals for education. All art and music are made with code.
 
 ▶ Next: What If #16: What if you lived on Venus?
@@ -15,11 +15,12 @@ Sources
 • Chicxulub impactor: about 10 km wide, about 20 km/s; crater about 180–200 km; energy estimates 10²³–10²⁴ J (Wikipedia, K–Pg impactor)
 • Tsar Bomba (1961): about 50 megatons, the largest nuclear explosion ever
 • About 75% of plant and animal species went extinct, including all non-bird dinosaurs
-• NASA DART (2022): impact shortened the moonlet Dimorphos’s orbit by 32 minutes
+• NASA DART (2022): impact shortened the moonlet Dimorphos’s orbit around Didymos by 32 minutes (±2 min)
+• Bardeen et al. 2017 (PNAS): soot from the impact could have blocked most sunlight for 1-2 years
 
 #asteroidimpact #chicxulub #whatif #science #space
 
 태그: asteroid impact, chicxulub, dinosaur extinction, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: DART shortened a small asteroid’s orbit by 32 minutes in 2022. Should we build more planetary defense? 👇 Next: What If #16: What if you lived on Venus?
 관련 동영상: What If #16: What if you lived on Venus?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

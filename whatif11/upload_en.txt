@@ -1,9 +1,9 @@
 What if you rode a space elevator? 7.5 days up | What If #11
 
-A space elevator’s top stop is 22,236 miles up. At 124 mph, the ride takes about 7.5 days.
+A space elevator’s geostationary station is 22,236 miles up. At 124 mph, the ride takes about 7.5 days.
 
 You pass airplane height in 3 minutes and reach space in 30 minutes.
-At the ISS height you still weigh about 88%. The ISS floats only because it flies about 17,000 mph.
+At the ISS height you still weigh about 88%. The ISS floats only because it flies about 17,500 mph.
 At geostationary height your orbit matches Earth’s spin, so you float. The catch: no cable strong enough exists yet.
 Simplified visuals for education. All art and music are made with code.
 
@@ -13,13 +13,13 @@ Subscribe so you never miss the next one.
 
 Sources
 • Geostationary orbit altitude: 35,786 km (22,236 miles), from Kepler’s third law with one sidereal day
-• ISS: ~400 km up, orbital speed ~27,600 km/h (NASA)
+• NASA: the ISS orbits about 400-420 km up at about 17,500 mph (28,000 km/h)
 • Apparent weight on an equatorial tether = gravity minus centrifugal term (GM/r² − ω²r), computed in code
-• ISEC / NASA studies: a tether would need ~100,000 km length and a material far stronger than steel (e.g., carbon nanotubes)
+• Space elevator studies (e.g., ISEC, LiftPort): ~100,000 km (62,000 mi) tether; no material available today is strong and light enough
 
 #spaceelevator #geostationaryorbit #whatif #science #space
 
 태그: space elevator, geostationary orbit, carbon nanotubes, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: The cable would have to be about 62,000 miles long with a counterweight at the end. Would you take the 7-day ride? 👇 Next: What If #12: What if the Sun became a black hole?
 관련 동영상: What If #12: What if the Sun became a black hole?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

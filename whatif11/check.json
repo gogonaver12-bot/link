@@ -59,6 +59,7 @@
   "10 km at 200 km/h = 3 min; 100 km = 30 min; 400 km = 2 h",
   "Apparent weight at 400 km on an equatorial elevator = (GM/r^2 - w^2 r)/(g0 - w^2 R) = 0.885",
   "ISS orbital speed sqrt(GM/r) at 400 km = 27,607 km/h (17,154 mph); elevator cabin there moves only 1,779 km/h (1,106 mph)",
-  "At GEO the apparent weight is 0 because gravity equals the centripetal need of a 1-sidereal-day circle"
+  "At GEO the apparent weight is 0 because gravity equals the centripetal need of a 1-sidereal-day circle",
+  "NASA quotes ~17,500 mph for the ISS (orbit ~400-420 km); sqrt(GM/r) at 400 km gives ~17,150 mph"
  ]
 }

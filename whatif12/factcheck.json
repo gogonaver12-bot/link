@@ -1,0 +1,67 @@
+{
+ "ep": 12,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "A Sun-mass black hole is about 3.7 miles (5.9 km) wide",
+   "value": "Rs = 2GM/c^2 = 2,953 m -> 5.91 km = 3.67 mi",
+   "source": "Python calculation (IAU solar mass)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Same mass, about 236,000x smaller",
+   "value": "1,392,680 / 5.907 = 235,781",
+   "source": "NASA Sun radius ~696,000 km",
+   "url": "https://science.nasa.gov/sun/facts",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Last sunlight arrives for 8 min 19 s, then dark",
+   "value": "1 AU / c = 499 s",
+   "source": "IAU AU + c",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Earth keeps the same orbit; black holes don't suck you in",
+   "value": "same mass -> same gravity at 1 AU",
+   "source": "NASA Imagine the Universe",
+   "url": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page26.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Same 1-year orbit; Earth moves 18.5 mi/s (29.8 km/s)",
+   "value": "Kepler: 365.25 d; 2 pi AU / yr = 29.78 km/s",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Without sunlight the oceans ice over",
+   "value": "surface freezing over time",
+   "source": "NASA Imagine the Universe: only Earth temperature changes",
+   "url": "https://imagine.gsfc.nasa.gov/educators/blackholes/imagine/page26.html",
+   "ok": true,
+   "note": "Deep ocean could stay liquid under ice for a long time; \"ice over\" refers to the surface"
+  },
+  {
+   "claim": "Our Sun is too light to ever become a black hole",
+   "value": "needs ~20x more mass; becomes a white dwarf",
+   "source": "NASA",
+   "url": "https://www.nasa.gov/image-article/why-sun-wont-become-black-hole",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Sources only: added NASA Imagine the Universe (same-mass black hole does not change Earth gravity) and NASA \"about 20x more mass\" statement; Sun radius phrased as about 696,000 km"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,86 @@
+{
+ "ep": 14,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "8.2 billion people",
+   "value": "nearly 8.2 billion by mid-2024",
+   "source": "UN News (World Population Prospects 2024)",
+   "url": "https://news.un.org/en/story/2024/07/1151971",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "At 2 per square meter they fit in a square 40 miles (64 km) wide",
+   "value": "8.2e9/2 = 4,100 km^2; side 64.0 km = 39.8 mi",
+   "source": "Python calculation (2 people/m^2 assumption)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Each person gets about 5 sq ft",
+   "value": "0.5 m^2 = 5.38 sq ft",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Walking across at 5 km/h (3.1 mph) takes about 13 hours",
+   "value": "64.0/5 = 12.8 h",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": "Screen said \"3 mph\" with 12.8 h (40/3 = 13.3); now states 5 km/h (3.1 mph)"
+  },
+  {
+   "claim": "Only about 0.003% of Earth's land",
+   "value": "4,100 / 148.85 million = 0.0028%",
+   "source": "CRC Handbook land area via Physics Factbook",
+   "url": "https://hypertextbook.com/facts/2001/DanielChen.shtml",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Shoulder to shoulder: 10.7x the Moon distance (~5 round trips)",
+   "value": "8.2e9 x 0.5 m = 4.1 million km / 384,400 = 10.7",
+   "source": "NASA Moon Fact Sheet + Python",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About the total area of Rhode Island",
+   "value": "RI total 1,545 sq mi (4,001 km^2) vs 1,583 sq mi",
+   "source": "Wikipedia: Rhode Island",
+   "url": "https://en.wikipedia.org/wiki/Rhode_Island",
+   "ok": true,
+   "note": "Pinned comment now says total area explicitly (RI land area is only 2,678 km^2)"
+  },
+  {
+   "claim": "KO: about 6.8x Seoul",
+   "value": "4,100 / 605.21 = 6.77",
+   "source": "Encyclopedia of Korean Culture",
+   "url": "https://encykorea.aks.ac.kr/Article/E0028073",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "KO: about 2.2x Jeju",
+   "value": "4,100 / 1,850.23 = 2.22",
+   "source": "Encyclopedia of Korean Culture",
+   "url": "https://encykorea.aks.ac.kr/Article/E0051413",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Scene 2 text \"at 3 mph, nonstop\" -> \"at 5 km/h (3.1 mph), nonstop\" so the on-screen 12.8 h checks out; description matched",
+  "KO scene 3: duplicated \"0.003%\" line -> \"지구 육지 중 이만큼\"",
+  "Pinned comment: \"roughly the size of Rhode Island\" -> 1,580 sq mi vs Rhode Island total area 1,545 sq mi",
+  "Sources: UN 2024 wording, land-area and Rhode Island figures"
+ ],
+ "hangul_scan_en": "OK"
+}
