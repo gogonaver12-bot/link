@@ -71,3 +71,29 @@ def test_stats_no_key_reads_nothing(monkeypatch):
     st = load("stats")
     monkeypatch.setattr(st, "http", lambda *a, **k: (_ for _ in ()).throw(AssertionError("키 없이 호출하면 안 됨")))
     assert st.fetch_videos(["aaaaaaaaaaa"]) == {}
+
+
+def test_connect_code_from_url():
+    cn = load("connect")
+    assert cn.code_from("http://localhost/?state=c1&code=4/0AbCd-EF_gh&scope=https://www.googleapis.com/auth/youtube.upload") == "4/0AbCd-EF_gh"
+    assert cn.code_from("4/0AbCdEFghij") == "4/0AbCdEFghij"
+    assert cn.code_from("http://localhost/?error=access_denied") == ""
+
+
+def test_connect_start_and_finish(monkeypatch):
+    cn = load("connect")
+    monkeypatch.setattr(cn, "seal", lambda pk, obj: "SEALED:" + json.dumps(obj, sort_keys=True))
+    r = cn.run("start", "beatscience", "pk", "c123456", "", "cid.apps", "sec")
+    assert r["ok"] and "redirect_uri=http%3A%2F%2Flocalhost" in r["sealed"] and "cid.apps" in r["sealed"] and "sec" not in r["sealed"].replace("select", "")
+    calls = []
+    def fake_post(url, data, headers=None):
+        calls.append(data)
+        return 200, {"refresh_token": "1//rt", "access_token": "at"}
+    r = cn.run("finish", "beatscience", "pk", "c123456", "http://localhost/?code=4/0Xyz-abcdefg&scope=x", "cid.apps", "sec",
+               exchange=fake_post, title=lambda a: "Bit science")
+    assert r["ok"] and r["channel_title"] == "Bit science" and "1//rt" in r["sealed"] and "1//rt" not in json.dumps({k: v for k, v in r.items() if k != "sealed"})
+    assert calls[0]["code"] == "4/0Xyz-abcdefg" and calls[0]["redirect_uri"] == "http://localhost"
+    r = cn.run("finish", "beatscience", "pk", "c123456", "4/0Xyz-abcdefg", "cid", "sec", exchange=lambda *a, **k: (400, {"error": "invalid_grant"}))
+    assert not r["ok"] and "만료" in r["error"]
+    r = cn.run("start", "beatscience", "pk", "c123456", "", "", "")
+    assert not r["ok"] and "Secrets" in r["error"]

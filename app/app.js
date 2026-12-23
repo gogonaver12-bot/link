@@ -769,6 +769,7 @@ function upQueueBlock() {
       <div class="grow"><div class="t clamp2">${esc(it.title_edit || it.title)}</div>
       <div class="m"><span class="dot ${dot}"></span>${lb} · ${esc(seriesName(it.source))}</div>
       ${it.status === "failed" && it.error ? `<div class="m" style="color:var(--bad,#d33)">${esc(it.error)}</div>` : ""}
+      ${it.status === "failed" && /연결 키/.test(it.error || "") ? `<button class="btn small" style="margin-top:6px" data-ytc="${esc(it.channel || chOf(it))}">폰으로 채널 연결</button>` : ""}
       ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
       ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
@@ -792,13 +793,102 @@ function upSheet(id) {
   <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">폰 유튜브 앱으로 직접 올리기</button>
   <p class="note">'이 영상 올리기'는 이 한 편만 올려요. 같은 영상은 두 번 올라가지 않아요.</p>`;
 }
-const upHelpSheet = () => `<h3>채널 연결하는 법</h3>
-  <p class="sub" style="margin:0">예전 숏츠를 올리던 자비스 구글 통로를 그대로 써요. 채널마다 한 번씩만 하면 돼요.</p>
+const upHelpSheet = () => { const pend = ytcGet();
+  return `<h3>채널 연결하는 법</h3>
+  <p class="sub" style="margin:0">채널마다 한 번만 하면 돼요. 연결된 채널은 '연결됨'으로 보여요.</p>
+  ${pend && pend.url ? `<div class="card alert" style="margin-top:12px"><b>${esc(chName(pend.ch))} 연결이 중간에 멈춰 있어요</b>
+    <button class="btn" data-ytcresume="1" style="width:100%;margin-top:10px">이어서 하기</button></div>` : ""}
+  <div class="section-title"><h2>폰으로 연결 (PC 없어도 돼요)</h2></div>
+  <div class="card">${UPCH.map((c) => { const l = upLinked(c.key);
+    return `<div class="row"><div class="grow"><div class="t">${esc(chName(c.key))}</div><div class="m">${l === true ? "연결됨" : l === false ? "아직 연결 안 됨" : "연결 상태 확인 못 함"}</div></div>
+      <button class="btn small${l === true ? " ghost" : ""}" data-ytc="${esc(c.key)}">${l === true ? "다시 연결" : "폰으로 연결"}</button></div>`; }).join("")}</div>
+  <p class="note">구글 로그인 → 채널 고르고 허용 → 뜨는 주소를 복사해 붙여넣기 → 키는 자동으로 GitHub 금고에 들어가요.</p>
+  <details class="more-box"><summary>PC로 연결하기 <span>PC가 있을 때</span></summary>
   <ol class="steps-ol">
   <li><b>PC에서:</b> 링크 메인 저장소 tools/google_login 폴더의 ${UPCH.filter((c) => c.sources && c.sources.length).map((c) => `<b>google_login_${esc(c.key)}.bat</b>`).join(", ")} 더블클릭 → 브라우저에서 그 채널 선택 → 허용</li>
   <li>키는 GitHub에 자동 저장돼요. 자동 저장이 안 되면 창에 나온 값을 ${UPCH.map((c) => `<button class="btn small ghost" data-sec="YT_REFRESH_${esc(c.key.toUpperCase())}">YT_REFRESH_${esc(c.key.toUpperCase())}</button>`).join(" ")} 에 붙여넣기</li>
-  </ol>
-  <p class="note">하루 약 6편까지 올라가요(구글 하루 한도). 폰 유튜브 앱으로 직접 올리기는 연결 없이 언제나 돼요.</p>`;
+  </ol></details>
+  <p class="note">하루 약 6편까지 올라가요(구글 하루 한도). 폰 유튜브 앱으로 직접 올리기는 연결 없이 언제나 돼요.</p>`; };
+
+/* ───────── 폰만으로 채널 연결: Actions(yt-connect)가 구글 로그인 주소·키를 이 폰만 열 수 있게 봉인해 돌려줌 ───────── */
+const ytcGet = () => { try { return JSON.parse(store.get("ytconnect") || "null"); } catch { return null; } };
+const ytcSet = (v) => store.set("ytconnect", v ? JSON.stringify(v) : "");
+const b64e = (u8) => { let x = ""; u8.forEach((b) => { x += String.fromCharCode(b); }); return btoa(x); };
+const b64d = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function sealOpen(sealed, pkB64, skB64) {  // libsodium sealed box 열기 (putSecret과 같은 방식의 반대)
+  const c = b64d(sealed), epk = c.slice(0, 32), box = c.slice(32), pk = b64d(pkB64);
+  const m = nacl.box.open(box, blake2b(new Uint8Array([...epk, ...pk]), null, 24), epk, b64d(skB64));
+  if (!m) throw new Error("열기 실패");
+  return JSON.parse(new TextDecoder().decode(m));
+}
+async function ytcRun(step, P, code = "") {
+  await gh(`/repos/${REPO}/actions/workflows/yt-connect.yml/dispatches`, { method: "POST",
+    body: JSON.stringify({ ref: "main", inputs: { step, channel: P.ch, pk: P.pk, req: P.req, code } }) });
+  for (let n = 0; n < 40; n++) {  // 보통 40초~1분 30초
+    await wait(5000);
+    try { const f = await gh(`/repos/${REPO}/contents/data/yt_connect.json?ref=main&t=${Date.now()}`);
+      const j = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g, "")))));
+      if (j.req === P.req && j.step === step) return j; } catch { /* 아직 없음 */ }
+  }
+  throw new Error("시간 초과");
+}
+const ytcWaitSheet = (t) => `<h3>${esc(t)}</h3><div class="skeleton" style="height:8px"></div><p class="note">1분쯤 걸려요. 이 화면을 그대로 두세요.</p>`;
+const ytcCodeSheet = (P) => `<h3>${esc(chName(P.ch))} 연결 · 2단계</h3>
+  <ol class="steps-ol">
+  <li>아래 <b>구글 로그인 열기</b>를 누르고, <b>${esc(chName(P.ch))}</b> 채널(계정)을 골라 <b>허용</b>을 눌러요.</li>
+  <li>'사이트에 연결할 수 없음' 같은 화면이 떠도 정상이에요. <b>주소창의 주소(localhost로 시작)를 길게 눌러 전체 복사</b>해요.</li>
+  <li>이 앱으로 돌아와 아래 칸에 붙여넣고 <b>연결 마치기</b>를 눌러요.</li></ol>
+  <a class="btn" href="${esc(P.url)}" target="_blank" rel="noopener" style="width:100%">구글 로그인 열기</a>
+  <div class="field"><label>복사한 주소 붙여넣기</label><textarea id="ytcCode" rows="3" placeholder="http://localhost/?state=...&code=..."></textarea></div>
+  <button class="btn" id="ytcFinish" style="width:100%">연결 마치기</button>
+  <button class="btn ghost" data-ytc="${esc(P.ch)}" style="width:100%;margin-top:8px">처음부터 다시</button>
+  <p class="note">구글이 '확인되지 않은 앱'이라고 하면 '고급' → '이동'을 누르면 돼요. 주소 속 코드는 몇 분 안에 한 번만 쓸 수 있어요.</p>`;
+async function ytcStart(ch) {
+  if (!token()) return openSheet(noTokenSheet(""));
+  openSheet(ytcWaitSheet("권한 확인 중"));
+  await refreshSecrets();
+  if (SECRETS === null) return openSheet(secretPermSheet());
+  try {
+    await loadJs("vendor/nacl-fast.min.js"); await loadJs("vendor/blake2b.js");
+    const kp = nacl.box.keyPair();
+    const P = { ch, req: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), pk: b64e(kp.publicKey), sk: b64e(kp.secretKey) };
+    ytcSet(P);
+    openSheet(ytcWaitSheet(`${chName(ch)} 구글 로그인 주소 만드는 중`));
+    const r = await ytcRun("start", P);
+    if (!r.ok) { ytcSet(null); return openSheet(`<h3>연결 준비 실패</h3><p class="note">${esc(r.error || "")}</p>`); }
+    P.url = sealOpen(r.sealed, P.pk, P.sk).url; ytcSet(P);
+    openSheet(ytcCodeSheet(P));
+  } catch (e) {
+    const c = String(e.message).slice(0, 3);
+    openSheet(/^(401|403|404)$/.test(c) ? tokenFixSheet(c) : `<h3>잠시 후 다시 해 주세요</h3><p class="note">${esc(e.message)}</p>`);
+  }
+}
+async function ytcFinish() {
+  const P = ytcGet(); if (!P || !P.url) return toast("처음부터 다시 해 주세요");
+  const txt = ($("#ytcCode").value || "").trim();
+  const m = /[?&]code=([^&#\s]+)/.exec(txt);
+  if (!m) return toast("'code=' 가 들어 있는 주소 전체를 붙여넣어 주세요");
+  openSheet(ytcWaitSheet("구글 키 받아서 금고에 넣는 중"));
+  try {
+    await loadJs("vendor/nacl-fast.min.js"); await loadJs("vendor/blake2b.js");
+    const r = await ytcRun("finish", P, decodeURIComponent(m[1]));
+    if (!r.ok) { P.url = ""; ytcSet(null); return openSheet(`<h3>연결 실패</h3><p class="note">${esc(r.error || "")}</p><button class="btn" data-ytc="${esc(P.ch)}" style="width:100%">처음부터 다시</button>`); }
+    const v = sealOpen(r.sealed, P.pk, P.sk);
+    await putSecret("YT_REFRESH_" + P.ch.toUpperCase(), v.refresh_token);
+    ytcSet(null); await refreshSecrets();
+    openSheet(`<h3>${esc(chName(P.ch))} 연결 완료</h3><p class="note">구글에서 고른 채널: <b>${esc(v.channel_title || "(이름 확인 못 함)")}</b>. 이름이 다르면 '다시 연결'로 맞는 채널을 골라 주세요.</p>
+      <button class="btn" data-go="#upload" style="width:100%">영상 올리기로 가기</button>`);
+  } catch (e) {
+    const c = String(e.message).slice(0, 3);
+    openSheet(c === "403" || c === "404" ? secretPermSheet() : `<h3>잠시 후 다시 해 주세요</h3><p class="note">${esc(e.message)}</p>`);
+  }
+}
+document.addEventListener("click", (e) => {
+  const y = e.target.closest("[data-ytc]"); if (y) { e.preventDefault(); return ytcStart(y.dataset.ytc); }
+  if (e.target.closest("[data-ytcresume]")) { const P = ytcGet(); return P && P.url ? openSheet(ytcCodeSheet(P)) : null; }
+  if (e.target.id === "ytcFinish") return ytcFinish();
+});
 async function upGo(id) {
   const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
   if (!it || !ch) return toast("채널을 골라 주세요");
@@ -1249,7 +1339,7 @@ document.addEventListener("click", (e) => {
   if (e.target.id === "upGo") return upGo(e.target.dataset.id);
   if (e.target.id === "upShare") return upShare(e.target.dataset.id);
   if (e.target.closest("[data-upbuild]")) return upBuild();
-  if (e.target.closest("[data-uphelp]")) { e.preventDefault(); return openSheet(upHelpSheet()); }
+  if (e.target.closest("[data-uphelp]")) { e.preventDefault(); openSheet(upHelpSheet()); refreshSecrets().then(() => { if (!$("#sheet").hidden && /채널 연결하는 법/.test(($("#sheetBody h3") || {}).textContent || "")) $("#sheetBody").innerHTML = upHelpSheet(); }); return; }
   const sec = e.target.closest("[data-sec]");
   if (sec) { openSheet(secretSheet(sec.dataset.sec)); setTimeout(() => $("#secVal") && $("#secVal").focus(), 50); return; }
   if (e.target.id === "secBtn") return saveSecret(e.target.dataset.name);

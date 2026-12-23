@@ -1,0 +1,41 @@
+name: yt-connect
+# 폰만으로 유튜브 채널 연결: 앱 '영상 올리기 → 채널 연결하는 법 → 폰으로 연결'이 두 번 부른다(start → finish).
+# 결과는 앱이 만든 임시 공개키로 봉인해서 data/yt_connect.json 에 적고, 앱이 열어서 Secrets(YT_REFRESH_<채널>)에 넣는다.
+on:
+  workflow_dispatch:
+    inputs:
+      step: { description: "start / finish", default: "start" }
+      channel: { description: "채널 키 (beatscience 등)", default: "" }
+      pk: { description: "앱이 만든 임시 공개키 (base64)", default: "" }
+      req: { description: "요청 id", default: "" }
+      code: { description: "구글 허용 뒤 localhost 주소 (finish 때만, 한 번 쓰면 끝)", default: "" }
+
+permissions: { contents: write }
+concurrency: { group: yt-connect, cancel-in-progress: false }
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1 }
+      - run: python3 -m pip install -q pynacl
+      - name: connect
+        env:
+          STEP: ${{ github.event.inputs.step }}
+          CHANNEL: ${{ github.event.inputs.channel }}
+          PK: ${{ github.event.inputs.pk }}
+          REQ: ${{ github.event.inputs.req }}
+          CODE: ${{ github.event.inputs.code }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+        run: python3 tools/yt_upload/connect.py
+      - name: save result
+        run: |
+          git config user.name "yt-connect"
+          git config user.email "yt-connect@users.noreply.github.com"
+          git add data/yt_connect.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "yt-connect: result"
+          for i in 1 2 3 4; do git pull --rebase -X theirs -q origin main && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }; done
