@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:07:51+00:00",
+ "updated": "2026-12-23T19:07:55+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1782,31 +1782,6 @@
    "added": "2026-12-23T02:53:41+00:00",
    "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe",
    "channel": "beatscience"
-  },
-  {
-   "id": "bsci-whatif07-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif07/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif07/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif07/thumb.png",
-   "title": "What if all 8 billion people jumped at once? | What If #7",
-   "description": "If all 8 billion people jumped at the same moment, Earth would move about 0.00000000000004 m, thousands of times smaller than an atom.\n\nAll of us together weigh at most about 1.1 trillion pounds (counting everyone as an average adult). Earth is about 12 trillion times heavier.\nSo Earth gets pushed down by about 4e-14 m: an atom is ~2,500x wider. That is about 25 protons in a row.\nWhen we land, Earth springs right back. The landing energy (~600 tons of TNT) is spread across the whole planet.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #8: What if Earth stopped orbiting the Sun?\n\nSubscribe so you never miss the next one.\n\nSources\n• UN World Population Prospects 2024: nearly 8.2 billion people by mid-2024\n• Walpole et al. 2012, BMC Public Health: average adult body mass about 62 kg; Earth mass 5.972e24 kg (NASA)\n• Centre of mass: Earth shift = m/(M+m) x 0.5 m = 4e-14 m; hydrogen atom ~1.06e-10 m (2 Bohr radii), proton ~1.68e-15 m (CODATA charge radius 0.84 fm)\n\n#everyonejumpsatonce #physics #whatif #science #space",
-   "tags": [
-    "everyone jumps at once",
-    "physics",
-    "earth",
-    "what if",
-    "science",
-    "space",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
   },
   {
    "id": "bsci-whatif11-en",
@@ -3998,6 +3973,37 @@
     "at": "2026-12-23T19:02:11+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif07-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif07/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif07/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif07/thumb.png",
+   "title": "What if all 8 billion people jumped at once? | What If #7",
+   "description": "If all 8 billion people jumped at the same moment, Earth would move about 0.00000000000004 m, thousands of times smaller than an atom.\n\nAll of us together weigh at most about 1.1 trillion pounds (counting everyone as an average adult). Earth is about 12 trillion times heavier.\nSo Earth gets pushed down by about 4e-14 m: an atom is ~2,500x wider. That is about 25 protons in a row.\nWhen we land, Earth springs right back. The landing energy (~600 tons of TNT) is spread across the whole planet.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #8: What if Earth stopped orbiting the Sun?\n\nSubscribe so you never miss the next one.\n\nSources\n• UN World Population Prospects 2024: nearly 8.2 billion people by mid-2024\n• Walpole et al. 2012, BMC Public Health: average adult body mass about 62 kg; Earth mass 5.972e24 kg (NASA)\n• Centre of mass: Earth shift = m/(M+m) x 0.5 m = 4e-14 m; hydrogen atom ~1.06e-10 m (2 Bohr radii), proton ~1.68e-15 m (CODATA charge radius 0.84 fm)\n\n#everyonejumpsatonce #physics #whatif #science #space",
+   "tags": [
+    "everyone jumps at once",
+    "physics",
+    "earth",
+    "what if",
+    "science",
+    "space",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T19:07:55+00:00",
+   "method": "google",
+   "youtube_id": "DzVmKjt1jYQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/DzVmKjt1jYQ"
   },
   {
    "id": "bsci-whatif08-en",
