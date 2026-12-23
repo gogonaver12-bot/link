@@ -1,0 +1,101 @@
+{
+ "ep": 10,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Light circles Earth about 7.5 times per second",
+   "value": "299,792.458 / 40,075 = 7.48",
+   "source": "SI definition of c; equatorial circumference 40,075 km",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "24,901 miles per lap",
+   "value": "40,075.017 km x 0.62137 = 24,901 mi",
+   "source": "Python calculation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Light reaches the Moon in 1.28 s; round trip 2.56 s",
+   "value": "384,400 km / c = 1.282 s",
+   "source": "NASA Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Scientists still time the round trip with lasers",
+   "value": "Lunar laser ranging (Apollo retroreflectors)",
+   "source": "NASA Moon Fact Sheet context / lunar laser ranging",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": "Wording fixed (was ungrammatical)"
+  },
+  {
+   "claim": "Sunlight takes 8 min 19 s (shown as \"8 min ago\")",
+   "value": "149,597,870.7 km / c = 499.0 s",
+   "source": "IAU AU definition + c",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Light reaches Neptune in about 4 h 10 min",
+   "value": "30.07 AU x 499.0 s = 15,005 s = 4 h 10 min",
+   "source": "NASA Neptune Fact Sheet (30.069 AU)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Jupiter about 43 min",
+   "value": "5.2038 AU x 499 s = 2,597 s",
+   "source": "NASA planetary fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "ok": true,
+   "note": "NASA: 5.2034 AU"
+  },
+  {
+   "claim": "Proxima Centauri is about 4.25 light-years away",
+   "value": "4.2465 ly",
+   "source": "NASA Science",
+   "url": "https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system",
+   "ok": true,
+   "note": "META said 4.24 while screen showed 4.25; aligned to 4.25 (NASA page value, correct rounding of 4.2465)"
+  },
+  {
+   "claim": "Milky Way is about 100,000 light-years across",
+   "value": "100,000 ly",
+   "source": "NASA Science",
+   "url": "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Nothing with mass can reach light speed",
+   "value": "special relativity",
+   "source": "Standard physics",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "At 99.99% c your clock runs ~71x slower; trip to Proxima feels like ~22 days",
+   "value": "gamma = 70.71; 4.2465/0.9999/70.71 yr = 21.9 d",
+   "source": "Python calculation (special relativity, cruise only, no acceleration phase)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Scene 2 text \"Round trip: lasers / still time this today\" (ungrammatical) -> \"Scientists still time it / with lasers today\"",
+  "Scene 5 text \"Mass can never reach light speed\" -> \"Nothing with mass can reach it\"",
+  "Description/source Proxima distance 4.24 -> about 4.25 light-years to match the on-screen 4.25 and NASA (en and ko)"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,92 @@
+{
+ "ep": 9,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Antarctic ice sheet holds about 58 m (190 ft) of sea level",
+   "value": "57.9 m (shown 190 ft)",
+   "source": "NSIDC Ice Sheet Quick Facts",
+   "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
+   "ok": true,
+   "note": "NSIDC: about 58 m (190 ft); BedMachine 57.9 m used in code"
+  },
+  {
+   "claim": "Greenland ice sheet holds about 7.4 m (24 ft)",
+   "value": "7.42 m",
+   "source": "NSIDC Ice Sheet Quick Facts",
+   "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Mountain glaciers hold about 0.3 m (13 in)",
+   "value": "0.32 m",
+   "source": "Farinotti et al. 2019 via WSL news release",
+   "url": "https://www.wsl.ch/en/news/ice-volume-of-glaciers-worldwide-calculated-anew/",
+   "ok": true,
+   "note": "WSL: up to ~30 cm; paper 0.32 ± 0.08 m"
+  },
+  {
+   "claim": "Total sea-level rise about 215 ft (66 m)",
+   "value": "57.9+7.42+0.32 = 65.6 m = 215 ft",
+   "source": "Sum of NSIDC/BedMachine/Farinotti values; matches National Geographic 216 ft",
+   "url": "https://www.nationalgeographic.com/magazine/article/rising-seas-ice-melt-new-shoreline-maps",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Estimates range 215-230 ft (66-70 m)",
+   "value": "USGS ~70 m (~230 ft); NatGeo 216 ft",
+   "source": "USGS FAQ",
+   "url": "https://www.usgs.gov/faqs/how-would-sea-level-change-if-all-glaciers-melted",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Enough to swallow a 22-story building",
+   "value": "65.6 m / 3 m per floor = 21.9",
+   "source": "Python calculation (3 m per floor assumption)",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Antarctica is ~88% of the rise",
+   "value": "57.9/65.6 = 88%",
+   "source": "Python calculation from NSIDC values",
+   "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Floating sea ice barely changes sea level (already displaces its own weight)",
+   "value": "ice 0.917 g/cm3; seawater 1.025",
+   "source": "USGS Water Science School (ice density, ~90% of iceberg below water)",
+   "url": "https://www.usgs.gov/water-science-school/science/water-density",
+   "ok": true,
+   "note": "Melting all floating ice adds only a few cm (fresh vs salt water); \"barely\" is accurate"
+  },
+  {
+   "claim": "A full melt would take thousands of years",
+   "value": "more than 5,000 years",
+   "source": "National Geographic",
+   "url": "https://www.nationalgeographic.com/magazine/article/rising-seas-ice-melt-new-shoreline-maps",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Antarctica's ice is nearly 3 miles (4.9 km) thick at its thickest",
+   "value": "nearly 4.9 km",
+   "source": "NSIDC Ice Sheet Quick Facts",
+   "url": "https://nsidc.org/learn/parts-cryosphere/ice-sheets/ice-sheet-quick-facts",
+   "ok": true,
+   "note": "Fixed from 4.8 km"
+  }
+ ],
+ "fixes": [
+  "Pinned comment bonus: ice thickness 4.8 km -> nearly 4.9 km (3 mi) per NSIDC (en and ko)",
+  "Source line: Antarctic \"~58-60 m\" -> \"~58 m (190 ft)\" per NSIDC (en and ko)"
+ ],
+ "hangul_scan_en": "OK"
+}

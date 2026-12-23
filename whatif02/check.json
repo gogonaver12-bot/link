@@ -40,12 +40,15 @@
   "title_score": 94
  },
  "facts": {
-  "tide_left_fraction": 0.3151,
+  "tide_ratio_sun_moon_calc": 0.4595,
+  "tide_left_vs_average": 0.46,
+  "tide_left_vs_spring": 0.3151,
   "moon_distance_km": 384400,
   "moon_distance_mi": 238855.0863
  },
  "checks": [
-  "Sun tidal force is 0.46 of the Moon tidal force -> without the Moon tides are 0.46/1.46 = 0.315 (about 1/3) of today",
+  "Tidal force ratio Sun/Moon = (1.988e30/7.342e22) x (384,400/149,597,871)^3 = 0.459",
+  "Without the Moon only the Sun tide is left: 0.46 of an average Moon-driven tide, 0.46/1.46 = 0.32 of a spring tide -> under half either way",
   "Moon distance 384,400 km = 238,855 miles"
  ]
 }

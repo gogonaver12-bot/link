@@ -1,0 +1,67 @@
+{
+ "ep": 6,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Neutron star: ~1.4 solar masses, ~15 miles (24 km) wide, city-sized",
+   "value": "radius ~12 km",
+   "source": "NASA Science 'Neutron Stars Are Weird!' (up to 2 solar masses, city-size)",
+   "url": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Density ~4e17 kg/m^3; teaspoon (5 mL) weighs more than 2 billion tons (2.2 billion US tons)",
+   "value": "1.4 Msun / (4/3 pi 12 km^3) = 3.85e17; 4e17 x 5e-6 = 2.0e12 kg",
+   "source": "computed; NASA sugar cube ~1e12 kg implies even more",
+   "url": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+   "ok": true,
+   "note": "'more than' wording is conservative"
+  },
+  {
+   "claim": "About 6,000 Empire State Buildings; each ~365,000 tons",
+   "value": "2.0e12 kg / (365,000 x 907.18 kg) = 6,040",
+   "source": "Empire State Building official facts",
+   "url": "https://www.esbnyc.com/about/facts-figures",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About 4x the weight of all 8 billion humans",
+   "value": "8.2e9 x 62 kg = 5.08e11 kg -> 3.9x (children lighter, so real ratio a bit higher)",
+   "source": "UN WPP 2024 (nearly 8.2 billion); Walpole et al. 2012 (62 kg average adult)",
+   "url": "https://www.biomedcentral.com/1471-2458/12/439",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Densest matter we can see",
+   "value": "densest material we can directly observe",
+   "source": "NASA Science",
+   "url": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Some spin 716 times a second",
+   "value": "PSR J1748-2446ad: 43,000 per minute = 716.7 Hz",
+   "source": "NASA Science",
+   "url": "https://science.nasa.gov/universe/neutron-stars-are-weird/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Outside the star it would blow apart",
+   "value": "no gravity to confine nuclear-density matter",
+   "source": "physics",
+   "url": "",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Population updated 8.1 -> 8.2 billion (UN WPP 2024); pulsar and population sources made explicit; no on-screen text change needed; re-packaged"
+ ],
+ "hangul_scan_en": "OK"
+}

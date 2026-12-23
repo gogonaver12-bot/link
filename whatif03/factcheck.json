@@ -1,0 +1,75 @@
+{
+ "ep": 3,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Sunlight takes 8 min 19 s to reach Earth",
+   "value": "149,597,870.7 / 299,792.458 = 499.0 s",
+   "source": "IAU AU, NASA Earth fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Gravity changes travel at light speed, so Earth keeps orbiting for the same 8 min 19 s",
+   "value": "GR / GW170817",
+   "source": "Live Science (Cronin, MIT)",
+   "url": "https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Earth flies off in a straight line at 66,616 mph",
+   "value": "29.78 km/s x 3600 = 107,208 km/h = 66,616 mph",
+   "source": "NASA Earth fact sheet (mean orbital velocity 29.78 km/s)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Scene 2 time-lapse: 2.57 million km/day, crosses Mars-orbit circle ~day 67",
+   "value": "sqrt(1.524^2-1) AU / 2.573e6 km/day = 66.9 d",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The Moon still orbits Earth",
+   "value": "planets fly off in direction of travel; Moon stays bound",
+   "source": "Live Science (Cronin)",
+   "url": "https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Most places drop below freezing in 2 to 3 days",
+   "value": "cools ~36 F (20 C) per day at first; almost whole world subfreezing in 2-3 days",
+   "source": "Live Science (Summers, George Mason Univ.)",
+   "url": "https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Photosynthesis stops; deep-sea vent life could hang on",
+   "value": "chemosynthetic microbes survive",
+   "source": "Live Science (Summers)",
+   "url": "https://www.livescience.com/planet-earth/what-would-happen-to-earth-if-the-sun-suddenly-vanished",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The Sun holds 99.8% of the solar system's mass (pinned comment)",
+   "value": "99.8%",
+   "source": "NASA Science, Sun facts",
+   "url": "https://science.nasa.gov/sun/facts",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "No on-screen errors found. Sources expanded with the specific Live Science quotes and NASA 99.8% fact; re-packaged"
+ ],
+ "hangul_scan_en": "OK"
+}

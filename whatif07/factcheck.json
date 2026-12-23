@@ -1,0 +1,68 @@
+{
+ "ep": 7,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "World population ~8.2 billion (title: 8 billion)",
+   "value": "nearly 8.2 billion by mid-2024",
+   "source": "UN World Population Prospects 2024",
+   "url": "https://news.un.org/en/story/2024/07/1151971",
+   "ok": true,
+   "note": "was 8.1 billion"
+  },
+  {
+   "claim": "Average adult ~137 lb (62 kg)",
+   "value": "62 kg x 2.20462 = 136.7 lb",
+   "source": "Walpole et al. 2012, BMC Public Health",
+   "url": "https://www.biomedcentral.com/1471-2458/12/439",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Total ~1.1 trillion lb (ko 5천억 kg)",
+   "value": "8.2e9 x 62 = 5.08e11 kg = 1.12e12 lb",
+   "source": "computed; generous upper estimate (everyone as adult)",
+   "url": "",
+   "ok": true,
+   "note": "body now says 'at most'"
+  },
+  {
+   "claim": "Earth pushed down ~0.00000000000004 m (~1.7 trillionths of an inch)",
+   "value": "m/(M+m) x 0.5 m = 4.26e-14 m = 1.68e-12 in",
+   "source": "computed, Earth mass 5.9722e24 kg (NASA)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "An atom is ~2,500x wider; about 25 protons in a row",
+   "value": "1.06e-10/4.26e-14 = 2,490; 4.26e-14/1.68e-15 = 25.3",
+   "source": "Bohr radius and proton charge radius 0.84 fm (CODATA)",
+   "url": "https://physics.nist.gov/cuu/Constants/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Earth ~12 trillion times heavier",
+   "value": "5.9722e24/5.08e11 = 1.17e13",
+   "source": "computed",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Landing ~600 tons of TNT, spread worldwide, no quake",
+   "value": "m g h = 2.49e12 J / 4.184e9 = 596 t",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Population 8.1 -> 8.2 billion (UN WPP 2024): landing energy 590 -> 600 t TNT, other rounded screen values unchanged",
+  "Description now says total weight is 'at most' ~1.1 trillion lb (everyone counted as an average adult); sources cite CODATA proton radius; re-packaged"
+ ],
+ "hangul_scan_en": "OK"
+}

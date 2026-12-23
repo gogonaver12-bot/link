@@ -40,19 +40,19 @@
   "title_score": 94
  },
  "facts": {
-  "people_mass_kg": 502200000000.0,
+  "people_mass_kg": 508400000000.0,
   "earth_shift_m": 0.0,
   "earth_shift_in": 0.0,
-  "atom_over_shift": 2521.0354,
-  "shift_in_protons": 25.0275,
-  "landing_energy_J": 2463291000000.0,
-  "tnt_tons": 588.7407
+  "atom_over_shift": 2490.2911,
+  "shift_in_protons": 25.3365,
+  "landing_energy_J": 2493702000000.0,
+  "tnt_tons": 596.0091
  },
  "checks": [
-  "8.1e9 people x 62 kg = 5.02e+11 kg (= 1.11e+12 lb)",
-  "Centre of mass stays put: Earth moves m/(M+m) x 0.5 m = 5.02e+11/5.972e+24 x 0.5 = 4.20e-14 m",
-  "Hydrogen atom ~1.06e-10 m wide -> 2,521x the shift; proton ~1.68e-15 m -> shift = 25 protons",
-  "Landing energy m g h = 2.46e+12 J = 589 tons of TNT (4.184e9 J per ton), spread over billions of landings worldwide",
+  "8.2e9 people x 62 kg = 5.08e+11 kg (= 1.12e+12 lb); counting everyone as an average adult is a generous upper estimate",
+  "Centre of mass stays put: Earth moves m/(M+m) x 0.5 m = 5.08e+11/5.972e+24 x 0.5 = 4.26e-14 m",
+  "Hydrogen atom ~1.06e-10 m wide -> 2,490x the shift; proton ~1.68e-15 m -> shift = 25 protons",
+  "Landing energy m g h = 2.49e+12 J = 596 tons of TNT (4.184e9 J per ton), spread over billions of landings worldwide",
   "When everyone lands, the momentum cancels and Earth moves back to where it was"
  ]
 }

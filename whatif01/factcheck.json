@@ -1,0 +1,101 @@
+{
+ "ep": 1,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Equator spins at about 1,040 mph",
+   "value": "40,075 km / 23.9345 h = 1,674 km/h = 1,040 mph",
+   "source": "NASA Earth Fact Sheet (sidereal day 23.9345 h)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": "recomputed in python"
+  },
+  {
+   "claim": "New York (40.71N) moves at 789 mph (title, hook, screen)",
+   "value": "1,674 x cos 40.71 = 1,269 km/h = 788.6 mph",
+   "source": "computed from NASA values",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Seoul moves at 1,327 km/h (ko)",
+   "value": "1,674 x cos 37.57 = 1,327 km/h",
+   "source": "computed",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "1-second stop while bolted down = about 36 G (ko 38 G)",
+   "value": "352.6 m/s / 9.81 = 35.9 G; Seoul 368.6/9.81 = 37.6 G",
+   "source": "computed",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Fighter pilot limit about 9 G",
+   "value": "~9 G with g-suit",
+   "source": "USAF / standard aviation physiology",
+   "url": "https://www.af.mil/",
+   "ok": true,
+   "note": "common reference value"
+  },
+  {
+   "claim": "Speed of sound about 761 mph",
+   "value": "340.3 m/s at 15 C = 1,225 km/h = 761.2 mph",
+   "source": "International Standard Atmosphere",
+   "url": "https://www.grc.nasa.gov/www/k-12/airplane/sound.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Airliner about 559 mph (900 km/h)",
+   "value": "typical cruise Mach ~0.85 at altitude",
+   "source": "standard value",
+   "url": "https://www.grc.nasa.gov/www/k-12/airplane/mach.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Equator winds of 1,040 mph are supersonic (storm rips around the globe)",
+   "value": "supersonic only below ~43 deg latitude",
+   "source": "computed acos(1225/1674)=43.0 deg",
+   "url": "",
+   "ok": true,
+   "note": "screen line changed from \"sweeps the whole planet\" to \"rips around the globe\""
+  },
+  {
+   "claim": "Oceans' equatorial bulge of about 5 miles (8 km) drains toward the poles; equatorial megacontinent",
+   "value": "~8 km water bulge; megacontinent",
+   "source": "Esri ArcUser 2010 (W. Fraczek), 'If the Earth Stood Still'",
+   "url": "https://www.esri.com/news/arcuser/0610/nospin.html",
+   "ok": true,
+   "note": "was 13 miles (21.4 km = solid-Earth equator-pole radius difference), wrong for the water bulge"
+  },
+  {
+   "claim": "No spin: 1 day = 1 year, 6 months day / 6 months night",
+   "value": "solar day equals orbital period when sidereal spin is zero",
+   "source": "orbital geometry",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "North Pole observer barely feels it (pinned comment)",
+   "value": "pole speed ~0",
+   "source": "geometry",
+   "url": "",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Ocean bulge: screen o3 'The 13-mile equator bulge sinks' -> 'The 5-mile ocean bulge flattens'; ko '(약 21km)' -> '(약 8km)'; description and sources updated to Esri 8 km figure (21.4 km is the solid-Earth equator-pole radius difference, not the water bulge)",
+  "Wind line 'sweeps the whole planet' -> 'rips around the globe' (winds are supersonic only below ~43 deg latitude)",
+  "Sources: HowStuffWorks replaced by the Esri primary article; re-rendered both videos and regenerated upload texts"
+ ],
+ "hangul_scan_en": "OK"
+}

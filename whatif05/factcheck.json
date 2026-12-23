@@ -1,0 +1,51 @@
+{
+ "ep": 5,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Gravity: Earth 9.81, Moon 1.62 (17%), Mars 3.71 (38%), Pluto 0.62 (6%) m/s^2",
+   "value": "ratios 16.5%, 37.8%, 6.3%",
+   "source": "NASA NSSDC planetary fact sheets",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Jupiter gravity 24.79 m/s^2 (2.5x), no solid surface",
+   "value": "NSSDC now lists 23.12 equatorial, 25.92 mean, 27.01 polar at 1 bar",
+   "source": "NASA NSSDC Jupiter fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "ok": true,
+   "note": "24.79 is the classic value and lies inside the 23-27 range; jump height 7.8 in (range 7.2-8.4 in)"
+  },
+  {
+   "claim": "Same take-off speed: 1.6 ft on Earth -> 9.9 ft Moon, 4.3 ft Mars, 7.8 in Jupiter, 26 ft Pluto",
+   "value": "h = 0.5 m x 9.81/g",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": "assumption stated in description"
+  },
+  {
+   "claim": "Air time: Moon 3.9 s, Mars 1.7 s, Pluto 10 s",
+   "value": "t = 2 v0 / g, v0 = 3.13 m/s",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Apollo astronauts often hopped instead of walking (pinned comment)",
+   "value": "astronauts tended to hop rather than walk",
+   "source": "ESA, Moving on the Moon",
+   "url": "https://www.esa.int/cs/articles/moving-on-the-moon",
+   "ok": true,
+   "note": "was 'found hopping easier than walking' (not supported by source)"
+  }
+ ],
+ "fixes": [
+  "Pinned-comment bonus reworded to what ESA states ('often hopped instead of walking'); Jupiter source note added (NSSDC 23.1-27.0 range); re-packaged"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,61 @@
+{
+ "ep": 2,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Sun's tidal force is about 46% of the Moon's",
+   "value": "(Ms/Mm)(d_moon/d_sun)^3 = 0.459",
+   "source": "NASA Science, Tides ('a little less than half of the Moon's'); computed",
+   "url": "https://science.nasa.gov/moon/tides",
+   "ok": true,
+   "note": "NOAA tutorial says 'about half'"
+  },
+  {
+   "claim": "Without the Moon, tides shrink to less than half (title: below 50%)",
+   "value": "0.46 of an average Moon-driven tide; 0.315 of a spring tide",
+   "source": "computed from tidal ratio",
+   "url": "https://science.nasa.gov/moon/tides",
+   "ok": true,
+   "note": "was 'about 1/3', true only vs spring tides"
+  },
+  {
+   "claim": "Moon distance 384,400 km (238,855 miles)",
+   "value": "384,400 / 1.609344 = 238,855",
+   "source": "NASA Moon fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "No moonlight, no lunar eclipses, no total solar eclipses",
+   "value": "logical consequence",
+   "source": "",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Without the Moon, tilt could swing 0-45 deg within ~10 million years (up to ~85 deg over far longer)",
+   "value": "0-45 zone crossed in a few to ~10 Myr; full 0-85 range much slower",
+   "source": "Laskar, Joutel & Robutel 1993 Nature; Li & Batygin 2014 ApJ",
+   "url": "https://arxiv.org/pdf/1404.7505",
+   "ok": true,
+   "note": "was '0 to 85 deg over millions of years'"
+  },
+  {
+   "claim": "Moon drifts away about 3.8 cm a year (pinned comment)",
+   "value": "3.8 cm (1.5 in) per year",
+   "source": "NASA JPL, Apollo 11 laser ranging",
+   "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Tides: '1/3' -> 'less than half' on screen (b2, s2a 'Tides: under 1/2'), title 'Tides drop below 50%', hook and body (body notes ~1/3 of spring tides); animation now shrinks to 46%",
+  "Tilt: '0 to 85 deg over millions of years' -> '0 to 45 deg within about 10 million years' on screen, animation clamped to 0-45 deg; body mentions up to 85 deg over far longer; source Li & Batygin 2014 added",
+  "Sources: NOAA 46% (not on NOAA page) replaced by NASA 'a little less than half' + computation; JPL 3.8 cm/yr added"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,67 @@
+{
+ "ep": 8,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Earth would fall into the Sun in about 65 days",
+   "value": "radial free fall to solar surface 64.56 d; P/(4 sqrt2) = 64.57 d",
+   "source": "computed (standard Kepler result); verified by numerical integration (64.56 d)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Earth moves 18.5 mi/s (29.78 km/s)",
+   "value": "29.78/1.609344 = 18.5",
+   "source": "NASA Earth fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Crosses Venus orbit day 41, Mercury orbit day 57",
+   "value": "0.723 AU -> 41.2 d, 0.387 AU -> 57.0 d",
+   "source": "computed; NASA distances 108.2/149.6, 57.9/149.6",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Impact at about 383 miles per second (616 km/s)",
+   "value": "sqrt(2GM(1/R_sun-1/AU)) = 616.2 km/s",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Sunlight x N and Sun looks N x wider",
+   "value": "1/r^2 and 1/r",
+   "source": "geometry",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Sun is 333,000x heavier than Earth",
+   "value": "1.98847e30/5.9722e24 = 332,954",
+   "source": "NASA Sun fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Any planet stopped falls in in about its period / 5.66 (pinned comment)",
+   "value": "4 sqrt2 = 5.657; exact for circular orbits",
+   "source": "Kepler's third law",
+   "url": "",
+   "ok": true,
+   "note": "added 'about'"
+  }
+ ],
+ "fixes": [
+  "Pinned-comment bonus: added 'about' / 'stopped in its tracks' (exact only for circular orbits); re-packaged"
+ ],
+ "hangul_scan_en": "OK"
+}

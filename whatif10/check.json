@@ -58,6 +58,7 @@
   "1 AU 149,597,870.7 km / c = 499.0 s = 8 min 19 s",
   "Jupiter 5.2038 AU x 499.0 s = 2597 s = 43.3 min; Neptune 30.07 AU x 499.0 s = 15005 s = 4.17 h",
   "Lorentz factor at 0.9999c = 1/sqrt(1-0.9999^2) = 70.7; ship time to Proxima = 4.2465/0.9999/70.7 yr = 21.9 days",
-  "Light speed is the trip time for light itself; objects with mass can only approach it"
+  "Light speed is the trip time for light itself; objects with mass can only approach it",
+  "Proxima 4.2465 ly rounds to 4.25 ly (NASA: 4.25 ly)"
  ]
 }

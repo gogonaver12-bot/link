@@ -1,0 +1,75 @@
+{
+ "ep": 4,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Fall through Earth (pole to pole, no air) takes about 38 minutes",
+   "value": "PREM integration 38.18 min = 38 min 11 s",
+   "source": "Klotz 2015, Am. J. Phys. 83, 231 (38 min 11 s)",
+   "url": "https://arxiv.org/abs/1308.1342",
+   "ok": true,
+   "note": "recomputed independently: 38 min 10.8 s"
+  },
+  {
+   "claim": "Uniform-density Earth: 42 minutes",
+   "value": "pi*sqrt(6.371e6/9.81) = 42.2 min",
+   "source": "Klotz 2015 / textbook",
+   "url": "https://arxiv.org/abs/1308.1342",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Top speed at the center about 22,182 mph (35,699 km/h, 9.9 km/s)",
+   "value": "energy integral of PREM gravity: 9.92 km/s (two independent integrations agree to 5 mph)",
+   "source": "computed from PREM (Dziewonski & Anderson 1981)",
+   "url": "https://ar5iv.arxiv.org/html/1308.1342",
+   "ok": true,
+   "note": "no published PREM peak speed found; Klotz gives ~8 km/s for uniform Earth, consistent ordering; hook now says 'about 22,200 mph'"
+  },
+  {
+   "claim": "Faster than the ISS",
+   "value": "ISS ~7.66 km/s (27,576 km/h); NASA rounds to 17,500 mph",
+   "source": "NASA ISS facts",
+   "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Airliner 900 km/h (559 mph)",
+   "value": "typical cruise",
+   "source": "standard",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Round trip 1 h 16 min",
+   "value": "2 x 38.18 = 76.4 min",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "You stop at the far surface and fall back forever without air",
+   "value": "conservative oscillation",
+   "source": "physics",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Any straight chord tunnel takes the same ~42 min in a uniform Earth (pinned comment)",
+   "value": "gravity-train result",
+   "source": "Klotz 2015 (42 min for short trips)",
+   "url": "https://arxiv.org/abs/1308.1342",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Hook: exact '22,182 mph' -> 'about 22,200 mph' (model value); sources note that the PREM peak speed is computed here and ISS speed rounding; re-packaged"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -3,7 +3,7 @@ What if you traveled at light speed? 7.5 laps a second
 At light speed you would lap Earth 7.5 times every second and reach the Moon in 1.28 seconds.
 
 Sunlight takes 8 min 19 s to reach us, and about 4 h 10 min to reach Neptune.
-The nearest star, Proxima Centauri, is 4.24 light-years away. Crossing the Milky Way takes about 100,000 years.
+The nearest star, Proxima Centauri, is about 4.25 light-years away. Crossing the Milky Way takes about 100,000 years.
 The catch: nothing with mass can reach light speed. At 99.99%, your clock runs about 71x slower, so the trip to Proxima feels like 22 days.
 Simplified visuals for education. All art and music are made with code.
 
@@ -14,7 +14,7 @@ Subscribe so you never miss the next one.
 Sources
 • Speed of light: 299,792.458 km/s (exact, SI definition)
 • NASA planetary fact sheets: Moon 384,400 km, 1 AU 149.6 million km, Jupiter 5.20 AU, Neptune 30.07 AU
-• NASA: Proxima Centauri is 4.24 light-years away; the Milky Way is about 100,000 light-years across
+• NASA: Proxima Centauri is about 4.25 light-years away (4.2465 ly); the Milky Way is about 100,000 light-years across
 • Special relativity: time dilation factor 1/sqrt(1 - v²/c²) = 70.7 at 99.99% of c
 
 #lightspeed #speedoflight #whatif #science #space
@@ -22,4 +22,4 @@ Sources
 태그: light speed, speed of light, time dilation, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: Light from the Moon you see tonight is 1.3 seconds old. Where would you go first? 👇 Next: What If #11: What if we built a space elevator?
 관련 동영상: What If #11: What if we built a space elevator?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

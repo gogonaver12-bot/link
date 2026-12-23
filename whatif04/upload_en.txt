@@ -1,6 +1,6 @@
 What if you fell through Earth? 38 minutes to the other side
 
-Jump into a tunnel through Earth and you would reach the other side in about 38 minutes, hitting 22,182 mph at the center.
+Jump into a tunnel through Earth and you would reach the other side in about 38 minutes, hitting about 22,200 mph at the center.
 
 Gravity speeds you up until the center, then slows you down. Real Earth: about 38 min. A uniform Earth would take 42 min.
 Top speed at the center: about 22,182 mph, faster than the ISS.
@@ -14,11 +14,11 @@ Subscribe so you never miss the next one.
 Sources
 • Klotz, A. R. (2015), "The gravity tunnel in a non-uniform Earth", American Journal of Physics 83, 231: 38 min 11 s
 • Dziewonski & Anderson (1981), Preliminary Reference Earth Model (PREM) density profile, integrated here
-• Uniform-density textbook answer: pi*sqrt(R/g) = 42 min; ISS speed 7.66 km/s (NASA)
+• Uniform-density textbook answer: pi*sqrt(R/g) = 42 min (peak ~8 km/s); PREM peak speed computed here: 9.9 km/s; ISS ~7.66 km/s (NASA: about 17,500 mph)
 
 #gravitytunnel #holethroughearth #whatif #science #space
 
 태그: gravity tunnel, hole through earth, physics, what if, science, space, earth, pixel art, science shorts
 고정 댓글: Bonus: Every straight tunnel between two points on Earth takes the same ~42 minutes in a uniform Earth. Would you take the trip? 👇 Next: What If #5: What if you jumped on other planets?
 관련 동영상: What If #5: What if you jumped on other planets?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

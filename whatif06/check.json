@@ -47,7 +47,7 @@
   "teaspoon_us_tons": 2204622621.8488,
   "esb_metric_t": 331122.4301,
   "n_empire_state": 6040.062,
-  "x_all_humans": 3.9825,
+  "x_all_humans": 3.9339,
   "diameter_km": 24.0,
   "diameter_mi": 14.9129
  },
@@ -56,7 +56,7 @@
   "Teaspoon 5 mL = 5e-6 m^3 -> 4e17 x 5e-6 = 2.00e+12 kg = 2.0 billion metric tons = 2.2 billion US tons",
   "NASA: one sugar cube of neutron star material would weigh about 1 trillion kg (consistent: a teaspoon is a few sugar cubes)",
   "Empire State Building ~365,000 US tons (esbnyc.com) = 331,122 t -> 2.00e+12 / 3.311e+08 = 6,040 buildings (~6,000)",
-  "All humans ~8.1e9 x 62 kg = 5.02e+11 kg -> teaspoon is 4.0x heavier",
+  "All humans ~8.2e9 x 62 kg (upper estimate; children weigh less, so the real ratio is a bit higher) = 5.08e+11 kg -> teaspoon is 3.9x heavier",
   "Outside a neutron star there is no gravity to hold the matter at nuclear density, so it would expand explosively"
  ]
 }
