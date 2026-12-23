@@ -33,11 +33,16 @@ def main():
     for i, sc in enumerate(ep["scenes"]):
         voice, rate, pitch, fx = role_voice(sc.get("role", "narr"), narr)
         mp3 = vd / f"{sc['id']}.mp3"; wav = vd / f"{sc['id']}.wav"
-        for attempt in range(4):
+        for attempt in range(6):
             try:
-                asyncio.run(tts(sc["line"], voice, rate, pitch, mp3)); break
+                asyncio.run(tts(sc["line"], voice, rate, pitch, mp3))
+                ok = mp3.exists() and mp3.stat().st_size > 2000 and subprocess.run(
+                    ["ffprobe", "-v", "error", str(mp3)], capture_output=True).returncode == 0
+                if ok: break
+                print("빈 음성, 재시도", sc["id"])
             except Exception as e:
                 print("재시도", sc["id"], e)
+            import time; time.sleep(3 + attempt * 3)
         af = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
         if fx:
             af += "," + fx
