@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:32:23+00:00",
+ "updated": "2026-12-23T18:32:36+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1877,33 +1877,6 @@
     "what if",
     "science",
     "space",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
-   "id": "bsci-whatif08-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif08/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif08/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif08/thumb.png",
-   "title": "What if Earth stopped orbiting? 65 days to the Sun",
-   "description": "If Earth suddenly stopped moving around the Sun, it would fall straight in and hit the Sun in about 65 days.\n\nEarth moves at 18.5 miles per second. Stop that, and nothing keeps it from falling.\nIt crosses Venus's orbit on day 41 and Mercury's on day 57. Sunlight keeps getting stronger as 1/distance².\nOn day 65 it hits the Sun at about 383 miles per second. The Sun, 333,000x heavier, barely notices.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #9: What if all the ice melted?\n\nSubscribe so you never miss the next one.\n\nSources\n• Free-fall time = orbital period / (4 sqrt 2) = 64.6 days (radial Kepler orbit; standard result)\n• NASA fact sheets: Earth orbital speed 29.78 km/s, Venus 0.723 AU, Mercury 0.387 AU, Sun radius 696,000 km, Sun/Earth mass ratio 333,000\n• Impact speed from energy conservation: sqrt(2GM(1/R_sun - 1/AU)) = 616 km/s\n\n#earthfallsintothesun #orbit #whatif #science #space",
-   "tags": [
-    "earth falls into the sun",
-    "orbit",
-    "gravity",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
     "pixel art",
     "science shorts"
    ],
@@ -4008,6 +3981,39 @@
    "youtube_id": "KNOSYbTYhrs",
    "locked_private": false,
    "youtube_url": "https://youtube.com/shorts/KNOSYbTYhrs"
+  },
+  {
+   "id": "bsci-whatif08-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif08/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif08/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif08/thumb.png",
+   "title": "What if Earth stopped orbiting? 65 days to the Sun",
+   "description": "If Earth suddenly stopped moving around the Sun, it would fall straight in and hit the Sun in about 65 days.\n\nEarth moves at 18.5 miles per second. Stop that, and nothing keeps it from falling.\nIt crosses Venus's orbit on day 41 and Mercury's on day 57. Sunlight keeps getting stronger as 1/distance².\nOn day 65 it hits the Sun at about 383 miles per second. The Sun, 333,000x heavier, barely notices.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #9: What if all the ice melted?\n\nSubscribe so you never miss the next one.\n\nSources\n• Free-fall time = orbital period / (4 sqrt 2) = 64.6 days (radial Kepler orbit; standard result)\n• NASA fact sheets: Earth orbital speed 29.78 km/s, Venus 0.723 AU, Mercury 0.387 AU, Sun radius 696,000 km, Sun/Earth mass ratio 333,000\n• Impact speed from energy conservation: sqrt(2GM(1/R_sun - 1/AU)) = 616 km/s\n\n#earthfallsintothesun #orbit #whatif #science #space",
+   "tags": [
+    "earth falls into the sun",
+    "orbit",
+    "gravity",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T18:32:36+00:00",
+   "method": "google",
+   "youtube_id": "XSITDJ22ZG4",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/XSITDJ22ZG4"
   }
  ]
 }
