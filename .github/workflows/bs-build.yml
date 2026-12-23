@@ -4,7 +4,7 @@ name: bs-build
 on:
   push:
     branches: [body-science]
-    paths: ["factory/scripts.json", "episodes/**"]
+    paths: ["factory/**", "episodes/**"]
   workflow_dispatch:
     inputs:
       ids: { description: "편 id 쉼표 구분, 또는 new(대기열에 없는 편 전부)", default: "new" }

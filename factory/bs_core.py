@@ -175,6 +175,9 @@ def frame(fi):
     if T < 0.7:   # 첫 프레임부터 움직임: 살짝 당겨지는 줌 펀치
         z = 1.0 + 0.07 * (1 - (T / 0.7)) ** 2; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
         win = win.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - (WIN_Y1 - WIN_Y0)) // 2, (w2 - W) // 2 + W, (h2 - (WIN_Y1 - WIN_Y0)) // 2 + (WIN_Y1 - WIN_Y0)))
+    if k == len(SPEC['lines']) + 1:   # 끝 질문 줄: 한 번 당겨 찍은 듯 확대(한 화면 3.5초 넘지 않게)
+        z = 1.12; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
+        win = win.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, int((h2 - (WIN_Y1 - WIN_Y0)) * 0.25), (w2 - W) // 2 + W, int((h2 - (WIN_Y1 - WIN_Y0)) * 0.25) + (WIN_Y1 - WIN_Y0)))
     img = Image.new('RGB', (W, H), BLACK)
     if k == 0:   # 훅: 어둡게 + 회색 제목 막대
         win = Image.blend(Image.new('RGB', win.size, BLACK), win, 0.55)
