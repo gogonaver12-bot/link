@@ -1,0 +1,28 @@
+{
+ "beatmachine": {
+  "connected": true,
+  "channel_title": "BitMachine ",
+  "channel_id": "UC-XphmX5NE_ZCUCFMv2vmBg",
+  "handle": "@bitmachine0",
+  "checked_at": "2026-12-23T18:09:39+00:00"
+ },
+ "blocksull": {
+  "connected": true,
+  "channel_title": "블록sull",
+  "channel_id": "UCgCQ_YBSfEhaqYuwoAJ3HJQ",
+  "handle": "@blocksull",
+  "checked_at": "2026-12-23T18:09:39+00:00"
+ },
+ "beatscience": {
+  "connected": true,
+  "channel_title": "Bit science",
+  "channel_id": "UC2FKqGR4lFhu3boTSADdLFw",
+  "handle": "@bitscience-h5x",
+  "checked_at": "2026-12-23T18:09:39+00:00"
+ },
+ "bodyscience": {
+  "connected": false,
+  "error": "연결 키가 아직 없어요",
+  "checked_at": "2026-12-23T18:09:39+00:00"
+ }
+}
