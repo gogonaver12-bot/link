@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:02:13+00:00",
+ "updated": "2026-12-23T19:02:33+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -792,31 +792,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T03:39:58+00:00"
-  },
-  {
-   "id": "body-bs03_stomach_growl",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs03_stomach_growl/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs03_stomach_growl/video.mp4",
-   "thumb_url": "",
-   "title": "배에서 꼬르륵 소리가 나는 진짜 이유 #쇼츠",
-   "description": "배가 비면 약 90분~2시간마다 강한 수축 파도가 위와 장을 쓸어내려요. 속이 비어 공기와 가스가 울리니 소리가 커져요.\n\n꼬르륵, 배고프다는 신호일까요? 사실 청소하는 소리일 때가 많아요. 위와 장이 비어 있으면 약 90분에서 2시간마다 강한 수축 파도가 지나가요. 남은 찌꺼기와 세균을 아래로 싹 밀어내는 거죠. 이걸 이동성 운동 복합체라고 불러요. 속이 비어 공기와 가스만 남으니 빈 통처럼 소리가 크게 울리는 거예요. 배가 불러도 소화하며 소리는 나지만 음식이 소리를 덮어 잘 안 들려요.\n\n출처\n• 공복 시 이동성 운동 복합체(MMC)가 약 90~120분 주기로 위장관을 쓸어내며 꼬르륵 소리의 원인이 됨: https://www.ncbi.nlm.nih.gov/books/NBK551690/\n• 꼬르륵(복명)은 장 속 공기·액체 움직임 소리로, 빈 장에서 더 크게 들림: https://www.scientificamerican.com/article/what-causes-a-stomach-to-growl/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#꼬르륵 #인체상식 #과학",
-   "tags": [
-    "꼬르륵",
-    "배고픔",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "소화",
-    "장",
-    "위"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T18:02:52+00:00"
   },
   {
    "id": "body-bs04_stomach_acid",
@@ -3496,6 +3471,7 @@
    "status": "uploaded",
    "added": "2026-12-23T18:02:52+00:00",
    "channel": "bodyscience",
+   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요",
    "uploaded_at": "2026-12-23T19:02:13+00:00",
    "method": "google",
    "youtube_id": "Yn64E-_D3Ao",
@@ -3541,6 +3517,37 @@
     "at": "2026-12-23T19:02:11+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "body-bs03_stomach_growl",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs03_stomach_growl/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs03_stomach_growl/video.mp4",
+   "thumb_url": "",
+   "title": "배에서 꼬르륵 소리가 나는 진짜 이유 #쇼츠",
+   "description": "배가 비면 약 90분~2시간마다 강한 수축 파도가 위와 장을 쓸어내려요. 속이 비어 공기와 가스가 울리니 소리가 커져요.\n\n꼬르륵, 배고프다는 신호일까요? 사실 청소하는 소리일 때가 많아요. 위와 장이 비어 있으면 약 90분에서 2시간마다 강한 수축 파도가 지나가요. 남은 찌꺼기와 세균을 아래로 싹 밀어내는 거죠. 이걸 이동성 운동 복합체라고 불러요. 속이 비어 공기와 가스만 남으니 빈 통처럼 소리가 크게 울리는 거예요. 배가 불러도 소화하며 소리는 나지만 음식이 소리를 덮어 잘 안 들려요.\n\n출처\n• 공복 시 이동성 운동 복합체(MMC)가 약 90~120분 주기로 위장관을 쓸어내며 꼬르륵 소리의 원인이 됨: https://www.ncbi.nlm.nih.gov/books/NBK551690/\n• 꼬르륵(복명)은 장 속 공기·액체 움직임 소리로, 빈 장에서 더 크게 들림: https://www.scientificamerican.com/article/what-causes-a-stomach-to-growl/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#꼬르륵 #인체상식 #과학",
+   "tags": [
+    "꼬르륵",
+    "배고픔",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "소화",
+    "장",
+    "위"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T18:02:52+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-23T19:02:33+00:00",
+   "method": "google",
+   "youtube_id": "rcRLkuWaYoQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/rcRLkuWaYoQ"
   },
   {
    "id": "dp-ep003-keyboard",
