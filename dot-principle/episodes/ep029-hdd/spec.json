@@ -1,0 +1,70 @@
+{
+  "id": "ep029-hdd",
+  "topic": "하드디스크는 사진을 어디에 새길까 (하드디스크 vs SSD)",
+  "group": "컴퓨터 속",
+  "series": "원리 #29 · 컴퓨터 속",
+  "episode_module": "ep3_hdd",
+  "song": {
+    "bpm": 118.0,
+    "bars": 14,
+    "style": "electric",
+    "seed": 716,
+    "use_shared_beat": true,
+    "from": "beats/f-hdd"
+  },
+  "thumb": {
+    "frame": 380,
+    "line1": "하드디스크 속",
+    "line2": "5nm 위를 난다"
+  },
+  "title": "하드디스크는 1초에 120바퀴? 헤드는 5nm 위를 난다 | 원리 #29",
+  "description": [
+    "다음 원리: 비행기 날개는 왜 접혔다 펴질까?",
+    "",
+    "3.5인치 하드디스크(가로 101.6mm, 길이 약 146mm, 두께 26.1mm)의 뚜껑을 열어 봤어요. 거울 같은 원판(플래터) 3장이 한 축에 꽂혀 7,200rpm, 1초에 120바퀴 돕니다.",
+    "① 팔(액추에이터): 팔 뒤쪽 코일에 전기를 흘리면 자석이 코일을 밀어 팔이 '휙' 돌아요(보이스코일 모터). 전류 방향을 뒤집으면 반대로 돕니다.",
+    "② 헤드: 팔 끝의 0.85mm짜리 슬라이더는 원판에 닿지 않고, 원판이 끌고 가는 공기 쿠션 위 약 5nm(미세먼지 2.5µm의 1/500)에 떠서 납니다. 그 밑을 원판 바깥쪽이 시속 약 108km로 지나가요.",
+    "③ 기록: 원판 표면엔 아주 작은 자석 칸이 트랙을 따라 줄지어 있어요. 쓸 때는 헤드가 칸의 N·S를 뒤집고, 읽을 때는 N·S가 바뀌는 곳을 느껴 1로 읽습니다.",
+    "④ SSD: 움직이는 부품이 하나도 없어요. 낸드 플래시 셀의 절연막에 둘러싸인 칸(플로팅 게이트, 요즘은 질화막 차지 트랩)에 전자를 가둬 0과 1을 저장합니다.",
+    "하드는 자석을 돌리고, SSD는 전자를 가둔다.",
+    "",
+    "HOW A HARD DRIVE WORKS (vs SSD)",
+    "Platters spin at 7,200 rpm (120 turns a second). A voice coil motor swings the arm; the head flies on an air bearing about 5 nm above the surface and flips or senses tiny N/S magnetic regions along each track. An SSD has no moving parts: it traps electrons in NAND flash cells.",
+    "",
+    "실제 비율(3.5인치 규격, 원판 95mm)로 그렸지만 비트 모양·헤드 간격·셀 단면은 이해를 돕기 위해 단순화했습니다. Simplified visuals for education.",
+    "그림과 음악은 모두 코드로 만들었습니다."
+  ],
+  "facts": [
+    {"claim": "보통 데스크톱 하드디스크 원판은 7,200rpm으로 돈다(소비자용 5,400 또는 7,200rpm), 원판은 보통 1~4장", "source": "https://en.wikipedia.org/wiki/Hard_disk_drive", "calc": null},
+    {"claim": "7,200rpm이면 1초에 120바퀴", "source": "계산", "calc": "7200/60"},
+    {"claim": "3.5인치 규격: 폭 101.6mm, 길이 146.05mm, 높이 26.11mm(또는 18.28·19.99mm)", "source": "https://en.wikipedia.org/wiki/List_of_disk_drive_form_factors", "calc": null},
+    {"claim": "팔은 보이스코일 액추에이터로 움직인다", "source": "https://en.wikipedia.org/wiki/Hard_disk_drive", "calc": null},
+    {"claim": "요즘 하드 헤드가 뜨는 높이는 몇 nm(약 5nm)", "source": "https://en.wikipedia.org/wiki/Flying_height", "calc": null},
+    {"claim": "원판은 알루미늄·유리 기판에 코발트 합금 자성막", "source": "https://en.wikipedia.org/wiki/Hard_disk_platter", "calc": null},
+    {"claim": "7,200rpm 3.5인치 원판 바깥쪽 속도 약 67mph", "source": "https://www.tomshardware.com/reviews/understanding-hard-drive-performance,1557-4.html", "calc": null},
+    {"claim": "67mph ≈ 시속 108km", "source": "계산", "calc": "67*1.609344"},
+    {"claim": "PM2.5(미세먼지)는 지름 2.5µm 이하 입자", "source": "https://www.epa.gov/pm-pollution/particulate-matter-pm-basics", "calc": null},
+    {"claim": "틈 5nm는 미세먼지 2.5µm(2,500nm)의 1/500", "source": "계산", "calc": "2500/5"},
+    {"claim": "하드 최대 기록 밀도 약 1.5 Tbit/in², 2013년 3TB 하드 비트 한 칸은 자석 알갱이 약 18개", "source": "https://en.wikipedia.org/wiki/Hard_disk_drive", "calc": null},
+    {"claim": "비트 한 칸 길이: 1.5 Tbit/in², 가로세로비 4로 가정 → 약 10.4nm", "source": "계산", "calc": "(25.4e6**2/1.5e12/4)**0.5"},
+    {"claim": "플래시 셀: 절연막에 둘러싸인 플로팅 게이트에 전자가 갇혀 저장, 차지 트랩 방식은 질화규소막에 전자를 가둠", "source": "https://en.wikipedia.org/wiki/Flash_memory", "calc": null},
+    {"claim": "SSD에는 움직이는 기계 부품이 없다", "source": "https://en.wikipedia.org/wiki/Solid-state_drive", "calc": null},
+    {"claim": "부품 화면 1/244 속도(원판 한 바퀴 = 118bpm 한 마디)", "source": "계산", "calc": "(4*60/118)/(1/120)"},
+    {"claim": "코일 화면 1/488 속도(한 바퀴 = 두 마디)", "source": "계산", "calc": "(8*60/118)/(1/120)"},
+    {"claim": "헤드 화면 1/78,102 속도(박마다 표면 0.196mm)", "source": "계산", "calc": "(4*60/118)*320/(1/120)"},
+    {"claim": "비트 화면 약 1/14.8억 속도(반지름 40mm 트랙에서 박마다 1비트)", "source": "계산", "calc": "(60/118)*(2*3.14159*0.040*120)/((25.4e6**2/1.5e12/4)**0.5*1e-9)"}
+  ],
+  "tags": ["하드디스크", "SSD", "컴퓨터", "작동원리", "howitworks"],
+  "pinned_comment": "덤: 하드 원판의 비트 한 칸은 자석 알갱이 약 18개가 모여 만든 거예요(2013년 3TB 하드 기준). 지금 쓰는 컴퓨터엔 하드가 있나요, SSD만 있나요? 👇",
+  "next": "비행기 날개는 왜 접혔다 펴질까?",
+  "cut_sheet": [
+    {"segment": "real", "bars": "2 (0-2)", "camera": "정면 위(0°/30°) 뚜껑 연 드라이브 전체, 아주 느린 흔들림", "transition": "첫 프레임부터 움직임(제목 카드 없음), 원판 잔상 + 바퀴 수 계산판(1초에 120씩)", "beat_accent": "박마다 팔이 새 트랙으로 '탁' 탐색(0.12초 안에 가서 살짝 넘침) + 헤드 별 + 탐색 클릭, 뒤박 틱, 8분음표마다 스핀들 쉬 소리"},
+    {"segment": "parts", "bars": "1 (2-3)", "camera": "앞 왼쪽 3/4(-45°/30°)로 하드 컷 후 원판·팔 쪽으로 밀어 들어감", "transition": "하드 컷 + 클릭", "beat_accent": "박마다 부품 하나 하늘색 강조(원판 → 스핀들 → 팔 → 보이스코일) + 별, 넷째 박에 덮개 조각이 사라지며 자석이 드러남"},
+    {"segment": "vcm", "bars": "2 (3-5)", "camera": "뒤쪽 위(180°/30°) 코일 확대, 위 자석판·뒷벽 절개", "transition": "매치 컷(넷째 박에 드러난 자석 → 같은 자석 확대)", "beat_accent": "박마다 코일 전류 방향이 뒤집혀 팔이 안쪽↔바깥쪽으로 휙(코일 달아오름 + 힘 화살표 + 버즈)"},
+    {"segment": "fly", "bars": "2 (5-7)", "camera": "옆 낮은 각도(0°/14.5°) 슬라이더 확대, 첫 박 동안 살짝 다가감, 원판 단면이 아래에", "transition": "사운드 리드인(휙) 하드 컷", "beat_accent": "박마다 원판 눈금이 0.196mm씩 휙 지나가며 공기 화살표가 빨라지고 뒤끝 별, 둘째 마디에 확대경이 커지며 '틈 5nm'(반전 자막)"},
+    {"segment": "bits", "bars": "3 (7-10)", "camera": "정면 위(0°/30°) 트랙 5줄, 박마다 비트 한 칸씩 왼쪽으로", "transition": "확대경 속 비트 → 같은 비트 줄 매치 컷", "beat_accent": "1마디 헌 데이터 흐름, 2마디 박마다 쓰기 헤드 번쩍 + 노란 자기장 화살표로 N·S 뒤집기, 3마디 박마다 읽기 헤드 하늘색 별 + 1/0 하나씩"},
+    {"segment": "ssd", "bars": "2 (10-12)", "camera": "앞 왼쪽 3/4(-45°/30°) M.2 SSD, 박마다 살짝 다가감, 오른쪽 위 셀 단면 확대경", "transition": "하드 컷 + 틱(돌던 소리가 뚝 끊김)", "beat_accent": "박마다 낸드 칩 번쩍 + 전자 3개가 터널 산화막을 뚫고 플로팅 게이트로, 둘째 마디는 가득 찬 셀 = 0"},
+    {"segment": "end", "bars": "2 (12-14)", "camera": "첫 장면 구도(0°/30°)로 돌아옴, 원판 잔상", "transition": "하드 컷으로 처음 장면, 끝 1박은 첫 박을 되감아 이음새 없이 반복", "beat_accent": "첫 마디 마지막 자막 + 박마다 탐색, 마지막 마디는 팔이 짧게만 움직여 차분, 구독·좋아요 판 3박 딸깍"}
+  ],
+  "crosscheck": {"facts": "대기(제미나이 wf-facts)", "calc": "make_package 계산 확인"}
+}

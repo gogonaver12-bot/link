@@ -1,114 +1,116 @@
 {
-  "id": "ep014-brake",
-  "topic": "자동차 브레이크 원리",
-  "group": "기계",
-  "episode_module": "ep3_brake",
-  "song": {
-    "bpm": 112,
-    "bars": 13,
-    "style": "drive",
-    "seed": 31,
-    "use_shared_beat": true,
-    "from": "beats/x-brake"
+ "id": "ep014-brake",
+ "topic": "자동차 브레이크 원리",
+ "group": "기계",
+ "episode_module": "ep3_brake",
+ "song": {
+  "bpm": 112,
+  "bars": 13,
+  "style": "drive",
+  "seed": 31,
+  "use_shared_beat": true,
+  "from": "beats/x-brake"
+ },
+ "thumb": {
+  "frame": 455,
+  "line1": "브레이크는",
+  "line2": "어떻게 멈출까?"
+ },
+ "title": "브레이크는 어떻게 차를 멈출까? | 원리 #4",
+ "description": [
+  "페달을 밟으면 마스터 실린더가 브레이크액을 누르고, 그 압력이 관을 따라 바퀴의 캘리퍼까지 똑같이 전해져요.",
+  "압력은 액체 어디서나 같아서(파스칼의 원리), 면적이 4배인 피스톤은 힘도 4배. 10N으로 밀면 40N이 돼요.",
+  "캘리퍼 피스톤이 패드로 디스크 양쪽을 꽉 집으면, 바퀴의 움직임이 마찰로 열이 돼요. 그래서 디스크가 달아오르고, 가운데 날개로 식혀요.",
+  "ABS는 바퀴가 잠기려 하면 1초에 15번까지 압력을 풀었다 잡았다 해서, 미끄러지지 않고 핸들로 피할 수 있게 해 줘요.",
+  "",
+  "HOW CAR BRAKES WORK",
+  "Pedal pressure travels through brake fluid to the caliper (Pascal's law), pads squeeze the disc and friction turns motion into heat. ABS pulses up to 15 times a second so the wheel keeps gripping.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(패드 틈·움직임은 잘 보이게 크게 그림). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다. Visuals and music are made with code."
+ ],
+ "facts": [
+  {
+   "claim": "브레이크액은 압축되지 않는 액체여야 하고, 두 실린더 넓이 차이로 힘이 커짐(예: 마스터 10N → 캘리퍼 40N)",
+   "source": "https://en.wikipedia.org/wiki/Hydraulic_brake",
+   "calc": null
   },
-  "thumb": {
-    "frame": 455,
-    "line1": "브레이크는",
-    "line2": "어떻게 멈출까?"
+  {
+   "claim": "넓이 4배 피스톤이면 힘 4배: 10N → 40N",
+   "source": "계산",
+   "calc": "10*4"
   },
-  "title": "브레이크는 어떻게 차를 멈출까? 디스크가 빨갛게 달아오르는 이유",
-  "description": [
-    "페달을 밟으면 마스터 실린더가 브레이크액을 누르고, 그 압력이 관을 따라 바퀴의 캘리퍼까지 똑같이 전해져요.",
-    "압력은 액체 어디서나 같아서(파스칼의 원리), 면적이 4배인 피스톤은 힘도 4배. 10N으로 밀면 40N이 돼요.",
-    "캘리퍼 피스톤이 패드로 디스크 양쪽을 꽉 집으면, 바퀴의 움직임이 마찰로 열이 돼요. 그래서 디스크가 달아오르고, 가운데 날개로 식혀요.",
-    "ABS는 바퀴가 잠기려 하면 1초에 15번까지 압력을 풀었다 잡았다 해서, 미끄러지지 않고 핸들로 피할 수 있게 해 줘요.",
-    "",
-    "HOW CAR BRAKES WORK",
-    "Pedal pressure travels through brake fluid to the caliper (Pascal's law), pads squeeze the disc and friction turns motion into heat. ABS pulses up to 15 times a second so the wheel keeps gripping.",
-    "",
-    "이해를 돕기 위해 단순화한 그림입니다(패드 틈·움직임은 잘 보이게 크게 그림). Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다. Visuals and music are made with code."
-  ],
-  "facts": [
-    {
-      "claim": "브레이크액은 압축되지 않는 액체여야 하고, 두 실린더 넓이 차이로 힘이 커짐(예: 마스터 10N → 캘리퍼 40N)",
-      "source": "https://en.wikipedia.org/wiki/Hydraulic_brake",
-      "calc": null
-    },
-    {
-      "claim": "넓이 4배 피스톤이면 힘 4배: 10N → 40N",
-      "source": "계산",
-      "calc": "10*4"
-    },
-    {
-      "claim": "작은 피스톤이 16칸 내려가면 넓이 4배인 큰 피스톤은 4칸 올라감(부피 같음)",
-      "source": "계산",
-      "calc": "16/4"
-    },
-    {
-      "claim": "압력 변화는 액체 전체에 똑같이 전해짐(파스칼의 원리), 자동차 브레이크의 힘 증폭에 쓰임",
-      "source": "https://en.wikipedia.org/wiki/Pascal%27s_law",
-      "calc": null
-    },
-    {
-      "claim": "페달은 지렛대로 발 힘을 키움(위키 예: 3배), 그림의 페달도 발판 30칸·푸시로드 10칸",
-      "source": "https://en.wikipedia.org/wiki/Hydraulic_brake",
-      "calc": "30/10"
-    },
-    {
-      "claim": "대부분의 사륜 차량은 진공 부스터(배력 장치)를 씀",
-      "source": "https://en.wikipedia.org/wiki/Hydraulic_brake",
-      "calc": null
-    },
-    {
-      "claim": "캘리퍼는 패드와 피스톤을 담은 부품, 플로팅 캘리퍼는 옆으로 미끄러져 바깥 패드도 디스크에 붙임",
-      "source": "https://en.wikipedia.org/wiki/Disc_brake",
-      "calc": null
-    },
-    {
-      "claim": "디스크는 보통 주철, 두 면 사이에 날개(벤트)가 있거나 구멍이 뚫린 것도 있음",
-      "source": "https://en.wikipedia.org/wiki/Disc_brake",
-      "calc": null
-    },
-    {
-      "claim": "움직임 에너지가 열로 바뀌고, 쓰는 중 디스크가 빨갛게 달아오르는 일도 드물지 않음",
-      "source": "https://en.wikipedia.org/wiki/Disc_brake",
-      "calc": null
-    },
-    {
-      "claim": "ABS는 1초에 15번까지 압력을 풀었다 잡을 수 있음, 바퀴 속도 센서로 바퀴마다 회전을 잼, 급제동 중에도 조향 가능",
-      "source": "https://en.wikipedia.org/wiki/Anti-lock_braking_system",
-      "calc": null
-    },
-    {
-      "claim": "ABS 장면: 112BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/8 속도",
-      "source": "계산",
-      "calc": "15/(112/60)"
-    },
-    {
-      "claim": "첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속",
-      "source": "계산",
-      "calc": "(60/3.6)/1.8/9.81"
-    }
-  ],
-  "tags": [
-    "브레이크",
-    "자동차",
-    "브레이크원리",
-    "ABS",
-    "디스크브레이크",
-    "파스칼의원리",
-    "작동원리",
-    "원리",
-    "과학",
-    "도트",
-    "픽셀아트",
-    "shorts",
-    "pixelart",
-    "howitworks"
-  ],
-  "crosscheck": {
-    "facts": "Gemini(ChatGPT 키 거절로 대신) 2026-12-22: 사실 오류·오해 소지 없음.",
-    "calc": "Groq gpt-oss-120b(NVIDIA 모델 중단으로 대신) 2026-12-22: 모든 식 값 일치. \"1/N 속도\"의 N을 식이 계산함(예: 60.6→1/61)."
+  {
+   "claim": "작은 피스톤이 16칸 내려가면 넓이 4배인 큰 피스톤은 4칸 올라감(부피 같음)",
+   "source": "계산",
+   "calc": "16/4"
+  },
+  {
+   "claim": "압력 변화는 액체 전체에 똑같이 전해짐(파스칼의 원리), 자동차 브레이크의 힘 증폭에 쓰임",
+   "source": "https://en.wikipedia.org/wiki/Pascal%27s_law",
+   "calc": null
+  },
+  {
+   "claim": "페달은 지렛대로 발 힘을 키움(위키 예: 3배), 그림의 페달도 발판 30칸·푸시로드 10칸",
+   "source": "https://en.wikipedia.org/wiki/Hydraulic_brake",
+   "calc": "30/10"
+  },
+  {
+   "claim": "대부분의 사륜 차량은 진공 부스터(배력 장치)를 씀",
+   "source": "https://en.wikipedia.org/wiki/Hydraulic_brake",
+   "calc": null
+  },
+  {
+   "claim": "캘리퍼는 패드와 피스톤을 담은 부품, 플로팅 캘리퍼는 옆으로 미끄러져 바깥 패드도 디스크에 붙임",
+   "source": "https://en.wikipedia.org/wiki/Disc_brake",
+   "calc": null
+  },
+  {
+   "claim": "디스크는 보통 주철, 두 면 사이에 날개(벤트)가 있거나 구멍이 뚫린 것도 있음",
+   "source": "https://en.wikipedia.org/wiki/Disc_brake",
+   "calc": null
+  },
+  {
+   "claim": "움직임 에너지가 열로 바뀌고, 쓰는 중 디스크가 빨갛게 달아오르는 일도 드물지 않음",
+   "source": "https://en.wikipedia.org/wiki/Disc_brake",
+   "calc": null
+  },
+  {
+   "claim": "ABS는 1초에 15번까지 압력을 풀었다 잡을 수 있음, 바퀴 속도 센서로 바퀴마다 회전을 잼, 급제동 중에도 조향 가능",
+   "source": "https://en.wikipedia.org/wiki/Anti-lock_braking_system",
+   "calc": null
+  },
+  {
+   "claim": "ABS 장면: 112BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/8 속도",
+   "source": "계산",
+   "calc": "15/(112/60)"
+  },
+  {
+   "claim": "첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속",
+   "source": "계산",
+   "calc": "(60/3.6)/1.8/9.81"
   }
+ ],
+ "tags": [
+  "브레이크",
+  "자동차",
+  "브레이크원리",
+  "ABS",
+  "디스크브레이크",
+  "파스칼의원리",
+  "작동원리",
+  "원리",
+  "과학",
+  "도트",
+  "픽셀아트",
+  "shorts",
+  "pixelart",
+  "howitworks"
+ ],
+ "crosscheck": {
+  "facts": "Gemini(ChatGPT 키 거절로 대신) 2026-12-22: 사실 오류·오해 소지 없음.",
+  "calc": "Groq gpt-oss-120b(NVIDIA 모델 중단으로 대신) 2026-12-22: 모든 식 값 일치. \"1/N 속도\"의 N을 식이 계산함(예: 60.6→1/61)."
+ },
+ "pinned_comment": "덤: 브레이크액은 물을 빨아들여서 2년쯤마다 갈아 주는 게 보통이에요. ABS 작동하는 '드르륵' 느껴 본 적 있어요?",
+ "next": "시계"
 }

@@ -10,6 +10,17 @@ from lab3d import *
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
+
+# ---------- 쇼츠 화면 배치: 샷을 화면에서 px칸 위로(음수면 아래로) 평행 이동 ----------
+def lift_shot(sh, px, H=480):
+    """(eye, target, fov) 샷을 카메라 위쪽 방향으로 옮겨 그림이 화면에서 px칸 올라가게(정사영 도트 배율 기준)."""
+    if not px: return sh
+    e = np.asarray(sh[0], float); tg = np.asarray(sh[1], float); fv = sh[2]
+    d = e - tg; dist = np.linalg.norm(d); f = -d / dist
+    r = np.cross(f, (0.0, 1.0, 0.0)); r /= np.linalg.norm(r); up = np.cross(r, f)
+    ortho = dist * math.tan(math.radians(fv) / 2); ppu = round((H / 2) / ortho * 2) / 2
+    w = px / ppu
+    return (tuple(e - up * w), tuple(tg - up * w), fv)
 RPM = 1200
 REAL_PERIOD = 60 / RPM / 3          # 날개 3장: 한 장이 다음 장 자리로 가는 시간(1/60초)
 CYCLE_BEATS = 1                      # 한 박마다 날개 한 장이 맨 위를 지남
@@ -658,6 +669,7 @@ def tarrow(d, x0, y0, x1, y1, col, w=3, head=None, ink=True):
 
 def callout(img, s, tx, ty, px, py, col):
     """이름표 + 굵은 지시선(대상 점에 2칸 점)."""
+    ty = min(max(ty, 178), 424)          # 쇼츠: 자막(원본 y ~160) 아래, 아래 가림(440) 위
     im = _pil(img); d = ImageDraw.Draw(im)
     tline(d, [(tx, ty), (px, py)], col * 0.85, w=1)
     d.rectangle([px - 2, py - 2, px + 2, py + 2], fill=INKC); d.rectangle([px - 1, py - 1, px + 1, py + 1], fill=_c(col))
@@ -735,12 +747,15 @@ def shot(target, yaw, elev, dist, fov):
     return (tuple(np.asarray(target, float) + dist * d), tuple(target), fov)
 
 SHOT = {
-    'real0': shot((0.0, 3.62, 0.2), 30, 12, 9.0, 46),
-    'real1': shot((0.0, 3.70, 0.2), 25, 10, 8.6, 46),
+    'real0': shot((0.0, 3.62, 0.2), 30, 12, 10.6, 46),
+    'real1': shot((0.0, 3.70, 0.2), 25, 10, 10.2, 46),
     'blades': shot((0.05, 4.95, 0.45), 38, 13, 6.8, 36),
     'twist': shot((0.05, 4.95, 0.45), 56, 9, 6.6, 36),
     'motor': shot((-0.14, 4.6, -0.16), 33, 21, 2.75, 32),
 }
+# 쇼츠 배치: 위 자막(원본 y 0~150)·아래 가림(원본 y 440~) 피해 기계를 원본 y 약 160~420 안에
+SHOT_LIFT = {'real0': -2, 'real1': -2, 'blades': 30, 'twist': 30, 'motor': 22}
+SHOT = {k: lift_shot(v, SHOT_LIFT.get(k, 0)) for k, v in SHOT.items()}
 
 def drift_shot(sh, t, amp=0.18):
     e, tg, fv = sh
@@ -891,6 +906,11 @@ def draw_blades(cx):
     rot = rot_for(cx)
     fr, Mh = scene_full(cam, rot)
     img = fr.col
+    # 박마다 맨 위를 지나는 순간 날개 3장이 '번쩍'(박 강세)
+    bf = math.exp(-cx.beat_since / 0.07)
+    if bf > 0.05:
+        bm = np.isin(fr.oid, (110, 111, 112))
+        img[bm] = img[bm] * (1 - 0.5 * bf) + M['fanbl'][5] * 0.5 * bf
     air_overlay(fr, Mh, cx)
     fl = math.exp(-cx.beat_since / 0.18)
     im = _pil(img); d = ImageDraw.Draw(im)
@@ -900,13 +920,13 @@ def draw_blades(cx):
     # 맨 위를 지나는 날개: 박마다 반짝
     top = proj1(cam, xf_pts(Mh, np.array([0.0, 15.0, 2.0])))
     if fl > 0.2:
-        rr = 7 + 12 * (1 - fl)
+        rr = 9 + 18 * (1 - fl)
         for aa in np.linspace(0, 2 * math.pi, 8, endpoint=False):
-            tline(d, [(top[0] + rr * 0.55 * math.cos(aa), top[1] + rr * 0.55 * math.sin(aa)), (top[0] + rr * math.cos(aa), top[1] + rr * math.sin(aa))], hx('ffffff'), w=2)
+            tline(d, [(top[0] + rr * 0.45 * math.cos(aa), top[1] + rr * 0.45 * math.sin(aa)), (top[0] + rr * math.cos(aa), top[1] + rr * math.sin(aa))], hx('ffffff') if fl > 0.5 else hx('fee761'), w=3)
     _back(img, im)
     if u < 4 * b:
         pq = proj1(cam, xf_pts(chain(Mh, Rz(blade_ang(1, rot))), np.array(blade_point(0.62, 0.5))))
-        callout(img, '날개', pq[0] - 28, pq[1] + 46, pq[0], pq[1], hx('8ecaf2'))
+        callout(img, '날개', pq[0] - 44, pq[1] + 16, pq[0], pq[1], hx('8ecaf2'))
     elif u < 8 * b:
         pass
     else:
@@ -917,10 +937,10 @@ def draw_blades(cx):
                 A = proj1(cam, xf_pts(Mk, np.array(blade_point(q, -0.1, 0.4)))); B = proj1(cam, xf_pts(Mk, np.array(blade_point(q, 1.1, 0.4))))
                 tline(d, [(A[0], A[1]), (B[0], B[1])], col, w=2)
         _back(img, im)
-        magnifier(img, twist_inset(), 214, 196, 40)
-        ptext(img, '뿌리 34도', 214, 246, hx('feae34'), 12, center=True)
-        ptext(img, '끝 21도', 214, 270, hx('86c8f0'), 12, center=True)
-    cx.tag_xy = (8, 405)
+        magnifier(img, twist_inset(), 214, 212, 40)
+        ptext(img, '뿌리 34도', 214, 262, hx('feae34'), 12, center=True)
+        ptext(img, '끝 21도', 214, 286, hx('86c8f0'), 12, center=True)
+    cx.tag_xy = (8, 380)
     return img
 
 # =====================================================================
@@ -961,7 +981,7 @@ def blade_slab():
 
 SIDE_K = 7.0                      # 단면 그림: 1cm = 7.6칸
 SIDE_X0 = 124                     # 회전면(날개 단면 중심) x
-SIDE_PANEL = (5, 150, 265, 430)   # 실험실 모니터 판
+SIDE_PANEL = (5, 192, 265, 400)   # 실험실 모니터 판
 
 def side_panel(img):
     x0, y0, x1, y1 = SIDE_PANEL
@@ -1008,7 +1028,7 @@ def draw_side(cx):
     SP = SEC_SP * SIDE_K
     kb = cx.beat_since / b
     pulse = math.exp(-cx.beat_since / 0.2)
-    base = 290
+    base = 296
     cys = [base + SP * (j - frac) for j in range(-2, 3)]
     beta_c = beta((SEC_R - R_HUB + 0.3) / (R_BL - R_HUB + 0.3))
     keep = img.copy()
@@ -1052,7 +1072,7 @@ def draw_side(cx):
             tarrow(d, mx - 10, my, mx - 10 - L * 0.8, my, hx('e43b44'), w=4, head=9)     # 날개는 뒤로
     # 각도 표시(처음 2박)
     if u < 2 * b:
-        cy = min(cys, key=lambda c: abs(c - 330))
+        cy = min(cys, key=lambda c: abs(c - 320))
         pts = side_blade_pts(cy)
         top = min(pts, key=lambda p: p[1]); bot = max(pts, key=lambda p: p[1])
         tline(d, [top, bot], hx('fee761'), w=1)
@@ -1068,18 +1088,18 @@ def draw_side(cx):
     ptext(img, '뒤', x0p + 12, y0p + 12, hx('8b9bb4'), 12)
     ptext(img, '앞', x1p - 26, y0p + 12, hx('8b9bb4'), 12)
     if 2 * b <= u < 5 * b:
-        ptext(img, '← 날개는 뒤로', 70, 446, hx('f6757a'), 12, center=True)
-        ptext(img, '공기는 앞으로 →', 200, 446, hx('86c8f0'), 12, center=True)
+        ptext(img, '← 날개는 뒤로', 70, 410, hx('f6757a'), 12, center=True)
+        ptext(img, '공기는 앞으로 →', 200, 410, hx('86c8f0'), 12, center=True)
     elif u >= 5 * b:
         im = _pil(img); d = ImageDraw.Draw(im)
-        tarrow(d, 50, 452, 90, 452, AIR_MID, w=4, head=8)
-        tarrow(d, 168, 452, 250, 452, hx('ffffff'), w=5, head=11)
+        tarrow(d, 50, 416, 90, 416, AIR_MID, w=4, head=8)
+        tarrow(d, 168, 416, 250, 416, hx('ffffff'), w=5, head=11)
         _back(img, im)
-        ptext(img, '느리게', 10, 444, AIR_MID, 12)
-        ptext(img, '빠르게', 128, 444, hx('ffffff'), 12)
+        ptext(img, '느리게', 10, 408, AIR_MID, 12)
+        ptext(img, '빠르게', 128, 408, hx('ffffff'), 12)
     if u < 2 * b:
-        magnifier(img, side_inset(cx.mt), 226, 214, 32)
-    cx.tag_xy = (8, 118)
+        magnifier(img, side_inset(cx.mt), 222, 262, 32)
+    cx.tag_xy = (8, 160)
     return img
 
 def side_inset(mt):
@@ -1176,7 +1196,7 @@ def draw_motor(cx):
     else:
         callout(img, '콘덴서', P_ca[0] - 10, P_ca[1] + 44, P_ca[0], P_ca[1], hx('ffe27a') if ha else hx('e2e6ee'))
     if u >= 6 * b:
-        bx, by = 12, 158
+        bx, by = 112, 170
         img[by - 6:by + 44, bx - 6:bx + 146] = INK
         img[by - 5:by + 43, bx - 5:bx + 145] = hx('3a4466')
         img[by - 4:by + 42, bx - 4:bx + 144] = hx('0e1222')
@@ -1190,13 +1210,14 @@ def draw_motor(cx):
             elif L < 0: img[y0 + 3:y0 + 13, mid + L:mid] = col
             img[y0 + 1:y0 + 15, mid] = hx('8b9bb4')
     if u >= 4 * b:
-        magnifier(img, cage_inset(thr), 214, 410, 40, src_xy=(int(P_ro[0]), int(P_ro[1])))
+        IX, IY = 218, 360
+        magnifier(img, cage_inset(thr), IX, IY, 40, src_xy=(int(P_ro[0]), int(P_ro[1])))
         if u < 6 * b:
             ci = Cam((6.2, 3.6, 8.4), (0, 0, 0), fov=44, W=96, H=96)
             pb = proj1(ci, (0, 0, 4.4)); pa = proj1(ci, (0, R_RO * 0.85, 0.0))
-            callout(img, '베어링', 214 + pb[0] - 48 - 34, 410 + pb[1] - 48 - 36, 214 + pb[0] - 48, 410 + pb[1] - 48, hx('e6ba48'))
-            ptext(img, '알루미늄 막대', 214, 456, hx('d8e0ec'), 12, center=True, border=hx('6a7488'))
-    cx.tag_xy = (8, 118)
+            callout(img, '베어링', IX + pb[0] - 48 - 34, IY + pb[1] - 48 - 36, IX + pb[0] - 48, IY + pb[1] - 48, hx('e6ba48'))
+            ptext(img, '알루미늄 막대', IX - 4, IY + 46, hx('d8e0ec'), 12, center=True, border=hx('6a7488'))
+    cx.tag_xy = (8, 160)
     return img
 
 def cage_inset(ang):
@@ -1218,7 +1239,7 @@ def swing_state(cx):
 def swing_cam(cx, yaw):
     G = xf_pts(head_M(yaw), np.array([1.6, -4.0, -30.0]))
     sh = shot(G + np.array([0.0, 0.20, 0]), 216 + 3 * math.sin(cx.t * 0.45), 34 + 2 * math.sin(cx.t * 0.7), 1.6, 40)
-    return camof(sh)
+    return camof(lift_shot(sh, 20))
 
 def worm_inset(psi, worm_rot):
     cam = Cam((-3.5, 8.5, -40.0), (1.6, -0.5, -32.6), fov=32, W=88, H=88)
@@ -1287,16 +1308,17 @@ def draw_swing(cx):
     # 박·반박마다 이 하나가 맞물림: 맞물린 자리에 굵은 반짝 + 웜휠 테두리 번쩍
     ph2 = (nb * 2) % 1.0
     fl = math.exp(-ph2 / 0.12)
+    flb = math.exp(-cx.beat_since / 0.12)          # 정박(웜휠 테두리 번쩍은 정박에만)
     pm = proj1(cam, xf_pts(Mh, np.array([WORM_R + 0.2, 0.5, WH_C[2]])))
     if fl > 0.15:
-        rr = 4 + 7 * (1 - fl)
+        rr = (4 + 7 * (1 - fl)) * (1.5 if flb > 0.15 else 0.8)
         for aa in np.linspace(0, 2 * math.pi, 8, endpoint=False):
             tline(d, [(pm[0] + rr * 0.45 * math.cos(aa), pm[1] + rr * 0.45 * math.sin(aa)), (pm[0] + rr * math.cos(aa), pm[1] + rr * math.sin(aa))], hx('fee761'), w=2)
-    if fl > 0.4:
+    if flb > 0.4:
         aa = np.linspace(0, 2 * math.pi, 41)
         Pr = xf_pts(Mh, np.stack([WH_C[0] + (WH_R + 0.45) * np.cos(aa), np.full_like(aa, 0.45), WH_C[2] + (WH_R + 0.45) * np.sin(aa)], 1))
         Sr, _ = cam.proj(Pr)
-        d.line([tuple(p) for p in Sr], fill=_c(hx('fee761')), width=1)
+        d.line([tuple(p) for p in Sr], fill=_c(hx('fee761')), width=2)
     # 고개가 도는 방향(큰 굵은 화살표)
     dyaw = yaw_from_psi(psi + 0.02) - yaw
     _back(img, im)
@@ -1308,11 +1330,11 @@ def draw_swing(cx):
         callout(img, '웜', Pw_[0] + 26, Pw_[1] + 72, Pw_[0], Pw_[1], hx('dfe6f0'))
         callout(img, '웜휠', Pwh[0] - 58, Pwh[1] + 46, Pwh[0], Pwh[1], hx('feae34'))
     else:
-        callout(img, '크랭크', 52, 404, Pcr[0], Pcr[1], hx('dfe6f0'))
-        callout(img, '연결봉', 214, 396, Pli[0], Pli[1], hx('fee761'))
-    ptext(img, f'고개 {"→" if dyaw > 0 else "←"} {abs(math.degrees(yaw)):2.0f}도', 200, 446, hx('fee761'), 12, center=True)
-    magnifier(img, worm_inset(psi, worm_rot), 52, 214, 40, src_xy=(int(Pw_[0]), int(Pw_[1])))
-    cx.tag_xy = (8, 118)
+        callout(img, '크랭크', 52, 386, Pcr[0], Pcr[1], hx('dfe6f0'))
+        callout(img, '연결봉', 214, 378, Pli[0], Pli[1], hx('fee761'))
+    ptext(img, f'고개 {"→" if dyaw > 0 else "←"} {abs(math.degrees(yaw)):2.0f}도', 206, 172, hx('fee761'), 12, center=True)
+    magnifier(img, worm_inset(psi, worm_rot), 52, 240, 40, src_xy=(int(Pw_[0]), int(Pw_[1])))
+    cx.tag_xy = (8, 160)
     return img
 
 # =====================================================================

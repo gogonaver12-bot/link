@@ -12,6 +12,9 @@ from lab3d import *
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
+SCENE_Y = 120              # 쇼츠 배치: 장면 위 끝(최종 px). 중요한 그림은 원본 y 160~410
+MAG_Y = 230                # 확대경 가운데 y(자막 아래)
+SCREEN_Y = 414             # 아래 글자 화면 y(쇼츠 아래 가림 위)
 REAL_PERIOD = 60 / (100 * 5)   # 1분 100단어(1단어=5타) 빠른 타이핑: 한 타 0.12초
 CYCLE_BEATS = 1                # 한 타 = 1박 (slow=2면 누름 1박 + 뗌 1박)
 
@@ -180,7 +183,7 @@ def box2(img, x0, y0, x1, y1, col, edge=INK):
     img[max(0, y0 - 1):y1 + 1, max(0, x0 - 1):x1 + 1] = edge
     img[max(0, y0):y1, max(0, x0):x1] = col
 
-def screen_box(img, typed, t, y=444, title=None):
+def screen_box(img, typed, t, y=SCREEN_Y, title=None):
     """아래 작은 화면: 접점이 닿을 때마다 글자가 찍힘."""
     x0, x1 = 64, 206
     box2(img, x0 - 2, y - 2, x1 + 2, y + 20, hx('3a4466'))
@@ -537,7 +540,7 @@ def visible_keys():
         for i, (ch, x, z) in enumerate(KEYS):
             if ch == ' ': continue
             S, _ = cam.proj(np.array([[x * WS, 14.6 * WS, z * WS]]))
-            if 24 < S[0][0] < 246 and 150 < S[0][1] < 420: _VIS.append(i)
+            if 24 < S[0][0] < 246 and 178 < S[0][1] < 390: _VIS.append(i)
     return _VIS
 
 def real_active(cx):
@@ -602,13 +605,13 @@ def matrix_state(cx):
 # 카메라
 # =====================================================================
 SHOT = {
-    'kbd': oshot((6, 0, 8), -45, 30, 80),
-    'mech': oshot((0.0, 6.2, 0.0), 0, 14.4775, 20.9),
+    'kbd': oshot((8.37, 5.8, 5.63), -45, 30, 80),
+    'mech': oshot((0.0, 9.2, 0.0), 0, 14.4775, 20.9),
     'mech_ct': oshot((-4.0, -0.9, 0.0), 0, 14.4775, 10.5),
     'mech_ck': oshot((4.0, 1.1, 0.0), 0, 14.4775, 13.0),
-    'memb': oshot((0.0, 7.0, 0.0), 0, 14.4775, 15.0),
+    'memb': oshot((0.0, 9.1, 0.0), 0, 14.4775, 17.0),
     'memb_ct': oshot((-1.6, -0.45, 0.0), 0, 0, 4.2),
-    'matrix': oshot((-6.0, 0.0, -2.0), 0, 30, 78),
+    'matrix': oshot((-6.0, 3.9, -4.25), 0, 30, 78),
     'both': oshot((0.0, 9.0, 0.0), 0, 14.4775, 36.0),
 }
 
@@ -655,7 +658,7 @@ def draw3(cx):
         allm = static('mech') + ms
         fr = R(allm, cam); img = fr.col
         S = mech_overlay(fr, img, 0.0, ph, cx, d, closed, yj, ruler=not (8 <= cx.u / cx.beat < 12))
-        cx.tag_xy = (8, 196)
+        cx.tag_xy = (8, 165)
         for (b0, b1, key, src, side, lab_) in ((4, 8, 'mech_ct', 0, 'L', '금속 접점'), (8, 12, 'mech_ck', 1, 'R', '클릭 재킷')):
             k = mag_window(cx, b0, b1)
             if k <= 0: continue
@@ -671,8 +674,8 @@ def draw3(cx):
             elif ph < 0.5 and d >= CLICK_D: lab_ = '딸깍!'
             mcx = 70 if side == 'L' else 200; r = int(56 * k)
             if r > 4:
-                magnifier(img, fr2.col, mcx, 196, r, src_xy=S[src] if k >= 1 else None)
-                if k >= 1: ntext(img, lab_, mcx, 196 + r + 6, hx('fee761'), 12, center=True)
+                magnifier(img, fr2.col, mcx, MAG_Y, r, src_xy=S[src] if k >= 1 else None)
+                if k >= 1: ntext(img, lab_, mcx, MAG_Y + r + 6, hx('fee761'), 12, center=True)
             cx.tag_xy = (200, 380) if side == 'L' else (8, 380)
         n = cx.cyc + (1 if (ph >= 0.5 or closed) else 0)
         screen_box(img, typed_text('MECHANICAL', n), cx.t)
@@ -682,18 +685,18 @@ def draw3(cx):
         allm = static('memb') + ms
         fr = R(allm, cam); img = fr.col
         S = memb_overlay(fr, img, 0.0, ph, cx, D, closed)
-        cx.tag_xy = (8, 196)
+        cx.tag_xy = (8, 165)
         k = mag_window(cx, 4, 12)
         if k > 0:
             cam2 = cam_of(SHOT['memb_ct']); fr2 = R(allm, cam2)
             memb_overlay(fr2, fr2.col, 0.0, ph, cx, D, closed)
             r = int(58 * k)
             if r > 4:
-                magnifier(img, fr2.col, 200, 200, r, src_xy=S[0] if k >= 1 else None)
+                magnifier(img, fr2.col, 200, MAG_Y, r, src_xy=S[0] if k >= 1 else None)
             if k >= 1:
-                ntext(img, '접점: 닿음!' if closed else '접점: 떨어짐', 200, 264, hx('fee761') if closed else hx('c0cbdc'), 12, center=True)
+                ntext(img, '접점: 닿음!' if closed else '접점: 떨어짐', 200, MAG_Y + 64, hx('fee761') if closed else hx('c0cbdc'), 12, center=True)
                 for j, (nm, col) in enumerate((('위 필름', hx('86c8f0')), ('스페이서', hx('e4a672')), ('아래 필름', hx('86c8f0')))):
-                    ntext(img, nm, 92, 176 + j * 16, col, 11)
+                    ntext(img, nm, 92, MAG_Y - 20 + j * 16, col, 11)
             cx.tag_xy = (8, 380)
         n = cx.cyc + (1 if (ph >= 0.5 or closed) else 0)
         screen_box(img, typed_text('MEMBRANE', n), cx.t)
@@ -707,7 +710,7 @@ def draw3(cx):
     fr = R(static('both') + ms1 + ms2, cam); img = fr.col
     mech_overlay(fr, img, -11.2, phm, cx, d, closed1, yj, star=phm < 0.5, ruler=False, pulse_len=6.0)
     memb_overlay(fr, img, 11.2, phb, cx, D, closed2, star=phb < 0.5, oy=BOTH_OY)
-    ntext(img, '기계식', 72, 412, hx('86c8f0'), 13, center=True); ntext(img, '멤브레인', 200, 412, hx('63c74d'), 13, center=True)
+    ntext(img, '기계식', 72, 388, hx('86c8f0'), 13, center=True); ntext(img, '멤브레인', 200, 388, hx('63c74d'), 13, center=True)
     nb = 2 * cx.cyc + (1 if (phm >= 0.5 or closed1) else 0) + (1 if (phm >= 0.5 and closed2) else 0)
     screen_box(img, typed_text('CLICK OR NOT?', 6 + nb), cx.t)
     cx.tag_xy = None
@@ -768,5 +771,5 @@ def draw_matrix(cx, cam):
     # 화면: 잡힌 글자까지
     typed = TYPED_M[:k] + (ch if (pressed and row_on >= rr) or f > 0.5 else '')
     screen_box(img, typed, cx.t)
-    cx.tag_xy = (8, 250)
+    cx.tag_xy = (8, 380)
     return img

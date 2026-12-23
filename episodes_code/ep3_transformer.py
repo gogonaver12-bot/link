@@ -14,6 +14,9 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 REAL_PERIOD = 1 / 60          # 60Hz 한 주기
 CYCLE_BEATS = 2               # 한 주기 = 2박(반 주기 = 1박)
+# 쇼츠 배치(원본 270x480 좌표): 자막 아래 ~160부터, 쇼츠 아래 가림 ~440 전까지
+PANEL_Y, PANEL_H = 354, 48    # 아래 그래프·식 판
+TAG_XY = (8, 406)             # 단계 이름표(판 아래 왼쪽)
 
 TC = {'pole': (70, 110, 170), 'core': (90, 96, 120), 'coil': (196, 96, 30), 'flux': (20, 150, 190),
       'dc': (190, 50, 60), 'ratio': (200, 150, 20)}
@@ -382,11 +385,11 @@ def oshot(target, yaw, elev, half):
     return (tuple(np.asarray(target, float) + d * 20.0), tuple(target), fov)
 
 SHOT = {
-    'wide': oshot((1.0, 6.6, 1.0), -45, 30, 7.0),
-    'wide2': oshot((0.7, 7.2, 0.7), -45, 30, 6.2),
+    'wide': oshot((1.0, 7.3, 1.0), -45, 30, 9.8),
+    'wide2': oshot((0.7, 6.4, 0.7), -45, 30, 8.4),
     'mid': oshot((0.1, 9.3, 0.5), -45, 30, 1.6),
     'close': oshot((0.0, 9.36, C[2]), 0, 14.4775, 0.78),
-    'core': oshot((0.0, 9.30, C[2]), 0, 14.4775, 0.62),
+    'core': oshot((0.0, 9.245, C[2]), 0, 14.4775, 0.80),
 }
 def drift(sh, t, ax=0.01, ay=0.008):
     e, tg, fv = sh
@@ -496,12 +499,13 @@ def inside_scene(cx, cam, clipz, hot_s=False, flash_p=-1, flash_s=-1, extra=None
     fr = rend(ms, cam)
     return fr
 
-def wave_panel(img, cx, mode, flux_fn, v2_fn, x0=14, y0=404, w=242, h=64):
+def wave_panel(img, cx, mode, flux_fn, v2_fn, x0=14, y0=PANEL_Y, w=242, h=PANEL_H):
     """아래 작은 그래프: 자속 Φ(하늘색), 2차 전압(주황). 가운데 세로선 = 지금. 박마다 눈금."""
     img[y0 - 2:y0 + h + 2, x0 - 2:x0 + w + 2] = INK
     img[y0 - 1:y0 + h + 1, x0 - 1:x0 + w + 1] = hx('3a4466')
     img[y0:y0 + h, x0:x0 + w] = hx('0e1222')
     ym = y0 + h // 2 + 6
+    amp = (h - 18) // 2
     img[ym, x0 + 2:x0 + w - 2] = hx('262b44')
     xc = x0 + w - 16
     span = 1.5          # 화면 폭에 담는 주기 수
@@ -512,7 +516,6 @@ def wave_panel(img, cx, mode, flux_fn, v2_fn, x0=14, y0=404, w=242, h=64):
         g = cx.mt + tv
         if mode == 'ac' and abs(((g * 2) % 1.0) - 0) < span / (w - 4) * 2 * 0.5:
             img[y0 + 14:y0 + h - 2:2, xi] = hx('3a4466')
-    amp = 18
     pts_f = []; pts_v = []
     for xi, tv in zip(xs, tt):
         if tv > 0: break
@@ -562,11 +565,12 @@ def draw_real(cx):
     # 이름표
     pv = proj1(cam, HV_TOP); ph = proj1(cam, HOUSE + np.array([0, 3.6, 0]))
     if cx.u < 4 * cx.beat:
-        callout(img, '22,900V 선', 72, 150, *proj1(cam, (-0.6, ARM_Y + 0.27, 0.22 + 0.9)), hx('2ce8f5'))
-        callout(img, '주상변압기', pc[0] - 60, pc[1] + 40, pc[0] - 10, pc[1] + 4, hx('e6ecf4'))
+        pw = proj1(cam, (-0.6, ARM_Y + 0.27, 0.22 + 0.9))
+        callout(img, '22,900V 선', max(48, pw[0] - 64), max(178, pw[1] + 12), *pw, hx('2ce8f5'))
+        callout(img, '주상변압기', pc[0] - 58, pc[1] + 52, pc[0] - 10, pc[1] + 4, hx('e6ecf4'))
     else:
         callout(img, '집 220V', ph[0] + 10, ph[1] - 40, ph[0], ph[1], hx('feae34'))
-        callout(img, '주상변압기', pc[0] - 60, pc[1] + 40, pc[0] - 10, pc[1] + 4, hx('e6ecf4'))
+        callout(img, '주상변압기', pc[0] - 58, pc[1] + 52, pc[0] - 10, pc[1] + 4, hx('e6ecf4'))
     cx.tag_xy = None
     return img
 
@@ -609,14 +613,14 @@ def draw_cut(cx):
         star(img, p[0], p[1], k)
     pc = proj1(cam, P2(0, YT, CD / 2))
     if 4 <= nb < 8:
-        callout(img, '철심(규소강판)', 135, 150 if pc[1] > 200 else pc[1] - 50, pc[0], pc[1], hx('aab4ca'))
+        callout(img, '철심(규소강판)', 120, 180 if pc[1] > 230 else max(180, pc[1] - 50), pc[0], pc[1], hx('aab4ca'))
         # 확대경: 얇은 판이 쌓인 모습
-        magnifier(img, lam_inset(), 214, 196, 38, src_xy=(int(proj1(cam, P2(XR, YT + CA / 2, 0))[0]), int(proj1(cam, P2(XR, YT + CA / 2, 0))[1])))
+        magnifier(img, lam_inset(), 214, 210, 38, src_xy=(int(proj1(cam, P2(XR, YT + CA / 2, 0))[0]), int(proj1(cam, P2(XR, YT + CA / 2, 0))[1])))
     elif nb >= 8:
         pp = proj1(cam, P2(XL - P_RO, 0.05, 0.03)); ps = proj1(cam, P2(XR + S_RO, -0.05, 0.03))
-        callout(img, f'1차 {NP}번', 46, 168, pp[0], pp[1], hx('feae34'))
-        if nb >= 10: callout(img, f'2차 {NS}번', 220, 168, ps[0], ps[1], hx('d77643'))
-    cx.tag_xy = (8, 112) if nb >= 3 else None
+        callout(img, f'1차 {NP}번', 46, 176, pp[0], pp[1], hx('feae34'))
+        if nb >= 10: callout(img, f'2차 {NS}번', 220, 176, ps[0], ps[1], hx('d77643'))
+    cx.tag_xy = TAG_XY if nb >= 3 else None
     return img
 
 def lam_inset():
@@ -660,7 +664,7 @@ def draw_flux(cx):
     callout(img, '2차', 240, 170, ps[0], ps[1], hx('f77622'))
     mt0 = cx.mt
     wave_panel(img, cx, 'ac', lambda tv: math.sin(2 * math.pi * (mt0 + tv)), lambda tv: math.cos(2 * math.pi * (mt0 + tv)))
-    cx.tag_xy = (8, 112)
+    cx.tag_xy = TAG_XY
     return img
 
 # =====================================================================
@@ -694,8 +698,8 @@ def draw_dc(cx):
     mt_u = u
     wave_panel(img, cx, 'dc', lambda tv: dc_state(max(0.0, u + tv * 1.0 * 1.0), b)[0] if u + tv >= 0 else 0.0,
                lambda tv: dc_state(u + tv, b)[1] if u + tv >= 0 else 0.0)
-    ptext(img, '변화 없음 → 0V', 135, 386, hx('ffffff'), 12, center=True, border=hx('e43b44'))
-    cx.tag_xy = (8, 112)
+    ptext(img, '변화 없음 → 0V', 135, PANEL_Y - 20, hx('ffffff'), 12, center=True, border=hx('e43b44'))
+    cx.tag_xy = TAG_XY
     return img
 
 # =====================================================================
@@ -726,24 +730,25 @@ def draw_ratio(cx):
         else: p = proj1(cam, P2(XR + S_RO, 0.0, 0.05))
         star(img, p[0], p[1], k)
     # 아래 식 판
-    x0, y0, w, h = 14, 392, 242, 78
+    # 끝 마디(구독 판이 원본 y 292~400을 덮음)에는 식 판을 그 위로 올림
+    x0, y0, w, h = (14, PANEL_Y, 242, PANEL_H) if nb < 8 else (14, 234, 242, 54)
     img[y0 - 2:y0 + h + 2, x0 - 2:x0 + w + 2] = INK
     img[y0 - 1:y0 + h + 1, x0 - 1:x0 + w + 1] = hx('feae34') if nb >= 8 else hx('3a4466')
     img[y0:y0 + h, x0:x0 + w] = hx('0e1222')
     if nb < 4:
-        ptext(img, '1차 감은 수 Np', 135, y0 + 10, hx('fee761'), 15, box=False, center=True)
-        ptext(img, '13,200V', 135, y0 + 40, hx('ffffff'), 22, box=False, center=True)
+        ptext(img, '1차 감은 수 Np', 135, y0 + 4, hx('fee761'), 15, box=False, center=True)
+        ptext(img, '13,200V', 135, y0 + 22, hx('ffffff'), 22, box=False, center=True)
     elif nb < 8:
-        ptext(img, 'Np : Ns ≈ 57 : 1', 135, y0 + 10, hx('feae34'), 15, box=False, center=True)
-        ptext(img, '13,200 ÷ 57 ≈ 230V', 135, y0 + 42, hx('ffffff'), 15, box=False, center=True)
+        ptext(img, 'Np : Ns ≈ 57 : 1', 135, y0 + 5, hx('feae34'), 15, box=False, center=True)
+        ptext(img, '13,200 ÷ 57 ≈ 230V', 135, y0 + 27, hx('ffffff'), 15, box=False, center=True)
     else:
         sc = 20 + (2 if cx.beat_since < 0.1 else 0)
         for (xc, top, bot, col) in ((84, 'Vs', 'Vp', hx('f77622')), (186, 'Ns', 'Np', hx('fee761'))):
-            ptext(img, top, xc, y0 + 8, col, sc, box=False, center=True)
-            img[y0 + 37:y0 + 40, xc - 24:xc + 24] = hx('ffffff')
-            ptext(img, bot, xc, y0 + 46, hx('ffffff'), sc, box=False, center=True)
-        ptext(img, '=', 135, y0 + 28, hx('feae34'), 22, box=False, center=True)
-    cx.tag_xy = (8, 112)
+            ptext(img, top, xc, y0 + 3, col, sc, box=False, center=True)
+            img[y0 + 26:y0 + 29, xc - 24:xc + 24] = hx('ffffff')
+            ptext(img, bot, xc, y0 + 32, hx('ffffff'), sc, box=False, center=True)
+        ptext(img, '=', 135, y0 + 16, hx('feae34'), 22, box=False, center=True)
+    cx.tag_xy = TAG_XY
     return img
 
 # =====================================================================

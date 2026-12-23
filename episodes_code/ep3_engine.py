@@ -6,6 +6,17 @@ from pix3d import *
 from lab3d import *
 
 ENGINE3 = True
+
+# ---------- 쇼츠 화면 배치: 샷을 화면에서 px칸 위로(음수면 아래로) 평행 이동 ----------
+def lift_shot(sh, px, H=480):
+    """(eye, target, fov) 샷을 카메라 위쪽 방향으로 옮겨 그림이 화면에서 px칸 올라가게(정사영 도트 배율 기준)."""
+    if not px: return sh
+    e = np.asarray(sh[0], float); tg = np.asarray(sh[1], float); fv = sh[2]
+    d = e - tg; dist = np.linalg.norm(d); f = -d / dist
+    r = np.cross(f, (0.0, 1.0, 0.0)); r /= np.linalg.norm(r); up = np.cross(r, f)
+    ortho = dist * math.tan(math.radians(fv) / 2); ppu = round((H / 2) / ortho * 2) / 2
+    w = px / ppu
+    return (tuple(e - up * w), tuple(tg - up * w), fv)
 REAL_PERIOD = 2 * 60 / 2000
 CYCLE_BEATS = 4
 TAGC = {'흡입': (40, 120, 220), '압축': (110, 90, 200), '폭발': (220, 40, 60), '배기': (120, 110, 130)}
@@ -331,12 +342,15 @@ def oshot(target, yaw, elev, half):
     fov = 2 * math.degrees(math.atan(half / 20.0))
     return (tuple(np.asarray(target, float) + d * 20.0), tuple(target), fov)
 SHOT = {
-    'real': oshot((0.2, 3.7, 0.0), -45, 30, 4.7),
-    'slow': oshot((-1.44, 4.75, 0.15), -90, 14.4775, 4.15),
+    'real': oshot((0.2, 3.7, 0.0), -45, 30, 5.2),
+    'slow': oshot((-1.44, 4.75, 0.15), -90, 14.4775, 4.9),
     'cams': oshot((-1.44, 5.2, 0.0), -90, 14.4775, 2.45),
     'crank': oshot((-1.44, 3.1, 0.0), -90, 14.4775, 2.9),
     'four': oshot((0.35, 4.0, 0.0), 0, 14.4775, 4.9),
 }
+# 쇼츠 배치: 위 자막(원본 y 0~150)·아래 가림(원본 y 440~) 피해 엔진을 원본 y 약 160~420 안에
+SHOT_LIFT = {'real': -14, 'slow': 12, 'cams': 20, 'crank': 30, 'four': -20}
+SHOT = {k: lift_shot(v, SHOT_LIFT.get(k, 0)) for k, v in SHOT.items()}
 def drift(sh, t, ax=0.06, ay=0.04):
     e, tg, fv = sh
     o = np.array([ax * math.sin(t * 0.7), ay * math.sin(t * 0.53 + 1.0), 0.0])

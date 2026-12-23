@@ -1,0 +1,166 @@
+{
+ "id": "ep025-sewing",
+ "topic": "재봉틀(본봉) 원리",
+ "group": "집 속",
+ "series": "집 속",
+ "episode_module": "ep3_sewing",
+ "song": {
+  "bpm": 132.0,
+  "bars": 15,
+  "style": "drive",
+  "seed": 549,
+  "use_shared_beat": true,
+  "from": "beats/f-sewing"
+ },
+ "thumb": {
+  "frame": 100,
+  "line1": "재봉틀은 실을",
+  "line2": "어떻게 묶을까?"
+ },
+ "title": "재봉틀은 실을 어떻게 묶을까? 1초에 14땀 | 원리 #21",
+ "description": [
+  "다음 원리: 제트엔진은 어떻게 비행기를 밀까?",
+  "",
+  "가정용 재봉틀은 1분에 약 850땀, 1초에 14번 꿰맵니다(Brother NV180 최고 속도).",
+  "바늘이 윗실을 천 아래로 데려가고, 살짝 올라올 때 바늘 옆에 실 고리가 부풉니다.",
+  "그 순간 아래의 회전 고리 끝이 실 고리를 낚아채 밑실 북(보빈) 둘레를 통째로 한 바퀴 돌립니다.",
+  "실채기가 윗실을 당기면 윗실이 밑실을 감싼 채 올라와, 두 실이 천 한가운데서 엇걸립니다. 그래서 이름이 본봉(록스티치)이에요.",
+  "바늘이 천 밖에 있을 때 톱니(피드 독)가 올라와 천을 한 땀(그림은 2.5mm)만큼 밀고, 노루발이 위에서 눌러 줍니다.",
+  "반전: 바늘은 매듭을 묶지 않아요. 고리가 실을 북째로 한 바퀴 돌릴 뿐입니다. 고리는 한 땀에 2바퀴 돕니다.",
+  "",
+  "HOW A SEWING MACHINE WORKS",
+  "The needle carries the top thread down; as it rises a loop forms. The rotary hook catches that loop and swings it around the whole bobbin, then the take-up pulls the two threads into a lock in the middle of the cloth. The needle never ties a knot.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(수평 회전 고리 방식, 바늘 오르내림 25mm·고리 지름 약 25mm·땀 길이 2.5mm는 그림 가정). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "Brother Innov-is NV180 최고 바느질 속도 850땀/분",
+   "source": "https://www.brother.com.au/en/products/all-sewing-machines/sewing-machines/innov-is-nv180",
+   "calc": null
+  },
+  {
+   "claim": "Singer Heavy Duty 4423은 최고 1,100땀/분(가정용 범위 약 850~1,100)",
+   "source": "https://www.singer.com/heavy-duty-4423-sewing-machine",
+   "calc": null
+  },
+  {
+   "claim": "850땀/분 = 1초에 약 14땀",
+   "source": "계산",
+   "calc": "850/60"
+  },
+  {
+   "claim": "한 땀에 0.0706초",
+   "source": "계산",
+   "calc": "60/850"
+  },
+  {
+   "claim": "느린 화면 1/26 속도(한 땀 = 4박, 132bpm)",
+   "source": "계산",
+   "calc": "(4*60/132)/(60/850)"
+  },
+  {
+   "claim": "고리 근접 1/52 속도(한 땀 = 8박)",
+   "source": "계산",
+   "calc": "(8*60/132)/(60/850)"
+  },
+  {
+   "claim": "실제 속도 화면은 한 마디에 26땀 = 약 858땀/분(반복 이음새용)",
+   "source": "계산",
+   "calc": "26/(4*60/132)*60"
+  },
+  {
+   "claim": "본봉: 바늘이 윗실을 천 아래로 내리고, 고리(북)가 그 실을 잡고, 실채기가 당겨 윗실과 밑실이 천 한가운데서 엇걸림",
+   "source": "https://en.wikipedia.org/wiki/Lockstitch",
+   "calc": null
+  },
+  {
+   "claim": "회전 고리는 바늘 한 번 오르내릴 때 2바퀴 돌고 그중 한 번만 실 고리를 잡음",
+   "source": "https://www.firgelliauto.com/blogs/mechanisms/sewing-machine-rotary-hook",
+   "calc": null
+  },
+  {
+   "claim": "850땀/분이면 고리는 1분에 1,700바퀴",
+   "source": "계산",
+   "calc": "2*850"
+  },
+  {
+   "claim": "바늘 #80 = 지름 0.80mm(미터 번호 = 지름 1/100mm)",
+   "source": "https://en.wikipedia.org/wiki/Sewing_machine_needle",
+   "calc": null
+  },
+  {
+   "claim": "15종 밑실 북: 지름 약 20.3~20.6mm, 폭 약 11.1~11.7mm → 그림은 20.5 x 11.2mm",
+   "source": "https://www.magnetichoop.com/blogs/news/are-all-bobbins-the-same-size-the-ultimate-guide-to-bobbin-compatibility",
+   "calc": null
+  }
+ ],
+ "tags": [
+  "재봉틀",
+  "작동원리",
+  "원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 1분에 850땀이면 아래 회전 고리는 1분에 1,700바퀴를 돌아요. 여러분 집 재봉틀은 북을 위에서 넣나요, 앞에서 넣나요? 👇",
+ "next": "제트엔진은 어떻게 비행기를 밀까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "아이소 45°·30° 넓은 절개도(침판·천 앞과 고리 위를 걷어 냄), 실제 속도로 천이 흘러감",
+   "transition": "첫 프레임부터 움직임, 끝 박에 같은 위상으로 반복 이음",
+   "accent": "마디에 26땀 드르륵(틱 26번)+모터 웅, 박마다 바늘 구멍 별, 홀수 박 고리 반대편 하늘색 별"
+  },
+  {
+   "seg": "slow",
+   "bars": 4,
+   "camera": "정면 30° 위 절개도(고리가 바늘 오른쪽), 고정",
+   "transition": "하드 컷(딸깍 리드인)",
+   "accent": "한 땀 = 4박: 0 실채기 딸깍(앞 땀 엇걸림 별), 1 관통 쿵, 2 바늘귀 별 + 고리 끝 금빛, 3 톱니 별; 마디마다 설명 표시가 바뀜"
+  },
+  {
+   "seg": "hook",
+   "bars": 2,
+   "camera": "침판을 걷어 낸 아이소 -45°·30° 고리 근접(침판 자리 점선)",
+   "transition": "매치 컷(같은 고리, 반대쪽 각도)",
+   "accent": "박마다 고리 끝 90°씩 돌며 별, 실 고리 앞끝 빨간 점"
+  },
+  {
+   "seg": "twist",
+   "bars": 2,
+   "camera": "아이소 +45°·30° 고리 근접, 북 둘레 각도계(24칸)",
+   "transition": "하드 컷(쾅 리드인)",
+   "accent": "박마다 각도계 칸이 노랗게 차오름(0°→360°), 실 고리 앞끝 빨간 별, 첫 마디 '매듭 X'"
+  },
+  {
+   "seg": "lock",
+   "bars": 2,
+   "camera": "천 단면 확대(정면 14.5°), 바늘·땀이 크게",
+   "transition": "하드 컷",
+   "accent": "박마다 완성된 엇걸림 점을 차례로 별, 당길 때 실채기 화살표"
+  },
+  {
+   "seg": "feed",
+   "bars": 2,
+   "camera": "옆 0° 톱니 줄 단면(z=-3.2)",
+   "transition": "매치 컷(같은 천 높이)",
+   "accent": "3·0박 톱니가 올라와 천을 미는 초록 별·화살표, 1·2박 바늘 관통 별, 2.5mm 치수선"
+  },
+  {
+   "seg": "spin",
+   "bars": 1,
+   "camera": "오른쪽 90°·30° 고리 근접, 빨간 표시",
+   "transition": "하드 컷(휙 리드인)",
+   "accent": "빨간 표시가 지날 때마다 별, 바늘 1번 / 고리 0→2바퀴 숫자"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "오프닝과 같은 아이소 구도, 1/103 속도로 잔잔하게",
+   "transition": "끝 박에 오프닝 실제 속도로 이어짐",
+   "accent": "구독·좋아요 클릭 박, 바늘 구멍 작은 별"
+  }
+ ]
+}

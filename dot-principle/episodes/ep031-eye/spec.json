@@ -1,0 +1,185 @@
+{
+ "id": "ep031-eye",
+ "topic": "눈은 초점을 어떻게 맞출까? (조절·각막·수정체·맹점)",
+ "group": "몸 속",
+ "series": "원리 #31 · 몸 속",
+ "episode_module": "ep3_eye",
+ "song": {
+  "bpm": 90.0,
+  "bars": 10,
+  "style": "calm",
+  "seed": 781,
+  "use_shared_beat": true,
+  "from": "beats/f-eye"
+ },
+ "thumb": {
+  "frame": 268,
+  "line1": "눈 렌즈가",
+  "line2": "변신한다?"
+ },
+ "title": "눈은 초점을 어떻게 맞출까? 굴절 2/3는 각막 | 원리 #31",
+ "description": [
+  "눈에서 빛을 가장 많이 꺾는 건 수정체가 아니라 맨 앞의 투명한 창, 각막입니다. 각막이 약 43디옵터로 눈 전체(약 60디옵터)의 약 2/3를 맡고, 수정체(쉴 때 약 20디옵터)는 거리에 따라 초점을 미세 조정해요.",
+  "가까운 것을 볼 땐 수정체를 둘러싼 고리 모양 근육 '섬모체근'이 수축합니다. 고리가 작아지면 수정체를 사방에서 당기던 가는 끈 '섬모체소대'가 느슨해지고, 수정체가 제 탄성으로 둥글어져 빛을 더 세게 꺾어요. 멀리 볼 땐 근육이 풀리고 소대가 팽팽해져 수정체가 납작해집니다(헬름홀츠 이론).",
+  "영상 속 광선은 실제 굴절 법칙(스넬 법칙)으로 계산했어요. 25cm 앞 연필을 납작한 수정체로 보면 초점이 망막 뒤 약 1.6mm에 맺히고, 수정체가 둥글어지면 다시 망막 위로 옵니다.",
+  "망막에 맺히는 상은 위아래가 거꾸로예요. 뇌는 그 신호를 그대로 바로 선 세상으로 읽습니다. 시신경이 빠져나가는 '시신경 원판'(약 1.8mm)에는 빛을 느끼는 세포가 없어 맹점이 생기지만, 뇌가 메워서 평소엔 못 느껴요.",
+  "카메라는 모터로 렌즈를 앞뒤로 움직여 초점을 맞추지만, 눈은 렌즈 모양 자체를 바꿉니다.",
+  "",
+  "HOW DOES THE EYE FOCUS?",
+  "The cornea does about two-thirds of the focusing (~43 of ~60 dioptres). The lens fine-tunes: for near objects the ciliary muscle contracts, the zonules slacken and the elastic lens rounds up; for far objects the muscle relaxes, the zonules pull and the lens flattens. The retinal image is upside down, and the optic disc, where the optic nerve leaves, has no rods or cones: the blind spot. Cameras move a lens; eyes reshape one.",
+  "",
+  "눈알 크기·각막·수정체는 실제 비율(mm)이지만 물체 거리는 줄여서 그렸어요. 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "어른 눈알 앞뒤 지름 약 24mm(22.0~24.8mm)",
+   "source": "https://en.wikipedia.org/wiki/Human_eye",
+   "calc": null
+  },
+  {
+   "claim": "각막 굴절력 약 43디옵터, 눈 전체 굴절력의 약 2/3",
+   "source": "https://en.wikipedia.org/wiki/Cornea",
+   "calc": null
+  },
+  {
+   "claim": "눈 전체 굴절력 약 60디옵터, 수정체는 조절 안 할 때 약 20디옵터",
+   "source": "https://webeye.ophth.uiowa.edu/eyeforum/tutorials/optics-and-refraction-medical-students/index.htm",
+   "calc": null
+  },
+  {
+   "claim": "각막 몫: 43D ÷ 60D ≈ 0.72 (약 2/3)",
+   "source": "계산",
+   "calc": "43/60"
+  },
+  {
+   "claim": "각막 지름 약 11.5mm, 가운데 두께 0.5~0.6mm",
+   "source": "https://en.wikipedia.org/wiki/Cornea",
+   "calc": null
+  },
+  {
+   "claim": "가까이 볼 때 섬모체근 수축 → 섬모체소대 느슨 → 수정체가 둥글어져 굴절력 증가",
+   "source": "https://www.ncbi.nlm.nih.gov/books/NBK542189/",
+   "calc": null
+  },
+  {
+   "claim": "젊은 눈은 무한대~6.5cm까지 약 15디옵터 조절, 밝을 때 반응 시작까지 최소 224±30ms",
+   "source": "https://en.wikipedia.org/wiki/Accommodation_(eye)",
+   "calc": null
+  },
+  {
+   "claim": "25cm 물체를 보려면 굴절력이 1/0.25m = 4디옵터 더 필요",
+   "source": "계산",
+   "calc": "1/0.25"
+  },
+  {
+   "claim": "광선 계산(스넬 법칙, 모형 눈): 25cm 물체 + 납작한 수정체 → 초점이 망막 뒤 약 1.6mm",
+   "source": "계산",
+   "calc": "13.6-12.0"
+  },
+  {
+   "claim": "모형 수정체 두께: 멀리 3.6mm → 가까이 약 4.0mm(+0.38mm)",
+   "source": "계산",
+   "calc": "(1.68+2.3)-(1.4+2.2)"
+  },
+  {
+   "claim": "실제 속도 구간: 초점 바꾸기 약 0.9초(반응 지연 0.22초 + 모양 변화 약 0.7초로 가정)",
+   "source": "계산",
+   "calc": "0.22+0.7"
+  },
+  {
+   "claim": "설명 구간: 가까이→멀리 한 번 = 1마디(90bpm) 2.67초",
+   "source": "계산",
+   "calc": "60/90*4"
+  },
+  {
+   "claim": "망막에 맺히는 상은 위아래가 뒤집혀 있다",
+   "source": "https://www.sciencealert.com/do-eyes-really-see-the-world-upside-down-heres-the-science",
+   "calc": null
+  },
+  {
+   "claim": "시신경 원판 평균 1.76mm(가로) × 1.92mm(세로), 막대·원뿔세포가 없어 맹점이 된다",
+   "source": "https://en.wikipedia.org/wiki/Optic_disc",
+   "calc": null
+  },
+  {
+   "claim": "맹점은 시야에서 약 7.5° 높이 × 5.5° 폭",
+   "source": "https://en.wikipedia.org/wiki/Human_eye",
+   "calc": null
+  },
+  {
+   "claim": "카메라는 초점 렌즈(군)를 센서 쪽으로 가깝게·멀게 움직여 초점을 맞추고, 렌즈 속 작은 모터가 움직인다",
+   "source": "https://www.bhphotovideo.com/explora/photography/tips-and-solutions/how-focus-works",
+   "calc": null
+  }
+ ],
+ "tags": [
+  "눈",
+  "초점",
+  "수정체",
+  "작동원리",
+  "픽셀아트"
+ ],
+ "pinned_comment": "덤: 눈을 감고 물속에 들어가면 각막의 굴절이 거의 사라져서, 맨눈으로는 물속이 흐릿하게 보여요. 여러분은 맹점을 직접 찾아본 적 있나요? 👇",
+ "next": "전기 원리 편(모터·차단기·변압기)",
+ "headline_fact": "눈의 굴절 2/3는 각막(약 43D / 60D) — 수정체는 미세 조정만",
+ "twist": "초점을 맞추는 주인공처럼 보이는 수정체보다 앞의 각막이 빛을 훨씬 많이 꺾는다(43D vs 약 20D)",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0~2.67s)",
+   "camera": "방위 45°·높이 14.5° 3/4 해부 모형(앞 절반 잘라냄), 한 마디 주기로 흔들림",
+   "transition": "첫 프레임부터 연필이 들어오고 광선이 망막 뒤→망막 위로(훅 자막)",
+   "accent": "박마다 수정체 위 노란 별, 0박 연필 등장·2박 퇴장(휙), 초점 잡히면 삑"
+  },
+  {
+   "seg": "parts",
+   "bars": "1 (2.67~5.33s)",
+   "camera": "3/4 → 정면 단면 0.7박 동안 스르륵",
+   "transition": "매치 컷(같은 눈 중심)",
+   "accent": "박마다 부품 노란 테두리 + 이름표(각막→수정체→섬모체근→망막) + 틱"
+  },
+  {
+   "seg": "cornea",
+   "bars": "1 (5.33~8.0s)",
+   "camera": "정면 고정(8칸/mm)",
+   "transition": "하드 컷(쿵) + 광선이 박에 맞춰 들어옴",
+   "accent": "0박 각막 청록 번쩍 + 광선 진입, 1박 '43D', 2박 수정체 번쩍 + 초점이 망막 위로, 3박 '2/3' 도장 + 굴절력 막대"
+  },
+  {
+   "seg": "focus",
+   "bars": "2 (8.0~13.33s)",
+   "camera": "섬모체·수정체 위쪽으로 푸시 인(16칸/mm) → 2마디째 0.6박 동안 줌 아웃(8칸/mm) + 광선",
+   "transition": "푸시 인(소리 리드인: 근육 쿵)",
+   "accent": "0박 근육 수축 번쩍(쿵), 1박 두께 눈금 별, 2박 이완(쉭), 3박 섬모체소대 팽팽 번쩍"
+  },
+  {
+   "seg": "image",
+   "bars": "1 (13.33~16.0s)",
+   "camera": "정면, 나무 큰 물체",
+   "transition": "하드 컷(휙)",
+   "accent": "0박 꼭대기 광선, 1박 밑동 광선 + 확대경(거꾸로 상), 2박 뇌가 읽은 세상으로 뒤집힘(딸깍), 3박 엇갈리는 점 별"
+  },
+  {
+   "seg": "blind",
+   "bars": "1 (16.0~18.67s)",
+   "camera": "정면 → 뒤쪽 시신경 원판으로 푸시 인(18칸/mm)",
+   "transition": "푸시 인",
+   "accent": "0박 시신경 원판 번쩍, 1박 광세포 줄, 2박 원판에 빛 → 빨간 X(지직), 3박 맹점 보라 번쩍, 신호 알갱이가 시신경으로"
+  },
+  {
+   "seg": "camera",
+   "bars": "2 (18.67~24.0s)",
+   "camera": "위·아래 두 판: 카메라 렌즈 절개 vs 눈",
+   "transition": "하드 컷(AF 모터 지잉)",
+   "accent": "0·2박 초점 렌즈군/섬모체 번쩍 + 모터 지잉 + 초점 삑, 1·3박 수정체 별, 7번째 박 '모터 0개'"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (24.0~26.67s)",
+   "camera": "처음 3/4 장면으로 돌아가 멀리 보기 + 구독 판",
+   "transition": "마지막 박은 첫 구간의 같은 위상(멀리 보기)으로 이어져 반복 재생이 끊김 없음",
+   "accent": "구독 판 박마다 딸깍, 수정체 위 작은 별, 마지막 박 휙(연필 등장 직전)"
+  }
+ ]
+}

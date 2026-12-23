@@ -1,0 +1,210 @@
+{
+  "id": "ep011-camera",
+  "topic": "카메라는 빛을 어떻게 붙잡을까? (포컬플레인 셔터·이미지 센서·베이어 필터·롤링 셔터)",
+  "group": "기계 속",
+  "series": "원리 #23 · 기계 속",
+  "episode_module": "ep3_camera",
+  "song": {
+    "bpm": 88.0,
+    "bars": 10,
+    "style": "bright",
+    "seed": 20,
+    "use_shared_beat": true,
+    "from": "beats/ep011-camera"
+  },
+  "thumb": {
+    "frame": 205,
+    "line1": "셔터 1/1000초",
+    "line2": "6mm 틈의 정체"
+  },
+  "title": "카메라 셔터 1/1000초의 정체? 6mm 틈 | 원리 #23",
+  "description": [
+    "다음 편: 체중계는 몸무게를 어떻게 잴까?",
+    "",
+    "카메라 센서 바로 앞에는 커튼(막)이 2장 있습니다. 찰칵 하면 앞막이 내려가며 센서를 열고, 정해진 시간 뒤 뒷막이 따라 내려와 닫아요. 이것이 포컬플레인 셔터입니다.",
+    "느린 셔터(1/125초)에서는 센서 전체가 한꺼번에 열리지만, 빠른 셔터에서는 앞막이 다 내려가기도 전에 뒷막이 출발합니다. 그래서 두 막 사이의 좁은 틈이 센서를 훑고 지나가요. 막이 24mm를 약 4ms에 지나간다면 1/1000초의 틈은 약 6mm입니다(계산).",
+    "풀프레임 센서(36 x 24mm)에는 2,400만 화소 기준으로 약 6µm짜리 빛 통(포토다이오드)이 촘촘히 깔려 있어요. 빛 알갱이(광자)가 닿으면 전자가 생기고, 전자가 많을수록 밝은 픽셀이 됩니다(실제 효율은 100%보다 낮아요).",
+    "반전: 픽셀은 색을 못 봅니다. 위에 빨·초·초·파(RGGB) 색 필터가 한 칸에 하나씩 얹혀 있어서 각 칸은 한 가지 색의 밝기만 재요. 초록이 절반인 건 사람 눈을 닮게 하려는 것. 나머지 두 색은 이웃 칸을 섞어 계산(디모자이킹)으로 채웁니다.",
+    "전자식 셔터는 센서를 위에서부터 한 줄씩 읽는 롤링 셔터가 많아서, 아주 빨리 도는 날개는 휘어 찍혀요. 모든 줄을 한 번에 담는 글로벌 셔터는 똑바로 찍힙니다.",
+    "",
+    "HOW DOES A CAMERA CATCH LIGHT?",
+    "A focal-plane shutter uses two curtains. At fast speeds the second curtain starts before the first finishes, so a slit sweeps the sensor: with a ~4 ms curtain travel, 1/1000 s means a ~6 mm slit. Under it, millions of photodiodes turn photons into electrons. Each pixel sits under one red, green or blue filter (Bayer RGGB, half green), so the other two colors are computed. Rolling shutters read rows one by one; global shutters capture all rows at once.",
+    "",
+    "이해를 돕기 위해 단순화한 그림입니다(셔터 막 이동 시간 4ms는 1/250초 동기 카메라 기준 가정, 장전 동작은 단순화). Simplified visuals for education.",
+    "그림과 음악은 모두 코드로 만들었습니다."
+  ],
+  "facts": [
+    {
+      "claim": "풀프레임 센서 크기 36 x 24mm",
+      "source": "https://en.wikipedia.org/wiki/Full-frame_DSLR",
+      "calc": null
+    },
+    {
+      "claim": "포컬플레인 셔터는 두 막을 쓰고, 빠른 셔터는 앞막이 다 열리기 전에 뒷막이 닫히기 시작해 이루어짐",
+      "source": "https://en.wikipedia.org/wiki/Focal-plane_shutter",
+      "calc": null
+    },
+    {
+      "claim": "동기 속도 = 두 막이 틈을 만들지 않고 활짝 열리는 가장 빠른 셔터(후지 X 시리즈 대부분 1/180 또는 1/250초)",
+      "source": "https://www.fujifilm-x.com/en-us/stories/beginner-month-8-using-flash-30-what-is-sync-speed/",
+      "calc": null
+    },
+    {
+      "claim": "막 이동 시간 약 4ms로 가정(1/250초 동기 카메라)",
+      "source": "계산",
+      "calc": "1/250*1000"
+    },
+    {
+      "claim": "1/1000초에서 두 막 사이 틈 = 24mm x 1ms / 4ms = 6mm",
+      "source": "계산",
+      "calc": "24*(1/1000)/(1/250)"
+    },
+    {
+      "claim": "1/8000초(가장 빠른 기계식 셔터 수준)라면 틈은 약 0.75mm",
+      "source": "계산",
+      "calc": "24*(1/8000)/(1/250)"
+    },
+    {
+      "claim": "느린 화면(1/125초 구간): 1박 0.682초 = 4ms → 약 1/170",
+      "source": "계산",
+      "calc": "(60/88)/0.004"
+    },
+    {
+      "claim": "느린 화면(1/1000초 구간): 1박 = 1.25ms → 약 1/545",
+      "source": "계산",
+      "calc": "(60/88)/0.00125"
+    },
+    {
+      "claim": "Copal Square 셔터는 24mm 높이를 7ms에 지남(옛 세로 주행 셔터의 예)",
+      "source": "https://en.wikipedia.org/wiki/Focal-plane_shutter",
+      "calc": null
+    },
+    {
+      "claim": "E마운트 플랜지 거리 18mm, 안지름 46.1mm(그림 비율 기준)",
+      "source": "https://en.wikipedia.org/wiki/Sony_E-mount",
+      "calc": null
+    },
+    {
+      "claim": "2,400만 화소(6000 x 4000) 풀프레임 픽셀 간격 약 6µm",
+      "source": "계산",
+      "calc": "36/6000*1000"
+    },
+    {
+      "claim": "2,400만 화소 = 6000 x 4000, 행 4,000줄",
+      "source": "계산",
+      "calc": "6000*4000"
+    },
+    {
+      "claim": "베이어 필터: 절반 초록, 4분의 1 빨강, 4분의 1 파랑(사람 눈을 닮게)",
+      "source": "https://en.wikipedia.org/wiki/Bayer_filter",
+      "calc": null
+    },
+    {
+      "claim": "각 픽셀은 한 색만 재므로 나머지 두 색(2/3)은 디모자이킹으로 계산",
+      "source": "https://en.wikipedia.org/wiki/Bayer_filter",
+      "calc": "2/3"
+    },
+    {
+      "claim": "롤링 셔터는 장면을 빠르게 훑어 찍고, 글로벌 셔터는 전체 프레임을 같은 순간에 찍음",
+      "source": "https://en.wikipedia.org/wiki/Rolling_shutter",
+      "calc": null
+    },
+    {
+      "claim": "전자식 셔터는 센서를 한 줄(또는 몇 줄)씩 차례로 읽음, 글로벌 셔터는 전체를 한 번에 읽음",
+      "source": "https://www.canon-europe.com/pro/infobank/electronic-vs-mechanical-shutter/",
+      "calc": null
+    },
+    {
+      "claim": "이미지 센서의 포토다이오드는 빛(광자)을 전하(전자)로 바꿈",
+      "source": "https://en.wikipedia.org/wiki/Image_sensor",
+      "calc": null
+    }
+  ],
+  "tags": [
+    "카메라",
+    "셔터",
+    "이미지센서",
+    "작동원리",
+    "howitworks"
+  ],
+  "pinned_comment": "덤: 폰 카메라로 돌아가는 선풍기를 찍으면 날개가 휘거나 끊겨 보이는데, 바로 센서를 한 줄씩 읽는 롤링 셔터 때문이에요. 여러분 폰으로 찍어 보면 날개가 어떻게 나오나요?",
+  "next": "체중계는 몸무게를 어떻게 잴까?",
+  "headline_fact": "1/1000초 사진은 센서 전체가 1/1000초 열리는 게 아니다 — 두 셔터 막 사이 약 6mm 틈이 약 4ms 동안 센서를 훑으며 줄마다 1/1000초씩 빛을 준다",
+  "twist": "센서 픽셀은 색을 못 본다. 각 칸은 RGGB 필터 아래에서 한 색의 밝기만 재고, 나머지 두 색은 이웃 칸을 섞어 계산한 것",
+  "cut_sheet": [
+    {
+      "seg": "real",
+      "bars": "1 (0~2.7s)",
+      "camera": "3/4 위(방위 45°, 높이 30°) 미러리스 오른쪽 반 절개, 한 마디 주기로 살짝 흔들림",
+      "transition": "첫 프레임부터 찰칵(빛줄기 + 센서 번쩍 + 사진 튀어나옴 + 훅)",
+      "accent": "박마다 셔터 버튼 눌림 + 센서 번쩍 별 + 사진 한 장 + 찰칵 계수"
+    },
+    {
+      "seg": "slow1",
+      "bars": "1 (2.7~5.5s)",
+      "camera": "셔터 정면(높이 14.5°), 4칸/mm",
+      "transition": "하드 컷(찰칵 소리 리드인)",
+      "accent": "1박 앞막 출발 별, 2박 활짝 열림 빛 폭발, 3박 뒷막 별, 4박 장전 철컥 + 전자석 별"
+    },
+    {
+      "seg": "slow2",
+      "bars": "1 (5.5~8.2s)",
+      "camera": "정면 수평(높이 0°)으로 푸시 인 5칸/mm",
+      "transition": "매치 컷(같은 셔터 정면)",
+      "accent": "박마다 6mm 틈 가운데 별 + 빛 띠 번쩍, 지나간 줄은 사과 사진이 됨, ms 시계"
+    },
+    {
+      "seg": "sensor1",
+      "bars": "1 (8.2~10.9s)",
+      "camera": "픽셀 4x4 3/4 위(방위 -45°, 높이 30°), 앞줄 단면, 7칸/µm",
+      "transition": "하드 컷(틱)",
+      "accent": "박마다 광자 비가 떨어지고 이름표가 부품을 가리킴(마이크로렌즈→색 필터→포토다이오드)"
+    },
+    {
+      "seg": "sensor2",
+      "bars": "1 (10.9~13.6s)",
+      "camera": "같은 픽셀, 같은 각도",
+      "transition": "연속(같은 장면)",
+      "accent": "박마다 광자 → 맞는 색은 별 + 전자 낙하, 틀린 색은 X, 앞줄 우물이 박마다 차오름 + 숫자"
+    },
+    {
+      "seg": "bayer1",
+      "bars": "1 (13.6~16.4s)",
+      "camera": "센서 칩 정면 24x24칸",
+      "transition": "하드 컷(철컥)",
+      "accent": "1박 필터가 위에서 덮임, 2박 RGGB 확대, 3박 한 색씩, 4박 흑백(반전) 지직"
+    },
+    {
+      "seg": "bayer2",
+      "bars": "1 (16.4~19.1s)",
+      "camera": "같은 칩",
+      "transition": "연속",
+      "accent": "박마다 계산된 색 줄이 내려오고 3x3 계산 창 별"
+    },
+    {
+      "seg": "read1",
+      "bars": "1 (19.1~21.8s)",
+      "camera": "왼쪽 도는 날개 + 오른쪽 센서 그림(정면)",
+      "transition": "하드 컷(지직)",
+      "accent": "박마다 날개 0.13바퀴 툭 + 읽는 줄 별, 3박 뒤 '휘었다!'"
+    },
+    {
+      "seg": "read2",
+      "bars": "1 (21.8~24.5s)",
+      "camera": "같은 배치",
+      "transition": "매치 컷",
+      "accent": "1박 한 번에 번쩍(쿵), 3~4박 롤링 결과와 비교 별"
+    },
+    {
+      "seg": "end",
+      "bars": "1 (24.5~27.3s)",
+      "camera": "처음 3/4 절개 장면 + 구독 판",
+      "transition": "마지막 박은 첫 장면 같은 위상으로 이어져 반복 재생이 끊김 없음",
+      "accent": "박마다 찰칵 소리, 구독 판 딸깍"
+    }
+  ],
+  "crosscheck": {
+    "facts": "미실시(이 작업에서는 다른 AI 교차 점검 안 함) — 출처 문장 직접 확인: Wikipedia Full-frame DSLR(36x24), Focal-plane shutter(두 막·틈·Copal 7ms), Fujifilm sync speed(1/180·1/250), Sony E-mount(18mm·46.1mm), Bayer filter(절반 초록), Rolling shutter, Canon 전자식 셔터.",
+    "calc": "식은 make_package가 직접 계산."
+  }
+}

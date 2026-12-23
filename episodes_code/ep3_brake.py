@@ -11,6 +11,18 @@ from lab3d import *
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
+LOOP_MODE = 'rewind'   # 첫 구간이 이야기(달리다 멈춤)라서 끝 1박은 첫 장면으로 되감기
+
+# ---------- 쇼츠 화면 배치: 샷을 화면에서 px칸 위로(음수면 아래로) 평행 이동 ----------
+def lift_shot(sh, px, H=480):
+    """(eye, target, fov) 샷을 카메라 위쪽 방향으로 옮겨 그림이 화면에서 px칸 올라가게(정사영 도트 배율 기준)."""
+    if not px: return sh
+    e = np.asarray(sh[0], float); tg = np.asarray(sh[1], float); fv = sh[2]
+    d = e - tg; dist = np.linalg.norm(d); f = -d / dist
+    r = np.cross(f, (0.0, 1.0, 0.0)); r /= np.linalg.norm(r); up = np.cross(r, f)
+    ortho = dist * math.tan(math.radians(fv) / 2); ppu = round((H / 2) / ortho * 2) / 2
+    w = px / ppu
+    return (tuple(e - up * w), tuple(tg - up * w), fv)
 ABS_RATE = 15                        # 초당 최대 15번(위키백과 Anti-lock braking system)
 REAL_PERIOD = 1 / ABS_RATE
 CYCLE_BEATS = 1
@@ -765,6 +777,9 @@ SHOT = {
     'lock':  ((-7.0, 6.5, 29.0), (1.1, 3.3, 0.0), 34),
     'abs':   ((-8.0, 6.0, 21.0), (1.4, 3.6, 0.0), 34),
 }
+# 쇼츠 배치: 위 자막(원본 y 0~150)·아래 가림(원본 y 440~) 피해 주인공을 원본 y 약 160~420 안에
+SHOT_LIFT = {'real0': -28, 'real1': -28, 'clamp': 0, 'clamp2': 0, 'lock': 0, 'abs': 0}
+SHOT = {k: lift_shot(v, SHOT_LIFT.get(k, 0)) for k, v in SHOT.items()}
 
 def cam_of(sh, drift=(0, 0, 0)):
     e = np.asarray(sh[0], float) + np.asarray(drift, float)
@@ -826,8 +841,8 @@ def draw_real(cx):
         press = float(np.clip((u - b) / 0.1, 0, 1))
         ins = pedal_inset(press, cx.t)
         sx, sy = proj(cam, (7.6, 7.4, -0.5))
-        magnifier(img, ins, 58, 200, 40, src_xy=(sx, sy))
-        if press > 0.4: label(img, '페달', 42, 242, font=FONTS)
+        magnifier(img, ins, 58, 214, 40, src_xy=(sx, sy))
+        if press > 0.4: label(img, '페달', 42, 256, font=FONTS)
     return img
 
 def pedal_inset(press, t):
@@ -841,8 +856,8 @@ def pedal_inset(press, t):
     return fr.col
 
 # ---------- flow ----------
-FLOW_WIDE = ((-9.0, 8.8, 17.0), (-1.9, 5.3, 0.0), 34)
-FLOW_CLOSE = ((0.95, 4.5, 10.6), (0.65, 4.0, 0.0), 30)
+FLOW_WIDE = lift_shot(((-9.0, 8.8, 17.0), (-1.9, 5.3, 0.0), 34), 6)
+FLOW_CLOSE = lift_shot(((0.95, 4.5, 10.6), (0.65, 4.0, 0.0), 30), 36)
 
 def flow_cam(cx):
     u = cx.u; b = cx.beat
@@ -920,7 +935,7 @@ def draw_flow(cx):
                 ('캘리퍼', (0, 1.7, -0.3), 18, 10)]
     elif cx.cyc >= 1 and u < b * 8:
         lbls = [('피스톤', (0, RPAD + 0.1, -0.55 - G * (1 - clamp)), -54, -34), ('실', (0, RPAD + 0.3, -0.74 + sb), -40, -40),
-                ('패드', (0, 0.80, 0.24 + G * (1 - clamp)), 16, 30), ('디스크', (0, -0.6, 0.0), 18, 6),
+                ('패드', (0, 0.80, 0.24 + G * (1 - clamp)), 16, 30), ('디스크', (0, -0.6, 0.0), 18, -14),
                 ('캘리퍼', (0, 1.75, 0.0), 24, -26)]
         lbls = [lb for lb in lbls if lb[0] != '실']
     else: lbls = []
@@ -932,8 +947,8 @@ def draw_flow(cx):
         lead(img, bx + (0 if dx >= 0 else w + 2), ly, x, y)
     if close and cx.cyc >= 1:
         ins = pedal_inset(press, cx.t)
-        magnifier(img, ins, 52, 196, 34, src_xy=None)
-    cx.tag_xy = (8, 404)
+        magnifier(img, ins, 44, 320, 32, src_xy=None)
+    cx.tag_xy = (8, 384)
     return img
 
 def stands_cut():
@@ -1001,7 +1016,7 @@ def draw_pascal(cx):
     ds = 1.6 * push; db = ds * (RS / RB) ** 2
     ys = 5.5 - ds; yb = 3.8 + db                 # 피스톤 아랫면 높이
     dr = 0.4 * math.sin(u * 0.5)
-    cam = Cam((-1.5 + dr * 0.5, 8.0, 21.0), (-0.2, 6.0, 0.0), fov=35)
+    cam = Cam(*lift_shot(((-1.5 + dr * 0.5, 8.0, 21.0), (-0.2, 6.0, 0.0), 35), 36)[:2], fov=35)
     ms = list(lab_ms()) + [shadow(-0.2, 0, 5, 2.3)] + cached('pascal', pascal_static)
     fm = 'fluid'
     ms.append(half_cyl(RS - 0.01, YB0 - 0.1, ys, fm, oid=140).xf(T(XS_, 0, 0)))
@@ -1037,7 +1052,7 @@ def draw_pascal(cx):
     # 힘 화살표와 이름
     hx_, hy = proj(cam, (XS_, ys + 2.8, 0))
     for kk in range(3): chev(img, hx_, hy - 18 + kk * 5 + (cx.t * 16) % 5 * (push > 0.05 and ph < 0.3), 0, 1, YEL, 5)
-    label(img, '10N', hx_ + 12, hy - 22, YEL)
+    label(img, '10N', hx_ + 12, max(hy - 22, 172), YEL)
     if push > 0.2:
         bx, by = proj(cam, (XB_, yb + 1.7, 0.5))
         for kk in range(3): chev(img, bx, by - kk * 6, 0, -1, hx('ff9c60'), 7)
@@ -1062,7 +1077,7 @@ def draw_pascal(cx):
     lx, ly = proj(cam, (XB_, 1.5, 0.4)); label(img, '면적 4', lx - 18, ly + 4, hx('c8d0e0'), FONTS)
     if u >= cx.beat * 3 - 0.01:
         gx, gy = proj(cam, (-0.3, YB0 + 1.95, 0.0)); label(img, '압력 같음', gx - 24, gy - 16, hx('fff6c0'), FONTS)
-    cx.tag_xy = (135, 432)
+    cx.tag_xy = (135, 390)
     return img
 
 # ---------- clamp ----------
@@ -1108,10 +1123,10 @@ def draw_clamp(cx):
     if u < b * 4.5:
         ins = clamp_inset(grip, ang, heat, cx.t)
         sx, sy = proj(cam, (M_OUT @ np.r_[0, RPAD, 0.3, 1])[:3])
-        magnifier(img, ins, 205, 196, 54, src_xy=(sx, sy))
+        magnifier(img, ins, 205, 216, 54, src_xy=(sx, sy))
         if u > b * 0.3:
-            label(img, '패드', 160, 236, hx('d8c8a8'), FONTS); label(img, '디스크', 222, 236, hx('c4ccd8'), FONTS)
-    cx.tag_xy = (8, 404)
+            label(img, '패드', 160, 256, hx('d8c8a8'), FONTS); label(img, '디스크', 222, 256, hx('c4ccd8'), FONTS)
+    cx.tag_xy = (8, 384)
     return img
 
 def rig_static():
@@ -1188,7 +1203,7 @@ def draw_lock_abs(cx):
         img[old & ~hl] = hx('6e727e')
     if sid == 'abs':
         abs_overlay(img, cx, cam, ang, pr, slip)
-    cx.tag_xy = (8, 412)
+    cx.tag_xy = (8, 390)
     return img
 
 def abs_overlay(img, cx, cam, ang, pr, slip):
@@ -1201,7 +1216,7 @@ def abs_overlay(img, cx, cam, ang, pr, slip):
     magnifier(img, ins, 214, 226, 46, src_xy=(sx, sy))
     label(img, '바퀴 속도 센서', 172, 274, hx('6ad8e8'), FONTS)
     # 그래프: 차 속도(흰 점선), 바퀴 속도(초록), 브레이크 압력(주황)
-    x0, y0, gw, gh = 10, 122, 250, 46
+    x0, y0, gw, gh = 10, 336, 250, 46      # 쇼츠: 자막 아래가 아니라 바퀴 밑 빈 바닥 쪽에
     img[y0 - 2:y0 + gh + 2, x0 - 2:x0 + gw + 2] = INK
     img[y0 - 3:y0 + gh + 3, x0 - 3:x0 + gw + 3] = hx('05060c'); img[y0 - 2:y0 + gh + 2, x0 - 2:x0 + gw + 2] = hx('3a4466')
     img[y0:y0 + gh, x0:x0 + gw] = hx('0a1024')

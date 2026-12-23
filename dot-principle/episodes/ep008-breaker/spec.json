@@ -1,0 +1,160 @@
+{
+ "id": "ep008-breaker",
+ "topic": "배선용 차단기(MCB)·누전차단기 원리",
+ "group": "전기",
+ "series": "전기 속",
+ "episode_module": "ep3_breaker",
+ "song": {
+  "bpm": 110.0,
+  "bars": 13,
+  "style": "drive",
+  "seed": 17,
+  "use_shared_beat": true,
+  "from": "beats/ep008-breaker"
+ },
+ "thumb": {
+  "frame": 409,
+  "line1": "차단기는 왜",
+  "line2": "'탁' 내려갈까?"
+ },
+ "title": "차단기는 왜 '탁' 내려갈까? 8.3ms의 비밀 | 원리 #17",
+ "description": [
+  "다음 원리: 전자레인지 가운데는 왜 차가울까?",
+  "",
+  "배선용 차단기(MCB) 속에는 전기를 끊는 장치가 두 개 있어요.",
+  "과부하(전기를 너무 많이 오래 씀): 전류가 바이메탈을 데우면, 잘 늘어나는 금속과 덜 늘어나는 금속이 붙어 있어 천천히 휩니다. 휜 끝이 트립 바를 밀어 걸쇠가 풀리면 스프링이 접점을 '탁' 엽니다. 규격상 정격의 1.45배가 흐르면 1시간 안에 끊어야 해요.",
+  "단락(합선): 전류가 순식간에 커지면 코일이 자석이 되어 플런저를 끌어당기고, 핀이 접점을 쳐서 바로 엽니다. C형은 정격의 5~10배, B형은 3~5배에서 순간 동작.",
+  "반전: 접점이 떨어져도 전기는 불꽃(아크)으로 계속 흐릅니다. 소호실 철판 10장이 아크를 작은 불꽃 11개로 쪼개 식히고, 첫 반 주기(60Hz면 8.3ms)가 끝나기 전에 전류를 0으로 만듭니다. 손잡이는 그다음에 내려가요.",
+  "누전차단기는 영상변류기(ZCT)로 들어간 전류와 나온 전류의 차이를 봅니다. 감전 방지용은 30mA 이하, 0.03초 이내에 끊는 고감도 고속형을 씁니다.",
+  "",
+  "HOW A CIRCUIT BREAKER WORKS",
+  "Overload: a bimetal strip heats, bends and releases the latch. Short circuit: a coil yanks a plunger that knocks the contacts open; splitter plates chop and cool the arc before the first half-cycle ends (8.3 ms at 60 Hz). RCD: a core-balance CT trips on a 30 mA difference.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(부품 배치는 제조사마다 다르고, 전류 곡선은 모양 예시). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "차단기 1모듈 폭 18mm(17.5 + 0.5mm)",
+   "source": "https://support.industry.siemens.com/cs/attachments/109482304/MiniatureCircuitBreakers_primer_EN_201601250852395217.pdf",
+   "calc": null
+  },
+  {
+   "claim": "1극 차단기 치수 예: 폭 17.5 x 높이 88 x 깊이 69mm(ABB S201)",
+   "source": "https://onninen.fi/en/abb-dvargbrytare-s201-c16/p/ABY027",
+   "calc": null
+  },
+  {
+   "claim": "과부하는 바이메탈(느림), 단락은 코일·솔레노이드(빠름)가 끊음. 순간 트립 B 3~5배, C 5~10배, D 10~20배",
+   "source": "https://library.e.abb.com/public/b5acf03b2a1f42e3b08ed2fc27672c30/What%20you%20need%20to%20know%20about%20MCB%20trip%20curves.pdf",
+   "calc": null
+  },
+  {
+   "claim": "IEC 60898-1: 1.13배는 1시간 동안 안 끊김, 1.45배는 1시간 안에 끊김",
+   "source": "https://www.se.com/us/en/faqs/FA369327",
+   "calc": null
+  },
+  {
+   "claim": "한류형 차단기는 첫 반파의 0점 전에 전류를 끊고, 아크는 소호실에서 여러 작은 아크로 나뉘어 아크 전압이 커짐(전체 몇 ms)",
+   "source": "https://support.industry.siemens.com/cs/attachments/109482304/MiniatureCircuitBreakers_primer_EN_201601250852395217.pdf",
+   "calc": null
+  },
+  {
+   "claim": "60Hz 반 주기 = 8.33ms",
+   "source": "계산",
+   "calc": "1000/(2*60)"
+  },
+  {
+   "claim": "단락 화면 1/1,047 속도(반 주기 8.33ms를 16박에, 110bpm)",
+   "source": "계산",
+   "calc": "(16*60/110)/(1/120)"
+  },
+  {
+   "claim": "과부하 화면: 최대 1시간을 6박(3.27초)에 → 최대 1,100배 빠르게",
+   "source": "계산",
+   "calc": "3600/(6*60/110)"
+  },
+  {
+   "claim": "철판 10장이 아크를 11조각으로 나눔",
+   "source": "계산",
+   "calc": "10+1"
+  },
+  {
+   "claim": "누전차단기: 영상변류기가 전류 불평형을 감지, 감전 방지용은 정격감도전류 30mA 이하·동작시간 0.03초 이내(고감도 고속형)",
+   "source": "https://www.itwiki.kr/w/%EB%88%84%EC%A0%84%EC%B0%A8%EB%8B%A8%EA%B8%B0",
+   "calc": null
+  },
+  {
+   "claim": "화면 예시: 20A 중 30mA가 새면 나오는 전류 19.97A",
+   "source": "계산",
+   "calc": "20-0.03"
+  }
+ ],
+ "tags": [
+  "차단기",
+  "전기기능사",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 차단기에 적힌 C20의 C는 순간 트립 기준이에요. C형은 정격의 5~10배 전류에서 자석 코일이 바로 끊어요(B형은 3~5배). 우리 집 분전반 차단기엔 무슨 글자가 적혀 있나요? 👇",
+ "next": "전자레인지 가운데는 왜 차가울까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "아이소 30° 절개도(앞 절반 잘림) + 옆 차단기 3개·DIN 레일, 마디 주기로 아주 작게 흔들림(반복 이음새 없음)",
+   "transition": "첫 화면부터 전류 알갱이가 흐름, 끝 박에 같은 구도로 반복 이음",
+   "accent": "1박 실제 속도 합선 → 한 프레임에 접점 열림·손잡이 OFF + 흰 번쩍 '탁', 2박 OFF 빨간 별, 3박 손잡이 다시 올림 '딸깍'"
+  },
+  {
+   "seg": "parts",
+   "bars": 2,
+   "camera": "옆 절개도 정면(정사영 0°), 첫 박에 1mm=2칸→2.5칸으로 밀어 들어감",
+   "transition": "하드 컷(아이소 → 옆 단면)",
+   "accent": "박마다 부품 하나가 노랗게 켜지고 별: 단자→코일→접점→소호실→바이메탈→트립 바→손잡이→전기 길 전체"
+  },
+  {
+   "seg": "over",
+   "bars": 2,
+   "camera": "아래쪽(바이메탈·트립 바·접점) 확대 4.5칸/mm 고정, 트립 뒤 손잡이 쪽으로 옆걸음",
+   "transition": "매치 컷(같은 옆 단면, 배율만 커짐)",
+   "accent": "박마다 바이메탈이 한 칸씩 휘며 끝에 빨간 별 + 틱 소리가 점점 커짐, 6박에 트립 '탁' 번쩍, 7박 접점 초록 별"
+  },
+  {
+   "seg": "short",
+   "bars": 2,
+   "camera": "코일·접점 확대, 아크가 생기면 소호실 쪽으로 왼쪽 아래 이동",
+   "transition": "사운드 리드인(웅 소리) 하드 컷",
+   "accent": "0박 코일 자기장 파란 별, 1박 플런저, 2박 핀이 접점을 '쾅' 번쩍, 3박 트립 바, 4~7박 아크 가운데 별 + 쉭"
+  },
+  {
+   "seg": "arc",
+   "bars": 2,
+   "camera": "소호실 크게(6.5칸/mm), 꺼진 뒤 접점 쪽으로 뒤로 빠짐",
+   "transition": "매치 컷(아크 따라 들어감)",
+   "accent": "박마다 철판 3곳 별 + 딱딱 튀는 소리, 꺼지는 박에 초록 폭발, 아래 반 주기 그래프가 박마다 진행"
+  },
+  {
+   "seg": "rcd",
+   "bars": 2,
+   "camera": "아이소 30° 영상변류기(링 철심 + L·N 선 + 트립 코일)",
+   "transition": "하드 컷(새 장치)",
+   "accent": "0~3박 L·N 선에 번갈아 별, 4박 누전 빨간 폭발, 5박 트립 코일 '탁' 번쩍, 6~7박 초록 별"
+  },
+  {
+   "seg": "sum",
+   "bars": 1,
+   "camera": "아이소 오프닝 구도",
+   "transition": "매치 컷(오프닝 구도로 돌아옴)",
+   "accent": "박마다 바이메탈→코일→누전 글자→손잡이 순서로 켜짐 + 별"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "아이소 오프닝 구도 고정, 구독 판 앞 3박, 끝 1박은 첫 장면 반복",
+   "transition": "끝 박 루프",
+   "accent": "구독·좋아요 클릭 박, 끝 박에 처음 장면의 '딸깍'으로 이어짐"
+  }
+ ]
+}

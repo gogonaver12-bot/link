@@ -1,0 +1,40 @@
+{
+ "0": {
+  "A": "ep018-turbo",
+  "B": "ep015-clutch",
+  "C": "REF",
+  "D": "ep017-knuckle",
+  "E": "ep010-motor",
+  "F": "ep016-gearbox"
+ },
+ "1": {
+  "A": "ep021-escalator",
+  "B": "ep008-breaker",
+  "C": "ep020-lungs",
+  "D": "REF",
+  "E": "ep022-microwave",
+  "F": "ep019-toilet"
+ },
+ "2": {
+  "A": "ep025-sewing",
+  "B": "REF",
+  "C": "ep026-jet",
+  "D": "ep023-zipper",
+  "E": "ep024-soap-pump",
+  "F": "ep011-camera"
+ },
+ "3": {
+  "A": "ep006-meter",
+  "B": "ep007-bulb",
+  "C": "REF",
+  "D": "ep004-scale",
+  "E": "ep027-pen"
+ },
+ "4": {
+  "A": "ep029-hdd",
+  "B": "ep030-wing",
+  "C": "ep028-fridge",
+  "D": "ep031-eye",
+  "E": "REF"
+ }
+}

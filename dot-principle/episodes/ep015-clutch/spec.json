@@ -1,0 +1,101 @@
+{
+  "id": "ep015-clutch",
+  "topic": "자동차 클러치(단판 건식) 원리",
+  "group": "기계",
+  "series": "자동차 속",
+  "episode_module": "ep3_clutch",
+  "song": {
+    "bpm": 124.0,
+    "bars": 14,
+    "style": "drive",
+    "seed": 811,
+    "use_shared_beat": true,
+    "from": "beats/f-clutch"
+  },
+  "thumb": {
+    "frame": 140,
+    "line1": "660kg로",
+    "line2": "꽉 문다"
+  },
+  "title": "클러치 밟으면 뭐가 떨어질까? 틈은 단 2mm | 원리 #9",
+  "description": [
+    "다음 원리: 모터는 어떻게 돌까?",
+    "",
+    "수동 변속기 클러치는 엔진 쪽 플라이휠과 바퀴 쪽 디스크(지름 240mm)를 붙였다 뗐다 하는 장치예요.",
+    "발을 떼면 다이어프램 스프링이 압력판을 밀어 디스크를 약 660kg 힘으로 꽉 물고, 엔진과 바퀴가 한 몸으로 돕니다.",
+    "페달을 밟으면 기름이 포크를 밀고, 릴리스 베어링이 스프링 손가락을 엔진 쪽으로 8mm 누릅니다.",
+    "반전: 안으로 누르는데 압력판은 밖으로 2mm 빠져요. 다이어프램이 4:1 지렛대라서. 그 틈 사이로 디스크가 혼자 돌고, 그동안 기어를 바꿉니다.",
+    "천천히 떼면 미끄러지며 속도가 맞춰지고(반클러치), 같아지는 순간 다시 딱 붙어요.",
+    "",
+    "HOW A CAR CLUTCH WORKS",
+    "Pedal up: the diaphragm spring clamps the 240 mm disc between flywheel and pressure plate. Pedal down: the release bearing pushes the fingers 8 mm, the plate lifts about 2 mm and the disc spins free.",
+    "",
+    "실제 비율로 그렸지만 이해를 돕기 위해 단순화했습니다(페달은 차 안에 있어 작은 창으로). Simplified visuals for education.",
+    "그림과 음악은 모두 코드로 만들었습니다."
+  ],
+  "facts": [
+    {
+      "claim": "단판 건식 클러치: 마찰 디스크를 스프링 장치가 엔진 플라이휠에 눌러 붙이고, 맨 왼쪽 페달로 뗀다. 일부 디스크에는 진동을 줄이는 스프링이 있다",
+      "source": "https://en.wikipedia.org/wiki/Clutch",
+      "calc": null
+    },
+    {
+      "claim": "페달을 밟으면 릴리스 베어링이 다이어프램 스프링 손가락을 밀어 누르는 힘이 줄고 압력판이 들려 디스크가 풀린다(푸시식)",
+      "source": "https://media-aftermarket.schaeffler.com/_storage/asset/248459/storage/master",
+      "calc": null
+    },
+    {
+      "claim": "릴리스 이동 8mm에 압력판 들림 2mm(4:1)",
+      "source": "https://media-aftermarket.schaeffler.com/_storage/asset/248459/storage/master",
+      "calc": "8/2"
+    },
+    {
+      "claim": "승용차용 클러치 디스크 지름 240mm, 두께 약 8.3mm",
+      "source": "https://www.zf.com/public/org/SACHS_Performance_Clutches_Catalog_71441.pdf",
+      "calc": null
+    },
+    {
+      "claim": "지름 240mm 클러치 키트(예: BMW 3시리즈용)",
+      "source": "https://spareto.com/products/sachs-clutch-kit/2290-601-094",
+      "calc": null
+    },
+    {
+      "claim": "누르는 힘 약 660kg: 전달 토크 T = μ·F·r·면 수에서, 엔진 300Nm × 여유 1.3, 유기 마찰재 μ 0.3(0.27~0.32, Schaeffler), 평균 반지름 0.1m(마찰재 160~240mm), 양면 2로 가정",
+      "source": "계산",
+      "calc": "300*1.3/(0.3*0.1*2)/9.81"
+    },
+    {
+      "claim": "2,000rpm이면 플라이휠은 1초에 약 33바퀴",
+      "source": "계산",
+      "calc": "2000/60"
+    },
+    {
+      "claim": "느린 화면 1/65 속도(플라이휠 한 바퀴 = 124bpm 한 마디)",
+      "source": "계산",
+      "calc": "(4*60/124)/(60/2000)"
+    },
+    {
+      "claim": "틈 합 2mm(디스크가 가운데 떠서 양쪽 약 1mm씩)",
+      "source": "계산(압력판 들림 2mm, Schaeffler)",
+      "calc": "2/2"
+    }
+  ],
+  "tags": [
+    "클러치",
+    "자동차",
+    "작동원리",
+    "픽셀아트",
+    "howitworks"
+  ],
+  "pinned_comment": "덤: 클러치 디스크는 평생 쓰면서 두께가 1.5~2mm쯤 닳아요. 그래서 닳은 만큼 저절로 틈을 맞추는 클러치도 있답니다. 여러분은 반클러치 잘하세요? 다음엔 뭘 뜯어볼까요? 👇",
+  "next": "모터는 어떻게 돌까?",
+  "cut_sheet": [
+    {"segment": "real", "bars": "1 (0-1)", "camera": "변속기 쪽 위 3/4 절개(45°/30°), 1박 고정 뒤 천천히 밀어 들어감, 4장 겹친 흐림(1초에 33바퀴)", "transition": "첫 프레임부터 움직임(제목 카드 없음)", "beat_accent": "박마다 별: 플라이휠 → 베어링(밟음) → 디스크(다시 붙음), 엔진 웅(33Hz 틱)"},
+    {"segment": "parts", "bars": "2 (1-3)", "camera": "낮은 3/4(45°/14.5°) 분해도, 튀어나온 부품 쪽으로 옆걸음 → 둘째 마디는 들린 디스크를 따라 위로", "transition": "하드 컷", "beat_accent": "박마다 부품 하나 '툭' 튀어나옴(클렁크/클릭 번갈아), 둘째 마디는 디스크가 들려 화면 쪽으로 돌아섬"},
+    {"segment": "engaged", "bars": "2 (3-5)", "camera": "정면 옆 단면(0°/0°) 넓게 → 박 4에 마찰면으로 확대", "transition": "하드 컷(분해 → 조립 단면 매치)", "beat_accent": "박마다 마찰면 두 곳 반짝 + 힘 막대 660kg까지 한 칸씩, 첫 박 '쾅'(hit)"},
+    {"segment": "press", "bars": "3 (5-8)", "camera": "마디마다 한 단계씩 확대: 전체 → 베어링·손가락 → 다이어프램 지렛대", "transition": "마디 첫 박 하드 컷(확대)", "beat_accent": "페달 딸깍 1/4씩(클릭) + 유압 쉭(hiss), 반전 마디는 박마다 손가락 들어갔다 나옴"},
+    {"segment": "gap", "bars": "2 (8-10)", "camera": "마찰면 초근접(약 5칸/mm), 박마다 1칸씩 옆으로 훑음", "transition": "매치 컷(지렛대 → 같은 틈 확대)", "beat_accent": "틈(빨간 칸) 깜빡 + 별, 바람 소리(whoosh), rpm 바늘 갈라짐"},
+    {"segment": "release", "bars": "2 (10-12)", "camera": "변속기 쪽 낮은 3/4(45°/14.5°)로 천천히 다가감", "transition": "사운드 리드인(버즈) 컷", "beat_accent": "미끄러짐 불꽃 + 버즈, 박 4 '딱' 연결 순간 큰 별 터짐(rpm 바늘 만남)"},
+    {"segment": "loop", "bars": "2 (12-14)", "camera": "넓게 빠졌다가 마지막 마디는 첫 장면 구도로 돌아옴", "transition": "끝 1박이 첫 장면을 다시 재생(이음새 없는 반복)", "beat_accent": "박마다 별(디스크 → 플라이휠), 구독·좋아요 판 3박 딸깍"}
+  ]
+}

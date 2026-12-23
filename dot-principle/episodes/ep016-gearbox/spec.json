@@ -1,0 +1,168 @@
+{
+ "id": "ep016-gearbox",
+ "topic": "수동 변속기(기어박스) 원리",
+ "group": "자동차 속",
+ "series": "자동차 속",
+ "episode_module": "ep3_gearbox",
+ "song": {
+  "bpm": 116.0,
+  "bars": 14,
+  "style": "drive",
+  "seed": 650,
+  "use_shared_beat": true,
+  "from": "beats/f-gearbox"
+ },
+ "thumb": {
+  "frame": 520,
+  "line1": "기어는 왜",
+  "line2": "바꿔야 할까?"
+ },
+ "title": "수동 변속기는 왜 기어를 바꿀까? 1단 3.6배 | 원리 #11",
+ "description": [
+  "다음 원리: 손가락 '뚝' 소리의 정체",
+  "",
+  "수동 변속기 안에는 축이 3개 있습니다. 엔진과 이어진 입력축, 그 아래 카운터축, 바퀴로 가는 출력축.",
+  "기어 5쌍은 항상 맞물려 돌지만, 출력축 위 기어는 베어링 위에서 헛돕니다. 그래서 중립이면 축은 멈춰 있어요.",
+  "기어를 넣으면 포크가 슬리브를 밀고, 블로커 링의 원뿔이 먼저 비벼서 속도를 맞춘 뒤 도그 이빨이 철컥 물립니다.",
+  "1단(실제 예 3.625:1)은 엔진이 3.6바퀴 돌 때 출력축이 1바퀴, 대신 힘은 약 3.6배. 5단(0.802:1)은 출력축이 더 빨리 돌아 엔진을 덜 돌립니다.",
+  "",
+  "HOW A MANUAL GEARBOX WORKS",
+  "Input shaft, countershaft, output shaft. All pairs stay in mesh; a synchro cone matches speeds, then dog teeth lock the chosen gear to the shaft.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(헬리컬 기어를 평기어로, 후진 기어 생략). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "3,000rpm이면 입력축은 1초에 50바퀴",
+   "source": "계산",
+   "calc": "3000/60"
+  },
+  {
+   "claim": "수동 변속기: 기어는 늘 맞물려 있고 출력축 위 기어는 헛돌다가 도그 클러치가 잠근다. 싱크로 원뿔이 속도를 맞춘 뒤 도그가 물린다",
+   "source": "https://en.wikipedia.org/wiki/Manual_transmission",
+   "calc": null
+  },
+  {
+   "claim": "싱크로나이저: 슬리브·허브·블로커 링(원뿔 마찰)·도그 이빨",
+   "source": "https://tremec-blog.com/manual-transmission-synchronizers-101/",
+   "calc": null
+  },
+  {
+   "claim": "실제 예 Toyota W51 5단: 1단 3.625, 2단 2.043, 3단 1.394, 4단 1.000(직결), 5단 0.802",
+   "source": "https://en.wikipedia.org/wiki/Toyota_W_transmission",
+   "calc": null
+  },
+  {
+   "claim": "축 사이 거리 75mm로 그림(Ford MTX-75의 75 = 주축과 카운터축 사이 mm)",
+   "source": "https://en.wikipedia.org/wiki/MTX-75",
+   "calc": null
+  },
+  {
+   "claim": "그림의 잇수: 1단 = 37/25 × 44/18",
+   "source": "계산",
+   "calc": "37/25*44/18"
+  },
+  {
+   "claim": "그림의 잇수: 5단 = 37/25 × 22/40",
+   "source": "계산",
+   "calc": "37/25*22/40"
+  },
+  {
+   "claim": "그림의 기어 모듈(잇수 합 62, 축 거리 75mm)",
+   "source": "계산",
+   "calc": "2*75/62"
+  },
+  {
+   "claim": "1단에서 엔진 3.6바퀴에 출력축 1바퀴, 토크는 손실 빼고 약 3.6배",
+   "source": "계산",
+   "calc": "3.625"
+  },
+  {
+   "claim": "느린 화면 1/103 속도 (입력축 1바퀴 = 4박, 116bpm)",
+   "source": "계산",
+   "calc": "(4*60/116)/(60/3000)"
+  }
+ ],
+ "tags": [
+  "변속기",
+  "수동기어",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 후진 기어는 작은 '아이들러' 기어 하나를 사이에 끼워 방향을 뒤집어요. 그래서 대부분 싱크로가 없어 차를 완전히 세운 뒤 넣어야 해요. 여러분 차는 몇 단인가요? 👇",
+ "next": "손가락 '뚝' 소리의 정체",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "아이소 30° 기어 뭉치 클로즈업, 천천히 밀어 들어감(정사영 배율 -4%)",
+   "transition": "첫 화면부터 움직임(오프닝, 끝 박에서 같은 구도로 반복 이음)",
+   "accent": "박마다 입력축 끝·출력 플랜지에 번갈아 별, 기어 소리는 50Hz 틱(실제 1초 50바퀴)"
+  },
+  {
+   "seg": "layout",
+   "bars": 2,
+   "camera": "아이소에서 옆 단면으로 0.35박 매치 컷 후 입력축→출력축 쪽 옆걸음(트럭)",
+   "transition": "매치 컷",
+   "accent": "박마다 지금 일하는 물림점에 별, 2박마다 힘이 가는 축이 주황으로 켜짐"
+  },
+  {
+   "seg": "free",
+   "bars": 2,
+   "camera": "옆 단면 고정 → 4박째 박 위에서 한 번 펀치 줌(1.25→1.5배)",
+   "transition": "하드 컷",
+   "accent": "박마다 다른 기어쌍 물림점에 별, '출력축 정지' 빨간 표"
+  },
+  {
+   "seg": "sync1",
+   "bars": 1,
+   "camera": "싱크로 2배 확대 + 확대경(4배) 링·도그, 박마다 1px 끄덕임",
+   "transition": "0.45박 줌 인(사운드 리드인: 슬리브 휙)",
+   "accent": "1박 포크 밀기, 2박 링 닿음(클릭), 3·4박 원뿔 마찰 불꽃(쉭)"
+  },
+  {
+   "seg": "sync2",
+   "bars": 1,
+   "camera": "같은 확대(고정)",
+   "transition": "하드 컷 없이 이어짐",
+   "accent": "첫 박 도그 이빨 '철컥'(쿵 소리 + 큰 별)"
+  },
+  {
+   "seg": "sync3",
+   "bars": 1,
+   "camera": "같은 확대",
+   "transition": "이어짐",
+   "accent": "박마다 1단 기어에 별, 속도 막대 같이 차오름"
+  },
+  {
+   "seg": "first",
+   "bars": 2,
+   "camera": "옆 단면 1.25배, 입력축→1단 기어→출력축으로 힘을 따라 옆걸음",
+   "transition": "하드 컷",
+   "accent": "박마다 입력 기어→카운터 1단→출력 플랜지 순서로 별, 바퀴 수 카운터가 박마다 툭"
+  },
+  {
+   "seg": "fifth",
+   "bars": 2,
+   "camera": "옆 단면 뒤쪽(5단) 고정 + 느린 흔들림",
+   "transition": "하드 컷, 첫 박에 슬리브 1단→5단 이동",
+   "accent": "박마다 물림점 별, 하늘색 힘의 길"
+  },
+  {
+   "seg": "compare",
+   "bars": 1,
+   "camera": "아이소 0.75배 전체 + 변속 레버, 막대그래프",
+   "transition": "하드 컷",
+   "accent": "박마다 2→3→4→5단 슬리브 철컥 + 레버 이동 + 그래프 막대 노란 불"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "아이소 고정(입구 구도), 구독 판 앞 3박, 끝 1박은 첫 장면 반복",
+   "transition": "끝 박 루프",
+   "accent": "구독·좋아요 클릭 박, 끝 박에 처음 50Hz 소리로 이어짐"
+  }
+ ]
+}

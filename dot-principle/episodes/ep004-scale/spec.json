@@ -1,0 +1,189 @@
+{
+ "id": "ep004-scale",
+ "topic": "체중계(기계식·디지털) 원리",
+ "group": "생활",
+ "series": "원리 #24 · 집 속",
+ "episode_module": "ep3_scale",
+ "song": {
+  "bpm": 90.0,
+  "bars": 10,
+  "style": "bright",
+  "seed": 13,
+  "use_shared_beat": true,
+  "from": "beats/ep004-scale"
+ },
+ "thumb": {
+  "frame": 20,
+  "line1": "체중계는",
+  "line2": "0.6옴으로 잰다?"
+ },
+ "title": "체중계는 몸무게를 어떻게 잴까? 0.6옴의 비밀 | 원리 #24",
+ "description": [
+  "다음 편: 전기 요금은 어떻게 셀까?",
+  "",
+  "바늘 체중계 속에는 레버 4개가 X자로 겹쳐 있어요. 발판 힘은 받침 바로 옆(17mm)에 걸리고 레버 끝은 207mm 떨어져 있어서, 끝에서는 힘이 약 1/12로 줄어 스프링 하나에 모입니다.",
+  "스프링은 무게에 비례해서 늘어나고(훅의 법칙), 꺾인 지렛대가 그 움직임을 옆으로 돌려 톱니 막대를 밀면 작은 톱니가 눈금판(바늘)을 돌려요.",
+  "반전: 60kg이 올라가도 스프링이 받는 건 약 5kg. 나머지 55kg은 레버 받침이 바닥으로 넘깁니다.",
+  "디지털 체중계는 스프링 대신 네 귀퉁이의 로드셀(금속 막대)이 아주 살짝 휩니다. 휘는 곳에 붙은 지그재그 전선(스트레인 게이지)이 늘어나면 저항이 커지고, 줄어들면 작아져요.",
+  "60kg이면 귀퉁이마다 15kg, 1,000옴 중 약 0.6옴(0.06%)만 변합니다. 휘트스톤 브리지가 이 차이를 약 1mV로 바꾸고, 칩이 128배 키워 24비트 숫자로 바꾼 뒤 1초에 10번 재서 60.0kg을 보여줍니다.",
+  "",
+  "HOW A BATHROOM SCALE WORKS",
+  "Needle scale: four levers cut the load about 12:1 onto one spring; its stretch is proportional to weight and a rack and pinion turns the dial. Digital scale: four load cells bend slightly, strain gauges change resistance by ~0.06%, a Wheatstone bridge outputs ~1 mV, amplified 128x and read 10 times a second.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(스프링 세기·크기는 설명용 가정, 휨은 과장). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "바늘 체중계: 레버 4개가 무게를 한 스프링에 모음, 그림 예시 레버 비 1:12, 스프링 판의 위아래 움직임을 꺾인 받침이 옆 움직임으로 바꿔 랙과 피니언이 눈금판을 돌림",
+   "source": "https://home.howstuffworks.com/inside-scale.htm",
+   "calc": null
+  },
+  {
+   "claim": "레버 하중점 17mm, 길이 207mm → 비 약 1:12",
+   "source": "계산",
+   "calc": "207/17"
+  },
+  {
+   "claim": "60kg이 올라가도 스프링에 걸리는 힘 약 5kg",
+   "source": "계산",
+   "calc": "60*17/207"
+  },
+  {
+   "claim": "나머지 약 55kg은 받침이 받음",
+   "source": "계산",
+   "calc": "60-60*17/207"
+  },
+  {
+   "claim": "스프링 늘어남(세기 10N/mm로 가정) 60kg에서 약 4.8mm, 무게에 비례(훅의 법칙)",
+   "source": "계산",
+   "calc": "60*9.80665*17/207/10"
+  },
+  {
+   "claim": "랙(톱니 막대)과 피니언, 스프링이 하중을 받는 바늘 체중계 구조",
+   "source": "https://patents.google.com/patent/US5731548",
+   "calc": null
+  },
+  {
+   "claim": "쇳덩이 60kg 정육면체 한 변 약 197mm(철 밀도 7.87g/cm3)",
+   "source": "계산",
+   "calc": "(60000/7.87)**(1/3)*10"
+  },
+  {
+   "claim": "디지털 체중계: 하프브리지 로드셀 4개를 한 휘트스톤 브리지로 묶어 HX711 같은 증폭기로 읽음, 금속 게이지 계수 약 2",
+   "source": "https://learn.sparkfun.com/tutorials/getting-started-with-load-cells",
+   "calc": null
+  },
+  {
+   "claim": "체중계용 하프브리지 로드셀 50kg: 정격 출력 1.0mV/V, 저항 약 1,000옴, 합금강",
+   "source": "https://akizukidenshi.com/goodsaffix/SC902-50kg.pdf",
+   "calc": null
+  },
+  {
+   "claim": "체중계용 하프브리지 로드셀 크기 34 x 34mm",
+   "source": "https://qysensor.en.made-in-china.com/product/mNgQndExVpcj/China-34X34mm-Half-Bridge-50kg-Body-Scale-Weight-Sensor-with-3-Wires.html",
+   "calc": null
+  },
+  {
+   "claim": "60kg을 4개가 나누면 귀퉁이당 15kg, 저항 변화 약 0.6옴(1,000옴 중 0.06%; 하프브리지 1mV/V = 저항 0.2% 변화 기준)",
+   "source": "계산",
+   "calc": "1000*2*1.0e-3*15/50"
+  },
+  {
+   "claim": "브리지 출력: 60kg / 전체 200kg x 1.0mV/V x 3.3V(가정) = 약 1mV",
+   "source": "계산",
+   "calc": "60/200*1.0*3.3"
+  },
+  {
+   "claim": "HX711: 24비트 ADC, 이득 128, 1초에 10번 또는 80번, 체중계용",
+   "source": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf",
+   "calc": null
+  },
+  {
+   "claim": "느린 화면 1/5 속도(올라서서 자리 잡는 데 실제 약 0.5초로 가정, 화면은 한 마디 = 90bpm 4박)",
+   "source": "계산",
+   "calc": "(4*60/90)/0.5"
+  }
+ ],
+ "tags": [
+  "체중계",
+  "로드셀",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 디지털 체중계 귀퉁이 받침 하나만 꾹 눌러도 숫자가 올라가요. 네 로드셀 값을 더해서 보여주기 때문이에요. 여러분 집 체중계는 바늘인가요, 숫자인가요?",
+ "next": "전기 요금은 어떻게 셀까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "아이소 30° 유리 체중계(앞 왼쪽 유리 잘림), 마디 주기로 아주 작게 흔들림",
+   "transition": "첫 화면부터 쇳덩이가 떨어짐, 끝 박은 같은 구도로 반복 이음",
+   "accent": "1박 쇳덩이 '쿵' + 네 귀퉁이 받침 번쩍·숫자 0→60.0, 2박 LCD 별, 3박 들어 올림 '쉭', 4박 받침 파란 별"
+  },
+  {
+   "seg": "lever",
+   "bars": 1,
+   "camera": "아이소 30° 바늘 체중계(덮개 떼고 점선만), 0.82칸/mm",
+   "transition": "하드 컷(유리 → 바늘 체중계 속)",
+   "accent": "박마다 레버가 하나씩 주황→노랑으로 켜지고 하중점에 별, 4박 스프링 판 초록 별"
+  },
+  {
+   "seg": "spring",
+   "bars": 1,
+   "camera": "정면 0° 단면(z=45 앞 잘림), 4칸/mm, 스프링 판 옆 mm 자",
+   "transition": "매치 컷(같은 스프링으로 들어감)",
+   "accent": "박마다 15kg 추 한 장이 떨어지고 스프링이 같은 길이씩 늘어남 + 그래프 점 하나, 3박 직선 이어짐"
+  },
+  {
+   "seg": "dial",
+   "bars": 1,
+   "camera": "아이소 30° 벨 크랭크·톱니 막대·바늘 확대 3칸/mm",
+   "transition": "사운드 리드인(틱틱) 하드 컷",
+   "accent": "1박 스프링 판, 2박 꺾인 지렛대, 3박 톱니 막대(틱 4번), 4박 바늘·눈금 60kg 폭발"
+  },
+  {
+   "seg": "twist",
+   "bars": 1,
+   "camera": "정면 0° 레버 하나 옆모습 1.2칸/mm(다이어그램)",
+   "transition": "하드 컷 + '쾅'",
+   "accent": "1박 60kg 빨간 화살표, 2박 끝 5kg 초록, 3박 받침 55kg 파랑, 4박 17mm vs 207mm 자"
+  },
+  {
+   "seg": "digital",
+   "bars": 1,
+   "camera": "아이소 30° 유리 체중계 → 3박부터 앞 왼쪽 받침으로 밀어 들어감",
+   "transition": "매치 컷(처음 구도로 돌아옴)",
+   "accent": "박마다 귀퉁이 받침이 하나씩 파랗게 켜지며 15kg씩 숫자 증가 + 전선 알갱이"
+  },
+  {
+   "seg": "cell",
+   "bars": 1,
+   "camera": "14.5° 로드셀 단면 7칸/mm, 확대경",
+   "transition": "매치 컷(받침 속으로)",
+   "accent": "1박 15kg 화살표, 2박 게이지, 3박 늘어남(주황 폭발), 4박 줄어듦(파랑 폭발)"
+  },
+  {
+   "seg": "bridge",
+   "bars": 1,
+   "camera": "위 작은 로드셀 + 아래 다리 회로(2D 도면)",
+   "transition": "하드 컷(회로 도면)",
+   "accent": "1박 늘어난 저항, 2박 줄어든 저항, 3박 전압계 바늘 폭발, 4박 mV 숫자"
+  },
+  {
+   "seg": "adc",
+   "bars": 1,
+   "camera": "아이소 30° 회로 기판 3칸/mm + 표본 막대",
+   "transition": "하드 컷",
+   "accent": "0.1초마다 표본 막대 '틱'(1초 10번), 1박 증폭 칩, 2박 제어 칩, 3박 60.0 폭발, 4박 LCD"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "처음 아이소 구도 그대로, 구독 판 앞 3박",
+   "transition": "끝 박 루프(첫 장면과 같은 위상)",
+   "accent": "구독·좋아요 클릭 박, 끝 박에 처음 장면의 쇳덩이 낙하로 이어짐"
+  }
+ ]
+}

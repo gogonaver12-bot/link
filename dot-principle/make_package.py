@@ -14,7 +14,7 @@ def run(cmd, env=None):
 
 # 1) 노래 따로 만들기
 s = spec['song']; song = os.path.join(ep, 'song')
-shared = os.path.join(HERE, 'beats', os.path.basename(ep), 'beat')   # 비트 스레드가 만든 비트가 있으면 그걸 씀
+shared = os.path.join(HERE, s['from'], 'beat') if s.get('from') else os.path.join(HERE, 'beats', os.path.basename(ep), 'beat')   # 비트 스레드가 만든 비트(song.from 우선)
 if s.get('use_shared_beat', True) and os.path.exists(shared + '.json'):
     import shutil; shutil.copy(shared + '.wav', song + '.wav'); shutil.copy(shared + '.json', song + '.json')
 else:
@@ -57,13 +57,9 @@ fr = spec['thumb']['frame']; png = os.path.join(ep, 'thumb.png')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{fr/30:.3f}', '-i', video, '-frames:v', '1', png], check=True)
 im = Image.open(png).convert('RGB'); dr = ImageDraw.Draw(im)
 im.paste((10, 16, 36), (0, 0, 1080, 584))
+f = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', 132, index=1)
 for i, (txt, col) in enumerate([(spec['thumb']['line1'], (255, 255, 255)), (spec['thumb']['line2'], (255, 216, 74))]):
-    sz = 132   # 다른 언어처럼 긴 줄은 폭(1020px)에 맞을 때까지 글자를 줄임
-    while True:
-        f = ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc', sz, index=1); w = dr.textlength(txt, font=f)
-        if w <= 1020 or sz <= 60: break
-        sz -= 6
-    x = (1080 - w) / 2; y = 120 + i * 180 + (132 - sz) // 2
+    w = dr.textlength(txt, font=f); x = (1080 - w) / 2; y = 120 + i * 180
     for dx, dy in [(-8, 0), (8, 0), (0, -8), (0, 8), (8, 8)]: dr.text((x + dx, y + dy), txt, font=f, fill=(5, 6, 14))
     dr.text((x, y), txt, font=f, fill=col)
 im.save(png)
@@ -71,6 +67,6 @@ im.save(png)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', song + '.wav', '-af', 'loudnorm=I=-14:TP=-1:LRA=11', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '192k', os.path.join(ep, 'beat.mp3')], check=True)
 # 5) 올리기용 글
 tags = spec['tags']
-up = [spec['title'], '', *spec['description'], '', spec.get('sources_label', '출처'), *[f"• {x['claim']}: {x['source'] if x['source'] != '계산' else x['calc'].replace('**', '^').replace('*', '×')}" for x in spec['facts']], '', ' '.join('#' + t for t in tags)]
+up = [spec['title'], '', *spec['description'], '', '출처', *[f"• {x['claim']}: {x['source'] if x['source'] != '계산' else x['calc'].replace('**', '^').replace('*', '×')}" for x in spec['facts']], '', ' '.join('#' + t for t in tags)]
 open(os.path.join(ep, 'upload.txt'), 'w').write('\n'.join(up))
 print(json.dumps(check, ensure_ascii=False))

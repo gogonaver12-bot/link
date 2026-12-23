@@ -11,6 +11,7 @@ from lab3d import *
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
+SCENE_Y = 120              # 쇼츠 배치: 장면 위 끝(최종 px). 중요한 그림은 원본 y 160~400
 REAL_PERIOD = 0.25          # 밸런스 한 번 왕복(4Hz) = 똑·딱 두 번
 CYCLE_BEATS = 2             # slow=1이면 왕복 한 번이 2박(똑 = 1박) → 1/4 속도
 
@@ -425,9 +426,9 @@ def drift(sh, t, ax=0.06, ay=0.04):
 
 ESC_MID = (POS['E'] + POS['B']) / 2
 SHOT = {
-    'real': oshot((0.0, 6.0, 0.0), -45, 14.4775, 30.0),
-    'esc': oshot((ESC_MID[0], ESC_MID[1] + 2.1, 0.0), 0, 14.4775, 11.0),
-    'train': oshot((0.0, 7.5, 0.0), 0, 14.4775, 24.0),
+    'real': oshot((0.0, 5.0, 0.0), -45, 14.4775, 33.0),
+    'esc': oshot((ESC_MID[0], ESC_MID[1] + 1.7, 0.0), 0, 14.4775, 11.6),
+    'train': oshot((0.0, 7.5, 0.0), 0, 14.4775, 26.0),
 }
 
 def rend(ms, cam):
@@ -734,8 +735,8 @@ def draw_real(cx):
 
 ESHOT = {
     'esc': SHOT['esc'],
-    'fork': oshot((POS['P'][0], POS['P'][1] + 3.4, 0.0), 0, 14.4775, 6.0),
-    'hs': oshot((POS['B'][0], POS['B'][1] + 3.6, 0.0), 0, 14.4775, 7.5),
+    'fork': oshot((POS['P'][0], POS['P'][1] + 2.8, 0.0), 0, 14.4775, 6.5),
+    'hs': oshot((POS['B'][0], POS['B'][1] + 1.15, 0.0), 0, 14.4775, 9.0),
 }
 def cam_esc(cx):
     u, b = cx.u, cx.beat
@@ -753,7 +754,7 @@ def draw_esc(cx):
     img, th, fr = mech_frame(cx, cam, cx.mt, hand=False)
     if cx.u >= cx.beat * 0.6:
         esc_overlay(img, cx, cam, cx.mt, th)
-    cx.tag_xy = (8, 112)
+    cx.tag_xy = (8, 160)
     # 부품 이름 작은 표(지금 설명하는 부품)
     return img
 
@@ -769,14 +770,14 @@ def draw_train(cx):
     if blk >= 2:
         S = proj(cam, [[*POS['F'], 3.6]])
         ptext(img, '초침 축', S[0][0] + 14, S[0][1] - 30, hx('ffffff'), 15)
-    cx.tag_xy = (8, 112)
+    cx.tag_xy = (8, 160)
     return img
 
 QSHOT = {
     'q1': oshot((QP['XT'][0] + 0.35, QP['XT'][1] + 1.25, 0.0), 0, 14.4775, 4.6),
-    'q2': oshot((-0.6, 7.6, 0.0), 0, 14.4775, 11.0),
-    'q3': oshot((3.0, 1.8, 0.0), 0, 14.4775, 11.0),
-    'q4': oshot((0.0, 5.0, 0.0), 0, 14.4775, 22.0),
+    'q2': oshot((-0.6, 6.7, 0.0), 0, 14.4775, 11.0),
+    'q3': oshot((3.0, 0.4, 0.0), 0, 14.4775, 13.0),
+    'q4': oshot((0.0, 4.0, 0.0), 0, 14.4775, 25.0),
 }
 def cam_quartz(cx):
     u, b = cx.u, cx.beat
@@ -786,7 +787,7 @@ def cam_quartz(cx):
         return cam_blend(QSHOT[order[i - 1]], QSHOT[order[i]], 1 - (1 - (u - 4 * b * i) / (b * 0.75)) ** 3)
     sh = drift(QSHOT[order[i]], cx.t, 0.1, 0.08); return Cam(*sh[:2], fov=sh[2])
 
-def divider_strip(img, t, y=444):
+def divider_strip(img, t, y=404):
     """15단 나누기: 왼쪽 32,768Hz → 오른쪽 1Hz. 칸마다 반으로."""
     n = int(math.floor(t * 32768 + 1e-6))
     x0 = 18; w = 14
@@ -849,12 +850,12 @@ def draw_quartz(cx):
     if dt < 0.22:
         star(img, S[4][0], S[4][1] - 0, dt / 0.22, r1=10)
     divider_strip(img, t)
-    cx.tag_xy = (8, 112)
+    cx.tag_xy = (8, 160)
     return img
 
 def draw_compare(cx):
     t = cx.t
-    sh = oshot((0.0, 8.0, 0.0), 0, 14.4775, 62.0)
+    sh = oshot((0.0, 8.0, 0.0), 0, 14.4775, 80.0)
     e, tg, fv = drift(sh, t * 1.6, 1.6, 1.2)
     cam = Cam(e, tg, fov=fv)
     fr = rend(scene_compare(t), cam); img = fr.col

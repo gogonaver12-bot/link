@@ -1,0 +1,175 @@
+{
+ "id": "ep021-escalator",
+ "topic": "에스컬레이터 원리",
+ "group": "도시 속",
+ "series": "도시 속",
+ "episode_module": "ep3_escalator",
+ "song": {
+  "bpm": 108.0,
+  "bars": 13,
+  "style": "tick",
+  "seed": 547,
+  "use_shared_beat": true,
+  "from": "beats/f-escalator"
+ },
+ "thumb": {
+  "frame": 545,
+  "line1": "계단은 어디로",
+  "line2": "사라질까?"
+ },
+ "title": "에스컬레이터 계단은 어디로 사라질까? | 원리 #16",
+ "description": [
+  "다음 원리: 차단기는 왜 '탁' 내려갈까?",
+  "",
+  "에스컬레이터 계단은 사라지지 않습니다. 계단 53개가 사슬(스텝 체인) 고리 하나에 줄줄이 붙어 있어요.",
+  "꼭대기 기계실의 모터가 구동 스프로킷(톱니바퀴)을 돌려 체인을 감습니다. 속도는 보통 1초에 0.5m.",
+  "계단마다 바퀴가 2쌍입니다. 앞바퀴(체인 롤러)는 체인에 붙어 끌려가고, 뒷바퀴는 따로 놓인 둘째 선로를 탑니다. 두 선로의 높이 차가 계단을 늘 수평으로 지켜요.",
+  "위층에 다다르면 뒷바퀴 선로가 내려가 계단이 납작한 바닥이 되고, 콤 플레이트 밑으로 들어간 뒤 스프로킷을 돌며 통째로 뒤집혀 바닥 밑을 거꾸로 달려 내려갑니다.",
+  "손잡이도 같은 모터로 돌아 계단과 같은 속도로 움직입니다.",
+  "",
+  "HOW AN ESCALATOR WORKS",
+  "53 steps ride one loop chain pulled by a sprocket at the top. Two wheel pairs on two tracks keep each step level; at the landings the trailing track drops, the steps flatten, slide under the comb plate, flip around the sprocket and ride back upside down.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(층 높이 3m 예시, 계단 옆 프레임 단순화). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "에스컬레이터 경사 27.3°·30°·35°, 속도 0.5·0.65·0.75m/s, 폭 600·800·1000mm, 평평한 계단 2~4개, 꺾임 반지름 위·아래 1.0m(0.5m/s)",
+   "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+   "calc": null
+  },
+  {
+   "claim": "폭 1000mm, 0.5m/s면 1시간에 6,000명",
+   "source": "https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf",
+   "calc": null
+  },
+  {
+   "claim": "계단 깊이 400mm가 보통",
+   "source": "https://elevatorworld.com/?p=32784",
+   "calc": null
+  },
+  {
+   "claim": "트러스 깊이 1050mm, 꺾임 반지름 1050mm(평평한 계단 2개), 체인 롤러 지름 75mm",
+   "source": "https://www.tkelevator.com/media/usa_canada/products_4/product_brochures/escalator_movingwalk_planningguide.pdf",
+   "calc": null
+  },
+  {
+   "claim": "모터가 꼭대기 구동 기어로 체인 고리를 돌리고, 계단마다 바퀴 2쌍이 다른 선로를 타 늘 수평, 끝에서 납작해짐, 손잡이도 같은 모터·같은 속도",
+   "source": "https://science.howstuffworks.com/transport/engines-equipment/escalator1.htm",
+   "calc": null
+  },
+  {
+   "claim": "계단 한 칸(400mm)이 지나가는 시간(0.5m/s)",
+   "source": "계산",
+   "calc": "0.4/0.5"
+  },
+  {
+   "claim": "30° 경사에서 단 높이(체인 400mm × sin30°)",
+   "source": "계산",
+   "calc": "400*0.5"
+  },
+  {
+   "claim": "경사에서 뒷바퀴 선로가 체인 선로보다 높은 정도(그림: 뒷바퀴는 체인 롤러에서 뒤로 280mm·아래로 100mm, tan30°=1/√3)",
+   "source": "계산",
+   "calc": "280/3**0.5-100"
+  },
+  {
+   "claim": "구동 스프로킷 반지름(16이빨, 체인 피치 400/3mm)",
+   "source": "계산",
+   "calc": "16*(400/3)/(2*3.14159265)"
+  },
+  {
+   "claim": "고리 하나의 계단 수(그림: 층 높이 3m, 고리 길이 21,200mm)",
+   "source": "계산",
+   "calc": "21200/400"
+  },
+  {
+   "claim": "보이는 계단 수(아래 콤~위 콤 8,677mm)",
+   "source": "계산",
+   "calc": "8677/400"
+  },
+  {
+   "claim": "바닥 밑에 숨은 계단 수(약 31개)",
+   "source": "계산",
+   "calc": "53-8677/400"
+  },
+  {
+   "claim": "느린 화면 1/1.4 속도(한 칸 = 2박, 108bpm)",
+   "source": "계산",
+   "calc": "(2*60/108)/0.8"
+  },
+  {
+   "claim": "느린 화면 1/2.8 속도(한 칸 = 4박, 108bpm)",
+   "source": "계산",
+   "calc": "(4*60/108)/0.8"
+  }
+ ],
+ "tags": [
+  "에스컬레이터",
+  "작동원리",
+  "원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 계단과 계단 사이 틈은 규정상 6mm를 넘으면 안 돼요. 그래서 끝에 노란 선과 빗살(콤)이 있어 신발 끝이 끼지 않게 막아요. 에스컬레이터에서 걷는 편인가요, 서 있는 편인가요? 👇",
+ "next": "차단기는 왜 '탁' 내려갈까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "아이소 30° 위층 도착부 절개(가까운 쪽 절반 잘림), 천천히 밀어 들어감(정사영 배율 -5%)",
+   "transition": "첫 화면부터 움직임(오프닝), 끝 박에 같은 구도로 반복 이음",
+   "accent": "박마다 콤 좌·우·스프로킷 꼭대기에 번갈아 별, 실제 0.8초마다 콤 '딸깍'"
+  },
+  {
+   "seg": "loop",
+   "bars": 2,
+   "camera": "아이소 전체 절개도(층 2개 + 트러스), 느린 흔들림",
+   "transition": "하드 컷",
+   "accent": "1마디: 체인 노란 불 + 박마다 스프로킷→경사 체인→아래 휠→모터 순서 별 / 2마디: 스프로킷 주황 + 회전 화살표, 2박마다 모터·스프로킷 별, 모터 웅~"
+  },
+  {
+   "seg": "wheels",
+   "bars": 2,
+   "camera": "옆 단면 크게 확대, 빨간 계단 하나를 따라 경사를 타고 올라가는 카메라(계단과 같이 박마다 툭)",
+   "transition": "하드 컷(사운드 리드인: 딸깍)",
+   "accent": "박마다 앞바퀴(노랑)·뒷바퀴(하늘) 번갈아 별, 둘째 마디에 뒷바퀴 선로 하늘색 불 + 62mm 자"
+  },
+  {
+   "seg": "flat",
+   "bars": 2,
+   "camera": "옆 단면 위층 꺾임 고정 + 아주 느린 흔들림",
+   "transition": "매치 컷(같은 옆 단면 배율 근처)",
+   "accent": "박마다 뒷바퀴 별, '단 높이' 숫자가 200→0mm로 박마다 줄어듦, 둘째 마디는 콤 화살표와 콤 별, 쿵(계단 펴짐)"
+  },
+  {
+   "seg": "under",
+   "bars": 2,
+   "camera": "강조 계단을 따라 스프로킷을 돌아 아래로 내려가는 추적 카메라",
+   "transition": "하드 컷(휙 소리 리드인)",
+   "accent": "박마다 뒤집히는 계단에 별, '회전 0→180°' 숫자, 2박마다 쿵, 둘째 마디 귀환 방향 빨간 > 흐름"
+  },
+  {
+   "seg": "rail",
+   "bars": 2,
+   "camera": "아이소 30° 손잡이(외장판 닫힘), 경사를 따라 아래로 천천히 옆걸음",
+   "transition": "하드 컷",
+   "accent": "박마다 손잡이 점·계단 점 번갈아 별(둘 다 0.5m/s), 쉭 소리"
+  },
+  {
+   "seg": "sum",
+   "bars": 1,
+   "camera": "아이소 전체 절개도(loop와 같은 구도)",
+   "transition": "매치 컷(loop 구도로 돌아옴)",
+   "accent": "숨은 계단 빨강 + '보임/숨음' 숫자판, 박마다 숨은 쪽 별"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "아이소 오프닝 구도 고정, 구독 판 앞 3박, 끝 1박은 첫 장면 반복",
+   "transition": "끝 박 루프",
+   "accent": "구독·좋아요 클릭 박, 끝 박에 처음 콤 '딸깍'으로 이어짐"
+  }
+ ]
+}

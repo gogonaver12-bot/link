@@ -1,0 +1,203 @@
+{
+  "id": "ep027-pen",
+  "topic": "볼펜 딸깍의 비밀 (노크식 볼펜 회전 캠 장치)",
+  "group": "집 속",
+  "series": "원리 #27 · 집 속",
+  "episode_module": "ep3_pen",
+  "song": {
+    "bpm": 120.0,
+    "bars": 14,
+    "style": "tick",
+    "seed": 571,
+    "use_shared_beat": true,
+    "from": "beats/f-pen"
+  },
+  "thumb": {
+    "frame": 395,
+    "line1": "볼펜 딸깍 속",
+    "line2": "캠이 1/8바퀴"
+  },
+  "title": "볼펜 딸깍하면 속이 돈다? 한 번에 1/8바퀴 | 원리 #27",
+  "description": [
+    "다음 편: 냉장고는 차가움을 어떻게 만들까?",
+    "",
+    "노크식 볼펜 버튼 아래에는 작은 회전 캠이 숨어 있어요. 버튼 막대(플런저) 끝에는 비스듬한 톱니가 있고, 그 아래 캠에는 돌기가 있으며, 몸통 안쪽에는 홈 기둥이 둘러서 있습니다. 홈은 긴 홈과 짧은 홈(기둥 끝의 턱)이 번갈아 있어요.",
+    "버튼을 누르면 캠이 아래로 밀려 홈 기둥 밖으로 빠지고, 비스듬한 톱니에 밀려 옆으로 조금 돕니다. 손을 떼면 스프링이 펜심과 캠을 밀어 올리고, 캠 돌기가 기둥 끝 비탈을 타고 짧은 홈에 '턱' 걸리면 심이 나온 채로 멈춰요. 한 번 더 누르면 또 옆으로 돌아 이번엔 긴 홈으로 쑥 올라가니 심이 들어갑니다.",
+    "그림의 펜은 돌기 4개, 멈춤 자리 8칸이라 딸깍 한 번에 캠이 1/8바퀴(45°) 돌아요. 반전: 캠은 늘 한쪽으로만 돌고, 8번 딸깍하면 딱 한 바퀴. 또 심이 걸리는 순간은 누를 때가 아니라 손을 뗄 때입니다(누르는 동안엔 오히려 더 깊이 나와요). 칸 수는 펜마다 다릅니다.",
+    "펜 끝에는 지름 0.7mm 정도의 단단한 공(텅스텐 카바이드 등)이 들어 있어요. 공이 굴러가며 잉크를 종이에 바르고, 동시에 구멍을 막아 잉크가 마르지 않게 합니다. 서랍·수납장의 '누름 걸쇠'도 하트 모양 홈으로 같은 '눌러 걸고, 또 눌러 푸는' 원리를 씁니다.",
+    "",
+    "HOW DOES A CLICK PEN WORK?",
+    "A rotating cam sits under the plunger. Each press pushes the cam down out of the barrel splines and the slanted plunger teeth turn it a little; on release the spring pushes it up the slanted spline ends into the next slot. Short slot = tip out, long slot = tip in. In this drawing: 4 lugs, 8 stops, so each click turns the cam 1/8 of a turn.",
+    "",
+    "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사). Simplified visuals for education.",
+    "그림과 음악은 모두 코드로 만들었습니다."
+  ],
+  "facts": [
+    {
+      "claim": "볼펜 끝 공 지름은 0.28~1.6mm, 흔한 크기는 0.5·0.7(가는 글씨)·1.0mm(중간). 공 재료는 황동·강철·텅스텐 카바이드",
+      "source": "https://en.wikipedia.org/wiki/Ballpoint_pen",
+      "calc": null
+    },
+    {
+      "claim": "빅 크리스탈은 1961년 스테인리스 공을 훨씬 단단한 텅스텐 카바이드 공으로 바꿈",
+      "source": "https://en.wikipedia.org/wiki/Bic_Cristal",
+      "calc": null
+    },
+    {
+      "claim": "펜이 움직이면 공이 돌며 중력으로 내려온 잉크를 종이에 바르고, 구르는 공이 잉크를 공기로부터 막아 마르지 않게 함",
+      "source": "https://home.howstuffworks.com/pen3.htm",
+      "calc": null
+    },
+    {
+      "claim": "노크식 볼펜 캠에는 작은 홈·비탈·턱이 있어 딸깍마다 펜심을 다른 자리로 보내고, 앞쪽 스프링이 펜심을 기본으로 들어가게 밂",
+      "source": "https://pens.com/blog/parts-of-a-pen",
+      "calc": null
+    },
+    {
+      "claim": "회전식 노크 장치 특허: 깊은 홈과 얕은 턱이 번갈아 있고, 누를 때와 뗄 때 비스듬한 톱니가 걸림쇠를 조금씩 돌림",
+      "source": "https://patents.google.com/patent/US3051132A/en",
+      "calc": null
+    },
+    {
+      "claim": "그림의 펜: 멈춤 자리 8칸(돌기 4개 × 긴 홈/짧은 홈) → 딸깍 한 번 360°/8 = 45° = 1/8바퀴",
+      "source": "계산",
+      "calc": "360/8"
+    },
+    {
+      "claim": "8번 딸깍하면 한 바퀴(45° × 8)",
+      "source": "계산",
+      "calc": "45*8"
+    },
+    {
+      "claim": "심 나오는 길이 = 긴 홈 멈춤 높이 - 짧은 홈 멈춤 높이 = 106.5 - 103.0 = 3.5mm (버튼 높이 차이와 같음)",
+      "source": "계산",
+      "calc": "106.5-103.0"
+    },
+    {
+      "claim": "실제 누름 약 0.1초(가정)를 2박(120bpm, 1초)으로 보여 줌 → 1/10 속도",
+      "source": "계산",
+      "calc": "(2*60/120)/0.1"
+    },
+    {
+      "claim": "캠 칸 수는 펜마다 다름(예: 한 번 나왔다 들어가는 데 180° 도는 펜도 있음)",
+      "source": "https://hackaday.com/2015/09/22/how-retractable-pens-work",
+      "calc": null
+    },
+    {
+      "claim": "파커 조터(1954년 출시), 1957년 T-Ball 리필에 표면이 거친 텅스텐 카바이드 공",
+      "source": "https://en.wikipedia.org/wiki/Parker_Jotter",
+      "calc": null
+    }
+  ],
+  "tags": [
+    "볼펜",
+    "작동원리",
+    "회전캠",
+    "픽셀아트",
+    "howitworks"
+  ],
+  "pinned_comment": "덤: 파커 조터 같은 노크식 볼펜은 1950년대에 나왔고, 1957년엔 표면을 일부러 거칠게 만든 텅스텐 카바이드 공으로 미끄러짐을 줄였어요. 여러분은 볼펜 딸깍딸깍, 하루에 몇 번쯤 하나요? 👇",
+  "next": "냉장고는 차가움을 어떻게 만들까?",
+  "headline_fact": "볼펜 딸깍 한 번에 속 캠이 1/8바퀴(45°) 돈다 — 8번이면 딱 한 바퀴 (그림의 펜 기준 계산), 끝의 공은 0.7mm 텅스텐 카바이드(Wikipedia)",
+  "twist": "캠은 늘 한쪽으로만 돈다(8번 딸깍 = 한 바퀴). 그리고 심이 걸리는 건 누를 때가 아니라 손을 뗄 때다",
+  "cut_sheet": [
+    {
+      "seg": "real",
+      "bars": "1 (0~2s)",
+      "camera": "펜 전체 정면 절개도(1.65칸/mm) + 왼쪽 확대경(8.5칸/mm)으로 캠, 2초 주기 흔들림",
+      "transition": "첫 프레임부터 손가락 딸깍(소리 리드인 없음)",
+      "accent": "박마다 실제 속도 딸깍: 버튼 효과선 + 심 끝 별 + '+45°'"
+    },
+    {
+      "seg": "parts",
+      "bars": "1 (2~4s)",
+      "camera": "전체 → 버튼 아래 확대(7칸/mm) 푸시 인 0.7박",
+      "transition": "매치 컷(같은 절개 면)",
+      "accent": "박마다 부품 하나 노란 테두리 + 효과선(버튼·캠·몸통 홈·펜심)"
+    },
+    {
+      "seg": "unroll",
+      "bars": "1 (4~6s)",
+      "camera": "원통 안쪽을 펼친 평면 그림(18칸/mm), 좌우 미세 이동",
+      "transition": "하드 컷(휙 소리)",
+      "accent": "박마다 긴 홈·짧은 홈·버튼 톱니·캠 돌기 강조"
+    },
+    {
+      "seg": "click1",
+      "bars": "1 (6~8s)",
+      "camera": "펼친 그림 고정 + 오른쪽 작은 펜(버튼 높이·심 상태)",
+      "transition": "하드 컷",
+      "accent": "1박 누름, 2박 옆으로 밀림, 3박 버튼 올라감, 4박 짧은 홈에 턱(쿵) + 별"
+    },
+    {
+      "seg": "click2",
+      "bars": "1 (8~10s)",
+      "camera": "펼친 그림, 한 칸 옆 중심",
+      "transition": "하드 컷(같은 구도, 매치)",
+      "accent": "1·2박 누름·밀림, 4박 긴 홈으로 쑥(휙)"
+    },
+    {
+      "seg": "spring",
+      "bars": "1 (10~12s)",
+      "camera": "펜 앞쪽 절개도(7칸/mm), 스프링 선 그림",
+      "transition": "틸트 다운(앞쪽으로)",
+      "accent": "2박마다 심 나옴/들어감 + 3.5mm 자 + 효과선"
+    },
+    {
+      "seg": "twist",
+      "bars": "1 (12~14s)",
+      "camera": "3/4 위(방위 45°, 높이 30°) 캠·버튼 톱니만 확대(13칸/mm)",
+      "transition": "하드 컷(반전)",
+      "accent": "딸깍 8번(박 위 4번 + 반박 4번), 빨간 돌기 + 각도 원판 0→8, '한 바퀴!'"
+    },
+    {
+      "seg": "decide",
+      "bars": "1 (14~16s)",
+      "camera": "장치 옆 절개(5.5칸/mm) + 펜 끝 확대경(9칸/mm)",
+      "transition": "줌 아웃",
+      "accent": "1박 누름(손), 2박 끝 더 나옴, 3박 뗌 걸림(쿵), 4박 2.0mm"
+    },
+    {
+      "seg": "tip",
+      "bars": "1 (16~18s)",
+      "camera": "펜 끝 공 확대(60칸/mm), 종이가 흘러감",
+      "transition": "푸시 인(약 60배)",
+      "accent": "박마다 공 효과선, 0.7mm 자"
+    },
+    {
+      "seg": "tip2",
+      "bars": "1 (18~20s)",
+      "camera": "펜 끝 줌 아웃(26칸/mm)",
+      "transition": "줌 아웃",
+      "accent": "1·2박 잉크 흐름(중력), 3박 펜 들림, 4박 공기 차단 체크"
+    },
+    {
+      "seg": "latch",
+      "bars": "1 (20~22s)",
+      "camera": "누름 걸쇠 정면(6칸/mm), 하트 홈",
+      "transition": "하드 컷(같은 원리)",
+      "accent": "박마다 핀이 홈 한 구간: 누름→걸림→누름→풀림"
+    },
+    {
+      "seg": "calc",
+      "bars": "1 (22~24s)",
+      "camera": "펜 두 자루 나란히(1.75칸/mm) + 버튼 확대경(4칸/mm)",
+      "transition": "하드 컷",
+      "accent": "박마다 3.5mm 자·심 끝 효과선, 3박 계산식"
+    },
+    {
+      "seg": "recap",
+      "bars": "1 (24~26s)",
+      "camera": "펼친 그림, 천천히 오른쪽으로 패닝",
+      "transition": "매치 컷(펼친 그림)",
+      "accent": "1박 누름, 2박 턱(쿵), 3박 누름, 4박 쑥(휙)"
+    },
+    {
+      "seg": "end",
+      "bars": "1 (26~28s)",
+      "camera": "처음 장면(펜 전체 + 확대경) + 구독 판",
+      "transition": "마지막 박은 첫 마디 마지막 박(같은 위상)이라 반복 재생이 이어짐",
+      "accent": "구독 판 박마다 딸깍, 마지막 박 실제 속도 딸깍"
+    }
+  ]
+}

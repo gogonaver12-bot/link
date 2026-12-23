@@ -420,13 +420,13 @@ def oshot(target, yaw, elev, half):
     fov = 2 * math.degrees(math.atan(half / 200.0))
     return (tuple(np.asarray(target, float) + d * 200.0), tuple(target), fov)
 SHOT = {
-    'iso': oshot((12.0, 0.0, 2.0), -45, 30, 36.0),
-    'side': oshot((12.5, 8.0, 0.0), 0, 0, 24.0),
-    'sidec': oshot((13.0, 8.6, 0.0), 0, 0, 19.0),
-    'end': oshot((XC, 4.5, 2.0), -90, 0, 30.0),
-    'endw': oshot((XC, 0.3, 3.5), -90, 0, 40.0),
-    'twist': oshot((13.0, 6.0, 0.0), 0, 14.4775, 24.0),
-    'dig': oshot((8.0, -6.0, 0.0), 0, 14.4775, 66.0),
+    'iso': oshot((12.0, 10.0, 2.0), -45, 30, 39.0),
+    'side': oshot((12.5, 8.4, 0.0), 0, 0, 25.5),
+    'sidec': oshot((13.0, 10.5, 0.0), 0, 0, 19.0),
+    'end': oshot((XC, 6.0, 2.0), -90, 0, 33.0),
+    'endw': oshot((XC, 5.0, 3.5), -90, 0, 40.0),
+    'twist': oshot((13.0, 8.9, 0.0), 0, 14.4775, 25.0),
+    'dig': oshot((8.0, 5.8, 0.0), 0, 14.4775, 66.0),
 }
 def drift(sh, t, ax=0.25, ay=0.18):
     e, tg, fv = sh
@@ -505,9 +505,9 @@ def draw_real(cx):
     # 이름표
     if u > 0.5:
         x, y = P2(cam, (BOLT_X, BOLT_Y0, bolt_zs(phi) + 8))
-        callout(img, '빗장', x - 30, min(455, y + 34), x, y, YEL)
+        callout(img, '빗장', x - 30, min(420, y + 34), x, y, YEL)
     x, y = P2(cam, (XP[2], YS, 0.0))
-    callout(img, '핀 5줄', 60, 162, x, y, WHT)
+    callout(img, '핀 5줄', 60, 184, x, y, WHT)
     cx.tag_xy = None
     return img
 
@@ -585,7 +585,7 @@ def draw_side(cx):
         x, y = P2(cam, (XP[3], (tips[3] + LK(RIGHT[3]) + LD + YCT) / 2, 0))
         callout(img, '스프링', 170, 176, x + 6, y, hx('c0cbdc'), 11)
         x, y = P2(cam, (XP[4] + 1.5, -R + 1.0, 0))
-        callout(img, '실린더', 222, 430, x, y, hx('feae34'), 11)
+        callout(img, '실린더', 222, 414, x, y, hx('feae34'), 11)
     # 틀린 열쇠 돌려 보기: 앞 단면 확대경
     if wrong and 5 <= db < 7:
         tip3 = tips[2]
@@ -595,10 +595,10 @@ def draw_side(cx):
         ex, ey = P2(ce, (XC, YS, 0))
         ins = np.roll(np.roll(ins, int(240 - ey + 6), 0), int(135 - ex), 1)
         x3, y3 = P2(cam, (XP[2], YS, 0))
-        magnifier(img, ins, 135, 384, 68, src_xy=(x3, y3), ring=hx('ff0044'))
-        if a > 0.1 or abs(dphi) > 0.01: redx(img, 135, 384 - 4, 5)
-        ptext(img, '안 돌아가요!', 135, 450, hx('ff5a5a'), 15, box=True, center=True)
-    cx.tag_xy = (8, 424) if not (wrong and 5 <= db < 7) else (8, 300)
+        magnifier(img, ins, 135, 332, 60, src_xy=(x3, y3), ring=hx('ff0044'))
+        if a > 0.1 or abs(dphi) > 0.01: redx(img, 135, 332 - 4, 5)
+        ptext(img, '안 돌아가요!', 135, 398, hx('ff5a5a'), 15, box=True, center=True)
+    cx.tag_xy = (8, 404) if not (wrong and 5 <= db < 7) else (8, 290)
     return img
 
 def cam_lerp(a, b, k):

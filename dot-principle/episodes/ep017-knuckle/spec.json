@@ -1,0 +1,158 @@
+{
+  "id": "ep017-knuckle",
+  "topic": "손가락 '뚝' 소리의 정체 (관절 꺾기 원리)",
+  "group": "몸 속",
+  "series": "원리 #12 · 몸 속",
+  "episode_module": "ep3_knuckle",
+  "song": {
+    "bpm": 100,
+    "bars": 12,
+    "style": "bright",
+    "seed": 936,
+    "use_shared_beat": true,
+    "from": "beats/f-knuckle"
+  },
+  "thumb": {
+    "frame": 330,
+    "line1": "손가락 '뚝'",
+    "line2": "정체는 거품?"
+  },
+  "title": "손가락 '뚝' 소리의 정체는 거품? | 원리 #12",
+  "description": [
+    "다음 편: 터보는 어떻게 힘을 더할까?",
+    "",
+    "손가락 마디(손허리손가락관절) 속은 뼈 끝을 덮은 연골이 맞물려 있고, 관절낭이라는 주머니가 윤활액으로 채워져 있어요.",
+    "손가락을 당기면 연골끼리 쉽게 떨어지지 않고 버티다가, 한계를 넘는 순간 틈이 확 벌어집니다.",
+    "이때 안쪽 압력이 뚝 떨어지면서 윤활액에 녹아 있던 기체가 빠져나와 빈 공간(거품)이 생겨요. 이 일은 약 0.01초 만에 끝납니다.",
+    "2015년 실시간 MRI 연구에서는 소리가 난 뒤에도 거품이 그대로 남아 있었어요. 그래서 '거품이 터지는 소리'가 아니라 '거품이 생기는 소리'로 봅니다. (2018년 수학 모델은 거품이 일부 꺼질 때 소리가 난다고 봐서, 아직 논쟁이 이어지고 있어요.)",
+    "남은 기체가 다시 녹는 데 약 20분이 걸려서, 그 전엔 같은 마디가 다시 꺾이지 않아요.",
+    "왼손만 50년 동안 꺾은 의사의 실험에서도, 여러 연구에서도 관절염과의 관련은 발견되지 않았습니다. 다만 꺾을 때 아프거나 붓는다면 꺾지 말고 의사와 상담하세요.",
+    "",
+    "WHY DO KNUCKLES CRACK?",
+    "Pulling the joint drops the pressure in the synovial fluid until the surfaces snap apart and a gas cavity forms in about 10 ms. Real-time MRI (2015) showed the cavity is still there after the sound. It takes about 20 minutes before the same joint cracks again.",
+    "",
+    "이해를 돕기 위해 단순화한 그림입니다. 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.",
+    "그림과 음악은 모두 코드로 만들었습니다."
+  ],
+  "facts": [
+    {
+      "claim": "손가락을 당기면 관절 틈이 0.93mm에서 1.89mm로 벌어지고, 소리는 윤활액 속 공동(거품)이 생길 때 난다 (실시간 MRI, 2015)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549",
+      "calc": null
+    },
+    {
+      "claim": "틈은 약 2배로 벌어진다",
+      "source": "계산(Kawchuk 2015 수치)",
+      "calc": "1.89/0.93"
+    },
+    {
+      "claim": "실시간 MRI 1장 약 0.31초(초당 3.2장), 소리 난 뒤에도 공동이 남아 있음",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549",
+      "calc": "1/3.2"
+    },
+    {
+      "claim": "공동이 생기는 현상 전체 시간 약 10ms(0.01초)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876406/",
+      "calc": null
+    },
+    {
+      "claim": "느린 화면 1/240 속도 (10ms를 4박, 100bpm)",
+      "source": "계산",
+      "calc": "(60/100*4)/0.01"
+    },
+    {
+      "claim": "2018년 수학 모델은 공동의 부분 붕괴가 소리를 낸다고 봄(논쟁 중)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5876406/",
+      "calc": null
+    },
+    {
+      "claim": "꺾은 뒤 약 20분은 다시 꺾이지 않음(기체가 윤활액에 다시 녹는 동안)",
+      "source": "https://en.wikipedia.org/wiki/Joint_cracking",
+      "calc": null
+    },
+    {
+      "claim": "Unger: 왼손만 50년 동안 하루 2번 이상, 적어도 36,500번 꺾음 → 양손 모두 관절염 없음",
+      "source": "https://www.bioestadistica.uma.es/baron/apuntes/clase/articulos/knucle-cracking.pdf",
+      "calc": "50*365*2"
+    },
+    {
+      "claim": "50~89세 215명 손 X선 연구(2011): 꺾는 습관과 손 골관절염 관련 없음",
+      "source": "https://en.wikipedia.org/wiki/Joint_cracking",
+      "calc": null
+    },
+    {
+      "claim": "검지 손허리뼈 머리 폭 약 13.4mm(남성), 길이 약 68.8mm → 그림 치수 기준",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11436343",
+      "calc": null
+    }
+  ],
+  "tags": [
+    "손가락꺾기",
+    "관절",
+    "작동원리",
+    "픽셀아트",
+    "howitworks"
+  ],
+  "pinned_comment": "덤: 2018년 수학 모델은 거품이 '살짝 꺼질 때' 소리가 난다고 계산해서, 아직 완전히 끝난 논쟁은 아니에요. 여러분은 하루에 손가락 몇 번 꺾나요? 👇",
+  "next": "터보는 어떻게 힘을 더할까?",
+  "headline_fact": "왼손만 50년, 36,500번 꺾은 의사 — 양손 다 관절염 없음 (그리고 한 번 꺾으면 약 20분은 다시 안 꺾임)",
+  "twist": "거품은 터지는 게 아니라 생길 때 소리가 난다(2015 MRI: 소리 뒤에도 거품이 남음)",
+  "cut_sheet": [
+    {
+      "seg": "real",
+      "bars": "1 (0~2.4s)",
+      "camera": "3/4 위(방위 45°, 높이 30°) 손가락 전체 절개 + 노란 확대경(틈 12칸/mm), 천천히 흔들림",
+      "transition": "첫 프레임부터 '뚝' 순간(소리+움직임+훅)",
+      "accent": "1박 뚝(쿵+딸깍, 별·소리 물결·'뚝!'), 2박 흰 반짝, 3박 놓기 반짝, 4박 당김 화살표"
+    },
+    {
+      "seg": "parts",
+      "bars": "1 (2.4~4.8s)",
+      "camera": "3/4 → 옆(높이 14°) 0.7박 동안 스르륵 들어감",
+      "transition": "매치 컷(같은 관절 중심)",
+      "accent": "박마다 부품 하나 노란 테두리 번쩍 + 이름표 + 틱"
+    },
+    {
+      "seg": "pull",
+      "bars": "2 (4.8~9.6s)",
+      "camera": "옆 → 틈 클로즈업(12칸/mm, 정면 단면)",
+      "transition": "푸시 인(첫 박)",
+      "accent": "박마다 압력계 바늘이 한 칸 '쿵' 내려감 + 당김 화살표 한 칸 + 쉭"
+    },
+    {
+      "seg": "crack",
+      "bars": "2 (9.6~14.4s)",
+      "camera": "틈 클로즈업, 1박 화면 떨림 → 5박에 더 가까이(18칸/mm)",
+      "transition": "하드 컷(소리 리드인: 쿵+딸깍이 컷과 동시)",
+      "accent": "1박 거품 탄생(별·'뚝!'·물결), 2~4박 ms 시계 숫자, 5~8박 틈 자 0.9→1.9mm 반짝"
+    },
+    {
+      "seg": "twist",
+      "bars": "2 (14.4~19.2s)",
+      "camera": "흑백 MRI 화면(정면 단면) + 필름 띠",
+      "transition": "하드 컷(색 → 흑백)",
+      "accent": "박마다 셔터 번쩍 + 필름 한 장 추가 + 스캔 선, 2박째 '뚝!'"
+    },
+    {
+      "seg": "wait",
+      "bars": "1 (19.2~21.6s)",
+      "camera": "틈 클로즈업(색)",
+      "transition": "하드 컷(흑백 → 색)",
+      "accent": "박마다 시계 0→5→10→20분 숫자 점프 + 작은 거품 줄어듦 + 틱"
+    },
+    {
+      "seg": "myth",
+      "bars": "2 (21.6~26.4s)",
+      "camera": "위 30° 손가락 두 개(왼손·오른손) → 5박부터 처음 3/4 장면으로",
+      "transition": "줌 아웃 + 처음 장면으로 되돌아감",
+      "accent": "1·2박 왼손 마디 뚝 별, 3·4박 '관절염 없음' 체크, 5~8박 거품 반짝"
+    },
+    {
+      "seg": "end",
+      "bars": "1 (26.4~28.8s)",
+      "camera": "처음 3/4 장면(쉬는 손가락) + 구독 판",
+      "transition": "마지막 박은 첫 장면 4박째(다시 당김)로 이어져 반복 재생이 끊김 없음",
+      "accent": "구독 판 박마다 딸깍(좋아요·구독), 마지막 박 쉭(첫 박 '뚝' 직전 당김)"
+    }
+  ]
+}

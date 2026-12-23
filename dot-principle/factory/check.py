@@ -21,10 +21,11 @@ def kick_offset(E, kicks):
     return round(float(np.median(offs))*1000,1) if offs else None
 for ep in sys.argv[1:]:
     E = f'{HERE}/episodes/{ep}'; song = json.load(open(f'{E}/song.json')); ck = json.load(open(f'{E}/check.json'))
-    a = accent(E, song['bpm']); k = kick_offset(E, song.get('kick', []))
+    a = accent(E, song['bpm']); kicks = song.get('kick') or []
+    k = kick_offset(E, kicks) if kicks else None
     still = ck.get('longest_still_frames', ck.get('motion', {}).get('longest_still', 0)) if isinstance(ck, dict) else 0
     res = {'accent_ratio': a, 'kick_offset_ms': k,
-           'pass_accent': a >= 2.5, 'pass_kick': k is not None and abs(k) <= 20,
+           'pass_accent': a >= 2.5, 'pass_kick': (abs(k) <= 20) if k is not None else (not kicks),  # 킥 없는 잔잔한 곡은 박자 강세로만 판정
            'pass_motion': bool(ck.get('pass_motion', True)), 'pass_loudness': bool(ck.get('pass_loudness', True))}
     res['pass_all'] = all(v for kk, v in res.items() if kk.startswith('pass_'))
     res = {kk: (bool(v) if isinstance(v, (bool, np.bool_)) else v) for kk, v in res.items()}
