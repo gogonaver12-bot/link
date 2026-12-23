@@ -252,6 +252,16 @@
     "실사처럼 보이는 AI 영상이면 '변경·합성 콘텐츠' 표시",
     "예약 업로드·아동용 아님 설정은 이미 upload_settings에 있음"
    ]
+  },
+  "ai_roles": {
+   "file": "ai-relay/roles.json",
+   "use": "사실 점검=role:facts, 계산=role:calc, 화면 평가=role:visual, 완성 영상 평가=role:video, 대본 초안=role:script, 영어 다듬기=role:polish, 제목·태그=role:meta. 한 역할엔 한 AI만 답, 한도면 다음 AI로 자동 넘김.",
+   "factories": [
+    "도트 원리",
+    "Bit science",
+    "로블록스",
+    "몸 상식 과학"
+   ]
   }
  },
  "channels": {

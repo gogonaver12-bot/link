@@ -6,7 +6,8 @@
    "chain": [
     "gemini",
     "openrouter",
-    "mistral"
+    "mistral",
+    "groq"
    ]
   },
   "facts": {
@@ -15,7 +16,8 @@
     "chatgpt",
     "deepseek",
     "hf",
-    "groq"
+    "groq",
+    "gemini"
    ]
   },
   "calc": {
@@ -23,7 +25,8 @@
    "chain": [
     "groq",
     "cerebras",
-    "nvidia"
+    "nvidia",
+    "gemini"
    ]
   },
   "visual": {
@@ -31,7 +34,8 @@
    "chain": [
     "nvidia",
     "groq",
-    "openrouter"
+    "openrouter",
+    "gemini"
    ]
   },
   "video": {
@@ -45,7 +49,9 @@
    "chain": [
     "mistral",
     "xai",
-    "openrouter"
+    "openrouter",
+    "gemini",
+    "groq"
    ]
   },
   "meta": {
@@ -53,7 +59,8 @@
    "chain": [
     "xai",
     "cerebras",
-    "groq"
+    "groq",
+    "gemini"
    ]
   },
   "voice": {
@@ -81,5 +88,24 @@
     "cerebras"
    ]
   }
- }
+ },
+ "probe_2026_12_23": {
+  "ok": [
+   "gemini (gemini-3-flash-preview)",
+   "groq (openai/gpt-oss-120b)"
+  ],
+  "fail": {
+   "NVIDIA_API_KEY": "모델 410/404(무료 사용 끝난 듯)",
+   "CHATGPT_API_KEY": "401 키 거절"
+  },
+  "missing": [
+   "OPENROUTER_API_KEY",
+   "MISTRAL_API_KEY",
+   "CEREBRAS_API_KEY",
+   "DEEPSEEK_API_KEY",
+   "XAI_API_KEY",
+   "HF_TOKEN"
+  ]
+ },
+ "_how": "공장에서: ai-relay.yml 실행, inputs ai='role:facts' 처럼 역할 이름. 체인 앞에서부터 시도, 처음 되는 AI 하나만 답(겹치는 의견 없음). 키 점검: ai='probe'."
 }
