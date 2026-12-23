@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        ep: ["ep014-brake", "ep015-clutch", "ep016-gearbox", "ep017-knuckle", "ep018-turbo", "ep019-toilet", "ep020-lungs", "ep021-escalator", "ep022-microwave", "ep023-zipper", "ep024-soap-pump", "ep025-sewing", "ep026-jet", "ep027-pen", "ep028-fridge", "ep029-hdd", "ep030-wing", "ep031-eye", "ep032-differential", "ep033-planetary", "ep034-steam", "ep035-ear", "ep036-elevator", "ep037-enigma", "ep038-speaker", "ep039-touch", "ep040-bike", "ep041-airbag"]
+        ep: ["ep007-bulb", "ep008-breaker", "ep010-motor", "ep011-camera", "ep012-fan", "ep013-engine"]
     steps:
       - uses: actions/checkout@v4
       - name: deps
