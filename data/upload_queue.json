@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:46:35+00:00",
+ "updated": "2026-12-23T15:48:49+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -48,36 +48,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story14_lie_shrink",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story14_lie_shrink.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story14_lie_shrink.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story14_lie_shrink.jpg",
-   "title": "거짓말하면 키가 줄어드는 마을｜로블록스 스토리",
-   "description": "이 마을에선 거짓말하면 키가 줄어든다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "이 마을은",
-    "웃긴",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-23T02:53:15+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-23T15:46:35+00:00",
-   "method": "google",
-   "youtube_id": "s57xmy8pEUg",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/s57xmy8pEUg"
   },
   {
    "id": "bs-story15_wall",
@@ -844,8 +814,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-22T07:57:11+00:00"
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-23T15:48:49+00:00",
+   "method": "google",
+   "youtube_id": "oWVY9oKtwKk",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/oWVY9oKtwKk"
   },
   {
    "id": "dp-ep001-heart",
@@ -3374,7 +3350,7 @@
     "privacy": "public",
     "duration_s": 41,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3412,7 +3388,7 @@
     "privacy": "public",
     "duration_s": 32,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3450,7 +3426,45 @@
     "privacy": "public",
     "duration_s": 35,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
+   }
+  },
+  {
+   "id": "bs-story14_lie_shrink",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story14_lie_shrink.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story14_lie_shrink.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story14_lie_shrink.jpg",
+   "title": "거짓말하면 키가 줄어드는 마을｜로블록스 스토리",
+   "description": "이 마을에선 거짓말하면 키가 줄어든다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "이 마을은",
+    "웃긴",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "youtube_id": "s57xmy8pEUg",
+   "youtube_url": "https://youtube.com/shorts/s57xmy8pEUg",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-23T15:46:35+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 38,
+    "is_short": true,
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3488,7 +3502,7 @@
     "privacy": "public",
     "duration_s": 43,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3520,13 +3534,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:38:48+00:00",
    "stats": {
-    "views": 15,
+    "views": 14,
     "likes": 0,
     "comments": 0,
     "privacy": "public",
     "duration_s": 40,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3564,7 +3578,7 @@
     "privacy": "public",
     "duration_s": 37,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3600,7 +3614,7 @@
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3630,13 +3644,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T03:59:23+00:00",
    "stats": {
-    "views": 607,
-    "likes": 3,
+    "views": 609,
+    "likes": 2,
     "comments": 0,
     "privacy": "public",
     "duration_s": 27,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3672,7 +3686,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3702,13 +3716,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T04:00:42+00:00",
    "stats": {
-    "views": 585,
+    "views": 586,
     "likes": 5,
     "comments": 1,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3743,7 +3757,7 @@
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3779,7 +3793,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   },
   {
@@ -3815,7 +3829,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T15:46:33+00:00"
+    "at": "2026-12-23T15:48:47+00:00"
    }
   }
  ]
