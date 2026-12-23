@@ -4,9 +4,9 @@
    "t": 0.0,
    "len": 2.27,
    "scene": "s01",
-   "shot": "free",
-   "on": null,
-   "action": "raise",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
    "audio": [
     "narr",
     "chime",
@@ -194,7 +194,7 @@
   "dup_ok": true,
   "audio_layers_ok": true,
   "length_ok": true,
-  "avg_cut_ok": false,
+  "avg_cut_ok": true,
   "verdict": "hold"
  }
 }

@@ -51,36 +51,19 @@
       "who": "newbie",
       "at": [
        0,
-       3.4
+       2.6
       ],
       "face_to": 0,
-      "pose": "raise",
       "face": "laugh"
      }
     ],
-    "crowd": {
-     "layout": "line",
-     "mood": "shock",
-     "look_at": "newbie"
-    },
     "cam": {
-     "shot": "free",
-     "eye": [
-      1.2,
-      3.0,
-      9.4
-     ],
-     "tgt": [
-      0,
-      6.4,
-      3.4
-     ],
-     "eye2": [
-      0.6,
-      3.2,
-      8.6
-     ],
-     "fov": 50
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.15,
+      0.15
+     ]
     }
    },
    "sfx": [
