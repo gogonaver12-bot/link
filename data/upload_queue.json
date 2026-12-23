@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:32:08+00:00",
+ "updated": "2026-12-23T18:32:11+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -842,8 +842,10 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T18:02:52+00:00"
+   "status": "failed",
+   "added": "2026-12-23T18:02:52+00:00",
+   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요",
+   "channel": "bodyscience"
   },
   {
    "id": "body-bs03_stomach_growl",
