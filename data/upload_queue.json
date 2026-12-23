@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:57:09+00:00",
+ "updated": "2026-12-23T02:59:53+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1359,8 +1359,10 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
+   "status": "failed",
+   "added": "2026-12-23T02:53:41+00:00",
+   "error": "채널 'Beat Science (만약에 영어판, 외국인 대상)' 연결 키가 아직 없어요",
+   "channel": "beatscience"
   },
   {
    "id": "bsci-whatif02-en",
