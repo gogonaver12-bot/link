@@ -9,7 +9,7 @@ async function session(name, viewport, mobile) {
   const b = await chromium.launch({ channel: 'chrome', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport, deviceScaleFactor: 1, isMobile: !!mobile, hasTouch: !!mobile });
   const p = await ctx.newPage(); const errs = [];
-  p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text().slice(0, 300)); });
+  p.on('pageerror', e => errs.push('pageerror: ' + e.message)); p.on('response', r => { if (r.status() >= 400) errs.push('HTTP ' + r.status() + ' ' + r.url()); }); p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text().slice(0, 300)); });
   await p.goto('http://localhost:8765/index.html'); await p.waitForTimeout(8000);
   let n = 0; const shot = async (s) => { await p.screenshot({ path: path.join(out, `${name}-${String(++n).padStart(2, '0')}-${s}.png`) }); };
   const fps = async (sec = 3) => p.evaluate(s => new Promise(res => { let f = 0; const t0 = performance.now(); const tick = () => { f++; if (performance.now() - t0 < s * 1000) requestAnimationFrame(tick); else res(f / s); }; requestAnimationFrame(tick); }), sec);

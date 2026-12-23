@@ -27,7 +27,7 @@ jobs:
       - name: keep shots on a side branch
         if: always()
         run: |
-          cd game-review/out-fantasy && git init -q && git checkout -q -b fantasy-shots-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "shots $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" arca-shots-out
+          cd game-review/out-fantasy && git init -q && git checkout -q -b fantasy-shots-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "shots $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fantasy-shots-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
