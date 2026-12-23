@@ -266,10 +266,10 @@ SFX = [(4.0, 'zap', 1.0), (4.0, 'boom', 0.8), (9.0, 'whoosh', 0.9), (10.0, 'rise
 
 SRC_EN = ['NASA Earth fact sheet: mean distance 149.6 million km, mean orbital speed 29.78 km/s',
           'Light travel time: 149,597,870.7 km / 299,792.458 km/s = 499 s (8 min 19 s)',
-          'Live Science, "What would happen to Earth if the sun suddenly vanished?" (M. Summers, George Mason Univ.; T. Cronin, MIT)']
+          'Live Science, "What would happen to Earth if the sun suddenly vanished?" (M. Summers, George Mason Univ.; T. Cronin, MIT): cools ~36 F (20 C) a day at first, almost the whole world below freezing in 2 to 3 days; vent microbes survive by chemosynthesis', 'NASA Science, Sun facts: the Sun holds 99.8% of the solar system’s mass']
 SRC_KO = ['NASA 지구 자료: 태양까지 평균 1억 4,960만 km, 평균 공전 속도 초속 29.78km',
           '빛 이동 시간: 149,597,870.7km ÷ 초속 299,792.458km = 499초(8분 19초)',
-          'Live Science "태양이 갑자기 사라지면 지구는?" (조지메이슨대 M. Summers, MIT T. Cronin)']
+          'Live Science "태양이 갑자기 사라지면 지구는?" (조지메이슨대 M. Summers, MIT T. Cronin): 처음엔 하루 약 20℃씩 식고 2~3일이면 거의 전 세계가 영하, 열수구 미생물은 화학합성으로 생존', 'NASA Science 태양 자료: 태양은 태양계 질량의 99.8%']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if the Sun vanished? 8 minutes of daylight left', 'series': 'What If', 'ep': 3,
         'hook': f'If the Sun vanished, we would not notice for 8 minutes 19 seconds. Then Earth would fly off in a straight line at {SPD_EN}.',

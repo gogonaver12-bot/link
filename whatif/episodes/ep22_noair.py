@@ -20,18 +20,18 @@ FACTS = {'t_effective_K': T_EFF, 't_effective_C': T_EFF_C, 't_effective_F': c2f(
 CHECKS = [f'Effective temperature T = (S(1-A)/(4 sigma))^0.25 with S = 1361 W/m^2, A = 0.30 -> {T_EFF:.1f} K = {T_EFF_C:.1f} C = {c2f(T_EFF_C):.0f} F',
           f'Today average about 15 C (59 F), so the greenhouse effect adds about {GH:.0f} C; shown as 15 C -> about -18 C (59 F -> about 0 F), albedo kept at 0.30',
           'NASA: about 48.5 US tons (44,000 kg) of meteoritic material falls on Earth each day; without air it would hit at full speed (11-72 km/s)',
-          'NASA: in vacuum a person stays conscious for only about 15 seconds; sound cannot travel without a medium']
+          '1965 NASA vacuum-chamber accident: consciousness lost after about 12-15 seconds; sound cannot travel through air that is not there']
 
 TX = {
  'en': dict(h1='What if Earth', h2='lost its air?', b1='The sky would turn black', b2='...and totally silent', next='Jump from space?',
             s1a='Sky goes black', s1b='No air to scatter sunlight', s1c='Stars at noon',
-            s2a='Total silence', s2b='Sound needs air to travel', s2c=f"You'd pass out in ~{CONSCIOUS_S} seconds", s2d='HEY!',
+            s2a='Total silence', s2b='No air to carry sound', s2c=f"You'd pass out in ~{CONSCIOUS_S} seconds", s2d='HEY!',
             s3a='Deep freeze', s3b=f'Average: {c2f(T_NOW_C):.0f}°F -> about 0°F', s3c=f'({T_NOW_C:.0f}°C -> about {T_SHOW_C:.0f}°C)',
-            s4a='Space rocks hit', s4b='No air to burn them up', s4c=f'About {METEOR_T:.0f} tons land every day'),
+            s4a='Space rocks hit', s4b='No air to burn them up', s4c=f'About {METEOR_T:g} tons land every day'),
  'ko': dict(h1='지구에 공기가', h2='없으면?', b1='하늘이 까맣게 변하고', b2='소리가 사라져요', next='우주에서 점프?',
             s1a='하늘이 까맣게', s1b='햇빛을 흩뿌릴 공기가 없어요', s1c='한낮에도 별이 보여요',
-            s2a='완전한 침묵', s2b='소리는 공기가 있어야 전달돼요', s2c=f'약 {CONSCIOUS_S}초 만에 정신을 잃어요', s2d='야!',
-            s3a='꽁꽁 얼어요', s3b=f'평균 {T_NOW_C:.0f}°C → 약 {T_SHOW_C:.0f}°C', s3c=f'온실효과 약 {GH:.0f}°C가 사라져요',
+            s2a='완전한 침묵', s2b='소리를 전할 공기가 없어요', s2c=f'약 {CONSCIOUS_S}초 만에 정신을 잃어요', s2d='야!',
+            s3a='꽁꽁 얼어요', s3b=f'평균 {T_NOW_C:.0f}°C → 약 {T_SHOW_C:.0f}°C', s3c=f'온실효과 약 {T_NOW_C - T_SHOW_C:.0f}°C가 사라져요',
             s4a='운석이 그대로', s4b='공기가 없어 타지 않아요', s4c=f'하루 약 {METEOR_KG / 1000:.0f}톤이 떨어져요'),
 }
 TXS = {'s1a': 2, 's2a': 2, 's3a': 2, 's4a': 2}
@@ -215,23 +215,23 @@ SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(0.0, 'whoosh', 0.8), (5.0, 'whoosh', 1.0), (6.0, 'zap', 0.7), (10.0, 'beep', 0.9), (16.0, 'rise', 0.6), (17.0, 'tick', 1.0),
        (22.35, 'boom', 0.6), (22.72, 'boom', 0.5), (23.09, 'boom', 0.5), (24.0, 'boom', 0.5), (26.0, 'boom', 0.5)]
 
-SRC_EN = ['Radiative balance: T = (S(1-A)/4 sigma)^(1/4) with S = 1361 W/m^2 and albedo 0.30 gives about 255 K (-18 C); today about 15 C (NASA)',
+SRC_EN = ['NASA Earth Fact Sheet: black-body temperature 254 K (about -19 C) vs average 288 K (15 C); radiative balance with S = 1361 W/m^2, albedo 0.30 gives about 255 K',
           'NASA: about 48.5 tons (44,000 kg) of meteoritic material falls on Earth each day',
-          'NASA: exposed to vacuum, a person stays conscious for about 15 seconds; Rayleigh scattering by air makes the sky blue']
-SRC_KO = ['복사 평형: T = (S(1-A)/4σ)^(1/4), S = 1361W/m², 반사율 0.30 → 약 255K(-18°C), 지금 평균 약 15°C(NASA)',
-          'NASA: 하루 약 44,000kg(약 44톤)의 운석 물질이 지구에 떨어짐', 'NASA: 진공에 노출되면 약 15초 동안만 의식 유지, 하늘이 파란 건 공기의 레일리 산란 때문']
+          'Scientific American (1965 NASA vacuum-chamber accident): consciousness lost after about 12-15 seconds; NASA Moon Fact Sheet: airless Moon equator swings from about 95 K to 390 K (-290 °F to +240 °F)']
+SRC_KO = ['NASA 지구 자료표: 흑체 온도 254K(약 -19°C), 평균 288K(15°C) — 복사 평형 S = 1361W/m², 반사율 0.30 → 약 255K(-18°C)',
+          'NASA: 하루 약 44,000kg(약 44톤)의 운석 물질이 지구에 떨어짐', '사이언티픽 아메리칸(1965년 NASA 진공실 사고): 약 12~15초 만에 의식 잃음, NASA 달 자료표: 공기 없는 달은 약 -178°C~+117°C']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if Earth lost its air? A 0°F planet', 'series': 'What If', 'ep': 22,
-        'hook': 'Strip away the atmosphere and the sky turns black, every sound goes silent, and you would pass out in about 15 seconds.',
-        'body': ['Without air to scatter sunlight, you would see stars at noon.',
-                 f'With no greenhouse effect, the average temperature drops from about 59°F (15°C) to about 0°F ({T_SHOW_C:.0f}°C).',
-                 f'About {METEOR_T:.0f} tons of space rock and dust arrive every day. With no air, it would hit the ground at full speed.',
+        'hook': 'Strip away the atmosphere and the sky turns black, no sound can travel through the air, and you would pass out in about 15 seconds.',
+        'body': ['Without air to scatter sunlight, you could see stars at noon.',
+                 f'With no greenhouse effect, the average temperature drops from about 59°F (15°C) to about 0°F ({T_SHOW_C:.0f}°C), and with no air to spread heat, days bake and nights freeze.',
+                 f'About {METEOR_T:g} tons of space rock and dust arrive every day. With no air, it would hit the ground at full speed.',
                  'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #23: What if you jumped from space?', 'bonus': 'The Moon has almost no air, which is why its sky is black even in daylight.',
         'question': 'What would you miss most: sound, blue sky, or breathing?', 'extra_tags': ['no atmosphere', 'earth without air', 'greenhouse effect'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': f'지구에 공기가 없으면? 평균 {T_SHOW_C:.0f}°C', 'series': '만약에', 'ep': 22,
         'hook': '공기가 사라지면 하늘은 까맣게, 소리는 완전히 사라지고, 사람은 약 15초 만에 정신을 잃어요.',
-        'body': ['햇빛을 흩뿌릴 공기가 없어 한낮에도 별이 보여요.', f'온실효과가 사라져 평균 기온이 약 15°C에서 약 {T_SHOW_C:.0f}°C로 떨어져요.',
+        'body': ['햇빛을 흩뿌릴 공기가 없어 한낮에도 별이 보여요.', f'온실효과가 사라져 평균 기온이 약 15°C에서 약 {T_SHOW_C:.0f}°C로 떨어지고, 열을 옮길 공기가 없어 낮엔 뜨겁고 밤엔 꽁꽁 얼어요.',
                  f'하루 약 {METEOR_KG / 1000:.0f}톤의 우주 돌과 먼지가 타지 않고 그대로 땅에 부딪혀요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #23 우주에서 뛰어내리면?', 'bonus': '달은 공기가 거의 없어서 낮에도 하늘이 까매요.',
         'question': '소리, 파란 하늘, 숨쉬기 중 뭐가 제일 아쉬울까요?', 'extra_tags': ['공기가없으면', '온실효과'], 'sources': SRC_KO},

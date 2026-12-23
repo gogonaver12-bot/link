@@ -195,10 +195,10 @@ SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.0, 'rumble', 0.8), (4.5, 'rise', 0.8), (5.0, 'boom', 1.0), (5.0, 'zap', 0.8), (10.0, 'whoosh', 0.6)] + \
       [(10.5 + k * 0.5, 'tick', 0.8) for k in range(7)] + [(14.0, 'zap', 1.0), (16.0, 'whoosh', 0.7), (22.0, 'rumble', 0.7), (25.8, 'ding', 0.9)]
 
-SRC_EN = ['Schwarzschild radius 2GM/c² for one solar mass ≈ 2.95 km (diameter ≈ 5.9 km), computed from IAU solar mass', 'NASA: Sun radius 696,340 km; sunlight takes about 8 min 19 s to reach Earth',
-          'Kepler’s third law: orbit period depends only on the central mass and orbit size, so Earth’s year stays 365.25 days', 'NASA: the Sun is too small to become a black hole; it will become a white dwarf']
+SRC_EN = ['Schwarzschild radius 2GM/c² for one solar mass ≈ 2.95 km (diameter ≈ 5.9 km), computed from IAU solar mass', 'NASA: Sun radius about 696,000 km; 1 AU / speed of light = 499 s (8 min 19 s)', 'NASA Imagine the Universe: a same-mass black hole Sun would not change the gravity Earth feels',
+          'Kepler’s third law: orbit period depends only on the central mass and orbit size, so Earth’s year stays 365.25 days', 'NASA: the Sun would need about 20 times more mass to become a black hole; it will end as a white dwarf']
 SRC_KO = ['태양 질량의 슈바르츠실트 반지름 2GM/c² ≈ 2.95km(지름 약 5.9km), IAU 태양 질량으로 계산', 'NASA: 태양 반지름 696,340km, 햇빛이 지구까지 약 8분 19초',
-          '케플러 제3법칙: 공전 주기는 중심 질량과 궤도 크기로만 정해짐 → 1년 365.25일 그대로', 'NASA: 태양은 블랙홀이 되기엔 너무 가벼워 백색왜성이 됨']
+          '케플러 제3법칙: 공전 주기는 중심 질량과 궤도 크기로만 정해짐 → 1년 365.25일 그대로', 'NASA: 태양은 블랙홀이 되려면 약 20배 더 무거워야 함 → 백색왜성이 됨']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if the Sun became a black hole? 3.7 miles wide', 'series': 'What If', 'ep': 12,
         'hook': 'Squeeze the Sun into a black hole and it would be only about 3.7 miles wide, with exactly the same mass.',

@@ -243,10 +243,10 @@ SCENES = [(4, 8, s_earth), (8, 12, s_moon), (12, 16, s_mars), (16, 20, s_jup), (
 SFX = [(4.5, 'tick', 0.8), (5.5, 'tick', 0.8), (8.0, 'whoosh', 0.8), (8.08, 'rise', 0.6), (12.0, 'whoosh', 0.7), (16.0, 'zap', 0.6),
        (20.0, 'whoosh', 0.8), (20.4, 'rise', 0.8), (25.45, 'tick', 0.8), (26.0, 'ding', 0.8)]
 
-SRC_EN = ['NASA Planetary Fact Sheet: surface gravity Earth 9.81, Moon 1.62, Mars 3.71, Jupiter 24.79 (1-bar level), Pluto 0.62 m/s^2',
+SRC_EN = ['NASA fact sheets: surface gravity Earth 9.81, Moon 1.62, Mars 3.71, Pluto 0.62 m/s^2; Jupiter 24.79 (classic 1-bar value; NSSDC now lists 23.1 at the equator to 27.0 at the poles)',
           'Same take-off speed (from a 0.5 m Earth jump): height = 0.5 m x 9.81 / g, air time = 2 v0 / g',
           'NASA: Jupiter is a gas giant with no solid surface']
-SRC_KO = ['NASA 행성 자료: 표면 중력 지구 9.81, 달 1.62, 화성 3.71, 목성 24.79(1기압 구름층), 명왕성 0.62 m/s²',
+SRC_KO = ['NASA 행성 자료: 표면 중력 지구 9.81, 달 1.62, 화성 3.71, 명왕성 0.62 m/s², 목성 24.79(1기압 구름층 대표값, NSSDC 최신: 적도 23.1~극 27.0)',
           '같은 속도로 뛰었을 때(지구 50cm 점프 기준): 높이 = 0.5m × 9.81 ÷ g, 공중 시간 = 2v₀ ÷ g',
           'NASA: 목성은 단단한 땅이 없는 가스 행성']
 META = {
@@ -256,7 +256,7 @@ META = {
                  f'Jupiter: only {HT["jupiter"] * FT * 12:.0f} inches, and it has no surface to land on.',
                  f'Pluto wins: {HT["pluto"] * FT:.0f} ft and {AIR["pluto"]:.0f} seconds of hang time.',
                  'Assumes the same take-off speed everywhere. Simplified visuals; all art and music are made with code.'],
-        'next': 'What If #6: What if you had a teaspoon of neutron star?', 'bonus': 'On the Moon, Apollo astronauts found hopping easier than walking.',
+        'next': 'What If #6: What if you had a teaspoon of neutron star?', 'bonus': 'On the Moon, Apollo astronauts often hopped instead of walking.',
         'question': 'Which world would you jump on first?', 'extra_tags': ['jump on other planets', 'gravity', 'pluto'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': f'명왕성에서 점프하면? {HT["pluto"]:.1f}m 높이', 'series': '만약에', 'ep': 5,
         'hook': f'지구에서 50cm 뛰는 힘이면 명왕성에선 {HT["pluto"]:.1f}m까지 올라가 {AIR["pluto"]:.0f}초 동안 떠 있어요.',
@@ -264,6 +264,6 @@ META = {
                  f'목성: 겨우 {HT["jupiter"] * 100:.0f}cm, 게다가 설 땅이 없어요.',
                  f'1등은 명왕성: {HT["pluto"]:.1f}m, 공중 {AIR["pluto"]:.0f}초.',
                  '어디서나 같은 속도로 뛴다고 가정했어요. 그림과 음악은 모두 코드로 만들었습니다.'],
-        'next': '만약에 #6 중성자별을 한 스푼 뜨면?', 'bonus': '아폴로 우주인들은 달에서 걷는 것보다 깡충깡충 뛰는 게 더 편했대요.',
+        'next': '만약에 #6 중성자별을 한 스푼 뜨면?', 'bonus': '아폴로 우주인들은 달에서 걷기보다 깡충깡충 뛰어다니곤 했어요.',
         'question': '어느 행성에서 제일 먼저 뛰어 보고 싶나요?', 'extra_tags': ['행성점프', '중력'], 'sources': SRC_KO},
 }

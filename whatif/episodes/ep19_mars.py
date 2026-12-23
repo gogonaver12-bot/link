@@ -227,22 +227,22 @@ SFX = [(0.0, 'whoosh', 0.6), (4.0, 'rise', 0.8), (5.0, 'tick', 1.0), (7.0, 'tick
 
 SRC_EN = ['NASA Mars Fact Sheet: surface gravity 3.73 m/s^2, solar day 24.6597 h, year 686.98 days, surface pressure 6.36 mb, ~95% CO2, average ~214 K',
           'Armstrong limit about 6.3 kPa (63 mb): below it, exposed body fluids like saliva boil at body temperature',
-          'NASA/JPL: Mars sunsets look blue because fine dust scatters blue light near the Sun']
+          'NASA/JPL: Mars sunsets look blue because fine dust scatters blue light near the Sun', 'NASA: Olympus Mons stands about 26 km above the surrounding plains (about 22 km above the Mars datum)']
 SRC_KO = ['NASA 화성 자료표: 표면 중력 3.73m/s², 하루 24.6597시간, 1년 686.98일, 기압 6.36mb, 이산화탄소 약 95%, 평균 약 214K',
-          '암스트롱 한계 약 6.3kPa(63mb): 이보다 낮으면 체온에서 침 같은 체액이 끓음', 'NASA/JPL: 화성 노을은 고운 먼지가 해 근처에서 푸른빛을 흩어서 푸르게 보임']
+          '암스트롱 한계 약 6.3kPa(63mb): 이보다 낮으면 체온에서 침 같은 체액이 끓음', 'NASA/JPL: 화성 노을은 고운 먼지가 해 근처에서 푸른빛을 흩어서 푸르게 보임', 'NASA: 올림푸스 산은 주변 평원에서 약 26km(화성 기준면에서 약 22km)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you lived on Mars? 38% gravity', 'series': 'What If', 'ep': 19,
         'hook': f'On Mars you would weigh 38% of your Earth weight: {W_LB} lb feels like {W_LB * GR:.0f} lb, and every jump goes {1 / GR:.1f}x higher.',
         'body': [f'A day lasts {sol_h} h {sol_m} min {sol_s} s and a year 687 Earth days, so a 30-year-old is about {AGE_MARS:.0f} in Mars years.',
-                 f'The air is {P_PCT:.1f}% as thick as ours and 95% carbon dioxide. Without a suit, your saliva would boil.',
+                 f'The air pressure is just {P_PCT:.1f}% of ours, and the air is 95% carbon dioxide. Without a suit, your saliva would boil.',
                  'It averages about -76°F (-60°C), and sunsets glow blue.', 'Simplified visuals for education. All art and music are made with code.'],
-        'next': 'What If #20: What if Earth were crushed to a marble?', 'bonus': 'Olympus Mons on Mars is about 2.5 times taller than Everest.',
+        'next': 'What If #20: What if Earth were crushed to a marble?', 'bonus': 'Olympus Mons on Mars is about 2.5 to 3 times as tall as Everest.',
         'question': 'Would you take a one-way ticket?', 'extra_tags': ['living on mars', 'mars gravity', 'mars colony'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '화성에서 산다면? 중력은 38%', 'series': '만약에', 'ep': 19,
         'hook': f'화성에선 몸무게가 지구의 38%예요. {W_KG}kg이 {W_KG * GR:.1f}kg처럼 느껴지고 점프는 {1 / GR:.1f}배 높아져요.',
         'body': [f'하루는 {sol_h}시간 {sol_m}분 {sol_s}초, 1년은 지구의 687일이라 지구 30살은 화성 나이로 약 {AGE_MARS:.0f}살이에요.',
-                 f'공기는 지구의 {P_PCT:.1f}% 두께, 95%가 이산화탄소. 우주복 없으면 침이 끓어요.',
+                 f'기압은 지구의 {P_PCT:.1f}%뿐이고 공기의 95%가 이산화탄소. 우주복 없으면 침이 끓어요.',
                  '평균 기온은 약 -60°C, 노을은 푸르게 빛나요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
-        'next': '만약에 #20 지구를 구슬만 하게 누르면?', 'bonus': '화성의 올림푸스 산은 에베레스트보다 약 2.5배 높아요.',
+        'next': '만약에 #20 지구를 구슬만 하게 누르면?', 'bonus': '화성의 올림푸스 산은 에베레스트의 약 2.5~3배 높이예요.',
         'question': '편도 티켓이라도 갈 건가요?', 'extra_tags': ['화성', '화성이주'], 'sources': SRC_KO},
 }

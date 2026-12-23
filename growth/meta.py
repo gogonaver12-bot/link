@@ -7,6 +7,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rules.json')))
 
 from title_lint import lint
+def settings_for(channel):
+    u = R.get('upload_settings', {}); pc = u.get('per_channel', {}).get(channel, {})
+    keep = ('made_for_kids', 'altered_or_synthetic', 'paid_promotion', 'license', 'embeddable', 'notify_subscribers', 'shorts_remixing', 'comments')
+    return {**{k: u[k] for k in keep if k in u}, **pc}
 def build(s):
     ch = R['channels'][s['channel']]; com = R['common']; en = s.get('lang') == 'en'
     title = s['title']
@@ -31,7 +35,8 @@ def build(s):
     if s.get('next'): pin += (f" Next: {s['next']}" if en else f" 다음 편: {s['next']}")
     out = {'title': title, 'description': '\n'.join(desc), 'tags': tags, 'pinned_comment': pin,
            'related_video': s.get('next', '같은 시리즈 이전 편'), 'post_time_kst': s.get('post_time_kst', ch.get('post_time_kst')),
-           'title_score': lint(title, None, 'en' if en else 'ko')}
+           'title_score': lint(title, None, 'en' if en else 'ko'),
+           'settings': settings_for(s['channel'])}
     return out
 
 if __name__ == '__main__':

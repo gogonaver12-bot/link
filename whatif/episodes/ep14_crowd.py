@@ -31,13 +31,13 @@ CHECKS = [f'8.2e9 people / 2 per m^2 = {AREA_KM2:,.0f} km^2 -> square side sqrt 
 TX = {
  'en': dict(h1='What if everyone', h2='stood together?', b1='8.2 billion people fit in', b2='a square 40 miles wide', next='Dino rock hits?',
             s1a='Squeeze in', s1c='Each person gets 5 sq ft', s1s='40 miles', s1d='All of humanity',
-            s2a='Walk across?', s2h='{h} hours', s2c='at 3 mph, nonstop', s2w='40 mi',
+            s2a='Walk across?', s2h='{h} hours', s2c='at 5 km/h (3.1 mph), nonstop', s2w='40 mi',
             s3a='From space', s3p='0.003%', s3c="of Earth's land", s3z='ZOOM',
             s4a='Line them up', s4s='Shoulder to shoulder', s4x='{x}x', s4c='the distance to the Moon', s4e='EARTH', s4m='MOON'),
  'ko': dict(h1='80억 명이', h2='한곳에 모이면?', b1='한 변 64km 정사각형에', b2='다 들어가요', next='공룡 소행성이?',
             s1a='빽빽하게', s1c='1m²에 2명씩 서면', s1s='64km', s1d='서울의 약 6.8배',
             s2a='걸어서 건너면?', s2h='약 {h}시간', s2c='시속 5km로 쉬지 않고', s2w='64km',
-            s3a='우주에서 보면', s3p='0.003%', s3c='지구 땅의 0.003%', s3z='확대',
+            s3a='우주에서 보면', s3p='0.003%', s3c='지구 육지 중 이만큼', s3z='확대',
             s4a='한 줄로 서면', s4s='어깨를 붙여 한 줄로', s4x='{x}배', s4c='달까지 거리와 비교', s4e='지구', s4m='달'),
 }
 
@@ -225,16 +225,16 @@ SCENES = [(4, 10, s1), (10, 14, s2), (14, 20, s3), (20, 29, s4)]
 SFX = [(4.0, 'whoosh', 0.7), (4.3, 'rise', 0.9), (8.9, 'ding', 0.9), (10.0, 'whoosh', 0.6)] + [(10.5 + k * 0.5, 'tick', 0.6) for k in range(6)] + \
       [(14.0, 'whoosh', 0.7), (14.8, 'zap', 0.7), (20.0, 'whoosh', 0.6), (26.6, 'ding', 1.0)]
 
-SRC_EN = ['UN World Population Prospects 2024: world population 8.2 billion', 'Standing crowd density of 2 people per m² (0.5 m² each) assumed; 8.2e9 / 2 = 4,100 km², a 64 km (40 mi) square',
-          'Earth land area about 148.9 million km² -> 0.003%', 'Moon distance 384,400 km (NASA); 0.5 m shoulder width assumed']
+SRC_EN = ['UN World Population Prospects 2024: nearly 8.2 billion people by mid-2024', 'Standing crowd density of 2 people per m² (0.5 m² each) assumed; 8.2e9 / 2 = 4,100 km², a 64 km (40 mi) square',
+          'Earth land area about 148.9 million km² (CRC Handbook) -> 0.003%; Rhode Island total area 4,001 km² (1,545 sq mi)', 'Moon distance 384,400 km (NASA); 0.5 m shoulder width assumed']
 SRC_KO = ['UN 세계인구전망 2024: 세계 인구 82억 명', '1m²에 2명(한 명 0.5m²) 가정: 82억 ÷ 2 = 4,100km², 한 변 64km 정사각형',
           '지구 육지 약 1억 4,890만km² → 0.003%, 서울 면적 605.2km² → 약 6.8배', '달까지 384,400km (NASA), 어깨 폭 0.5m 가정']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if all 8 billion people stood together?', 'series': 'What If', 'ep': 14,
         'hook': 'Pack all 8.2 billion people at 2 per square meter and they fit in a square just 40 miles wide.',
-        'body': ['Each person gets about 5 square feet. Walking across the crowd at 3 mph would take about 13 hours.', 'From space it would cover only about 0.003% of Earth’s land.',
+        'body': ['Each person gets about 5 square feet. Walking across the crowd at 5 km/h (3.1 mph) would take about 13 hours.', 'From space it would cover only about 0.003% of Earth’s land.',
                  'Line everyone up shoulder to shoulder and the line would reach the Moon and back about five times (10.7 Moon distances).', 'Simplified visuals for education. All art and music are made with code.'],
-        'next': 'What If #15: What if the dinosaur asteroid hit today?', 'bonus': 'That square is about 4,100 km², roughly the size of Rhode Island.', 'question': 'Where on Earth would you put everyone?',
+        'next': 'What If #15: What if the dinosaur asteroid hit today?', 'bonus': 'That square is about 4,100 km² (1,580 sq mi), close to Rhode Island’s total area of 1,545 sq mi.', 'question': 'Where on Earth would you put everyone?',
         'extra_tags': ['world population', '8 billion people', 'human scale'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '80억 명이 한곳에 모이면? 한 변 64km', 'series': '만약에', 'ep': 14,
         'hook': '82억 명이 1m²에 2명씩 서면 한 변 64km 정사각형에 다 들어가요.',

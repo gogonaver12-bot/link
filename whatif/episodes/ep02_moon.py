@@ -3,20 +3,23 @@ import math, numpy as np
 from whatif_core import *
 
 N = 2
-TIDE_SUN_RATIO = 0.46                       # 태양 조석력 / 달 조석력 (NOAA)
-TIDE_LEFT = TIDE_SUN_RATIO / (1 + TIDE_SUN_RATIO)   # 0.315 ~ 1/3
+M_SUN_KG, M_MOON_KG, AU_KM = 1.98847e30, 7.342e22, 149597870.7
+TIDE_SUN_RATIO = 0.46                       # (Ms/Mm)*(d_moon/d_sun)^3 = 0.459; NASA: 'a little less than half'
+TIDE_LEFT = TIDE_SUN_RATIO                  # vs an average (Moon-driven) tide: 46%
+TIDE_LEFT_SPRING = TIDE_SUN_RATIO / (1 + TIDE_SUN_RATIO)   # vs a spring tide (Moon+Sun): 0.315
 MOON_KM = 384400
-FACTS = {'tide_left_fraction': TIDE_LEFT, 'moon_distance_km': MOON_KM, 'moon_distance_mi': MOON_KM * MPH}
-CHECKS = [f'Sun tidal force is 0.46 of the Moon tidal force -> without the Moon tides are 0.46/1.46 = {TIDE_LEFT:.3f} (about 1/3) of today',
+FACTS = {'tide_ratio_sun_moon_calc': (M_SUN_KG / M_MOON_KG) * (384400 / AU_KM) ** 3, 'tide_left_vs_average': TIDE_LEFT, 'tide_left_vs_spring': TIDE_LEFT_SPRING, 'moon_distance_km': MOON_KM, 'moon_distance_mi': MOON_KM * MPH}
+CHECKS = [f'Tidal force ratio Sun/Moon = (1.988e30/7.342e22) x (384,400/149,597,871)^3 = {(M_SUN_KG / M_MOON_KG) * (384400 / AU_KM) ** 3:.3f}',
+          f'Without the Moon only the Sun tide is left: 0.46 of an average Moon-driven tide, 0.46/1.46 = {TIDE_LEFT_SPRING:.2f} of a spring tide -> under half either way',
           f'Moon distance 384,400 km = {MOON_KM * MPH:,.0f} miles']
 
 TX = {
- 'en': dict(h1='What if the Moon', h2='vanished?', b1='Ocean tides would shrink', b2='to about 1/3', next='What if the Sun',
-            s1a='Poof!', s1b='{d} of empty sky', s2a='Tides: 1/3', s2b="Only the Sun's pull is left", s2c="(46% of the Moon's)", s2l='With Moon', s2r='Without',
-            s3a='Nights go dark', s3b='No moonlight. No lunar eclipses.', s4a='Earth wobbles', s4b='Tilt could swing from 0° to 85°', s4c='over millions of years', s4m='{m} million years'),
- 'ko': dict(h1='달이 갑자기', h2='사라지면?', b1='바다의 밀물·썰물이', b2='약 1/3로 줄어요', next='태양이 사라지면?',
-            s1a='펑!', s1b='{d}가 텅 비어요', s2a='밀물·썰물 1/3', s2b='남는 건 태양이 당기는 힘', s2c='(달의 46%)', s2l='달 있을 때', s2r='달 없을 때',
-            s3a='밤이 깜깜해져요', s3b='달빛도, 월식도 끝', s4a='지구가 비틀거려요', s4b='자전축이 0°~85°까지', s4c='수백만 년에 걸쳐 흔들릴 수 있어요', s4m='{m}백만 년 뒤'),
+ 'en': dict(h1='What if the Moon', h2='vanished?', b1='Ocean tides would shrink', b2='to less than half', next='What if the Sun',
+            s1a='Poof!', s1b='{d} of empty sky', s2a='Tides: under 1/2', s2b="Only the Sun's pull is left", s2c="(46% of the Moon's)", s2l='With Moon', s2r='Without',
+            s3a='Nights go dark', s3b='No moonlight. No lunar eclipses.', s4a='Earth wobbles', s4b='Tilt could swing from 0° to 45°', s4c='within about 10 million years', s4m='{m} million years'),
+ 'ko': dict(h1='달이 갑자기', h2='사라지면?', b1='바다의 밀물·썰물이', b2='절반 아래로 줄어요', next='태양이 사라지면?',
+            s1a='펑!', s1b='{d}가 텅 비어요', s2a='조수 절반 이하', s2b='남는 건 태양이 당기는 힘', s2c='(달의 46%)', s2l='달 있을 때', s2r='달 없을 때',
+            s3a='밤이 깜깜해져요', s3b='달빛도, 월식도 끝', s4a='지구가 비틀거려요', s4b='자전축이 0°~45°까지', s4c='약 천만 년 안에 흔들릴 수 있어요', s4m='{m}백만 년 뒤'),
 }
 TX['en']['next'] = 'Sun vanished?'
 TX['en']['note'] = ''
@@ -134,8 +137,8 @@ def s3(ctx):
 def s4(ctx):
     img, u = ctx.img, ctx.u
     space_bg(img, ctx.t)
-    tilt = 23.4 + ease(u / 1.5) * (40 * math.sin(u * 1.6) + 18 * math.sin(u * 3.3 + 1))
-    tilt = max(0.5, min(85.0, tilt))
+    tilt = 23.4 + ease(u / 1.5) * (19 * math.sin(u * 1.6) + 7 * math.sin(u * 3.3 + 1))
+    tilt = max(0.5, min(45.0, tilt))   # Li & Batygin 2014: ~0-45 deg chaotic zone crossed in a few to ~10 Myr
     cx, cy, R = W / 2, 200, 56 * (1 + 0.03 * ctx.kp)
     globe(img, cx, cy, R, 20 + ctx.t * 25, t=ctx.t)
     a = math.radians(tilt)
@@ -151,16 +154,16 @@ def s4(ctx):
 SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.0, 'zap', 1.0), (4.0, 'boom', 0.7), (10.5, 'splash', 1.0), (16.0, 'whoosh', 0.8), (22.0, 'rise', 1.0)]
 
-SRC_EN = ['NOAA: the Sun’s tide-generating force is about 46% of the Moon’s -> 0.46 / 1.46 = 0.32 (about 1/3)', 'Moon distance: 384,400 km (238,855 miles)',
-          'Laskar et al. 1993 (Nature): without the Moon, Earth’s obliquity could vary chaotically between 0° and 85° over millions of years']
-SRC_KO = ['NOAA: 태양의 조석력은 달의 약 46% → 0.46÷1.46 = 0.32(약 1/3)', '달까지 거리 384,400km', 'Laskar 외 1993(Nature): 달이 없으면 자전축 기울기가 수백만 년에 걸쳐 0°~85°로 흔들릴 수 있음']
+SRC_EN = ['NASA Science (Tides): the Sun’s tide-generating force is a little less than half the Moon’s; computed (Ms/Mm)(d_moon/d_sun)^3 = 0.46', 'Moon distance: 384,400 km (238,855 miles); Moon recedes about 3.8 cm (1.5 in) a year (NASA JPL)',
+          'Laskar et al. 1993 (Nature): without the Moon, obliquity could range chaotically from 0° to ~85°; Li & Batygin 2014 (ApJ): the 0-45° zone is crossed in a few to ~10 million years, the full range takes far longer']
+SRC_KO = ['NASA Science(조석): 태양의 조석력은 달의 절반이 조금 안 됨, 계산 (태양질량/달질량)×(달거리/태양거리)³ = 0.46', '달까지 거리 384,400km, 해마다 약 3.8cm씩 멀어짐(NASA JPL)', 'Laskar 외 1993(Nature): 달이 없으면 자전축 기울기가 0°~약 85°로 흔들릴 수 있음, Li & Batygin 2014(ApJ): 0°~45° 구간은 수백만~천만 년 만에 오감']
 META = {
- 'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if the Moon vanished? Tides drop to 1/3', 'series': 'What If', 'ep': 2,
-        'hook': 'If the Moon vanished, ocean tides would shrink to about a third, nights would go dark, and Earth’s tilt could start to wobble.',
-        'body': ['Only the Sun’s pull would be left, about 46% of the Moon’s, so tides drop to about 1/3.', 'No moonlight, no lunar eclipses, no total solar eclipses.', 'The Moon steadies Earth’s tilt. Without it, the tilt could swing between 0° and 85° over millions of years.', 'Simplified visuals for education. All art and music are made with code.'],
+ 'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if the Moon vanished? Tides drop below 50%', 'series': 'What If', 'ep': 2,
+        'hook': 'If the Moon vanished, ocean tides would shrink to less than half, nights would go dark, and Earth’s tilt could start to wobble.',
+        'body': ['Only the Sun’s tidal pull would be left, about 46% of the Moon’s, so tides drop to less than half (about a third of today’s spring tides).', 'No moonlight, no lunar eclipses, no total solar eclipses.', 'The Moon steadies Earth’s tilt. Without it, the tilt could wander chaotically: roughly 0° to 45° within millions of years, maybe up to 85° over far longer.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #3: What if the Sun vanished?', 'bonus': 'The Moon is drifting away by about 3.8 cm a year.', 'question': 'Would you miss it?', 'extra_tags': ['moon disappeared', 'no moon', 'tides'], 'sources': SRC_EN},
- 'ko': {'channel': 'whatif_ko', 'title': '달이 사라지면? 밀물·썰물이 1/3로', 'series': '만약에', 'ep': 2,
-        'hook': '달이 사라지면 밀물·썰물은 약 1/3로 줄고, 밤은 깜깜해지고, 지구 자전축이 흔들릴 수 있어요.',
-        'body': ['남는 건 태양이 당기는 힘뿐(달의 약 46%)이라 밀물·썰물이 약 1/3로 줄어요.', '달빛도, 월식도, 개기일식도 사라져요.', '달은 지구 자전축을 붙잡아 줘요. 없으면 수백만 년에 걸쳐 0°~85°로 흔들릴 수 있어요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
+ 'ko': {'channel': 'whatif_ko', 'title': '달이 사라지면? 밀물·썰물이 50% 아래로', 'series': '만약에', 'ep': 2,
+        'hook': '달이 사라지면 밀물·썰물은 절반 아래로 줄고, 밤은 깜깜해지고, 지구 자전축이 흔들릴 수 있어요.',
+        'body': ['남는 건 태양의 조석력뿐(달의 약 46%)이라 밀물·썰물이 절반 아래로 줄어요(지금 사리의 약 1/3).', '달빛도, 월식도, 개기일식도 사라져요.', '달은 지구 자전축을 붙잡아 줘요. 없으면 수백만 년 안에 0°~45°쯤, 훨씬 긴 세월엔 85°까지도 흔들릴 수 있어요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #3 태양이 사라지면?', 'bonus': '달은 해마다 약 3.8cm씩 멀어지고 있어요.', 'question': '달이 없으면 뭐가 제일 아쉬울까요?', 'extra_tags': ['달이사라지면', '밀물썰물'], 'sources': SRC_KO},
 }

@@ -210,21 +210,21 @@ SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.0, 'rumble', 0.8), (4.0, 'whoosh', 0.5), (8.8, 'ding', 0.9), (10.0, 'whoosh', 0.6), (13.0, 'zap', 0.8), (16.0, 'rumble', 0.9),
        (19.0, 'beep', 0.7), (21.0, 'beep', 0.7), (22.0, 'boom', 0.7), (24.8, 'ding', 0.8), (26.2, 'ding', 0.8)]
 
-SRC_EN = ['Kola Superdeep Borehole: 12,262 m (40,230 ft), reached in 1989 after drilling began in 1970; about 180 °C near the bottom (Wikipedia)',
+SRC_EN = ['Kola Superdeep Borehole: 12,262 m (40,230 ft) true vertical depth, reached in 1989 after drilling began in 1970; 180 °C measured at about 11.9 km (Wikipedia)',
           'National Geographic: inner core about 5,200 °C (9,392 °F); pressure at the center nearly 3.6 million atmospheres', 'Earth mean radius 6,371 km (NASA); core–mantle boundary ~2,900 km deep',
-          'Everest 8,849 m; Challenger Deep about 10,935 m']
-SRC_KO = ['콜라 초심층 시추공: 12,262m, 1970년 시작 1989년 도달, 바닥 근처 약 180°C (위키백과)', 'National Geographic: 내핵 약 5,200°C, 중심 압력 약 360만 기압',
-          '지구 평균 반지름 6,371km (NASA), 핵-맨틀 경계 약 2,900km', '에베레스트 8,849m, 챌린저 해연 약 10,935m']
+          'Everest 8,848.86 m (China-Nepal survey, 2020); Challenger Deep about 10,900-11,000 m (NOAA NCEI: 10,994 ± 40 m)']
+SRC_KO = ['콜라 초심층 시추공: 12,262m, 1970년 시작 1989년 도달, 약 11.9km 깊이에서 180°C (위키백과)', 'National Geographic: 내핵 약 5,200°C, 중심 압력 약 360만 기압',
+          '지구 평균 반지름 6,371km (NASA), 핵-맨틀 경계 약 2,900km', '에베레스트 8,848.86m(2020 중국·네팔 측량), 챌린저 해연 약 10,900~11,000m (NOAA)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': "What if you dug to Earth's core? We got 0.19%", 'series': 'What If', 'ep': 13,
         'hook': 'The deepest hole ever dug is 7.6 miles deep. That is only 0.19% of the way to Earth’s center.',
-        'body': ['Russia’s Kola hole took 19 years and hit about 356°F (180°C) near the bottom.', 'On a basketball, that hole would be a 0.009-inch scratch.',
+        'body': ['Russia’s Kola hole took 19 years and hit about 356°F (180°C) nearly 12 km down.', 'On a basketball, that hole would be a 0.009-inch scratch.',
                  'At the center it is about 9,400°F (5,200°C), the pressure is 3.6 million times air pressure, and you would weigh nothing.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #14: What if all 8 billion people stood together?', 'bonus': 'At Kola’s pace, digging to the center would take about 9,900 years.', 'question': 'How deep would you go?',
         'extra_tags': ['kola superdeep borehole', 'earth core', 'deepest hole'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '지구 중심까지 땅을 파면? 인류는 0.19%', 'series': '만약에', 'ep': 13,
         'hook': '인류가 판 가장 깊은 구멍은 12.3km. 지구 중심까지 겨우 0.19%예요.',
-        'body': ['러시아 콜라 시추공은 19년이 걸렸고 바닥 근처는 약 180°C였어요.', '농구공으로 치면 0.23mm 흠집 정도예요.',
+        'body': ['러시아 콜라 시추공은 19년이 걸렸고 약 12km 깊이에서 180°C였어요.', '농구공으로 치면 0.23mm 흠집 정도예요.',
                  '중심은 약 5,200°C, 압력은 공기의 약 360만 배, 그리고 몸무게는 0이 돼요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #14 80억 명이 한곳에 모이면?', 'bonus': '콜라 속도로 중심까지 파면 약 9,900년 걸려요.', 'question': '어디까지 파 보고 싶어요?',
         'extra_tags': ['콜라시추공', '지구중심'], 'sources': SRC_KO},

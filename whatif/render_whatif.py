@@ -343,12 +343,12 @@ TX = {
  'ko': dict(top='만약에 #1', h1='지구가 1초 만에', h2='멈추면?', b1='서울은 시속', b2='{v} km로 날아가요', note='(지구 회전은 빠르게 돌린 그림)',
    c1='지금 서울', c2='시속 {v}km로', c3='돌고 있어요', c4='(땅·건물·사람 모두 같이 돌아서', c5='아무도 못 느낌)', stop='멈춤!', s1='땅만 멈추고 나머지는', s2='시속 {v}km 그대로',
    g1='땅에 붙어 있었다면 약 {g}G', g2='(전투기 조종사 한계 약 9G)', q='얼마나 빠르냐면', lb=['여객기', '소리', '서울', '적도'], fast='소리보다 빨라요',
-   w1='공기는 안 멈춰요', w2='적도엔 시속 {v}km 바람', w3='소리보다 빠른 폭풍이', w4='지구 한 바퀴를 휩쓸어요', o1='시간이 지나면 바다가', o2='남극·북극으로', o3='적도의 바다 불룩함(약 {b}km)이', o4='꺼지고 적도엔 거대한 대륙 하나',
+   w1='공기는 안 멈춰요', w2='적도엔 시속 {v}km 바람', w3='소리보다 빠른 폭풍이', w4='지구 한 바퀴를 휩쓸어요', o1='시간이 지나면 바다가', o2='남극·북극으로', o3='적도의 바다 불룩함(약 8km)이', o4='꺼지고 적도엔 거대한 대륙 하나',
    d1='하루 = 1년', d2='6개월 낮 · 6개월 밤', d3='낮 {m}개월째', d4='한쪽은 뜨겁고, 한쪽은 얼어요', n1='다음 만약에 #2', n2='달이 사라지면?', sub='구독 = 다음 편 알림', pill='구독 = #2 알림'),
- 'en': dict(top='BEAT SCIENCE · WHAT IF #1', h1='What if Earth', h2='stopped in 1s?', b1='New York would fly off at', b2='{v} mph', note='(spin sped up for the visual)',
+ 'en': dict(top='BIT SCIENCE · WHAT IF #1', h1='What if Earth', h2='stopped in 1s?', b1='New York would fly off at', b2='{v} mph', note='(spin sped up for the visual)',
    c1='Right now, New York is', c2='spinning at', c3='{v} mph', c4='Ground, buildings and you move', c5='together, so nobody feels it', stop='STOP!', s1='Ground stops. Everything else', s2='keeps going at {v} mph',
    g1='Bolted down: about {g} G', g2='(fighter pilot limit: about 9 G)', q='How fast is that?', lb=['Airliner', 'Sound', 'New York', 'Equator'], fast='Supersonic!',
-   w1='Air keeps moving', w2='{v} mph winds at the equator', w3='A supersonic storm', w4='sweeps the whole planet', o1='Over time, the oceans flow', o2='to the poles', o3='The {b}-mile equator bulge sinks', o4='One giant continent appears',
+   w1='Air keeps moving', w2='{v} mph winds at the equator', w3='A supersonic storm', w4='rips around the globe', o1='Over time, the oceans flow', o2='to the poles', o3='The 5-mile ocean bulge flattens', o4='One giant continent appears',
    d1='1 day = 1 year', d2='6 months day · 6 months night', d3='Daylight: month {m}', d4='One side bakes, one freezes', n1='Next: WHAT IF #2', n2='No more Moon?', sub='Subscribe for #2', pill='Subscribe'),
 }[LANG]
 
@@ -499,6 +499,8 @@ def frame(fi):
         d = ImageDraw.Draw(lay); bx = TW - 8 - 124 * sl
         d.rectangle([bx, 448, bx + 120, 470], fill=(230, 30, 40, 255), outline=(10, 6, 24, 255), width=2)
         ttext(lay, TX['pill'], 451, (255, 255, 255), center=False, x=bx + 6 + (16 if LANG == 'en' else 0))
+    import whatif_core as _wc
+    _wc.watermark(lay, LANG)
     # 박자 번쩍(가장자리)
     if kp > 0.6 and name not in ('city',):
         img[:2] = img[:2] * 0.5 + c('ffffff') * 0.5

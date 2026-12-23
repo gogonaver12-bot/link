@@ -9,7 +9,7 @@ YEAR_D = 224.701                    # 공전 주기(일)
 SOLAR_D = 1 / (1 / YEAR_D + 1 / SPIN_D)   # 역자전이므로 태양일 = 1/(1/P + 1/S) = 116.75일
 T_C = 464                           # 평균 표면 온도 °C
 P_BAR = 92                          # 표면 기압 bar
-LEAD_C = 327.5                      # 납 녹는점 °C
+LEAD_C = 327.46                     # 납 녹는점 °C (LANL 주기율표)
 VENERA13_MIN = 127                  # 베네라 13호 생존 시간(1982)
 SEA_RHO, G0 = 1025, 9.80665
 DEPTH_M = (P_BAR - 1.01325) * 1e5 / (SEA_RHO * G0)    # 같은 압력의 바닷속 깊이 약 905 m
@@ -17,7 +17,7 @@ def c2f(x): return x * 9 / 5 + 32
 FACTS = {'spin_days': SPIN_D, 'year_days': YEAR_D, 'solar_day_days': SOLAR_D, 'surface_C': T_C, 'surface_F': c2f(T_C),
          'lead_melt_F': c2f(LEAD_C), 'pressure_bar': P_BAR, 'sea_depth_m': DEPTH_M, 'sea_depth_ft': DEPTH_M * 3.28084, 'venera13_min': VENERA13_MIN}
 CHECKS = [f'Retrograde spin: solar day = 1/(1/224.701 + 1/243.025) = {SOLAR_D:.2f} days', f'Sidereal day 243.0 d > year 224.7 d',
-          f'464 C = {c2f(464):.0f} F; lead melts at 327.5 C = {c2f(LEAD_C):.0f} F', f'92 bar - 1 atm = {(P_BAR - 1.01325):.1f} bar -> seawater depth {DEPTH_M:.0f} m ({DEPTH_M * 3.28084:,.0f} ft)',
+          f'464 C = {c2f(464):.0f} F; lead melts at 327.46 C = {c2f(LEAD_C):.0f} F', f'92 bar - 1 atm = {(P_BAR - 1.01325):.1f} bar -> seawater depth {DEPTH_M:.0f} m ({DEPTH_M * 3.28084:,.0f} ft)',
           'Venera 13 (1982) transmitted from the surface for 127 minutes']
 
 TX = {
@@ -209,14 +209,14 @@ SFX = [(4.0, 'rise', 0.8), (6.5, 'ding', 0.7), (10.0, 'whoosh', 0.6), (10.3, 'be
        (16.0, 'rumble', 0.6), (17.5, 'tick', 1.0), (18.5, 'splash', 0.7), (22.0, 'rumble', 0.7), (23.8, 'beep', 0.6), (27.5, 'boom', 0.8), (27.5, 'zap', 0.9)]
 
 SRC_EN = ['NASA Venus Fact Sheet: rotation 243.025 days (retrograde), orbit 224.701 days, solar day 116.75 days, surface 464 °C, pressure 92 bar',
-          'NASA: Venus surface pressure is like being about 3,000 ft (900 m) under the ocean', 'Lead melting point 327.5 °C (621.5 °F)', 'Venera 13 (USSR, 1982) survived 127 minutes on the surface']
-SRC_KO = ['NASA 금성 자료: 자전 243.025일(역방향), 공전 224.701일, 태양일 116.75일, 표면 464°C, 기압 92bar', 'NASA: 금성 표면 기압은 바닷속 약 900m와 비슷',
-          '납 녹는점 327.5°C', '베네라 13호(소련, 1982): 표면에서 127분 버팀']
+          'NASA Science (Venus facts): surface pressure is like being more than 3,000 ft (about 900 m) underwater; the Sun rises in the west', 'Los Alamos National Lab periodic table: lead melts at 327.46 °C (621.4 °F)', 'Guinness World Records / NASA NSSDC: Venera 13 (USSR, 1982) survived 127 minutes on the surface, the longest on Venus']
+SRC_KO = ['NASA 금성 자료: 자전 243.025일(역방향), 공전 224.701일, 태양일 116.75일, 표면 464°C, 기압 92bar', 'NASA: 금성 표면 기압은 바닷속 약 900m(3,000피트 이상)와 비슷, 해가 서쪽에서 뜸',
+          '로스앨러모스 국립연구소 주기율표: 납 녹는점 327.46°C', '기네스 세계기록·NASA NSSDC: 베네라 13호(소련, 1982) 표면에서 127분 버팀(금성 최장 기록)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you lived on Venus? One day = 243 days', 'series': 'What If', 'ep': 16,
         'hook': 'Venus spins once every 243 Earth days, but goes around the Sun in just 225. Its day outlasts its year.',
         'body': ['It spins backward, so the Sun rises in the west. Sunrise to sunrise takes about 117 days.', 'The surface is about 867°F (464°C), hot enough to melt lead.',
-                 'The air pressure is 92 times Earth’s, like 3,000 ft underwater. The toughest lander, Venera 13, lasted 127 minutes.', 'Simplified visuals for education. All art and music are made with code.'],
+                 'The air pressure is 92 times Earth’s, like 3,000 ft underwater. The longest-lasting lander, Venera 13, survived 127 minutes.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #17: What if Earth spun twice as fast?', 'bonus': 'Venus is hotter than Mercury even though it is farther from the Sun, thanks to its thick CO₂ air.', 'question': 'Would you visit if you could?',
         'extra_tags': ['venus', 'planet facts', 'venera 13'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '금성에서 살면? 하루가 1년보다 긴 243일', 'series': '만약에', 'ep': 16,

@@ -25,12 +25,12 @@ CHECKS = [f'Half of 384,400 km = {D1:,.0f} km = {D1 * MPH:,.0f} miles',
           f'Kepler: 27.32 d * 0.5^1.5 = {SID1:.2f} d sidereal; synodic 1/(1/{SID1:.2f} - 1/365.256) = {SYN1:.2f} d (now {SYN0:.2f} d)']
 
 TX = {
- 'en': dict(h1='What if the Moon', h2='was 2x closer?', b1='It would look 2x wider', b2='and pull 8x harder on the oceans', next='No seasons?',
+ 'en': dict(h1='What if the Moon', h2='was 2x closer?', b1='It would look 2x wider', b2='with 8x the tidal pull on Earth', next='No seasons?',
             s1a='2x wider', s1b='4x the area: full moons', s1c='about 4x brighter', s1l='NOW', s1r='2x CLOSER',
             s2a='8x tidal pull', s2b='Tidal pull grows with 1/distance³', s2c='2 × 2 × 2 = 8', s2d='{d}',
-            s3a='Tides ~6x higher', s3b="With the Sun's pull added,", s3c='spring tides get about 6x bigger', s3l='TODAY', s3r='2x CLOSER',
+            s3a='Tides ~6x higher', s3b="With the Sun's pull added,", s3c='spring tides could be ~6x bigger', s3l='TODAY', s3r='2x CLOSER',
             s4a='A 10-day month', s4b=f'One orbit in {SID1:.1f} days', s4c='Full moon about every 10 days', s4d='Day {d}'),
- 'ko': dict(h1='달이 지금보다', h2='2배 가까우면?', b1='달이 2배 크게 보이고', b2='바다를 8배 세게 당겨요', next='계절이 없으면?',
+ 'ko': dict(h1='달이 지금보다', h2='2배 가까우면?', b1='달이 2배 크게 보이고', b2='조석력은 8배가 돼요', next='계절이 없으면?',
             s1a='2배 크게', s1b='넓이 4배: 보름달이', s1c='약 4배 밝아져요', s1l='지금', s1r='2배 가까이',
             s2a='조석력 8배', s2b='조석력은 거리의 세제곱에 반비례', s2c='2 × 2 × 2 = 8', s2d='{d}',
             s3a='밀물 약 6배', s3b='태양이 당기는 힘까지 더하면', s3c='사리 때 밀물·썰물이 약 6배', s3l='지금', s3r='2배 가까이',
@@ -180,8 +180,8 @@ def s3(ctx):
             put(img, x, 220 - 45 - a, c("ffd85a")); put(img, x, 220 - 45 + a, c("ffd85a"))
     moon(img, 22, 124, 4, seed=1); moon(img, 108, 126, 8, seed=1)
     ctx.text(ctx.TX['s3a'], 40, GOLD, 2)
-    ctx.text(ctx.TX['s3l'], 236 * 1.5, WHITE, center=False, x=14 * 1.5)
-    ctx.text(ctx.TX['s3r'], 236 * 1.5, ORANGE, center=False, x=96 * 1.5)
+    ctx.text(ctx.TX['s3l'], 226 * 1.5, WHITE, center=False, x=14 * 1.5)
+    ctx.text(ctx.TX['s3r'], 226 * 1.5, ORANGE, center=False, x=96 * 1.5)
     if u > 1.6: ctx.text(ctx.TX['s3b'], 384); ctx.text(ctx.TX['s3c'], 404, CYAN)
 
 def phase_moon(img, cx, cy, R, ph):
@@ -227,21 +227,21 @@ SFX = [(4.5, 'rise', 1.0), (8.0, 'ding', 0.6), (10.0, 'whoosh', 0.8), (12.0, 'bo
        (24.0, 'tick', 0.8), (26.0, 'tick', 0.8)]
 
 SRC_EN = ['NASA Moon fact sheet: mean distance 384,400 km, radius 1,737.4 km; angular size 0.52° -> 1.04° at half distance',
-          'Tidal force scales with 1/distance³ (NOAA tides tutorial); Sun’s tidal force is about 46% of the Moon’s',
+          'NOAA tides tutorial: tidal force varies with 1/distance³, and the Sun’s is about half the Moon’s (0.46 by calculation from masses and distances)',
           'Kepler’s third law: period ∝ distance^1.5 -> 27.3 days × 0.354 = 9.7 days']
 SRC_KO = ['NASA 달 자료: 평균 거리 384,400km, 반지름 1,737.4km, 겉보기 지름 0.52° → 반 거리에서 1.04°',
-          '조석력은 거리의 세제곱에 반비례(NOAA), 태양 조석력은 달의 약 46%',
+          'NOAA 조석 교재: 조석력은 거리의 세제곱에 반비례, 태양 조석력은 달의 약 절반(질량·거리로 계산하면 0.46)',
           '케플러 제3법칙: 주기 ∝ 거리^1.5 → 27.3일 × 0.354 = 9.7일']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if the Moon were 2x closer? 8x the tidal pull', 'series': 'What If', 'ep': 25,
-        'hook': 'Bring the Moon to half its distance and it looks twice as wide, pulls 8x harder on the oceans, and laps Earth every 10 days.',
-        'body': ['At 119,000 miles it would look 2x wider (about 1° across) and full moons would be about 4x brighter.', 'Tidal pull grows with 1/distance³: 2 × 2 × 2 = 8x. With the Sun added, spring tides get about 6x bigger.',
+        'hook': 'Bring the Moon to half its distance and it looks twice as wide, has 8x the tidal pull on our oceans, and laps Earth about every 10 days.',
+        'body': ['At 119,000 miles it would look 2x wider (about 1° across) and full moons would be about 4x brighter.', 'Tidal pull grows with 1/distance³: 2 × 2 × 2 = 8x. With the Sun added, simple tide theory gives spring tides about 6x bigger.',
                  'Kepler’s third law: one orbit in about 9.7 days, so a full moon about every 10 days.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #26: What if Earth had no tilt?', 'bonus': 'The real Moon is drifting away by about 1.5 inches a year.', 'question': 'Would you live near the coast?',
         'extra_tags': ['moon closer', 'tides', 'moon'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '달이 2배 가까우면? 조석력 8배', 'series': '만약에', 'ep': 25,
-        'hook': '달을 지금 거리의 절반으로 당기면 2배 크게 보이고, 바다를 8배 세게 당기고, 10일마다 지구를 한 바퀴 돌아요.',
-        'body': ['약 192,200km 거리면 달이 2배 크게(약 1°) 보이고 보름달은 약 4배 밝아요.', '조석력은 거리의 세제곱에 반비례: 2×2×2 = 8배. 태양까지 더하면 사리 때 밀물·썰물이 약 6배.',
+        'hook': '달을 지금 거리의 절반으로 당기면 2배 크게 보이고, 조석력이 8배가 되고, 약 10일마다 지구를 한 바퀴 돌아요.',
+        'body': ['약 192,200km 거리면 달이 2배 크게(약 1°) 보이고 보름달은 약 4배 밝아요.', '조석력은 거리의 세제곱에 반비례: 2×2×2 = 8배. 태양까지 더하면 단순 계산으로 사리 때 밀물·썰물이 약 6배.',
                  '케플러 제3법칙으로 한 바퀴 약 9.7일, 보름달이 약 10일마다 떠요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #26 지구 자전축이 똑바로 서면?', 'bonus': '실제 달은 해마다 약 3.8cm씩 멀어지고 있어요.', 'question': '바닷가에 살 수 있을까요?',
         'extra_tags': ['달이가까우면', '밀물썰물'], 'sources': SRC_KO},

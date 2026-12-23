@@ -252,7 +252,7 @@ SFX = [(0.0, 'whoosh', 0.6), (4.0, 'whoosh', 1.0), (4.5, 'splash', 1.0), (10.0, 
 
 SRC_EN = ['NOAA Ocean Service: average ocean depth about 3,682 m (12,080 ft); Challenger Deep about 10,935 m (35,876 ft)',
           'Mount Everest 8,848.86 m (2020 China-Nepal survey); Niagara Falls average flow about 2,400 m^3/s',
-          'NOAA: total ocean volume about 1.335 billion km^3 (about 321 million cubic miles); oceans cover about 71% of Earth']
+          'NOAA: total ocean volume about 1.335 billion km^3 (about 321 million cubic miles); oceans cover about 71% of Earth; the mid-ocean ridge is about 90% underwater']
 SRC_KO = ['NOAA: 바다 평균 깊이 약 3,682m, 챌린저 해연 약 10,935m', '에베레스트 8,848.86m(2020 중국·네팔 공동 측량), 나이아가라 폭포 평균 유량 약 2,400m³/s',
           'NOAA: 바닷물 전체 부피 약 13억 3,500만 km³, 바다는 지구 표면의 약 71%']
 META = {
@@ -262,13 +262,13 @@ META = {
                  f'Drop Everest in and its peak would still be {SPARE_M / 1609.344:.1f} miles below sea level.',
                  f'Draining it all at Niagara Falls’ average rate would take about {DRAIN_YR / 1e6:.0f} million years.',
                  'Simplified visuals for education. All art and music are made with code.'],
-        'next': 'What If #19: What if you lived on Mars?', 'bonus': 'The longest mountain range on Earth, the mid-ocean ridge, is almost all underwater.',
+        'next': 'What If #19: What if you lived on Mars?', 'bonus': 'The longest mountain range on Earth, the mid-ocean ridge, is about 90% underwater.',
         'question': 'What would you explore first?', 'extra_tags': ['oceans drained', 'challenger deep', 'mariana trench'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '바닷물이 다 빠지면? 깊이 10,935m', 'series': '만약에', 'ep': 18,
         'hook': '바닷물을 다 빼면 바다 밑이 드러나요. 평균 깊이 3,682m, 가장 깊은 곳엔 에베레스트가 통째로 들어가요.',
         'body': ['가장 깊은 챌린저 해연은 약 10,935m예요.', f'에베레스트(8,849m)를 넣어도 꼭대기 위로 {fmt(SPARE_M)}m가 남아요.',
                  f'나이아가라 폭포 평균 유량으로 다 빼려면 약 {fmt(round(DRAIN_YR / 1e6) * 100)}만 년이 걸려요.',
                  '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
-        'next': '만약에 #19 화성에서 살면?', 'bonus': '지구에서 가장 긴 산맥인 해령은 거의 다 바닷속에 있어요.',
+        'next': '만약에 #19 화성에서 살면?', 'bonus': '지구에서 가장 긴 산맥인 해령은 약 90%가 바닷속에 있어요.',
         'question': '바다 밑에서 제일 먼저 가 보고 싶은 곳은?', 'extra_tags': ['바닷물이빠지면', '마리아나해구'], 'sources': SRC_KO},
 }

@@ -13,7 +13,7 @@ EARTH_D_MM = sc_m(12742) * 1000
 EARTH_DIST_M = sc_m(AU_KM)
 MOON_DIST_CM = sc_m(384400) * 100
 JUP_D_CM = sc_m(139820) * 100; JUP_DIST_M = sc_m(778.5e6)
-NEP_DIST_M = sc_m(4495.1e6)
+NEP_DIST_M = sc_m(4514.95e6)            # NASA 해왕성 자료표 긴반지름 4,514.953백만 km
 PROX_KM = sc_m(4.2465 * LY_KM) / 1000
 PROX_D_CM = sc_m(0.1542 * D_SUN_KM) * 100
 COURT_FT = 94; FT = 0.3048
@@ -27,7 +27,7 @@ FACTS = {'ball_diameter_cm': BALL_M * 100, 'scale': S, 'earth_diameter_mm': EART
          'light_cm_per_s': LIGHT_CM_S, 'ny_rome_km': NY_ROME_KM, 'seoul_abudhabi_km': SEOUL_ABU_KM}
 CHECKS = [f'NBA ball circumference 29.5 in -> diameter {BALL_M * 100:.2f} cm (9.4 in); scale = 0.2385 m / 1,391,400 km = {S:.3e}',
           f'Earth 12,742 km -> {EARTH_D_MM:.2f} mm; 1 AU -> {EARTH_DIST_M:.1f} m = {EARTH_DIST_M / FT:.0f} ft (NBA court 94 ft)',
-          f'Moon 384,400 km -> {MOON_DIST_CM:.1f} cm; Jupiter 139,820 km -> {JUP_D_CM:.1f} cm at {JUP_DIST_M:.0f} m; Neptune 30.05 AU -> {NEP_DIST_M:.0f} m ({NEP_DIST_M / 1609.344:.2f} mi)',
+          f'Moon 384,400 km -> {MOON_DIST_CM:.1f} cm; Jupiter 139,820 km -> {JUP_D_CM:.1f} cm at {JUP_DIST_M:.0f} m; Neptune 30.07 AU -> {NEP_DIST_M:.0f} m ({NEP_DIST_M / 1609.344:.2f} mi)',
           f'Proxima Centauri 4.2465 ly -> {PROX_KM:,.0f} km ({PROX_KM * MPH:,.0f} mi); radius 0.154 Sun -> {PROX_D_CM:.1f} cm ball',
           f'Great-circle New York-Rome = {NY_ROME_KM:,.0f} km; Seoul-Abu Dhabi = {SEOUL_ABU_KM:,.0f} km']
 
@@ -202,11 +202,11 @@ SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(0.0, 'ding', 0.5), (4.0, 'whoosh', 1.0), (6.0, 'boom', 0.8), (7.0, 'beep', 0.8), (10.0, 'tick', 1.0), (10.5, 'whoosh', 0.7), (12.5, 'ding', 0.7),
        (16.0, 'beep', 0.8), (16.4, 'beep', 0.8), (16.8, 'beep', 0.8), (22.5, 'rise', 1.0), (25.0, 'ding', 0.8)]
 
-SRC_EN = ['IAU nominal solar radius 695,700 km; NBA ball circumference 29.5 in (diameter 9.4 in)',
-          'NASA planetary fact sheets: Earth 12,742 km, Jupiter 139,820 km at 778.5 million km, Neptune at 4,495 million km; 1 AU = 149,597,871 km',
+SRC_EN = ['IAU 2015 Resolution B3: nominal solar radius 695,700 km; size 7 (NBA) ball circumference 29.5 in (diameter 9.4 in); NBA court 94 ft long',
+          'NASA planetary fact sheets: Earth mean diameter 12,742 km, Jupiter mean diameter 139,820 km at 778.5 million km, Neptune at 4,515 million km; 1 AU = 149,597,871 km',
           'Proxima Centauri: 4.2465 light-years, radius 0.154 solar; great-circle distances computed from city coordinates']
 SRC_KO = ['IAU 태양 공칭 반지름 695,700km, NBA 공 둘레 29.5인치(지름 23.85cm)',
-          'NASA 행성 자료표: 지구 12,742km, 목성 139,820km·7억 7,850만km, 해왕성 44억 9,500만km, 1AU = 149,597,871km',
+          'NASA 행성 자료표: 지구 평균 지름 12,742km, 목성 평균 지름 139,820km·7억 7,850만km, 해왕성 45억 1,500만km, 1AU = 149,597,871km',
           '프록시마 센타우리 4.2465광년, 반지름 태양의 0.154배, 도시 사이 거리는 좌표로 계산한 대권 거리']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': f'What if the Sun were a basketball? Earth: {E_FT:.0f} ft', 'series': 'What If', 'ep': 21,

@@ -249,7 +249,7 @@ META = {
                  f'It crosses Venus\'s orbit on day {D_V} and Mercury\'s on day {D_M}. Sunlight keeps getting stronger as 1/distance².',
                  f'On day {DAYS_R} it hits the Sun at about {V_IMPACT * MPH:.0f} miles per second. The Sun, 333,000x heavier, barely notices.',
                  'Simplified visuals for education. All art and music are made with code.'],
-        'next': 'What If #9: What if all the ice melted?', 'bonus': 'Any planet dropped from rest falls into its star in its orbital period divided by 5.66.',
+        'next': 'What If #9: What if all the ice melted?', 'bonus': 'Any planet stopped in its tracks would fall into its star in about its orbital period divided by 5.66.',
         'question': 'What would you do with 65 days left?', 'extra_tags': ['earth falls into the sun', 'orbit', 'gravity'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': f'지구가 공전을 멈추면? {DAYS_R}일 뒤 태양 충돌', 'series': '만약에', 'ep': 8,
         'hook': f'지구가 갑자기 공전을 멈추면 태양으로 곧장 떨어져 약 {DAYS_R}일 만에 충돌해요.',

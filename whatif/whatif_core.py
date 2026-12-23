@@ -1,6 +1,6 @@
 """만약에(What If) 공장 공통 엔진. 편 하나 = episodes/epNN_*.py 모듈 하나.
 틀(32.6초, 120bpm 16마디): 0~4초 훅 · 4~29초 내용 장면 · 18~20.5초 가운데 구독 알약 · 29~31.4초 다음 편+구독 · 31.4초~끝 훅으로 돌아와 반복 이음새.
-그림 180x320(x3) + 도트 글자층 270x480(x2) -> 540x960 -> 1080x1920. 언어: 'en'(Beat Science), 'ko'(비트 머신).
+그림 180x320(x3) + 도트 글자층 270x480(x2) -> 540x960 -> 1080x1920. 언어: 'en'(Bit science), 'ko'(비트 머신).
 
 편 모듈이 정하는 것:
   N (편 번호), TX = {'en': {...}, 'ko': {...}}  필수 키: h1, h2(훅 두 줄, 2배 크기 16칸/한글 8자 이내), b1, b2(훅 아래 숫자 두 줄), next(다음 편 제목, 2배 16칸 이내)
@@ -133,11 +133,26 @@ EP = None; AUDIO_EV = None; DUR = None
 
 def _hook_texts(ctx, th):
     L = ctx.L
-    top = f'BEAT SCIENCE · WHAT IF #{EP.N}' if L == 'en' else f'만약에 #{EP.N}'
+    top = f'BIT SCIENCE · WHAT IF #{EP.N}' if L == 'en' else f'만약에 #{EP.N}'
     ctx.text(top, 30, GREY)
     ctx.text(ctx.TX['h1'], 52, WHITE, 2); ctx.text(ctx.TX['h2'], 90, GOLD, 2)
     ctx.text(ctx.TX['b1'], 400); ctx.text(ctx.TX['b2'], 420, RED)
     if ctx.TX.get('note'): ctx.text(ctx.TX['note'], 456, (110, 110, 150))
+
+WM_TEXT = {'en': 'Bit science', 'ko': '비트 머신'}
+WM_Y, WM_X, WM_ALPHA = 352, 8, 0.34   # 글자층(270x480) 기준: 아래쪽 73%, 왼쪽(쇼츠 오른쪽 버튼·맨 아래 제목 줄 피함), 은은하게
+_WM = {}
+def watermark(lay, lang):
+    """공장 기본 워터마크: 아래 왼쪽, 작고 반투명. 모든 편에 자동으로 들어감."""
+    if lang not in _WM:
+        t = WM_TEXT.get(lang, WM_TEXT['en'])
+        d0 = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
+        w = int(d0.textlength(t, font=UNI)) + 4
+        im = Image.new('RGBA', (w, 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.text((2, 2), t, font=UNI, fill=(10, 6, 24, int(255 * WM_ALPHA * 0.8)))
+        d.text((1, 1), t, font=UNI, fill=(255, 255, 255, int(255 * WM_ALPHA)))
+        _WM[lang] = im
+    lay.alpha_composite(_WM[lang], (WM_X, WM_Y))
 
 def frame(fi):
     t = fi / FPS
@@ -167,6 +182,7 @@ def frame(fi):
         d = ImageDraw.Draw(lay); bx = TW - 8 - 124 * sl
         d.rectangle([bx, 448, bx + 120, 470], fill=(230, 30, 40, 255), outline=(10, 6, 24, 255), width=2)
         ctx.text('Subscribe' if LANG == 'en' else f'구독 = #{EP.N + 1} 알림', 451, center=False, x=bx + (22 if LANG == 'en' else 6))
+    watermark(lay, LANG)
     if kp > 0.6 and getattr(ctx, 'mode', '') != 'scene_noflash':
         img[:2] = img[:2] * 0.5 + c('ffffff') * 0.5
     a = np.clip(img, 0, 255).astype(np.uint8)
@@ -232,7 +248,8 @@ def package(modname, outdir):
         o = meta.build(EP.META[lang])
         with open(os.path.join(outdir, txt), 'w', encoding='utf-8') as f:
             f.write(o['title'] + '\n\n' + o['description'] + '\n\n태그: ' + ', '.join(o['tags']) + '\n고정 댓글: ' + o['pinned_comment']
-                    + '\n관련 동영상: ' + o['related_video'] + '\n올릴 시간(KST): ' + ' 또는 '.join(o['post_time_kst']) + '\n')
+                    + '\n관련 동영상: ' + o['related_video'] + '\n올릴 시간(KST): ' + ' 또는 '.join(o['post_time_kst']) + ' · 아동용 아님\n')
+        json.dump(o['settings'], open(os.path.join(outdir, 'upload_settings_en.json' if lang == 'en' else 'upload_settings.json'), 'w'), ensure_ascii=False, indent=1)
         res[lang] = {'growth': check_growth.check(os.path.join(outdir, vid), 'beatscience'), 'title_score': o['title_score']['score']}
         if lang == 'en': still(modname, 'en', 0.6, os.path.join(outdir, 'thumb.png'))
     res['facts'] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in getattr(EP, 'FACTS', {}).items()}

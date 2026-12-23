@@ -16,6 +16,9 @@ BULB_DAYS = E_J / BULB_W / 86400               # 115.7일
 GAS_J_PER_L = 34.2e6                           # 휘발유 에너지 밀도 약 34.2 MJ/L
 GAS_L = E_J / GAS_J_PER_L                      # 29.2 L
 GAS_GAL = GAS_L / 3.785411784                  # 7.7 US gal
+# 미국 에너지부(AFDC) 휘발유/E10 112,114~124,340 Btu/gal(저위~고위발열량) -> 1e9 J 는 7.6~8.5 gal. 화면엔 '약 8 gal / 약 30L'로 반올림
+GAL_RANGE = (E_J / (124340 * 1055.056), E_J / (112114 * 1055.056))
+GAS_GAL_R = 8; GAS_L_R = 30
 FLASH_PER_S = 44                               # NASA 위성(OTD/LIS): 지구 전체 약 44회/초
 FLASH_PER_DAY = FLASH_PER_S * 86400            # 약 380만 번/일
 FACTS = {'air_temp_F': T_AIR_F, 'air_temp_C': T_AIR_C, 'sun_surface_F': SUN_F, 'hotter_x': HOTTER,
@@ -24,19 +27,19 @@ FACTS = {'air_temp_F': T_AIR_F, 'air_temp_C': T_AIR_C, 'sun_surface_F': SUN_F, '
 CHECKS = [f'50,000 F = (50000-32)*5/9 = {T_AIR_C:,.0f} C',
           f'Sun surface 5,772 K = {SUN_C:,.0f} C = {SUN_F:,.0f} F; 50,000/{SUN_F:,.0f} = {HOTTER:.2f} -> about 5x',
           f'1e9 J / 100 W = 1e7 s = {BULB_DAYS:.1f} days (NWS: more than 3 months)',
-          f'1e9 J / 34.2 MJ per liter = {GAS_L:.1f} L = {GAS_GAL:.2f} US gallons',
+          f'1e9 J / 34.2 MJ per liter = {GAS_L:.1f} L = {GAS_GAL:.2f} US gallons; DOE AFDC 112,114-124,340 Btu/gal -> {GAL_RANGE[0]:.1f}-{GAL_RANGE[1]:.1f} gal, shown as about 8 gal / about 30 L',
           f'44 flashes/s * 86,400 s = {FLASH_PER_DAY:,} per day']
 
 TX = {
  'en': dict(h1='What if we could', h2='bottle a bolt?', b1='One bolt could light a 100 W bulb', b2=f'for about {BULB_DAYS:.0f} days', next='Moon 2x closer?',
             s1a='50,000°F', s1b="5x hotter than the Sun's surface", s1c=f'(Sun: about {SUN_F:,.0f}°F)', s1l='BOLT', s1r='SUN',
             s2a='1 billion joules', s2b='A 100 W bulb stays on for', s2c='{d} days',
-            s3a=f'{GAS_GAL:.1f} gal of gas', s3b='That much energy fits in', s3c=f'about {GAS_GAL:.1f} gallons of gasoline', s3l='GAS',
+            s3a=f'{GAS_GAL_R} gal of gas', s3b='That much energy fits in', s3c=f'about {GAS_GAL_R} gallons of gasoline', s3l='GAS',
             s4a='44 flashes/sec', s4b='Earth gets about 44 every second', s4c='Too fast and random to catch', s4d='{n} so far'),
  'ko': dict(h1='번개를 병에', h2='담으면?', b1='번개 한 번이면 100W 전구를', b2=f'약 {BULB_DAYS:.0f}일 켤 수 있어요', next='달이 가까우면?',
             s1a=f'{T_AIR_C / 100:.0f}00°C'.replace('27800', '27,800'), s1b='태양 표면보다 약 5배 뜨거워요', s1c=f'(태양 표면 약 {round(SUN_C, -2):,.0f}°C)', s1l='번개', s1r='태양',
             s2a='에너지 10억 J', s2b='100W 전구를 켜면', s2c='{d}일',
-            s3a=f'휘발유 {GAS_L:.0f}L', s3b='번개 한 번 에너지 =', s3c=f'휘발유 약 {GAS_L:.0f}L 정도예요', s3l='휘발유',
+            s3a=f'휘발유 약 {GAS_L_R}L', s3b='번개 한 번 에너지 =', s3c=f'휘발유 약 {GAS_L_R}L 정도예요', s3l='휘발유',
             s4a='1초에 44번', s4b='지구엔 1초에 약 44번 번개', s4c='너무 빠르고 제멋대로라 못 담아요', s4d='지금까지 {n}번'),
 }
 TX['ko']['s1a'] = f'{round(T_AIR_C, -2):,.0f}°C'
@@ -177,7 +180,7 @@ def s2(ctx):
                 rect(img, x - 1, y - 1, x + 2, y + 2, c('fff0a0')); break
             s -= sl
     # 달력 넘기기
-    d = int(BULB_DAYS * ease((u - 0.4) / 4.6))
+    d = int(round(BULB_DAYS * ease((u - 0.4) / 4.6)))
     cx, cy = 128, 222
     rect(img, cx - 18, cy - 14, cx + 19, cy + 18, c('f4f0e8')); rect(img, cx - 18, cy - 14, cx + 19, cy - 6, c('d83a3a'))
     outline_out(img, (XX >= cx - 18) & (XX < cx + 19) & (YY >= cy - 14) & (YY < cy + 18), OUT)
@@ -257,21 +260,21 @@ SFX = [(0.0, 'zap', 0.6), (2.0, 'zap', 0.4), (4.5, 'zap', 1.0), (4.5, 'boom', 0.
        (20.5, 'ding', 0.6), (22.0, 'zap', 0.6), (23.0, 'zap', 0.4), (24.0, 'zap', 0.5), (26.0, 'zap', 0.4)]
 
 SRC_EN = ['NOAA National Weather Service: lightning heats the air to about 50,000°F, about 5x the Sun’s surface; an average flash could light a 100-watt bulb for more than 3 months',
-          'Typical lightning flash energy: about 1 billion joules (estimates range about 1-5 GJ); gasoline: about 34.2 MJ per liter',
+          'National Geographic: a typical lightning discharge is about 1,000-5,000 MJ (1-5 billion J; we use the low end, 1 billion J); US DOE AFDC: gasoline holds about 112,000-124,000 Btu per gallon',
           'NASA OTD/LIS satellites (Christian et al. 2003): about 44 lightning flashes per second worldwide']
 SRC_KO = ['미국 국립기상청(NWS): 번개가 지나는 공기는 약 50,000°F(약 27,800°C)로 태양 표면의 약 5배, 평균 번개 한 번으로 100W 전구를 3개월 넘게 켤 수 있음',
-          '번개 한 번 에너지 약 10억 J(추정 범위 약 1~5 GJ), 휘발유 1L 약 34.2 MJ',
+          '내셔널 지오그래픽: 번개 한 번 에너지는 보통 약 1,000~5,000 MJ(10억~50억 J, 여기선 낮은 쪽 10억 J), 미국 에너지부(AFDC): 휘발유 1L 약 31~35 MJ',
           'NASA 위성 관측(Christian 외 2003): 전 세계 번개 약 44회/초']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you could bottle lightning? 116 days of light', 'series': 'What If', 'ep': 24,
         'hook': 'One lightning bolt is hotter than the Sun’s surface and could keep a 100 W bulb on for about 116 days. So why don’t we catch it?',
-        'body': ['Lightning heats the air to about 50,000°F, about 5x hotter than the Sun’s surface.', 'A typical bolt carries about 1 billion joules: a 100 W bulb for about 116 days, or the energy in about 7.7 gallons of gas.',
+        'body': ['Lightning heats the air to about 50,000°F, about 5x hotter than the Sun’s surface.', 'A bolt carries at least about 1 billion joules (estimates run 1-5 billion): a 100 W bulb for about 116 days, or the energy in about 8 gallons of gas.',
                  'Earth gets about 44 flashes every second, but each one is over in a blink and strikes at random.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #25: What if the Moon were twice as close?', 'bonus': f'Worldwide that adds up to about {FLASH_PER_DAY / 1e6:.1f} million flashes a day.', 'question': 'What would you power with one bolt?',
         'extra_tags': ['lightning', 'bottle lightning', 'lightning energy'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '번개를 병에 담으면? 전구 116일', 'series': '만약에', 'ep': 24,
         'hook': '번개 한 번은 태양 표면보다 뜨겁고, 100W 전구를 약 116일 켤 에너지가 있어요. 그런데 왜 못 담을까요?',
-        'body': ['번개가 지나는 공기는 약 27,800°C, 태양 표면의 약 5배예요.', '번개 한 번 에너지는 약 10억 J. 100W 전구 약 116일, 휘발유 약 29L 정도예요.',
+        'body': ['번개가 지나는 공기는 약 27,800°C, 태양 표면의 약 5배예요.', '번개 한 번 에너지는 적게 잡아도 약 10억 J(추정 10억~50억 J). 100W 전구 약 116일, 휘발유 약 30L 정도예요.',
                  '지구엔 1초에 약 44번 번개가 치지만, 눈 깜짝할 새 끝나고 어디 칠지 몰라요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #25 달이 2배 가까우면?', 'bonus': f'전 세계로 치면 하루 약 {FLASH_PER_DAY / 1e4:,.0f}만 번이에요.', 'question': '번개 한 번으로 뭘 켜고 싶나요?',
         'extra_tags': ['번개', '번개에너지'], 'sources': SRC_KO},

@@ -30,15 +30,15 @@ CHECKS = [f'GEO altitude from (GM/omega^2)^(1/3) - 6378 km = {R_GEO_CHECK:.0f} k
           f'10 km at 200 km/h = {10 / V_CLIMB * 60:.0f} min; 100 km = {100 / V_CLIMB * 60:.0f} min; 400 km = {ISS_KM / V_CLIMB:.0f} h',
           f'Apparent weight at 400 km on an equatorial elevator = (GM/r^2 - w^2 r)/(g0 - w^2 R) = {W_ISS:.3f}',
           f'ISS orbital speed sqrt(GM/r) at 400 km = {V_ISS:,.0f} km/h ({V_ISS * MPH:,.0f} mph); elevator cabin there moves only {V_CAB:,.0f} km/h ({V_CAB * MPH:,.0f} mph)',
-          'At GEO the apparent weight is 0 because gravity equals the centripetal need of a 1-sidereal-day circle']
+          'At GEO the apparent weight is 0 because gravity equals the centripetal need of a 1-sidereal-day circle', 'NASA quotes ~17,500 mph for the ISS (orbit ~400-420 km); sqrt(GM/r) at 400 km gives ~17,150 mph']
 
 TX = {
- 'en': dict(h1='Take an elevator', h2='to space?', b1='Top floor: 22,236 miles up', b2='a week-long ride at 124 mph', next='Black hole Sun?',
+ 'en': dict(h1='Take an elevator', h2='to space?', b1='GEO station: 22,236 miles up', b2='a week-long ride at 124 mph', next='Black hole Sun?',
             s1a='Going up!', m0='Lifting off', m1='Plane height: 3 min', m2='Space begins: 30 min', m3='ISS height: 2 hours',
-            s2a='Still heavy', s2w='{w}% of your weight', s2c='The ISS floats because', s2d='it flies 17,000 mph.', s2e='You only go 1,100 mph.', s2i='ISS',
+            s2a='Still heavy', s2w='{w}% of your weight', s2c='The ISS floats because', s2d='it flies ~17,500 mph.', s2e='You only go 1,100 mph.', s2i='ISS',
             s3a='The long ride', s3d='Day {d}', s3c='Nonstop at 124 mph', s3g='GEO', s3w='{w}%',
             s4a='You float!', s4c='Up here your orbit matches', s4d="Earth's spin: weight 0%", s4e='The catch: it needs a cable', s4f='stronger than any made yet', s4h='~62,000 mi cable'),
- 'ko': dict(h1='우주 엘리베이터', h2='타고 오르면?', b1='꼭대기 35,786km', b2='시속 200km로 약 7.5일', next='태양이 블랙홀?',
+ 'ko': dict(h1='우주 엘리베이터', h2='타고 오르면?', b1='정지궤도 35,786km', b2='시속 200km로 약 7.5일', next='태양이 블랙홀?',
             s1a='출발!', m0='출발', m1='비행기 높이: 3분', m2='우주 시작: 30분', m3='ISS 높이: 2시간',
             s2a='아직 무거워요', s2w='몸무게 {w}%', s2c='ISS는 초속 7.7km로', s2d='날아서 둥둥 떠요.', s2e='나는 시속 약 1,780km뿐.', s2i='ISS',
             s3a='긴 여행', s3d='{d}일째', s3c='쉬지 않고 시속 200km', s3g='정지궤도', s3w='{w}%',
@@ -247,19 +247,19 @@ _p10 = _L(10) / _L(400); _p100 = _L(100) / _L(400)
 SFX = [(4.0, 'rise', 1.0), (4.0, 'whoosh', 0.6), (4.2 + 5.4 * _p10, 'beep', 0.9), (4.2 + 5.4 * _p100, 'ding', 0.9), (9.6, 'ding', 0.9),
        (10.0, 'whoosh', 0.7), (12.0, 'tick', 1.0), (16.0, 'rise', 0.8), (21.5, 'ding', 1.0), (22.0, 'zap', 0.6), (25.6, 'boom', 0.5)]
 
-SRC_EN = ['Geostationary orbit altitude: 35,786 km (22,236 miles), from Kepler’s third law with one sidereal day', 'ISS: ~400 km up, orbital speed ~27,600 km/h (NASA)',
-          'Apparent weight on an equatorial tether = gravity minus centrifugal term (GM/r² − ω²r), computed in code', 'ISEC / NASA studies: a tether would need ~100,000 km length and a material far stronger than steel (e.g., carbon nanotubes)']
-SRC_KO = ['정지궤도 고도 35,786km — 항성일과 케플러 제3법칙으로 계산', 'ISS 고도 약 400km, 궤도 속도 약 시속 27,600km (NASA)', '적도 엘리베이터 안 몸무게 = 중력 − 원심력(GM/r² − ω²r), 코드로 계산',
-          'ISEC·NASA 연구: 줄 길이 약 10만km, 강철보다 훨씬 강한 재료(탄소나노튜브 등) 필요']
+SRC_EN = ['Geostationary orbit altitude: 35,786 km (22,236 miles), from Kepler’s third law with one sidereal day', 'NASA: the ISS orbits about 400-420 km up at about 17,500 mph (28,000 km/h)',
+          'Apparent weight on an equatorial tether = gravity minus centrifugal term (GM/r² − ω²r), computed in code', 'Space elevator studies (e.g., ISEC, LiftPort): ~100,000 km (62,000 mi) tether; no material available today is strong and light enough']
+SRC_KO = ['정지궤도 고도 35,786km — 항성일과 케플러 제3법칙으로 계산', 'NASA: ISS 고도 약 400~420km, 시속 약 28,000km(초속 약 7.7km)', '적도 엘리베이터 안 몸무게 = 중력 − 원심력(GM/r² − ω²r), 코드로 계산',
+          '우주 엘리베이터 연구(ISEC 등): 줄 길이 약 10만km, 지금 있는 재료로는 강도가 모자람']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you rode a space elevator? 7.5 days up', 'series': 'What If', 'ep': 11,
-        'hook': 'A space elevator’s top stop is 22,236 miles up. At 124 mph, the ride takes about 7.5 days.',
-        'body': ['You pass airplane height in 3 minutes and reach space in 30 minutes.', 'At the ISS height you still weigh about 88%. The ISS floats only because it flies about 17,000 mph.',
+        'hook': 'A space elevator’s geostationary station is 22,236 miles up. At 124 mph, the ride takes about 7.5 days.',
+        'body': ['You pass airplane height in 3 minutes and reach space in 30 minutes.', 'At the ISS height you still weigh about 88%. The ISS floats only because it flies about 17,500 mph.',
                  'At geostationary height your orbit matches Earth’s spin, so you float. The catch: no cable strong enough exists yet.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #12: What if the Sun became a black hole?', 'bonus': 'The cable would have to be about 62,000 miles long with a counterweight at the end.', 'question': 'Would you take the 7-day ride?',
         'extra_tags': ['space elevator', 'geostationary orbit', 'carbon nanotubes'], 'sources': SRC_EN},
- 'ko': {'channel': 'whatif_ko', 'title': '우주 엘리베이터를 타면? 꼭대기까지 7.5일', 'series': '만약에', 'ep': 11,
-        'hook': '우주 엘리베이터 꼭대기는 35,786km 위. 시속 200km로 가면 약 7.5일 걸려요.',
+ 'ko': {'channel': 'whatif_ko', 'title': '우주 엘리베이터를 타면? 정지궤도까지 7.5일', 'series': '만약에', 'ep': 11,
+        'hook': '우주 엘리베이터 정지궤도 정거장은 35,786km 위. 시속 200km로 가면 약 7.5일 걸려요.',
         'body': ['3분이면 비행기 높이, 30분이면 우주에 닿아요.', 'ISS 높이에서도 몸무게는 약 88%. ISS가 뜨는 건 초속 7.7km로 날기 때문이에요.',
                  '정지궤도에선 공전 속도가 자전과 같아서 둥둥 떠요. 함정: 그만큼 강한 줄은 아직 없어요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #12 태양이 블랙홀로 바뀌면?', 'bonus': '줄 길이는 끝에 평형추를 단 약 10만km가 필요해요.', 'question': '7일 걸려도 타 볼래요?',

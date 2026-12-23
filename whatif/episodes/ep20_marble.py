@@ -225,7 +225,7 @@ META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': f'What if Earth became a {DIAM_MM / 25.4:.1f}-inch marble?', 'series': 'What If', 'ep': 20,
         'hook': f'Crush Earth down to {DIAM_MM / 25.4:.1f} inches across and it becomes a black hole the size of a marble.',
         'body': [f'Its radius would shrink from 3,959 miles to {RS * 1000:.1f} mm, about {SQUEEZE / 1e6:,.0f} million times smaller.',
-                 'The Moon would keep orbiting exactly as before: same mass, same pull.',
+                 'The Moon would keep orbiting just as before: same mass, same pull.',
                  f'Escape speed jumps from about 25,000 mph to the speed of light, so nothing gets out.',
                  'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #21: What if the Sun were a basketball?', 'bonus': 'To become a black hole, the Sun would need to be crushed to about 3.7 miles across.',

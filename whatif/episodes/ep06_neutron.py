@@ -17,7 +17,7 @@ TSP_ST = TSP_KG / SHORT_TON                            # 2.2 billion US tons
 ESB_ST = 365000                                        # Empire State Building, official: ~365,000 tons (US)
 ESB_T = ESB_ST * SHORT_TON / 1e3                       # 331,122 metric tons
 N_ESB = TSP_KG / (ESB_ST * SHORT_TON)                  # ~6,040
-HUMANS_KG = 8.1e9 * 62                                 # ~8.1 billion people x 62 kg average adult (Walpole 2012)
+HUMANS_KG = 8.2e9 * 62                                 # ~8.2 billion people (UN WPP 2024) x 62 kg average adult (Walpole 2012): generous upper estimate
 X_HUMANS = TSP_KG / HUMANS_KG                          # ~4x
 SPIN_HZ = 716                                          # PSR J1748-2446ad, fastest known pulsar
 DIAM_KM = 2 * NS_R_M / 1e3
@@ -27,7 +27,7 @@ CHECKS = [f'1.4 solar masses in a 12 km radius ball: {NS_MASS:.3e} kg / {4 / 3 *
           f'Teaspoon 5 mL = 5e-6 m^3 -> 4e17 x 5e-6 = {TSP_KG:.2e} kg = {TSP_T / 1e9:.1f} billion metric tons = {TSP_ST / 1e9:.1f} billion US tons',
           'NASA: one sugar cube of neutron star material would weigh about 1 trillion kg (consistent: a teaspoon is a few sugar cubes)',
           f'Empire State Building ~365,000 US tons (esbnyc.com) = {ESB_T:,.0f} t -> {TSP_KG:.2e} / {ESB_ST * SHORT_TON:.3e} = {N_ESB:,.0f} buildings (~6,000)',
-          f'All humans ~8.1e9 x 62 kg = {HUMANS_KG:.2e} kg -> teaspoon is {X_HUMANS:.1f}x heavier',
+          f'All humans ~8.2e9 x 62 kg (upper estimate; children weigh less, so the real ratio is a bit higher) = {HUMANS_KG:.2e} kg -> teaspoon is {X_HUMANS:.1f}x heavier',
           'Outside a neutron star there is no gravity to hold the matter at nuclear density, so it would expand explosively']
 
 TX = {
@@ -228,10 +228,10 @@ SFX = [(4.0, 'zap', 0.9), (4.0, 'whoosh', 0.6), (10.0, 'whoosh', 0.8), (11.5, 'r
 
 SRC_EN = ['NASA, "Neutron Stars Are Weird!": a sugar cube of neutron star matter would weigh about 1 trillion kg; up to 2 solar masses in a city-size ball',
           f'Typical neutron star: ~1.4 solar masses, ~12 km radius -> ~4e17 kg/m^3; 5 mL x 4e17 = 2e12 kg (2.2 billion US tons)',
-          'Empire State Building weighs approximately 365,000 tons (esbnyc.com); fastest known pulsar PSR J1748-2446ad spins 716 times per second']
+          'Empire State Building weighs approximately 365,000 tons (esbnyc.com); fastest known pulsar PSR J1748-2446ad spins 43,000 times a minute = 716 per second (NASA)', 'Humans: ~8.2 billion (UN WPP 2024) x 62 kg average adult (Walpole et al. 2012)']
 SRC_KO = ['NASA "중성자별은 이상해": 각설탕 한 개 분량이 약 1조 kg, 태양 2배 질량까지 도시만 한 공에',
           '일반적인 중성자별: 태양의 약 1.4배 질량, 반지름 약 12km → 약 4×10¹⁷ kg/m³, 5mL × 4×10¹⁷ = 2×10¹² kg(20억 톤)',
-          '엠파이어스테이트빌딩 약 36만 5천 미국톤(약 33만 톤, esbnyc.com), 가장 빠른 펄서 PSR J1748-2446ad 1초에 716번 회전']
+          '엠파이어스테이트빌딩 약 36만 5천 미국톤(약 33만 톤, esbnyc.com), 가장 빠른 펄서 PSR J1748-2446ad 1분에 4만 3천 번 = 1초에 716번(NASA)', '인류: 약 82억 명(UN 2024) × 성인 평균 62kg(Walpole 외 2012)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you had a teaspoon of neutron star? 2 billion tons', 'series': 'What If', 'ep': 6,
         'hook': 'One teaspoon of neutron star would weigh over 2 billion tons, about as much as 6,000 Empire State Buildings.',

@@ -25,13 +25,13 @@ TX = {
  'en': dict(h1='What if you', h2='fell from space?', b1=f'One man jumped from {EXIT_M / 1609.344:.0f} miles', b2='and broke the sound barrier', next='Catch lightning?',
             s1a='Edge of space', s1b='Felix Baumgartner, 2012', s1c=f'Jumped from {fmt(EXIT_M / FT)} ft', s1u='ft',
             s2a=f'MACH {MACH}', s2b=f'Top speed: {VMAX_KMH * MPH:.1f} mph', s2c='Faster than sound, no plane',
-            s3a='Is that space?', s3b=f'Space starts at {KARMAN_KM * MPH:.0f} miles', s3c=f'He made it {PCT:.0f}% of the way', s3l=['Airliner', 'The jump', 'Space', 'ISS'],
-            s4a='From the ISS?', s4y='you', s4b="You'd orbit, not fall", s4c=f'Moving sideways at {fmt(round(ISS_V_KMS * 3600 * MPH, -2))} mph'),
+            s3a='Is that space?', s3b=f'Most count space from {KARMAN_KM * MPH:.0f} miles', s3c=f'He made it {PCT:.0f}% of the way', s3l=['Airliner', 'The jump', 'Space', 'ISS'],
+            s4a='From the ISS?', s4y='you', s4b="You'd keep orbiting, not drop", s4c=f'Moving sideways at {fmt(round(ISS_V_KMS * 3600 * MPH, -2))} mph'),
  'ko': dict(h1='우주에서', h2='뛰어내리면?', b1=f'{EXIT_M / 1000:.0f}km 위에서 뛴 사람', b2='소리보다 빨리 떨어졌어요', next='번개를 담으면?',
             s1a='우주의 문턱', s1b='펠릭스 바움가르트너, 2012', s1c=f'고도 {fmt(EXIT_M)}m에서 점프', s1u='m',
             s2a=f'마하 {MACH}', s2b=f'최고 시속 {VMAX_KMH:,.1f}km', s2c='비행기 없이 소리보다 빠르게',
-            s3a='여기가 우주?', s3b=f'우주는 고도 {KARMAN_KM:.0f}km부터', s3c=f'그는 {PCT:.0f}% 지점에서 뛰었어요', s3l=['여객기', '점프', '우주', 'ISS'],
-            s4a='우주정거장에서?', s4y='나', s4b='떨어지지 않고 같이 돌아요', s4c=f'옆으로 시속 {fmt(round(ISS_V_KMS * 3600, -2))}km'),
+            s3a='여기가 우주?', s3b=f'우주는 보통 고도 {KARMAN_KM:.0f}km부터', s3c=f'그는 {PCT:.0f}% 지점에서 뛰었어요', s3l=['여객기', '점프', '우주', 'ISS'],
+            s4a='우주정거장에서?', s4y='나', s4b='지구로 안 떨어지고 같이 돌아요', s4c=f'옆으로 시속 {fmt(round(ISS_V_KMS * 3600, -2))}km'),
 }
 TXS = {'s1a': 2, 's2a': 3, 's3a': 2, 's4a': 2}
 
@@ -225,23 +225,23 @@ SFX = [(0.0, 'rise', 0.5), (4.0, 'beep', 0.8), (5.0, 'whoosh', 1.0), (10.0, 'who
        (16.0, 'rise', 0.8), (18.0, 'ding', 0.6), (22.0, 'whoosh', 0.7), (24.0, 'beep', 0.6)]
 
 SRC_EN = ['FAI ratified records (Felix Baumgartner, 14 Oct 2012): exit altitude 38,969.4 m, max vertical speed 1,357.6 km/h, freefall 36,402.6 m',
-          'Red Bull Stratos: top speed Mach 1.25; the Karman line at 100 km is the common boundary of space',
-          'NASA: the ISS orbits about 400 km up at about 7.66 km/s (about 17,100 mph)']
+          'Red Bull Stratos mission data: top speed Mach 1.25; FAI uses the 100 km Karman line as the edge of space',
+          'NASA: the ISS circles Earth about every 90 minutes; at about 400 km up, orbital speed sqrt(GM/r) is about 7.66 km/s (about 17,100 mph)']
 SRC_KO = ['FAI 공인 기록(펠릭스 바움가르트너, 2012-10-14): 출발 고도 38,969.4m, 최고 수직 속도 시속 1,357.6km, 자유낙하 36,402.6m',
-          '레드불 스트라토스: 최고 마하 1.25, 우주 경계는 흔히 고도 100km 카르만 선', 'NASA: 국제우주정거장은 고도 약 400km에서 초속 약 7.66km(시속 약 27,600km)로 돎']
+          '레드불 스트라토스 발표: 최고 마하 1.25, 국제항공연맹(FAI)은 고도 100km 카르만 선을 우주 경계로 씀', 'NASA: 국제우주정거장은 약 90분마다 지구를 한 바퀴, 고도 약 400km 궤도 속도 sqrt(GM/r) 초속 약 7.66km(시속 약 27,600km)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': f'What if you jumped from space? Mach {MACH}', 'series': 'What If', 'ep': 23,
         'hook': f'In 2012 Felix Baumgartner jumped from {fmt(EXIT_M / FT)} ft and fell faster than sound: {VMAX_KMH * MPH:.1f} mph.',
         'body': ['The air up there is so thin that a falling body can go supersonic.',
-                 f'But space officially starts at 62 miles (100 km), so he made it about {PCT:.0f}% of the way.',
-                 f'Jump from the ISS and you would not fall at all: you would keep orbiting at about {fmt(round(ISS_V_KMS * 3600 * MPH, -2))} mph.',
+                 f'But space is usually counted from 62 miles up (100 km, the Karman line), so he made it about {PCT:.0f}% of the way.',
+                 f'Jump from the ISS and you would not drop to Earth: you would keep orbiting with it at about {fmt(round(ISS_V_KMS * 3600 * MPH, -2))} mph.',
                  'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #24: What if you could bottle lightning?', 'bonus': f'His freefall alone covered {FREEFALL_M / 1609.344:.1f} miles.',
         'question': 'Would you take that step?', 'extra_tags': ['space jump', 'felix baumgartner', 'red bull stratos'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': f'우주에서 뛰어내리면? 마하 {MACH}', 'series': '만약에', 'ep': 23,
         'hook': f'2012년 펠릭스 바움가르트너는 고도 {fmt(EXIT_M)}m에서 뛰어 소리보다 빠른 시속 {VMAX_KMH:,.1f}km로 떨어졌어요.',
-        'body': ['그 높이는 공기가 아주 희박해서 사람도 음속을 넘을 수 있어요.', f'하지만 우주는 고도 100km부터라 그는 약 {PCT:.0f}% 지점에서 뛴 거예요.',
-                 f'우주정거장에서 뛰면 떨어지지 않고 시속 약 {fmt(round(ISS_V_KMS * 3600, -2))}km로 같이 돌아요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
+        'body': ['그 높이는 공기가 아주 희박해서 사람도 음속을 넘을 수 있어요.', f'하지만 우주는 보통 고도 100km(카르만 선)부터라 그는 약 {PCT:.0f}% 지점에서 뛴 거예요.',
+                 f'우주정거장에서 뛰면 지구로 떨어지지 않고 시속 약 {fmt(round(ISS_V_KMS * 3600, -2))}km로 같이 돌아요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #24 번개를 병에 담으면?', 'bonus': f'자유낙하 거리만 {FREEFALL_M / 1000:.1f}km였어요.',
         'question': '그 한 걸음, 뛸 수 있나요?', 'extra_tags': ['우주점프', '바움가르트너'], 'sources': SRC_KO},
 }

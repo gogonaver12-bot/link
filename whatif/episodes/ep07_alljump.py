@@ -4,7 +4,7 @@ from whatif_core import *
 from wk_lib import *
 
 N = 7
-POP = 8.1e9                     # UN World Population Prospects 2024: ~8.1-8.2 billion
+POP = 8.2e9                     # UN World Population Prospects 2024: nearly 8.2 billion by mid-2024
 AVG_KG = 62.0                   # Walpole et al. 2012 (BMC Public Health): global average adult body mass
 M_PEOPLE = POP * AVG_KG         # 5.0e11 kg
 M_EARTH = 5.972e24
@@ -20,7 +20,7 @@ TNT_T = E_J / 4.184e9           # ~590 tons of TNT
 LB = 2.20462
 FACTS = {'people_mass_kg': M_PEOPLE, 'earth_shift_m': SHIFT_M, 'earth_shift_in': SHIFT_M * 39.3701, 'atom_over_shift': X_ATOM,
          'shift_in_protons': N_PROTONS, 'landing_energy_J': E_J, 'tnt_tons': TNT_T}
-CHECKS = [f'8.1e9 people x 62 kg = {M_PEOPLE:.2e} kg (= {M_PEOPLE * LB:.2e} lb)',
+CHECKS = [f'8.2e9 people x 62 kg = {M_PEOPLE:.2e} kg (= {M_PEOPLE * LB:.2e} lb); counting everyone as an average adult is a generous upper estimate',
           f'Centre of mass stays put: Earth moves m/(M+m) x 0.5 m = {M_PEOPLE:.2e}/{M_EARTH:.3e} x 0.5 = {SHIFT_M:.2e} m',
           f'Hydrogen atom ~1.06e-10 m wide -> {X_ATOM:,.0f}x the shift; proton ~1.68e-15 m -> shift = {N_PROTONS:.0f} protons',
           f'Landing energy m g h = {E_J:.2e} J = {TNT_T:,.0f} tons of TNT (4.184e9 J per ton), spread over billions of landings worldwide',
@@ -200,16 +200,16 @@ SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.0, 'rise', 0.8), (10.0, 'beep', 0.8), (10.5, 'beep', 0.8), (11.0, 'beep', 0.8), (11.5, 'whoosh', 1.0), (12.14, 'boom', 0.5),
        (16.0, 'zap', 0.8), (18.0, 'ding', 0.6), (19.6, 'tick', 0.7), (22.5, 'boom', 0.9), (22.5, 'rumble', 0.5)]
 
-SRC_EN = ['UN World Population Prospects 2024: world population about 8.1-8.2 billion',
+SRC_EN = ['UN World Population Prospects 2024: nearly 8.2 billion people by mid-2024',
           'Walpole et al. 2012, BMC Public Health: average adult body mass about 62 kg; Earth mass 5.972e24 kg (NASA)',
-          'Centre of mass: Earth shift = m/(M+m) x 0.5 m = 4e-14 m; hydrogen atom ~1e-10 m, proton ~1.7e-15 m']
-SRC_KO = ['유엔 세계 인구 전망 2024: 세계 인구 약 81~82억 명',
+          'Centre of mass: Earth shift = m/(M+m) x 0.5 m = 4e-14 m; hydrogen atom ~1.06e-10 m (2 Bohr radii), proton ~1.68e-15 m (CODATA charge radius 0.84 fm)']
+SRC_KO = ['유엔 세계 인구 전망 2024: 2024년 중반 세계 인구 약 82억 명',
           'Walpole 외 2012, BMC Public Health: 성인 평균 몸무게 약 62kg, 지구 질량 5.972×10²⁴kg(NASA)',
           '질량중심: 지구 이동 = m/(M+m) × 0.5m = 4×10⁻¹⁴m, 수소 원자 약 10⁻¹⁰m, 양성자 약 1.7×10⁻¹⁵m']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if all 8 billion people jumped at once?', 'series': 'What If', 'ep': 7,
         'hook': 'If all 8 billion people jumped at the same moment, Earth would move about 0.00000000000004 m, thousands of times smaller than an atom.',
-        'body': [f'All of us together weigh about {M_PEOPLE * LB / 1e12:.1f} trillion pounds. Earth weighs 12 trillion times more.',
+        'body': [f'All of us together weigh at most about {M_PEOPLE * LB / 1e12:.1f} trillion pounds (counting everyone as an average adult). Earth is about 12 trillion times heavier.',
                  f'So Earth gets pushed down by about 4e-14 m: an atom is ~{X_ATOM_R:,.0f}x wider. That is about {N_PROTONS:.0f} protons in a row.',
                  f'When we land, Earth springs right back. The landing energy (~{round(TNT_T, -1):.0f} tons of TNT) is spread across the whole planet.',
                  'Simplified visuals for education. All art and music are made with code.'],
@@ -217,7 +217,7 @@ META = {
         'question': 'Would you join the jump?', 'extra_tags': ['everyone jumps at once', 'physics', 'earth'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '80억 명이 동시에 점프하면? 지구는...', 'series': '만약에', 'ep': 7,
         'hook': '80억 명이 한꺼번에 뛰어도 지구는 약 0.00000000000004m, 원자보다 수천 배 작은 거리만 움직여요.',
-        'body': ['인류를 다 합쳐도 약 5천억 kg, 지구는 그보다 약 12조 배 무거워요.',
+        'body': ['인류를 다 합쳐도 많아야 약 5천억 kg(모두 성인 평균으로 쳐서), 지구는 그보다 약 12조 배 무거워요.',
                  f'그래서 지구는 4×10⁻¹⁴m쯤 밀려요. 원자 하나가 약 {X_ATOM_R:,.0f}배 더 크고, 양성자 약 {N_PROTONS:.0f}개 길이예요.',
                  f'착지하면 지구는 바로 제자리로 돌아와요. 착지 에너지(TNT 약 {round(TNT_T, -1):.0f}톤)도 지구 전체로 흩어져요.',
                  '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],

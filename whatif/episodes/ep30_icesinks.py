@@ -265,23 +265,23 @@ def s4(ctx):
 SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(0.0, 'splash', 0.5), (4.0, 'whoosh', 0.7), (5.0, 'ding', 0.8), (10.0, 'splash', 1.0), (16.0, 'whoosh', 0.6), (22.0, 'rumble', 0.6), (23.5, 'tick', 0.8), (25.0, 'tick', 0.8), (26.5, 'tick', 0.8)]
 
-SRC_EN = ['USGS Water Science School: ice (about 0.917 g/cm³) is about 9% less dense than liquid water, so it floats',
-          'NOAA: about 90% of an iceberg is underwater (ice 0.917 vs seawater 1.025 g/cm³ -> 89%)',
-          'Fresh water is densest near 4°C (39°F), so lake bottoms stay near 4°C while ice covers the top (USGS / NOAA)']
-SRC_KO = ['미국 지질조사국(USGS): 얼음(약 0.917 g/cm³)은 물보다 약 9% 가벼워서 뜸',
-          'NOAA: 빙산은 약 90%가 물속에 있음(얼음 0.917 ÷ 바닷물 1.025 = 89%)',
-          '민물은 약 4°C에서 가장 무거워서, 얼음이 위를 덮어도 호수 바닥은 약 4°C로 유지됨(USGS·NOAA)']
+SRC_EN = ['USGS Water Science School: when water freezes its density drops by about 9%, so ice floats (pure ice is about 0.917 g/cm³ at 0°C)',
+          'USGS: about 90% of an iceberg is below the waterline (ice 0.917 / seawater 1.025 g/cm³ = 89%)',
+          'USGS: fresh water is densest at about 4°C (39°F), so deep lake bottoms stay near 4°C while ice covers the top']
+SRC_KO = ['미국 지질조사국(USGS): 물이 얼면 밀도가 약 9% 줄어 얼음이 뜸(순수한 얼음 0°C 약 0.917 g/cm³)',
+          'USGS: 빙산은 약 90%가 물속에 있음(얼음 0.917 ÷ 바닷물 1.025 = 89%)',
+          'USGS: 민물은 약 4°C에서 밀도가 가장 커서, 얼음이 위를 덮어도 깊은 호수 바닥은 약 4°C로 유지됨']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if ice sank? The 9% that saves lakes', 'series': 'What If', 'ep': 30,
         'hook': 'Water is weird: it gets about 9% bigger when it freezes, so ice floats. If ice sank instead, lakes could freeze solid from the bottom up.',
         'body': ['Freezing locks water molecules into an open hexagon pattern, so ice (0.917 g/cm³) is lighter than water.', 'That is why about 90% of an iceberg hides underwater, and why ice forms a lid on lakes while the bottom stays near 4°C (39°F).',
                  'If ice sank, each winter’s ice would pile up on the bottom, and lakes could freeze solid, a big problem for fish.', 'Simplified visuals for education. All art and music are made with code.'],
-        'next': 'What If #31: What if Earth had rings?', 'bonus': 'That 9% growth is why frozen pipes burst.', 'question': 'Know any other liquid that floats when frozen?',
+        'next': 'What If #31: What if Earth had rings?', 'bonus': 'That 9% expansion is why frozen pipes can burst.', 'question': 'Know any other liquid that floats when frozen?',
         'extra_tags': ['ice', 'why ice floats', 'water'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '얼음이 가라앉으면? 호수를 지키는 9%', 'series': '만약에', 'ep': 30,
         'hook': '물은 이상해요. 얼면 부피가 약 9% 커져서 얼음이 떠요. 얼음이 가라앉는다면 호수가 바닥부터 꽁꽁 얼 수 있어요.',
         'body': ['얼면 물 분자가 틈 있는 육각형으로 자리 잡아 얼음(0.917 g/cm³)이 물보다 가벼워요.', '그래서 빙산은 약 90%가 물속에 있고, 호수는 얼음이 뚜껑처럼 덮여 바닥이 약 4°C로 유지돼요.',
                  '얼음이 가라앉으면 겨울마다 바닥에 쌓여 호수가 통째로 얼 수 있어요. 물고기에겐 큰일이죠.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
-        'next': '만약에 #31 지구에 고리가 있다면?', 'bonus': '수도관이 겨울에 터지는 것도 이 9% 때문이에요.', 'question': '얼면 뜨는 다른 물질, 아는 거 있나요?',
+        'next': '만약에 #31 지구에 고리가 있다면?', 'bonus': '겨울에 수도관이 터질 수 있는 것도 이 9% 때문이에요.', 'question': '얼면 뜨는 다른 물질, 아는 거 있나요?',
         'extra_tags': ['얼음', '물의비밀'], 'sources': SRC_KO},
 }

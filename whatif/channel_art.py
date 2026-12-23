@@ -146,7 +146,7 @@ def banner(out):
     wave(img, 344, 0, W, 8, 0.3, c('1e6a74'))
     art = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).resize((1280, 720), Image.NEAREST).convert('RGBA')
     lay = text_layer((1280, 720), [
-        ('BEAT SCIENCE', 770, 282, (240, 248, 255), 4, True),
+        ('BIT SCIENCE', 770, 282, (240, 248, 255), 4, True),
         ('What if? Science in pixels', 770, 400, LIME, 2, True),
     ])
     art.alpha_composite(lay)

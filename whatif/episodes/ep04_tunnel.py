@@ -258,13 +258,13 @@ SFX = [(4.5, 'whoosh', 1.0), (10.0, 'zap', 0.9), (10.5, 'beep', 0.6), (11.0, 'be
 
 SRC_EN = ['Klotz, A. R. (2015), "The gravity tunnel in a non-uniform Earth", American Journal of Physics 83, 231: 38 min 11 s',
           'Dziewonski & Anderson (1981), Preliminary Reference Earth Model (PREM) density profile, integrated here',
-          'Uniform-density textbook answer: pi*sqrt(R/g) = 42 min; ISS speed 7.66 km/s (NASA)']
+          'Uniform-density textbook answer: pi*sqrt(R/g) = 42 min (peak ~8 km/s); PREM peak speed computed here: 9.9 km/s; ISS ~7.66 km/s (NASA: about 17,500 mph)']
 SRC_KO = ['Klotz (2015), American Journal of Physics 83, 231 "불균일한 지구의 중력 터널": 38분 11초',
           'Dziewonski & Anderson (1981) 지구 표준 모델(PREM) 밀도 분포로 직접 계산',
           '밀도가 고른 지구 교과서 답: π√(R/g) = 42분, 국제우주정거장 초속 7.66km(NASA)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': f'What if you fell through Earth? {TMIN} minutes to the other side', 'series': 'What If', 'ep': 4,
-        'hook': f'Jump into a tunnel through Earth and you would reach the other side in about {TMIN} minutes, hitting {fmt(V_MAX_KMH * MPH)} mph at the center.',
+        'hook': f'Jump into a tunnel through Earth and you would reach the other side in about {TMIN} minutes, hitting about {fmt(round(V_MAX_KMH * MPH, -2))} mph at the center.',
         'body': [f'Gravity speeds you up until the center, then slows you down. Real Earth: about {TMIN} min. A uniform Earth would take {TUNI} min.',
                  f'Top speed at the center: about {fmt(V_MAX_KMH * MPH)} mph, faster than the ISS.',
                  'You stop right at the far surface, then fall back. Without air you would swing back and forth forever.',

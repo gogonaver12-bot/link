@@ -217,10 +217,10 @@ SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.0, 'splash', 0.8), (4.5, 'rise', 0.7), (10.0, 'splash', 1.0), (14.8, 'ding', 0.7), (16.0, 'whoosh', 0.7), (16.5, 'beep', 0.6), (17.0, 'beep', 0.6), (17.5, 'beep', 0.6),
        (22.0, 'tick', 0.7), (24.0, 'ding', 0.6)]
 
-SRC_EN = ['NSIDC: Greenland ice sheet ~7.4 m, Antarctic ice sheet ~58-60 m of sea level; Farinotti et al. 2019 (Nature Geoscience): glaciers 0.32 m',
+SRC_EN = ['NSIDC Ice Sheet Quick Facts: Greenland ice sheet ~7.4 m (24 ft), Antarctic ice sheet ~58 m (190 ft) of sea level; Farinotti et al. 2019 (Nature Geoscience): glaciers ~0.32 m',
           'USGS: melting all glaciers and ice caps would raise sea level ~70 m (230 ft); National Geographic: ~216 ft, taking 5,000+ years',
           'Archimedes: floating ice (0.917 g/cm3 in 1.025 g/cm3 seawater) already displaces its own weight, so melting sea ice barely changes sea level']
-SRC_KO = ['NSIDC: 그린란드 빙상 약 7.4m, 남극 빙상 약 58~60m 해수면 상승분, Farinotti 외 2019(Nature Geoscience): 산악 빙하 0.32m',
+SRC_KO = ['NSIDC: 그린란드 빙상 약 7.4m, 남극 빙상 약 58m 해수면 상승분, Farinotti 외 2019(Nature Geoscience): 산악 빙하 0.32m',
           'USGS: 모든 빙하·만년설이 녹으면 해수면 약 70m 상승, 내셔널지오그래픽: 약 66m, 5천 년 이상 걸림',
           '아르키메데스 원리: 물에 뜬 얼음(0.917 g/cm³, 바닷물 1.025)은 이미 자기 무게만큼 물을 밀어내 녹아도 수위가 거의 그대로']
 META = {
@@ -230,7 +230,7 @@ META = {
                  f'Coastal cities around the world would flood. Estimates range from about {TOTAL_FT:.0f} to 230 ft (66-70 m).',
                  'Floating sea ice barely matters: it already displaces its own weight in water. A full melt would take thousands of years.',
                  'Simplified visuals for education. All art and music are made with code.'],
-        'next': 'What If #10: What if you traveled at light speed?', 'bonus': 'Antarctica\'s ice is up to about 3 miles (4.8 km) thick.',
+        'next': 'What If #10: What if you traveled at light speed?', 'bonus': 'At its thickest, Antarctica\'s ice is nearly 3 miles (4.9 km) deep.',
         'question': f'Is your town above {TOTAL_FT:.0f} ft?', 'extra_tags': ['all ice melted', 'sea level rise', 'antarctica'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': f'얼음이 다 녹으면? 바다가 {TOTAL_M:.0f}m 상승', 'series': '만약에', 'ep': 9,
         'hook': f'땅 위의 얼음이 전부 녹으면 해수면이 약 {TOTAL_M:.0f}m 올라가요. {FLOORS:.0f}층 건물이 잠기는 높이예요.',
@@ -238,6 +238,6 @@ META = {
                  '전 세계 해안 도시가 물에 잠겨요. 추정치는 약 66~70m예요.',
                  '물에 뜬 바다 얼음은 이미 자기 무게만큼 물을 밀어내서 거의 영향이 없어요. 다 녹는 데는 수천 년이 걸려요.',
                  '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
-        'next': '만약에 #10 빛의 속도로 여행하면?', 'bonus': '남극 얼음은 가장 두꺼운 곳이 약 4.8km나 돼요.',
+        'next': '만약에 #10 빛의 속도로 여행하면?', 'bonus': '남극 얼음은 가장 두꺼운 곳이 약 4.9km나 돼요.',
         'question': '우리 동네는 해발 몇 m일까요?', 'extra_tags': ['얼음이다녹으면', '해수면상승'], 'sources': SRC_KO},
 }

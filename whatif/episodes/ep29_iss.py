@@ -232,23 +232,23 @@ def s4(ctx):
 SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.0, 'whoosh', 1.0), (6.0, 'whoosh', 0.6), (10.0, 'ding', 0.6), (12.0, 'ding', 0.5), (14.0, 'ding', 0.5), (16.0, 'boom', 0.6), (19.0, 'boom', 0.5), (22.0, 'rise', 0.8), (25.0, 'beep', 0.5)]
 
-SRC_EN = ['NASA ISS facts: orbits about 250 miles up at about 17,500 mph, circling Earth about every 90 minutes and seeing about 16 sunrises a day (circular-orbit math at 420 km: 7.66 km/s, 92.8 min)',
+SRC_EN = ['NASA ISS facts and figures: circles Earth about every 90 minutes, about 16 orbits and 16 sunrises a day (circular-orbit math at 420 km: 7.66 km/s = about 17,100 mph, 92.8 min)',
           'NASA: gravity at the station’s altitude is still about 90% of surface gravity; astronauts float because they are in free fall',
-          'NASA Human Research Program: astronauts can grow up to 3% taller, lose about 1-1.5% of bone mass per month, and exercise about 2 hours a day']
-SRC_KO = ['NASA ISS 자료: 고도 약 400km, 약 90분마다 지구 한 바퀴, 하루 해돋이 약 16번(420km 원궤도 계산: 초속 7.66km, 92.8분)',
+          'NASA: crew stature can increase by up to 3% (NASA HRP spinal elongation study); bones lose 1-1.5% of density per month (NASA HRP bone risk); crews average about 2 hours of exercise a day; water recovery reached 98% in 2023']
+SRC_KO = ['NASA ISS 자료: 약 90분마다 지구 한 바퀴, 하루 약 16바퀴·해돋이 16번(고도 420km 원궤도 계산: 초속 7.66km, 92.8분)',
           'NASA: 정거장 높이에서도 중력은 지표의 약 90%, 우주인이 뜨는 건 계속 떨어지는(자유 낙하) 중이기 때문',
-          'NASA 인체 연구: 우주에선 키가 최대 3% 커지고, 뼈가 한 달에 약 1~1.5% 줄며, 하루 약 2시간 운동']
+          'NASA 인체 연구: 키가 최대 3% 커지고, 뼈 밀도가 한 달에 1~1.5% 줄며, 하루 평균 약 2시간 운동, 물 재활용률 98%(2023)']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you lived on the ISS? 16 sunrises a day', 'series': 'What If', 'ep': 29,
         'hook': 'Live on the International Space Station and the Sun rises 16 times a day, you grow taller, and you are falling the whole time.',
         'body': [f'The ISS circles about 260 miles up at about {round(V_KMH * MPH, -2):,.0f} mph: New York to LA in about {NY_LA_MIN:.0f} minutes.', f'One lap takes about {T_MIN:.0f} minutes, so you see about 16 sunrises every day.',
-                 'Gravity there is still about 90%. You float because you are falling around Earth. Your spine stretches up to 3%, but bones lose 1-1.5% a month, so crews exercise about 2 hours a day.', 'Simplified visuals for education. All art and music are made with code.'],
+                 'Gravity there is still almost 90% (about 88%). You float because you are falling around Earth. Your spine stretches up to 3%, but bones lose 1-1.5% a month, so crews exercise about 2 hours a day.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #30: What if ice sank instead of floating?', 'bonus': 'The station recycles about 98% of its water, including sweat and urine.', 'question': 'Could you sleep with 16 sunrises a day?',
         'extra_tags': ['ISS', 'space station', 'astronaut life'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '우주정거장에서 살면? 해가 하루 16번', 'series': '만약에', 'ep': 29,
         'hook': '국제우주정거장에서 살면 해가 하루에 16번 뜨고, 키가 크고, 사실은 내내 떨어지는 중이에요.',
-        'body': [f'ISS는 약 400km 높이에서 시속 약 {SPD_R:,.0f}km로 돌아요. 서울에서 부산까지 약 {SE_BS_S:.0f}초.', f'한 바퀴에 약 {T_MIN:.0f}분이라 하루에 해돋이를 약 16번 봐요.',
-                 '거기도 중력은 약 90%. 지구 둘레로 계속 떨어지는 중이라 떠요. 척추가 늘어나 키가 최대 3% 크지만 뼈는 한 달에 1~1.5% 줄어 하루 약 2시간 운동해요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
+        'body': [f'ISS는 약 420km 높이에서 시속 약 {SPD_R:,.0f}km로 돌아요. 서울에서 부산까지 약 {SE_BS_S:.0f}초.', f'한 바퀴에 약 {T_MIN:.0f}분이라 하루에 해돋이를 약 16번 봐요.',
+                 '거기도 중력은 약 90%(계산하면 88%). 지구 둘레로 계속 떨어지는 중이라 떠요. 척추가 늘어나 키가 최대 3% 크지만 뼈는 한 달에 1~1.5% 줄어 하루 약 2시간 운동해요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #30 얼음이 물에 가라앉으면?', 'bonus': '정거장은 땀과 소변까지 물의 약 98%를 재활용해요.', 'question': '해가 16번 뜨면 잠을 잘 수 있을까요?',
         'extra_tags': ['우주정거장', 'ISS'], 'sources': SRC_KO},
 }

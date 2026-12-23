@@ -114,7 +114,7 @@
       }
     },
     "beatscience": {
-      "name": "Beat Science (만약에 영어판, 외국인 대상)",
+      "name": "Bit science (만약에 영어판, 외국인 대상, @Bitscience-h5x)",
       "post_time_kst": [
         "22:00",
         "09:00"
@@ -175,5 +175,50 @@
     "retention_read.py": "스튜디오 지속률 csv에서 훅 새는 곳·절벽·미끄럼 찾기",
     "check_growth.py": "영상 검사",
     "meta.py": "업로드 글(lang en 가능)"
+  },
+  "upload_settings": {
+    "_source": "YouTube 공식 도움말(동영상 설정 수정 support.google.com/youtube/answer/57404, 생성형 AI 공개 answer/14328491, 아동용 answer/9528076) 대조해 맞는 것만. 민님이 보낸 업로드 세팅 영상에서 확인된 것: 검색어를 제목·설명 앞쪽에, 설명에 짧은 요약+해시태그, 태그는 내용과 맞게 15개 이내, 아동용 아님, 썸네일 비교(테스트 앤 비교는 고급 기능 인증 필요).",
+    "made_for_kids": false,
+    "altered_or_synthetic": false,
+    "altered_note": "도트·애니메이션처럼 분명히 현실이 아닌 그림은 공개 대상 아님(공식). 실사처럼 보이는 AI 영상이면 True로.",
+    "paid_promotion": false,
+    "license": "youtube",
+    "embeddable": true,
+    "notify_subscribers": true,
+    "shorts_remixing": "allow_audio",
+    "comments": "on_hold_inappropriate",
+    "title_max": 100,
+    "description_max": 5000,
+    "tags_max_chars": 500,
+    "hashtags_max_used": 3,
+    "hashtags_ignored_over": 60,
+    "related_video": "같은 시리즈 다음 편(공개·일부 공개만 연결 가능, 쇼츠 관련 동영상은 고급 기능 필요)",
+    "per_channel": {
+      "beatscience": {
+        "category_id": 28,
+        "category": "Science & Technology",
+        "video_language": "en",
+        "title_description_language": "en"
+      },
+      "whatif_ko": {
+        "category_id": 28,
+        "category": "Science & Technology",
+        "video_language": "ko",
+        "title_description_language": "ko"
+      },
+      "beatmachine": {
+        "category_id": 28,
+        "category": "Science & Technology",
+        "video_language": "ko",
+        "title_description_language": "ko"
+      },
+      "blocksull": {
+        "category_id": 20,
+        "category": "Gaming",
+        "video_language": "ko",
+        "title_description_language": "ko"
+      }
+    },
+    "thumbnail_test": "썸네일 3장 비교(Test & compare)는 고급 기능 인증 뒤 스튜디오에서. 공장은 thumb.png 1장 + thumb_b.png(다른 장면) 준비."
   }
 }

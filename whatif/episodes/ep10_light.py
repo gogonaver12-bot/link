@@ -26,15 +26,15 @@ CHECKS = [f'299,792.458 km/s / 40,075 km = {LAPS:.2f} laps of Earth per second',
           f'1 AU 149,597,870.7 km / c = {T_SUN:.1f} s = 8 min {T_SUN - 480:.0f} s',
           f'Jupiter 5.2038 AU x 499.0 s = {T_JUP:.0f} s = {T_JUP / 60:.1f} min; Neptune 30.07 AU x 499.0 s = {T_NEP:.0f} s = {T_NEP / 3600:.2f} h',
           f'Lorentz factor at 0.9999c = 1/sqrt(1-0.9999^2) = {GAMMA:.1f}; ship time to Proxima = 4.2465/0.9999/{GAMMA:.1f} yr = {SHIP_DAYS:.1f} days',
-          'Light speed is the trip time for light itself; objects with mass can only approach it']
+          'Light speed is the trip time for light itself; objects with mass can only approach it', 'Proxima 4.2465 ly rounds to 4.25 ly (NASA: 4.25 ly)']
 
 TX = {
  'en': dict(h1='What if you flew', h2='at light speed?', b1='7.5 laps around Earth', b2='in a single second', next='Space elevator?',
             s1a='In 1 second', s1s='SLOW MOTION', s1l='{n} laps', s1c='24,901 miles per lap',
-            s2a='To the Moon', s2e='EARTH', s2m='MOON', s2n='(not to scale)', s2c='One way', s2d='Round trip: lasers', s2f='still time this today',
+            s2a='To the Moon', s2e='EARTH', s2m='MOON', s2n='(not to scale)', s2c='One way', s2d='Scientists still time it', s2f='with lasers today',
             s3a='From the Sun', s3c='The sunlight you see', s3d='left the Sun 8 min ago', p_earth='Earth', p_jup='Jupiter', p_nep='Neptune',
             s4a='Nearest star', s4y='{y} years', s4c='Proxima Centauri', s4b='The Milky Way', s4g='100,000 years', s4d='to cross it at light speed', s4u='YOU',
-            s5a='The catch', s5s='Mass can never reach light speed', s5e='EARTH', s5u='YOU', s5ey='{v} yr', s5ud='{v} days',
+            s5a='The catch', s5s='Nothing with mass can reach it', s5e='EARTH', s5u='YOU', s5ey='{v} yr', s5ud='{v} days',
             s5c='At 99.99% of light speed,', s5d='your clock runs 71x slower'),
  'ko': dict(h1='빛의 속도로', h2='여행하면?', b1='지구를 1초에 7.5바퀴', b2='그럼 더 멀리 가면?', next='우주 엘리베이터?',
             s1a='1초 동안', s1s='느린 화면', s1l='{n}바퀴', s1c='한 바퀴 40,075km',
@@ -295,21 +295,21 @@ SFX = [(4.0, 'zap', 1.0), (4.0, 'whoosh', 0.7), (7.8, 'ding', 0.8), (8.5, 'zap',
        (12.0, 'whoosh', 0.8), (12.3, 'rise', 0.8), (16.0, 'whoosh', 0.7), (18.3, 'ding', 0.8), (18.5, 'boom', 0.5), (22.0, 'rumble', 0.7), (23.5, 'rise', 1.0)]
 
 SRC_EN = ['Speed of light: 299,792.458 km/s (exact, SI definition)', 'NASA planetary fact sheets: Moon 384,400 km, 1 AU 149.6 million km, Jupiter 5.20 AU, Neptune 30.07 AU',
-          'NASA: Proxima Centauri is 4.24 light-years away; the Milky Way is about 100,000 light-years across',
+          'NASA: Proxima Centauri is about 4.25 light-years away (4.2465 ly); the Milky Way is about 100,000 light-years across',
           'Special relativity: time dilation factor 1/sqrt(1 - v²/c²) = 70.7 at 99.99% of c']
 SRC_KO = ['빛의 속도: 초속 299,792.458km (SI 정의값)', 'NASA 행성 자료: 달 384,400km, 1AU 1억 4,960만km, 목성 5.20AU, 해왕성 30.07AU',
-          'NASA: 프록시마 센타우리 4.24광년, 우리 은하 지름 약 10만 광년', '특수상대성이론: 시간 지연 1/√(1-v²/c²) = 빛의 99.99%에서 약 70.7배']
+          'NASA: 프록시마 센타우리 약 4.25광년(4.2465광년), 우리 은하 지름 약 10만 광년', '특수상대성이론: 시간 지연 1/√(1-v²/c²) = 빛의 99.99%에서 약 70.7배']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if you traveled at light speed? 7.5 laps a second', 'series': 'What If', 'ep': 10,
         'hook': 'At light speed you would lap Earth 7.5 times every second and reach the Moon in 1.28 seconds.',
-        'body': ['Sunlight takes 8 min 19 s to reach us, and about 4 h 10 min to reach Neptune.', 'The nearest star, Proxima Centauri, is 4.24 light-years away. Crossing the Milky Way takes about 100,000 years.',
+        'body': ['Sunlight takes 8 min 19 s to reach us, and about 4 h 10 min to reach Neptune.', 'The nearest star, Proxima Centauri, is about 4.25 light-years away. Crossing the Milky Way takes about 100,000 years.',
                  'The catch: nothing with mass can reach light speed. At 99.99%, your clock runs about 71x slower, so the trip to Proxima feels like 22 days.',
                  'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #11: What if we built a space elevator?', 'bonus': 'Light from the Moon you see tonight is 1.3 seconds old.', 'question': 'Where would you go first?',
         'extra_tags': ['light speed', 'speed of light', 'time dilation'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '빛의 속도로 여행하면? 1초에 지구 7.5바퀴', 'series': '만약에', 'ep': 10,
         'hook': '빛의 속도면 1초에 지구를 7.5바퀴 돌고, 달까지 1.28초면 가요.',
-        'body': ['햇빛이 지구까지 오는 데 8분 19초, 해왕성까지는 약 4시간 10분 걸려요.', '가장 가까운 별 프록시마 센타우리는 4.24광년, 우리 은하를 가로지르려면 약 10만 년이 걸려요.',
+        'body': ['햇빛이 지구까지 오는 데 8분 19초, 해왕성까지는 약 4시간 10분 걸려요.', '가장 가까운 별 프록시마 센타우리는 약 4.25광년, 우리 은하를 가로지르려면 약 10만 년이 걸려요.',
                  '함정: 질량이 있는 건 빛 속도에 닿을 수 없어요. 99.99%로 가면 내 시계가 약 71배 느려져서 프록시마까지 22일처럼 느껴져요.',
                  '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #11 우주 엘리베이터를 타면?', 'bonus': '오늘 밤 보는 달빛은 1.3초 전 빛이에요.', 'question': '빛의 속도면 어디부터 가 볼래요?',

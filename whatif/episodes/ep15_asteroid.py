@@ -25,19 +25,19 @@ CHECKS = [f'Mass = 4/3 pi (5,000 m)^3 x 2,600 kg/m^3 = {MASS:.2e} kg; KE = 1/2 m
           f'{E_CALC / MT_J:.2e} Mt / 50 Mt (Tsar Bomba) = {TSAR_X:,.0f}; literature range 1e23-1e24 J -> {TSAR_LO:,.0f} to {TSAR_HI:,.0f} Tsar Bombas, so "about a million"',
           f'20 km/s = {V_KMS * 3600:,.0f} km/h = {V_KMS * 3600 * MPH:,.0f} mph; 10 km = {D_KM * MPH:.1f} mi',
           f'Crater 180-200 km = {CRATER_KM[0] * MPH:.0f}-{CRATER_KM[1] * MPH:.0f} mi, wider than NYC-Philadelphia (~130 km) or Seoul-Daejeon (~140 km)',
-          'NASA DART (2022) shortened Dimorphos orbital period by 32 minutes; about 75% of species went extinct after Chicxulub']
+          'NASA DART (2022) shortened Dimorphos orbital period by 32 minutes; about 75% of species went extinct after Chicxulub', 'Soot darkness: Bardeen et al. 2017 model, little sunlight for over a year, photosynthesis inhibited 1-2 years', 'NYC-Philadelphia great-circle ~130 km; Seoul-Daejeon ~140 km (haversine from city-centre coordinates)']
 
 TX = {
  'en': dict(h1='Dino asteroid', h2='hits today?', b1='6-mile rock at 44,700 mph', b2='like ~1 million Tsar Bombas', next='Day on Venus?',
             s1a='Incoming!', s1b='IMPACT!', s1v='{v} mph', s1c='12 miles every second', s1d='Through the sky in seconds',
             s2a='The crater', s2d='110-125 mi', s2c='Wider than NYC to Philly', s2p='NYC', s2q='Philly',
             s3a='The energy', s3t='Tsar Bomba (50 Mt)', s3x='x{n}', s3c='the biggest bomb ever tested',
-            s4a='Then: darkness', s4c='Soot blocks the Sun for months', s4d='Last time: 75% of species died', s4g='Good news', s4e="NASA's DART (2022) nudged", s4f="an asteroid's orbit by 32 min"),
+            s4a='Then: darkness', s4c='Soot dims the Sun for 1-2 years', s4d='Last time: 75% of species died', s4g='Good news', s4e="NASA's DART (2022) cut an", s4f="asteroid's orbit time by 32 min"),
  'ko': dict(h1='공룡 소행성이', h2='오늘 떨어지면?', b1='지름 10km, 초속 20km', b2='차르 봄바 약 100만 개', next='금성의 하루?',
             s1a='온다!', s1b='쾅!', s1v='시속 {v}km', s1c='1초에 20km씩', s1d='하늘을 몇 초 만에 지나요',
             s2a='충돌구', s2d='180~200km', s2c='서울~대전보다 넓어요', s2p='서울', s2q='대전',
             s3a='에너지는', s3t='차르 봄바(50메가톤)', s3x='×{n}', s3c='역사상 가장 큰 핵폭탄의',
-            s4a='그리고 어둠', s4c='그을음이 몇 달 동안 해를 가려요', s4d='그때 생물 종 75%가 사라졌어요', s4g='다행히', s4e='NASA DART(2022)가', s4f='소행성 궤도를 32분 바꿨어요'),
+            s4a='그리고 어둠', s4c='그을음이 1~2년 해를 가려요', s4d='그때 생물 종 75%가 사라졌어요', s4g='다행히', s4e='NASA DART(2022)가', s4f='소행성 공전 주기 32분 단축'),
 }
 
 def _trail(img, x, y, dx, dy, n=40, w=3):
@@ -246,20 +246,20 @@ SFX = [(4.0, 'whoosh', 0.8), (5.0, 'rise', 1.0), (8.0, 'boom', 1.0), (8.0, 'rumb
 
 SRC_EN = ['Chicxulub impactor: about 10 km wide, about 20 km/s; crater about 180–200 km; energy estimates 10²³–10²⁴ J (Wikipedia, K–Pg impactor)',
           'Tsar Bomba (1961): about 50 megatons, the largest nuclear explosion ever', 'About 75% of plant and animal species went extinct, including all non-bird dinosaurs',
-          'NASA DART (2022): impact shortened the moonlet Dimorphos’s orbit by 32 minutes']
+          'NASA DART (2022): impact shortened the moonlet Dimorphos’s orbit around Didymos by 32 minutes (±2 min)', 'Bardeen et al. 2017 (PNAS): soot from the impact could have blocked most sunlight for 1-2 years']
 SRC_KO = ['칙술루브 충돌체: 지름 약 10km, 초속 약 20km, 충돌구 약 180~200km, 에너지 10²³~10²⁴J (위키백과)', '차르 봄바(1961): 약 50메가톤, 역사상 가장 큰 핵폭발',
-          '동식물 종의 약 75%가 멸종(새를 뺀 모든 공룡 포함)', 'NASA DART(2022): 충돌로 위성 소행성 디모르포스의 공전 주기가 32분 줄어듦']
+          '동식물 종의 약 75%가 멸종(새를 뺀 모든 공룡 포함)', 'NASA DART(2022): 충돌로 위성 소행성 디모르포스의 공전 주기가 32분(±2분) 줄어듦', 'Bardeen 외 2017(PNAS): 충돌 그을음이 1~2년 동안 햇빛을 거의 막았을 수 있음']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if the dinosaur asteroid hit today? 44,700 mph', 'series': 'What If', 'ep': 15,
         'hook': 'The asteroid that ended the dinosaurs was about 6 miles wide and hit at about 44,700 mph.',
         'body': ['It left a crater about 110–125 miles wide, wider than New York to Philadelphia.', 'Its energy was roughly a million times the biggest bomb ever tested (estimates range about 0.5–5 million).',
-                 'Soot would block the Sun for months. Last time about 75% of species died. Good news: NASA’s DART mission showed we can nudge an asteroid.', 'Simplified visuals for education. All art and music are made with code.'],
+                 'Soot could block most sunlight for a year or two. Last time about 75% of species died. Good news: NASA’s DART mission showed we can nudge an asteroid.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #16: What if you lived on Venus?', 'bonus': 'DART shortened a small asteroid’s orbit by 32 minutes in 2022.', 'question': 'Should we build more planetary defense?',
         'extra_tags': ['asteroid impact', 'chicxulub', 'dinosaur extinction'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '공룡 소행성이 오늘 떨어지면? 차르 봄바 100만 개', 'series': '만약에', 'ep': 15,
         'hook': '공룡을 끝낸 소행성은 지름 약 10km, 초속 약 20km로 떨어졌어요.',
         'body': ['충돌구 지름은 약 180~200km, 서울에서 대전보다 넓어요.', '에너지는 역사상 가장 큰 핵폭탄의 약 100만 배(추정 범위 약 50만~500만 배).',
-                 '그을음이 몇 달 동안 해를 가리고, 그때 생물 종의 약 75%가 사라졌어요. 다행히 NASA DART가 소행성 궤도를 바꿀 수 있다는 걸 보여 줬어요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
+                 '그을음이 1~2년 동안 햇빛을 거의 막고, 그때 생물 종의 약 75%가 사라졌어요. 다행히 NASA DART가 소행성 궤도를 바꿀 수 있다는 걸 보여 줬어요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #16 금성에서 살면?', 'bonus': 'DART는 2022년 작은 소행성의 공전 주기를 32분 줄였어요.', 'question': '소행성 방어, 더 해야 할까요?',
         'extra_tags': ['소행성충돌', '공룡멸종'], 'sources': SRC_KO},
 }

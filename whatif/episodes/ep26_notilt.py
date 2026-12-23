@@ -26,12 +26,12 @@ TX = {
  'en': dict(h1='What if Earth', h2='had no tilt?', b1='No summer, no winter', b2='The same season all year', next='Drive on Mars?',
             s1a='23.4° → 0°', s1b='Tilt gives us seasons today', s1c='At 0°, Sun sits over the equator',
             s2a='Noon Sun {d}°', s2b=f'Now: {noon_alt(NY, -TILT):.0f}° (Dec) to {noon_alt(NY, TILT):.0f}° (Jun)', s2c=f'No tilt: {noon_alt(NY, 0):.0f}° every single day', s2m='{m}', city='New York',
-            s3a='{h} h daylight', s3b='Every day, everywhere on Earth:', s3c='about 12 h day, 12 h night', s3m='{m}',
+            s3a='{h} h daylight', s3b='Every day, almost everywhere:', s3c='about 12 h day, 12 h night', s3m='{m}',
             s4a='Endless sunset', s4b='At the poles the Sun would just', s4c='circle the horizon all year'),
  'ko': dict(h1='지구 자전축이', h2='똑바로 서면?', b1='여름도 겨울도 없이', b2='1년 내내 같은 계절', next='화성 원격 운전?',
             s1a='23.4° → 0°', s1b='지금 계절은 기울기 때문', s1c='0°면 태양이 늘 적도 위에',
             s2a='한낮 해 {d}°', s2b=f'지금: 겨울 {noon_alt(SE, -TILT):.0f}° ~ 여름 {noon_alt(SE, TILT):.0f}°', s2c=f'0°면 1년 내내 {noon_alt(SE, 0):.0f}°', s2m='{m}', city='서울',
-            s3a='낮 {h}시간', s3b='지구 어디서나, 날마다', s3c='낮 약 12시간, 밤 약 12시간', s3m='{m}',
+            s3a='낮 {h}시간', s3b='극지방 빼고 어디서나, 날마다', s3c='낮 약 12시간, 밤 약 12시간', s3m='{m}',
             s4a='끝없는 해넘이', s4b='극지방에선 해가 1년 내내', s4c='지평선을 따라 빙빙 돌아요'),
 }
 MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -204,22 +204,22 @@ def s4(ctx):
 SCENES = [(4, 10, s1), (10, 16, s2), (16, 22, s3), (22, 29, s4)]
 SFX = [(4.5, 'rise', 1.0), (7.0, 'ding', 0.6), (10.0, 'whoosh', 0.7), (13.5, 'ding', 0.7), (16.0, 'tick', 0.8), (19.0, 'ding', 0.7), (22.0, 'whoosh', 0.8)]
 
-SRC_EN = ['NASA: Earth’s axis is tilted about 23.4°, and the tilt causes the seasons',
+SRC_EN = ['US Naval Observatory / NASA Space Place: Earth’s axis is tilted about 23.4°, the tilt causes the seasons, and perihelion comes in early January',
           'Solar geometry: noon Sun altitude = 90° − latitude + declination; day length = 2·acos(−tan φ·tan δ)/15 h',
           'Earth orbit eccentricity 0.0167 (NASA Earth fact sheet): about 7% more sunlight at perihelion than aphelion']
-SRC_KO = ['NASA: 지구 자전축은 약 23.4° 기울어 있고 이 기울기가 계절을 만듦',
+SRC_KO = ['미국 해군천문대·NASA: 지구 자전축은 약 23.4° 기울어 있고 이 기울기가 계절을 만듦, 근일점은 1월 초',
           '태양 고도 공식: 한낮 고도 = 90° − 위도 + 적위, 낮 길이 = 2·acos(−tanφ·tanδ)/15 시간',
           '지구 궤도 이심률 0.0167(NASA): 근일점에서 원일점보다 햇빛 약 7% 많음']
 META = {
  'en': {'channel': 'beatscience', 'lang': 'en', 'title': 'What if Earth had 0° tilt? No more seasons', 'series': 'What If', 'ep': 26,
         'hook': 'Stand Earth’s axis straight up and summer and winter disappear: the noon Sun sits at the same height every day.',
-        'body': [f'Today Earth is tilted 23.4°. In New York the noon Sun swings from about {noon_alt(NY, -TILT):.0f}° to {noon_alt(NY, TILT):.0f}°.', f'With no tilt it would sit at about {noon_alt(NY, 0):.0f}° every day, and every place would get about 12 hours of daylight.',
+        'body': [f'Today Earth is tilted 23.4°. In New York the noon Sun swings from about {noon_alt(NY, -TILT):.0f}° to {noon_alt(NY, TILT):.0f}°.', f'With no tilt it would sit at about {noon_alt(NY, 0):.0f}° every day, and everywhere except the poles would get about 12 hours of daylight.',
                  'At the poles the Sun would just circle the horizon all year. Only Earth’s slightly oval orbit would change sunlight, by about 7%.', 'Simplified visuals for education. All art and music are made with code.'],
         'next': 'What If #27: What if you drove a Mars rover live?', 'bonus': 'Earth is actually closest to the Sun in early January.', 'question': 'Which season would you keep forever?',
         'extra_tags': ['earth tilt', 'no seasons', 'axial tilt'], 'sources': SRC_EN},
  'ko': {'channel': 'whatif_ko', 'title': '자전축 기울기가 0°면? 계절이 사라져요', 'series': '만약에', 'ep': 26,
         'hook': '지구 자전축을 똑바로 세우면 여름과 겨울이 사라져요. 한낮의 해가 날마다 같은 높이에 떠요.',
-        'body': [f'지금 지구는 23.4° 기울어 있어요. 서울의 한낮 해는 약 {noon_alt(SE, -TILT):.0f}°에서 {noon_alt(SE, TILT):.0f}°까지 오르내려요.', f'기울기가 0°면 1년 내내 약 {noon_alt(SE, 0):.0f}°, 어디서나 낮이 약 12시간이에요.',
+        'body': [f'지금 지구는 23.4° 기울어 있어요. 서울의 한낮 해는 약 {noon_alt(SE, -TILT):.0f}°에서 {noon_alt(SE, TILT):.0f}°까지 오르내려요.', f'기울기가 0°면 1년 내내 약 {noon_alt(SE, 0):.0f}°, 극지방 말고는 어디서나 낮이 약 12시간이에요.',
                  '극지방에선 해가 1년 내내 지평선을 따라 돌아요. 타원 궤도 때문에 햇빛이 약 7% 달라질 뿐이에요.', '이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.'],
         'next': '만약에 #27 화성 탐사차를 실시간으로 운전하면?', 'bonus': '지구는 사실 1월 초에 태양과 가장 가까워요.', 'question': '1년 내내 두고 싶은 계절은?',
         'extra_tags': ['자전축', '계절'], 'sources': SRC_KO},
