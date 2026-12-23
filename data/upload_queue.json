@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T19:02:33+00:00",
+ "updated": "2026-12-23T19:07:46+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1807,33 +1807,6 @@
    "added": "2026-12-23T02:53:41+00:00"
   },
   {
-   "id": "bsci-whatif10-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif10/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif10/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif10/thumb.png",
-   "title": "What if you traveled at light speed? 7.5 laps a second",
-   "description": "At light speed you would lap Earth 7.5 times every second and reach the Moon in 1.28 seconds.\n\nSunlight takes 8 min 19 s to reach us, and about 4 h 10 min to reach Neptune.\nThe nearest star, Proxima Centauri, is about 4.25 light-years away. Crossing the Milky Way takes about 100,000 years.\nThe catch: nothing with mass can reach light speed. At 99.99%, your clock runs about 71x slower, so the trip to Proxima feels like 22 days.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #11: What if we built a space elevator?\n\nSubscribe so you never miss the next one.\n\nSources\n• Speed of light: 299,792.458 km/s (exact, SI definition)\n• NASA planetary fact sheets: Moon 384,400 km, 1 AU 149.6 million km, Jupiter 5.20 AU, Neptune 30.07 AU\n• NASA: Proxima Centauri is about 4.25 light-years away (4.2465 ly); the Milky Way is about 100,000 light-years across\n• Special relativity: time dilation factor 1/sqrt(1 - v²/c²) = 70.7 at 99.99% of c\n\n#lightspeed #speedoflight #whatif #science #space",
-   "tags": [
-    "light speed",
-    "speed of light",
-    "time dilation",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
    "id": "bsci-whatif11-en",
    "source": "whatif_en",
    "lang": "en",
@@ -3470,13 +3443,22 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T18:02:52+00:00",
-   "channel": "bodyscience",
-   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요",
-   "uploaded_at": "2026-12-23T19:02:13+00:00",
-   "method": "google",
    "youtube_id": "Yn64E-_D3Ao",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/Yn64E-_D3Ao"
+   "youtube_url": "https://youtube.com/shorts/Yn64E-_D3Ao",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T19:02:13+00:00",
+   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 35,
+    "is_short": true,
+    "at": "2026-12-23T19:07:44+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "body-bs02_pruney_fingers",
@@ -3542,12 +3524,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T18:02:52+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-23T19:02:33+00:00",
-   "method": "google",
    "youtube_id": "rcRLkuWaYoQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/rcRLkuWaYoQ"
+   "youtube_url": "https://youtube.com/shorts/rcRLkuWaYoQ",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T19:02:33+00:00",
+   "stats": {
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 28,
+    "is_short": true,
+    "at": "2026-12-23T19:07:44+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "dp-ep003-keyboard",
@@ -4089,6 +4080,39 @@
     "at": "2026-12-23T19:02:11+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif10-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif10/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif10/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif10/thumb.png",
+   "title": "What if you traveled at light speed? 7.5 laps a second",
+   "description": "At light speed you would lap Earth 7.5 times every second and reach the Moon in 1.28 seconds.\n\nSunlight takes 8 min 19 s to reach us, and about 4 h 10 min to reach Neptune.\nThe nearest star, Proxima Centauri, is about 4.25 light-years away. Crossing the Milky Way takes about 100,000 years.\nThe catch: nothing with mass can reach light speed. At 99.99%, your clock runs about 71x slower, so the trip to Proxima feels like 22 days.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #11: What if we built a space elevator?\n\nSubscribe so you never miss the next one.\n\nSources\n• Speed of light: 299,792.458 km/s (exact, SI definition)\n• NASA planetary fact sheets: Moon 384,400 km, 1 AU 149.6 million km, Jupiter 5.20 AU, Neptune 30.07 AU\n• NASA: Proxima Centauri is about 4.25 light-years away (4.2465 ly); the Milky Way is about 100,000 light-years across\n• Special relativity: time dilation factor 1/sqrt(1 - v²/c²) = 70.7 at 99.99% of c\n\n#lightspeed #speedoflight #whatif #science #space",
+   "tags": [
+    "light speed",
+    "speed of light",
+    "time dilation",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T19:07:46+00:00",
+   "method": "google",
+   "youtube_id": "OBjxE0bJtXY",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/OBjxE0bJtXY"
   }
  ]
 }
