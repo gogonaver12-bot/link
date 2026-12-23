@@ -41,7 +41,7 @@ ep(42, "bell13", "종이 13번 울리면 숨어야 하는 마을", ["종이 13�
 
 ep(43, "teleport5cm", "순간이동 능력인데 딱 5cm만 간다", ["순간이동 능력인데", "딱 5cm"], "5cm 순간이동", "upbeat", ["쓸모 있다", "쓸모없다"],
    ["능력", "웃긴", "반전"], "순간이동 능력을 뽑았는데 5cm만 움직인다", ["5cm", "순간이동"], [
-   ("narr", "능력 뽑기에서 순간이동이 나왔다.", h_draw(HALL, "newbie", "light", face="laugh"), {"sfx": ["chime", "whoosh"]}),
+   ("narr", "능력 뽑기에서 순간이동이 나왔다.", h_close(HALL, "newbie", "light", "laugh"), {"sfx": ["chime", "whoosh"]}),
    ("narr", "그런데 한 번에 딱 5센티미터만 간다.", med(D, "newbie", "shock", side=0.4), {"sfx": ["whoosh"]}),
    ("rank", "푸하하, 그게 무슨 순간이동이야!", talk(D, "ranker", "newbie", "laugh", "sad", "point"), {"speaker": "랭커"}),
    ("narr", "다들 배를 잡고 웃었다.", group(D, "newbie", "laugh", "sad"), {"sfx": ["laugh"]}),

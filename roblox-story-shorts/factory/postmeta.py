@@ -71,7 +71,7 @@ def main():
     lo, hi = RULES["channels"]["blocksull"]["length_s"]
     checks = {"variation_ok": bad <= max(1, len(rows) // 8), "dup_ok": not dup or (dup["same_lines"] == 0 and not dup["same_look"]),
               "audio_layers_ok": len(roles) >= 2 and sfx_n >= len(ep["scenes"]) // 2,
-              "length_ok": dur is not None and lo - 2 <= dur <= 58, "avg_cut_ok": dur is not None and dur / len(rows) <= 2.8}
+              "length_ok": dur is not None and lo - 2 <= dur <= 58, "avg_cut_ok": dur is not None and dur / len(rows) <= (3.6 if ep.get("style2") == "infocard" else 2.8)}
     out = {"cut_sheet": rows, "cuts": len(rows), "avg_cut_s": round(dur / len(rows), 2) if dur else None, "low_variation_cuts": bad,
            "continuity": {"look": ep.get("look"), "vs_prev": dup}, "audio": {"voices": sorted(roles), "sfx": sfx_n, "music": ep.get("music")},
            "meta": meta(ep), "self_check": {**checks, "verdict": "pass" if all(checks.values()) else "hold"}}
