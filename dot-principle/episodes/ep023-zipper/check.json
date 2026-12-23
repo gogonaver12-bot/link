@@ -1,0 +1,45 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -1.5,
+ "frames": 835,
+ "longest_still_frames": 8,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "YKK는 1초에 지퍼 약 222개(1년 70억 개 ÷ 1년의 초)",
+   "calc": "7e9/(365*24*3600)",
+   "value": 221.969
+  },
+  {
+   "claim": "1초에 25cm로 당기면(가정) 1.5mm마다 한 번 물림 = 한 번에 0.006초",
+   "calc": "1.5/250",
+   "value": 0.006
+  },
+  {
+   "claim": "1초에 25cm면 이빨 약 167번 물림",
+   "calc": "250/1.5",
+   "value": 166.667
+  },
+  {
+   "claim": "느린 화면 1/89 속도(물림 4번 = 4박, 112bpm)",
+   "calc": "(4*60/112)/(4*1.5/250)",
+   "value": 89.286
+  },
+  {
+   "claim": "그림 지퍼 45mm에 이빨 30개(한 줄 3mm 간격 × 2줄)",
+   "calc": "2*45/3",
+   "value": 30.0
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.6,
+  "kick_offset_ms": -10.7,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

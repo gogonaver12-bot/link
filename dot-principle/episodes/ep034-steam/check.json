@@ -1,0 +1,55 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -1.5,
+ "frames": 830,
+ "longest_still_frames": 2,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "225psi = 약 15.5bar",
+   "calc": "225*0.0689476",
+   "value": 15.513
+  },
+  {
+   "claim": "기관차 + 텐더 = 약 128톤",
+   "calc": "73.3+54.6",
+   "value": 127.9
+  },
+  {
+   "claim": "시속 100km, 동륜 지름 1.829m면 1초에 칙 약 19번(바퀴 1초에 4.84바퀴 x 4)",
+   "calc": "4*(100/3.6)/(3.14159265*1.829)",
+   "value": 19.337
+  },
+  {
+   "claim": "느린 화면 1/11 속도(바퀴 한 바퀴 = 104bpm 한 마디, 실제 시속 100km 기준)",
+   "calc": "(4*60/104)/(3.14159265*1.829/(100/3.6))",
+   "value": 11.156
+  },
+  {
+   "claim": "밸브 단면 1/22 속도(바퀴 한 바퀴 = 두 마디)",
+   "calc": "(8*60/104)/(3.14159265*1.829/(100/3.6))",
+   "value": 22.312
+  },
+  {
+   "claim": "실제 속도 화면은 한 마디에 바퀴 11바퀴로 그림 = 시속 약 99km(반복 재생 이음새를 맞추려고), 이때 칙은 1초에 약 19.1번",
+   "calc": "11*3.14159265*1.829/(4*60/104)*3.6",
+   "value": 98.601
+  },
+  {
+   "claim": "밸브 그림 가정: 밸브 행정 160mm, 랩 38mm, 리드 6mm(사점에서 밸브가 랩+리드만큼 열림)",
+   "calc": "80*2",
+   "value": 160
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.56,
+  "kick_offset_ms": -13.2,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "loudness_lufs": -14.4,
+ "true_peak_db": -1.3,
+ "frames": 840,
+ "longest_still_frames": 5,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "그림의 펜: 멈춤 자리 8칸(돌기 4개 × 긴 홈/짧은 홈) → 딸깍 한 번 360°/8 = 45° = 1/8바퀴",
+   "calc": "360/8",
+   "value": 45.0
+  },
+  {
+   "claim": "8번 딸깍하면 한 바퀴(45° × 8)",
+   "calc": "45*8",
+   "value": 360
+  },
+  {
+   "claim": "심 나오는 길이 = 긴 홈 멈춤 높이 - 짧은 홈 멈춤 높이 = 106.5 - 103.0 = 3.5mm (버튼 높이 차이와 같음)",
+   "calc": "106.5-103.0",
+   "value": 3.5
+  },
+  {
+   "claim": "실제 누름 약 0.1초(가정)를 2박(120bpm, 1초)으로 보여 줌 → 1/10 속도",
+   "calc": "(2*60/120)/0.1",
+   "value": 10.0
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.83,
+  "kick_offset_ms": 9.4,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

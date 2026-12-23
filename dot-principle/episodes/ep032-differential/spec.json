@@ -1,0 +1,66 @@
+{
+ "id": "ep032-differential",
+ "topic": "차동기어(오픈 디퍼렌셜) 원리",
+ "group": "자동차 속",
+ "series": "자동차 속",
+ "episode_module": "ep3_differential",
+ "song": {
+  "bpm": 112.0,
+  "bars": 13,
+  "style": "drive",
+  "seed": 753,
+  "use_shared_beat": true,
+  "from": "beats/f-differential"
+ },
+ "thumb": {
+  "frame": 520,
+  "line1": "바퀴 속도가",
+  "line2": "왜 다를까?"
+ },
+ "title": "차동기어, 90도 돌면 바깥 바퀴가 2.5m 더 간다? | 원리 #32",
+ "description": [
+  "다음 원리: 자동변속기는 어떻게 혼자 기어를 바꿀까?",
+  "",
+  "차가 90도 꺾으면 바깥 바퀴는 안쪽 바퀴보다 '차 폭 × π/2'만큼 더 굴러갑니다. 뒤 트레드 1,598mm 차라면 약 2.5m.",
+  "그런데 엔진 힘은 드라이브축 하나로 옵니다. 피니언이 링기어(지름 약 190mm)를 돌리고, 링기어에 붙은 캐리어 안에 스파이더 기어 2개와 사이드 기어 2개가 들어 있어요.",
+  "직진할 땐 스파이더가 제자리에서 돌지 않고 통째로 같이 돌아 두 바퀴 속도가 같습니다. 코너에선 스파이더가 핀 위에서 돌며 바깥은 빨라지고 안쪽은 느려지지만, 두 바퀴 평균은 늘 링기어 속도예요(예: 반지름 5m 코너에서 116%와 84%).",
+  "반전: 오픈 디퍼렌셜은 양쪽에 늘 같은 토크를 줍니다. 한쪽이 빙판이면 그 바퀴가 버틸 수 있는 만큼만 양쪽에 가서, 빙판 바퀴는 헛돌고(링기어의 2배 속도) 반대쪽은 멈춥니다.",
+  "",
+  "HOW AN OPEN DIFFERENTIAL WORKS",
+  "Pinion drives the ring gear and carrier; two spider gears on a cross pin drive two side gears. Straight: spiders don't spin. Turning: they spin so the outer wheel speeds up and the inner slows, average = ring speed. Equal torque both sides, so one wheel on ice just spins.",
+  "",
+  "실제 비율 기준: Ford 7.5인치 액슬(Mustang). 이해를 돕기 위해 단순화한 그림입니다(하이포이드 오프셋 없이 직선 베벨 기어, 베어링·심 생략, 잇수 41/11·16/10과 코너 반지름 5m는 예시). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {"claim": "Ford 7.5인치 액슬: 링기어 지름 7.5인치(190.5mm), 액슬축 28스플라인 1.21인치(30.7mm), 액슬 튜브 2.80인치, Mustang 1979-2011 사용, 기어비 중 3.73 있음", "source": "https://www.therangerstation.com/tech/ford-7-5-inch-rear-axle-history-specs", "calc": null},
+  {"claim": "링기어 지름(mm)", "source": "계산", "calc": "7.5*25.4"},
+  {"claim": "그림의 잇수 링 41 / 피니언 11 = 3.73:1(예시)", "source": "계산", "calc": "41/11"},
+  {"claim": "Ford 7.5 오픈 디퍼렌셜 안: 사이드 기어 2개, 피니언(스파이더) 기어 2개, 크로스 핀", "source": "https://americanmuscle.com/usa-standard-gear-mustang-open-differential-standard-spider-gear-set-zikf75-s-28.html", "calc": null},
+  {"claim": "2010 Ford Mustang V6: 뒤 트레드 62.9인치, 타이어 P215/60R17", "source": "https://www.edmunds.com/ford/mustang/2010/st-101142273/features-specs", "calc": null},
+  {"claim": "90도 꺾으면 바깥 바퀴가 안쪽보다 더 가는 거리 = 트레드 × π/2 (m, 반지름과 상관없음)", "source": "계산", "calc": "3.14159/2*62.9*0.0254"},
+  {"claim": "P215/60R17 타이어 지름(mm)", "source": "계산", "calc": "17*25.4+2*215*0.60"},
+  {"claim": "60km/h에서 바퀴(직진 시 링기어도) 1초에 도는 바퀴 수", "source": "계산", "calc": "(60/3.6)/(3.14159*0.6898)"},
+  {"claim": "느린 화면 1/16 속도 (링기어 1바퀴 = 4박, 112bpm, 60km/h 기준)", "source": "계산", "calc": "(4*60/112)*(60/3.6)/(3.14159*0.6898)"},
+  {"claim": "반지름 5m(예시) 코너: 바깥 바퀴 속도 = 링기어의 116%", "source": "계산", "calc": "(5+0.799)/5"},
+  {"claim": "반지름 5m(예시) 코너: 안쪽 바퀴 속도 = 링기어의 84%", "source": "계산", "calc": "(5-0.799)/5"},
+  {"claim": "평균 (116+84)/2 = 100%: 디퍼렌셜에서 한 축 속도는 다른 두 축 속도의 평균(링기어 = 두 바퀴 평균)", "source": "https://en.wikipedia.org/wiki/Differential_(mechanical_device)", "calc": null},
+  {"claim": "코너에서 바깥 바퀴가 안쪽 바퀴보다 더 먼 거리를 가야 한다", "source": "https://en.wikipedia.org/wiki/Differential_(mechanical_device)", "calc": null},
+  {"claim": "오픈 디퍼렌셜은 늘 양쪽 바퀴에 같은 토크를 준다. 한쪽이 빙판이면 미끄러지는 바퀴가 버티는 작은 토크만 반대쪽에도 간다", "source": "https://auto.howstuffworks.com/differential3.htm", "calc": null},
+  {"claim": "한쪽 바퀴가 멈추면 다른 쪽은 링기어의 2배 속도 (두 바퀴 평균 = 링기어)", "source": "계산", "calc": "2*1-0"},
+  {"claim": "코너에서 스파이더 회전(캐리어 기준) = 사이드 기어 속도 차 × 16/10 (그림 잇수 예시)", "source": "계산", "calc": "0.16*16/10"}
+ ],
+ "tags": ["차동기어", "디퍼렌셜", "자동차원리", "픽셀아트", "howitworks"],
+ "pinned_comment": "덤: 차를 들어 올린 채 기어를 넣어 드라이브축을 붙잡고(캐리어 정지) 한쪽 뒷바퀴를 손으로 돌리면, 반대쪽 바퀴는 거꾸로 돌아요. 스파이더가 방향을 뒤집거든요. 여러분 차는 앞바퀴굴림인가요, 뒷바퀴굴림인가요? 👇",
+ "next": "자동변속기는 어떻게 혼자 기어를 바꿀까?",
+ "cut_sheet": [
+  {"seg": "real", "bars": 1, "camera": "앞-왼쪽 아이소 30° 절개도(하우징 위 걷어냄, 캐리어 앞 절반 절개), 5% 밀어 들어감", "transition": "첫 화면부터 움직임(끝 박에서 같은 구도·같은 위상으로 반복 이음)", "accent": "박마다 링·피니언 접점 → 바깥 축 → 가운데 → 안쪽 축에 별, 링기어 톱니 틱 1초 15번(60km/h 실제 속도, 3장 겹쳐 흐림)"},
+  {"seg": "parts", "bars": 2, "camera": "힘의 길 따라 2박마다 확대 체인: 피니언 → 링기어 → 캐리어 속 → 액슬 전체(박 직후 0.5박 이징)", "transition": "매치 컷(같은 각도에서 줌)", "accent": "2박마다 부품 이름표 교체 + 그 부품 물림점에 별, 쿵·딸깍 교대"},
+  {"seg": "straight", "bars": 2, "camera": "캐리어 중간 확대 고정, 박마다 1px 끄덕임", "transition": "하드 컷", "accent": "박마다 위·아래 스파이더 번갈아 별 + 초록 원 퍼짐(스파이더 등 흰 점이 안 돎), 속도 막대 3줄 100%"},
+  {"seg": "turn_wide", "bars": 2, "camera": "앞에서 위로 30° 넓은 화면(액슬은 아래, 바퀴 자국이 위로), 0.45박 줌 아웃으로 시작", "transition": "사운드 리드인(타이어 끽)", "accent": "박마다 바깥·안쪽 바퀴 접지점에 번갈아 별 + 끽 소리, 각도 계기 90°에서 노란 별"},
+  {"seg": "turn_gears", "bars": 2, "camera": "캐리어 더 확대, 4박째 박 위에서 펀치 줌(130 → 105mm)", "transition": "하드 컷", "accent": "박마다 스파이더 별 + 노란 점 회전, 막대가 84/100/116으로 갈라짐, 4박째 '평균 = 100%'"},
+  {"seg": "ice", "bars": 2, "camera": "디퍼렌셜 + 빙판 위 오른쪽 바퀴 아이소, 느린 흔들림, 0.4박 휙 이동으로 시작", "transition": "하드 컷 + 첫 박 쿵(반전)", "accent": "박마다 얼음 바퀴·가운데·왼쪽 바퀴에 별, 얼음 가루 튐, 휙 소리; 뒤 4박은 토크 막대(양쪽 똑같이 조금)"},
+  {"seg": "sum", "bars": 1, "camera": "액슬 전체 대각선(바닥 줄눈이 코너 따라 돎), 느린 흔들림", "transition": "하드 컷", "accent": "박마다 가운데·바깥·가운데·안쪽 순서로 별, 116%·100%·84% 표"},
+  {"seg": "end", "bars": 1, "camera": "첫 화면 구도(아이소), 구독 판 앞 3박, 끝 1박은 첫 장면 반복", "transition": "끝 박 루프", "accent": "구독·좋아요 딸깍 박, 끝 박에 실제 속도 틱으로 이어짐"}
+ ]
+}

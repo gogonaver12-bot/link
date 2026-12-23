@@ -1,0 +1,45 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -1.3,
+ "frames": 866,
+ "longest_still_frames": 8,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "느린 화면 1/800 속도(그림 격자 한 번 훑기 6박, 108bpm, 실제 1/240초)",
+   "calc": "6*(60/108)*240",
+   "value": 800.0
+  },
+  {
+   "claim": "240Hz면 한 번 검사에 걸리는 시간(ms)",
+   "calc": "1000/240",
+   "value": 4.167
+  },
+  {
+   "claim": "실제 속도 구간 탭 빠르기: 1박에 한 번 = 1초에 1.8번",
+   "calc": "108/60",
+   "value": 1.8
+  },
+  {
+   "claim": "손가락 끝 폭 약 14mm(그림 가정, 반지름 7mm)",
+   "calc": "2*7",
+   "value": 14
+  },
+  {
+   "claim": "장갑 두께 1.5mm(가정) → 손가락이 유리에서 떨어진 거리는 유리 위 1.5mm, 유리 밑 전극까지 0.55+1.5",
+   "calc": "0.55+1.5",
+   "value": 2.05
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.12,
+  "kick_offset_ms": -10.7,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

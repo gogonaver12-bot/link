@@ -284,11 +284,19 @@ def cta_draw(a, k, age):
                 yy, xx = cys + dy * q, cxs + dx * q
                 if 0 <= yy < a.shape[0] - 2 and 0 <= xx < a.shape[1] - 2: a[yy:yy + 2, xx:xx + 2] = (254, 231, 97)
     return a
+def _fit_next(nxt, maxw=212):
+    """끝 판 둘째 줄: 판 너비(원본 약 212칸)를 넘으면 '다음 원리:'를 떼고, 그래도 넘으면 기본 문구."""
+    if not nxt: return '매일 원리 하나씩!'
+    m = lambda t: ImageDraw.Draw(Image.new('L', (1, 1))).textlength(t, font=pfont(11, True))
+    if m(nxt) <= maxw: return nxt
+    short = nxt.split(':', 1)[-1].strip()
+    if m(short) <= maxw: return short
+    return '매일 원리 하나씩!'
 def cta_text(sy, k, age, nxt=None):
     rise = int(max(0, 1 - age / 0.12) * 10) if k == 0 else 0
     Y = lambda ny: sy + (ny + rise) * SC
     out = [(CTA_NAME + ' 구독하고', SX + (CP['x0'] + CP['x1']) * SC // 2, Y(CP['y0'] + 6), (255, 216, 74), (40, 16, 0), (22, True), 1, True),
-           (nxt or '매일 원리 하나씩!', SX + (CP['x0'] + CP['x1']) * SC // 2, Y(CP['y0'] + 32), (255, 255, 255), (6, 8, 16), (11, True), 1, True)]
+           (_fit_next(nxt), SX + (CP['x0'] + CP['x1']) * SC // 2, Y(CP['y0'] + 32), (255, 255, 255), (6, 8, 16), (11, True), 1, True)]
     lx = SX + (B_LIKE[0] + 29) * SC; sx_ = SX + (B_SUB[0] + 29) * SC
     out.append(('좋아요', lx, Y(B_LIKE[2] + 10) + (6 if k == 1 and age < .12 else 0), (24, 20, 37) if k < 1 else (60, 30, 0), (0, 0, 0), (22, True), 0, False))
     out.append(('구독중' if k >= 2 else '구독', sx_, Y(B_SUB[2] + 10) + (6 if k == 2 and age < .12 else 0), (255, 255, 255), (0, 0, 0), (22, True), 0, False))

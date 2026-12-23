@@ -1,0 +1,67 @@
+{
+ "id": "ep041-airbag",
+ "topic": "자동차 에어백(운전석) 원리",
+ "group": "자동차 속",
+ "series": "자동차 속",
+ "episode_module": "ep3_airbag",
+ "song": {
+  "bpm": 136.0,
+  "bars": 16,
+  "style": "drive",
+  "seed": 112,
+  "use_shared_beat": true,
+  "from": "beats/f-airbag"
+ },
+ "thumb": {
+  "frame": 140,
+  "line1": "에어백",
+  "line2": "0.03초 만에?"
+ },
+ "title": "에어백은 어떻게 0.03초 만에 부풀까? | 원리 #41",
+ "description": [
+  "다음 원리: 매일 원리 하나씩!",
+  "",
+  "충돌하면 차 속 가속도 센서(MEMS)가 급감속을 느끼고, 에어백 제어기가 '진짜 충돌인지' 판단합니다. 실제 사고 기록(EDR) 연구에서 운전석 1단계 점화 시각의 중앙값은 약 15ms였습니다.",
+  "점화 신호(전류)가 들어오면 점화기가 터지고, 인플레이터 속 가스 발생기가 가스를 만들어 필터를 지나 구멍으로 뿜습니다. 가스는 접힌 나일론 백을 펴서 핸들 커버를 찢고 나옵니다. 백이 부푸는 데 약 20~30ms, NHTSA 표현으로 '1/20초보다 빠르게' 부풉니다.",
+  "반전: 몸이 닿을 때 백은 이미 뒤쪽 배출 구멍으로 가스를 빼는 중입니다. 탱탱한 공처럼 튕겨내지 않고, 빠지면서 받아내야 푹신하게 멈추니까요.",
+  "원리: 충격량 = 힘 × 시간. 멈추는 시간을 늘리고 넓은 면으로 받으면 같은 충격량이라도 힘이 작아집니다(그림의 10ms vs 50ms, 5배는 예시).",
+  "같은 순간 안전띠 프리텐셔너도 띠를 확 당겨 느슨함을 없앱니다. 에어백은 안전띠와 함께 쓰도록 만든 '보조' 장치예요.",
+  "",
+  "HOW AN AIRBAG WORKS",
+  "A MEMS accelerometer senses the sudden deceleration and the airbag control unit decides to fire (real-world median about 15 ms for the first stage driver bag in an EDR study). An electric igniter sets off the gas generator; gas passes a filter and unfolds the nylon bag in roughly 20-30 ms, faster than 1/20 s. The bag is already venting when you hit it, so it stretches the stopping time and spreads the force (impulse = force x time). Pretensioners tighten the belt at the same moment; airbags supplement seat belts.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(타임라인은 예시: 15ms 점화 + 30ms 부풂 = 45ms 꽉, 60ms 닿음. 충돌 속도·찌그러짐·더미 움직임은 연출, 핸들 지름 370mm·인플레이터 지름 60mm는 가정, 가스 발생기 속 화학은 생략). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {"claim": "실제 사고 EDR 기록에서 운전석 1단계 점화 중앙값 15ms(75백분위 22.5ms, 알고리즘 시작 기준)", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3256779/", "calc": null},
+  {"claim": "가스가 에어백을 약 20~30ms 만에 부풀림, 에어백 센서는 MEMS 가속도계, 배출 구멍으로 가스가 빠짐, 점화기(이니시에이터)", "source": "https://en.wikipedia.org/wiki/Airbag", "calc": null},
+  {"claim": "에어백은 1/20초보다 빠르게 부풂, 에어백은 안전띠와 함께 쓰는 보조 장치, 핸들 커버에서 10인치 이상 떨어져 앉기 권장", "source": "https://www.nhtsa.gov/airbags", "calc": null},
+  {"claim": "풀사이즈 운전석 에어백은 60~65L, 쿠션의 배출구로 가스가 빠져 부드럽게 받음", "source": "https://www.seat.com/car-terms/d/driven-and-passenger-airbags", "calc": null},
+  {"claim": "가속도 센서가 신호를 보내면 제어기가 충돌 세기에 따라 전개를 결정", "source": "https://cecas.clemson.edu/cvel/auto/systems/airbag_deployment.html", "calc": null},
+  {"claim": "가스가 나일론 백을 채움, 가장자리 작은 구멍으로 가스가 빠짐", "source": "https://www.scienceabc.com/innovation/airbags-deploy-fast-car-accident-threshold-working-mechanism-accelerometer-acu-sensor.html", "calc": null},
+  {"claim": "프리텐셔너는 충돌 때 센서 신호로 띠를 순식간에 당겨 느슨함을 없앰", "source": "https://en.wikipedia.org/wiki/Seat_belt", "calc": null},
+  {"claim": "느린 화면 1/59 속도(1박 0.441초에 실제 7.5ms)", "source": "계산", "calc": "(60/136)/0.0075"},
+  {"claim": "그림 타임라인: 15ms 점화 + 30ms 부풂 = 45ms 완전히 부풂(1/20초 = 50ms보다 빠름)", "source": "계산", "calc": "15+30"},
+  {"claim": "그림의 백 두께: 60L 타원체, 지름 680mm 가정 → 두께 약 248mm", "source": "계산", "calc": "2*0.06/(4/3*3.14159*0.34**2)*1000"},
+  {"claim": "시간 5배 → 평균 힘 1/5(충격량이 같을 때, 10ms vs 50ms 예시)", "source": "계산", "calc": "50/10"},
+  {"claim": "그림 충돌 속도 예시 15.6m/s = 시속 약 56km", "source": "계산", "calc": "15.6*3.6"},
+  {"claim": "그림 속 모든 과정(0~90ms)이 0.1초 안", "source": "계산", "calc": "90/1000"}
+ ],
+ "tags": ["에어백", "자동차", "안전띠", "작동원리", "픽셀아트"],
+ "pinned_comment": "덤: NHTSA는 에어백이 너무 가까이서 터지면 다칠 수 있어서 핸들 가운데(에어백 커버)에서 최소 10인치(약 25cm) 떨어져 앉으라고 권해요. 여러분은 운전할 때 핸들과 가슴 사이가 몇 cm쯤인가요?",
+ "next": "매일 원리 하나씩!",
+ "cut_sheet": [
+  {"seg": "real", "bars": 1, "camera": "운전석 절개도 옆면(14.5°), 승객 칸에 고정해 바닥·벽이 흘러감, 2박째 콘크리트 벽에 쾅 + 화면 흔들림", "transition": "첫 화면부터 달리는 중, 끝 박에 되감기로 첫 장면 반복 이음", "accent": "1·2박 휙(속도선), 3박 충돌 쾅+펑(별·불꽃), 4박 틱"},
+  {"seg": "sense", "bars": 1, "camera": "같은 옆면 줌인(앞부분+제어기), 제어기 확대경, 아래 ms 타임라인", "transition": "매치 컷(같은 충돌을 0ms부터 다시) + 쿵 리드인", "accent": "박마다 7.5ms 틱: 충돌→감지 파동→점화 신호 별이 전선을 달림→가스"},
+  {"seg": "inflate", "bars": 1, "camera": "핸들 클로즈업(14.5°), 가스 흐름 화살표", "transition": "하드 컷", "accent": "박마다 백 앞끝 별이 한 칸씩 커짐, 3박 45ms 꽉(초록 체크) + 펑"},
+  {"seg": "catch", "bars": 1, "camera": "위에서 본 클로즈업(30°), 머리·가슴이 백에 닿음", "transition": "하드 컷", "accent": "1박 닿음 쿵, 2~4박 배출 구멍 연기 쉭쉭"},
+  {"seg": "mems1/mems2", "bars": 2, "camera": "MEMS 칩 정면(세워 둔 칩, 위에서 본 것처럼) + 감속도 그래프", "transition": "하드 컷(틱 리드인)", "accent": "1마디: 박마다 급브레이크 작은 언덕(기준 아래, 빨간 X) / 2마디: 충돌 봉우리가 기준선 돌파, 3박 '점화!' 폭발"},
+  {"seg": "inside1/inside2", "bars": 2, "camera": "인플레이터 반 절개(45° 아이소, 30°) → 2마디째 뒤로 빠지며 백 전체", "transition": "하드 컷(지직 리드인)", "accent": "1박 전류 별, 2박 점화기 번쩍, 3박 가스 칸 주황 불, 4박 구멍 연기 / 백 부풂, 3박 커버 찢김 별"},
+  {"seg": "twist1/twist2", "bars": 2, "camera": "시험대(핸들+백+더미 상체) 앞 315°, 2마디째 화면 반반(구멍 없는 백 vs 진짜 백)", "transition": "하드 컷(쿵)", "accent": "박마다 배출 구멍 별+연기, 압력 막대 내려감 / 박마다 왼쪽 튕김 빨간 화살표, 오른쪽 체크"},
+  {"seg": "impulse1/impulse2", "bars": 2, "camera": "흐린 시험대 위 힘-시간 그래프 → 면적 비교 원판", "transition": "하드 컷", "accent": "박마다 곡선이 그려지고 꼭짓점 별, '시간 5배·힘 1/5' 표, 3박부터 원판이 넓어짐"},
+  {"seg": "belt1/belt2", "bars": 2, "camera": "뒤쪽 오른편 315°/30° 운전석, 감김 장치 확대경", "transition": "하드 컷(쿵)", "accent": "2박 감김 장치 회전(지직), 3박 띠 당김 딸깍+별, 2마디 가슴 별·머리 초록 별"},
+  {"seg": "recap", "bars": 1, "camera": "뒤쪽 315°/30°에서 실제 속도 충돌 전체", "transition": "하드 컷(휙 리드인)", "accent": "3박 쾅+펑 별, '0.1초 안'"},
+  {"seg": "end", "bars": 1, "camera": "첫 장면 구도(달리는 차 옆면), 구독 판 앞 3박, 끝 1박은 첫 장면으로 되감기", "transition": "끝 박 루프", "accent": "구독·좋아요 클릭 박"}
+ ]
+}

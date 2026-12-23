@@ -1,0 +1,52 @@
+{
+ "id": "ep039-touch",
+ "topic": "정전식 터치스크린(투영 정전용량) 원리 — 장갑 끼면 왜 안 될까",
+ "group": "전기 속",
+ "series": "전기 속",
+ "episode_module": "ep3_touch",
+ "song": {"bpm": 108.0, "bars": 13, "style": "electric", "seed": 550, "use_shared_beat": true, "from": "beats/f-touch"},
+ "thumb": {"frame": 272, "line1": "장갑 끼면", "line2": "왜 안 될까?"},
+ "title": "폰 터치, 장갑 끼면 왜 안 될까? | 원리 #39",
+ "description": [
+  "다음 원리: 자전거 기어는 왜 가볍게 해 줄까?",
+  "",
+  "스마트폰 화면 유리(두께 약 0.5~0.7mm) 바로 밑에는 눈에 안 보이는 투명 전극(ITO)이 가로줄과 세로줄로 격자를 이루고 있습니다. 줄 간격은 약 5mm.",
+  "칩이 가로줄에 차례로 전기 펄스를 보내면, 교차점마다 전기장이 세로줄로 건너가고 칩은 세로줄이 받은 양(상호 정전용량)을 잽니다.",
+  "손가락은 전기가 통하는 몸의 일부라서 그 전기장 일부를 가져갑니다. 그래서 손가락 밑 교차점의 값만 줄어들고, 칩은 그 칸을 터치 위치로 계산합니다.",
+  "이 검사를 갤럭시 S20은 1초에 240번(아이폰 X는 120번) 합니다.",
+  "반전: 장갑은 전기가 안 통하는 부도체이고 두께만큼 손가락을 유리에서 떨어뜨립니다. 값이 거의 안 바뀌어 폰은 무시합니다. 일반 플라스틱 펜도 마찬가지예요. (터치용 장갑은 손끝에 전도성 실이 들어 있어요.)",
+  "옛날 감압식(저항막) 화면은 위 막을 눌러 아래 막에 붙여야 반응해서, 장갑이나 아무 막대로도 됩니다. 대신 꾹 눌러야 하죠.",
+  "",
+  "WHY GLOVES DON'T WORK ON PHONES",
+  "Under the cover glass is a grid of transparent ITO rows and columns. The controller pulses each row and measures how much field reaches each column (mutual capacitance). A finger is a conductor connected to your body, so it steals part of that field and the reading drops at that crossing. A glove is an insulator and keeps the finger away, so almost nothing changes. Old resistive screens press two layers together, so they work with gloves.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(격자는 6x6칸만, 장갑 두께 1.5mm와 유리 아래 층 두께는 예시, 전극 두께와 전기장 변화량은 보이게 과장, 실제 폰은 터치 격자가 디스플레이 위에 바로 붙어 있기도 함). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {"claim": "상호 정전용량 센서는 가로줄·세로줄 교차점마다 축전기가 있고, 손가락이 전기장을 바꿔 상호 정전용량을 줄이며, 모든 교차점의 변화를 잴 수 있음", "source": "https://en.wikipedia.org/wiki/Capacitive_sensors", "calc": null},
+  {"claim": "장갑 낀 손가락은 감지되지 않을 수 있고 일반 스타일러스는 정전식에 못 씀, ITO 전극은 투명", "source": "https://en.wikipedia.org/wiki/Capacitive_sensors", "calc": null},
+  {"claim": "갤럭시 S20 시리즈 터치 감지 240Hz(1초에 240번)", "source": "https://mobilesyrup.com/2020/02/11/samsung-galaxy-s20-display-120hz-refresh-rate-240hz-touch-sensing/", "calc": null},
+  {"claim": "아이폰 X 터치 샘플링 120Hz", "source": "https://www.macworld.com/article/3235709/iphone-ipad/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html", "calc": null},
+  {"claim": "커버 유리(Gorilla Glass 7i) 표준 두께 0.50~0.70mm → 그림은 0.55mm", "source": "https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/Corning_Gorilla_Glass_7i_PI%20Sheet.pdf", "calc": null},
+  {"claim": "터치 센서 전극 간격 약 5mm(이상적 간격, 다이아몬드 무늬 4~10mm)", "source": "https://onlinedocs.microchip.com/oxy/GUID-A8A0085D-58D1-4E41-A07D-B93BFDE11AFE-en-US-4/GUID-69FF5E85-92B6-41AD-B363-1058F826A57D.html", "calc": null},
+  {"claim": "감압식은 두 막이 공기 틈(미세 점)으로 떨어져 있다가 누르면 붙음, 장갑 낀 손으로도 됨", "source": "https://en.wikipedia.org/wiki/Resistive_touchscreen", "calc": null},
+  {"claim": "느린 화면 1/800 속도(그림 격자 한 번 훑기 6박, 108bpm, 실제 1/240초)", "source": "계산", "calc": "6*(60/108)*240"},
+  {"claim": "240Hz면 한 번 검사에 걸리는 시간(ms)", "source": "계산", "calc": "1000/240"},
+  {"claim": "실제 속도 구간 탭 빠르기: 1박에 한 번 = 1초에 1.8번", "source": "계산", "calc": "108/60"},
+  {"claim": "손가락 끝 폭 약 14mm(그림 가정, 반지름 7mm)", "source": "계산", "calc": "2*7"},
+  {"claim": "장갑 두께 1.5mm(가정) → 손가락이 유리에서 떨어진 거리는 유리 위 1.5mm, 유리 밑 전극까지 0.55+1.5", "source": "계산", "calc": "0.55+1.5"}
+ ],
+ "tags": ["터치스크린", "정전식", "작동원리", "픽셀아트", "howitworks"],
+ "pinned_comment": "덤: 터치되는 장갑은 손끝에 은이나 구리를 섞은 전도성 실을 짜 넣어 손가락의 전기를 화면까지 이어 줘요. 여러분은 겨울에 장갑 벗고 폰 쓰나요, 터치 장갑 쓰나요?",
+ "next": "자전거 기어는 왜 가볍게 해 줄까?",
+ "cut_sheet": [
+  {"seg": "real", "bars": 1, "camera": "아이소 45° 30° 위, 책상 위 폰을 손가락 높이에서 천천히 흔들리게", "transition": "첫 화면부터 움직임, 끝 박에 같은 위상으로 반복 이음", "accent": "홀수 박 맨손 탭(파란 물결 + 아이콘 번쩍 + 초록 체크, 딸깍), 짝수 박 장갑 탭(빨간 X '반응 없음', 둔탁한 쿵)"},
+  {"seg": "layers", "bars": 2, "camera": "닫힌 층 단면 클로즈업 → 박마다 계단식 분해하며 뒤로 빠짐 → 5박째 유리가 위로 날아가고 센서 격자 위로 크레인 줌인", "transition": "하드 컷(휙 리드인)", "accent": "1마디: 두께 자·분해·유리 0.55mm·센서 0.1mm 순서 별 / 2마디: 박마다 가로줄(TX) 한 줄씩 주황으로 켜짐"},
+  {"seg": "field", "bars": 2, "camera": "옆에서 본 교차점 단면(방안지 1mm 벽), 고정 + 미세 흔들림", "transition": "매치 컷(같은 TX 전극)", "accent": "박마다 TX 주황 펄스 별 + 전기장 선 따라 흰 알갱이, 1마디는 손가락이 박마다 한 칸씩 내려옴, 2마디는 닿아서 주황 선이 손가락으로 빨려 가고 막대가 판정선 아래로(초록 '터치!')"},
+  {"seg": "scan", "bars": 3, "camera": "아이소 45° 6×6 센서 격자 위, 유령(속 비치는) 손가락", "transition": "하드 컷(틱 리드인)", "accent": "박마다 한 줄씩 스캔(주황 줄 + 측정 막대가 툭 솟음), 손가락 줄에서 빨간 낮은 막대 + 큰 별, 7박째 손가락이 옆 칸으로 옮겨 감"},
+  {"seg": "glove", "bars": 2, "camera": "field와 같은 단면 구도(비교되게), 장갑 낀 손가락 → 7박째 플라스틱 펜", "transition": "매치 컷(같은 단면)", "accent": "박마다 장갑 눌림 + 빨간 X '무시', 전기장 선은 그대로, 1.5mm 두께 자"},
+  {"seg": "resist", "bars": 1, "camera": "같은 높이의 감압식 단면(방안지 벽)", "transition": "하드 컷(쿵 리드인)", "accent": "박마다 장갑이 위 막을 꾹 눌러 아래 막에 붙음 → 접점 별 + 양쪽으로 흐르는 노란 전기 알갱이"},
+  {"seg": "end", "bars": 2, "camera": "오프닝 구도로 돌아옴, 2마디째 손가락이 떠서 천천히(구독 판 뒤 차분), 끝 1박은 첫 장면과 같은 위상", "transition": "끝 박 루프", "accent": "1마디 맨손/장갑 탭 박, 2마디 구독·좋아요 클릭 박"}
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "id": "ep038-speaker",
+ "topic": "스피커는 어떻게 소리를 낼까? (보이스 코일·자석·콘·로런츠 힘·우퍼/트위터·다이내믹 마이크)",
+ "group": "전기 속",
+ "series": "원리 #38 · 전기 속",
+ "episode_module": "ep3_speaker",
+ "song": {
+  "bpm": 124.0,
+  "bars": 14,
+  "style": "electric",
+  "seed": 117,
+  "use_shared_beat": true,
+  "from": "beats/f-speaker"
+ },
+ "thumb": {
+  "frame": 245,
+  "line1": "스피커 속엔",
+  "line2": "자석과 코일?"
+ },
+ "title": "스피커는 어떻게 울릴까? 전기의 0.5%만 소리 | 원리 #38",
+ "description": [
+  "스피커 속에는 링 모양 자석과, 그 틈에 떠 있는 작은 코일(보이스 코일)이 있습니다. 앰프가 노래를 교류 전기로 바꿔 코일에 흘리면, 자기장과 전류가 만나 코일을 앞뒤로 미는 힘(로런츠 힘)이 생겨요.",
+  "코일은 종이 콘에 붙어 있어서 콘이 함께 움직이고, 콘이 공기를 밀었다 당겼다 하며 빽빽한 곳(압축)과 듬성한 곳(팽창)이 번갈아 퍼집니다. 그게 소리예요. 바깥 고무 테(서라운드)와 노란 물결 천(스파이더)이 콘을 가운데로 잡아 줍니다.",
+  "기준으로 그린 6.5인치 우퍼는 콘 지름 약 13.4cm, 코일 지름 25.7mm, 자기 틈 높이 6mm. 1W를 넣으면 코일을 미는 힘은 약 2.4N입니다(BL 5.98T·m × 전류 약 0.41A).",
+  "54Hz 저음 물결 하나의 길이는 약 6.4m. 그래서 저음은 큰 우퍼가, 2,000~20,000Hz 고음은 25mm짜리 작은 트위터가 맡아요.",
+  "반전: 다이내믹 마이크도 똑같은 구조입니다. 소리가 진동판과 코일을 흔들면, 거꾸로 코일에 전기가 생겨요.",
+  "그리고 이 우퍼(감도 88.5dB, 1W/1m)에서 실제 소리가 되는 건 전기의 약 0.5%. 나머지 99% 넘게는 코일을 데우는 열이 됩니다.",
+  "",
+  "HOW DOES A SPEAKER WORK?",
+  "An amplifier sends the music as AC current through a voice coil sitting in a magnet's gap. Field x current = a force (Lorentz force) that pushes the coil and its paper cone in and out, squeezing and stretching the air into sound waves. The surround and spider keep it centred. Big woofers do bass, small tweeters (about 2-20 kHz) do treble. A dynamic microphone is the same build in reverse. This 6.5-inch woofer turns only about 0.5% of the power into sound; the rest is heat.",
+  "",
+  "우퍼 치수는 실제 데이터시트(Peerless SDS 6.5인치) 비율로 그렸고, 자석·통 크기는 흔한 값이에요. 느린 구간의 움직임과 물결 간격은 보기 쉽게 크게 그렸습니다. Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "트위터는 대략 2,000~20,000Hz를 맡는다(1초에 최대 약 2만 번 떨림)",
+   "source": "https://en.wikipedia.org/wiki/Tweeter",
+   "calc": null
+  },
+  {
+   "claim": "돔 트위터는 19~38mm, 25mm(1인치)가 가장 흔함",
+   "source": "https://en.wikipedia.org/wiki/Tweeter",
+   "calc": null
+  },
+  {
+   "claim": "기준 우퍼(Peerless SDS 6.5인치 830657): 유효 콘 지름 13.4cm, Sd 141cm², 보이스 코일 지름 25.73mm, 자기 틈 높이 6mm, Xmax 3.5mm, BL 5.98T·m, Re 6.05Ω, 감도 88.5dB(1W/1m)",
+   "source": "https://img.audiomania.ru/data/peerless_sds_6-5_8_ohm_830657.pdf",
+   "calc": null
+  },
+  {
+   "claim": "1W를 넣을 때 전류 I = √(1/6.05) ≈ 0.41A",
+   "source": "계산",
+   "calc": "(1/6.05)**0.5"
+  },
+  {
+   "claim": "그때 코일을 미는 힘 F = BL × I ≈ 2.4N",
+   "source": "계산",
+   "calc": "5.98*(1/6.05)**0.5"
+  },
+  {
+   "claim": "감도 → 효율: η = 10^((감도 − 112)/10)",
+   "source": "https://sengpielaudio.com/calculator-efficiency.htm",
+   "calc": null
+  },
+  {
+   "claim": "이 우퍼 효율 약 0.45%(≈0.5%), 나머지 99% 넘게는 열",
+   "source": "계산",
+   "calc": "10**((88.5-112)/10)*100"
+  },
+  {
+   "claim": "보통 가정용 스피커는 앰프 전기의 약 1%만 소리로 바뀜",
+   "source": "https://en.wikipedia.org/wiki/Loudspeaker",
+   "calc": null
+  },
+  {
+   "claim": "다이내믹 스피커는 다이내믹 마이크와 같은 기본 구조, 마이크의 반대로 작동",
+   "source": "https://en.wikipedia.org/wiki/Loudspeaker",
+   "calc": null
+  },
+  {
+   "claim": "다이내믹(무빙 코일) 마이크는 진동판 뒤에 코일, 둘레에 자석 — 스피커처럼 만들어짐",
+   "source": "https://www.neumann.com/fr-be/what-is-a-dynamic-microphone/",
+   "calc": null
+  },
+  {
+   "claim": "스파이더는 콘·코일을 아래 프레임에 이어 되돌리는 힘의 대부분을 줌, 서라운드는 고무나 폼",
+   "source": "https://en.wikipedia.org/wiki/Loudspeaker",
+   "calc": null
+  },
+  {
+   "claim": "이 노래 킥 바닥음 약 54Hz (beat.wav FFT 측정, 킥 뒤 30~150ms 창)",
+   "source": "측정: beats/f-speaker/beat.wav",
+   "calc": null
+  },
+  {
+   "claim": "느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(124bpm, 0.4839초)으로 → 약 1/26 속도",
+   "source": "계산",
+   "calc": "0.4839*54"
+  },
+  {
+   "claim": "54Hz 소리 물결 하나 길이(파장) ≈ 343/54 ≈ 6.4m (20°C 공기, 소리 343m/s)",
+   "source": "계산",
+   "calc": "343/54"
+  },
+  {
+   "claim": "자석(페라이트 링 100×50×15mm)·통(200×330×240mm) 크기는 흔한 값으로 그린 가정(자막에 쓰지 않음)",
+   "source": "가정",
+   "calc": null
+  }
+ ],
+ "tags": [
+  "스피커",
+  "작동원리",
+  "자석",
+  "전자기",
+  "픽셀아트"
+ ],
+ "pinned_comment": "덤: 스피커를 앰프 없이 마이크 단자에 꽂고 대고 말하면, 아주 작지만 진짜로 소리가 녹음돼요. 구조가 다이내믹 마이크와 같거든요. 여러분 방 스피커는 우퍼·트위터 2개짜리인가요, 하나짜리인가요?",
+ "next": "장갑 끼면 폰이 왜 안 될까?",
+ "headline_fact": "6.5인치 우퍼(감도 88.5dB)에서 소리가 되는 건 전기의 약 0.5% — 99% 넘게는 열",
+ "twist": "다이내믹 마이크는 스피커와 똑같은 구조: 소리가 코일을 흔들면 거꾸로 전기가 생긴다",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "2 (0~3.9s)",
+   "camera": "위 30°·45° 대각에서 반으로 자른 2웨이 스피커(우퍼 반 단면 + 트위터), 한 마디 주기로 살짝 숨쉼",
+   "transition": "첫 프레임부터 콘 떨림 + 훅 자막(소리 리드인: 노래 인트로)",
+   "accent": "노래 킥·박 시각(song.json)으로 콘이 실제 Xmax 3.5mm 안에서 떨림(54Hz는 30fps보다 빨라 칸마다 앞뒤 흐림), 박마다 콘 노란 테 + 별 + 앰프 신호 파형"
+  },
+  {
+   "seg": "parts",
+   "bars": "2 (3.9~7.7s)",
+   "camera": "통 안 우퍼로 1박 동안 파고들며 옆 단면(위 14.5°)으로 회전, 통은 사라지고 우퍼만",
+   "transition": "매치 컷(같은 우퍼 단면)",
+   "accent": "박마다 부품 하나씩 노란 테 + 이름표 + 딸깍(콘→서라운드→스파이더→코일→자석→폴피스→상판→자기 틈), 콘이 박에 톡"
+  },
+  {
+   "seg": "force",
+   "bars": "2 (7.7~11.6s)",
+   "camera": "자기 틈 위쪽 반으로 1박 푸시 인(9칸/mm, 정면 옆 0°)",
+   "transition": "푸시 인 + 웅(54Hz 교류 buzz) 리드인",
+   "accent": "박에 콘 최대·힘 화살표 최대 + 별, 반 박마다 코일 ⊙/⊗ 전류 방향 뒤집힘, 그래프(전류·콘 위치)"
+  },
+  {
+   "seg": "air",
+   "bars": "2 (11.6~15.5s)",
+   "camera": "우퍼 옆 단면으로 빠지며 앞 공기 칸 넓게(0.95칸/mm)",
+   "transition": "풀 아웃 + 휙",
+   "accent": "박마다 콘이 앞으로 최대 → 새 압축 띠가 출발(흰 알갱이·밝은 띠), 4박째부터 파장 자 6.4m"
+  },
+  {
+   "seg": "mic",
+   "bars": "2 (15.5~19.4s)",
+   "camera": "다이내믹 마이크 머리 옆 단면(1.6칸/mm) + 캡슐 확대경",
+   "transition": "하드 컷(쉭) — 소리가 반대 방향(오른쪽→왼쪽)으로 들어옴",
+   "accent": "박마다 압축이 진동판에 도착해 진동판·코일 번쩍 + 별, 케이블 따라 전기 알갱이, 출력 전압 그래프"
+  },
+  {
+   "seg": "size",
+   "bars": "2 (19.4~23.2s)",
+   "camera": "자르지 않은 스피커 정면 대각(위 30°)",
+   "transition": "하드 컷(쿵)",
+   "accent": "앞 마디: 우퍼가 박마다 크게 한 번(큰 고리 물결, 쿵), 뒤 마디: 트위터 돔 빠른 떨림(작은 고리 촘촘, 높은 틱 연타)"
+  },
+  {
+   "seg": "heat",
+   "bars": "1 (23.2~25.2s)",
+   "camera": "코일·자기 틈 단면(2.4칸/mm)",
+   "transition": "하드 컷(쉭)",
+   "accent": "박마다 코일이 빨갛게 더 달아오름 + 열 아지랑이, 전기 100 → 소리 0.5 / 열 99.5 막대, 큰 0.5% 숫자 별"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (25.2~27.1s)",
+   "camera": "처음 장면(반 단면 스피커)으로 돌아가 잔잔한 떨림 + 구독 판",
+   "transition": "마지막 박은 첫 장면으로 되감기(LOOP_MODE rewind) → 반복 재생 이음새 없음",
+   "accent": "구독 판 박마다 딸깍, 콘 작은 별"
+  }
+ ]
+}

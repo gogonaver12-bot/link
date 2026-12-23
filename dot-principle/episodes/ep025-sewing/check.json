@@ -1,0 +1,50 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -2.1,
+ "frames": 818,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "850땀/분 = 1초에 약 14땀",
+   "calc": "850/60",
+   "value": 14.167
+  },
+  {
+   "claim": "한 땀에 0.0706초",
+   "calc": "60/850",
+   "value": 0.071
+  },
+  {
+   "claim": "느린 화면 1/26 속도(한 땀 = 4박, 132bpm)",
+   "calc": "(4*60/132)/(60/850)",
+   "value": 25.758
+  },
+  {
+   "claim": "고리 근접 1/52 속도(한 땀 = 8박)",
+   "calc": "(8*60/132)/(60/850)",
+   "value": 51.515
+  },
+  {
+   "claim": "실제 속도 화면은 한 마디에 26땀 = 약 858땀/분(반복 이음새용)",
+   "calc": "26/(4*60/132)*60",
+   "value": 858.0
+  },
+  {
+   "claim": "850땀/분이면 고리는 1분에 1,700바퀴",
+   "calc": "2*850",
+   "value": 1700
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.0,
+  "kick_offset_ms": -12.4,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

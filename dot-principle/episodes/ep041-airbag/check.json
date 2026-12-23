@@ -1,0 +1,50 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -3.8,
+ "frames": 847,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "느린 화면 1/59 속도(1박 0.441초에 실제 7.5ms)",
+   "calc": "(60/136)/0.0075",
+   "value": 58.824
+  },
+  {
+   "claim": "그림 타임라인: 15ms 점화 + 30ms 부풂 = 45ms 완전히 부풂(1/20초 = 50ms보다 빠름)",
+   "calc": "15+30",
+   "value": 45
+  },
+  {
+   "claim": "그림의 백 두께: 60L 타원체, 지름 680mm 가정 → 두께 약 248mm",
+   "calc": "2*0.06/(4/3*3.14159*0.34**2)*1000",
+   "value": 247.819
+  },
+  {
+   "claim": "시간 5배 → 평균 힘 1/5(충격량이 같을 때, 10ms vs 50ms 예시)",
+   "calc": "50/10",
+   "value": 5.0
+  },
+  {
+   "claim": "그림 충돌 속도 예시 15.6m/s = 시속 약 56km",
+   "calc": "15.6*3.6",
+   "value": 56.16
+  },
+  {
+   "claim": "그림 속 모든 과정(0~90ms)이 0.1초 안",
+   "calc": "90/1000",
+   "value": 0.09
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.51,
+  "kick_offset_ms": -11.5,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

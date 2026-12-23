@@ -1,0 +1,40 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.7,
+ "frames": 857,
+ "longest_still_frames": 11,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "하루 약 2만 번 숨 쉰다(1분 14번 기준, 12~20번이면 약 1.7만~2.9만 번)",
+   "calc": "14*60*24",
+   "value": 20160
+  },
+  {
+   "claim": "실제 속도 구간: 숨 1번 4초 = 1분 15번",
+   "calc": "60/4",
+   "value": 15.0
+  },
+  {
+   "claim": "설명 구간: 숨 1번 = 1마디(84bpm) 2.86초 → 실제(4초)보다 화면 1.4배 빠르게",
+   "calc": "4/(60/84*4)",
+   "value": 1.4
+  },
+  {
+   "claim": "쉴 때 1분에 들고 나는 공기 약 7.5L(1분 15번 × 500mL)",
+   "calc": "15*0.5",
+   "value": 7.5
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.42,
+  "kick_offset_ms": null,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "id": "ep035-ear",
+ "topic": "소리는 어떻게 귀에 들릴까? (고막·귓속뼈·달팽이관·털세포)",
+ "group": "몸 속",
+ "series": "원리 #35 · 몸 속",
+ "episode_module": "ep3_ear",
+ "song": {
+  "bpm": 96.0,
+  "bars": 11,
+  "style": "calm",
+  "seed": 747,
+  "use_shared_beat": true,
+  "from": "beats/f-ear"
+ },
+ "thumb": {
+  "frame": 455,
+  "line1": "달팽이관을",
+  "line2": "펴 보면?"
+ },
+ "title": "귀는 어떻게 들을까? 가장 작은 뼈 3.3mm | 원리 #35",
+ "description": [
+  "소리는 공기의 떨림입니다. 귀길(약 25mm)을 지나 고막을 흔들면, 고막에 붙은 망치뼈 → 모루뼈 → 등자뼈가 차례로 떨림을 안쪽으로 넘겨요. 등자뼈는 높이 약 3.3mm로 우리 몸에서 가장 작은 뼈입니다.",
+  "반전: 달팽이관 속은 액체라서, 공기 떨림이 물에 바로 닿으면 약 99.9%가 튕겨 나갑니다. 그래서 귀는 넓은 고막(등자뼈 발판의 약 20배 넓이)으로 받은 힘을 좁은 발판 한 점에 모아 압력을 높여요. 망치뼈 팔이 모루뼈보다 약 1.3배 길어 지렛대 효과도 더해집니다.",
+  "등자뼈가 타원창을 밀면 달팽이관 속 액체가 출렁이고, 아래 둥근창이 부풀어 압력을 빼 줍니다.",
+  "달팽이관을 쭉 펴면 약 3cm. 안의 기저막은 입구(바닥) 쪽이 좁고 단단해서 높은 소리에, 끝(꼭대기) 쪽이 넓고 부드러워서 낮은 소리에 가장 크게 흔들립니다. 소리 높이마다 흔들리는 자리가 정해져 있는 셈이에요.",
+  "흔들린 자리의 털세포의 털이 휘면 전기 신호가 생기고, 청신경을 타고 뇌로 갑니다. 사람은 대략 20Hz부터 20,000Hz까지 들을 수 있어요.",
+  "",
+  "HOW DO YOU HEAR?",
+  "Sound shakes the eardrum; the hammer, anvil and stirrup pass it inward (the stirrup, ~3.3 mm, is the smallest bone in the body). Air-to-fluid would reflect ~99.9% of the energy, so the middle ear funnels force from the eardrum (~20x the footplate area) onto the oval window. Inside the uncoiled ~3 cm cochlea, the basilar membrane is tuned: high pitches peak near the base, low pitches near the apex. Bending hair cells fire the auditory nerve. Humans hear roughly 20 Hz to 20 kHz.",
+  "",
+  "귀길·고막·뼈·달팽이관 크기는 실제 비율(mm)에 가깝게 그렸고, 떨림 크기는 실제(나노미터 수준)보다 훨씬 크게 그렸어요. 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "귀길(외이도) 길이 약 25mm, 지름 약 7mm",
+   "source": "https://en.wikipedia.org/wiki/Ear_canal",
+   "calc": null
+  },
+  {
+   "claim": "소리(약 343m/s, 20°C 공기)가 귀길 25mm를 지나는 시간 약 0.07ms",
+   "source": "계산",
+   "calc": "0.025/343*1000"
+  },
+  {
+   "claim": "등자뼈 높이 3.28±0.21mm, 발판 2.81×1.27mm, 발판 넓이 3.03mm²",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3660917",
+   "calc": null
+  },
+  {
+   "claim": "등자뼈는 사람 몸에서 가장 작고 가벼운 뼈",
+   "source": "https://en.wikipedia.org/wiki/Stapes",
+   "calc": null
+  },
+  {
+   "claim": "고막 넓이는 등자뼈 발판의 약 20배, 망치뼈 팔이 모루뼈보다 약 1.3배 김",
+   "source": "https://en.wikipedia.org/wiki/Middle_ear",
+   "calc": null
+  },
+  {
+   "claim": "그림 속 고막 넓이 약 60mm² = 발판 3.03mm² × 20",
+   "source": "계산",
+   "calc": "3.03*20"
+  },
+  {
+   "claim": "공기 음향 임피던스 약 420 Pa·s/m, 물 약 1.48 MPa·s/m",
+   "source": "https://animations.physics.unsw.edu.au/jw/sound-impedance-intensity.htm",
+   "calc": null
+  },
+  {
+   "claim": "공기→물 경계에서 튕겨 나가는 소리 에너지 약 99.9% (1 − 4Z₁Z₂/(Z₁+Z₂)²)",
+   "source": "계산",
+   "calc": "1-4*420*1.48e6/(420+1.48e6)**2"
+  },
+  {
+   "claim": "달팽이관 길이 약 30mm, 2.75바퀴 (그림 모형은 32mm)",
+   "source": "https://en.wikipedia.org/wiki/Cochlea",
+   "calc": null
+  },
+  {
+   "claim": "기저막: 바닥 쪽 폭 0.08~0.16mm·단단(높은 소리), 꼭대기 쪽 0.42~0.65mm·부드러움(낮은 소리), 안쪽 털세포 약 3,500개",
+   "source": "https://en.wikipedia.org/wiki/Basilar_membrane",
+   "calc": null
+  },
+  {
+   "claim": "자리-소리 높이 공식(Greenwood, 사람): f = 165.4·(10^(2.1x) − 0.88), x = 꼭대기부터 비율",
+   "source": "https://en.wikipedia.org/wiki/Greenwood_function",
+   "calc": null
+  },
+  {
+   "claim": "Greenwood 공식: 꼭대기(x=0) 약 20Hz",
+   "source": "계산",
+   "calc": "165.4*(10**(2.1*0)-0.88)"
+  },
+  {
+   "claim": "Greenwood 공식: 바닥(x=1) 약 20,700Hz",
+   "source": "계산",
+   "calc": "165.4*(10**(2.1*1)-0.88)"
+  },
+  {
+   "claim": "1kHz 자리: 꼭대기부터 약 40%(바닥부터 약 60%)",
+   "source": "계산",
+   "calc": "__import__('math').log10(1000/165.4+0.88)/2.1"
+  },
+  {
+   "claim": "사람이 듣는 범위 약 20Hz~20kHz",
+   "source": "https://hyperphysics.gsu.edu/hbase/Sound/earsens.html",
+   "calc": null
+  },
+  {
+   "claim": "느린 화면: 160Hz 한 번 떨림(6.25ms)을 1박(96bpm, 0.625초)으로 → 1/100 속도",
+   "source": "계산",
+   "calc": "0.625*160"
+  },
+  {
+   "claim": "실제 속도 구간: 노크 한 번 = 1박 0.625초(96bpm), 소리는 그 사이 귀길·고막·달팽이관을 1ms 안에 지남",
+   "source": "계산",
+   "calc": "60/96"
+  }
+ ],
+ "tags": [
+  "귀",
+  "청각",
+  "달팽이관",
+  "작동원리",
+  "픽셀아트"
+ ],
+ "pinned_comment": "덤: 나이가 들면 보통 높은 소리부터 잘 안 들리게 돼요. 달팽이관 입구(높은 소리 자리)의 털세포가 먼저 닳기 때문이에요. 여러분은 몇 Hz까지 들리나요? 👇",
+ "next": "엘리베이터는 왜 무겁지 않을까?",
+ "headline_fact": "등자뼈 높이 약 3.3mm(3.28±0.21mm) — 몸에서 가장 작은 뼈",
+ "twist": "공기 떨림이 물에 바로 닿으면 약 99.9%가 튕겨 나간다 → 고막(발판의 약 20배 넓이)이 힘을 모아 압력을 높인다",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0~2.5s)",
+   "camera": "정면 위 14.5° 절개 모형 전체(귓바퀴~청신경), 한 마디 주기로 흔들림",
+   "transition": "첫 프레임부터 노크 물결·뼈 번쩍(훅 자막)",
+   "accent": "박마다 노크(딸깍): 귀길 물결 번쩍 + 고막 흰빛 + 뼈 노랑 + 달팽이관 청록 + 신경 알갱이, 확대경 속 뼈가 툭 밀림"
+  },
+  {
+   "seg": "parts",
+   "bars": "1 (2.5~5.0s)",
+   "camera": "정면 위 → 정면 단면 0.7박 동안 스르륵",
+   "transition": "매치 컷(같은 모형)",
+   "accent": "박마다 부품 노란 테두리 + 이름표(귀길→고막→뼈 3개→달팽이관) + 틱"
+  },
+  {
+   "seg": "bones",
+   "bars": "2 (5.0~10.0s)",
+   "camera": "귓속뼈로 푸시 인(18칸/mm) → 2마디째 등자뼈로 더 들어감(22칸/mm) + 위에서 본 등자뼈 확대경",
+   "transition": "푸시 인(소리 리드인: 160Hz 웅)",
+   "accent": "박마다 망치·모루 함께 회전 + 등자뼈 피스톤(탁), 이름표 별, 4박째 지렛대 1.3배 점선, 2마디째 3.3mm 눈금 별"
+  },
+  {
+   "seg": "twist",
+   "bars": "1 (10.0~12.5s)",
+   "camera": "고막~등자뼈 정면(9칸/mm) + 아래 설명판",
+   "transition": "하드 컷(쿵)",
+   "accent": "0박 물결이 물 면에 꽝, 1박 빨간 반사 화살표 + '99.9%', 2박 넓이 비교(원 vs 발판), 3박 '20x' + 압력↑"
+  },
+  {
+   "seg": "coch",
+   "bars": "1 (12.5~15.0s)",
+   "camera": "가운데귀·속귀 정면(9.5칸/mm)",
+   "transition": "매치 컷(같은 고막 중심에서 오른쪽으로)",
+   "accent": "박마다 등자뼈가 타원창을 밀며 물결 원호, 달팽이관 속 알갱이가 꼭대기로, 둥근창이 반대로 부풂"
+  },
+  {
+   "seg": "uncoil",
+   "bars": "2 (15.0~20.0s)",
+   "camera": "달팽이관 단독(13칸/mm) → 펴지며 7.5칸/mm로 물러남, 펴진 뒤 세로 단면",
+   "transition": "하드 컷(휙) + 카펫처럼 굴러 펴짐",
+   "accent": "펴지는 동안 길이 눈금 별, 이후 박마다 다른 음(20k→5k→1k→200→20Hz)의 여행파 꼭짓점 별 + 소리 지도 화살표, 효과음도 높은 틱→낮은 쿵"
+  },
+  {
+   "seg": "hair",
+   "bars": "1 (20.0~22.5s)",
+   "camera": "펴진 관 위로 + 코르티 기관 확대경",
+   "transition": "확대경 팝(틱)",
+   "accent": "박마다 털세포 다발이 휘고 신호 알갱이가 신경으로(틱 연타), 2박부터 '찌릿!'"
+  },
+  {
+   "seg": "range",
+   "bars": "1 (22.5~25.0s)",
+   "camera": "처음 정면 단면 전체",
+   "transition": "하드 컷(휙)",
+   "accent": "박마다 차례로 번쩍: 공기(귀길)→뼈→물(달팽이관)→전기(청신경) + 20Hz~20,000Hz 큰 숫자"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (25.0~27.5s)",
+   "camera": "처음 장면(정면 위 14.5°)으로 돌아가 잔잔한 노크 + 구독 판",
+   "transition": "마지막 박은 첫 구간과 같은 위상(노크)으로 이어져 반복 재생이 끊김 없음",
+   "accent": "구독 판 박마다 딸깍, 고막 위 작은 별"
+  }
+ ]
+}

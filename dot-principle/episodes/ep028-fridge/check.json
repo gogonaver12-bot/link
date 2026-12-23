@@ -1,0 +1,50 @@
+{
+ "loudness_lufs": -14.0,
+ "true_peak_db": -2.0,
+ "frames": 860,
+ "longest_still_frames": 8,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "가정용 압축기 모터: 60Hz 2극 유도 전동기(동기 3,600rpm, 미끄럼 약 3%) → 약 3,500rpm = 1초 약 58번 압축",
+   "calc": "3500/60",
+   "value": 58.333
+  },
+  {
+   "claim": "느린 화면: 피스톤 1번(60/3,500 = 0.0171초)을 1박(60/92 = 0.652초)으로 → 약 1/38 속도",
+   "calc": "(60/92)/(60/3500)",
+   "value": 38.043
+  },
+  {
+   "claim": "0.58bar는 대기압(1.013bar)의 약 57%",
+   "calc": "0.58/1.01325",
+   "value": 0.572
+  },
+  {
+   "claim": "R600a의 지구온난화지수(GWP)는 3, R134a는 1,300",
+   "calc": "1300/3",
+   "value": 433.333
+  },
+  {
+   "claim": "그림의 실린더: 안지름 2.2cm × 행정 2.26cm = 약 8.59cc",
+   "calc": "3.14159/4*2.2**2*2.26",
+   "value": 8.591
+  },
+  {
+   "claim": "모세관 안지름 0.026~0.070인치(약 0.66~1.78mm), 가정용 냉장고는 모세관과 흡입관을 붙여(납땜) 열을 주고받게 함",
+   "calc": "0.026*25.4",
+   "value": 0.66
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.95,
+  "kick_offset_ms": null,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

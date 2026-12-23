@@ -1,0 +1,173 @@
+{
+ "id": "ep033-planetary",
+ "topic": "자동변속기 유성기어(플래니터리 기어) 원리",
+ "group": "자동차 속",
+ "series": "자동차 속",
+ "episode_module": "ep3_planetary",
+ "song": {
+  "bpm": 120.0,
+  "bars": 14,
+  "style": "drive",
+  "seed": 781,
+  "use_shared_beat": true,
+  "from": "beats/f-planetary"
+ },
+ "thumb": {
+  "frame": 270,
+  "line1": "자동변속기",
+  "line2": "혼자 바꾼다?"
+ },
+ "title": "자동변속기는 어떻게 혼자 기어를 바꿀까? | 원리 #33",
+ "description": [
+  "다음 원리: 증기기관차는 어떻게 바퀴를 굴릴까?",
+  "",
+  "자동변속기 속에는 유성기어가 있습니다. 가운데 태양 기어, 둘레의 유성 기어(캐리어에 꽂힘), 바깥의 링 기어.",
+  "셋 중 하나를 밴드나 클러치로 붙잡고 다른 하나를 돌리면 기어비가 바뀝니다.",
+  "링을 잡고 태양으로 넣으면 캐리어가 느리게 돕니다: 1 + 66÷30 = 3.2 (그림의 잇수). 둘을 묶으면 통째로 1 : 1, 캐리어를 잡으면 링이 거꾸로 -2.2 : 1(후진).",
+  "TCU(변속 컴퓨터)가 밸브 보디의 밸브를 바꾸면 기름 압력이 밴드·클러치 피스톤을 밀어, 하나 풀고 하나 잡으며 가속 페달을 밟은 채로 변속합니다.",
+  "엔진과 변속기 사이는 토크 컨버터: 기름으로 힘을 전해 신호 대기 중에도 시동이 꺼지지 않습니다.",
+  "ZF 8단 자동변속기는 유성기어 4세트와 클러치/브레이크 5개로 8단 + 후진을 만듭니다(기어마다 3개 잠김).",
+  "",
+  "HOW AN AUTOMATIC GEARBOX SHIFTS",
+  "A planetary set: sun, planets on a carrier, ring. Hold one member, drive another, and the ratio changes. Valves and oil pressure swap clutches without lifting off.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(한 세트로 1단·직결·후진을 모두 보여 줌, 밴드 틈은 과장, 8단 장면의 세트 배치는 실제와 다름). 잇수·모듈은 그림 가정값. Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "태양 기어가 2,000rpm이면 1초에 약 33바퀴(첫 화면, 입력 회전수 2,000rpm은 가정)",
+   "source": "계산",
+   "calc": "2000/60"
+  },
+  {
+   "claim": "윌리스 식: (태양-캐리어)/(링-캐리어) = -Zr/Zs. 링 고정·태양 입력·캐리어 출력이면 1 + Zr/Zs, 캐리어 고정이면 -Zr/Zs. 조립 조건 Zr = Zs + 2Zp",
+   "source": "https://ingmec.ual.es/tmm/_sources/L08_02_planetary_gears.md",
+   "calc": null
+  },
+  {
+   "claim": "자동변속기는 밴드 브레이크·클러치로 태양·캐리어·링 중 하나를 잡고 풀어 기어비를 바꾼다",
+   "source": "https://en.wikipedia.org/wiki/Epicyclic_gearing",
+   "calc": null
+  },
+  {
+   "claim": "그림의 1단(링 고정): 1 + 66/30",
+   "source": "계산",
+   "calc": "1+66/30"
+  },
+  {
+   "claim": "그림의 후진(캐리어 고정): -66/30",
+   "source": "계산",
+   "calc": "-66/30"
+  },
+  {
+   "claim": "그림의 잇수 조립 조건: 링 66 = 태양 30 + 2 × 유성 18",
+   "source": "계산",
+   "calc": "30+2*18"
+  },
+  {
+   "claim": "유성 4개 등간격 조건: (30+66)/4 이 정수",
+   "source": "계산",
+   "calc": "(30+66)/4"
+  },
+  {
+   "claim": "그림 가정 모듈 1.75mm일 때 링 피치 지름(mm)",
+   "source": "계산",
+   "calc": "1.75*66"
+  },
+  {
+   "claim": "토크 컨버터: 임펠러가 기름을 밀어 터빈을 돌리고 스테이터가 기름 방향을 돌림. 정지 시 토크 1.8~2.5배",
+   "source": "https://en.wikipedia.org/wiki/Torque_converter",
+   "calc": null
+  },
+  {
+   "claim": "ZF 8단 자동변속기: 유성기어 4세트, 시프트 요소 5개",
+   "source": "https://press.zf.com/press/en/releases/release_9857.html",
+   "calc": null
+  },
+  {
+   "claim": "ZF 8HP 잠김 조합: 1단 ABC, 2단 ABE, 3단 BCE, 4단 BDE, 5단 BCD, 6단 CDE, 7단 ACD, 8단 ADE (기어마다 3개 잠김)",
+   "source": "https://en.wikipedia.org/wiki/ZF_8HP_transmission",
+   "calc": null
+  },
+  {
+   "claim": "느린 화면 1/83 속도 (태양 0.8바퀴 = 4박, 120bpm, 입력 2,000rpm)",
+   "source": "계산",
+   "calc": "(4*60/120)/(0.8*60/2000)"
+  }
+ ],
+ "tags": [
+  "자동변속기",
+  "유성기어",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 고속도로처럼 일정하게 달릴 땐 토크 컨버터 안의 '락업 클러치'가 엔진과 변속기를 기계로 꽉 붙여, 기름이 미끄러지며 버리는 힘을 없앱니다. 여러분 차는 몇 단 자동변속기인가요? 👇",
+ "next": "증기기관차는 어떻게 바퀴를 굴릴까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "아이소 30° 유성기어 세트 고정(실제 속도 블러 4장)",
+   "transition": "첫 화면부터 움직임, 끝 박에 같은 위상으로 반복 이음(사이클 = 캐리어 1/4바퀴)",
+   "accent": "박마다 태양 축 끝·출력축 끝에 번갈아 별, 42Hz 기어 틱"
+  },
+  {
+   "seg": "parts",
+   "bars": 2,
+   "camera": "아이소→정면 0.35박 매치 컷, 박에 몰려 6% 밀어 들어감",
+   "transition": "매치 컷(휙 소리 리드인)",
+   "accent": "2박마다 태양→유성→캐리어→링 차례로 색이 켜지고 잇수 표, 박마다 딸깍"
+  },
+  {
+   "seg": "low",
+   "bars": 2,
+   "camera": "정면 고정 → 4박부터 6% 줌",
+   "transition": "하드 컷",
+   "accent": "첫 박 밴드가 링을 '꽉'(쿵+쉭, 빨간 별), 이후 박마다 태양·링 물림점 별, 회전수 카운터"
+  },
+  {
+   "seg": "direct",
+   "bars": 2,
+   "camera": "정면→45° 절개 아이소 0.4박 회전, 클러치 쪽으로 옆걸음",
+   "transition": "매치 컷(쉭 리드인)",
+   "accent": "첫 박 클러치 피스톤이 판을 눌러 잠김(분홍 큰 별), 박마다 입력→유성→링→출력 별"
+  },
+  {
+   "seg": "reverse",
+   "bars": 2,
+   "camera": "똑바로 정면(고도 0°) → 4박째 박 위에서 2.25배 펀치 줌(유성·링 물림)",
+   "transition": "하드 컷(휙)",
+   "accent": "캐리어 핀 빨간 X, 박마다 태양/링 물림점 별, 반대 방향 화살표"
+  },
+  {
+   "seg": "shift",
+   "bars": 2,
+   "camera": "밸브 보디까지 넓게, 박에 몰려 위로 틸트",
+   "transition": "하드 컷",
+   "accent": "박마다 TCU LED·밸브·서보 별, 4박째 밴드 풀고 클러치 잠김(엔진 회전 막대 뚝)"
+  },
+  {
+   "seg": "tc",
+   "bars": 1,
+   "camera": "45° 절개→옆 단면 0.35박, 엔진 쪽으로 옆걸음",
+   "transition": "매치 컷",
+   "accent": "기름 입자 순환, 박마다 커버→임펠러→터빈→스테이터 별"
+  },
+  {
+   "seg": "eight",
+   "bars": 1,
+   "camera": "정면 4세트 2x2, 0.3박 줌 아웃 컷",
+   "transition": "하드 컷",
+   "accent": "반 박마다 1→8단, 실제 잠김 조합 A~E 불이 바뀜(딸깍 8번)"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "아이소 입구 구도(느리게), 구독 판 앞 3박, 끝 1박은 첫 장면 반복",
+   "transition": "끝 박 루프",
+   "accent": "구독·좋아요 클릭 박, 끝 박에 실제 속도 틱으로 이어짐"
+  }
+ ]
+}

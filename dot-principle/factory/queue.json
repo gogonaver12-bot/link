@@ -222,6 +222,106 @@
    "bpm": 90,
    "style": "calm",
    "bars": 10
+  },
+  {
+   "id": "differential",
+   "hook": "코너 돌 때 바퀴는 왜 속도가 다를까?",
+   "series": "자동차 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-differential",
+   "bpm": 112,
+   "style": "drive",
+   "bars": 13
+  },
+  {
+   "id": "planetary",
+   "hook": "자동변속기는 어떻게 혼자 기어를 바꿀까?",
+   "series": "자동차 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-planetary",
+   "bpm": 120,
+   "style": "drive",
+   "bars": 14
+  },
+  {
+   "id": "steam",
+   "hook": "증기기관차는 어떻게 바퀴를 굴릴까?",
+   "series": "기계 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-steam",
+   "bpm": 104,
+   "style": "tick",
+   "bars": 12
+  },
+  {
+   "id": "ear",
+   "hook": "소리는 어떻게 귀에 들릴까?",
+   "series": "몸 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-ear",
+   "bpm": 96,
+   "style": "calm",
+   "bars": 11
+  },
+  {
+   "id": "elevator",
+   "hook": "엘리베이터는 왜 무겁지 않을까?",
+   "series": "도시 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-elevator",
+   "bpm": 100,
+   "style": "bright",
+   "bars": 12
+  },
+  {
+   "id": "enigma",
+   "hook": "에니그마는 어떻게 암호를 만들었을까?",
+   "series": "기계 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-enigma",
+   "bpm": 116,
+   "style": "tick",
+   "bars": 14
+  },
+  {
+   "id": "speaker",
+   "hook": "스피커는 어떻게 소리를 낼까?",
+   "series": "전기 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-speaker",
+   "bpm": 124,
+   "style": "electric",
+   "bars": 14
+  },
+  {
+   "id": "touch",
+   "hook": "장갑 끼면 폰이 왜 안 될까?",
+   "series": "전기 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-touch",
+   "bpm": 108,
+   "style": "electric",
+   "bars": 13
+  },
+  {
+   "id": "bike",
+   "hook": "자전거 기어는 왜 가볍게 해 줄까?",
+   "series": "기계 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-bike",
+   "bpm": 128,
+   "style": "bright",
+   "bars": 15
+  },
+  {
+   "id": "airbag",
+   "hook": "에어백은 어떻게 0.03초 만에 터질까?",
+   "series": "자동차 속",
+   "evidence": "조사 목록·자동차/몸 강세",
+   "beat": "f-airbag",
+   "bpm": 136,
+   "style": "drive",
+   "bars": 16
   }
  ]
 }

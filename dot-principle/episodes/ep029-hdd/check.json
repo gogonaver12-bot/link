@@ -1,0 +1,60 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.4,
+ "frames": 854,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "7,200rpm이면 1초에 120바퀴",
+   "calc": "7200/60",
+   "value": 120.0
+  },
+  {
+   "claim": "67mph ≈ 시속 108km",
+   "calc": "67*1.609344",
+   "value": 107.826
+  },
+  {
+   "claim": "틈 5nm는 미세먼지 2.5µm(2,500nm)의 1/500",
+   "calc": "2500/5",
+   "value": 500.0
+  },
+  {
+   "claim": "비트 한 칸 길이: 1.5 Tbit/in², 가로세로비 4로 가정 → 약 10.4nm",
+   "calc": "(25.4e6**2/1.5e12/4)**0.5",
+   "value": 10.37
+  },
+  {
+   "claim": "부품 화면 1/244 속도(원판 한 바퀴 = 118bpm 한 마디)",
+   "calc": "(4*60/118)/(1/120)",
+   "value": 244.068
+  },
+  {
+   "claim": "코일 화면 1/488 속도(한 바퀴 = 두 마디)",
+   "calc": "(8*60/118)/(1/120)",
+   "value": 488.136
+  },
+  {
+   "claim": "헤드 화면 1/78,102 속도(박마다 표면 0.196mm)",
+   "calc": "(4*60/118)*320/(1/120)",
+   "value": 78101.695
+  },
+  {
+   "claim": "비트 화면 약 1/14.8억 속도(반지름 40mm 트랙에서 박마다 1비트)",
+   "calc": "(60/118)*(2*3.14159*0.040*120)/((25.4e6**2/1.5e12/4)**0.5*1e-9)",
+   "value": 1478876441.036
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 4.05,
+  "kick_offset_ms": -5.1,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}

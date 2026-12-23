@@ -1,0 +1,66 @@
+{
+ "id": "ep037-enigma",
+ "topic": "에니그마(Enigma I, 3회전자 육군형) 암호기 원리",
+ "group": "기계 속",
+ "series": "기계 속",
+ "episode_module": "ep3_enigma",
+ "song": {
+  "bpm": 116.0,
+  "bars": 14,
+  "style": "tick",
+  "seed": 770,
+  "use_shared_beat": true,
+  "from": "beats/f-enigma"
+ },
+ "thumb": {
+  "frame": 12,
+  "line1": "에니그마",
+  "line2": "암호 1해 가지?"
+ },
+ "title": "에니그마는 어떻게 암호를 만들었을까? | 원리 #37",
+ "description": [
+  "다음 원리: 스피커는 어떻게 소리를 낼까?",
+  "",
+  "에니그마의 키는 스위치입니다. 키를 누르면 전지 → 플러그판(글자 쌍 교환) → 입력판 → 회전자 3개 → 반사판 → 다시 회전자 3개 → 플러그판 → 램프로 회로가 닫히고, 불이 켜진 글자가 암호 글자가 됩니다.",
+  "회전자 하나는 26개 접점을 뒤섞어 잇는 배선판입니다. 키를 누를 때마다 오른쪽 회전자가 먼저 한 칸 돌기 때문에, 같은 A를 쳐도 매번 다른 길로 전기가 흘러 다른 글자가 켜집니다. 홈(노치)에 걸리면 옆 회전자도 한 칸 돕니다(자동차 주행거리계처럼).",
+  "반사판 덕분에 같은 설정이면 암호문을 그대로 치기만 해도 원문이 나옵니다. 그런데 같은 이유로 어떤 글자도 자기 자신으로는 절대 바뀌지 않았고, 블레츨리 파크의 앨런 튜링이 설계한 '봄베'는 이 약점으로 짐작한 글(크립)이 들어갈 수 없는 자리를 지워 나갔습니다.",
+  "회전자 5개 중 3개 순서 60가지 × 시작 위치 17,576가지 × 플러그 10쌍 약 150조 가지 = 약 1해 5,896경(158,962,555,217,826,360,000) 가지 설정.",
+  "",
+  "HOW THE ENIGMA WORKED",
+  "Each key is a switch: battery, plugboard, entry wheel, three rotors, reflector, back through the rotors and plugboard to a lamp. The right rotor steps before every keystroke, so the same letter encrypts differently each time. The reflector makes the machine self-reciprocal, but also means no letter ever encrypts to itself, a flaw the Bletchley Park bombes exploited. Army 3-rotor Enigma with 10 plug leads: about 1.59 x 10^20 settings.",
+  "",
+  "기술의 역사를 설명하는 교육용 그림입니다. 화면의 글자(A를 네 번 → EGVY)는 실제 회전자 I·II·III, 반사판 B 배선으로 계산한 예시 설정(시작 AAA, 링 A, 플러그 AQ BJ CE DT FL GN HU IY KM OR)이며, 회전자 두께·키 간격은 사진 비율로 맞춘 근삿값, 실제 속도의 키 간격 0.5초는 가정입니다. 덮개를 열고 안쪽 덮개를 뺀 모습으로 그렸습니다. Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {"claim": "Enigma I 크기 28 x 34 x 15cm, 무게 약 12kg, 회전자 지름 약 10cm", "source": "https://en.wikipedia.org/wiki/Enigma_machine", "calc": null},
+  {"claim": "회전자 지름 약 4인치, 오른면 스프링 접점 26개·왼면 평판 접점 26개, 노치 I=Q·II=E·III=V(창 글자), 오른쪽 회전자는 키마다 한 칸, 이중 스텝", "source": "https://www.ciphermachinesandcryptology.com/en/enigmatech.htm", "calc": null},
+  {"claim": "플러그판은 키보드와 입력판 사이, 키를 누르면 오른쪽 회전자가 스위치가 닫히기 전에 한 칸 돎, 반사판 때문에 글자가 자기 자신으로 암호화되지 않음, 암호화와 복호화가 같은 과정(자기 역원)", "source": "https://cryptomuseum.com/crypto/enigma/working.htm", "calc": null},
+  {"claim": "1938년 12월부터 회전자 5개 중 3개 사용, 전선 12개 중 10개를 플러그판에 쓰도록 지시", "source": "https://cryptomuseum.com/crypto/enigma/i", "calc": null},
+  {"claim": "회전자 I·II·III, 반사판 B 배선(화면 글자 계산에 사용, AAA에서 AAAAA → BDZGO로 검증)", "source": "https://cryptomuseum.com/crypto/enigma/wiring.htm", "calc": null},
+  {"claim": "육군 3회전자 + 플러그 10쌍 설정 수 158,962,555,217,826,360,000 = 60 x 17,576 x 150,738,274,937,250", "source": "https://brilliant.org/wiki/enigma-machine/", "calc": null},
+  {"claim": "회전자 고르기·순서(5개 중 3개)", "source": "계산", "calc": "5*4*3"},
+  {"claim": "회전자 시작 위치", "source": "계산", "calc": "26**3"},
+  {"claim": "플러그 10쌍 경우의 수 26!/(6! x 10! x 2^10)", "source": "계산", "calc": "(26*25*24*23*22*21*20*19*18*17*16*15*14*13*12*11*10*9*8*7)//(3628800*1024)"},
+  {"claim": "전체 설정 수", "source": "계산", "calc": "60*26**3*150738274937250"},
+  {"claim": "전체 설정 수를 '해'(10^20) 단위로: 약 1해 5,896경", "source": "계산", "calc": "158962555217826360000/10**20"},
+  {"claim": "튜링이 봄베를 만듦, 독일어 '날씨' 같은 단어를 짐작해 설정을 찾음, 글자가 자기 자신으로 암호화되지 않아 경우를 줄임", "source": "https://www.mub.eps.manchester.ac.uk/science-engineering/?p=1380", "calc": null},
+  {"claim": "봄베 첫 설계 1939년 튜링(웰치먼이 개량), 평문과 암호문 같은 자리 글자가 같으면 그 크립 자리는 불가능('crash')", "source": "https://en.wikipedia.org/wiki/Bombe", "calc": null},
+  {"claim": "화면 1박 길이(116bpm) = 실제 속도 구간의 키 한 번(가정한 실제 간격 0.5초와 거의 같음)", "source": "계산", "calc": "60/116"},
+  {"claim": "'키 8번' 구간: 1박 0.517초 / 가정 0.5초 = 실제와 거의 같은 속도", "source": "계산", "calc": "60/116/0.5"},
+  {"claim": "전류 길 구간은 순식간에 끝나는 흐름을 12박(6.2초)에 나눠 보여 줌", "source": "계산", "calc": "12*60/116"}
+ ],
+ "tags": ["에니그마", "암호", "작동원리", "픽셀아트", "howitworks"],
+ "pinned_comment": "덤: 에니그마는 같은 설정이면 암호문을 그대로 치기만 해도 원문이 나와서, 잠그는 기계와 푸는 기계가 똑같았어요. 여러분이라면 '자기 자신은 안 나온다'는 약점을 어떻게 고쳤을까요?",
+ "next": "스피커는 어떻게 소리를 낼까?",
+ "cut_sheet": [
+  {"seg": "real", "bars": 1, "camera": "정면 30° 위, 덮개 연 기계 전체(회전자·램프판·자판), 아주 느린 흔들림", "transition": "첫 화면부터 움직임, 끝 박은 되감기로 같은 장면 반복 이음", "accent": "박마다 A 키 '탁' + 오른쪽 회전자 한 칸(하늘 별) + 매번 다른 램프(E·G·V·Y) 노란 별"},
+  {"seg": "plug", "bars": 1, "camera": "정면 14° 앞판으로 밀고 들어감(첫 박 동안 줌인), 플러그판 A·Q 소켓", "transition": "푸시인(같은 기계라 매치 컷처럼 이어짐)", "accent": "1박 키 별, 2박 소켓 A 별, 3박 빨간 전선 가운데 불꽃, 4박 소켓 Q 별, 전류 점이 전선을 따라감"},
+  {"seg": "path", "bars": 3, "camera": "아이소 45° 회전자를 벌린 분해도, 전류를 따라 왼쪽(반사판)까지 갔다가 오른쪽(램프)으로 돌아오는 팬", "transition": "하드 컷(첫 박에 회전자가 쫙 벌어짐)", "accent": "12박 = 12단계: 박마다 전류 머리가 한 단계 뻗고 도착점 별, 반사판 박은 빨간 별+쿵, 마지막 박 램프 켜짐+지잉, 아래 글자 사슬 A→Q→V→Y→C→U→R→G→C→E가 박마다 한 칸"},
+  {"seg": "step", "bars": 2, "camera": "회전자 뒤 오른쪽 135° 위, 래칫·밀대 클로즈업, 홈 걸리는 6번째 박부터 살짝 줌인", "transition": "하드 컷", "accent": "박마다 밀대가 들리며 오른쪽 링 글자가 한 칸 넘어감(딸깍), 6번째 박 V→W에서 가운데 회전자까지 한 칸(빨간 별+쿵), 아래 창 3칸이 주행거리계처럼"},
+  {"seg": "mirror", "bars": 2, "camera": "1마디: 반사판 정면(옆 90°, 수평), 2마디: 위 30° 탁자 위 글자 타일", "transition": "하드 컷, 마디 사이 하드 컷", "accent": "1마디 박마다 A→Y, B→R, C→U, D→H 고리 따라 빛+'X→X' 빨간 X / 2마디 박마다 짐작 글 WETTER 타일이 한 칸 밀리고 같은 글자 마주치면 빨간 타일+X, 3번째 자리는 초록 체크"},
+  {"seg": "same", "bars": 1, "camera": "왼쪽 앞 -45° 위, 기계 전체(받는 쪽)", "transition": "하드 컷", "accent": "박마다 암호 E·G·V·Y를 치면 램프 A가 켜짐(초록 별), 램프 지잉"},
+  {"seg": "count", "bars": 2, "camera": "정면 14° 회전자 3개 클로즈업, 회전자가 계수기처럼 빠르게 돔", "transition": "하드 컷(휙 리드인)", "accent": "1마디: 박마다 숫자가 158,962,555,217,826,360,000을 향해 커짐, 2마디: 60 → 17,576 → 약 150조 칸이 박마다 하나씩 튀어나오고 마지막 박에 전체 값"},
+  {"seg": "end", "bars": 2, "camera": "1마디: 회전자 클로즈업에서 첫 화면 구도로 물러남, 2마디: 첫 화면 구도 고정(구독 판 뒤 차분)", "transition": "끝 박은 첫 장면 되감기 루프", "accent": "박마다 키 '탁'+램프 별, 구독·좋아요 클릭 박, 끝 박이 첫 화면으로 이어짐"}
+ ]
+}

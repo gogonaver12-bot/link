@@ -1,0 +1,70 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -1.9,
+ "frames": 835,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "링기어 지름(mm)",
+   "calc": "7.5*25.4",
+   "value": 190.5
+  },
+  {
+   "claim": "그림의 잇수 링 41 / 피니언 11 = 3.73:1(예시)",
+   "calc": "41/11",
+   "value": 3.727
+  },
+  {
+   "claim": "90도 꺾으면 바깥 바퀴가 안쪽보다 더 가는 거리 = 트레드 × π/2 (m, 반지름과 상관없음)",
+   "calc": "3.14159/2*62.9*0.0254",
+   "value": 2.51
+  },
+  {
+   "claim": "P215/60R17 타이어 지름(mm)",
+   "calc": "17*25.4+2*215*0.60",
+   "value": 689.8
+  },
+  {
+   "claim": "60km/h에서 바퀴(직진 시 링기어도) 1초에 도는 바퀴 수",
+   "calc": "(60/3.6)/(3.14159*0.6898)",
+   "value": 7.691
+  },
+  {
+   "claim": "느린 화면 1/16 속도 (링기어 1바퀴 = 4박, 112bpm, 60km/h 기준)",
+   "calc": "(4*60/112)*(60/3.6)/(3.14159*0.6898)",
+   "value": 16.48
+  },
+  {
+   "claim": "반지름 5m(예시) 코너: 바깥 바퀴 속도 = 링기어의 116%",
+   "calc": "(5+0.799)/5",
+   "value": 1.16
+  },
+  {
+   "claim": "반지름 5m(예시) 코너: 안쪽 바퀴 속도 = 링기어의 84%",
+   "calc": "(5-0.799)/5",
+   "value": 0.84
+  },
+  {
+   "claim": "한쪽 바퀴가 멈추면 다른 쪽은 링기어의 2배 속도 (두 바퀴 평균 = 링기어)",
+   "calc": "2*1-0",
+   "value": 2
+  },
+  {
+   "claim": "코너에서 스파이더 회전(캐리어 기준) = 사이드 기어 속도 차 × 16/10 (그림 잇수 예시)",
+   "calc": "0.16*16/10",
+   "value": 0.256
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.1,
+  "kick_offset_ms": -11.5,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "pass_all": true
+ }
+}
