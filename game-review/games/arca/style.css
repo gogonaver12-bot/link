@@ -1,0 +1,81 @@
+:root{--ink:#fff7ef;--gold:#ffb347;--coral:#ff6b4a;--cyan:#5fe1ff;--mag:#ff2a6d;--deep:#14122b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#120f24;color:var(--ink);font:16px/1.4 "Noto Sans KR",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:8px;background:radial-gradient(circle at 50% 60%,#3a2350,#120f24 70%);z-index:30;transition:opacity .6s}
+#load b{font:64px "Black Han Sans",sans-serif;letter-spacing:.06em;color:var(--gold)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:20;padding:24px;text-align:center}
+#title{background:linear-gradient(180deg,rgba(18,15,36,.05) 0%,rgba(18,15,36,.55) 60%,rgba(18,15,36,.9) 100%)}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.arca{font:clamp(72px,16vw,150px) "Black Han Sans",sans-serif;letter-spacing:.08em;background:linear-gradient(180deg,#fff2d8 10%,#ffb347 55%,#ff6b4a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a1630) drop-shadow(0 0 24px rgba(255,150,80,.55))}
+.sub{font:clamp(22px,4.5vw,34px) "Black Han Sans",sans-serif;letter-spacing:.4em;margin-top:6px;color:#ffe8d0;text-shadow:0 2px 0 #2a1630}
+.tag{max-width:30em;margin:6px 0 10px;color:#f3dfe9;text-shadow:0 1px 3px #000}
+.big{min-width:220px;min-height:56px;padding:12px 28px;border:0;border-radius:6px;background:linear-gradient(180deg,#ffcf73,#ff8a3d);color:#2a1230;font-weight:900;font-size:20px;box-shadow:0 4px 0 #8a3418,0 0 30px rgba(255,140,60,.45)}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 #8a3418}
+.ghost{min-width:180px;min-height:46px;padding:8px 20px;border:2px solid rgba(255,230,210,.6);border-radius:6px;background:rgba(20,15,40,.4);font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;max-width:720px;width:100%;font-size:14px;color:#e9dcef;margin-top:8px}
+.keys div{display:flex;gap:8px;align-items:center;justify-content:center}
+.keys kbd{display:inline-block;min-width:28px;padding:2px 7px;border-radius:4px;background:#fff3e6;color:#2a1230;font:700 13px "Noto Sans KR",sans-serif;box-shadow:0 2px 0 #8a6a7a}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+#obj{position:absolute;left:max(16px,env(safe-area-inset-left));top:14px;max-width:min(420px,70vw);padding:10px 14px 10px 16px;background:linear-gradient(90deg,rgba(20,14,40,.78),rgba(20,14,40,.2));border-left:4px solid var(--gold)}
+#objT{font:20px "Black Han Sans",sans-serif;color:#ffe2b8;letter-spacing:.02em}
+#objH{font-size:14px;color:#f4eaf6;margin-top:2px}
+#objX{font:700 15px "Noto Sans KR";color:var(--cyan);margin-top:4px}
+#topr{position:absolute;right:16px;top:14px;text-align:right}
+#shards{font:22px "Black Han Sans",sans-serif;color:#ffe08a;text-shadow:0 0 12px rgba(255,200,80,.6)}
+#lvl{font-size:13px;color:#e8dcff}
+#rank{position:absolute;right:18px;top:96px;text-align:right;opacity:0;transition:opacity .2s}
+#rank.on{opacity:1}
+#rankK{display:block;font:64px/1 "Black Han Sans",sans-serif;color:#fff;-webkit-text-stroke:2px #2a1230;text-shadow:0 0 18px var(--coral)}
+#rankN{display:block;font:18px "Black Han Sans",sans-serif;color:var(--gold)}
+#combo{display:block;font:700 15px "Noto Sans KR";color:#fff;font-style:normal}
+#rankBar{width:120px;height:4px;background:rgba(255,255,255,.2);margin:4px 0 0 auto}#rankBar div{height:100%;background:var(--coral)}
+#boss{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(520px,60vw);text-align:center;font:18px "Black Han Sans",sans-serif;color:#ffd0e0}
+#boss .bar{height:10px;margin-top:4px;background:rgba(20,10,30,.7);border:2px solid #ff8ab0}
+#bossFill{height:100%;width:100%;background:linear-gradient(90deg,#ff2a6d,#ff9a5a);transition:width .3s}
+#vents{font-size:13px;margin-top:3px;color:#fff}
+#botl{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:18px;width:min(300px,42vw)}
+.hp{height:12px;background:rgba(20,10,30,.7);border:2px solid #fff3e6;transform:skewX(-14deg)}
+#hpFill{height:100%;background:linear-gradient(90deg,#5fe1ff,#7dffb2);transition:width .15s}
+#dashes{display:flex;gap:5px;margin-top:6px}#dashes i{width:22px;height:6px;background:var(--gold);transform:skewX(-14deg)}#dashes i.off{background:rgba(255,255,255,.2)}
+#spd{font:700 13px "Noto Sans KR";margin-top:4px;color:#f2e7ff}
+#botr{position:absolute;right:18px;bottom:18px;display:flex;gap:12px;align-items:flex-end}
+#ultRing{position:relative;width:64px;height:64px}#ultRing svg{width:100%;height:100%;transform:rotate(-90deg)}
+#ultRing .bg{fill:rgba(20,10,30,.6);stroke:rgba(255,255,255,.18);stroke-width:6}#ultRing .fg{fill:none;stroke:var(--gold);stroke-width:6;stroke-dasharray:170;stroke-dashoffset:170;transition:stroke-dashoffset .2s}
+#ultRing b{position:absolute;inset:0;display:grid;place-items:center;font:22px "Black Han Sans"}
+#ultRing.ready{animation:pulse .6s infinite alternate}@keyframes pulse{to{filter:drop-shadow(0 0 14px var(--gold))}}
+#skillCd{position:relative;width:46px;height:46px;border:2px solid #fff3e6;display:grid;place-items:center;background:rgba(20,10,30,.6);font:18px "Black Han Sans"}
+#skillCd span{position:absolute;inset:0;background:rgba(0,0,0,.55);transform-origin:bottom;transform:scaleY(0)}
+#reticle{position:absolute;left:50%;top:46%;width:14px;height:14px;margin:-7px;border:2px solid rgba(255,255,255,.7);transform:rotate(45deg);transition:all .1s}
+#reticle.lock{border-color:var(--coral);width:22px;height:22px;margin:-11px;box-shadow:0 0 10px var(--coral)}
+#reticle.zip{border-color:var(--cyan)}
+#toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);font:clamp(26px,5vw,42px) "Black Han Sans",sans-serif;color:#fff;-webkit-text-stroke:1.5px #2a1230;text-shadow:0 0 18px var(--gold);opacity:0;white-space:nowrap}
+#toast.show{animation:toast .9s ease-out}@keyframes toast{0%{opacity:0;transform:translateX(-50%) scale(1.6)}15%{opacity:1;transform:translateX(-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-18px)}}
+#marker{position:absolute;left:0;top:0;transform:translate(-50%,-50%);text-align:center;font:700 13px "Noto Sans KR";color:#fff;text-shadow:0 1px 2px #000;display:none}
+#marker i{display:block;width:16px;height:16px;margin:0 auto 2px;border:3px solid var(--cyan);transform:rotate(45deg);box-shadow:0 0 10px var(--cyan)}
+#banner{position:fixed;left:0;right:0;top:38%;z-index:15;text-align:center;padding:18px;background:linear-gradient(90deg,transparent,rgba(20,14,40,.85),transparent);pointer-events:none}
+#banner b{display:block;font:clamp(30px,6vw,52px) "Black Han Sans",sans-serif;color:#ffe2b8}
+#banner span{font-size:16px;color:#f0e4f7}
+#fade{position:fixed;inset:0;background:#120f24;opacity:0;pointer-events:none;z-index:25;transition:opacity .4s}
+#pause{background:rgba(14,10,30,.78)}#pause h2{font:40px "Black Han Sans",sans-serif;margin:0 0 8px}
+.vol{display:flex;gap:10px;align-items:center}.vol input{width:180px;height:44px}
+#touch{position:absolute;inset:0;pointer-events:none}
+#stick{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:70px;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);pointer-events:auto}
+#knob{position:absolute;left:41px;top:41px;width:50px;height:50px;border-radius:50%;background:rgba(255,240,225,.55)}
+.tb{position:absolute;width:62px;height:62px;border-radius:50%;border:2px solid rgba(255,240,225,.6);background:rgba(25,18,50,.55);font:700 14px "Noto Sans KR";pointer-events:auto;touch-action:none}
+.tb.on{background:rgba(255,179,71,.6)}
+#bSwing{right:max(26px,env(safe-area-inset-right));bottom:104px;width:92px;height:92px;font-size:18px;border-color:var(--gold)}
+#bJump{right:130px;bottom:40px}#bAtk{right:136px;bottom:122px;border-color:var(--coral)}#bDash{right:26px;bottom:24px;width:56px;height:56px}
+#bZip{right:96px;bottom:206px;border-color:var(--cyan)}#bSkill{right:196px;bottom:196px;width:54px;height:54px}#bUlt{right:20px;bottom:212px;width:56px;height:56px;border-color:var(--gold)}
+#bPause{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(20,15,40,.5);pointer-events:auto}
+body.touch #botr{bottom:auto;top:150px}
+body.touch #botl{bottom:auto;top:96px}
+body.touch #reticle{top:44%}
+@media (max-width:600px){#obj{max-width:62vw;padding:6px 10px}#objT{font-size:16px}#objH{font-size:12px}#rank{top:76px}#rankK{font-size:44px}}
+@media (prefers-reduced-motion:reduce){#toast.show{animation:none;opacity:1}}
+
+#prog{max-width:560px;width:100%;text-align:left;font-size:14px;background:rgba(20,14,40,.6);border:1px solid rgba(255,230,210,.25);border-radius:6px;padding:8px 14px;pointer-events:auto}
+#prog summary{cursor:pointer;font-weight:700;color:#ffe2b8;min-height:32px;display:flex;align-items:center}
+#prog ul{margin:6px 0;padding-left:20px}#prog li{margin:3px 0;color:#d9cde6}#prog li.ok{color:#fff}#prog li.ok::marker{content:'✔ ';color:#7dffb2}
+#title{justify-content:flex-start;overflow-y:auto;padding-top:max(8vh,24px)}

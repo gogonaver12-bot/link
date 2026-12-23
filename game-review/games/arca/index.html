@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ARCA 빛줄의 도시</title>
+<meta name="claude:search" content="ARCA 빛줄의 도시는 해 질 녘 3D 도시에서 손목의 빛줄로 고층 빌딩 사이를 스윙하고 벽을 달리며 기계 드론과 싸우는 셀셰이딩 액션 게임입니다. 스윙 이동, 날아차기 콤보, 스타일 랭크, 첨탑 위 거미 전차 보스가 있습니다. 오픈 월드 스윙 액션, 애니메이션풍 3D 액션 게임.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><b>ARCA</b><span id="loadtxt">도시를 짓는 중…</span></div>
+
+<div id="title" class="screen">
+  <div class="logo"><span class="arca">ARCA</span><span class="sub">빛줄의 도시</span></div>
+  <p class="tag">해가 지는 하늘도시. 잿빛 기계단이 몰려온다.<br>손목의 빛줄 하나로 날아라.</p>
+  <button id="start" class="big">출발하기</button>
+  <button id="cont" class="ghost" hidden>이어하기</button>
+  <div id="keys" class="keys"></div>
+  <details id="prog"><summary>제작 현황 (12월 23일 판)</summary>
+    <ul>
+      <li class="ok">도시 생성: 빌딩 약 450개, 창문 불빛, 간판, 차량, 바다, 노을 하늘</li>
+      <li class="ok">빛줄 스윙·완벽 놓기·벽 달리기·집 도약·공중 대시</li>
+      <li class="ok">주인공 모델·애니메이션, 드론·함선·포탑·거미 전차 보스</li>
+      <li class="ok">날아차기·3연타·섬광 파동·궁극기·섬광 회피·스타일 랭크</li>
+      <li class="ok">미션 10개(튜토리얼→전투→레이스→보스→자유 비행), 빛 조각 강화</li>
+      <li class="ok">효과음·적응형 음악(모두 코드 합성)</li>
+      <li>크롬 자동 플레이 검사·제미나이 화면 검토 반영</li>
+      <li>그림 품질 2차(셀셰이딩 다듬기, 캐릭터 표정·의상 디테일)</li>
+      <li>도시 구역 다양화(시장·항구·공원), 시민·교통 반응</li>
+      <li>스토리 컷신, 영웅 추가, 성장 트리, 온라인 랭킹</li>
+    </ul>
+  </details>
+</div>
+
+<div id="hud" hidden>
+  <div id="obj"><div id="objT"></div><div id="objH"></div><div id="objX"></div></div>
+  <div id="topr"><div id="shards"></div><div id="lvl"></div></div>
+  <div id="rank"><b id="rankK"></b><span id="rankN"></span><i id="combo"></i><div id="rankBar"><div></div></div></div>
+  <div id="boss" hidden><span>바실리스크</span><div class="bar"><div id="bossFill"></div></div><div id="vents"></div></div>
+  <div id="botl"><div class="hp"><div id="hpFill"></div></div><div id="dashes"></div><div id="spd"></div></div>
+  <div id="botr"><div id="ultRing"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="bg"/><circle id="ultArc" cx="32" cy="32" r="27" class="fg"/></svg><b>궁</b></div><div id="skillCd"><b>Q</b><span></span></div></div>
+  <div id="reticle"></div>
+  <div id="toast"></div>
+  <div id="marker"><i></i><span></span></div>
+  <div id="touch" hidden>
+    <div id="stick"><div id="knob"></div></div>
+    <button class="tb" id="bSwing">스윙</button>
+    <button class="tb" id="bJump">점프</button>
+    <button class="tb" id="bAtk">공격</button>
+    <button class="tb" id="bDash">대시</button>
+    <button class="tb" id="bZip">집</button>
+    <button class="tb" id="bSkill">파동</button>
+    <button class="tb" id="bUlt">궁</button>
+    <button id="bPause">II</button>
+  </div>
+</div>
+
+<div id="pause" class="screen" hidden>
+  <h2>잠깐 멈춤</h2>
+  <button id="resume" class="big">계속</button>
+  <button id="restartM" class="ghost">이 미션 다시</button>
+  <label class="vol">소리 <input id="vol" type="range" min="0" max="100" value="80"></label>
+  <div class="keys" id="keys2"></div>
+</div>
+<div id="banner" hidden><b></b><span></span></div>
+<div id="fade"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
