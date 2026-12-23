@@ -721,7 +721,7 @@ const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperC
 const upLinked = (key) => SECRETS ? upSecretFor(key).some((n) => SECRETS[n]) : null;  // null = 확인 못 함(토큰 권한)
 const upDefaultCh = (it) => (UPCH.find((c) => (c.sources || []).includes(it.source)) || UPCH[0] || {}).key || "";
 let UPSHARE = null;  // 폰 공유용으로 받아 둔 영상 파일 { id, file }
-const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)" };
+const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)", body: "몸 상식 과학" };
 const seriesName = (src) => SERIES[src] || (/^dot_([a-z]{2})$/.test(src || "") ? `도트 원리 (${src.slice(4)}판)` : src || "기타");
 const chOf = (it) => it.channel || (UPCH.find((c) => (c.sources || []).includes(it.source)) || {}).key || "";
 const chName = (key) => { const c = UPCH.find((x) => x.key === key); return c ? c.name.replace(/\s*\(.*\)\s*$/, "") : key ? key : "올릴 채널 미정"; };

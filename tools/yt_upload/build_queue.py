@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
 REPO = "gogonaver12-bot/link"
-SOURCES = {"blocksull": "blocksull-media", "dot": "dot-principle-media", "whatif": "beatscience-media"}
+SOURCES = {"blocksull": "blocksull-media", "dot": "dot-principle-media", "whatif": "beatscience-media", "body": "bodyscience-media"}
 ALREADY = {"bs-ep01_admin": "Q_UgWQuFFS0"}  # 2026-12-22 Windsor로 블록sull에 올린 1화
 
 
@@ -120,7 +120,7 @@ def main():
         if not ref:
             print(f"⚠️ {branch} 브랜치를 못 받음 — 건너뜀")
             continue
-        gen = items_blocksull(ref, branch) if src == "blocksull" else items_dot(ref, branch, "dp" if src == "dot" else "bsci", src)
+        gen = items_blocksull(ref, branch) if src == "blocksull" else items_dot(ref, branch, {"dot": "dp", "whatif": "bsci", "body": "body"}[src], src)
         for it in gen:
             seen.add(it["id"])
             prev = keep.get(it["id"], {})

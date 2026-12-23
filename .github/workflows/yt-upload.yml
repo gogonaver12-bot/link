@@ -31,6 +31,7 @@ jobs:
           YT_REFRESH_BEATMACHINE: ${{ secrets.YT_REFRESH_BEATMACHINE }}
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
           YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
+          YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
         run: python3 tools/yt_upload/stats.py
       - name: upload one video
         id: up
@@ -45,6 +46,7 @@ jobs:
           YT_REFRESH_BEATMACHINE: ${{ secrets.YT_REFRESH_BEATMACHINE }}
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
           YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
+          YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
         run: |
           [[ "$ITEM" =~ ^[A-Za-z0-9._-]+$ && "$CHANNEL" =~ ^[a-z0-9_]+$ ]] || { echo "잘못된 id/채널"; exit 1; }
           python3 tools/yt_upload/upload.py --id "$ITEM" --channel "$CHANNEL"

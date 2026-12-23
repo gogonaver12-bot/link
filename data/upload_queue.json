@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:50:53+00:00",
+ "updated": "2026-12-23T18:02:52+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -792,6 +792,131 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T03:39:58+00:00"
+  },
+  {
+   "id": "body-bs01_goosebumps",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs01_goosebumps/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs01_goosebumps/video.mp4",
+   "thumb_url": "",
+   "title": "소름이 돋는 진짜 이유 #쇼츠",
+   "description": "소름은 털마다 붙은 작은 근육이 털을 세우는 반응이에요. 2020년 하버드 쥐 연구에선 이 근육의 신경이 털 줄기세포를 깨웠어요.\n\n소름, 그냥 무서워서 돋는 줄 아셨죠? 몸의 털 대부분에 아주 작은 근육이 붙어 있는데 추위나 공포를 느끼면 이 근육이 털을 확 잡아당겨요. 털이 많던 우리 조상에겐 털 사이에 공기층을 만들어 몸을 덥히고 몸을 더 커 보이게 하는 무기였죠. 그런데 2020년 하버드의 쥐 연구에서 놀라운 사실이 밝혀졌어요. 이 근육에 붙은 신경이 털을 만드는 줄기세포를 깨운다는 것. 쥐 실험에선 추위가 오래가면 털이 더 자랐어요. 소름 근육이 그냥 흔적만은 아닐 수 있어요. 털을 다시 키우는 스위치일지도 몰라요.\n\n출처\n• 털마다 입모근(arrector pili)이 붙어 있고 교감신경이 수축시켜 소름이 돋는다: https://www.ncbi.nlm.nih.gov/books/NBK545231/\n• 2020년 하버드 Ya-Chieh Hsu 연구팀(Cell): 소름 근육에 붙은 교감신경이 모낭 줄기세포를 활성화, 쥐에서 오랜 추위에 털 성장 촉진: https://news.harvard.edu/gazette/story/2020/07/why-do-we-get-goosebumps/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#소름 #인체상식 #과학",
+   "tags": [
+    "소름",
+    "소름 이유",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "털",
+    "줄기세포",
+    "생물"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T18:02:52+00:00"
+  },
+  {
+   "id": "body-bs02_pruney_fingers",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs02_pruney_fingers/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs02_pruney_fingers/video.mp4",
+   "thumb_url": "",
+   "title": "물에 불은 손가락이 쭈글쭈글한 진짜 이유 #쇼츠",
+   "description": "손가락 주름은 피부가 물을 먹어서가 아니라, 신경 신호로 혈관이 좁아지며 생겨요. 그래서 신경이 끊긴 손가락엔 주름이 안 생겨요.\n\n목욕하면 손가락이 쭈글쭈글해지죠? 피부가 물을 먹어서 그런 줄 알았다면 사실은 신경이 직접 만드는 거예요. 물이 닿으면 신경이 신호를 보내 피부 아래 혈관을 좁혀요. 속이 줄어드니 겉 피부가 주름지는 거죠. 그래서 신경이 끊긴 손가락은 물에 오래 있어도 주름이 안 생겨요. 그럼 왜 이런 기능이 있을까요? 2013년 실험에선 쭈글한 손가락이 젖은 구슬을 더 빨리 옮겼어요. 타이어 홈처럼 물을 빼 준다는 해석이죠. 다만 차이가 없다는 연구도 있어 아직 연구 중이에요.\n\n출처\n• 물속 손가락 주름은 교감신경을 통한 혈관 수축으로 생기며, 손가락 신경이 손상되면 생기지 않는다(1930년대 관찰, 신경 기능 검사로 쓰임): https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999\n• Kareklas 외 2013(Biology Letters): 주름진 손가락이 젖은 물건을 더 빨리 옮김: https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999\n• Haseleu 외 2014(PLOS ONE): 차이 없음: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0084949\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#손가락주름 #인체상식 #과학",
+   "tags": [
+    "손가락 주름",
+    "목욕",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "신경",
+    "혈관",
+    "생물"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T18:02:52+00:00"
+  },
+  {
+   "id": "body-bs03_stomach_growl",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs03_stomach_growl/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs03_stomach_growl/video.mp4",
+   "thumb_url": "",
+   "title": "배에서 꼬르륵 소리가 나는 진짜 이유 #쇼츠",
+   "description": "배가 비면 약 90분~2시간마다 강한 수축 파도가 위와 장을 쓸어내려요. 속이 비어 공기와 가스가 울리니 소리가 커져요.\n\n꼬르륵, 배고프다는 신호일까요? 사실 청소하는 소리일 때가 많아요. 위와 장이 비어 있으면 약 90분에서 2시간마다 강한 수축 파도가 지나가요. 남은 찌꺼기와 세균을 아래로 싹 밀어내는 거죠. 이걸 이동성 운동 복합체라고 불러요. 속이 비어 공기와 가스만 남으니 빈 통처럼 소리가 크게 울리는 거예요. 배가 불러도 소화하며 소리는 나지만 음식이 소리를 덮어 잘 안 들려요.\n\n출처\n• 공복 시 이동성 운동 복합체(MMC)가 약 90~120분 주기로 위장관을 쓸어내며 꼬르륵 소리의 원인이 됨: https://www.ncbi.nlm.nih.gov/books/NBK551690/\n• 꼬르륵(복명)은 장 속 공기·액체 움직임 소리로, 빈 장에서 더 크게 들림: https://www.scientificamerican.com/article/what-causes-a-stomach-to-growl/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#꼬르륵 #인체상식 #과학",
+   "tags": [
+    "꼬르륵",
+    "배고픔",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "소화",
+    "장",
+    "위"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T18:02:52+00:00"
+  },
+  {
+   "id": "body-bs04_stomach_acid",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs04_stomach_acid/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs04_stomach_acid/video.mp4",
+   "thumb_url": "",
+   "title": "위산에 위가 녹지 않는 진짜 이유 #쇼츠",
+   "description": "위산은 pH 1~2로 강하지만, 위벽은 두꺼운 점액과 중탄산염이 막아 줘요. 표면 세포는 약 3~6일마다 새로 바뀌어요.\n\n위산은 금속도 부식시킬 만큼 강한데 왜 내 위는 멀쩡할까요? 위산의 산도는 피에이치 1에서 2. 레몬즙과 비슷하거나 더 센 산이에요. 위벽은 두꺼운 점액으로 덮여 있고 점액 속 중탄산염이 산을 막아 줘요. 그래도 표면 세포는 조금씩 상하는데 약 3일에서 6일마다 새 세포로 싹 갈아 끼워요. 내 위 표면은 일주일 전과 다른 세포인 셈이죠.\n\n출처\n• 위산 pH 약 1~2(1.5~3.5 범위로도 기술): https://www.ncbi.nlm.nih.gov/books/NBK507793/\n• 위 점막은 점액과 중탄산염 층으로 보호됨: https://www.ncbi.nlm.nih.gov/books/NBK537005/\n• 위 표면 점막 세포는 약 3~6일마다 교체: https://www.ncbi.nlm.nih.gov/books/NBK26855/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#위산 #인체상식 #과학",
+   "tags": [
+    "위산",
+    "위",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "소화",
+    "점막",
+    "세포"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T18:02:52+00:00"
+  },
+  {
+   "id": "body-bs05_hiccups",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs05_hiccups/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs05_hiccups/video.mp4",
+   "thumb_url": "",
+   "title": "딸꾹질이 나는 진짜 이유 #쇼츠",
+   "description": "딸꾹질은 횡격막이 갑자기 경련해 숨이 확 들어오고, 약 0.035초 뒤 성대가 닫히며 나는 소리예요.\n\n딸꾹질을 68년 동안 한 사람이 있어요. 미국의 찰스 오스본, 기네스 기록이죠. 딸꾹질은 가슴 아래 근육, 횡격막이 갑자기 경련하면서 시작돼요. 숨이 확 들어오는 순간 약 0.035초 만에 성대가 탁 닫히고 그때 나는 소리가 딸꾹이에요. 놀랍게도 엄마 배 속 아기도 딸꾹질을 해요. 숨 쉬는 근육을 미리 연습한다는 가설도 있죠.\n\n출처\n• 찰스 오스본(미국) 1922~1990 68년간 딸꾹질, 기네스 기록: https://www.guinnessworldrecords.com/world-records/longest-attack-of-hiccups\n• 딸꾹질: 횡격막 등 흡기근의 불수의적 수축 후 약 35ms 뒤 성문이 닫혀 '딸꾹' 소리: https://www.ncbi.nlm.nih.gov/books/NBK538225/\n• 태아도 자궁 안에서 딸꾹질을 하며 호흡근 발달과 관련된 가설이 있음: https://www.ucl.ac.uk/news/2019/nov/hiccups-could-help-babies-regulate-their-breathing\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#딸꾹질 #인체상식 #과학",
+   "tags": [
+    "딸꾹질",
+    "횡격막",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "기네스",
+    "태아",
+    "호흡"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T18:02:52+00:00"
   },
   {
    "id": "dp-ep001-heart",
@@ -3860,8 +3985,7 @@
     "duration_s": 33,
     "is_short": true,
     "at": "2026-12-23T17:51:17+00:00"
-   },
-   "locked_private": false
+   }
   }
  ]
 }
