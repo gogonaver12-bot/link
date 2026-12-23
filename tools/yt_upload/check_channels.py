@@ -46,7 +46,10 @@ def check(key):
     if not items:
         return {"connected": False, "error": "이 구글 계정에 유튜브 채널이 없어요"}
     sn = items[0]["snippet"]
-    return {"connected": True, "channel_title": sn.get("title", ""), "channel_id": items[0]["id"], "handle": sn.get("customUrl", "")}
+    code, r = http("https://oauth2.googleapis.com/tokeninfo?access_token=" + urllib.parse.quote(tok))
+    scopes = json.loads(r).get("scope", "") if code == 200 else ""
+    can_upload = "youtube.upload" in scopes or "auth/youtube " in scopes + " "
+    return {"connected": True, "can_upload": can_upload, "channel_title": sn.get("title", ""), "channel_id": items[0]["id"], "handle": sn.get("customUrl", "")}
 
 
 def main():
@@ -56,7 +59,7 @@ def main():
         if c.get("pending"):
             continue
         out[c["key"]] = {**check(c["key"]), "checked_at": now}
-        print(c["key"], "✅ " + out[c["key"]].get("channel_title", "") if out[c["key"]]["connected"] else "⚠️ " + out[c["key"]]["error"])
+        print(c["key"], ("✅ " + out[c["key"]].get("channel_title", "") + (" · 올리기 권한 있음" if out[c["key"]].get("can_upload") else " · 올리기 권한 없음")) if out[c["key"]]["connected"] else "⚠️ " + out[c["key"]]["error"])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
