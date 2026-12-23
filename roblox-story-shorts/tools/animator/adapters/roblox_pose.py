@@ -62,9 +62,9 @@ def enhance(pose, c, t, k, dur, positions=None):
         beats = [(b[0], b[1] * dur) + tuple(b[2:]) for b in beats]; t0 = max([b[1] for b in beats if b[1] <= t] or [beats[0][1]])
         z = A.react_many(beats, t)
         p['bob'] = p.get('bob', 0.0) + z['lift'] * 1.2
-        p['body_pitch'] = p.get('body_pitch', 0.0) - z['lean'] * 0.6
-        p['head_pitch'] = p.get('head_pitch', 0.0) + z['head_pitch']
-        p['head_yaw'] = p.get('head_yaw', 0.0) + z['head_yaw'] + z['shake'] * math.sin(t * 60)
+        p['body_pitch'] = p.get('body_pitch', 0.0) - z['lean'] * 0.25   # 몸 전체가 발에서 꺾여 넘어지는 것처럼 보이지 않게 작게, 대신 고개로
+        p['head_pitch'] = p.get('head_pitch', 0.0) + z['head_pitch'] * 1.4
+        p['head_yaw'] = p.get('head_yaw', 0.0) + z['head_yaw'] * 1.7 + z['shake'] * math.sin(t * 60)   # 블록 머리는 멀리서 작게 보여 고개 돌림을 키움
         if z['arms'] < -0.01:   # 팔 예비 동작: 살짝 뒤로 내렸다가
             p['arm_r'] = p.get('arm_r', 0.0) - z['arms'] * 1.2; p['arm_l'] = p.get('arm_l', 0.0) - z['arms'] * 1.2
         if z['arms'] > 0.01:
