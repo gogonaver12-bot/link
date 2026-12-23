@@ -54,6 +54,10 @@ def main():
 
     gh = shutil.which("gh")
     saved = []
+    if not gh:
+        print("ℹ️ GitHub CLI(gh)가 없어서 자동 저장은 못 해요 → 아래 값을 직접 넣어 주세요.")
+    elif subprocess.run([gh, "auth", "status"], capture_output=True).returncode != 0:
+        print("ℹ️ GitHub CLI(gh)가 로그인 안 돼 있어서 자동 저장은 못 해요 → 아래 값을 직접 넣어 주세요.")
     if gh and subprocess.run([gh, "auth", "status"], capture_output=True).returncode == 0:
         for k, v in values.items():
             if v and subprocess.run([gh, "secret", "set", k, "--repo", REPO], input=v, text=True, capture_output=True).returncode == 0:
@@ -69,5 +73,25 @@ def main():
     input("다 넣었으면 Enter 를 눌러 종료")
 
 
+def _log(msg):  # 창이 바로 닫혀도 원인을 볼 수 있게 이 폴더에 남김(키 값은 안 남김)
+    try:
+        from datetime import datetime
+        with open(HERE / "google_login_last.log", "a", encoding="utf-8") as f:
+            f.write(f"{datetime.now():%Y-%m-%d %H:%M:%S} {' '.join(sys.argv[1:])} {msg}\n")
+    except OSError:
+        pass
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+        _log("끝(성공 또는 값 직접 붙여넣기 안내)")
+    except SystemExit as e:
+        _log(f"멈춤: {e}")
+        print(f"\n⚠️ {e}" if e.code not in (None, 0) else "")
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        _log("오류: " + "".join(traceback.format_exception_only(type(e), e)).strip())
+        traceback.print_exc()
+        print("\n⚠️ 오류가 났어요. 이 창을 사진 찍어 보내 주거나, 같은 폴더 google_login_last.log 를 보내 주세요.")
+    input("\nEnter 를 누르면 창이 닫혀요")
