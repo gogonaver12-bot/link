@@ -1,0 +1,43 @@
+name: dp-render
+on:
+  push:
+    branches: [dp-render]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        ep: ["ep014-brake", "ep015-clutch", "ep016-gearbox", "ep017-knuckle", "ep018-turbo", "ep019-toilet", "ep020-lungs", "ep021-escalator", "ep022-microwave", "ep023-zipper", "ep024-soap-pump", "ep025-sewing", "ep026-jet", "ep027-pen", "ep028-fridge", "ep029-hdd", "ep030-wing", "ep031-eye", "ep032-differential", "ep033-planetary", "ep034-steam", "ep035-ear", "ep036-elevator", "ep037-enigma", "ep038-speaker", "ep039-touch", "ep040-bike", "ep041-airbag"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-wqy-zenhei > /dev/null
+          pip install -q numpy pillow
+      - name: song
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          ep = "${{ matrix.ep }}"; p = json.load(open('dot-principle/factory/retime_plan.json'))[ep]
+          base = 'dot-principle/beats/s-' + ep.split('-', 1)[1] + '/beat'
+          subprocess.run([sys.executable, 'music_make.py', base, '--bpm', str(p['new']), '--bars', str(p['bars']), '--style', p['style'], '--seed', str(p['seed'])], check=True)
+          PY
+      - name: render
+        run: |
+          cd dot-principle && python3 make_package.py episodes/${{ matrix.ep }} && python3 factory/check.py ${{ matrix.ep }}
+          python3 ../growth/check_growth.py episodes/${{ matrix.ep }}/video.mp4 --channel beatmachine > /dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ep }}
+          path: |
+            dot-principle/episodes/${{ matrix.ep }}/video.mp4
+            dot-principle/episodes/${{ matrix.ep }}/thumb.png
+            dot-principle/episodes/${{ matrix.ep }}/upload.txt
+            dot-principle/episodes/${{ matrix.ep }}/beat.mp3
+            dot-principle/episodes/${{ matrix.ep }}/check.json
+            dot-principle/episodes/${{ matrix.ep }}/song.json
+            dot-principle/episodes/${{ matrix.ep }}/growth_check.json
+          retention-days: 5
