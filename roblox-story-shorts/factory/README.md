@@ -11,3 +11,9 @@
 - 목소리: edge-tts(무료, 한도 없음) 기본 / Gemini TTS는 보조, 429면 바로 edge-tts
 - 점검: faster-whisper(로컬) / 판정 AI가 429·503이면 다른 AI(ChatGPT, NVIDIA)로
 - 역할은 겹치지 않게: 한 편의 한 단계는 한 AI만 맡는다.
+
+## 애니메이터 단계 (12-23, 새 편부터)
+민님 말 "따로 애니메이터 AI 에이전트를 좀 고용한 것처럼 제대로". 새 편은 장면마다 `"animator": true`를 넣는다(예전 편은 그대로 렌더됨).
+- 켜면: 걷기 속도 램프(발 미끄럼 없음)·멈출 때 쏠림·숨쉬기·시선·2~6초 불규칙 깜빡임. 반응은 cast에 `"react": ["surprise", 0.45]`(surprise laugh sad nod no flinch cheer think, 장면 진행 비율).
+- 장면은 약 4.5~5초로 묶고(같은 장면 안 `cam2` 하드컷 대신 `eye2` 카메라 이동), 장면 사이 0.8초 부드럽게.
+- 렌더 뒤 `python3 tools/animator/stillcheck.py <영상> --profile roblox` 통과(정지 그림·줌팬만 한 장면·빠른 전환 잡음). 규칙 전체: `tools/animator/SKILL.md`.

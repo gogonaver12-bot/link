@@ -19,6 +19,12 @@ import math
 import random
 import numpy as np
 import sets2
+try:   # 애니메이터(영상 전용 움직임 모듈, tools/animator) — 장면 JSON에 "animator": true 인 편만 씀
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "animator"))
+    from adapters import roblox_pose as _ANIM
+except Exception:
+    _ANIM = None
 from blockrender import (Scene, Camera, V, rot_y, lerp, ease, character, fire, hall, shake,
                          ORB_POS, STUDENT_LOOKS)
 
@@ -153,12 +159,15 @@ def ground_y(x, z):
     return 0.0
 
 
-def resolve_xy(c, k):
+def resolve_xy(c, k, anim=None):
     at = V(c["at"][0], 0, c["at"][1])
     if c.get("walk_to") is not None:
         to = V(c["walk_to"][0], 0, c["walk_to"][1])
         ws, we = c.get("walk_span", [0.0, 0.8])
-        at = lerp(at, to, ease((k - ws) / max(0.01, we - ws)))
+        if anim is not None and _ANIM is not None:   # 애니메이터: 속도 램프를 적분한 실제 이동(발 미끄럼 없음)
+            at = lerp(at, to, _ANIM.walk_fraction(c, anim[0], anim[1]))
+        else:
+            at = lerp(at, to, ease((k - ws) / max(0.01, we - ws)))
     at[1] = c.get("y", ground_y(at[0], at[2]))
     if c.get("jump"):   # [시작 k, 높이]: 뛰어올라 공중에 멈춤
         j0, hgt = c["jump"][:2]
@@ -288,8 +297,9 @@ def build(scene, t, dur):
 
     positions, facing, heads, hands = {}, {}, {}, {}
     cast = scene.get("cast", [])
+    anim = (t, dur) if (scene.get("animator") and _ANIM is not None) else None
     for c in cast:
-        positions[c.get("id", c["who"])] = resolve_xy(c, k)
+        positions[c.get("id", c["who"])] = resolve_xy(c, k, anim)
     for c in cast:
         key = c.get("id", c["who"])
         p = positions[key]
@@ -312,7 +322,10 @@ def build(scene, t, dur):
         if c.get("hide") or (c.get("vanish_at") is not None and k >= c["vanish_at"]) or (c.get("appear_at") is not None and k < c["appear_at"]):
             heads[key] = p + V(0, 4.75, 0); hands[key] = p + V(0, 3, 0)
             continue
-        hc = character(sc, p, yaw, ROSTER[c["who"]], pose_for(c, t, k))
+        pz = pose_for(c, t, k)
+        if anim is not None:   # 애니메이터: 걷기 램프·숨쉬기·시선·불규칙 깜빡임·반응
+            pz = _ANIM.enhance(pz, c, t, k, dur, positions)
+        hc = character(sc, p, yaw, ROSTER[c["who"]], pz)
         heads[key] = hc
         hands[key] = sc._hand_r
         fx = c.get("fx")

@@ -373,7 +373,9 @@ def character(sc, pos, yaw, look, pose=None):
         anchor = (hc + Rh @ V(0, 0, HEAD_R), Rh @ V(0, 0, 1))
         sc.decals[start:] = [(pts, col, anchor) for pts, col in sc.decals[start:]]
     blink = False
-    if tt is not None:
+    if "blink" in p:   # 애니메이터가 정한 깜빡임(2~6초 불규칙)
+        blink = bool(p["blink"])
+    elif tt is not None:
         bph = (tt + p.get("phase", 0.0) * 0.77) % 3.3
         blink = bph < 0.13
     face(sc, hc, Rh, p.get("face", look.get("face", "neutral")), p.get("mouth", 0.0), blink and not p.get("glow_eyes"))
