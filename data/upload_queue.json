@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:48:49+00:00",
+ "updated": "2026-12-23T16:14:34+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -792,36 +792,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T03:39:58+00:00"
-  },
-  {
-   "id": "bs-story6_mirror_town",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story6_mirror_town.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story6_mirror_town.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story6_mirror_town.jpg",
-   "title": "거울이 하나도 없는 마을의 비밀｜로블록스 스토리",
-   "description": "이 마을에는 왜 거울이 하나도 없을까?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "이 마을은",
-    "공포",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-22T07:57:11+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-23T15:48:49+00:00",
-   "method": "google",
-   "youtube_id": "oWVY9oKtwKk",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/oWVY9oKtwKk"
   },
   {
    "id": "dp-ep001-heart",
@@ -1757,10 +1727,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "failed",
+   "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
    "channel": "beatscience",
-   "error": "채널 'Bit science (만약에 영어판, 외국인 대상)' 연결 키가 아직 없어요"
+   "uploaded_at": "2026-12-23T16:14:34+00:00",
+   "method": "google",
+   "youtube_id": "XGIcbPNypLQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/XGIcbPNypLQ"
   },
   {
    "id": "bsci-whatif02-en",
@@ -3350,7 +3324,7 @@
     "privacy": "public",
     "duration_s": 41,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3388,7 +3362,7 @@
     "privacy": "public",
     "duration_s": 32,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3426,7 +3400,7 @@
     "privacy": "public",
     "duration_s": 35,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3464,7 +3438,45 @@
     "privacy": "public",
     "duration_s": 38,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
+   }
+  },
+  {
+   "id": "bs-story6_mirror_town",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story6_mirror_town.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story6_mirror_town.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story6_mirror_town.jpg",
+   "title": "거울이 하나도 없는 마을의 비밀｜로블록스 스토리",
+   "description": "이 마을에는 왜 거울이 하나도 없을까?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "이 마을은",
+    "공포",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-22T07:57:11+00:00",
+   "youtube_id": "oWVY9oKtwKk",
+   "youtube_url": "https://youtube.com/shorts/oWVY9oKtwKk",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-23T15:48:49+00:00",
+   "stats": {
+    "views": 1,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 39,
+    "is_short": true,
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3502,7 +3514,7 @@
     "privacy": "public",
     "duration_s": 43,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3540,7 +3552,7 @@
     "privacy": "public",
     "duration_s": 40,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3578,7 +3590,7 @@
     "privacy": "public",
     "duration_s": 37,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3608,13 +3620,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T18:41:56+00:00",
    "stats": {
-    "views": 23,
+    "views": 24,
     "likes": 1,
     "comments": 0,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3644,13 +3656,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T03:59:23+00:00",
    "stats": {
-    "views": 609,
+    "views": 679,
     "likes": 2,
     "comments": 0,
     "privacy": "public",
     "duration_s": 27,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3686,7 +3698,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3716,13 +3728,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T04:00:42+00:00",
    "stats": {
-    "views": 586,
+    "views": 636,
     "likes": 5,
     "comments": 1,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3751,13 +3763,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:34:56+00:00",
    "stats": {
-    "views": 1160,
+    "views": 1158,
     "likes": 3,
     "comments": 0,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3793,7 +3805,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   },
   {
@@ -3823,13 +3835,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:55:12+00:00",
    "stats": {
-    "views": 10,
+    "views": 11,
     "likes": 0,
     "comments": 0,
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T15:48:47+00:00"
+    "at": "2026-12-23T16:14:31+00:00"
    }
   }
  ]
