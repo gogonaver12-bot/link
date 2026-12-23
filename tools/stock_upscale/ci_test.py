@@ -7,6 +7,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -54,7 +55,7 @@ def short_err(e):
                 msg = body
             if e.code in (401, 403):
                 msg = "인증 실패(키 확인 필요)"
-            return f"HTTP {e.code} {msg[:120]}"
+            return f"HTTP {e.code} " + " ".join(str(msg).split())[:110]
         except Exception:
             return f"HTTP {e.code}"
     return str(e)[:160]
@@ -155,6 +156,16 @@ def make_test_images():
                 break
             except Exception as e:
                 print(f"  {fn.__name__} 실패: {short_err(e)}", flush=True)
+    if not made:
+        for name, pid in (("people_portrait", 1005), ("people_city", 1027), ("laptop_desk", 180), ("river_landscape", 1015)):
+            try:
+                with urllib.request.urlopen(f"https://picsum.photos/id/{pid}/1024/1024", timeout=60) as r:
+                    im = Image.open(io.BytesIO(r.read())).convert("RGB")
+                im.save(INP / f"{name}.png")
+                made[name] = {"by": f"picsum:{pid}", "size": im.size}
+                print(f"시험 사진 {name}: picsum {pid} {im.size}", flush=True)
+            except Exception as e:
+                print(f"  picsum {pid} 실패: {short_err(e)}", flush=True)
     return made
 
 
@@ -170,7 +181,7 @@ def ssim_gray(a, b):
     for y in range(0, h - step + 1, step):
         for x in range(0, w - step + 1, step):
             box = (x, y, x + step, y + step)
-            pa, pb = list(a.crop(box).getdata()), list(b.crop(box).getdata())
+            pa, pb = list(a.crop(box).tobytes()), list(b.crop(box).tobytes())
             ma, mb = sum(pa) / len(pa), sum(pb) / len(pb)
             va = sum((p - ma) ** 2 for p in pa) / len(pa)
             vb = sum((p - mb) ** 2 for p in pb) / len(pb)
@@ -246,13 +257,58 @@ def parse_json(text):
     return json.loads(text[s:e + 1]) if s >= 0 else {"raw": text[:200]}
 
 
+def _get_json(url, headers):
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
+_TXT, _NV = [], []
+
+
+def _ver(name):
+    m = re.search(r"(\d+(?:\.\d+)?)", name)
+    return float(m.group(1)) if m else 0.0
+
+
+def gemini_text_models(key):
+    if not _TXT:
+        try:
+            names = [m["name"].split("/")[-1] for m in _get_json(
+                "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {"x-goog-api-key": key}).get("models", [])]
+            good = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-(pro|flash)", n)]
+            good.sort(key=lambda n: (_ver(n), n.endswith("pro")), reverse=True)
+            _TXT.extend(good[:3])
+        except Exception as e:
+            print("제미나이 판정 모델 목록 실패:", short_err(e), flush=True)
+        print("제미나이 판정 후보:", _TXT, flush=True)
+    return _TXT
+
+
+def nvidia_vision_models(key):
+    if not _NV:
+        try:
+            ids = [m["id"] for m in _get_json("https://integrate.api.nvidia.com/v1/models",
+                                              {"Authorization": f"Bearer {key}"}).get("data", [])]
+            pref = ("llama-4-maverick", "qwen3-vl", "qwen2.5-vl", "nemotron-nano-vl", "nemotron", "vision", "-vl", "multimodal", "gemma-3")
+            pick = []
+            for k in pref:
+                pick += [i for i in ids if k in i.lower() and i not in pick and ("vl" in i.lower() or "vision" in i.lower()
+                         or "multimodal" in i.lower() or "llama-4" in i.lower() or "gemma-3" in i.lower())]
+            _NV.extend(pick[:4])
+        except Exception as e:
+            print("NVIDIA 모델 목록 실패:", short_err(e), flush=True)
+        print("NVIDIA 판정 후보:", _NV, flush=True)
+    return _NV
+
+
 def judge_gemini(imgs):
     key = env("GEMINI_API_KEY", "GOOGLE_AI_API_KEY", "GOOGLE_API_KEY")
     if not key:
         raise RuntimeError("no gemini key")
     parts = [{"text": JUDGE_Q}] + [{"inline_data": {"mime_type": "image/jpeg", "data": b}} for b in imgs]
     last = None
-    for model in ("gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.0-flash"):
+    for model in gemini_text_models(key):
         try:
             j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                      {"contents": [{"parts": parts}]}, {"x-goog-api-key": key})
@@ -267,7 +323,7 @@ def judge_nvidia(imgs):
     if not key:
         raise RuntimeError("no nvidia key")
     last = None
-    for model in ("meta/llama-4-maverick-17b-128e-instruct", "meta/llama-3.2-90b-vision-instruct", "microsoft/phi-4-multimodal-instruct"):
+    for model in nvidia_vision_models(key):
         try:
             content = [{"type": "text", "text": JUDGE_Q}] + [
                 {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}"}} for b in imgs]
