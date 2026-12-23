@@ -2,6 +2,7 @@
 잼: 첫 소리 시각, 첫 움직임 시각, 길이, 멈춘 화면 최장, 끝 3초 소리, 첫·끝 화면 닮음(반복 재생 이음새), 음량 LUFS.
 결과 JSON을 출력하고, 같은 폴더에 growth_check.json 저장."""
 import json, subprocess, sys, os, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = json.load(open(os.path.join(HERE, 'rules.json')))
@@ -54,6 +55,14 @@ def check(p, channel='common'):
         'pass_loudness': L is not None and abs(L + 14) <= 1.0,
     }
     res['pass_all'] = all(v for k, v in res.items() if k.startswith('pass_'))
+    # 2026-12-23 추가 자동 검수(qa_*): pass_all 에는 안 넣음
+    try:
+        import qa_extra
+        tl = os.path.join(os.path.dirname(os.path.abspath(p)), os.path.splitext(os.path.basename(p))[0] + '_timeline.json')
+        q = qa_extra.check(p, tl if os.path.exists(tl) else None)
+        res.update({k: v for k, v in q.items() if k.startswith('qa_') or k in ('peak_db', 'cut_gap_max_s', 'cut_gap_mean_s', 'dead_air', 'line_starts_on_cut', 'line_starts')})
+    except Exception as e:
+        res['qa_error'] = str(e)
     res = {k: (bool(v) if isinstance(v, (bool, np.bool_)) else v) for k, v in res.items()}
     return res
 
