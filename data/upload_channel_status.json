@@ -1,34 +1,28 @@
 {
  "beatmachine": {
   "connected": true,
-  "can_upload": true,
   "channel_title": "BitMachine ",
   "channel_id": "UC-XphmX5NE_ZCUCFMv2vmBg",
   "handle": "@bitmachine0",
-  "checked_at": "2026-12-23T18:33:58+00:00"
+  "checked_at": "2026-12-23T18:27:16+00:00"
  },
  "blocksull": {
   "connected": true,
-  "can_upload": true,
   "channel_title": "블록sull",
   "channel_id": "UCgCQ_YBSfEhaqYuwoAJ3HJQ",
   "handle": "@blocksull",
-  "checked_at": "2026-12-23T18:33:58+00:00"
+  "checked_at": "2026-12-23T18:27:16+00:00"
  },
  "beatscience": {
   "connected": true,
-  "can_upload": true,
   "channel_title": "Bit science",
   "channel_id": "UC2FKqGR4lFhu3boTSADdLFw",
   "handle": "@bitscience-h5x",
-  "checked_at": "2026-12-23T18:33:58+00:00"
+  "checked_at": "2026-12-23T18:27:16+00:00"
  },
  "bodyscience": {
-  "connected": true,
-  "can_upload": true,
-  "channel_title": "몸 상식 과학",
-  "channel_id": "UCAyrKjbZOfGf5FqhlDs04uw",
-  "handle": "@몸상식과학",
-  "checked_at": "2026-12-23T18:33:58+00:00"
+  "connected": false,
+  "error": "연결 키가 아직 없어요",
+  "checked_at": "2026-12-23T18:27:16+00:00"
  }
 }

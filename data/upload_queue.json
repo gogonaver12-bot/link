@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:33:38+00:00",
+ "updated": "2026-12-23T18:34:48+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -817,35 +817,8 @@
    "privacy": "public",
    "status": "failed",
    "added": "2026-12-23T18:02:52+00:00",
-   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요",
-   "channel": "bodyscience"
-  },
-  {
-   "id": "body-bs02_pruney_fingers",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs02_pruney_fingers/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs02_pruney_fingers/video.mp4",
-   "thumb_url": "",
-   "title": "물에 불은 손가락이 쭈글쭈글한 진짜 이유 #쇼츠",
-   "description": "손가락 주름은 피부가 물을 먹어서가 아니라, 신경 신호로 혈관이 좁아지며 생겨요. 그래서 신경이 끊긴 손가락엔 주름이 안 생겨요.\n\n목욕하면 손가락이 쭈글쭈글해지죠? 피부가 물을 먹어서 그런 줄 알았다면 사실은 신경이 직접 만드는 거예요. 물이 닿으면 신경이 신호를 보내 피부 아래 혈관을 좁혀요. 속이 줄어드니 겉 피부가 주름지는 거죠. 그래서 신경이 끊긴 손가락은 물에 오래 있어도 주름이 안 생겨요. 그럼 왜 이런 기능이 있을까요? 2013년 실험에선 쭈글한 손가락이 젖은 구슬을 더 빨리 옮겼어요. 타이어 홈처럼 물을 빼 준다는 해석이죠. 다만 차이가 없다는 연구도 있어 아직 연구 중이에요.\n\n출처\n• 물속 손가락 주름은 교감신경을 통한 혈관 수축으로 생기며, 손가락 신경이 손상되면 생기지 않는다(1930년대 관찰, 신경 기능 검사로 쓰임): https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999\n• Kareklas 외 2013(Biology Letters): 주름진 손가락이 젖은 물건을 더 빨리 옮김: https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999\n• Haseleu 외 2014(PLOS ONE): 차이 없음: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0084949\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#손가락주름 #인체상식 #과학",
-   "tags": [
-    "손가락 주름",
-    "목욕",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "신경",
-    "혈관",
-    "생물"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "failed",
-   "added": "2026-12-23T18:02:52+00:00",
-   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요",
-   "channel": "bodyscience"
+   "channel": "bodyscience",
+   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요"
   },
   {
    "id": "body-bs03_stomach_growl",
@@ -3526,6 +3499,37 @@
    }
   },
   {
+   "id": "body-bs02_pruney_fingers",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs02_pruney_fingers/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs02_pruney_fingers/video.mp4",
+   "thumb_url": "",
+   "title": "물에 불은 손가락이 쭈글쭈글한 진짜 이유 #쇼츠",
+   "description": "손가락 주름은 피부가 물을 먹어서가 아니라, 신경 신호로 혈관이 좁아지며 생겨요. 그래서 신경이 끊긴 손가락엔 주름이 안 생겨요.\n\n목욕하면 손가락이 쭈글쭈글해지죠? 피부가 물을 먹어서 그런 줄 알았다면 사실은 신경이 직접 만드는 거예요. 물이 닿으면 신경이 신호를 보내 피부 아래 혈관을 좁혀요. 속이 줄어드니 겉 피부가 주름지는 거죠. 그래서 신경이 끊긴 손가락은 물에 오래 있어도 주름이 안 생겨요. 그럼 왜 이런 기능이 있을까요? 2013년 실험에선 쭈글한 손가락이 젖은 구슬을 더 빨리 옮겼어요. 타이어 홈처럼 물을 빼 준다는 해석이죠. 다만 차이가 없다는 연구도 있어 아직 연구 중이에요.\n\n출처\n• 물속 손가락 주름은 교감신경을 통한 혈관 수축으로 생기며, 손가락 신경이 손상되면 생기지 않는다(1930년대 관찰, 신경 기능 검사로 쓰임): https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999\n• Kareklas 외 2013(Biology Letters): 주름진 손가락이 젖은 물건을 더 빨리 옮김: https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999\n• Haseleu 외 2014(PLOS ONE): 차이 없음: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0084949\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#손가락주름 #인체상식 #과학",
+   "tags": [
+    "손가락 주름",
+    "목욕",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "신경",
+    "혈관",
+    "생물"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T18:02:52+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-23T18:34:48+00:00",
+   "method": "google",
+   "youtube_id": "iuCDAvT2Dz4",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/iuCDAvT2Dz4"
+  },
+  {
    "id": "dp-ep003-keyboard",
    "source": "dot",
    "lang": "ko",
@@ -3883,12 +3887,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-23T18:32:16+00:00",
-   "method": "google",
    "youtube_id": "Zz329adVhpQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/Zz329adVhpQ"
+   "youtube_url": "https://youtube.com/shorts/Zz329adVhpQ",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T18:32:16+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-23T18:34:45+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif04-en",
@@ -3915,12 +3928,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-23T18:32:08+00:00",
-   "method": "google",
    "youtube_id": "aOOqNRnrxMQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/aOOqNRnrxMQ"
+   "youtube_url": "https://youtube.com/shorts/aOOqNRnrxMQ",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T18:32:08+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-23T18:34:45+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif05-en",
