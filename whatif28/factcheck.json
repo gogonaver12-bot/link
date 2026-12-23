@@ -1,0 +1,59 @@
+{
+ "ep": 28,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "A 25-hour day means spinning 4% slower",
+   "value": "4%",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Days grow about 1.8 ms per century (tidal friction alone 2.3 ms)",
+   "value": "1.8 / 2.3 ms/cy",
+   "source": "Stephenson et al. 2016, Proc. R. Soc. A",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5247521/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "One extra hour takes roughly 150-200 million years at that rate",
+   "value": "156-202 Myr",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "3.6e6 ms / rate x 100"
+  },
+  {
+   "claim": "70 million years ago a day was about 23.5 h and a year had 372 days",
+   "value": "23.5 h / 372 d",
+   "source": "AGU press release on de Winter et al. 2020",
+   "url": "https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "With 25-hour days a year would have about 351 days",
+   "value": "350.6 d",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The Moon drifts about 3.8 cm farther each year (pinned comment)",
+   "value": "3.8 cm/yr",
+   "source": "NASA NSSDC Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Body now says the 150-200 million years assumes the current rate holds (en+ko)"
+ ],
+ "hangul_scan_en": "OK"
+}

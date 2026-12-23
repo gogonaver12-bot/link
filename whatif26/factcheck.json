@@ -1,0 +1,68 @@
+{
+ "ep": 26,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Earth's axis is tilted about 23.4° and the tilt causes the seasons",
+   "value": "23.4°",
+   "source": "US Naval Observatory: seasons and Earth orbit",
+   "url": "https://aa.usno.navy.mil/faq/seasons_orbit",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "New York noon Sun about 26° (Dec) to 73° (Jun); 49° with no tilt",
+   "value": "25.9-72.7°, 49.3°",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "90 - 40.71 ± 23.44"
+  },
+  {
+   "claim": "Seoul noon Sun about 29° to 76°; 52° with no tilt (ko)",
+   "value": "29.0-75.9°, 52.4°",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "With no tilt, about 12 h day / 12 h night everywhere except the poles",
+   "value": "12.00 h",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "declination 0 -> acos(0)"
+  },
+  {
+   "claim": "At the poles the Sun would circle the horizon all year",
+   "value": "",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Oval orbit changes sunlight by about 7%",
+   "value": "6.9%",
+   "source": "US Naval Observatory: seasons and Earth orbit",
+   "url": "https://aa.usno.navy.mil/faq/seasons_orbit",
+   "ok": true,
+   "note": "USNO: distance ~3% less at perihelion; (1.0167/0.9833)^2 - 1 = 6.9%"
+  },
+  {
+   "claim": "Earth is closest to the Sun in early January (pinned comment)",
+   "value": "early Jan",
+   "source": "US Naval Observatory: seasons and Earth orbit",
+   "url": "https://aa.usno.navy.mil/faq/seasons_orbit",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "\"Every day, everywhere on Earth: 12 h\" contradicted the polar scene; changed to \"almost everywhere\" / \"except the poles\" (en+ko screen and body)",
+  "Tilt/perihelion source now cites the US Naval Observatory page that states both"
+ ],
+ "hangul_scan_en": "OK"
+}

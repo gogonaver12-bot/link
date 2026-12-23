@@ -12,8 +12,8 @@ Simplified visuals for education. All art and music are made with code.
 Subscribe so you never miss the next one.
 
 Sources
-• IAU nominal solar radius 695,700 km; NBA ball circumference 29.5 in (diameter 9.4 in)
-• NASA planetary fact sheets: Earth 12,742 km, Jupiter 139,820 km at 778.5 million km, Neptune at 4,495 million km; 1 AU = 149,597,871 km
+• IAU 2015 Resolution B3: nominal solar radius 695,700 km; size 7 (NBA) ball circumference 29.5 in (diameter 9.4 in); NBA court 94 ft long
+• NASA planetary fact sheets: Earth mean diameter 12,742 km, Jupiter mean diameter 139,820 km at 778.5 million km, Neptune at 4,515 million km; 1 AU = 149,597,871 km
 • Proxima Centauri: 4.2465 light-years, radius 0.154 solar; great-circle distances computed from city coordinates
 
 #solarsystemscale #sunbasketball #whatif #science #space
@@ -21,4 +21,4 @@ Sources
 태그: solar system scale, sun basketball, scale model, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: At this scale light would crawl at about 5 cm (2 inches) per second. Did you expect space to be this empty? 👇 Next: What If #22: What if Earth lost its atmosphere?
 관련 동영상: What If #22: What if Earth lost its atmosphere?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

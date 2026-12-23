@@ -1,0 +1,61 @@
+{
+ "ep": 30,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Water gets about 9% bigger when it freezes (ice about 0.917 g/cm³)",
+   "value": "9.1%",
+   "source": "USGS Water Science School: water density",
+   "url": "https://www.usgs.gov/water-science-school/science/water-density",
+   "ok": true,
+   "note": "0.99984/0.9167 - 1"
+  },
+  {
+   "claim": "Freezing locks molecules into an open hexagonal pattern",
+   "value": "ice Ih",
+   "source": "USGS Water Science School: water density",
+   "url": "https://www.usgs.gov/water-science-school/science/water-density",
+   "ok": true,
+   "note": "standard ice structure"
+  },
+  {
+   "claim": "About 90% of an iceberg is underwater",
+   "value": "89-92%",
+   "source": "USGS: ninety percent of an iceberg is below the waterline",
+   "url": "https://usgs.gov/media/images/ninety-percent-iceberg-below-waterline",
+   "ok": true,
+   "note": "0.917/1.025 = 89% in seawater"
+  },
+  {
+   "claim": "Fresh water is densest near 4°C (39°F), so lake bottoms stay near 4°C under ice",
+   "value": "4.0°C / 39.2°F",
+   "source": "USGS Water Science School: water density",
+   "url": "https://www.usgs.gov/water-science-school/science/water-density",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "If ice sank, lakes could freeze solid from the bottom up",
+   "value": "",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "stated as \"could\""
+  },
+  {
+   "claim": "That 9% expansion is why frozen pipes can burst (pinned comment)",
+   "value": "",
+   "source": "USGS Water Science School: water density",
+   "url": "https://www.usgs.gov/water-science-school/science/water-density",
+   "ok": true,
+   "note": "softened from \"burst\""
+  }
+ ],
+ "fixes": [
+  "Iceberg 90% source changed from NOAA (whose iceberg page does not state it) to USGS, which does",
+  "USGS density wording corrected to its own phrasing (\"density drops about 9%\")",
+  "Bonus \"why frozen pipes burst\" softened to \"can burst\" (en+ko)"
+ ],
+ "hangul_scan_en": "OK"
+}

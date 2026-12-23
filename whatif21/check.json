@@ -48,8 +48,8 @@
   "moon_distance_cm": 6.5893,
   "jupiter_diameter_cm": 2.3968,
   "jupiter_distance_m": 133.4481,
-  "neptune_distance_m": 770.5365,
-  "neptune_distance_mi": 0.4788,
+  "neptune_distance_m": 773.9391,
+  "neptune_distance_mi": 0.4809,
   "proxima_distance_km": 6886.6539,
   "proxima_distance_mi": 4279.1684,
   "proxima_diameter_cm": 3.6778,
@@ -60,7 +60,7 @@
  "checks": [
   "NBA ball circumference 29.5 in -> diameter 23.85 cm (9.4 in); scale = 0.2385 m / 1,391,400 km = 1.714e-10",
   "Earth 12,742 km -> 2.18 mm; 1 AU -> 25.6 m = 84 ft (NBA court 94 ft)",
-  "Moon 384,400 km -> 6.6 cm; Jupiter 139,820 km -> 2.4 cm at 133 m; Neptune 30.05 AU -> 771 m (0.48 mi)",
+  "Moon 384,400 km -> 6.6 cm; Jupiter 139,820 km -> 2.4 cm at 133 m; Neptune 30.07 AU -> 774 m (0.48 mi)",
   "Proxima Centauri 4.2465 ly -> 6,887 km (4,279 mi); radius 0.154 Sun -> 3.7 cm ball",
   "Great-circle New York-Rome = 6,890 km; Seoul-Abu Dhabi = 6,904 km"
  ]

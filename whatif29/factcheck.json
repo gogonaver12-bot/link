@@ -1,0 +1,93 @@
+{
+ "ep": 29,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "ISS about 260 miles (420 km) up",
+   "value": "420 km",
+   "source": "NASA Space Station Facts and Figures",
+   "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+   "ok": true,
+   "note": "typical 400-420 km"
+  },
+  {
+   "claim": "Speed about 17,100 mph (27,600 km/h)",
+   "value": "7.66 km/s",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "sqrt(GM/r) at 420 km; NASA rounds to 5 miles per second"
+  },
+  {
+   "claim": "New York to LA in about 9 min; Seoul-Busan about 42 s (ko)",
+   "value": "8.6 min / 42 s",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "One lap about 93 min, about 15.5 laps -> about 16 sunrises a day",
+   "value": "92.8 min",
+   "source": "NASA Space Station Facts and Figures",
+   "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Gravity there is still about 88% (almost 90%)",
+   "value": "0.880",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "(6371/6791)^2"
+  },
+  {
+   "claim": "You float because you are falling (free fall)",
+   "value": "",
+   "source": "NASA Space Station Facts and Figures",
+   "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Up to 3% taller in space",
+   "value": "3%",
+   "source": "NASA NTRS: spinal elongation study (stature +3%)",
+   "url": "https://ntrs.nasa.gov/api/citations/20090010091/downloads/20090010091.pdf",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Bones lose 1-1.5% of density a month",
+   "value": "1-1.5%/mo",
+   "source": "NASA HRP: risk of spaceflight-induced bone changes",
+   "url": "https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Crews exercise about 2 hours a day",
+   "value": "2 h",
+   "source": "NASA: astronaut exercise",
+   "url": "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The station recycles about 98% of its water incl. sweat and urine (pinned comment)",
+   "value": "98%",
+   "source": "NASA: water recovery milestone on ISS (2023)",
+   "url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Source line claimed NASA says 17,500 mph while screen shows 17,100 mph; removed the conflicting figure and cited NASA facts + circular-orbit math",
+  "ko body said 400 km while ko screen said 420 km; now 420 km",
+  "Body \"gravity about 90%\" now \"almost 90% (about 88%)\" to match the on-screen 88% (en+ko)"
+ ],
+ "hangul_scan_en": "OK"
+}

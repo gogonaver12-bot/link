@@ -3,7 +3,7 @@ What if Earth had 0° tilt? No more seasons | What If #26
 Stand Earth’s axis straight up and summer and winter disappear: the noon Sun sits at the same height every day.
 
 Today Earth is tilted 23.4°. In New York the noon Sun swings from about 26° to 73°.
-With no tilt it would sit at about 49° every day, and every place would get about 12 hours of daylight.
+With no tilt it would sit at about 49° every day, and everywhere except the poles would get about 12 hours of daylight.
 At the poles the Sun would just circle the horizon all year. Only Earth’s slightly oval orbit would change sunlight, by about 7%.
 Simplified visuals for education. All art and music are made with code.
 
@@ -12,7 +12,7 @@ Simplified visuals for education. All art and music are made with code.
 Subscribe so you never miss the next one.
 
 Sources
-• NASA: Earth’s axis is tilted about 23.4°, and the tilt causes the seasons
+• US Naval Observatory / NASA Space Place: Earth’s axis is tilted about 23.4°, the tilt causes the seasons, and perihelion comes in early January
 • Solar geometry: noon Sun altitude = 90° − latitude + declination; day length = 2·acos(−tan φ·tan δ)/15 h
 • Earth orbit eccentricity 0.0167 (NASA Earth fact sheet): about 7% more sunlight at perihelion than aphelion
 
@@ -21,4 +21,4 @@ Sources
 태그: earth tilt, no seasons, axial tilt, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: Earth is actually closest to the Sun in early January. Which season would you keep forever? 👇 Next: What If #27: What if you drove a Mars rover live?
 관련 동영상: What If #27: What if you drove a Mars rover live?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

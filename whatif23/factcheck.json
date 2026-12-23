@@ -1,0 +1,69 @@
+{
+ "ep": 23,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Felix Baumgartner jumped from 38,969.4 m (127,852 ft, about 24 miles) in 2012",
+   "value": "38,969.4 m",
+   "source": "FAI record ratification (22 Feb 2013)",
+   "url": "https://fai.org/node/53039",
+   "ok": true,
+   "note": "127,852 ft / 24.2 mi recomputed"
+  },
+  {
+   "claim": "Top speed 1,357.6 km/h = 843.6 mph",
+   "value": "1,357.6 km/h",
+   "source": "FAI record ratification (22 Feb 2013)",
+   "url": "https://fai.org/node/53039",
+   "ok": true,
+   "note": "843.57 mph recomputed"
+  },
+  {
+   "claim": "Top speed was Mach 1.25",
+   "value": "Mach 1.25",
+   "source": "Red Bull Stratos mission data",
+   "url": "https://www.redbull.com/us-en/red-bull-stratos-release-mission-data",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Freefall distance 36,402.6 m = 22.6 miles (pinned comment)",
+   "value": "36,402.6 m",
+   "source": "FAI record ratification (22 Feb 2013)",
+   "url": "https://fai.org/node/53039",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Space is usually counted from the 100 km (62 mi) Karman line; 38.97/100 = 39%",
+   "value": "100 km",
+   "source": "FAI statement about the Karman line (2018)",
+   "url": "https://www-2025.fai.org/news/statement-about-karman-line",
+   "ok": true,
+   "note": "softened from \"officially starts\" because the US also uses 50 miles"
+  },
+  {
+   "claim": "ISS about 400 km (249 mi) up, about 7.66 km/s = about 17,100 mph; it circles Earth about every 90 minutes",
+   "value": "7.66 km/s",
+   "source": "NASA Space Station Facts and Figures",
+   "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+   "ok": true,
+   "note": "speed from circular-orbit math sqrt(GM/r)=7.67 km/s at 400 km; NASA rounds to 5 miles/s"
+  },
+  {
+   "claim": "Airliners cruise around 11 km (about 7 miles)",
+   "value": "11 km",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "common cruise altitude ~35,000-38,000 ft; label only"
+  }
+ ],
+ "fixes": [
+  "\"Space officially starts at 62 miles\" softened to \"Most count space from 62 miles\" / \"usually counted from 62 miles (Karman line)\" (en+ko)",
+  "\"You'd orbit, not fall\" changed to \"You'd keep orbiting, not drop\" (an orbit is itself free fall); ko line and body matched",
+  "Sources: Karman line attributed to FAI; ISS speed line no longer implies NASA states 7.66 km/s"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,69 @@
+{
+ "ep": 27,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Earth-Mars distance 54.6 to 401 million km",
+   "value": "54.6-401.4 Mkm",
+   "source": "NASA NSSDC Mars Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "One-way signal 3 to 22 minutes",
+   "value": "3.0-22.3 min",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "distance / 299,792.458 km/s"
+  },
+  {
+   "claim": "Round trip up to about 45 minutes",
+   "value": "44.6 min",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Perseverance top speed just under 0.1 mph (152 m/h)",
+   "value": "152 m/h",
+   "source": "NASA Mars 2020 rover components",
+   "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "In 44.6 min at top speed it rolls about 371 ft (113 m), more than a football field",
+   "value": "113 m",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "US field with end zones 109.7 m"
+  },
+  {
+   "claim": "NASA uploads drive plans once a day and the rover picks its own path (AutoNav)",
+   "value": "daily",
+   "source": "NASA/JPL: self-driving Perseverance takes the wheel",
+   "url": "https://www.jpl.nasa.gov/news/nasas-self-driving-perseverance-mars-rover-takes-the-wheel",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Oct 2026: Perseverance broke Opportunity's 28.06-mile off-world driving record (pinned comment)",
+   "value": "45.22 km on 11 Oct 2026",
+   "source": "NASA/JPL: Perseverance sets off-world record for total distance",
+   "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-sets-off-world-record-for-total-distance-driven/",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Source wrongly said the 54.6 million km minimum happened in 2003 (2003 was 55.8 million km per NASA); now cited as the NASA fact-sheet closest-possible distance",
+  "Pinned-comment question said \"44-minute lag\" while the screen says 45 minutes (44.6); now 45 (en+ko)",
+  "Bonus \"has driven farther than any rover before it\" made specific and dated: Oct 2026 record over Opportunity's 28.06 miles (verified JPL)"
+ ],
+ "hangul_scan_en": "OK"
+}

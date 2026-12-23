@@ -1,0 +1,71 @@
+{
+ "ep": 22,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Sky goes black without air to scatter sunlight; stars visible at noon",
+   "value": "Rayleigh scattering; airless Moon has a black sky",
+   "source": "NASA (Moon)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": "body softened to \"could see\""
+  },
+  {
+   "claim": "No air to carry sound",
+   "value": "—",
+   "source": "basic physics",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "You'd pass out in about 15 seconds in vacuum",
+   "value": "12-15 s (1965 NASA JSC vacuum-chamber accident)",
+   "source": "Scientific American",
+   "url": "https://scientificamerican.com/article/survival-in-space-unprotected-possible",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Average 59°F (15°C) -> about 0°F (-18°C) without the greenhouse effect",
+   "value": "NASA: black-body 254 K vs average 288 K; computed 254.6 K = -18.6 °C = -1.4 °F (albedo 0.30)",
+   "source": "NASA NSSDC Earth Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": "textbook no-greenhouse estimate holding albedo fixed; stated as \"about\""
+  },
+  {
+   "claim": "With no air to spread heat, days bake and nights freeze",
+   "value": "airless Moon equator 95 K to 390 K",
+   "source": "NASA NSSDC Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About 48.5 tons (44,000 kg) of meteoritic material falls each day",
+   "value": "48.5 tons (44,000 kg)",
+   "source": "NASA Science Meteors & Meteorites facts",
+   "url": "https://science.nasa.gov/solar-system/meteors-meteorites/facts/",
+   "ok": true,
+   "note": "published estimates range widely; NASA figure used"
+  },
+  {
+   "claim": "The Moon has almost no air, so its sky is black in daylight",
+   "value": "—",
+   "source": "NASA",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Screen \"Sound needs air to travel\" -> \"No air to carry sound\" (sound does travel through solids/water); KO \"소리를 전할 공기가 없어요\"; hook \"every sound goes silent\" -> \"no sound can travel through the air\"",
+  "Screen/description \"About 48 tons\" (48.5 rounded down by :.0f) -> \"About 48.5 tons\" to match NASA",
+  "KO screen greenhouse \"약 34°C\" (inconsistent with 15 -> -18 on the same screen) -> \"약 33°C\"",
+  "Description: added that with no air days bake and nights freeze; \"you would see stars\" -> \"could see\"",
+  "Sources: 15-second claim now cites the 1965 NASA accident (Scientific American, 12-15 s); temperature cites NASA Earth fact sheet black-body 254 K; Moon fact sheet added; repackaged"
+ ],
+ "hangul_scan_en": "OK"
+}

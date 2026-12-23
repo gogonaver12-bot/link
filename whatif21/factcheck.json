@@ -1,0 +1,92 @@
+{
+ "ep": 21,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Basketball 9.4 in (24 cm)",
+   "value": "size 7 circumference 29.5 in -> 23.85 cm",
+   "source": "Spalding size guide",
+   "url": "https://www.spalding.com/sizeguide/basketball",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Scale uses solar radius 695,700 km",
+   "value": "IAU nominal 695,700 km",
+   "source": "IAU 2015 Resolution B3",
+   "url": "https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Earth a 0.09 in (2.2 mm) pinhead",
+   "value": "12,742 km -> 2.18 mm",
+   "source": "NASA NSSDC Earth Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+   "ok": true,
+   "note": "computed"
+  },
+  {
+   "claim": "Earth 84 ft (25.6 m) away, almost a full 94-ft NBA court",
+   "value": "1 AU -> 25.64 m = 84.1 ft",
+   "source": "computed; NBA court 94 ft",
+   "url": "https://en.wikipedia.org/wiki/Basketball_court",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Moon 2.6 in (6.6 cm) from Earth",
+   "value": "384,400 km -> 6.59 cm",
+   "source": "NASA Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": "computed"
+  },
+  {
+   "claim": "Jupiter a 0.9 in grape 438 ft out",
+   "value": "139,820 km mean -> 2.40 cm; 778.5e6 km -> 133.4 m",
+   "source": "NASA planetary fact sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Neptune half a mile away",
+   "value": "4,514.95e6 km -> 774 m = 0.48 mi",
+   "source": "NASA NSSDC Neptune Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Proxima Centauri a ping-pong ball 4,280 miles away",
+   "value": "4.2465 ly -> 6,887 km = 4,279 mi; radius 0.1542 -> 3.7 cm ball (ping-pong 4.0 cm)",
+   "source": "Proxima Centauri (Wikipedia, Gaia parallax)",
+   "url": "https://en.wikipedia.org/wiki/Proxima_Centauri",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About New York to Rome (KO: Seoul to Abu Dhabi)",
+   "value": "great-circle 6,890 km / 6,904 km",
+   "source": "computed haversine",
+   "url": "",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Light would crawl about 5 cm (2 in) per second",
+   "value": "299,792 km/s x scale = 5.14 cm/s",
+   "source": "computed",
+   "url": "",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Neptune distance 4,495.1 -> 4,514.95 million km (current NASA fact sheet semimajor axis); EN screen unchanged (0.5 mi), KO 771 m -> 774 m",
+  "Sources: name IAU 2015 B3, size-7 ball, NBA court 94 ft, and note mean diameters; repackaged"
+ ],
+ "hangul_scan_en": "OK"
+}

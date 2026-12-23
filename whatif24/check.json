@@ -55,7 +55,7 @@
   "50,000 F = (50000-32)*5/9 = 27,760 C",
   "Sun surface 5,772 K = 5,499 C = 9,930 F; 50,000/9,930 = 5.04 -> about 5x",
   "1e9 J / 100 W = 1e7 s = 115.7 days (NWS: more than 3 months)",
-  "1e9 J / 34.2 MJ per liter = 29.2 L = 7.72 US gallons",
+  "1e9 J / 34.2 MJ per liter = 29.2 L = 7.72 US gallons; DOE AFDC 112,114-124,340 Btu/gal -> 7.6-8.5 gal, shown as about 8 gal / about 30 L",
   "44 flashes/s * 86,400 s = 3,801,600 per day"
  ]
 }

@@ -1,0 +1,61 @@
+{
+ "ep": 25,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Moon mean distance 384,400 km; half = 192,200 km (119,000 mi)",
+   "value": "384,400 km",
+   "source": "NASA NSSDC Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Looks 2x wider: 0.52° -> 1.04°; 4x area, full moon about 4x brighter",
+   "value": "2x / 4x",
+   "source": "NASA NSSDC Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": "2*atan(1737.4/d) recomputed; same surface brightness x 4 solid angle"
+  },
+  {
+   "claim": "Tidal force varies with 1/distance³ -> 8x",
+   "value": "8x",
+   "source": "NOAA tides tutorial: what causes tides",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "With the Sun added, spring tides about 6x bigger (simple equilibrium theory)",
+   "value": "5.8x",
+   "source": "NOAA tides tutorial: what causes tides",
+   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+   "ok": true,
+   "note": "NOAA: Sun about half the Moon; (8+0.46)/(1+0.46) = 5.8; real tides also depend on coastlines/resonance, so wording says \"could\""
+  },
+  {
+   "claim": "Orbit in 9.7 days, full moon about every 10 days",
+   "value": "9.66 d / 9.92 d",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "Kepler 27.3217 x 0.5^1.5; synodic vs 365.256 d"
+  },
+  {
+   "claim": "The real Moon drifts away about 3.8 cm (1.5 in) a year (pinned comment)",
+   "value": "3.8 cm/yr",
+   "source": "NASA NSSDC Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "\"Pull 8x harder on the oceans\" corrected to \"8x the tidal pull\" (direct gravity would be 4x; only the tidal force is 8x) on screen and in descriptions (en+ko)",
+  "\"Spring tides get about 6x bigger\" softened to \"could be ~6x bigger\" / \"simple tide theory gives\"",
+  "Sun/Moon tide ratio source now quotes NOAA \"about half\" and notes 0.46 is our calculation"
+ ],
+ "hangul_scan_en": "OK"
+}

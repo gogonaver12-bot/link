@@ -3,8 +3,8 @@ What if you jumped from space? Mach 1.25 | What If #23
 In 2012 Felix Baumgartner jumped from 127,852 ft and fell faster than sound: 843.6 mph.
 
 The air up there is so thin that a falling body can go supersonic.
-But space officially starts at 62 miles (100 km), so he made it about 39% of the way.
-Jump from the ISS and you would not fall at all: you would keep orbiting at about 17,100 mph.
+But space is usually counted from 62 miles up (100 km, the Karman line), so he made it about 39% of the way.
+Jump from the ISS and you would not drop to Earth: you would keep orbiting with it at about 17,100 mph.
 Simplified visuals for education. All art and music are made with code.
 
 ▶ Next: What If #24: What if you could bottle lightning?
@@ -13,12 +13,12 @@ Subscribe so you never miss the next one.
 
 Sources
 • FAI ratified records (Felix Baumgartner, 14 Oct 2012): exit altitude 38,969.4 m, max vertical speed 1,357.6 km/h, freefall 36,402.6 m
-• Red Bull Stratos: top speed Mach 1.25; the Karman line at 100 km is the common boundary of space
-• NASA: the ISS orbits about 400 km up at about 7.66 km/s (about 17,100 mph)
+• Red Bull Stratos mission data: top speed Mach 1.25; FAI uses the 100 km Karman line as the edge of space
+• NASA: the ISS circles Earth about every 90 minutes; at about 400 km up, orbital speed sqrt(GM/r) is about 7.66 km/s (about 17,100 mph)
 
 #spacejump #felixbaumgartner #whatif #science #space
 
 태그: space jump, felix baumgartner, red bull stratos, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: His freefall alone covered 22.6 miles. Would you take that step? 👇 Next: What If #24: What if you could bottle lightning?
 관련 동영상: What If #24: What if you could bottle lightning?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님

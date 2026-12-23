@@ -1,10 +1,10 @@
 What if Earth lost its air? A 0°F planet | What If #22
 
-Strip away the atmosphere and the sky turns black, every sound goes silent, and you would pass out in about 15 seconds.
+Strip away the atmosphere and the sky turns black, no sound can travel through the air, and you would pass out in about 15 seconds.
 
-Without air to scatter sunlight, you would see stars at noon.
-With no greenhouse effect, the average temperature drops from about 59°F (15°C) to about 0°F (-18°C).
-About 48 tons of space rock and dust arrive every day. With no air, it would hit the ground at full speed.
+Without air to scatter sunlight, you could see stars at noon.
+With no greenhouse effect, the average temperature drops from about 59°F (15°C) to about 0°F (-18°C), and with no air to spread heat, days bake and nights freeze.
+About 48.5 tons of space rock and dust arrive every day. With no air, it would hit the ground at full speed.
 Simplified visuals for education. All art and music are made with code.
 
 ▶ Next: What If #23: What if you jumped from space?
@@ -12,13 +12,13 @@ Simplified visuals for education. All art and music are made with code.
 Subscribe so you never miss the next one.
 
 Sources
-• Radiative balance: T = (S(1-A)/4 sigma)^(1/4) with S = 1361 W/m^2 and albedo 0.30 gives about 255 K (-18 C); today about 15 C (NASA)
+• NASA Earth Fact Sheet: black-body temperature 254 K (about -19 C) vs average 288 K (15 C); radiative balance with S = 1361 W/m^2, albedo 0.30 gives about 255 K
 • NASA: about 48.5 tons (44,000 kg) of meteoritic material falls on Earth each day
-• NASA: exposed to vacuum, a person stays conscious for about 15 seconds; Rayleigh scattering by air makes the sky blue
+• Scientific American (1965 NASA vacuum-chamber accident): consciousness lost after about 12-15 seconds; NASA Moon Fact Sheet: airless Moon equator swings from about 95 K to 390 K (-290 °F to +240 °F)
 
 #noatmosphere #earthwithoutair #whatif #science #space
 
 태그: no atmosphere, earth without air, greenhouse effect, what if, science, space, earth, physics, pixel art, science shorts
 고정 댓글: Bonus: The Moon has almost no air, which is why its sky is black even in daylight. What would you miss most: sound, blue sky, or breathing? 👇 Next: What If #23: What if you jumped from space?
 관련 동영상: What If #23: What if you jumped from space?
-올릴 시간(KST): 22:00 또는 09:00
+올릴 시간(KST): 22:00 또는 09:00 · 아동용 아님
