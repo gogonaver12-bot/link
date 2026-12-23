@@ -5,7 +5,7 @@ on:
     - cron: "40 23 * * *"   # 매일 08:40 KST 대기열 새로고침(업로드는 안 함)
   workflow_dispatch:
     inputs:
-      action: { description: "build(대기열 새로고침) / upload(한 편 올리기)", default: "build" }
+      action: { description: "build(대기열 새로고침) / upload(한 편 올리기) / check(채널 연결 확인만)", default: "build" }
       item: { description: "올릴 영상 id (예: bs-story6_mirror_town)", default: "" }
       channel: { description: "채널 키 (data/upload_channels.json)", default: "" }
 
@@ -33,6 +33,17 @@ jobs:
           YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
           YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
         run: python3 tools/yt_upload/stats.py
+      - name: channel connection check (read only)
+        if: github.event.inputs.action != 'upload'
+        continue-on-error: true
+        env:
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          YT_REFRESH_BEATMACHINE: ${{ secrets.YT_REFRESH_BEATMACHINE }}
+          YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
+          YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
+          YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
+        run: python3 tools/yt_upload/check_channels.py
       - name: upload one video
         id: up
         if: github.event.inputs.action == 'upload'
@@ -58,10 +69,12 @@ jobs:
           git config user.name "yt-upload"
           git config user.email "yt-upload@users.noreply.github.com"
           cp data/upload_queue.json /tmp/q_after.json
+          [ -f data/upload_channel_status.json ] && cp data/upload_channel_status.json /tmp/ch_status.json || true
           for i in 1 2 3 4 5 6; do   # 다른 업로드와 겹쳐도: 최신 main에 이번 결과만 합쳐서 다시 시도
             git fetch -q origin main && git reset -q --hard origin/main
             python3 tools/yt_upload/save_queue.py --from /tmp/q_after.json --item "$ITEM"
-            git add data/upload_queue.json
+            [ -f /tmp/ch_status.json ] && cp /tmp/ch_status.json data/upload_channel_status.json || true
+            git add data/upload_queue.json $( [ -f data/upload_channel_status.json ] && echo data/upload_channel_status.json )
             git diff --cached --quiet && exit 0
             git commit -qm "yt-upload: queue $(date -u +%F) ${ITEM}"
             git push -q origin HEAD:main && exit 0
