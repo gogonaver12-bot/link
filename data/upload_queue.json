@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:03:46+00:00",
+ "updated": "2026-12-23T06:57:40+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1377,6 +1377,226 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
+  },
+  {
+   "id": "dp-ep032-differential",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep032-differential/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep032-differential/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep032-differential/thumb.png",
+   "title": "차동기어, 90도 돌면 바깥 바퀴가 2.5m 더 간다? | 원리 #32",
+   "description": "다음 원리: 자동변속기는 어떻게 혼자 기어를 바꿀까?\n\n차가 90도 꺾으면 바깥 바퀴는 안쪽 바퀴보다 '차 폭 × π/2'만큼 더 굴러갑니다. 뒤 트레드 1,598mm 차라면 약 2.5m.\n그런데 엔진 힘은 드라이브축 하나로 옵니다. 피니언이 링기어(지름 약 190mm)를 돌리고, 링기어에 붙은 캐리어 안에 스파이더 기어 2개와 사이드 기어 2개가 들어 있어요.\n직진할 땐 스파이더가 제자리에서 돌지 않고 통째로 같이 돌아 두 바퀴 속도가 같습니다. 코너에선 스파이더가 핀 위에서 돌며 바깥은 빨라지고 안쪽은 느려지지만, 두 바퀴 평균은 늘 링기어 속도예요(예: 반지름 5m 코너에서 116%와 84%).\n반전: 오픈 디퍼렌셜은 양쪽에 늘 같은 토크를 줍니다. 한쪽이 빙판이면 그 바퀴가 버틸 수 있는 만큼만 양쪽에 가서, 빙판 바퀴는 헛돌고(링기어의 2배 속도) 반대쪽은 멈춥니다.\n\nHOW AN OPEN DIFFERENTIAL WORKS\nPinion drives the ring gear and carrier; two spider gears on a cross pin drive two side gears. Straight: spiders don't spin. Turning: they spin so the outer wheel speeds up and the inner slows, average = ring speed. Equal torque both sides, so one wheel on ice just spins.\n\n실제 비율 기준: Ford 7.5인치 액슬(Mustang). 이해를 돕기 위해 단순화한 그림입니다(하이포이드 오프셋 없이 직선 베벨 기어, 베어링·심 생략, 잇수 41/11·16/10과 코너 반지름 5m는 예시). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• Ford 7.5인치 액슬: 링기어 지름 7.5인치(190.5mm), 액슬축 28스플라인 1.21인치(30.7mm), 액슬 튜브 2.80인치, Mustang 1979-2011 사용, 기어비 중 3.73 있음: https://www.therangerstation.com/tech/ford-7-5-inch-rear-axle-history-specs\n• 링기어 지름(mm): 7.5×25.4\n• 그림의 잇수 링 41 / 피니언 11 = 3.73:1(예시): 41/11\n• Ford 7.5 오픈 디퍼렌셜 안: 사이드 기어 2개, 피니언(스파이더) 기어 2개, 크로스 핀: https://americanmuscle.com/usa-standard-gear-mustang-open-differential-standard-spider-gear-set-zikf75-s-28.html\n• 2010 Ford Mustang V6: 뒤 트레드 62.9인치, 타이어 P215/60R17: https://www.edmunds.com/ford/mustang/2010/st-101142273/features-specs\n• 90도 꺾으면 바깥 바퀴가 안쪽보다 더 가는 거리 = 트레드 × π/2 (m, 반지름과 상관없음): 3.14159/2×62.9×0.0254\n• P215/60R17 타이어 지름(mm): 17×25.4+2×215×0.60\n• 60km/h에서 바퀴(직진 시 링기어도) 1초에 도는 바퀴 수: (60/3.6)/(3.14159×0.6898)\n• 느린 화면 1/16 속도 (링기어 1바퀴 = 4박, 112bpm, 60km/h 기준): (4×60/112)×(60/3.6)/(3.14159×0.6898)\n• 반지름 5m(예시) 코너: 바깥 바퀴 속도 = 링기어의 116%: (5+0.799)/5\n• 반지름 5m(예시) 코너: 안쪽 바퀴 속도 = 링기어의 84%: (5-0.799)/5\n• 평균 (116+84)/2 = 100%: 디퍼렌셜에서 한 축 속도는 다른 두 축 속도의 평균(링기어 = 두 바퀴 평균): https://en.wikipedia.org/wiki/Differential_(mechanical_device)\n• 코너에서 바깥 바퀴가 안쪽 바퀴보다 더 먼 거리를 가야 한다: https://en.wikipedia.org/wiki/Differential_(mechanical_device)\n• 오픈 디퍼렌셜은 늘 양쪽 바퀴에 같은 토크를 준다. 한쪽이 빙판이면 미끄러지는 바퀴가 버티는 작은 토크만 반대쪽에도 간다: https://auto.howstuffworks.com/differential3.htm\n• 한쪽 바퀴가 멈추면 다른 쪽은 링기어의 2배 속도 (두 바퀴 평균 = 링기어): 2×1-0\n• 코너에서 스파이더 회전(캐리어 기준) = 사이드 기어 속도 차 × 16/10 (그림 잇수 예시): 0.16×16/10\n\n#차동기어 #디퍼렌셜 #자동차원리 #픽셀아트 #howitworks",
+   "tags": [
+    "차동기어",
+    "디퍼렌셜",
+    "자동차원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep033-planetary",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep033-planetary/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep033-planetary/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep033-planetary/thumb.png",
+   "title": "자동변속기는 어떻게 혼자 기어를 바꿀까? 1단 3.2배 | 원리 #33",
+   "description": "다음 원리: 증기기관차는 어떻게 바퀴를 굴릴까?\n\n자동변속기 속에는 유성기어가 있습니다. 가운데 태양 기어, 둘레의 유성 기어(캐리어에 꽂힘), 바깥의 링 기어.\n셋 중 하나를 밴드나 클러치로 붙잡고 다른 하나를 돌리면 기어비가 바뀝니다.\n링을 잡고 태양으로 넣으면 캐리어가 느리게 돕니다: 1 + 66÷30 = 3.2 (그림의 잇수). 둘을 묶으면 통째로 1 : 1, 캐리어를 잡으면 링이 거꾸로 -2.2 : 1(후진).\nTCU(변속 컴퓨터)가 밸브 보디의 밸브를 바꾸면 기름 압력이 밴드·클러치 피스톤을 밀어, 하나 풀고 하나 잡으며 가속 페달을 밟은 채로 변속합니다.\n엔진과 변속기 사이는 토크 컨버터: 기름으로 힘을 전해 신호 대기 중에도 시동이 꺼지지 않습니다.\nZF 8단 자동변속기는 유성기어 4세트와 클러치/브레이크 5개로 8단 + 후진을 만듭니다(기어마다 3개 잠김).\n\nHOW AN AUTOMATIC GEARBOX SHIFTS\nA planetary set: sun, planets on a carrier, ring. Hold one member, drive another, and the ratio changes. Valves and oil pressure swap clutches without lifting off.\n\n이해를 돕기 위해 단순화한 그림입니다(한 세트로 1단·직결·후진을 모두 보여 줌, 밴드 틈은 과장, 8단 장면의 세트 배치는 실제와 다름). 잇수·모듈은 그림 가정값. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 태양 기어가 2,000rpm이면 1초에 약 33바퀴(첫 화면, 입력 회전수 2,000rpm은 가정): 2000/60\n• 윌리스 식: (태양-캐리어)/(링-캐리어) = -Zr/Zs. 링 고정·태양 입력·캐리어 출력이면 1 + Zr/Zs, 캐리어 고정이면 -Zr/Zs. 조립 조건 Zr = Zs + 2Zp: https://ingmec.ual.es/tmm/_sources/L08_02_planetary_gears.md\n• 자동변속기는 밴드 브레이크·클러치로 태양·캐리어·링 중 하나를 잡고 풀어 기어비를 바꾼다: https://en.wikipedia.org/wiki/Epicyclic_gearing\n• 그림의 1단(링 고정): 1 + 66/30: 1+66/30\n• 그림의 후진(캐리어 고정): -66/30: -66/30\n• 그림의 잇수 조립 조건: 링 66 = 태양 30 + 2 × 유성 18: 30+2×18\n• 유성 4개 등간격 조건: (30+66)/4 이 정수: (30+66)/4\n• 그림 가정 모듈 1.75mm일 때 링 피치 지름(mm): 1.75×66\n• 토크 컨버터: 임펠러가 기름을 밀어 터빈을 돌리고 스테이터가 기름 방향을 돌림. 정지 시 토크 1.8~2.5배: https://en.wikipedia.org/wiki/Torque_converter\n• ZF 8단 자동변속기: 유성기어 4세트, 시프트 요소 5개: https://press.zf.com/press/en/releases/release_9857.html\n• ZF 8HP 잠김 조합: 1단 ABC, 2단 ABE, 3단 BCE, 4단 BDE, 5단 BCD, 6단 CDE, 7단 ACD, 8단 ADE (기어마다 3개 잠김): https://en.wikipedia.org/wiki/ZF_8HP_transmission\n• 느린 화면 1/83 속도 (태양 0.8바퀴 = 4박, 120bpm, 입력 2,000rpm): (4×60/120)/(0.8×60/2000)\n\n#자동변속기 #유성기어 #작동원리 #픽셀아트 #howitworks",
+   "tags": [
+    "자동변속기",
+    "유성기어",
+    "작동원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep034-steam",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep034-steam/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep034-steam/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep034-steam/thumb.png",
+   "title": "증기기관차, 100km/h면 1초에 19번 칙? | 원리 #34",
+   "description": "다음 원리: 소리는 어떻게 귀에 들릴까?\n\n석탄 불의 뜨거운 기체가 보일러 속 연관(불 지나가는 관)을 지나며 둘레의 물을 끓여요. 영국 LMS '블랙 파이브' 기관차는 이 증기를 15.5bar(225psi)로 모읍니다.\n레귤레이터를 열면 증기가 실린더로 가고, 피스톤 밸브가 앞쪽·뒤쪽에 번갈아 증기를 넣어 피스톤을 양쪽에서 밀어요(복동식). 피스톤 막대 → 크로스헤드 → 커넥팅로드 → 크랭크핀이 왕복 운동을 바퀴의 회전으로 바꿉니다.\n반전: 다 쓴 증기는 블라스트관으로 굴뚝에 뿜어지는데, 이게 연기실 공기를 빨아내 불을 더 세게 만들어요. 그 소리가 '칙'.\n양쪽 실린더가 90° 어긋나 있어 어느 위치에서도 출발할 수 있고, 바퀴 한 바퀴에 칙이 4번. 지름 1,829mm 바퀴로 시속 100km면 1초에 약 19번입니다. 이 영상은 1/11, 1/22 속도로 늦춘 것.\n\nHOW A STEAM LOCOMOTIVE WORKS\nFire gases boil water in a fire-tube boiler (15.5 bar on an LMS Black Five). The regulator sends steam to the cylinders, where a piston valve driven by Walschaerts gear admits it to each side of a double-acting piston. Rod, crosshead and crank turn the wheels. The exhaust blast up the chimney draws the fire: 4 chuffs per wheel turn, about 19 a second at 100 km/h.\n\nLMS 블랙 파이브 치수(동륜 1,829mm, 실린더 470x711mm)로 실제 비율에 맞춰 그렸지만 이해를 돕기 위해 단순화했습니다(밸브 랩·리드, 커넥팅로드 길이 등은 그림용 근사). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• LMS 블랙 파이브: 동륜 지름 1.829m(6ft), 바깥 실린더 2개 470x711mm, 보일러 225psi(1.55MPa) 과열, 대부분 발샤르트 밸브 장치, 기관차 73.3t·텐더 54.6t, 운행 중 최고 154km/h 기록: https://en.wikipedia.org/wiki/LMS_Stanier_Class_5_4-6-0\n• 225psi = 약 15.5bar: 225×0.0689476\n• 기관차 + 텐더 = 약 128톤: 73.3+54.6\n• 보통의 2기통 기관차는 바퀴 한 바퀴에 4번 배기(칙)한다: https://trains.com/?p=39527\n• 시속 100km, 동륜 지름 1.829m면 1초에 칙 약 19번(바퀴 1초에 4.84바퀴 x 4): 4×(100/3.6)/(3.14159265×1.829)\n• 느린 화면 1/11 속도(바퀴 한 바퀴 = 104bpm 한 마디, 실제 시속 100km 기준): (4×60/104)/(3.14159265×1.829/(100/3.6))\n• 밸브 단면 1/22 속도(바퀴 한 바퀴 = 두 마디): (8×60/104)/(3.14159265×1.829/(100/3.6))\n• 실제 속도 화면은 한 마디에 바퀴 11바퀴로 그림 = 시속 약 99km(반복 재생 이음새를 맞추려고), 이때 칙은 1초에 약 19.1번: 11×3.14159265×1.829/(4×60/104)×3.6\n• 블라스트관은 실린더의 배기 증기를 굴뚝 밑에서 뿜어 불을 지나는 바람(드래프트)을 세게 한다. 증기를 많이 쓸수록 불이 세진다: https://en.wikipedia.org/wiki/Blastpipe\n• 발샤르트 장치: 크로스헤드가 유니언 링크로 결합 레버 아래를, 주동륜 크랭크핀의 리턴 크랭크(90° 어긋남)가 편심봉·링크·반경봉으로 결합 레버 위를 움직여 둘을 합친 움직임이 밸브를 움직인다. 안쪽 급기는 반경봉이 밸브 막대보다 위에 붙음: https://en.wikipedia.org/wiki/Walschaerts_valve_gear\n• 양쪽 크랭크를 90° 어긋나게(쿼터링) 하지 않으면 기관차가 출발하기 어렵다: https://dccwiki.com/Quartering\n• 연관 보일러: 화실의 뜨거운 기체가 물에 잠긴 관을 지나며 물을 끓인다: https://en.wikipedia.org/wiki/Fire-tube_boiler\n• 밸브 그림 가정: 밸브 행정 160mm, 랩 38mm, 리드 6mm(사점에서 밸브가 랩+리드만큼 열림): 80×2\n\n#증기기관차 #기차 #작동원리 #기계 #howitworks",
+   "tags": [
+    "증기기관차",
+    "기차",
+    "작동원리",
+    "기계",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep035-ear",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep035-ear/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep035-ear/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep035-ear/thumb.png",
+   "title": "귀는 어떻게 들을까? 가장 작은 뼈 3.3mm | 원리 #35",
+   "description": "소리는 공기의 떨림입니다. 귀길(약 25mm)을 지나 고막을 흔들면, 고막에 붙은 망치뼈 → 모루뼈 → 등자뼈가 차례로 떨림을 안쪽으로 넘겨요. 등자뼈는 높이 약 3.3mm로 우리 몸에서 가장 작은 뼈입니다.\n반전: 달팽이관 속은 액체라서, 공기 떨림이 물에 바로 닿으면 약 99.9%가 튕겨 나갑니다. 그래서 귀는 넓은 고막(등자뼈 발판의 약 20배 넓이)으로 받은 힘을 좁은 발판 한 점에 모아 압력을 높여요. 망치뼈 팔이 모루뼈보다 약 1.3배 길어 지렛대 효과도 더해집니다.\n등자뼈가 타원창을 밀면 달팽이관 속 액체가 출렁이고, 아래 둥근창이 부풀어 압력을 빼 줍니다.\n달팽이관을 쭉 펴면 약 3cm. 안의 기저막은 입구(바닥) 쪽이 좁고 단단해서 높은 소리에, 끝(꼭대기) 쪽이 넓고 부드러워서 낮은 소리에 가장 크게 흔들립니다. 소리 높이마다 흔들리는 자리가 정해져 있는 셈이에요.\n흔들린 자리의 털세포의 털이 휘면 전기 신호가 생기고, 청신경을 타고 뇌로 갑니다. 사람은 대략 20Hz부터 20,000Hz까지 들을 수 있어요.\n\nHOW DO YOU HEAR?\nSound shakes the eardrum; the hammer, anvil and stirrup pass it inward (the stirrup, ~3.3 mm, is the smallest bone in the body). Air-to-fluid would reflect ~99.9% of the energy, so the middle ear funnels force from the eardrum (~20x the footplate area) onto the oval window. Inside the uncoiled ~3 cm cochlea, the basilar membrane is tuned: high pitches peak near the base, low pitches near the apex. Bending hair cells fire the auditory nerve. Humans hear roughly 20 Hz to 20 kHz.\n\n귀길·고막·뼈·달팽이관 크기는 실제 비율(mm)에 가깝게 그렸고, 떨림 크기는 실제(나노미터 수준)보다 훨씬 크게 그렸어요. 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 귀길(외이도) 길이 약 25mm, 지름 약 7mm: https://en.wikipedia.org/wiki/Ear_canal\n• 소리(약 343m/s, 20°C 공기)가 귀길 25mm를 지나는 시간 약 0.07ms: 0.025/343×1000\n• 등자뼈 높이 3.28±0.21mm, 발판 2.81×1.27mm, 발판 넓이 3.03mm²: https://pmc.ncbi.nlm.nih.gov/articles/PMC3660917\n• 등자뼈는 사람 몸에서 가장 작고 가벼운 뼈: https://en.wikipedia.org/wiki/Stapes\n• 고막 넓이는 등자뼈 발판의 약 20배, 망치뼈 팔이 모루뼈보다 약 1.3배 김: https://en.wikipedia.org/wiki/Middle_ear\n• 그림 속 고막 넓이 약 60mm² = 발판 3.03mm² × 20: 3.03×20\n• 공기 음향 임피던스 약 420 Pa·s/m, 물 약 1.48 MPa·s/m: https://animations.physics.unsw.edu.au/jw/sound-impedance-intensity.htm\n• 공기→물 경계에서 튕겨 나가는 소리 에너지 약 99.9% (1 − 4Z₁Z₂/(Z₁+Z₂)²): 1-4×420×1.48e6/(420+1.48e6)^2\n• 달팽이관 길이 약 30mm, 2.75바퀴 (그림 모형은 32mm): https://en.wikipedia.org/wiki/Cochlea\n• 기저막: 바닥 쪽 폭 0.08~0.16mm·단단(높은 소리), 꼭대기 쪽 0.42~0.65mm·부드러움(낮은 소리), 안쪽 털세포 약 3,500개: https://en.wikipedia.org/wiki/Basilar_membrane\n• 자리-소리 높이 공식(Greenwood, 사람): f = 165.4·(10^(2.1x) − 0.88), x = 꼭대기부터 비율: https://en.wikipedia.org/wiki/Greenwood_function\n• Greenwood 공식: 꼭대기(x=0) 약 20Hz: 165.4×(10^(2.1×0)-0.88)\n• Greenwood 공식: 바닥(x=1) 약 20,700Hz: 165.4×(10^(2.1×1)-0.88)\n• 1kHz 자리: 꼭대기부터 약 40%(바닥부터 약 60%): __import__('math').log10(1000/165.4+0.88)/2.1\n• 사람이 듣는 범위 약 20Hz~20kHz: https://hyperphysics.gsu.edu/hbase/Sound/earsens.html\n• 느린 화면: 160Hz 한 번 떨림(6.25ms)을 1박(96bpm, 0.625초)으로 → 1/100 속도: 0.625×160\n• 실제 속도 구간: 노크 한 번 = 1박 0.625초(96bpm), 소리는 그 사이 귀길·고막·달팽이관을 1ms 안에 지남: 60/96\n\n#귀 #청각 #달팽이관 #작동원리 #픽셀아트",
+   "tags": [
+    "귀",
+    "청각",
+    "달팽이관",
+    "작동원리",
+    "픽셀아트"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep036-elevator",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep036-elevator/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep036-elevator/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep036-elevator/thumb.png",
+   "title": "엘리베이터는 왜 안 무거울까? | 원리 #36",
+   "description": "다음 원리: 에니그마는 어떻게 암호를 만들었을까?\n\n엘리베이터 반대편에는 '균형추'가 매달려 있습니다. 차(카)와 추는 같은 로프의 양 끝에 걸려 꼭대기 도르래를 넘어갑니다.\n추 무게는 카 무게 + 정원의 40~50%. 그래서 모터는 전체 무게가 아니라 둘의 '차이'만 들면 됩니다. (그림: 카 1,200kg 가정, 정원 1,000kg → 추 1,650kg, 꽉 차도 차이 550kg)\n로프는 도르래에 감기지 않고, 홈에 꽉 낀 로프와 도르래 사이 마찰(트랙션)로 움직입니다.\n내가 위로 올라가면 추는 아래로 내려가요.\n안전장치: 로프는 보통 4~8가닥이고 한 가닥으로도 카를 버팁니다. 너무 빨라지면 조속기가 로프를 붙잡아 카 아래 쐐기가 레일을 꽉 물고, 정전되면 스프링 브레이크가 도르래를 잡습니다. 맨 밑 피트에는 완충기가 있어요.\n\nHOW A TRACTION ELEVATOR WORKS\nThe car and a counterweight hang on the same steel ropes over a motor-driven sheave. The counterweight equals the car plus 40-50% of the rated load, so the motor lifts only the difference. Friction in the sheave grooves drives the ropes. Overspeed governor, safety wedges, spring brake and pit buffers keep it safe.\n\n이해를 돕기 위해 단순화한 그림입니다(3개 층 예시 건물, 1:1 로핑, 기계실 방식, 카 무게 1,200kg과 로프 6가닥은 가정, 과속 장면은 연출). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 균형추 = 카 무게 + 정원의 40~50%: https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html\n• 균형추는 카 무게 + 정원의 40~50%, 로프와 도르래 사이 마찰이 트랙션, 브레이크는 스프링으로 걸리고 전기로 풀림(정전 시 걸림), 피트 완충기: https://en.wikipedia.org/wiki/Elevator\n• 로프는 보통 4~8가닥, 한 가닥으로도 카와 추를 버팀, 과속하면 세이프티가 레일을 잡음: https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm\n• 조속기가 정해진 속도를 넘으면 조속기 로프를 붙잡고, 멈춘 로프가 카의 레버를 당겨 비상정지장치가 레일을 잡음: https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html\n• 레버가 쐐기를 들어 올려 쐐기가 가이드 레일을 물음: https://www.firgelliauto.com/blogs/mechanisms/otis-stop-for-elevator-cars\n• 1명 75kg, 정원 1,000kg = 13명(EN 81-20 표 6): https://elevatorworld.com/article/rated-load-and-maximum-available-car-area\n• 1,000kg를 1명 75kg로 나누면 약 13명: 1000/75\n• 그림의 추 무게(카 1,200kg 가정 + 정원 1,000kg의 45%): 1200+0.45×1000\n• 꽉 찼을 때 모터가 들 차이(카 1,200 + 1,000 - 추 1,650): 1200+1000-1650\n• 추가 없다면 꽉 찬 카 무게(가정): 1200+1000\n• 추와 딱 균형이 되는 사람 수(450kg / 75kg): 0.45×1000/75\n• 느린 화면 1/4 속도(실제 1.0m/s, 화면 0.25m/s): 1.0/0.25\n• 실제 속도 구간: 한 마디(2.4초)에 카가 2.4m 이동(1.0m/s, 속도는 예시): 1.0×60/100×4\n• 반전 구간 평균 1m/s(2마디 4.8초에 4.8m): 4.8/(2×4×60/100)\n• 도르래 지름 = 로프 지름 12mm x 40배(그림 가정): 12×40\n• 그림의 구동 도르래 감김 각(약 157°, 반사 도르래 위치로 계산): 180-22.84\n\n#엘리베이터 #균형추 #작동원리 #픽셀아트 #howitworks",
+   "tags": [
+    "엘리베이터",
+    "균형추",
+    "작동원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep037-enigma",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep037-enigma/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep037-enigma/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep037-enigma/thumb.png",
+   "title": "에니그마는 어떻게 암호를 만들었을까? | 원리 #37",
+   "description": "다음 원리: 스피커는 어떻게 소리를 낼까?\n\n에니그마의 키는 스위치입니다. 키를 누르면 전지 → 플러그판(글자 쌍 교환) → 입력판 → 회전자 3개 → 반사판 → 다시 회전자 3개 → 플러그판 → 램프로 회로가 닫히고, 불이 켜진 글자가 암호 글자가 됩니다.\n회전자 하나는 26개 접점을 뒤섞어 잇는 배선판입니다. 키를 누를 때마다 오른쪽 회전자가 먼저 한 칸 돌기 때문에, 같은 A를 쳐도 매번 다른 길로 전기가 흘러 다른 글자가 켜집니다. 홈(노치)에 걸리면 옆 회전자도 한 칸 돕니다(자동차 주행거리계처럼).\n반사판 덕분에 같은 설정이면 암호문을 그대로 치기만 해도 원문이 나옵니다. 그런데 같은 이유로 어떤 글자도 자기 자신으로는 절대 바뀌지 않았고, 블레츨리 파크의 앨런 튜링이 설계한 '봄베'는 이 약점으로 짐작한 글(크립)이 들어갈 수 없는 자리를 지워 나갔습니다.\n회전자 5개 중 3개 순서 60가지 × 시작 위치 17,576가지 × 플러그 10쌍 약 150조 가지 = 약 1해 5,896경(158,962,555,217,826,360,000) 가지 설정.\n\nHOW THE ENIGMA WORKED\nEach key is a switch: battery, plugboard, entry wheel, three rotors, reflector, back through the rotors and plugboard to a lamp. The right rotor steps before every keystroke, so the same letter encrypts differently each time. The reflector makes the machine self-reciprocal, but also means no letter ever encrypts to itself, a flaw the Bletchley Park bombes exploited. Army 3-rotor Enigma with 10 plug leads: about 1.59 x 10^20 settings.\n\n기술의 역사를 설명하는 교육용 그림입니다. 화면의 글자(A를 네 번 → EGVY)는 실제 회전자 I·II·III, 반사판 B 배선으로 계산한 예시 설정(시작 AAA, 링 A, 플러그 AQ BJ CE DT FL GN HU IY KM OR)이며, 회전자 두께·키 간격은 사진 비율로 맞춘 근삿값, 실제 속도의 키 간격 0.5초는 가정입니다. 덮개를 열고 안쪽 덮개를 뺀 모습으로 그렸습니다. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• Enigma I 크기 28 x 34 x 15cm, 무게 약 12kg, 회전자 지름 약 10cm: https://en.wikipedia.org/wiki/Enigma_machine\n• 회전자 지름 약 4인치, 오른면 스프링 접점 26개·왼면 평판 접점 26개, 노치 I=Q·II=E·III=V(창 글자), 오른쪽 회전자는 키마다 한 칸, 이중 스텝: https://www.ciphermachinesandcryptology.com/en/enigmatech.htm\n• 플러그판은 키보드와 입력판 사이, 키를 누르면 오른쪽 회전자가 스위치가 닫히기 전에 한 칸 돎, 반사판 때문에 글자가 자기 자신으로 암호화되지 않음, 암호화와 복호화가 같은 과정(자기 역원): https://cryptomuseum.com/crypto/enigma/working.htm\n• 1938년 12월부터 회전자 5개 중 3개 사용, 전선 12개 중 10개를 플러그판에 쓰도록 지시: https://cryptomuseum.com/crypto/enigma/i\n• 회전자 I·II·III, 반사판 B 배선(화면 글자 계산에 사용, AAA에서 AAAAA → BDZGO로 검증): https://cryptomuseum.com/crypto/enigma/wiring.htm\n• 육군 3회전자 + 플러그 10쌍 설정 수 158,962,555,217,826,360,000 = 60 x 17,576 x 150,738,274,937,250: https://brilliant.org/wiki/enigma-machine/\n• 회전자 고르기·순서(5개 중 3개): 5×4×3\n• 회전자 시작 위치: 26^3\n• 플러그 10쌍 경우의 수 26!/(6! x 10! x 2^10): (26×25×24×23×22×21×20×19×18×17×16×15×14×13×12×11×10×9×8×7)//(3628800×1024)\n• 전체 설정 수: 60×26^3×150738274937250\n• 전체 설정 수를 '해'(10^20) 단위로: 약 1해 5,896경: 158962555217826360000/10^20\n• 튜링이 봄베를 만듦, 독일어 '날씨' 같은 단어를 짐작해 설정을 찾음, 글자가 자기 자신으로 암호화되지 않아 경우를 줄임: https://www.mub.eps.manchester.ac.uk/science-engineering/?p=1380\n• 봄베 첫 설계 1939년 튜링(웰치먼이 개량), 평문과 암호문 같은 자리 글자가 같으면 그 크립 자리는 불가능('crash'): https://en.wikipedia.org/wiki/Bombe\n• 화면 1박 길이(116bpm) = 실제 속도 구간의 키 한 번(가정한 실제 간격 0.5초와 거의 같음): 60/116\n• '키 8번' 구간: 1박 0.517초 / 가정 0.5초 = 실제와 거의 같은 속도: 60/116/0.5\n• 전류 길 구간은 순식간에 끝나는 흐름을 12박(6.2초)에 나눠 보여 줌: 12×60/116\n\n#에니그마 #암호 #작동원리 #픽셀아트 #howitworks",
+   "tags": [
+    "에니그마",
+    "암호",
+    "작동원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep038-speaker",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep038-speaker/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep038-speaker/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep038-speaker/thumb.png",
+   "title": "스피커는 어떻게 울릴까? 전기의 0.5%만 소리 | 원리 #38",
+   "description": "스피커 속에는 링 모양 자석과, 그 틈에 떠 있는 작은 코일(보이스 코일)이 있습니다. 앰프가 노래를 교류 전기로 바꿔 코일에 흘리면, 자기장과 전류가 만나 코일을 앞뒤로 미는 힘(로런츠 힘)이 생겨요.\n코일은 종이 콘에 붙어 있어서 콘이 함께 움직이고, 콘이 공기를 밀었다 당겼다 하며 빽빽한 곳(압축)과 듬성한 곳(팽창)이 번갈아 퍼집니다. 그게 소리예요. 바깥 고무 테(서라운드)와 노란 물결 천(스파이더)이 콘을 가운데로 잡아 줍니다.\n기준으로 그린 6.5인치 우퍼는 콘 지름 약 13.4cm, 코일 지름 25.7mm, 자기 틈 높이 6mm. 1W를 넣으면 코일을 미는 힘은 약 2.4N입니다(BL 5.98T·m × 전류 약 0.41A).\n54Hz 저음 물결 하나의 길이는 약 6.4m. 그래서 저음은 큰 우퍼가, 2,000~20,000Hz 고음은 25mm짜리 작은 트위터가 맡아요.\n반전: 다이내믹 마이크도 똑같은 구조입니다. 소리가 진동판과 코일을 흔들면, 거꾸로 코일에 전기가 생겨요.\n그리고 이 우퍼(감도 88.5dB, 1W/1m)에서 실제 소리가 되는 건 전기의 약 0.5%. 나머지 99% 넘게는 코일을 데우는 열이 됩니다.\n\nHOW DOES A SPEAKER WORK?\nAn amplifier sends the music as AC current through a voice coil sitting in a magnet's gap. Field x current = a force (Lorentz force) that pushes the coil and its paper cone in and out, squeezing and stretching the air into sound waves. The surround and spider keep it centred. Big woofers do bass, small tweeters (about 2-20 kHz) do treble. A dynamic microphone is the same build in reverse. This 6.5-inch woofer turns only about 0.5% of the power into sound; the rest is heat.\n\n우퍼 치수는 실제 데이터시트(Peerless SDS 6.5인치) 비율로 그렸고, 자석·통 크기는 흔한 값이에요. 느린 구간의 움직임과 물결 간격은 보기 쉽게 크게 그렸습니다. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 트위터는 대략 2,000~20,000Hz를 맡는다(1초에 최대 약 2만 번 떨림): https://en.wikipedia.org/wiki/Tweeter\n• 돔 트위터는 19~38mm, 25mm(1인치)가 가장 흔함: https://en.wikipedia.org/wiki/Tweeter\n• 기준 우퍼(Peerless SDS 6.5인치 830657): 유효 콘 지름 13.4cm, Sd 141cm², 보이스 코일 지름 25.73mm, 자기 틈 높이 6mm, Xmax 3.5mm, BL 5.98T·m, Re 6.05Ω, 감도 88.5dB(1W/1m): https://img.audiomania.ru/data/peerless_sds_6-5_8_ohm_830657.pdf\n• 1W를 넣을 때 전류 I = √(1/6.05) ≈ 0.41A: (1/6.05)^0.5\n• 그때 코일을 미는 힘 F = BL × I ≈ 2.4N: 5.98×(1/6.05)^0.5\n• 감도 → 효율: η = 10^((감도 − 112)/10): https://sengpielaudio.com/calculator-efficiency.htm\n• 이 우퍼 효율 약 0.45%(≈0.5%), 나머지 99% 넘게는 열: 10^((88.5-112)/10)×100\n• 보통 가정용 스피커는 앰프 전기의 약 1%만 소리로 바뀜: https://en.wikipedia.org/wiki/Loudspeaker\n• 다이내믹 스피커는 다이내믹 마이크와 같은 기본 구조, 마이크의 반대로 작동: https://en.wikipedia.org/wiki/Loudspeaker\n• 다이내믹(무빙 코일) 마이크는 진동판 뒤에 코일, 둘레에 자석 — 스피커처럼 만들어짐: https://www.neumann.com/fr-be/what-is-a-dynamic-microphone/\n• 스파이더는 콘·코일을 아래 프레임에 이어 되돌리는 힘의 대부분을 줌, 서라운드는 고무나 폼: https://en.wikipedia.org/wiki/Loudspeaker\n• 이 노래 킥 바닥음 약 54Hz (beat.wav FFT 측정, 킥 뒤 30~150ms 창): 측정: beats/f-speaker/beat.wav\n• 느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(124bpm, 0.4839초)으로 → 약 1/26 속도: 0.4839×54\n• 54Hz 소리 물결 하나 길이(파장) ≈ 343/54 ≈ 6.4m (20°C 공기, 소리 343m/s): 343/54\n• 자석(페라이트 링 100×50×15mm)·통(200×330×240mm) 크기는 흔한 값으로 그린 가정(자막에 쓰지 않음): 가정\n\n#스피커 #작동원리 #자석 #전자기 #픽셀아트",
+   "tags": [
+    "스피커",
+    "작동원리",
+    "자석",
+    "전자기",
+    "픽셀아트"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep039-touch",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep039-touch/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep039-touch/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep039-touch/thumb.png",
+   "title": "폰 터치, 장갑 끼면 왜 안 될까? | 원리 #39",
+   "description": "다음 원리: 자전거 기어는 왜 가볍게 해 줄까?\n\n스마트폰 화면 유리(두께 약 0.5~0.7mm) 바로 밑에는 눈에 안 보이는 투명 전극(ITO)이 가로줄과 세로줄로 격자를 이루고 있습니다. 줄 간격은 약 5mm.\n칩이 가로줄에 차례로 전기 펄스를 보내면, 교차점마다 전기장이 세로줄로 건너가고 칩은 세로줄이 받은 양(상호 정전용량)을 잽니다.\n손가락은 전기가 통하는 몸의 일부라서 그 전기장 일부를 가져갑니다. 그래서 손가락 밑 교차점의 값만 줄어들고, 칩은 그 칸을 터치 위치로 계산합니다.\n이 검사를 갤럭시 S20은 1초에 240번(아이폰 X는 120번) 합니다.\n반전: 장갑은 전기가 안 통하는 부도체이고 두께만큼 손가락을 유리에서 떨어뜨립니다. 값이 거의 안 바뀌어 폰은 무시합니다. 일반 플라스틱 펜도 마찬가지예요. (터치용 장갑은 손끝에 전도성 실이 들어 있어요.)\n옛날 감압식(저항막) 화면은 위 막을 눌러 아래 막에 붙여야 반응해서, 장갑이나 아무 막대로도 됩니다. 대신 꾹 눌러야 하죠.\n\nWHY GLOVES DON'T WORK ON PHONES\nUnder the cover glass is a grid of transparent ITO rows and columns. The controller pulses each row and measures how much field reaches each column (mutual capacitance). A finger is a conductor connected to your body, so it steals part of that field and the reading drops at that crossing. A glove is an insulator and keeps the finger away, so almost nothing changes. Old resistive screens press two layers together, so they work with gloves.\n\n이해를 돕기 위해 단순화한 그림입니다(격자는 6x6칸만, 장갑 두께 1.5mm와 유리 아래 층 두께는 예시, 전극 두께와 전기장 변화량은 보이게 과장, 실제 폰은 터치 격자가 디스플레이 위에 바로 붙어 있기도 함). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 상호 정전용량 센서는 가로줄·세로줄 교차점마다 축전기가 있고, 손가락이 전기장을 바꿔 상호 정전용량을 줄이며, 모든 교차점의 변화를 잴 수 있음: https://en.wikipedia.org/wiki/Capacitive_sensors\n• 장갑 낀 손가락은 감지되지 않을 수 있고 일반 스타일러스는 정전식에 못 씀, ITO 전극은 투명: https://en.wikipedia.org/wiki/Capacitive_sensors\n• 갤럭시 S20 시리즈 터치 감지 240Hz(1초에 240번): https://mobilesyrup.com/2020/02/11/samsung-galaxy-s20-display-120hz-refresh-rate-240hz-touch-sensing/\n• 아이폰 X 터치 샘플링 120Hz: https://www.macworld.com/article/3235709/iphone-ipad/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html\n• 커버 유리(Gorilla Glass 7i) 표준 두께 0.50~0.70mm → 그림은 0.55mm: https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/Corning_Gorilla_Glass_7i_PI%20Sheet.pdf\n• 터치 센서 전극 간격 약 5mm(이상적 간격, 다이아몬드 무늬 4~10mm): https://onlinedocs.microchip.com/oxy/GUID-A8A0085D-58D1-4E41-A07D-B93BFDE11AFE-en-US-4/GUID-69FF5E85-92B6-41AD-B363-1058F826A57D.html\n• 감압식은 두 막이 공기 틈(미세 점)으로 떨어져 있다가 누르면 붙음, 장갑 낀 손으로도 됨: https://en.wikipedia.org/wiki/Resistive_touchscreen\n• 느린 화면 1/800 속도(그림 격자 한 번 훑기 6박, 108bpm, 실제 1/240초): 6×(60/108)×240\n• 240Hz면 한 번 검사에 걸리는 시간(ms): 1000/240\n• 실제 속도 구간 탭 빠르기: 1박에 한 번 = 1초에 1.8번: 108/60\n• 손가락 끝 폭 약 14mm(그림 가정, 반지름 7mm): 2×7\n• 장갑 두께 1.5mm(가정) → 손가락이 유리에서 떨어진 거리는 유리 위 1.5mm, 유리 밑 전극까지 0.55+1.5: 0.55+1.5\n\n#터치스크린 #정전식 #작동원리 #픽셀아트 #howitworks",
+   "tags": [
+    "터치스크린",
+    "정전식",
+    "작동원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep040-bike",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep040-bike/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep040-bike/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep040-bike/thumb.png",
+   "title": "자전거 기어, 페달 한 바퀴에 9.6m 간다? | 원리 #40",
+   "description": "다음 원리: 에어백은 어떻게 0.03초 만에 터질까?\n\n로드 자전거(700×25C 바퀴, 둘레 2,105mm)를 50×11 기어에 두면 페달 한 바퀴에 바퀴가 50÷11 = 4.5바퀴, 약 9.6m를 갑니다. 오르막 기어 34×32면 1.06바퀴, 약 2.2m.\n기어비 = 앞 체인링 톱니 수 ÷ 뒤 카세트 톱니 수. 체인은 핀 사이 12.7mm 간격이라 톱니 하나가 지나갈 때마다 12.7mm씩 움직입니다.\n변속 레버가 케이블을 당기면 뒷변속기의 평행사변형 링크가 풀리 두 개(가이드 풀리·텐션 풀리)를 안쪽(큰 톱니 쪽)으로 옮기고, 페달을 밟는 동안 체인이 옆 톱니로 올라탑니다. 케이블을 풀면 스프링이 바깥쪽으로 되돌립니다.\n반전: 체인이 움직여야만 기어가 바뀝니다. 페달을 멈춘 채 레버를 당기면 풀리만 옮겨 가고 체인은 그대로예요.\n큰 톱니일수록 체인이 더 많이 감기는데, 체인 길이는 그대로입니다. 그래서 스프링이 든 케이지가 앞뒤로 돌며 남는 체인을 감아 둡니다.\n가벼운 기어가 가벼운 이유: 같은 거리를 가려면 페달을 더 많이 돌리는 대신 한 번에 드는 힘이 줄어듭니다. 100m를 갈 때 34×32는 약 44.7바퀴, 50×11은 약 10.5바퀴. 힘은 50×11이 약 4.3배(기어비의 비). 바퀴 수 × 힘은 둘 다 약 45 — 마찰을 빼면 일은 같습니다.\n\nHOW BIKE GEARS WORK\nGear ratio = chainring teeth ÷ sprocket teeth. 50/11 = 4.5 (about 9.6 m per pedal turn on a 700x25C wheel), 34/32 = 1.06 (about 2.2 m). The shift cable swings the rear derailleur's parallelogram so the jockey pulleys push the chain onto the next cog — only while you pedal. A sprung cage takes up the slack. Low gears: more turns, less force, same work.\n\n실제 비율 기준: 700×25C 바퀴, 컴팩트 50/34T 크랭크, 11-32T 11단 카세트, 1/2인치 체인. 이해를 돕기 위해 단순화한 그림입니다(체인스테이 410mm·크랭크 172.5mm·케이지 72mm·케이던스 64rpm은 예시, 앞변속기 생략, 체인이 올라타는 모습은 간단히 표현, 힘 비교는 마찰을 뺀 이상적인 경우). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 700×25C 타이어 바퀴 둘레 2,105mm: https://www8.garmin.com/manuals/webhelp/edge520/EN-US/GUID-DB0BC20A-DADF-41EB-A61C-14BEC158B43C.html\n• 자전거 체인 피치(핀 중심 사이) 1/2인치 = 12.7mm: https://en.wikipedia.org/wiki/Bike_chain\n• 기어비는 앞 체인링 톱니 수와 뒤 스프로킷 톱니 수의 비로 정해진다: https://en.wikipedia.org/wiki/Bicycle_gearing\n• 11-32T 11단 카세트 톱니 구성 11·12·13·14·16·18·20·22·25·28·32 (Shimano 105 CS-R7000): https://www.sportwheels.ca/products/shimano-cassette-sprocket-cs-r7000-11-32t-105-11-speed-11-12-13-14-16-18-20-22-25-28-32t\n• 50×11 기어비: 50/11\n• 34×32 기어비: 34/32\n• 50×11에서 페달 1바퀴에 가는 거리(m): 50/11×2.105\n• 34×32에서 페달 1바퀴에 가는 거리(m): 34/32×2.105\n• 같은 바퀴 힘을 낼 때 50×11이 34×32보다 페달에 드는 힘 배수(이상적, 크랭크 길이 같음): (50/11)/(34/32)\n• 100m 갈 때 페달 바퀴 수: 34×32: 100/(34/32×2.105)\n• 100m 갈 때 페달 바퀴 수: 50×11: 100/(50/11×2.105)\n• 바퀴 수 × 힘(34×32의 힘 = 1): 50×11: 100/(50/11×2.105)×(50/11)/(34/32)\n• 낮은 기어는 더 빠른 케이던스로 밟지만 힘은 덜 든다: https://en.wikipedia.org/wiki/Bicycle_gearing\n• 이상적인 기계는 일률을 더하거나 빼지 않는다(들어간 일률 = 나온 일률), 그래서 속도비 = 기계적 이득: https://en.wikipedia.org/wiki/Mechanical_advantage\n• 뒷변속기 위아래 피벗은 평행사변형 링크로 연결, 케이블을 당기면 케이지가 안쪽으로, 풀면 리턴 스프링이 반대로: https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works\n• 위 풀리는 체인을 스프로킷으로 안내(가이드), 아래 풀리는 아래쪽 체인에 장력(텐션): https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works\n• 케이지는 스프링이 들어 있어 돌면서 체인 남는 길이를 감는다: https://en.wikipedia.org/wiki/Derailleur\n• 디레일러는 체인이 움직이고 있어야 다른 톱니로 바꿀 수 있다: https://en.wikipedia.org/wiki/Derailleur\n• 실제 속도 구간 케이던스(rpm): 크랭크 1바퀴 = 128bpm 2박(예시): 60/(2×60/128)\n• 케이던스 64rpm, 50×11일 때 속도(km/h): 64×50/11×2.105×60/1000\n• 1/2 속도 (크랭크 1바퀴 = 4박 vs 실제 2박): (4×60/128)/(2×60/128)\n• 1/4 속도 (크랭크 1바퀴 = 8박 vs 실제 2박): (8×60/128)/(2×60/128)\n• 50T 체인링 피치원 지름(mm) = 12.7 / sin(3.6°), sin(3.6°) = 0.062791: 12.7/0.062791\n• 11T 톱니 피치원 지름(mm) = 12.7 / sin(16.36°), sin(16.36°) = 0.281733: 12.7/0.281733\n• 700×25C 바깥 반지름(mm): 2105/(2×3.14159)\n\n#자전거기어 #변속기 #자전거원리 #픽셀아트 #howitworks",
+   "tags": [
+    "자전거기어",
+    "변속기",
+    "자전거원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
+  },
+  {
+   "id": "dp-ep041-airbag",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep041-airbag/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep041-airbag/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep041-airbag/thumb.png",
+   "title": "에어백은 어떻게 0.03초 만에 부풀까? | 원리 #41",
+   "description": "다음 원리: 매일 원리 하나씩!\n\n충돌하면 차 속 가속도 센서(MEMS)가 급감속을 느끼고, 에어백 제어기가 '진짜 충돌인지' 판단합니다. 실제 사고 기록(EDR) 연구에서 운전석 1단계 점화 시각의 중앙값은 약 15ms였습니다.\n점화 신호(전류)가 들어오면 점화기가 터지고, 인플레이터 속 가스 발생기가 가스를 만들어 필터를 지나 구멍으로 뿜습니다. 가스는 접힌 나일론 백을 펴서 핸들 커버를 찢고 나옵니다. 백이 부푸는 데 약 20~30ms, NHTSA 표현으로 '1/20초보다 빠르게' 부풉니다.\n반전: 몸이 닿을 때 백은 이미 뒤쪽 배출 구멍으로 가스를 빼는 중입니다. 탱탱한 공처럼 튕겨내지 않고, 빠지면서 받아내야 푹신하게 멈추니까요.\n원리: 충격량 = 힘 × 시간. 멈추는 시간을 늘리고 넓은 면으로 받으면 같은 충격량이라도 힘이 작아집니다(그림의 10ms vs 50ms, 5배는 예시).\n같은 순간 안전띠 프리텐셔너도 띠를 확 당겨 느슨함을 없앱니다. 에어백은 안전띠와 함께 쓰도록 만든 '보조' 장치예요.\n\nHOW AN AIRBAG WORKS\nA MEMS accelerometer senses the sudden deceleration and the airbag control unit decides to fire (real-world median about 15 ms for the first stage driver bag in an EDR study). An electric igniter sets off the gas generator; gas passes a filter and unfolds the nylon bag in roughly 20-30 ms, faster than 1/20 s. The bag is already venting when you hit it, so it stretches the stopping time and spreads the force (impulse = force x time). Pretensioners tighten the belt at the same moment; airbags supplement seat belts.\n\n이해를 돕기 위해 단순화한 그림입니다(타임라인은 예시: 15ms 점화 + 30ms 부풂 = 45ms 꽉, 60ms 닿음. 충돌 속도·찌그러짐·더미 움직임은 연출, 핸들 지름 370mm·인플레이터 지름 60mm는 가정, 가스 발생기 속 화학은 생략). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 실제 사고 EDR 기록에서 운전석 1단계 점화 중앙값 15ms(75백분위 22.5ms, 알고리즘 시작 기준): https://pmc.ncbi.nlm.nih.gov/articles/PMC3256779/\n• 가스가 에어백을 약 20~30ms 만에 부풀림, 에어백 센서는 MEMS 가속도계, 배출 구멍으로 가스가 빠짐, 점화기(이니시에이터): https://en.wikipedia.org/wiki/Airbag\n• 에어백은 1/20초보다 빠르게 부풂, 에어백은 안전띠와 함께 쓰는 보조 장치, 핸들 커버에서 10인치 이상 떨어져 앉기 권장: https://www.nhtsa.gov/airbags\n• 풀사이즈 운전석 에어백은 60~65L, 쿠션의 배출구로 가스가 빠져 부드럽게 받음: https://www.seat.com/car-terms/d/driven-and-passenger-airbags\n• 가속도 센서가 신호를 보내면 제어기가 충돌 세기에 따라 전개를 결정: https://cecas.clemson.edu/cvel/auto/systems/airbag_deployment.html\n• 가스가 나일론 백을 채움, 가장자리 작은 구멍으로 가스가 빠짐: https://www.scienceabc.com/innovation/airbags-deploy-fast-car-accident-threshold-working-mechanism-accelerometer-acu-sensor.html\n• 프리텐셔너는 충돌 때 센서 신호로 띠를 순식간에 당겨 느슨함을 없앰: https://en.wikipedia.org/wiki/Seat_belt\n• 느린 화면 1/59 속도(1박 0.441초에 실제 7.5ms): (60/136)/0.0075\n• 그림 타임라인: 15ms 점화 + 30ms 부풂 = 45ms 완전히 부풂(1/20초 = 50ms보다 빠름): 15+30\n• 그림의 백 두께: 60L 타원체, 지름 680mm 가정 → 두께 약 248mm: 2×0.06/(4/3×3.14159×0.34^2)×1000\n• 시간 5배 → 평균 힘 1/5(충격량이 같을 때, 10ms vs 50ms 예시): 50/10\n• 그림 충돌 속도 예시 15.6m/s = 시속 약 56km: 15.6×3.6\n• 그림 속 모든 과정(0~90ms)이 0.1초 안: 90/1000\n\n#에어백 #자동차 #안전띠 #작동원리 #픽셀아트",
+   "tags": [
+    "에어백",
+    "자동차",
+    "안전띠",
+    "작동원리",
+    "픽셀아트"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-23T06:57:21+00:00"
   },
   {
    "id": "dp-ja-ep002-watch",
@@ -3142,13 +3362,13 @@
    "channel": "blocksull",
    "method": "windsor",
    "stats": {
-    "views": 1007,
-    "likes": 11,
+    "views": 1011,
+    "likes": 12,
     "comments": 0,
     "privacy": "public",
     "duration_s": 41,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3186,7 +3406,7 @@
     "privacy": "public",
     "duration_s": 32,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3224,7 +3444,7 @@
     "privacy": "public",
     "duration_s": 35,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3262,7 +3482,7 @@
     "privacy": "public",
     "duration_s": 43,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3300,7 +3520,7 @@
     "privacy": "public",
     "duration_s": 40,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3338,7 +3558,7 @@
     "privacy": "public",
     "duration_s": 37,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3374,7 +3594,7 @@
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3404,13 +3624,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T03:59:23+00:00",
    "stats": {
-    "views": 41,
-    "likes": 0,
+    "views": 137,
+    "likes": 1,
     "comments": 0,
     "privacy": "public",
     "duration_s": 27,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3446,7 +3666,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3476,13 +3696,13 @@
    "method": "google",
    "uploaded_at": "2026-12-23T04:00:42+00:00",
    "stats": {
-    "views": 11,
-    "likes": 0,
+    "views": 64,
+    "likes": 1,
     "comments": 0,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3511,13 +3731,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:34:56+00:00",
    "stats": {
-    "views": 1150,
+    "views": 1154,
     "likes": 3,
     "comments": 0,
     "privacy": "public",
     "duration_s": 29,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3547,13 +3767,13 @@
    "method": "google",
    "uploaded_at": "2026-12-22T17:16:06+00:00",
    "stats": {
-    "views": 1124,
+    "views": 1121,
     "likes": 2,
     "comments": 0,
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   },
   {
@@ -3589,7 +3809,7 @@
     "privacy": "public",
     "duration_s": 28,
     "is_short": true,
-    "at": "2026-12-23T06:03:46+00:00"
+    "at": "2026-12-23T06:57:40+00:00"
    }
   }
  ]
