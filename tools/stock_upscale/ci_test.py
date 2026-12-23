@@ -46,7 +46,15 @@ def post(url, body, headers, timeout=180):
 def short_err(e):
     if isinstance(e, urllib.error.HTTPError):
         try:
-            return f"HTTP {e.code} {e.read()[:160]!r}"
+            body = e.read()[:400].decode("utf-8", "replace")
+            try:
+                msg = json.loads(body).get("error", {})
+                msg = msg.get("message", "") if isinstance(msg, dict) else str(msg)
+            except Exception:
+                msg = body
+            if e.code in (401, 403):
+                msg = "인증 실패(키 확인 필요)"
+            return f"HTTP {e.code} {msg[:120]}"
         except Exception:
             return f"HTTP {e.code}"
     return str(e)[:160]
@@ -57,8 +65,8 @@ def gen_gemini(prompt):
     key = env("GEMINI_API_KEY", "GOOGLE_AI_API_KEY", "GOOGLE_API_KEY")
     if not key:
         raise RuntimeError("no gemini key")
-    last = None
-    for model in ("gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-2.0-flash-preview-image-generation"):
+    errs = []
+    for model in gemini_image_models(key):
         try:
             j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                      {"contents": [{"parts": [{"text": prompt}]}],
@@ -69,22 +77,44 @@ def gen_gemini(prompt):
                 if d:
                     return base64.b64decode(d["data"]), f"gemini:{model}"
         except Exception as e:
-            last = short_err(e)
-    try:
-        j = post("https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict",
+            errs.append(f"{model}: {short_err(e)}")
+    for model in [m for m in _GEM_MODELS if m.startswith("imagen")][:2]:
+      try:
+        j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:predict",
                  {"instances": [{"prompt": prompt}], "parameters": {"sampleCount": 1}}, {"x-goog-api-key": key})
-        return base64.b64decode(j["predictions"][0]["bytesBase64Encoded"]), "gemini:imagen-4"
-    except Exception as e:
-        last = short_err(e)
-    raise RuntimeError(f"gemini image failed: {last}")
+        return base64.b64decode(j["predictions"][0]["bytesBase64Encoded"]), f"gemini:{model}"
+      except Exception as e:
+        errs.append(f"{model}: {short_err(e)}")
+    raise RuntimeError("gemini image failed: " + " | ".join(errs))
+
+
+_GEM_MODELS = []
+
+
+def gemini_image_models(key):
+    if not _GEM_MODELS:
+        try:
+            req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                                         headers={"x-goog-api-key": key})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                names = [m["name"].split("/")[-1] for m in json.loads(r.read()).get("models", [])]
+            _GEM_MODELS.extend(n for n in names if "image" in n or n.startswith("imagen"))
+            print("제미나이 이미지 모델:", _GEM_MODELS, flush=True)
+        except Exception as e:
+            print("제미나이 모델 목록 실패:", short_err(e), flush=True)
+            _GEM_MODELS.extend(["gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"])
+    return [m for m in _GEM_MODELS if not m.startswith("imagen")][:4]
 
 
 def gen_nvidia(prompt):
     key = env("NVIDIA_API_KEY", "NVIDIA_NIM_API_KEY", "NGC_API_KEY")
     if not key:
         raise RuntimeError("no nvidia key")
-    last = None
+    errs = []
     for path, body in (("black-forest-labs/flux.1-dev", {"prompt": prompt, "width": 1024, "height": 1024, "steps": 30, "seed": 7}),
+                       ("black-forest-labs/flux.1-kontext-dev", {"prompt": prompt, "aspect_ratio": "1:1", "steps": 30, "seed": 7}),
+                       ("stabilityai/stable-diffusion-3.5-large", {"prompt": prompt, "aspect_ratio": "1:1", "seed": 7, "steps": 40}),
+                       ("stabilityai/stable-diffusion-xl", {"text_prompts": [{"text": prompt}], "width": 1024, "height": 1024, "seed": 7, "steps": 30}),
                        ("black-forest-labs/flux.1-schnell", {"prompt": prompt, "width": 1024, "height": 1024, "steps": 4, "seed": 7}),
                        ("stabilityai/stable-diffusion-3-medium", {"prompt": prompt, "cfg_scale": 5, "aspect_ratio": "1:1", "seed": 7, "steps": 40})):
         try:
@@ -93,9 +123,10 @@ def gen_nvidia(prompt):
             b64 = (j.get("artifacts") or [{}])[0].get("base64") or j.get("image")
             if b64:
                 return base64.b64decode(b64), f"nvidia:{path}"
+            errs.append(f"{path}: 그림 없음 {list(j)[:4]}")
         except Exception as e:
-            last = short_err(e)
-    raise RuntimeError(f"nvidia image failed: {last}")
+            errs.append(f"{path}: {short_err(e)}")
+    raise RuntimeError("nvidia image failed: " + " | ".join(errs))
 
 
 def gen_openai(prompt):
@@ -285,11 +316,13 @@ def judge_all(out_dir):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     summary = {"made": make_test_images()}
-    if not list(INP.glob("*.png")):
-        print("시험 이미지를 하나도 못 만들어 중단", flush=True)
-        (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), "utf-8")
-        return 1
     exe = su.ensure_engine(ROOT / "work" / "engine")
+    if not list(INP.glob("*.png")):
+        print("AI 시험 이미지를 못 만들어 공식 예제 사진으로 진행", flush=True)
+        summary["made"] = {"fallback": "release input.jpg"}
+        from PIL import Image
+        for j in exe.parent.glob("input*.jpg"):
+            Image.open(j).convert("RGB").save(INP / f"{j.stem}.png")
     gpu, gpus = su.detect_gpu(exe)
     summary["gpu"] = gpus
     summary["groundtruth"] = ground_truth(exe, gpu)

@@ -93,7 +93,7 @@ def ensure_engine(engine_dir):
     with zipfile.ZipFile(zpath) as z:
         for m in z.infolist():
             name = m.filename.split("/", 1)[-1] if "/" in m.filename and not m.filename.startswith("models") else m.filename
-            if name.endswith(".mp4") or name.startswith("input"):
+            if name.endswith(".mp4"):
                 continue
             target = (engine_dir / name).resolve()
             if not str(target).startswith(str(engine_dir.resolve())):
