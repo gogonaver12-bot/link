@@ -25,6 +25,13 @@ F_T1 = ImageFont.truetype(FONT, 100); F_T2 = ImageFont.truetype(FONT, 106)
 F_CAP = ImageFont.truetype(FONT, 74); F_BAR = ImageFont.truetype(FONT, 40); F_BOX = ImageFont.truetype(FONT, 62)
 WHITE, YELLOW, RED, BLACK = (255, 255, 255), (255, 224, 26), (255, 64, 56), (0, 0, 0)
 GAP = 0.10            # 줄 사이 쉼(초)
+CAP_MAXW = 880        # 자막 최대 폭(쇼츠 오른쪽 버튼 영역 피함)
+# 워터마크(공장 기본): 최종 해상도 16px 도트 글자, 흐림 0.15, 그림 창 아래 왼쪽. 채널 이름은 channel/channel.json의 watermark
+WM_FONT = ImageFont.truetype('/usr/share/fonts/opentype/unifont/unifont.otf', 16); WM_XY = (40, WIN_Y1 - 34); WM_ALPHA = 0.15
+def wm_text():
+    try: return json.load(open(os.path.join(HERE, 'channel', 'channel.json'))).get('watermark', '')
+    except Exception: return ''
+F_CTA = ImageFont.truetype(FONT, 46); F_MID = ImageFont.truetype(FONT, 34)
 LOOP_FADE = 0.35      # 끝 이음매 페이드(초)
 SR = 48000
 VOICE_DIR = os.environ.get('BS_VOICE', os.path.join(HERE, 'voice'))
@@ -82,6 +89,11 @@ def music(total, seed=1):
 def mix(epid, wav_out, voice=None):
     keys, spans, total, v = timeline(epid, voice)
     m = music(total); m = m[:len(v)]
+    rng = np.random.default_rng(7); L = int(0.18 * SR); tt = np.arange(L) / SR
+    sw = (rng.normal(0, 1, L) * np.sin(np.pi * tt / 0.18) ** 2).astype(np.float32)
+    sw = np.convolve(sw, np.ones(12, np.float32) / 12, 'same') * 0.05          # 부드러운 휙
+    for a, b in spans[1:]:
+        i = max(0, int((a - 0.08) * SR)); j = min(len(m), i + L); m[i:j] += sw[:j - i]
     # 말할 때 음악 줄이기
     a = (np.abs(v) > 0.01).astype(np.float64); w = int(0.25 * SR); cs = np.concatenate([[0], np.cumsum(a)])
     lo = np.clip(np.arange(len(a)) - w // 2, 0, len(a)); hi = np.clip(np.arange(len(a)) - w // 2 + w, 0, len(a))
@@ -105,7 +117,7 @@ def draw_caption(d, cap, hl, y=CAP_Y, font=None):
     font = font or F_CAP; lines = cap.split('\n'); lh = int(font.size * 1.18)
     y0 = y - (len(lines) - 1) * lh / 2
     for i, ln in enumerate(lines):
-        f = font if font.getlength(ln) < W - 70 else ImageFont.truetype(FONT, int(font.size * (W - 70) / font.getlength(ln)))
+        f = font if font.getlength(ln) < CAP_MAXW else ImageFont.truetype(FONT, int(font.size * CAP_MAXW / font.getlength(ln)))
         # 조각으로 나눠 색칠
         segs = [(ln, WHITE)]
         for h in sorted(hl, key=len, reverse=True):
@@ -183,7 +195,47 @@ def frame(fi):
         d.text((W // 2, yb), sh, font=f, fill=(10, 10, 10), anchor='mm')
         if keys[k] == 'ask' or T >= spans[-1][0] - 0.05:
             draw_caption(d, SPEC['ask'], [], font=F_CAP)
+        draw_cta(img, T - spans[n][0])
+    mid = total * 0.5
+    if mid - 0.1 <= T < mid + 2.4 and k < n:      # 가운데쯤 작은 구독 알약(오른쪽 위에서 스르륵)
+        m2 = T - (mid - 0.1); sl = min(1, m2 / 0.25) * (1 if m2 < 2.2 else max(0, 1 - (m2 - 2.2) / 0.3))
+        txt = '구독하고 다음 편 보기'; tw_ = F_MID.getlength(txt) + 44; x1 = W - 60; x0_ = x1 - tw_ * sl
+        if sl > 0.02:
+            d.rounded_rectangle([x0_, WIN_Y0 + 22, x1, WIN_Y0 + 80], 29, fill=(230, 33, 23))
+            if sl > 0.9: d.text(((x0_ + x1) / 2, WIN_Y0 + 51), txt, font=F_MID, fill=(255, 255, 255), anchor='mm')
+    wt = wm_text()
+    if wt:
+        lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        dl.text((WM_XY[0] + 1, WM_XY[1] + 1), wt, font=WM_FONT, fill=(0, 0, 0, int(255 * WM_ALPHA * 0.6)))
+        dl.text(WM_XY, wt, font=WM_FONT, fill=(255, 255, 255, int(255 * WM_ALPHA)))
+        img = Image.alpha_composite(img.convert('RGBA'), lay).convert('RGB')
     return np.asarray(img)
+
+def draw_cta(img, u):
+    """끝(공유·질문) 동안: 그림 창 아래쪽에 빨간 '구독' + 흰 '좋아요' 버튼이 튀어나오고 손가락이 톡 누름."""
+    d = ImageDraw.Draw(img); y = WIN_Y1 - 105
+    pop = lambda a: max(0.0, min(1.0, (u - a) / 0.22))
+    def bounce(p): return 0 if p <= 0 else 1 + 0.18 * math.sin(p * math.pi) * (1 - p)
+    for i, (txt, bgc, fg) in enumerate((('구독', (230, 33, 23), (255, 255, 255)), ('좋아요', (245, 245, 245), (20, 20, 20)))):
+        p = pop(0.15 + i * 0.18); sc = bounce(p)
+        if sc <= 0: continue
+        bw, bh = (230 if i == 0 else 250) * sc, 82 * sc; cx = W / 2 + (-140 if i == 0 else 140)
+        d.rounded_rectangle([cx - bw / 2, y - bh / 2, cx + bw / 2, y + bh / 2], int(41 * sc), fill=bgc, outline=(0, 0, 0), width=3)
+        if i == 1:   # 엄지 아이콘(간단한 도형)
+            ix = cx - bw / 2 + 50 * sc; k_ = sc
+            d.rounded_rectangle([ix - 20 * k_, y - 4 * k_, ix - 12 * k_, y + 22 * k_], int(3 * k_), fill=fg)            # 소매
+            d.rounded_rectangle([ix - 9 * k_, y - 6 * k_, ix + 16 * k_, y + 22 * k_], int(7 * k_), fill=fg)             # 주먹
+            d.rounded_rectangle([ix - 6 * k_, y - 26 * k_, ix + 5 * k_, y - 2 * k_], int(5 * k_), fill=fg)              # 엄지
+            for j in range(3): d.line([ix + 2 * k_, y + (2 + j * 6) * k_, ix + 15 * k_, y + (2 + j * 6) * k_], fill=bgc, width=max(1, int(2 * k_)))
+            d.text((cx + 22 * sc, y), txt, font=ImageFont.truetype(FONT, max(10, int(44 * sc))), fill=fg, anchor='mm')
+        else:
+            d.text((cx, y), txt, font=ImageFont.truetype(FONT, max(10, int(46 * sc))), fill=fg, anchor='mm')
+    # 손가락 커서가 구독 → 좋아요 순서로 톡
+    if u > 0.55:
+        tx = W / 2 - 140 + 280 * max(0, min(1, (u - 1.0) / 0.4)) + 60; ty = y + 62 - 14 * abs(math.sin(u * 7))
+        # 손가락(위를 가리킴): 버튼 아래 오른쪽에서 톡톡
+        d.rounded_rectangle([tx - 11, ty - 30, tx + 11, ty + 8], 10, fill=(255, 255, 255), outline=(0, 0, 0), width=3)
+        d.rounded_rectangle([tx - 22, ty, tx + 22, ty + 40], 14, fill=(255, 255, 255), outline=(0, 0, 0), width=3)
 
 def render(epid, out_mp4, voice=None, frames=None):
     wav = out_mp4[:-4] + '.wav'

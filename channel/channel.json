@@ -1,0 +1,14 @@
+{
+ "name": "몸 상식 과학",
+ "handle": "@몸상식과학",
+ "key": "bodyscience",
+ "watermark": "몸 상식 과학",
+ "lang": "ko",
+ "category_id": "28",
+ "made_for_kids": false,
+ "altered_or_synthetic": false,
+ "media_branch": "body-science",
+ "media_layout": "out/<편>/video.mp4 + upload.txt + upload_settings.json",
+ "google_login_bat": "google_login_bodyscience.bat",
+ "note": "민님이 12-23에 만든 유튜브 채널(채널 목록에서 확인, 구독자 0). 링크 앱 채널 추가는 업로드 스레드 몫: key bodyscience, sources ['body'], 연결은 PC에서 tools/google_login/google_login_bodyscience.bat 한 번 → YT_REFRESH_BODYSCIENCE."
+}
