@@ -17,10 +17,14 @@ def test_pick_gpu_prefers_nvidia_over_igpu():
 
 
 def test_sizes():
-    assert su.finish_size(4096, 4096) is None              # 1024 원본 x4 = 16.8MP 그대로
+    w, h = su.finish_size(4096, 4096)                      # 1024 원본 x4 = 16.8MP → 약 5MP로 줄임
+    assert su.MIN_PX <= w * h <= su.OUT_PX and w == h
+    assert su.finish_size(4096, 4096, out_px=None) is None # --full 이면 그대로
+    w, h = su.finish_size(5376, 3072)                      # 16:9 원본 x4
+    assert su.MIN_PX <= w * h and abs(w / h - 5376 / 3072) < 0.01
     w, h = su.finish_size(1024, 1024)                      # 256 원본 x4 = 1MP → 키움
     assert w * h >= su.MIN_PX
-    w, h = su.finish_size(12000, 12000)                    # 144MP → 줄임
+    w, h = su.finish_size(12000, 12000, out_px=None)       # 144MP → 100MP 아래로
     assert w * h <= su.MAX_PX
     f = su.nearest_factor(320, 180)
     assert 320 * f * 180 * f >= su.MIN_PX and f == 9

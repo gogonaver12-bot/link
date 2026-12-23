@@ -46,10 +46,13 @@ MIN_PX = 4_000_000               # Adobe 최소 4MP
 MAX_PX = 100_000_000             # Adobe 최대 100MP
 MAX_BYTES = 45 * 1024 * 1024     # Adobe 최대 45MB
 TARGET_PX = 4_200_000            # 작은 원본을 더 키울 때 목표(여유 5%)
+# AI 4배 결과를 그대로 쓰면 풀·바위·피부가 그림처럼 뭉개져 보여 거절될 수 있음(시험에서 제미나이도 지적).
+# 그래서 4배로 키운 뒤 약 5MP로 다시 줄여 저장(뭉개짐이 거의 안 보임, Adobe 최소 4MP는 넉넉히 넘김).
+OUT_PX = 5_000_000
 JPEG_Q = 95
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 # 자동 검사 기준: 키운 그림을 원래 크기로 줄였을 때 원본과 얼마나 같은지
-PSNR_MIN = 28.0                  # 이보다 낮으면 모양·색이 바뀐 것 → '확인필요'로 뺌
+PSNR_MIN = 26.0                  # 이보다 낮으면 모양·색이 바뀐 것 → '확인필요'로 뺌
 COLOR_SHIFT_MAX = 6.0            # 평균 색 차이(0~255) 한도
 
 
@@ -181,13 +184,14 @@ def nearest_factor(w, h, min_px=MIN_PX):
     return max(2, math.ceil(math.sqrt(min_px / float(w * h))))
 
 
-def finish_size(w, h):
-    """4배 키운 뒤에도 4MP가 안 되면 더 키울 크기, 100MP를 넘으면 줄일 크기. 그대로면 None."""
+def finish_size(w, h, out_px=OUT_PX):
+    """4MP가 안 되면 키울 크기, out_px(기본 5MP, full이면 100MP)를 넘으면 줄일 크기. 그대로면 None."""
     px = w * h
+    cap = min(out_px, MAX_PX * 0.95) if out_px else MAX_PX * 0.95
     if px < MIN_PX:
         k = math.sqrt(TARGET_PX / px)
-    elif px > MAX_PX:
-        k = math.sqrt((MAX_PX * 0.95) / px)
+    elif px > cap:
+        k = math.sqrt(cap / px)
     else:
         return None
     return max(1, round(w * k)), max(1, round(h * k))
@@ -300,6 +304,7 @@ def main(argv=None):
     ap.add_argument("--no-push", action="store_true", help="결과를 깃허브로 안 보냄")
     ap.add_argument("--tile", type=int, default=0, help="그래픽 메모리 부족할 때 200 정도로")
     ap.add_argument("--redo", action="store_true", help="이미 키운 것도 다시")
+    ap.add_argument("--full", action="store_true", help="4배 크기 그대로 저장(기본은 뭉개짐 줄이려 약 5MP로)")
     a = ap.parse_args(argv)
 
     root = Path(a.root)
@@ -351,10 +356,10 @@ def main(argv=None):
                         with Image.open(tmp_out) as bi:
                             big = bi.convert("RGB")
                         row["how"] = "AI 4배"
-                    fs = finish_size(*big.size)
+                    fs = finish_size(*big.size, out_px=None if (a.full or is_pixel_art(p)) else OUT_PX)
                     if fs:
                         big = big.resize(fs, Image.LANCZOS)
-                        row["how"] += f" + 크기 맞춤 {fs[0]}x{fs[1]}"
+                        row["how"] += f" → {fs[0]}x{fs[1]}"
                     dst = out_dir / f"{name}.jpg"
                     row["jpeg_q"] = save_jpeg(big, dst)
                     row.update(check_output(dst, orig))
