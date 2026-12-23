@@ -27,7 +27,7 @@
    "longest_still_frames": 0,
    "end3s_sound_ratio": 0.95,
    "loop_seam_diff": 1.8,
-   "lufs": -13.1,
+   "lufs": -13.2,
    "pass_length": true,
    "pass_first_sound": true,
    "pass_first_motion": true,
