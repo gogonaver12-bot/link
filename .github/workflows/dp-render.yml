@@ -2,6 +2,8 @@ name: dp-render
 on:
   push:
     branches: [dp-render]
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -41,3 +43,17 @@ jobs:
             dot-principle/episodes/${{ matrix.ep }}/song.json
             dot-principle/episodes/${{ matrix.ep }}/growth_check.json
           retention-days: 5
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - name: push results to dp-render-out
+        run: |
+          cd out && git init -q && git checkout -q -b dp-render-out
+          git config user.name "dp-render" && git config user.email "dp-render@users.noreply.github.com"
+          git add -A && git commit -qm "renders ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dp-render-out:dp-render-out-${{ github.run_id }}
