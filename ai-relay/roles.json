@@ -77,7 +77,8 @@
     "deepseek",
     "cerebras",
     "hf",
-    "openrouter"
+    "openrouter",
+    "groq"
    ]
   },
   "topics": {
@@ -85,7 +86,9 @@
    "chain": [
     "openrouter",
     "mistral",
-    "cerebras"
+    "cerebras",
+    "gemini",
+    "groq"
    ]
   }
  },
