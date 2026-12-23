@@ -183,8 +183,22 @@
     "speed_hud_present",
     "ends_at_real_speed_same_as_open",
     "smooth_zoom_between_chapters",
-    "sfx_pitch_follows_rpm"
-   ]
+    "sfx_pitch_follows_rpm",
+    "counter_matches_machine_type",
+    "real_time_chip_on_slowest_chapter"
+   ],
+   "variant_event_counter": {
+    "_from": "같은 계정의 컨트롤러 편(Df7FC6aR8pO, 2026-11-19, 좋아요 3.58만·댓글 112, 2026-12-23 확인, 프레임 growth/ref_frames/controller_Df7FC6aR8pO/). 같은 속도 사다리 구조(64배→32배→8배→2배→실제), 드릴 편보다 반응 약 1/10.",
+    "add": {
+     "event_counter": "회전 없는 기계는 계기판 오른쪽 숫자를 '쌓이는 횟수'로(누른 횟수 0000→0085처럼 영상 내내 올라감). 회전하는 기계는 회전수 그대로",
+     "real_time_chip": "아주 느리게 보여 줄 때 장 제목 아래 '실제 시간: 8ms' 같은 칩으로 실제 걸리는 시간을 같이 보여 줌",
+     "pain_point_fact": "장마다 답 한 줄 아래에 시청자가 겪어 본 문제와 잇는 사실 칩 하나(예: '탄소가 닳으면 = 스틱 쏠림', '1초에 250번 읽는다')",
+     "metaphor_titles": "장 제목은 짧은 비유('탄소가 금을 만나면', '고리가 손잡이를 돌린다') + 아래 빨간 답 한 줄",
+     "live_gauge": "부품 상태를 보여 주는 작은 계기(좌우 막대 등)를 부품 옆에 띄워 움직임과 같이 변하게",
+     "everyday_frame": "처음·끝 실제 속도 장면은 검은 바탕 대신 그 물건을 쓰는 일상 장면(어깨 너머 시점, 방, 화면) — 끝 장면이 첫 장면과 같아 반복 재생"
+    },
+    "lesson": "구조가 같아도 드릴 편(36.5만)이 컨트롤러 편(3.6만)보다 10배 강함 → 부드러운 단면 확대와 회전 기계음이 핵심. 클릭만 있는 기계는 소리·움직임이 약하니 회전·진동 부품을 꼭 한 장 넣기. 댓글에 'AI 티 난다' 반응이 있어 실제 비율·손으로 다듬은 도트 외곽선 유지."
+   }
   }
  },
  "channels": {
