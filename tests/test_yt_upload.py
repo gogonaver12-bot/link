@@ -97,3 +97,12 @@ def test_connect_start_and_finish(monkeypatch):
     assert not r["ok"] and "만료" in r["error"]
     r = cn.run("start", "beatscience", "pk", "c123456", "", "", "")
     assert not r["ok"] and "Secrets" in r["error"]
+
+
+def test_save_queue_merge_keeps_parallel_results():
+    sq = load("save_queue")
+    latest = {"items": [{"id": "a", "status": "uploaded", "youtube_id": "AAA"}, {"id": "b", "status": "ready"}]}
+    after = {"items": [{"id": "a", "status": "ready"}, {"id": "b", "status": "uploaded", "youtube_id": "BBB"}, {"id": "c", "status": "ready"}]}
+    m = {i["id"]: i for i in sq.merge(latest, after, "b")["items"]}
+    assert m["a"]["status"] == "uploaded" and m["a"]["youtube_id"] == "AAA"  # 다른 실행이 올린 것 지킴
+    assert m["b"]["youtube_id"] == "BBB" and "c" in m

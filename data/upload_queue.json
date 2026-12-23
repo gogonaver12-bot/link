@@ -1761,10 +1761,8 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "failed",
-   "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "error": "채널 'Beat Science (만약에 영어판, 외국인 대상)' 연결 키가 아직 없어요"
+   "status": "ready",
+   "added": "2026-12-23T02:53:41+00:00"
   },
   {
    "id": "bsci-whatif04-en",
