@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T03:58:08+00:00",
+ "updated": "2026-12-23T03:59:23+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -889,8 +889,14 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:35+00:00"
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:35+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-23T03:59:23+00:00",
+   "method": "google",
+   "youtube_id": "O1XTi7eMvEc",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/O1XTi7eMvEc"
   },
   {
    "id": "dp-ep006-meter",
