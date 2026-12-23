@@ -700,17 +700,18 @@ function viewVideos() {  // 아직 안 올린 영상만 (올라간 영상은 화
   const pv = (D.previews || []).filter((p) => !upped.has(norm(p.title)));
   const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 다시 올리기" };
   return `<h1 class="page">영상 보기</h1><p class="sub">아직 안 올린 영상만 보여요 · 누르면 바로 재생</p>
-  ${wait.length ? `<div class="section-title"><h2>올릴 영상 ${wait.length}편</h2><a href="#upload">올리기 화면으로</a></div>
-    <div class="vgrid">${wait.map((it) => `<a class="vcard tap" role="button" data-upq="${esc(it.id)}">
+  ${wait.length ? `<div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><a href="#upload">올리기 화면으로</a></div>
+    ${folders(wait, (it) => `<a class="vcard tap" role="button" data-upq="${esc(it.id)}">
       <div class="thumb">${it.thumb_url ? `<img loading="lazy" alt="" src="${esc(it.thumb_url)}">` : ""}<span class="badge">${UPST2[it.status] || "올릴 차례"}</span></div>
-      <div class="t clamp2">${esc(it.title_edit || it.title)}</div><div class="m">${({ dot: "도트 원리", whatif_ko: "만약에 한국어", whatif_en: "만약에 영어", whatif: "만약에", blocksull: "로블록스" })[it.source] || esc(it.source || "")}</div></a>`).join("")}</div>` : ""}
+      <div class="t clamp2">${esc(it.title_edit || it.title)}</div></a>`, "view", true)}` : ""}
   ${pv.length ? `<div class="section-title"><h2>방금 만든 영상 ${pv.length}편</h2></div><div class="pv">${pv.map((p) => `
     <div class="pv-item"><div class="pv-wrap"><video src="previews/${encodeURIComponent(p.file)}" controls playsinline preload="metadata" data-pvfile="${esc(p.file)}"></video></div>
       <div class="t clamp2">${esc(p.title)}</div><div class="m">${esc(p.date)}</div>
       <button class="btn small ghost" style="margin-top:6px;width:100%" data-pin="${esc(p.file)}">고칠 곳 찍기</button></div>`).join("")}</div>
     <p class="sub" style="margin-top:4px">고칠 곳 찍기 → 멈춘 화면에서 고칠 자리를 톡 → 한 줄 메모 · 다음 영상부터 반영돼요</p>` : ""}
   ${!wait.length && !pv.length ? empty("play", "안 올린 영상이 없어요", "새 영상을 만들면 여기에 떠요", { attr: 'data-go="#make"', label: "영상 만들러 가기" }) : ""}
-  <p class="note">이미 올라간 영상은 여기서 숨겼어요(지운 게 아니에요). <a href="https://studio.youtube.com/" target="_blank" rel="noopener">유튜브 스튜디오</a>에서 볼 수 있어요.</p>`;
+  ${uploadedBlock()}
+  <p class="note">위 목록엔 안 올린 영상만 보여요. 올린 영상은 맨 아래 접힌 칸에 따로 모았고, 지운 영상은 없어요.</p>`;
 }
 
 /* ───────── 영상 올리기 대기열: 영상마다 민님이 '올리기'를 눌러야만 올라감 ───────── */
@@ -720,19 +721,59 @@ const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperC
 const upLinked = (key) => SECRETS ? upSecretFor(key).some((n) => SECRETS[n]) : null;  // null = 확인 못 함(토큰 권한)
 const upDefaultCh = (it) => (UPCH.find((c) => (c.sources || []).includes(it.source)) || UPCH[0] || {}).key || "";
 let UPSHARE = null;  // 폰 공유용으로 받아 둔 영상 파일 { id, file }
+const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)" };
+const seriesName = (src) => SERIES[src] || (/^dot_([a-z]{2})$/.test(src || "") ? `도트 원리 (${src.slice(4)}판)` : src || "기타");
+const chOf = (it) => it.channel || (UPCH.find((c) => (c.sources || []).includes(it.source)) || {}).key || "";
+const chName = (key) => { const c = UPCH.find((x) => x.key === key); return c ? c.name.replace(/\s*\(.*\)\s*$/, "") : key ? key : "올릴 채널 미정"; };
+const foldOpen = (k) => store.get("fold_" + k) === "1";
+document.addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.fold) store.set("fold_" + d.dataset.fold, d.open ? "1" : ""); }, true);
+// 영상들을 채널 폴더 → 시리즈 폴더로 묶어 그린다. card(it)는 한 편을 그리는 함수, grid는 그리드로 감쌀지
+function folders(items, card, ns, grid) {
+  const byCh = {}; items.forEach((it) => { (byCh[chOf(it)] = byCh[chOf(it)] || []).push(it); });
+  const order = UPCH.map((c) => c.key).filter((k) => byCh[k]).concat(Object.keys(byCh).filter((k) => !UPCH.some((c) => c.key === k)));
+  return order.map((k) => { const list = byCh[k], bySr = {};
+    list.forEach((it) => { (bySr[it.source] = bySr[it.source] || []).push(it); });
+    const srs = Object.keys(bySr);
+    const inner = srs.map((sr) => { const body = bySr[sr].map(card).join("");
+      const wrap = grid ? `<div class="vgrid">${body}</div>` : body;
+      return srs.length > 1 ? `<details class="folder sub" data-fold="${ns}-${esc(k)}-${esc(sr)}" ${foldOpen(`${ns}-${k}-${sr}`) ? "open" : ""}><summary>${I("doc")}<b>${esc(seriesName(sr))}</b><span class="cnt">${bySr[sr].length}</span></summary>${wrap}</details>` : wrap; }).join("");
+    return `<details class="folder" data-fold="${ns}-${esc(k)}" ${foldOpen(`${ns}-${k}`) ? "open" : ""}><summary>${I("grid")}<span class="grow"><b>${esc(chName(k))}</b><small>${srs.map((sr) => `${esc(seriesName(sr))} ${bySr[sr].length}`).join(" · ")}</small></span><span class="cnt">${list.length}편</span></summary><div class="folder-in">${inner}</div></details>`; }).join("");
+}
+// 올린 영상: 채널별 조회수·상황 (조회수는 매일 08:40 새로고침 때 Actions가 받아 옴)
+function uploadedBlock() {
+  const done = (UPQ.items || []).filter((i) => i.status === "uploaded");
+  if (!done.length) return "";
+  const n = (v) => Number(v || 0).toLocaleString();
+  const re = done.filter((i) => i.stats && i.stats.is_short === false);
+  const row = (it) => { const st = it.stats || {};
+    return `<div class="row"><div class="grow"><div class="t">${esc(it.title_edit || it.title)}</div>
+      <div class="m">${st.at ? `조회 ${n(st.views)} · 좋아요 ${n(st.likes)} · 댓글 ${n(st.comments)}` : "조회수 받기 전"}${it.uploaded_at ? " · " + esc(it.uploaded_at.slice(5, 10)) + " 올림" : ""}</div></div>
+      ${st.is_short === false ? `<span class="pill bad">쇼츠 아님 · 다시 올리기</span>` : st.privacy && st.privacy !== "public" ? `<span class="pill candidate">${st.privacy === "private" ? "비공개" : "일부 공개"}</span>` : ""}
+      ${it.youtube_id ? `<a class="pill accent" href="https://youtube.com/shorts/${encodeURIComponent(it.youtube_id)}" target="_blank" rel="noopener">보기</a>` : ""}</div>`; };
+  const byCh = {}; done.forEach((it) => { (byCh[chOf(it)] = byCh[chOf(it)] || []).push(it); });
+  const chCards = Object.entries(byCh).map(([k, list]) => { const v = list.reduce((a, i) => a + ((i.stats || {}).views || 0), 0);
+    const best = list.slice().sort((a, b) => ((b.stats || {}).views || 0) - ((a.stats || {}).views || 0))[0];
+    return `<div class="card"><div class="row" style="padding:0"><div class="grow"><b>${esc(chName(k))}</b><div class="m">${list.length}편 · 총 조회 ${n(v)} · 한 편 평균 ${n(Math.round(v / list.length))}</div>
+      ${best && (best.stats || {}).views ? `<div class="m">가장 잘 된 영상: ${esc(best.title_edit || best.title)} (${n(best.stats.views)}회)</div>` : ""}</div></div>
+      <div style="margin-top:10px">${list.slice().sort((a, b) => ((b.stats || {}).views || 0) - ((a.stats || {}).views || 0)).map(row).join("")}</div></div>`; }).join("");
+  const last = done.map((i) => (i.stats || {}).at).filter(Boolean).sort().pop();
+  return `<details class="more-box" data-fold="uploaded" ${foldOpen("uploaded") ? "open" : ""}><summary>올린 영상 ${done.length}편 · 조회수와 상황 <span>${re.length ? `쇼츠로 안 잡힌 영상 ${re.length}편` : last ? `조회수 ${ago(last)} 기준` : "조회수는 다음 새로고침 뒤에 떠요"}</span></summary>
+    ${re.length ? `<div class="card alert"><b>쇼츠로 안 잡힌 영상 ${re.length}편</b><div class="m wrap">세로 쇼츠가 아니라 일반 영상으로 올라가서 쇼츠 피드에 안 떠요. 표시만 해 뒀어요. 다시 올릴지는 영상마다 정하면 돼요.</div></div>` : ""}
+    ${chCards}</details>`;
+}
 function upQueueBlock() {
   const all = UPQ.items || [], wait = all.filter((i) => i.status !== "uploaded"), done = all.filter((i) => i.status === "uploaded");
   const card = (it) => { const [lb, dot] = UPST[it.status] || UPST.ready;
-    return `<div class="card" style="margin-bottom:10px"><div class="row" style="padding:0;gap:10px">
+    return `<div class="card up-card"><div class="row" style="padding:0;gap:10px">
       ${it.thumb_url ? `<img src="${esc(it.thumb_url)}" alt="" loading="lazy" style="width:54px;height:96px;object-fit:cover;border-radius:8px">` : ""}
       <div class="grow"><div class="t clamp2">${esc(it.title_edit || it.title)}</div>
-      <div class="m"><span class="dot ${dot}"></span>${lb} · ${({ dot: "도트 원리", whatif_ko: "만약에 한국어", whatif_en: "만약에 영어", blocksull: "로블록스" })[it.source] || esc(it.source)}${it.channel ? " · " + esc((UPCH.find((c) => c.key === it.channel) || {}).name || it.channel) : ""}</div>
+      <div class="m"><span class="dot ${dot}"></span>${lb} · ${esc(seriesName(it.source))}</div>
       ${it.status === "failed" && it.error ? `<div class="m" style="color:var(--bad,#d33)">${esc(it.error)}</div>` : ""}
       ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
       ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
-  return `<div class="section-title"><h2>올리기 대기 (${wait.length})</h2><button data-upbuild="1">새로고침</button></div>
-    ${wait.length ? wait.map(card).join("") : `<div class="card"><div class="m">올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요.</div></div>`}
+  return `<div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><button data-upbuild="1">새로고침</button></div>
+    ${wait.length ? folders(wait, card, "up") : `<div class="card"><div class="m">올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요.</div></div>`}
     <p class="sub"><a href="#" data-uphelp="1">채널 연결하는 법</a></p>`;
 }
 function upSheet(id) {

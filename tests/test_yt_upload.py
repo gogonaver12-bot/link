@@ -52,3 +52,22 @@ def test_whatif_ko_en_split(monkeypatch):
     assert items["bsci-w01-en"]["source"] == "whatif_en" and items["bsci-w01-en"]["lang"] == "en"
     assert items["bsci-w01-en"]["path"] == "w01/video_en.mp4" and items["bsci-w01-en"]["tags"] == ["whatif", "science"]
     assert items["bsci-w02"]["source"] == "whatif_ko"
+
+
+def test_stats_duration_and_reupload_flag():
+    st = load("stats")
+    assert st.iso_dur("PT59S") == 59 and st.iso_dur("PT1M5S") == 65 and st.iso_dur("bad") is None
+    items = [{"youtube_id": "aaaaaaaaaaa"}, {"youtube_id": "bbbbbbbbbbb"}, {"youtube_id": "ccccccccccc", "reupload": True}, {"youtube_id": "ddddddddddd"}]
+    found = {"aaaaaaaaaaa": {"views": 10, "duration_s": 40}, "bbbbbbbbbbb": {"views": 3, "duration_s": 40},
+             "ccccccccccc": {"views": 1, "duration_s": 300}}
+    st.apply(items, found, {"aaaaaaaaaaa": True, "bbbbbbbbbbb": False, "ccccccccccc": True}, "t")
+    assert items[0]["stats"]["is_short"] is True and "reupload" not in items[0]
+    assert items[1]["stats"]["is_short"] is False and items[1]["reupload"] is True
+    assert items[2]["stats"]["is_short"] is False and items[2]["reupload"] is True   # 3분 넘으면 쇼츠 아님
+    assert "stats" not in items[3]   # 못 받은 영상은 그대로
+
+
+def test_stats_no_key_reads_nothing(monkeypatch):
+    st = load("stats")
+    monkeypatch.setattr(st, "http", lambda *a, **k: (_ for _ in ()).throw(AssertionError("키 없이 호출하면 안 됨")))
+    assert st.fetch_videos(["aaaaaaaaaaa"]) == {}
