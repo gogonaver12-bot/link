@@ -200,12 +200,12 @@
     "cut_at": 0.56
    },
    "sfx": [
-    "whoosh@1.52"
+    "whoosh@1.53"
    ],
    "speaker": "남은 한 명",
-   "rec": 2.72,
-   "dur": 2.72,
-   "voice_len": 2.4
+   "rec": 2.73,
+   "dur": 2.73,
+   "voice_len": 2.41
   },
   {
    "id": "s04",

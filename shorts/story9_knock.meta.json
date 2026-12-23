@@ -227,11 +227,11 @@
  "low_variation_cuts": 3,
  "continuity": {
   "look": {
-   "warm": 0.0,
-   "sat": 1.16
+   "warm": 0.024,
+   "sat": 1.1
   },
   "vs_prev": {
-   "prev": "story8_midnight_jump",
+   "prev": "story10_training",
    "same_lines": 0,
    "same_look": false
   }
@@ -247,7 +247,7 @@
  },
  "meta": {
   "youtube_shorts": {
-   "title": "밤 9시 이후 절대 문을 열면 안 되는 마을 | 로블록스 썰 5화",
+   "title": "밤 9시 이후 절대 문을 열면 안 되는 마을 | 로블록스 썰 6화",
    "description": "이 마을에선 밤 아홉 시가 넘으면,\n\n끝까지 보면 반전이 있어요.\n너라면 본다면? 안 본다면? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #이마을은",
    "tags": [
     "이 마을은",

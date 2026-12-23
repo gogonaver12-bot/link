@@ -2,7 +2,7 @@
  "cut_sheet": [
   {
    "t": 0.0,
-   "len": 1.98,
+   "len": 1.97,
    "scene": "s01",
    "shot": "medium",
    "on": "hero",
@@ -14,7 +14,7 @@
    "transition": "open"
   },
   {
-   "t": 1.98,
+   "t": 1.97,
    "len": 2.67,
    "scene": "s02",
    "shot": "free",
@@ -27,7 +27,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 4.65,
+   "t": 4.64,
    "len": 2.19,
    "scene": "s03",
    "shot": "close",
@@ -39,7 +39,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 6.84,
+   "t": 6.83,
    "len": 2.04,
    "scene": "s04",
    "shot": "medium",
@@ -51,7 +51,7 @@
    "transition": "match cut"
   },
   {
-   "t": 8.88,
+   "t": 8.87,
    "len": 3.24,
    "scene": "s05",
    "shot": "close",
@@ -63,7 +63,7 @@
    "transition": "match cut"
   },
   {
-   "t": 12.12,
+   "t": 12.11,
    "len": 2.74,
    "scene": "s06",
    "shot": "ots",
@@ -75,7 +75,7 @@
    "transition": "hard cut"
   },
   {
-   "t": 14.86,
+   "t": 14.85,
    "len": 2.65,
    "scene": "s07",
    "shot": "medium",
@@ -88,8 +88,8 @@
    "transition": "match cut"
   },
   {
-   "t": 17.51,
-   "len": 2.7,
+   "t": 17.5,
+   "len": 2.71,
    "scene": "s08",
    "shot": "free",
    "on": null,
@@ -190,7 +190,7 @@
   "dup_ok": true,
   "audio_layers_ok": true,
   "length_ok": true,
-  "avg_cut_ok": false,
+  "avg_cut_ok": true,
   "verdict": "hold"
  }
 }

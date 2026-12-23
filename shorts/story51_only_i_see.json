@@ -91,9 +91,9 @@
    "sfx": [
     "steps"
    ],
-   "rec": 1.98,
-   "dur": 1.98,
-   "voice_len": 1.66
+   "rec": 1.97,
+   "dur": 1.97,
+   "voice_len": 1.65
   },
   {
    "id": "s02",
@@ -464,9 +464,9 @@
    "sfx": [
     "scream@0.45"
    ],
-   "rec": 2.7,
-   "dur": 2.7,
-   "voice_len": 2.38
+   "rec": 2.71,
+   "dur": 2.71,
+   "voice_len": 2.39
   },
   {
    "id": "s09",

@@ -192,7 +192,7 @@
   "dup_ok": true,
   "audio_layers_ok": true,
   "length_ok": true,
-  "avg_cut_ok": false,
+  "avg_cut_ok": true,
   "verdict": "hold"
  }
 }

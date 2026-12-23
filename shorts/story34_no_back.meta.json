@@ -262,7 +262,7 @@
   }
  ],
  "cuts": 20,
- "avg_cut_s": 1.97,
+ "avg_cut_s": 1.96,
  "low_variation_cuts": 0,
  "continuity": {
   "look": {
