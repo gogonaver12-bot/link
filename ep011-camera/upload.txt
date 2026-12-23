@@ -1,0 +1,36 @@
+카메라 셔터 1/1000초의 정체? 6mm 틈 | 원리 #23
+
+다음 편: 체중계는 몸무게를 어떻게 잴까?
+
+카메라 센서 바로 앞에는 커튼(막)이 2장 있습니다. 찰칵 하면 앞막이 내려가며 센서를 열고, 정해진 시간 뒤 뒷막이 따라 내려와 닫아요. 이것이 포컬플레인 셔터입니다.
+느린 셔터(1/125초)에서는 센서 전체가 한꺼번에 열리지만, 빠른 셔터에서는 앞막이 다 내려가기도 전에 뒷막이 출발합니다. 그래서 두 막 사이의 좁은 틈이 센서를 훑고 지나가요. 막이 24mm를 약 4ms에 지나간다면 1/1000초의 틈은 약 6mm입니다(계산).
+풀프레임 센서(36 x 24mm)에는 2,400만 화소 기준으로 약 6µm짜리 빛 통(포토다이오드)이 촘촘히 깔려 있어요. 빛 알갱이(광자)가 닿으면 전자가 생기고, 전자가 많을수록 밝은 픽셀이 됩니다(실제 효율은 100%보다 낮아요).
+반전: 픽셀은 색을 못 봅니다. 위에 빨·초·초·파(RGGB) 색 필터가 한 칸에 하나씩 얹혀 있어서 각 칸은 한 가지 색의 밝기만 재요. 초록이 절반인 건 사람 눈을 닮게 하려는 것. 나머지 두 색은 이웃 칸을 섞어 계산(디모자이킹)으로 채웁니다.
+전자식 셔터는 센서를 위에서부터 한 줄씩 읽는 롤링 셔터가 많아서, 아주 빨리 도는 날개는 휘어 찍혀요. 모든 줄을 한 번에 담는 글로벌 셔터는 똑바로 찍힙니다.
+
+HOW DOES A CAMERA CATCH LIGHT?
+A focal-plane shutter uses two curtains. At fast speeds the second curtain starts before the first finishes, so a slit sweeps the sensor: with a ~4 ms curtain travel, 1/1000 s means a ~6 mm slit. Under it, millions of photodiodes turn photons into electrons. Each pixel sits under one red, green or blue filter (Bayer RGGB, half green), so the other two colors are computed. Rolling shutters read rows one by one; global shutters capture all rows at once.
+
+이해를 돕기 위해 단순화한 그림입니다(셔터 막 이동 시간 4ms는 1/250초 동기 카메라 기준 가정, 장전 동작은 단순화). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 풀프레임 센서 크기 36 x 24mm: https://en.wikipedia.org/wiki/Full-frame_DSLR
+• 포컬플레인 셔터는 두 막을 쓰고, 빠른 셔터는 앞막이 다 열리기 전에 뒷막이 닫히기 시작해 이루어짐: https://en.wikipedia.org/wiki/Focal-plane_shutter
+• 동기 속도 = 두 막이 틈을 만들지 않고 활짝 열리는 가장 빠른 셔터(후지 X 시리즈 대부분 1/180 또는 1/250초): https://www.fujifilm-x.com/en-us/stories/beginner-month-8-using-flash-30-what-is-sync-speed/
+• 막 이동 시간 약 4ms로 가정(1/250초 동기 카메라): 1/250×1000
+• 1/1000초에서 두 막 사이 틈 = 24mm x 1ms / 4ms = 6mm: 24×(1/1000)/(1/250)
+• 1/8000초(가장 빠른 기계식 셔터 수준)라면 틈은 약 0.75mm: 24×(1/8000)/(1/250)
+• 느린 화면(1/125초 구간): 1박 0.682초 = 4ms → 약 1/170: (60/88)/0.004
+• 느린 화면(1/1000초 구간): 1박 = 1.25ms → 약 1/545: (60/88)/0.00125
+• Copal Square 셔터는 24mm 높이를 7ms에 지남(옛 세로 주행 셔터의 예): https://en.wikipedia.org/wiki/Focal-plane_shutter
+• E마운트 플랜지 거리 18mm, 안지름 46.1mm(그림 비율 기준): https://en.wikipedia.org/wiki/Sony_E-mount
+• 2,400만 화소(6000 x 4000) 풀프레임 픽셀 간격 약 6µm: 36/6000×1000
+• 2,400만 화소 = 6000 x 4000, 행 4,000줄: 6000×4000
+• 베이어 필터: 절반 초록, 4분의 1 빨강, 4분의 1 파랑(사람 눈을 닮게): https://en.wikipedia.org/wiki/Bayer_filter
+• 각 픽셀은 한 색만 재므로 나머지 두 색(2/3)은 디모자이킹으로 계산: https://en.wikipedia.org/wiki/Bayer_filter
+• 롤링 셔터는 장면을 빠르게 훑어 찍고, 글로벌 셔터는 전체 프레임을 같은 순간에 찍음: https://en.wikipedia.org/wiki/Rolling_shutter
+• 전자식 셔터는 센서를 한 줄(또는 몇 줄)씩 차례로 읽음, 글로벌 셔터는 전체를 한 번에 읽음: https://www.canon-europe.com/pro/infobank/electronic-vs-mechanical-shutter/
+• 이미지 센서의 포토다이오드는 빛(광자)을 전하(전자)로 바꿈: https://en.wikipedia.org/wiki/Image_sensor
+
+#카메라 #셔터 #이미지센서 #작동원리 #howitworks

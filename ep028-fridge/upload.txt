@@ -1,0 +1,33 @@
+냉장고는 차가움을 만들까? 영하 25도의 비밀 | 원리 #28
+
+다음 편: 하드디스크는 사진을 어디에 새길까?
+
+냉장고 속 관에는 냉매(요즘 가정용은 대부분 R600a, 이소부탄)가 한 바퀴 돌고 있어요.
+① 압축기: 기계실의 검은 통 속 피스톤이 1초에 약 58번 기체를 꾹 눌러 뜨겁고 압력 높은 기체로 만듭니다.
+② 응축기: 냉장고 뒷면(또는 옆·바닥)의 꼬불꼬불한 관에서 그 열을 방 공기로 버리고, 열을 잃은 기체는 액체가 됩니다.
+③ 모세관: 안지름 1mm도 안 되는 아주 가는 관을 지나면 압력이 뚝 떨어져요. R600a는 0.58bar(대기압의 절반쯤)에서 영하 25도에 끓습니다.
+④ 증발기: 냉동실 뒤 핀 달린 관 속에서 냉매가 끓으며 주변(음식·공기)의 열을 빼앗고, 팬이 찬바람을 돌립니다. 기체가 된 냉매는 다시 압축기로.
+반전: 냉장고는 차가움을 '만드는' 기계가 아니라 열을 안에서 밖으로 '옮기는' 기계예요. 그래서 뒤가 따뜻합니다. 뒤로 나가는 열 = 음식에서 빼앗은 열 + 압축기 모터가 쓴 일.
+
+DOES A FRIDGE MAKE COLD?
+No — it moves heat. A compressor squeezes refrigerant gas (usually isobutane, R600a) until it is hot and high-pressure; the coil on the back dumps that heat into the room and the gas condenses to liquid; a hair-thin capillary tube drops the pressure to about 0.58 bar, where R600a boils at about -25 °C; in the evaporator behind the freezer it boils and soaks up heat from your food, then returns to the compressor. That's why the back of a fridge is warm.
+
+이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 관 길이·줄 수 단순화, 냉매 색은 온도·상태 표시). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 가정용 압축기 모터: 60Hz 2극 유도 전동기(동기 3,600rpm, 미끄럼 약 3%) → 약 3,500rpm = 1초 약 58번 압축: 3500/60
+• 느린 화면: 피스톤 1번(60/3,500 = 0.0171초)을 1박(60/92 = 0.652초)으로 → 약 1/38 속도: (60/92)/(60/3500)
+• R600a는 증발 -25°C에서 압력 약 0.58bar(R134a 1.07bar) — 가정용 냉장고 증발기는 대기압보다 낮은 압력에서 동작: https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf
+• 0.58bar는 대기압(1.013bar)의 약 57%: 0.58/1.01325
+• 독일에서 만드는 냉장고의 90% 이상이 냉매로 R600a(이소부탄)를 씀: https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf
+• R600a의 지구온난화지수(GWP)는 3, R134a는 1,300: https://www.energy.gov/cmei/buildings/articles/next-generation-domestic-refrigerator-unprecedented-performance-using
+• R600a 압축기 시험 기준(ASHRAE LBP): 증발 -23.3°C · 응축 54.4°C, 배기량 8.59cc(Embraco EM R60CLP): https://embraco.com/productselector/pdfs/FT024847_1.pdf
+• 그림의 실린더: 안지름 2.2cm × 행정 2.26cm = 약 8.59cc: 3.14159/4×2.2^2×2.26
+• 응축기 기준 온도 55°C(뜨거운 기체 표시 기준), 증발 기준 -25°C: https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf
+• 모세관 안지름 0.026~0.070인치(약 0.66~1.78mm), 가정용 냉장고는 모세관과 흡입관을 붙여(납땜) 열을 주고받게 함: https://achrnews.com/articles/104888-revisiting-the-cap-tube
+• 냉장고는 안의 열을 꺼내 방으로 옮김. 뒤(또는 바닥) 코일에서 느껴지는 열 = 음식에서 가져온 열 + 압축기가 쓴 에너지: https://courses.ems.psu.edu/egee102/node/2402
+• 압축기가 기체를 눌러 압력을 높이면 뜨거워지고, 응축기에서 식으며 액체가 되고, 모세관이 팽창 장치 역할을 함: https://www.danfoss.com/en/about-danfoss/our-businesses/cooling/the-fridge-how-it-works
+• 모세관이 액체 냉매를 증발기로 조금씩 보내고, 응축기 코일은 방 공기로 뜨거운 기체를 식힘: https://products.geappliances.com/appliance/gea-support-search-content?contentId=16911
+
+#냉장고 #작동원리 #과학 #픽셀아트 #howitworks

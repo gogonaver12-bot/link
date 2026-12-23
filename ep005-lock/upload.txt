@@ -1,4 +1,4 @@
-열쇠가 맞으면 왜 돌아갈까? 자물쇠 속 핀 5개
+열쇠가 맞으면 왜 돌아갈까? | 원리 #7
 
 현관 자물쇠 안에는 핀이 5줄 있습니다. 한 줄은 아랫핀 + 윗핀 + 스프링.
 열쇠 홈 깊이가 아랫핀 길이와 맞으면, 아랫핀과 윗핀 사이 틈이 실린더와 몸통의 경계선에 딱 맞춰져요.
@@ -19,4 +19,4 @@ Each cut lifts its key pin so the gap with the driver pin sits exactly on the sh
 • 열쇠를 돌리면 플러그 뒤 캠(테일피스)이 빗장을 움직인다: https://en.wikipedia.org/wiki/Dead_bolt
 • 디지털 도어락: 키패드·RFID 입력 → 제어 회로 → 모터나 솔레노이드가 걸쇠를 움직인다: https://en.wikipedia.org/wiki/Electronic_lock
 
-#자물쇠 #열쇠 #자물쇠원리 #핀텀블러 #도어락 #디지털도어락 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks
+#자물쇠 #열쇠 #자물쇠원리 #작동원리 #픽셀아트

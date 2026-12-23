@@ -1,0 +1,29 @@
+볼펜 딸깍하면 속이 돈다? 한 번에 1/8바퀴 | 원리 #27
+
+다음 편: 냉장고는 차가움을 어떻게 만들까?
+
+노크식 볼펜 버튼 아래에는 작은 회전 캠이 숨어 있어요. 버튼 막대(플런저) 끝에는 비스듬한 톱니가 있고, 그 아래 캠에는 돌기가 있으며, 몸통 안쪽에는 홈 기둥이 둘러서 있습니다. 홈은 긴 홈과 짧은 홈(기둥 끝의 턱)이 번갈아 있어요.
+버튼을 누르면 캠이 아래로 밀려 홈 기둥 밖으로 빠지고, 비스듬한 톱니에 밀려 옆으로 조금 돕니다. 손을 떼면 스프링이 펜심과 캠을 밀어 올리고, 캠 돌기가 기둥 끝 비탈을 타고 짧은 홈에 '턱' 걸리면 심이 나온 채로 멈춰요. 한 번 더 누르면 또 옆으로 돌아 이번엔 긴 홈으로 쑥 올라가니 심이 들어갑니다.
+그림의 펜은 돌기 4개, 멈춤 자리 8칸이라 딸깍 한 번에 캠이 1/8바퀴(45°) 돌아요. 반전: 캠은 늘 한쪽으로만 돌고, 8번 딸깍하면 딱 한 바퀴. 또 심이 걸리는 순간은 누를 때가 아니라 손을 뗄 때입니다(누르는 동안엔 오히려 더 깊이 나와요). 칸 수는 펜마다 다릅니다.
+펜 끝에는 지름 0.7mm 정도의 단단한 공(텅스텐 카바이드 등)이 들어 있어요. 공이 굴러가며 잉크를 종이에 바르고, 동시에 구멍을 막아 잉크가 마르지 않게 합니다. 서랍·수납장의 '누름 걸쇠'도 하트 모양 홈으로 같은 '눌러 걸고, 또 눌러 푸는' 원리를 씁니다.
+
+HOW DOES A CLICK PEN WORK?
+A rotating cam sits under the plunger. Each press pushes the cam down out of the barrel splines and the slanted plunger teeth turn it a little; on release the spring pushes it up the slanted spline ends into the next slot. Short slot = tip out, long slot = tip in. In this drawing: 4 lugs, 8 stops, so each click turns the cam 1/8 of a turn.
+
+이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 볼펜 끝 공 지름은 0.28~1.6mm, 흔한 크기는 0.5·0.7(가는 글씨)·1.0mm(중간). 공 재료는 황동·강철·텅스텐 카바이드: https://en.wikipedia.org/wiki/Ballpoint_pen
+• 빅 크리스탈은 1961년 스테인리스 공을 훨씬 단단한 텅스텐 카바이드 공으로 바꿈: https://en.wikipedia.org/wiki/Bic_Cristal
+• 펜이 움직이면 공이 돌며 중력으로 내려온 잉크를 종이에 바르고, 구르는 공이 잉크를 공기로부터 막아 마르지 않게 함: https://home.howstuffworks.com/pen3.htm
+• 노크식 볼펜 캠에는 작은 홈·비탈·턱이 있어 딸깍마다 펜심을 다른 자리로 보내고, 앞쪽 스프링이 펜심을 기본으로 들어가게 밂: https://pens.com/blog/parts-of-a-pen
+• 회전식 노크 장치 특허: 깊은 홈과 얕은 턱이 번갈아 있고, 누를 때와 뗄 때 비스듬한 톱니가 걸림쇠를 조금씩 돌림: https://patents.google.com/patent/US3051132A/en
+• 그림의 펜: 멈춤 자리 8칸(돌기 4개 × 긴 홈/짧은 홈) → 딸깍 한 번 360°/8 = 45° = 1/8바퀴: 360/8
+• 8번 딸깍하면 한 바퀴(45° × 8): 45×8
+• 심 나오는 길이 = 긴 홈 멈춤 높이 - 짧은 홈 멈춤 높이 = 106.5 - 103.0 = 3.5mm (버튼 높이 차이와 같음): 106.5-103.0
+• 실제 누름 약 0.1초(가정)를 2박(120bpm, 1초)으로 보여 줌 → 1/10 속도: (2×60/120)/0.1
+• 캠 칸 수는 펜마다 다름(예: 한 번 나왔다 들어가는 데 180° 도는 펜도 있음): https://hackaday.com/2015/09/22/how-retractable-pens-work
+• 파커 조터(1954년 출시), 1957년 T-Ball 리필에 표면이 거친 텅스텐 카바이드 공: https://en.wikipedia.org/wiki/Parker_Jotter
+
+#볼펜 #작동원리 #회전캠 #픽셀아트 #howitworks

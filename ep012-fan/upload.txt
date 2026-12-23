@@ -1,4 +1,4 @@
-선풍기는 어떻게 바람을 만들까? 1/36 속도로 봤어요
+선풍기는 어떻게 바람을 만들까? | 원리 #2
 
 선풍기 날개는 강풍에서 1분에 약 1,200바퀴, 1초에 약 20바퀴 돕니다. 1/36 속도로 늦춰 봤어요.
 날개는 비스듬히 기울어 있어서 옆으로 지나가며 공기를 앞으로 밀어요. 공기가 날개를 뒤로 미는 힘이 반작용이에요.
@@ -25,4 +25,4 @@ Tilted blades push air forward. A capacitor-run induction motor spins them; a wo
 • 모터 그림 1/144 속도(2극 그림: 자기장 한 바퀴 = 교류 1주기 1/60초 → 4박 2.4초): (4×60/100)/(1/60)
 • 고개 돌리기: 모터 축 → 웜기어 → 감속 기어 → 링크(크랭크·연결봉)가 머리를 흔듦: https://cloud.wikis.utexas.edu/wiki/spaces/RMD/pages/51053780/1+SolidWorks+Model
 
-#선풍기 #선풍기원리 #작동원리 #원리 #모터 #유도전동기 #웜기어 #과학 #도트 #픽셀아트 #shorts #pixelart #howitworks #electricfan
+#선풍기 #선풍기원리 #작동원리 #픽셀아트

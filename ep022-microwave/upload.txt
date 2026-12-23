@@ -1,0 +1,34 @@
+전자레인지 가운데는 왜 차가울까? 1초 24.5억 번 | 원리 #18
+
+다음 편: 지퍼는 어떻게 맞물릴까?
+
+전자레인지 옆칸의 마그네트론이 2.45GHz 전파를 만들고, 금속 통로(도파관)가 그 전파를 금속 상자(조리실) 안으로 보냅니다.
+전기장은 1초에 24.5억 번 방향을 왕복해요. 물 분자는 한쪽이 -, 한쪽이 + 인 막대(극성 분자)라서 전기장을 따라 계속 돌려지고, 이웃 분자와 비비며 열이 납니다. 이것을 유전 가열이라고 해요. 흔히 말하는 '물의 공명'이 아닙니다.
+벽에 튕긴 전파가 겹치면 제자리에서 출렁이는 정지파가 생겨, 약 6cm(파장 12.2cm의 절반)마다 뜨거운 곳과 차가운 곳이 생깁니다. 접시를 멈추고 초콜릿을 넣으면 녹은 자국 간격으로 볼 수 있어요. 그래서 회전 접시가 음식을 돌려 골고루 데웁니다.
+문 창의 금속 그물 구멍은 약 1mm라 12cm 전파는 빠져나가지 못하고, 훨씬 작은 빛은 통과해서 안이 보입니다.
+전파는 음식 겉에서 몇 cm 안에서 대부분 흡수돼요(물은 약 1.4cm, USDA는 음식에 따라 2.5~3.8cm). 가운데는 겉의 열이 번져 와야 데워지기 때문에 차갑게 남기 쉽습니다. 중간에 저어 주고, 꺼낸 뒤 3분쯤 기다리세요.
+
+WHY IS THE MIDDLE OF MICROWAVED FOOD COLD?
+A magnetron makes 2.45 GHz waves; a waveguide feeds them into the metal box. The field flips 2.45 billion times a second and drags polar water molecules around: dielectric heating, not resonance. Reflections form standing waves with hot spots about 6 cm apart, so the turntable moves the food through them. The 1 mm door holes block 12 cm waves but let light through. Waves are absorbed within about a centimetre or two of the surface, so the center heats only by conduction: stir and let it stand.
+
+이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 정지파는 한 줄로 단순화). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 가정용 전자레인지는 2,450MHz(2.45GHz)로 동작 → 전기장이 1초에 24.5억 번 왕복: https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html
+• 2.45GHz의 파장 약 12.2cm (빛의 속도 ÷ 주파수): https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
+• 느린 화면: 한 주기(1/2.45GHz = 0.41ns)를 2박(1.154초)으로 → 약 1/28억 속도: (2×60/104)/(1/2.45e9)
+• 전자레인지 가열의 주된 원리는 유전 가열: 물 분자의 쌍극자가 전기장 따라 방향을 바꾸는 데 에너지가 쓰임: https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html
+• 물의 흡수(ε2) 최대는 약 20GHz 근처. 2.45GHz는 공명이 아니라 음식 전체에서 흡수되도록 고른 낮은 주파수: https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
+• 정지파의 배(antinode)·마디(node) 때문에 어떤 곳은 타고 어떤 곳은 차가움, 회전 접시가 음식을 뜨거운 곳 안팎으로 옮김: https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
+• 뜨거운 곳 간격 = 반 파장 약 6.1cm: 299792458/2.45e9×100/2
+• 문 금속 그물 구멍 지름 약 1mm (그물 구멍은 전파 파장보다 훨씬 작음): https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html
+• 전파 12.2cm는 구멍 1mm보다 약 122배 큼: 122/1
+• 보이는 빛의 파장은 약 400~700nm(0.0004~0.0007mm)라 구멍을 통과: https://en.wikipedia.org/wiki/Light
+• 25°C 물에서 2.45GHz 전파의 침투 깊이 약 1.4cm: https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html
+• USDA: 전파는 음식 속 1~1.5인치(약 2.5~3.8cm)까지 들어가고, 두꺼운 음식의 가운데는 바깥 열의 전도로 익음. 저어 주고 최소 3분 기다리기: https://www.fsis.usda.gov/es/node/3532
+• 전자레인지 조리실 크기 조사: 28~35 x 27~33 x 17~21cm. 그림은 29 x 29.5 x 19cm(약 16L): https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
+• 도파관 WR-340 안쪽 86.36 x 43.18mm, 2.45GHz에서 관 속 파장 약 17.3cm: https://everythingrf.com/tech-resources/waveguides-sizes/wr340
+• 회전 접시: 영상 27.7초 동안 2바퀴(약 4.3rpm)로 그림: 2/(12×4×60/104)×60
+
+#전자레인지 #작동원리 #과학 #픽셀아트 #howitworks

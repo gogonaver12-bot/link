@@ -1,0 +1,28 @@
+터보는 1초에 3,000바퀴? 버리던 배기로 돈다 | 원리 #13
+
+다음 원리: 변기 물은 왜 한 번에 빠질까?
+
+터보차저는 엔진이 버리던 배기가스로 터빈 바퀴를 돌리고, 같은 축 반대편의 압축기 바퀴가 공기를 꾹 눌러 엔진에 더 넣는 장치예요.
+승용차용 터보(예: 압축기 휠 지름 60mm)는 최대 약 185,000rpm, 1초에 3,000바퀴 넘게 돕니다. 이 영상은 1/5,143 속도로 늦춘 것.
+반전: 너무 빨라져 압력이 세지면 웨이스트게이트가 열려 배기 일부를 일부러 터빈 옆으로 버려요(이 터보는 0.5bar).
+눌린 공기는 약 76°C로 뜨거워지는데, 인터쿨러로 40°C쯤 식히면 터보 없을 때보다 같은 부피에 공기가 약 1.4배(안 식히면 약 1.28배) 들어갑니다.
+산소가 많으니 연료를 더 태워 힘이 커지지만, 터빈이 빨라질 때까지 잠깐 늦게 반응하는 '터보 랙'이 있어요.
+
+HOW A TURBOCHARGER WORKS
+Exhaust spins the turbine, a common shaft spins the compressor that packs more air into the engine. Up to ~185,000 rpm. The wastegate dumps exhaust past the turbine to cap boost; the intercooler cools the squeezed air so more fits in.
+
+Garrett G25-550 치수로 실제 비율에 맞춰 그렸지만 이해를 돕기 위해 단순화했습니다. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 터빈은 엔진이 버리는 배기가스로 돌고, 그 터빈이 압축기를 돌린다. 터보는 터보 랙(밟고 부스트가 날 때까지의 지연)이 생길 수 있다: https://www.garrettmotion.com/news/newsroom/article/how-a-turbocharger-works-types-of-turbos
+• 터빈과 압축기는 한 축에 붙어 있다. 터빈은 최대 250,000rpm까지 돈다. 웨이스트게이트는 터빈으로 가는 배기량을 줄여 부스트를 제한하고, 인터쿨러는 눌린 공기를 식힌다: https://en.wikipedia.org/wiki/Turbocharger
+• Garrett G25-550: 압축기 휠 인듀서 48mm·익스듀서 60mm, 터빈 휠 인듀서 54mm·익스듀서 49mm, 최대 185,000rpm, 작동기 0.5bar: https://www.garrettmotion.com/racing-and-performance/performance-catalog/turbo/g-series-g25-550/
+• 180,000rpm이면 1초에 3,000바퀴: 180000/60
+• 느린 화면 1/5,143 속도(축 한 바퀴 = 140bpm 한 마디): (4×60/140)/(60/180000)
+• 0.5bar 부스트(압력비 1.5)로 누르면 공기 약 76°C: 25°C 공기, 압축기 효율 0.72 가정, T2 = T1 + T1(PR^0.2857 - 1)/효율: 25+298.15×(1.5^0.2857-1)/0.72
+• 인터쿨러 효율 0.7 가정하면 약 40°C로 식음: 75.9-0.7×(75.9-25)
+• 식힌 공기는 터보 없을 때보다 같은 부피에 약 1.4배(밀도비 = 압력비 × T1/T2): 1.5×298.15/(273.15+40.3)
+• 안 식히면 약 1.28배: 1.5×298.15/(273.15+75.9)
+
+#터보 #터보차저 #자동차 #작동원리 #howitworks

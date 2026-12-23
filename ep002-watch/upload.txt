@@ -1,4 +1,4 @@
-시계 속 '똑딱'을 느리게 보면? 기계식 vs 쿼츠 원리
+시계는 1초를 어떻게 알까? | 원리 #5
 
 기계식 시계는 태엽의 힘이 바퀴 4개를 지나 탈진기로 갑니다.
 밸런스 휠이 헤어스프링에 매달려 1초에 4번 왕복하고, 지날 때마다 앵커가 탈진바퀴를 톱니 반 칸씩 놓아줘요. 그래서 1초에 8번 '똑딱'.
@@ -23,4 +23,4 @@ Mechanical: a balance wheel swings 4 times a second (28,800 vph), the escapement
 • 보통 쿼츠 시계 오차 한 달 약 ±15초: https://en.wikipedia.org/wiki/Quartz_clock
 • 기계식 크로노미터(COSC) 기준 하루 -4~+6초: https://en.wikipedia.org/wiki/Chronometer_watch
 
-#시계 #기계식시계 #쿼츠 #탈진기 #시계원리 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks #watch
+#시계 #기계식시계 #쿼츠 #작동원리 #픽셀아트

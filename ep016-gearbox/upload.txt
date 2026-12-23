@@ -1,0 +1,28 @@
+수동 변속기는 왜 기어를 바꿀까? 1단 3.6배 | 원리 #11
+
+다음 원리: 손가락 '뚝' 소리의 정체
+
+수동 변속기 안에는 축이 3개 있습니다. 엔진과 이어진 입력축, 그 아래 카운터축, 바퀴로 가는 출력축.
+기어 5쌍은 항상 맞물려 돌지만, 출력축 위 기어는 베어링 위에서 헛돕니다. 그래서 중립이면 축은 멈춰 있어요.
+기어를 넣으면 포크가 슬리브를 밀고, 블로커 링의 원뿔이 먼저 비벼서 속도를 맞춘 뒤 도그 이빨이 철컥 물립니다.
+1단(실제 예 3.625:1)은 엔진이 3.6바퀴 돌 때 출력축이 1바퀴, 대신 힘은 약 3.6배. 5단(0.802:1)은 출력축이 더 빨리 돌아 엔진을 덜 돌립니다.
+
+HOW A MANUAL GEARBOX WORKS
+Input shaft, countershaft, output shaft. All pairs stay in mesh; a synchro cone matches speeds, then dog teeth lock the chosen gear to the shaft.
+
+이해를 돕기 위해 단순화한 그림입니다(헬리컬 기어를 평기어로, 후진 기어 생략). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 3,000rpm이면 입력축은 1초에 50바퀴: 3000/60
+• 수동 변속기: 기어는 늘 맞물려 있고 출력축 위 기어는 헛돌다가 도그 클러치가 잠근다. 싱크로 원뿔이 속도를 맞춘 뒤 도그가 물린다: https://en.wikipedia.org/wiki/Manual_transmission
+• 싱크로나이저: 슬리브·허브·블로커 링(원뿔 마찰)·도그 이빨: https://tremec-blog.com/manual-transmission-synchronizers-101/
+• 실제 예 Toyota W51 5단: 1단 3.625, 2단 2.043, 3단 1.394, 4단 1.000(직결), 5단 0.802: https://en.wikipedia.org/wiki/Toyota_W_transmission
+• 축 사이 거리 75mm로 그림(Ford MTX-75의 75 = 주축과 카운터축 사이 mm): https://en.wikipedia.org/wiki/MTX-75
+• 그림의 잇수: 1단 = 37/25 × 44/18: 37/25×44/18
+• 그림의 잇수: 5단 = 37/25 × 22/40: 37/25×22/40
+• 그림의 기어 모듈(잇수 합 62, 축 거리 75mm): 2×75/62
+• 1단에서 엔진 3.6바퀴에 출력축 1바퀴, 토크는 손실 빼고 약 3.6배: 3.625
+• 느린 화면 1/103 속도 (입력축 1바퀴 = 4박, 116bpm): (4×60/116)/(60/3000)
+
+#변속기 #수동기어 #작동원리 #픽셀아트 #howitworks
