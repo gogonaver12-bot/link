@@ -82,6 +82,8 @@ async function call(name, cfg) {
 }
 
 // .video 파일이 있으면: 제미나이 기본 API로 영상(소리 포함)을 하나씩 보여 주고 답을 모음
+// 같은 이름의 .fps 파일이 있으면 그 초당 프레임으로 영상을 봄(기본 1장/초는 움직임·깜빡임 평가에 부족)
+const VFPS = (() => { const f = path.join(__dirname, 'prompts', promptName + '.fps'); return fs.existsSync(f) ? parseFloat(fs.readFileSync(f, 'utf8')) || 0 : 0; })();
 async function geminiVideo() {
   const list = path.join(__dirname, 'prompts', promptName + '.video');
   if (!fs.existsSync(list)) return null;
@@ -98,7 +100,7 @@ async function geminiVideo() {
         const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 240000);
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: 'video/mp4', data } }, { text: prompt }] }] }) });
+          body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: 'video/mp4', data }, ...(VFPS ? { videoMetadata: { fps: VFPS } } : {}) }, { text: prompt }] }] }) });
         clearTimeout(tm);
         if (!r.ok) { console.log(`video ${v} ${model}: HTTP ${r.status}`); continue; }
         const j = await r.json();
