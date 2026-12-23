@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:34:48+00:00",
+ "updated": "2026-12-23T19:02:13+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -792,33 +792,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T03:39:58+00:00"
-  },
-  {
-   "id": "body-bs01_goosebumps",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs01_goosebumps/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs01_goosebumps/video.mp4",
-   "thumb_url": "",
-   "title": "소름이 돋는 진짜 이유 #쇼츠",
-   "description": "소름은 털마다 붙은 작은 근육이 털을 세우는 반응이에요. 2020년 하버드 쥐 연구에선 이 근육의 신경이 털 줄기세포를 깨웠어요.\n\n소름, 그냥 무서워서 돋는 줄 아셨죠? 몸의 털 대부분에 아주 작은 근육이 붙어 있는데 추위나 공포를 느끼면 이 근육이 털을 확 잡아당겨요. 털이 많던 우리 조상에겐 털 사이에 공기층을 만들어 몸을 덥히고 몸을 더 커 보이게 하는 무기였죠. 그런데 2020년 하버드의 쥐 연구에서 놀라운 사실이 밝혀졌어요. 이 근육에 붙은 신경이 털을 만드는 줄기세포를 깨운다는 것. 쥐 실험에선 추위가 오래가면 털이 더 자랐어요. 소름 근육이 그냥 흔적만은 아닐 수 있어요. 털을 다시 키우는 스위치일지도 몰라요.\n\n출처\n• 털마다 입모근(arrector pili)이 붙어 있고 교감신경이 수축시켜 소름이 돋는다: https://www.ncbi.nlm.nih.gov/books/NBK545231/\n• 2020년 하버드 Ya-Chieh Hsu 연구팀(Cell): 소름 근육에 붙은 교감신경이 모낭 줄기세포를 활성화, 쥐에서 오랜 추위에 털 성장 촉진: https://news.harvard.edu/gazette/story/2020/07/why-do-we-get-goosebumps/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#소름 #인체상식 #과학",
-   "tags": [
-    "소름",
-    "소름 이유",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "털",
-    "줄기세포",
-    "생물"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "failed",
-   "added": "2026-12-23T18:02:52+00:00",
-   "channel": "bodyscience",
-   "error": "채널 '몸 상식 과학 (@몸상식과학)' 연결 키가 아직 없어요"
   },
   {
    "id": "body-bs03_stomach_growl",
@@ -3499,6 +3472,37 @@
    }
   },
   {
+   "id": "body-bs01_goosebumps",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs01_goosebumps/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs01_goosebumps/video.mp4",
+   "thumb_url": "",
+   "title": "소름이 돋는 진짜 이유 #쇼츠",
+   "description": "소름은 털마다 붙은 작은 근육이 털을 세우는 반응이에요. 2020년 하버드 쥐 연구에선 이 근육의 신경이 털 줄기세포를 깨웠어요.\n\n소름, 그냥 무서워서 돋는 줄 아셨죠? 몸의 털 대부분에 아주 작은 근육이 붙어 있는데 추위나 공포를 느끼면 이 근육이 털을 확 잡아당겨요. 털이 많던 우리 조상에겐 털 사이에 공기층을 만들어 몸을 덥히고 몸을 더 커 보이게 하는 무기였죠. 그런데 2020년 하버드의 쥐 연구에서 놀라운 사실이 밝혀졌어요. 이 근육에 붙은 신경이 털을 만드는 줄기세포를 깨운다는 것. 쥐 실험에선 추위가 오래가면 털이 더 자랐어요. 소름 근육이 그냥 흔적만은 아닐 수 있어요. 털을 다시 키우는 스위치일지도 몰라요.\n\n출처\n• 털마다 입모근(arrector pili)이 붙어 있고 교감신경이 수축시켜 소름이 돋는다: https://www.ncbi.nlm.nih.gov/books/NBK545231/\n• 2020년 하버드 Ya-Chieh Hsu 연구팀(Cell): 소름 근육에 붙은 교감신경이 모낭 줄기세포를 활성화, 쥐에서 오랜 추위에 털 성장 촉진: https://news.harvard.edu/gazette/story/2020/07/why-do-we-get-goosebumps/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#소름 #인체상식 #과학",
+   "tags": [
+    "소름",
+    "소름 이유",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "털",
+    "줄기세포",
+    "생물"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T18:02:52+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-23T19:02:13+00:00",
+   "method": "google",
+   "youtube_id": "Yn64E-_D3Ao",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/Yn64E-_D3Ao"
+  },
+  {
    "id": "body-bs02_pruney_fingers",
    "source": "body",
    "lang": "ko",
@@ -3522,12 +3526,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T18:02:52+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-23T18:34:48+00:00",
-   "method": "google",
    "youtube_id": "iuCDAvT2Dz4",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/iuCDAvT2Dz4"
+   "youtube_url": "https://youtube.com/shorts/iuCDAvT2Dz4",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T18:34:48+00:00",
+   "stats": {
+    "views": 161,
+    "likes": 1,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 32,
+    "is_short": true,
+    "at": "2026-12-23T19:02:11+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "dp-ep003-keyboard",
@@ -3970,12 +3983,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-23T18:32:23+00:00",
-   "method": "google",
    "youtube_id": "KNOSYbTYhrs",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/KNOSYbTYhrs"
+   "youtube_url": "https://youtube.com/shorts/KNOSYbTYhrs",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T18:32:23+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-23T19:02:11+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif08-en",
@@ -4003,12 +4025,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-23T18:32:36+00:00",
-   "method": "google",
    "youtube_id": "XSITDJ22ZG4",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/XSITDJ22ZG4"
+   "youtube_url": "https://youtube.com/shorts/XSITDJ22ZG4",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T18:32:36+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-23T19:02:11+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif09-en",
@@ -4036,12 +4067,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-23T18:32:51+00:00",
-   "method": "google",
    "youtube_id": "AODFPOKjndQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/AODFPOKjndQ"
+   "youtube_url": "https://youtube.com/shorts/AODFPOKjndQ",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T18:32:51+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-23T19:02:11+00:00"
+   },
+   "locked_private": false
   }
  ]
 }
