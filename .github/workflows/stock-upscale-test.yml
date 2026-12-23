@@ -1,0 +1,39 @@
+name: stock-upscale-test
+# PC용 Adobe Stock 키우기 도구를 클라우드에서 시험 (GPU 대신 CPU용 Vulkan으로 같은 엔진 실행)
+on:
+  push:
+    branches: [stock-upscale-tool]
+    paths: ["tools/stock_upscale/**", ".github/workflows/stock-upscale-test.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: cpu vulkan + pillow
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q mesa-vulkan-drivers libvulkan1 libgomp1 >/dev/null
+          pip install -q pillow pytest
+          python -m pytest -q tests/test_stock_upscale.py
+      - name: run test
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          CI_OUT: ${{ runner.temp }}/stock_ci
+        run: python tools/stock_upscale/ci_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stock-upscale-test
+          path: |
+            ${{ runner.temp }}/stock_ci/summary.json
+            ${{ runner.temp }}/stock_ci/groundtruth/*_compare.png
+            ${{ runner.temp }}/stock_ci/root/input/*.png
+            ${{ runner.temp }}/stock_ci/root/out/**
+          retention-days: 3

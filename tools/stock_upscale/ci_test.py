@@ -1,0 +1,316 @@
+# -*- coding: utf-8 -*-
+"""클라우드(Actions) 시험: AI로 시험 이미지 만들기 → 실제 PC와 같은 엔진·스크립트로 키우기
+→ 숫자 검사(정답 비교) → 제미나이·NVIDIA가 각자 화질 판정. 키 값은 출력·저장하지 않음.
+역할: 이미지 생성 = 제미나이(막히면 NVIDIA→OpenAI), 판정 = 제미나이·NVIDIA 독립 2표(막히면 OpenAI가 대신)."""
+import base64
+import io
+import json
+import math
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import stock_upscale as su  # noqa: E402
+
+OUT = Path(os.environ.get("CI_OUT", "/tmp/stock_ci"))
+ROOT = OUT / "root"
+INP = ROOT / "input"
+
+PROMPTS = {
+    "office_meeting": "Professional stock photo: diverse small team discussing a project around a wooden table in a bright modern office, natural window light, shallow depth of field, realistic skin and hands, no text, no logos",
+    "clinic_consult": "Realistic stock photo: friendly doctor explaining a tablet chart to an elderly patient in a clean clinic room, soft daylight, sharp focus on faces, no text, no logos",
+    "cozy_desk": "Realistic stock photo, overhead view of a cozy home workspace: laptop, notebook, coffee cup, plant, warm morning light, detailed textures, no text, no brand marks",
+    "forest_village_pixel": "16-bit pixel art game background, side view of a forest village at sunset, crisp pixels, limited palette, no text",
+}
+
+
+def env(*names):
+    for n in names:
+        v = os.environ.get(n, "").strip()
+        if v:
+            return v
+    return ""
+
+
+def post(url, body, headers, timeout=180):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def short_err(e):
+    if isinstance(e, urllib.error.HTTPError):
+        try:
+            return f"HTTP {e.code} {e.read()[:160]!r}"
+        except Exception:
+            return f"HTTP {e.code}"
+    return str(e)[:160]
+
+
+# ------------------------------------------------ 시험 이미지 생성 (제미나이 → NVIDIA → OpenAI)
+def gen_gemini(prompt):
+    key = env("GEMINI_API_KEY", "GOOGLE_AI_API_KEY", "GOOGLE_API_KEY")
+    if not key:
+        raise RuntimeError("no gemini key")
+    last = None
+    for model in ("gemini-2.5-flash-image", "gemini-2.5-flash-image-preview", "gemini-2.0-flash-preview-image-generation"):
+        try:
+            j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                     {"contents": [{"parts": [{"text": prompt}]}],
+                      "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}},
+                     {"x-goog-api-key": key})
+            for part in j["candidates"][0]["content"]["parts"]:
+                d = part.get("inlineData") or part.get("inline_data")
+                if d:
+                    return base64.b64decode(d["data"]), f"gemini:{model}"
+        except Exception as e:
+            last = short_err(e)
+    try:
+        j = post("https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict",
+                 {"instances": [{"prompt": prompt}], "parameters": {"sampleCount": 1}}, {"x-goog-api-key": key})
+        return base64.b64decode(j["predictions"][0]["bytesBase64Encoded"]), "gemini:imagen-4"
+    except Exception as e:
+        last = short_err(e)
+    raise RuntimeError(f"gemini image failed: {last}")
+
+
+def gen_nvidia(prompt):
+    key = env("NVIDIA_API_KEY", "NVIDIA_NIM_API_KEY", "NGC_API_KEY")
+    if not key:
+        raise RuntimeError("no nvidia key")
+    last = None
+    for path, body in (("black-forest-labs/flux.1-dev", {"prompt": prompt, "width": 1024, "height": 1024, "steps": 30, "seed": 7}),
+                       ("black-forest-labs/flux.1-schnell", {"prompt": prompt, "width": 1024, "height": 1024, "steps": 4, "seed": 7}),
+                       ("stabilityai/stable-diffusion-3-medium", {"prompt": prompt, "cfg_scale": 5, "aspect_ratio": "1:1", "seed": 7, "steps": 40})):
+        try:
+            j = post(f"https://ai.api.nvidia.com/v1/genai/{path}", body,
+                     {"Authorization": f"Bearer {key}", "Accept": "application/json"})
+            b64 = (j.get("artifacts") or [{}])[0].get("base64") or j.get("image")
+            if b64:
+                return base64.b64decode(b64), f"nvidia:{path}"
+        except Exception as e:
+            last = short_err(e)
+    raise RuntimeError(f"nvidia image failed: {last}")
+
+
+def gen_openai(prompt):
+    key = env("OPENAI_API_KEY", "CHATGPT_API_KEY", "GPT_API_KEY")
+    if not key:
+        raise RuntimeError("no openai key")
+    j = post("https://api.openai.com/v1/images/generations",
+             {"model": "gpt-image-1", "prompt": prompt, "size": "1024x1024", "n": 1},
+             {"Authorization": f"Bearer {key}"})
+    return base64.b64decode(j["data"][0]["b64_json"]), "openai:gpt-image-1"
+
+
+def make_test_images():
+    from PIL import Image
+    INP.mkdir(parents=True, exist_ok=True)
+    made = {}
+    for name, prompt in PROMPTS.items():
+        for fn in (gen_gemini, gen_nvidia, gen_openai):
+            try:
+                data, who = fn(prompt)
+                im = Image.open(io.BytesIO(data)).convert("RGB")
+                p = INP / f"{name}.png"
+                im.save(p)
+                made[name] = {"by": who, "size": im.size}
+                print(f"시험 이미지 {name}: {who} {im.size}", flush=True)
+                break
+            except Exception as e:
+                print(f"  {fn.__name__} 실패: {short_err(e)}", flush=True)
+    return made
+
+
+# ------------------------------------------------ 정답 비교 (1024 원본을 1/4로 줄였다 다시 키워 원본과 비교)
+def ssim_gray(a, b):
+    """간단 SSIM(흑백, 8x8 블록 평균). numpy 없이 PIL만."""
+    from PIL import ImageStat
+    a, b = a.convert("L"), b.convert("L")
+    w, h = a.size
+    C1, C2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2
+    tot, n = 0.0, 0
+    step = 32
+    for y in range(0, h - step + 1, step):
+        for x in range(0, w - step + 1, step):
+            box = (x, y, x + step, y + step)
+            pa, pb = list(a.crop(box).getdata()), list(b.crop(box).getdata())
+            ma, mb = sum(pa) / len(pa), sum(pb) / len(pb)
+            va = sum((p - ma) ** 2 for p in pa) / len(pa)
+            vb = sum((p - mb) ** 2 for p in pb) / len(pb)
+            cov = sum((p - ma) * (q - mb) for p, q in zip(pa, pb)) / len(pa)
+            tot += ((2 * ma * mb + C1) * (2 * cov + C2)) / ((ma * ma + mb * mb + C1) * (va + vb + C2))
+            n += 1
+    return tot / max(n, 1)
+
+
+def psnr(a, b):
+    from PIL import ImageChops, ImageStat
+    st = ImageStat.Stat(ImageChops.difference(a.convert("RGB"), b.convert("RGB")))
+    mse = sum(v ** 2 for v in st.rms) / 3
+    return 99.0 if mse == 0 else 10 * math.log10(255 ** 2 / mse)
+
+
+def ground_truth(exe, gpu):
+    from PIL import Image
+    res = {}
+    gt_dir = OUT / "groundtruth"
+    gt_dir.mkdir(parents=True, exist_ok=True)
+    for p in sorted(INP.glob("*.png")):
+        if su.is_pixel_art(p):
+            continue
+        hr = Image.open(p).convert("RGB")
+        w, h = hr.size
+        lr = hr.resize((w // 4, h // 4), Image.BICUBIC)
+        lr_p, sr_p = gt_dir / f"{p.stem}_small.png", gt_dir / f"{p.stem}_ai.png"
+        lr.save(lr_p)
+        t = time.time()
+        su.ai_upscale(exe, gpu, lr_p, sr_p)
+        sec = time.time() - t
+        sr = Image.open(sr_p).convert("RGB").resize((w // 4 * 4, h // 4 * 4))
+        ref = hr.crop((0, 0, w // 4 * 4, h // 4 * 4))
+        bic = lr.resize(ref.size, Image.BICUBIC)
+        lan = lr.resize(ref.size, Image.LANCZOS)
+        res[p.stem] = {"ai_psnr": round(psnr(ref, sr), 2), "bicubic_psnr": round(psnr(ref, bic), 2),
+                       "lanczos_psnr": round(psnr(ref, lan), 2),
+                       "ai_ssim": round(ssim_gray(ref, sr), 4), "bicubic_ssim": round(ssim_gray(ref, bic), 4),
+                       "cpu_seconds": round(sec, 1)}
+        # 눈으로 볼 비교 조각: 원본 | 보통 확대 | AI
+        cx, cy, s = ref.width // 2 - 128, ref.height // 2 - 128, 256
+        strip = Image.new("RGB", (s * 3 + 8, s), "white")
+        for k, im in enumerate((ref, bic, sr)):
+            strip.paste(im.crop((cx, cy, cx + s, cy + s)), (k * (s + 4), 0))
+        strip.save(gt_dir / f"{p.stem}_compare.png")
+        print(f"정답비교 {p.stem}: {res[p.stem]}", flush=True)
+    return res
+
+
+# ------------------------------------------------ AI 판정 (제미나이·NVIDIA 독립, 막히면 OpenAI)
+JUDGE_Q = ("You are an Adobe Stock image reviewer. These are two 100% crops from one AI-upscaled image "
+           "(4x, Real-ESRGAN). Judge only upscaling quality: oversmoothing/waxy skin, halos, ringing, "
+           "tiling seams, color shift, garbled fine texture, noise. Reply ONLY JSON: "
+           '{"score":1-10,"stock_ready":true/false,"issues":["..."]}')
+
+
+def crops_b64(path):
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    out = []
+    for cx, cy in ((w // 2, h // 2), (w // 3, h // 3)):
+        c = im.crop((cx - 384, cy - 384, cx + 384, cy + 384))
+        buf = io.BytesIO()
+        c.save(buf, "JPEG", quality=92)
+        out.append(base64.b64encode(buf.getvalue()).decode())
+    return out
+
+
+def parse_json(text):
+    s, e = text.find("{"), text.rfind("}")
+    return json.loads(text[s:e + 1]) if s >= 0 else {"raw": text[:200]}
+
+
+def judge_gemini(imgs):
+    key = env("GEMINI_API_KEY", "GOOGLE_AI_API_KEY", "GOOGLE_API_KEY")
+    if not key:
+        raise RuntimeError("no gemini key")
+    parts = [{"text": JUDGE_Q}] + [{"inline_data": {"mime_type": "image/jpeg", "data": b}} for b in imgs]
+    last = None
+    for model in ("gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.0-flash"):
+        try:
+            j = post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                     {"contents": [{"parts": parts}]}, {"x-goog-api-key": key})
+            return parse_json(j["candidates"][0]["content"]["parts"][0]["text"]), f"gemini:{model}"
+        except Exception as e:
+            last = short_err(e)
+    raise RuntimeError(last)
+
+
+def judge_nvidia(imgs):
+    key = env("NVIDIA_API_KEY", "NVIDIA_NIM_API_KEY", "NGC_API_KEY")
+    if not key:
+        raise RuntimeError("no nvidia key")
+    last = None
+    for model in ("meta/llama-4-maverick-17b-128e-instruct", "meta/llama-3.2-90b-vision-instruct", "microsoft/phi-4-multimodal-instruct"):
+        try:
+            content = [{"type": "text", "text": JUDGE_Q}] + [
+                {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}"}} for b in imgs]
+            j = post("https://integrate.api.nvidia.com/v1/chat/completions",
+                     {"model": model, "messages": [{"role": "user", "content": content}], "max_tokens": 400, "temperature": 0.1},
+                     {"Authorization": f"Bearer {key}"})
+            return parse_json(j["choices"][0]["message"]["content"]), f"nvidia:{model}"
+        except Exception as e:
+            last = short_err(e)
+    raise RuntimeError(last)
+
+
+def judge_openai(imgs):
+    key = env("OPENAI_API_KEY", "CHATGPT_API_KEY", "GPT_API_KEY")
+    if not key:
+        raise RuntimeError("no openai key")
+    content = [{"type": "text", "text": JUDGE_Q}] + [
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}"}} for b in imgs]
+    j = post("https://api.openai.com/v1/chat/completions",
+             {"model": "gpt-4o", "messages": [{"role": "user", "content": content}], "max_tokens": 400},
+             {"Authorization": f"Bearer {key}"})
+    return parse_json(j["choices"][0]["message"]["content"]), "openai:gpt-4o"
+
+
+def judge_all(out_dir):
+    res = {}
+    for jp in sorted(Path(out_dir).glob("*.jpg")):
+        if "pixel" in jp.stem:
+            continue
+        imgs = crops_b64(jp)
+        res[jp.stem] = []
+        used = 0
+        for fn in (judge_gemini, judge_nvidia, judge_openai):
+            if used >= 2:
+                break
+            try:
+                verdict, who = fn(imgs)
+                res[jp.stem].append({"by": who, **verdict})
+                used += 1
+            except Exception as e:
+                print(f"  {fn.__name__} 판정 실패: {short_err(e)}", flush=True)
+        print(f"판정 {jp.stem}: {res[jp.stem]}", flush=True)
+    return res
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    summary = {"made": make_test_images()}
+    if not list(INP.glob("*.png")):
+        print("시험 이미지를 하나도 못 만들어 중단", flush=True)
+        (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), "utf-8")
+        return 1
+    exe = su.ensure_engine(ROOT / "work" / "engine")
+    gpu, gpus = su.detect_gpu(exe)
+    summary["gpu"] = gpus
+    summary["groundtruth"] = ground_truth(exe, gpu)
+    t = time.time()
+    su.main(["--root", str(ROOT), "--no-git"])
+    summary["full_run_seconds"] = round(time.time() - t, 1)
+    outs = sorted((ROOT / "out").glob("*"))
+    rep = []
+    for d in outs:
+        if (d / "report.json").exists():
+            rep = json.loads((d / "report.json").read_text("utf-8"))
+    summary["report"] = rep
+    ok_dir = [d for d in outs if not d.name.endswith("확인필요")]
+    summary["judges"] = judge_all(ok_dir[-1]) if ok_dir else {}
+    bad = [d for d in outs if d.name.endswith("확인필요")]
+    if bad:
+        summary["judges_flagged"] = judge_all(bad[-1])
+    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), "utf-8")
+    print("SUMMARY_JSON " + json.dumps(summary, ensure_ascii=False), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
