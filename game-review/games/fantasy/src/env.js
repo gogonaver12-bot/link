@@ -735,7 +735,7 @@ function themeCrypt(ctx) {
   buildNearRim(ctx, 'S'); buildNearRim(ctx, 'E');
   cornerTower(ctx);
   // 중앙: 희미한 저주 룬 원(전투 공간을 감싸는 틀)
-  runeCircle(ctx, 0, 0, 4.6, 0.42, 'runeBig');
+  runeCircle(ctx, 0, 0, 4.6, 0.18, 'runeBig');
   // 석관 2개 + 의식 원(서쪽 벽 앞)
   const sz = ctx.rn(2.6, 3.6);
   const wx = -H + 1.95;
@@ -1014,7 +1014,7 @@ function themeForge(ctx) {
   const bronze = C(0x6a5238);
   const seg = 48;
   for (let i = 0; i < seg; i++) { const a0 = i / seg * TAU, a1 = (i + 1) / seg * TAU; const p = (r, a, y) => V3(Math.cos(a) * r, y, Math.sin(a) * r); F.face([p(AR, a0, 0.04), p(AR + 0.38, a0, 0.04), p(AR + 0.38, a1, 0.04), p(AR, a1, 0.04)], bronze, V3(0, 1, 0)); F.face([p(AR + 0.38, a0, 0.04), p(AR + 0.38, a0, -0.1), p(AR + 0.38, a1, -0.1), p(AR + 0.38, a1, 0.04)], mul(bronze, 0.6), p(1, a0 + 0.06, 0)); F.face([p(AR, a0, 0.04), p(AR, a0, -0.1), p(AR, a1, -0.1), p(AR, a1, 0.04)], mul(bronze, 0.5), p(-1, a0, 0)); }
-  runeCircle(ctx, 0, 0, AR - 0.25, 0.45, 'runeBig', PAL.ember);
+  runeCircle(ctx, 0, 0, AR - 0.25, 0.22, 'runeBig', PAL.ember);
   // 테 밖 틈에 불씨 균열
   const crack = ctx.glowM('lava', PAL.ember, 2.2);
   for (let i = 0; i < 26; i++) {

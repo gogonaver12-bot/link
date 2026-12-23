@@ -19,7 +19,7 @@ function addRim(root, color, power = 2.6, k = 0.55) {
   root.traverse(o => {
     const m = o.material; if (!m || Array.isArray(m) || !m.isMeshToonMaterial || rimDone.has(m) || m.side === THREE.BackSide) return; rimDone.add(m);
     const prev = m.onBeforeCompile;
-    m.onBeforeCompile = (sh, r) => { prev && prev.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float rimF = pow(1.0 - clamp(dot(normalize(vViewPosition) * -1.0, normal), 0.0, 1.0), ${power.toFixed(1)}); outgoingLight += vec3(${color.r.toFixed(2)}, ${color.g.toFixed(2)}, ${color.b.toFixed(2)}) * rimF * ${k.toFixed(2)}; }\n#include <opaque_fragment>`); };
+    m.onBeforeCompile = (sh, r) => { prev && prev.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float rimF = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), ${power.toFixed(1)}); outgoingLight += vec3(${color.r.toFixed(2)}, ${color.g.toFixed(2)}, ${color.b.toFixed(2)}) * rimF * ${k.toFixed(2)}; }\n#include <opaque_fragment>`); };
     m.customProgramCacheKey = () => 'rim' + power + k + color.getHexString();
     m.needsUpdate = true;
   });
@@ -251,8 +251,8 @@ export function createView(renderer, scene, camera, hooks = {}) {
     lx += P.vx * 0.18; lz += P.vz * 0.18;
     // 보스전: 더 멀리 + 보스 쪽으로 살짝 당겨 둘 다 보이게
     const B = W.boss && W.boss.alive ? W.boss : null;
-    if (B) { lx += (B.x - P.x) * 0.22; lz += (B.z - P.z) * 0.22; }
-    cam.dist += ((B ? 21 : 16.5) - cam.dist) * Math.min(1, dt * 2);
+    let bd = 0; if (B) { lx += (B.x - P.x) * 0.38; lz += (B.z - P.z) * 0.38; bd = Math.hypot(B.x - P.x, B.z - P.z); }
+    cam.dist += ((B ? 24 + Math.min(5, bd * 0.35) : 16.5) - cam.dist) * Math.min(1, dt * 2.5);
     cam.update(dt, P.x, P.z, lx, lz, camera.aspect);
     // 그림자 카메라: 플레이어 따라가기(텍셀 맞춤)
     const tex = (2 * S) / 2048; const sx = Math.round(cam.cur.x / tex) * tex, sz = Math.round(cam.cur.z / tex) * tex;
