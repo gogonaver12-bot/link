@@ -25,9 +25,11 @@ for picks in picks_list:
     if not name or not f.exists(): continue
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-    segs, _ = m.transcribe(audio, language=LANG, beam_size=5)
+    segs, _ = m.transcribe(audio, language=LANG, beam_size=5, word_timestamps=bool(cfg.get("words")))
+    segs = list(segs)
     heard = "".join(s.text for s in segs).strip()
-    res.append({"id": l["id"], "take": name, "script": l["text"], "heard": heard, "cer": round(cer(l["text"], heard), 3)})
+    words = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in (s.words or [])]
+    res.append({"id": l["id"], "take": name, "script": l["text"], "heard": heard, "cer": round(cer(l["text"], heard), 3), **({"words": words} if cfg.get("words") else {})})
     print(res[-1], flush=True)
 (OUT / "check.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 bad = [r for r in res if r["cer"] > 0.25]
