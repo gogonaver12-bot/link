@@ -161,5 +161,6 @@
    "narr": "narr_gemini_Charon"
   }
  ],
- "words": true
+ "words": true,
+ "note": "longform test: word timings to trim spoken style prefix"
 }
