@@ -1,0 +1,283 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.58,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "murmur",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.58,
+   "len": 1.79,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.37,
+   "len": 2.13,
+   "scene": "s02",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "sys",
+    "siren"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.5,
+   "len": 1.57,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",point",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.08,
+   "len": 1.57,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 8.65,
+   "len": 1.51,
+   "scene": "s04",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "heart",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 10.16,
+   "len": 1.09,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.25,
+   "len": 2.11,
+   "scene": "s05",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.36,
+   "len": 1.72,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.08,
+   "len": 2.18,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.26,
+   "len": 1.88,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.14,
+   "len": 2.81,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.95,
+   "len": 1.53,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": ",wave",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 23.48,
+   "len": 1.25,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero",
+   "action": ",wave",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.73,
+   "len": 1.77,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 26.5,
+   "len": 2.66,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 29.16,
+   "len": 6.85,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 2.13,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story44_friend_house",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 13,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "매일 밤 투표로 한 명을 내보내는 서버 | 로블록스 썰 41화",
+   "description": "이 서버는 매일 밤, 투표로 한 명을 내보낸다.\n\n끝까지 보면 반전이 있어요.\n너라면 나를 뽑는다? 친구를 뽑는다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "우정",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 나를 뽑는다야 친구를 뽑는다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 서버는 매일 밤, 투표로 한 명을 내보낸다.\n\n너라면 나를 뽑는다? 친구를 뽑는다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "마지막 한 표"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

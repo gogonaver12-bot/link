@@ -1,0 +1,296 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.52,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "murmur",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.52,
+   "len": 1.15,
+   "scene": "s01",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.67,
+   "len": 1.58,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "glitch",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.25,
+   "len": 1.71,
+   "scene": "s02",
+   "shot": "close",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.96,
+   "len": 1.57,
+   "scene": "s03",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "fanfare",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.53,
+   "len": 1.63,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.16,
+   "len": 1.53,
+   "scene": "s04",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 10.69,
+   "len": 1.1,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.79,
+   "len": 1.55,
+   "scene": "s05",
+   "shot": "close",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 13.34,
+   "len": 1.43,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.77,
+   "len": 2.05,
+   "scene": "s06",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.82,
+   "len": 2.46,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.28,
+   "len": 1.58,
+   "scene": "s08",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 20.86,
+   "len": 1.71,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 22.57,
+   "len": 2.31,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 24.88,
+   "len": 1.57,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 26.45,
+   "len": 1.71,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.16,
+   "len": 5.8,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 18,
+ "avg_cut_s": 1.89,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": -0.012,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story39_empty_server",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 14,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "랭킹 1위가 하룻밤 사이에 사라졌다 | 로블록스 썰 36화",
+   "description": "랭킹 1위가 하룻밤 사이에 사라졌다.\n\n끝까지 보면 반전이 있어요.\n너라면 받는다? 버린다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "랭킹",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 받는다야 버린다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "랭킹 1위가 하룻밤 사이에 사라졌다.\n\n너라면 받는다? 버린다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "1위의 비밀"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

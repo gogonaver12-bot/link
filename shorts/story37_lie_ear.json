@@ -1,0 +1,502 @@
+{
+ "series": "블록sull",
+ "episode": 33,
+ "clip_tag": "story37_lie_ear",
+ "out_name": "story37_lie_ear",
+ "title": "거짓말이 빨갛게 들리는 능력을 뽑았다｜로블록스 스토리",
+ "title_bar": [
+  "거짓말이 빨갛게",
+  "들리는 능력"
+ ],
+ "thumb_text": "거짓말 탐지",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "calm",
+ "cta": [
+  "갖고 싶다",
+  "무섭다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "우정",
+  "반전",
+  "shorts"
+ ],
+ "description": "모든 거짓말이 빨갛게 들린다면?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "빨간색",
+  "하얀색"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "능력 뽑기에서 나온 건, 거짓말이 들리는 귀.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white",
+     "to": "fire",
+     "at": 0.2
+    },
+    "cast": [],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur"
+    },
+    "cam": {
+     "shot": "bigorb"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.32,
+   "dur": 3.32,
+   "voice_len": 3.0
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "그날부터 모든 거짓말이 빨갛게 들렸다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "fire"
+    },
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2.6
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.15,
+      0.15
+     ]
+    },
+    "cam2": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.6
+    },
+    "cut_at": 0.56
+   },
+   "sfx": [
+    "whoosh@1.52"
+   ],
+   "rec": 2.71,
+   "dur": 2.71,
+   "voice_len": 2.39
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "너 진짜 착하다! 진심이야!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich1",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "rich1",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "ots",
+     "on": "rich1",
+     "to": "newbie",
+     "side": -1
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "whoosh@1.57"
+   ],
+   "speaker": "친구",
+   "rec": 3.01,
+   "dur": 3.01,
+   "voice_len": 2.69
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "빨간색이었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     50,
+     50
+    ],
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [
+    "sting@0.25"
+   ],
+   "rec": 1.5,
+   "dur": 1.5,
+   "voice_len": 0.81
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "칭찬도, 약속도, 거의 다 빨간색이었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.44
+   },
+   "sfx": [
+    "laugh",
+    "whoosh@1.63"
+   ],
+   "rec": 3.7,
+   "dur": 3.7,
+   "voice_len": 3.38
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그런데 딱 한 명, 말이 전부 하얀 애가 있었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hajun",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "close",
+     "on": "hajun",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.46
+   },
+   "sfx": [
+    "steps",
+    "whoosh@1.58"
+   ],
+   "rec": 3.44,
+   "dur": 3.44,
+   "voice_len": 3.12
+  },
+  {
+   "id": "s07",
+   "role": "rank",
+   "line": "넌 오늘 표정이 좀 안 좋아 보여.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "touch",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "hajun",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "hajun",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "speaker": "하준",
+   "rec": 2.33,
+   "dur": 2.33,
+   "voice_len": 2.01
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "하얀색이었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.4,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 1.5,
+   "dur": 1.5,
+   "voice_len": 0.8
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그 애가 내 진짜 친구가 됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hajun",
+     "side": -0.4
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 2.2,
+   "dur": 2.2,
+   "voice_len": 1.88
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 능력, 갖고 싶다? 무섭다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.6
+    },
+    "cut_at": 0.42
+   },
+   "sfx": [
+    "whoosh@1.63"
+   ],
+   "rec": 3.89,
+   "dur": 3.89,
+   "voice_len": 3.57
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "갖고 싶다면 좋아요, 무섭다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 6.2,
+   "dur": 6.2,
+   "voice_len": 4.48
+  }
+ ],
+ "look": {
+  "warm": 0.0,
+  "sat": 1.1
+ }
+}

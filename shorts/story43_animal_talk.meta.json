@@ -1,0 +1,282 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.04,
+   "scene": "s01",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.04,
+   "len": 1.6,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.64,
+   "len": 1.81,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "ranker",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.45,
+   "len": 1.5,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.95,
+   "len": 1.54,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 9.49,
+   "len": 1.26,
+   "scene": "s04",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 10.75,
+   "len": 2.25,
+   "scene": "s05",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 13.0,
+   "len": 1.82,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",cross",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 14.82,
+   "len": 1.54,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "scream",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.36,
+   "len": 1.42,
+   "scene": "s07",
+   "shot": "close",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.78,
+   "len": 1.52,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.3,
+   "len": 1.05,
+   "scene": "s08",
+   "shot": "close",
+   "on": "newbie",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.35,
+   "len": 1.52,
+   "scene": "s09",
+   "shot": "close",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 21.87,
+   "len": 1.05,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 22.92,
+   "len": 1.63,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.55,
+   "len": 2.34,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.89,
+   "len": 6.61,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 1.97,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story42_midnight_text",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 12,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "동물 말을 알아듣는 꼴찌 능력 | 로블록스 썰 39화",
+   "description": "능력 뽑기에서 나온 건, 동물 말 알아듣기.\n\n끝까지 보면 반전이 있어요.\n너라면 귀엽다? 쓸모없다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "웃긴",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 귀엽다야 쓸모없다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "능력 뽑기에서 나온 건, 동물 말 알아듣기.\n\n너라면 귀엽다? 쓸모없다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "동물 말 듣기"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

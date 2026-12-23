@@ -1,0 +1,310 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.57,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.57,
+   "len": 1.71,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.28,
+   "len": 1.55,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.83,
+   "len": 1.32,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.15,
+   "len": 2.47,
+   "scene": "s03",
+   "shot": "close",
+   "on": "friend",
+   "action": "stagger",
+   "audio": [
+    "narr",
+    "shove"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 8.62,
+   "len": 1.53,
+   "scene": "s04",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.15,
+   "len": 1.21,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.36,
+   "len": 2.42,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "hold",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.78,
+   "len": 1.52,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",touch",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.3,
+   "len": 1.1,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",touch",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 16.4,
+   "len": 1.52,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "walk",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.92,
+   "len": 1.15,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.07,
+   "len": 1.53,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "sys",
+    "fanfare",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.6,
+   "len": 1.25,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.85,
+   "len": 1.53,
+   "scene": "s09",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 23.38,
+   "len": 1.25,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.63,
+   "len": 1.62,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 26.25,
+   "len": 2.06,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.31,
+   "len": 6.11,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 19,
+ "avg_cut_s": 1.82,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story37_lie_ear",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 14,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "1등 하면 소원을 들어주는 달리기 대회 | 로블록스 썰 34화",
+   "description": "이 서버에선 달리기 1등이 소원을 하나 빈다.\n\n끝까지 보면 반전이 있어요.\n너라면 양보한다? 1등 한다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "우정",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 양보한다야 1등 한다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 서버에선 달리기 1등이 소원을 하나 빈다.\n\n너라면 양보한다? 1등 한다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "소원 달리기"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

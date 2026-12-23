@@ -1,0 +1,281 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.23,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.23,
+   "len": 1.62,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 3.85,
+   "len": 1.98,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.83,
+   "len": 2.13,
+   "scene": "s03",
+   "shot": "hand",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.96,
+   "len": 1.62,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 9.58,
+   "len": 1.5,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 11.08,
+   "len": 1.04,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 12.12,
+   "len": 1.51,
+   "scene": "s06",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "sys",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 13.63,
+   "len": 1.24,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.87,
+   "len": 1.57,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "sit",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 16.44,
+   "len": 1.71,
+   "scene": "s07",
+   "shot": "close",
+   "on": "survivor",
+   "action": "sit",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 18.15,
+   "len": 1.5,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "survivor",
+   "action": ",touch",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 19.65,
+   "len": 1.58,
+   "scene": "s09",
+   "shot": "close",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "narr",
+    "powerdown",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 21.23,
+   "len": 1.72,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "survivor",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 22.95,
+   "len": 1.75,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.7,
+   "len": 2.63,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 27.33,
+   "len": 6.88,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 2.02,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story38_race_wish",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 11,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "접속자 0명인 서버에 들어갔다 | 로블록스 썰 35화",
+   "description": "접속자 0명인 서버에 들어갔다.\n\n끝까지 보면 반전이 있어요.\n너라면 데리고 나간다? 혼자 나간다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "감동",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 데리고 나간다야 혼자 나간다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "접속자 0명인 서버에 들어갔다.\n\n너라면 데리고 나간다? 혼자 나간다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "접속자 0명"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

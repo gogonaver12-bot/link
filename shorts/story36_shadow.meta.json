@@ -1,0 +1,296 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.6,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.6,
+   "len": 1.81,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.41,
+   "len": 2.33,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.74,
+   "len": 1.58,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.32,
+   "len": 1.71,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.03,
+   "len": 1.52,
+   "scene": "s04",
+   "shot": "close",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.55,
+   "len": 1.14,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 11.69,
+   "len": 2.37,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "hero",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.06,
+   "len": 1.55,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "murmur",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.61,
+   "len": 1.38,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 16.99,
+   "len": 2.08,
+   "scene": "s07",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.07,
+   "len": 1.53,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.6,
+   "len": 1.3,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.9,
+   "len": 1.58,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr",
+    "heart",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 23.48,
+   "len": 1.78,
+   "scene": "s09",
+   "shot": "close",
+   "on": "monster",
+   "action": "cross",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 25.26,
+   "len": 1.62,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 26.88,
+   "len": 2.06,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.94,
+   "len": 5.96,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 18,
+ "avg_cut_s": 1.94,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story35_gravity_skill",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 14,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "그림자가 주인보다 먼저 움직이는 마을 | 로블록스 썰 32화",
+   "description": "이 마을에선 그림자가 주인보다 먼저 움직인다.\n\n끝까지 보면 반전이 있어요.\n너라면 따라간다? 도망간다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "그림자",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 따라간다야 도망간다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을에선 그림자가 주인보다 먼저 움직인다.\n\n너라면 따라간다? 도망간다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "그림자 주의"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

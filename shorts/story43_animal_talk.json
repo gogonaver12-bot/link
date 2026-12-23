@@ -1,0 +1,553 @@
+{
+ "series": "블록sull",
+ "episode": 39,
+ "clip_tag": "story43_animal_talk",
+ "out_name": "story43_animal_talk",
+ "title": "동물 말을 알아듣는 꼴찌 능력｜로블록스 스토리",
+ "title_bar": [
+  "꼴찌 능력",
+  "동물 말 듣기"
+ ],
+ "thumb_text": "동물 말 듣기",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "귀엽다",
+  "쓸모없다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "웃긴",
+  "반전",
+  "shorts"
+ ],
+ "description": "모두가 비웃은 꼴찌 능력의 반전\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "동물",
+  "동쪽"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "능력 뽑기에서 나온 건, 동물 말 알아듣기.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white",
+     "to": "wind",
+     "at": 0.2
+    },
+    "cast": [],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur"
+    },
+    "cam": {
+     "shot": "bigorb"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.04,
+   "dur": 3.04,
+   "voice_len": 2.72
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "동물 말? 푸하하, 꼴찌 능력이네!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "ranker",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "ranker",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "ots",
+     "on": "ranker",
+     "to": "newbie",
+     "side": -1
+    },
+    "cut_at": 0.47
+   },
+   "sfx": [
+    "whoosh@1.60"
+   ],
+   "speaker": "랭커",
+   "rec": 3.41,
+   "dur": 3.41,
+   "voice_len": 3.09
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다들 웃었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 1.5,
+   "dur": 1.5,
+   "voice_len": 0.74
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그날 밤, 길고양이가 말을 걸었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.5
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.55
+   },
+   "sfx": [
+    "chime",
+    "whoosh@1.54"
+   ],
+   "rec": 2.8,
+   "dur": 2.8,
+   "voice_len": 2.48
+  },
+  {
+   "id": "s05",
+   "role": "res",
+   "line": "내일 괴물이 동쪽 문으로 온대냥.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "speaker": "고양이",
+   "rec": 2.25,
+   "dur": 2.25,
+   "voice_len": 1.93
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "아무도 내 말을 믿지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "cross",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "ranker",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "ranker",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 1.82,
+   "dur": 1.82,
+   "voice_len": 1.5
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "다음 날, 괴물이 정말 동쪽 문으로 왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ],
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "scream@0.45",
+    "whoosh@1.54"
+   ],
+   "rec": 2.96,
+   "dur": 2.96,
+   "voice_len": 2.64
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 동물들과 함께 괴물을 몰아냈다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     },
+     {
+      "who": "monster",
+      "at": [
+       0.5,
+       22
+      ],
+      "walk_to": [
+       0.5,
+       5
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "glow_eyes": 0.8
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.59
+   },
+   "sfx": [
+    "steps",
+    "boom",
+    "whoosh@1.52"
+   ],
+   "rec": 2.57,
+   "dur": 2.57,
+   "voice_len": 2.25
+  },
+  {
+   "id": "s09",
+   "role": "rank",
+   "line": "너... 진짜 최강이었구나.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "ranker",
+     "side": -0.6
+    },
+    "cut_at": 0.59
+   },
+   "sfx": [
+    "whoosh@1.52"
+   ],
+   "speaker": "랭커",
+   "rec": 2.57,
+   "dur": 2.57,
+   "voice_len": 2.25
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 능력, 귀엽다? 쓸모없다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": -0.6
+    },
+    "cut_at": 0.41
+   },
+   "sfx": [
+    "whoosh@1.63"
+   ],
+   "rec": 3.97,
+   "dur": 3.97,
+   "voice_len": 3.65
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "귀엽다면 좋아요, 쓸모없다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 6.61,
+   "dur": 6.61,
+   "voice_len": 4.89
+  }
+ ],
+ "look": {
+  "warm": -0.024,
+  "sat": 1.1
+ }
+}

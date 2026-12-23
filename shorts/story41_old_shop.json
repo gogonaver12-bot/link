@@ -1,0 +1,555 @@
+{
+ "series": "블록sull",
+ "episode": 37,
+ "clip_tag": "story41_old_shop",
+ "out_name": "story41_old_shop",
+ "title": "아무도 안 사는 상점의 마지막 물건｜로블록스 스토리",
+ "title_bar": [
+  "아무도 안 사는",
+  "낡은 나무 칼"
+ ],
+ "thumb_text": "50년 된 칼",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "calm",
+ "cta": [
+  "산다",
+  "안 산다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "감동",
+  "전설",
+  "반전",
+  "shorts"
+ ],
+ "description": "아무도 안 사던 낡은 칼의 정체\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "나무 칼",
+  "전설"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 상점엔 아무도 오지 않는다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "fisher",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 2.12,
+   "dur": 2.12,
+   "voice_len": 1.8
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "주인 할아버지는 매일 같은 물건 하나만 닦는다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "neutral",
+      "item": {
+       "color": [
+        200,
+        160,
+        90
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "fisher"
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "fisher",
+     "side": -0.6
+    },
+    "cut_at": 0.51
+   },
+   "sfx": [
+    "whoosh@1.56"
+   ],
+   "rec": 3.05,
+   "dur": 3.05,
+   "voice_len": 2.73
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "그거 쓰레기 아니에요? 누가 사요?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "fisher",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "fisher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich1",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "fisher",
+     "to": "rich1",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "ots",
+     "on": "rich1",
+     "to": "fisher",
+     "side": -1
+    },
+    "cut_at": 0.52
+   },
+   "sfx": [
+    "whoosh@1.56"
+   ],
+   "speaker": "부자",
+   "rec": 3.0,
+   "dur": 3.0,
+   "voice_len": 2.68
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "아무도 사지 않던, 낡은 나무 칼.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "fisher",
+     "side": -0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "fisher",
+     "side": 0.6
+    },
+    "cut_at": 0.57
+   },
+   "sfx": [
+    "whoosh@1.50"
+   ],
+   "rec": 2.64,
+   "dur": 2.64,
+   "voice_len": 2.32
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "나는 마지막 코인으로 그걸 샀다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "fisher",
+      "pose": "raise",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "fisher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "hero",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "fisher",
+     "to": "hero",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [
+    "coins"
+   ],
+   "rec": 2.23,
+   "dur": 2.23,
+   "voice_len": 1.91
+  },
+  {
+   "id": "s06",
+   "role": "rank",
+   "line": "고맙다. 오십 년을 기다렸단다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "fisher",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "fisher",
+     "side": -0.6
+    },
+    "cut_at": 0.54
+   },
+   "sfx": [
+    "whoosh@1.55"
+   ],
+   "speaker": "할아버지",
+   "rec": 2.87,
+   "dur": 2.87,
+   "voice_len": 2.55
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "칼을 잡는 순간, 빛이 터졌다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "determined",
+      "fx": "fire_hand",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       255,
+       210,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     210,
+     120
+    ],
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.5,
+     "push": true
+    },
+    "cut_at": 0.57
+   },
+   "sfx": [
+    "boom@0.3",
+    "whoosh@1.51"
+   ],
+   "rec": 2.65,
+   "dur": 2.65,
+   "voice_len": 2.33
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "전설 무기, 첫 번째 주인 등록 완료.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.48
+   },
+   "sfx": [
+    "fanfare@0.25",
+    "whoosh@1.57"
+   ],
+   "speaker": "시스템",
+   "rec": 3.28,
+   "dur": 3.28,
+   "voice_len": 2.96
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "다음 날, 상점 앞엔 줄이 끝도 없었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "fisher"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "close",
+     "on": "fisher",
+     "side": 0.3,
+     "push": true
+    },
+    "cut_at": 0.54
+   },
+   "sfx": [
+    "murmur",
+    "whoosh@1.52"
+   ],
+   "rec": 2.81,
+   "dur": 2.81,
+   "voice_len": 2.49
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 산다? 안 산다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3,
+    "cam2": {
+     "shot": "medium",
+     "on": "hero",
+     "side": -0.6
+    },
+    "cut_at": 0.45
+   },
+   "sfx": [
+    "whoosh@1.59"
+   ],
+   "rec": 3.54,
+   "dur": 3.54,
+   "voice_len": 3.22
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "산다면 좋아요, 안 산다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 3
+   },
+   "sfx": [],
+   "rec": 6.14,
+   "dur": 6.14,
+   "voice_len": 4.42
+  }
+ ],
+ "look": {
+  "warm": 0.012,
+  "sat": 1.13
+ }
+}

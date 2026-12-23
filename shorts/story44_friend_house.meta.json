@@ -1,0 +1,266 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.51,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.51,
+   "len": 1.0,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 2.51,
+   "len": 2.48,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.99,
+   "len": 1.99,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 6.98,
+   "len": 1.53,
+   "scene": "s04",
+   "shot": "hand",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "knock",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.51,
+   "len": 1.1,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.61,
+   "len": 2.23,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 11.84,
+   "len": 1.58,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.42,
+   "len": 1.64,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 15.06,
+   "len": 2.46,
+   "scene": "s07",
+   "shot": "close",
+   "on": "seori",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.52,
+   "len": 1.55,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",wave",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 19.07,
+   "len": 1.55,
+   "scene": "s08",
+   "shot": "ots",
+   "on": "seori",
+   "action": ",wave",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 20.62,
+   "len": 2.16,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "seori",
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 22.78,
+   "len": 1.57,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.35,
+   "len": 1.78,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.13,
+   "len": 5.87,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 16,
+ "avg_cut_s": 2.01,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.0,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story43_animal_talk",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 9,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "1년째 접속 안 한 친구의 집 | 로블록스 썰 40화",
+   "description": "1년째 접속 안 한 친구가 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 기다린다? 잊는다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "우정",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 기다린다야 잊는다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "1년째 접속 안 한 친구가 있다.\n\n너라면 기다린다? 잊는다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "1년의 약속"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

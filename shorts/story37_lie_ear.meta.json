@@ -1,0 +1,266 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.32,
+   "scene": "s01",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.32,
+   "len": 1.52,
+   "scene": "s02",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.84,
+   "len": 1.19,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 6.03,
+   "len": 1.57,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 7.6,
+   "len": 1.44,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "rich1",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 9.04,
+   "len": 1.5,
+   "scene": "s04",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.54,
+   "len": 1.63,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 12.17,
+   "len": 2.07,
+   "scene": "s05",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.24,
+   "len": 1.58,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 15.82,
+   "len": 1.86,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hajun",
+   "action": "walk",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.68,
+   "len": 2.33,
+   "scene": "s07",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",touch",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.01,
+   "len": 1.5,
+   "scene": "s08",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 21.51,
+   "len": 2.2,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 23.71,
+   "len": 1.63,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 25.34,
+   "len": 2.26,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 27.6,
+   "len": 6.2,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 16,
+ "avg_cut_s": 2.11,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.0,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story36_shadow",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 10,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "거짓말이 빨갛게 들리는 능력을 뽑았다 | 로블록스 썰 33화",
+   "description": "능력 뽑기에서 나온 건, 거짓말이 들리는 귀.\n\n끝까지 보면 반전이 있어요.\n너라면 갖고 싶다? 무섭다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "우정",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 갖고 싶다야 무섭다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "능력 뽑기에서 나온 건, 거짓말이 들리는 귀.\n\n너라면 갖고 싶다? 무섭다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "거짓말 탐지"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}

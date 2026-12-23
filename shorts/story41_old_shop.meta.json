@@ -1,0 +1,308 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.12,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.12,
+   "len": 1.56,
+   "scene": "s02",
+   "shot": "hand",
+   "on": "fisher",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 3.68,
+   "len": 1.49,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "fisher",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 5.17,
+   "len": 1.56,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "fisher",
+   "action": ",point",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 6.73,
+   "len": 1.44,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "rich1",
+   "action": ",point",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 8.17,
+   "len": 1.5,
+   "scene": "s04",
+   "shot": "close",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 9.67,
+   "len": 1.14,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 10.81,
+   "len": 2.23,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "fisher",
+   "action": ",raise",
+   "audio": [
+    "narr",
+    "coins"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 13.04,
+   "len": 1.55,
+   "scene": "s06",
+   "shot": "close",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "rank",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 14.59,
+   "len": 1.32,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "rank"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 15.91,
+   "len": 1.51,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "narr",
+    "boom",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.42,
+   "len": 1.14,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero",
+   "action": "raise",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 18.56,
+   "len": 1.57,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "sys",
+    "fanfare",
+    "whoosh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.13,
+   "len": 1.71,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 21.84,
+   "len": 1.52,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "murmur",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 23.36,
+   "len": 1.29,
+   "scene": "s09",
+   "shot": "close",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 24.65,
+   "len": 1.59,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 26.24,
+   "len": 1.95,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 28.19,
+   "len": 6.14,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 19,
+ "avg_cut_s": 1.81,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.012,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story40_rank_vanish",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 12,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "아무도 안 사는 상점의 마지막 물건 | 로블록스 썰 37화",
+   "description": "이 상점엔 아무도 오지 않는다.\n\n끝까지 보면 반전이 있어요.\n너라면 산다? 안 산다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "전설",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 산다야 안 산다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 상점엔 아무도 오지 않는다.\n\n너라면 산다? 안 산다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "50년 된 칼"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}
