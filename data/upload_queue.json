@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:17:08+00:00",
+ "updated": "2026-12-23T17:50:53+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1703,39 +1703,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "bsci-whatif02-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif02/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif02/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif02/thumb.png",
-   "title": "What if the Moon vanished? Tides drop below 50% | What If #2",
-   "description": "If the Moon vanished, ocean tides would shrink to less than half, nights would go dark, and Earth’s tilt could start to wobble.\n\nOnly the Sun’s tidal pull would be left, about 46% of the Moon’s, so tides drop to less than half (about a third of today’s spring tides).\nNo moonlight, no lunar eclipses, no total solar eclipses.\nThe Moon steadies Earth’s tilt. Without it, the tilt could wander chaotically: roughly 0° to 45° within millions of years, maybe up to 85° over far longer.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #3: What if the Sun vanished?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Science (Tides): the Sun’s tide-generating force is a little less than half the Moon’s; computed (Ms/Mm)(d_moon/d_sun)^3 = 0.46\n• Moon distance: 384,400 km (238,855 miles); Moon recedes about 3.8 cm (1.5 in) a year (NASA JPL)\n• Laskar et al. 1993 (Nature): without the Moon, obliquity could range chaotically from 0° to ~85°; Li & Batygin 2014 (ApJ): the 0-45° zone is crossed in a few to ~10 million years, the full range takes far longer\n\n#moondisappeared #nomoon #whatif #science #space",
-   "tags": [
-    "moon disappeared",
-    "no moon",
-    "tides",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "uploaded",
-   "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-23T16:17:08+00:00",
-   "method": "google",
-   "youtube_id": "85mtjHTDjnE",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/85mtjHTDjnE"
   },
   {
    "id": "bsci-whatif03-en",
@@ -3853,6 +3820,48 @@
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
    }
+  },
+  {
+   "id": "bsci-whatif02-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif02/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif02/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif02/thumb.png",
+   "title": "What if the Moon vanished? Tides drop below 50% | What If #2",
+   "description": "If the Moon vanished, ocean tides would shrink to less than half, nights would go dark, and Earth’s tilt could start to wobble.\n\nOnly the Sun’s tidal pull would be left, about 46% of the Moon’s, so tides drop to less than half (about a third of today’s spring tides).\nNo moonlight, no lunar eclipses, no total solar eclipses.\nThe Moon steadies Earth’s tilt. Without it, the tilt could wander chaotically: roughly 0° to 45° within millions of years, maybe up to 85° over far longer.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #3: What if the Sun vanished?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Science (Tides): the Sun’s tide-generating force is a little less than half the Moon’s; computed (Ms/Mm)(d_moon/d_sun)^3 = 0.46\n• Moon distance: 384,400 km (238,855 miles); Moon recedes about 3.8 cm (1.5 in) a year (NASA JPL)\n• Laskar et al. 1993 (Nature): without the Moon, obliquity could range chaotically from 0° to ~85°; Li & Batygin 2014 (ApJ): the 0-45° zone is crossed in a few to ~10 million years, the full range takes far longer\n\n#moondisappeared #nomoon #whatif #science #space",
+   "tags": [
+    "moon disappeared",
+    "no moon",
+    "tides",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "youtube_id": "85mtjHTDjnE",
+   "youtube_url": "https://youtube.com/shorts/85mtjHTDjnE",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-23T16:17:08+00:00",
+   "stats": {
+    "views": 100,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-23T17:51:17+00:00"
+   },
+   "locked_private": false
   }
  ]
 }
