@@ -1,0 +1,513 @@
+{
+ "series": "블록sull",
+ "episode": 36,
+ "clip_tag": "story40_rank_vanish",
+ "out_name": "story40_rank_vanish",
+ "title": "랭킹 1위가 하룻밤 사이에 사라졌다｜로블록스 스토리",
+ "title_bar": [
+  "랭킹 1위가",
+  "사라진 이유"
+ ],
+ "thumb_text": "1위의 비밀",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "받는다",
+  "버린다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "랭킹",
+  "반전",
+  "shorts"
+ ],
+ "description": "랭킹 1위가 사라지고 내 이름이 떴다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "1위",
+  "사라"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "랭킹 1위가 하룻밤 사이에 사라졌다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "murmur"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "아이디도, 집도, 기록도 전부.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "ranker",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       160,
+       160,
+       255
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     160,
+     160,
+     255
+    ]
+   },
+   "sfx": [
+    "glitch@0.5"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다음 날, 랭킹 1위에 내 이름이 떠 있었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        220,
+        120
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "fanfare"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "사라진 1위한테서 쪽지가 하나 왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "neutral",
+      "item": {
+       "color": [
+        255,
+        255,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s05",
+   "role": "rank",
+   "line": "축하해. 이제 네 차례야.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.4
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "전 1위",
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "1위는 사라지는 자리였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 일부러 게임을 계속 졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그런데 아무리 져도, 1위는 그대로였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그때 뒤에서 누군가 웃었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "ranker",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.8,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "laugh@0.45"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 1위 자리, 받는다? 버린다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "받는다면 좋아요, 버린다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

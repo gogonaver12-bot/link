@@ -1,0 +1,444 @@
+{
+ "series": "블록sull",
+ "episode": 38,
+ "clip_tag": "story42_midnight_text",
+ "out_name": "story42_midnight_text",
+ "title": "매일 밤 12시에 오는 같은 문자｜로블록스 스토리",
+ "title_bar": [
+  "매일 밤 12시",
+  "같은 문자"
+ ],
+ "thumb_text": "창밖 보지 마",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "답장한다",
+  "차단한다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "문자",
+  "반전",
+  "shorts"
+ ],
+ "description": "매일 밤 12시, 똑같은 문자가 온다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "문자",
+  "내일"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "매일 밤 열두 시, 똑같은 문자가 온다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        140,
+        220,
+        255
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s02",
+   "role": "sys",
+   "line": "지금 창밖 보지 마.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "speaker": "문자",
+   "rec": 2.12,
+   "dur": 2.12
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "장난인 줄 알고 답장을 안 했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "다음 날, 문자가 바뀌었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        80,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s05",
+   "role": "sys",
+   "line": "봤구나.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "speaker": "문자",
+   "rec": 1.6,
+   "dur": 1.6
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그날부터 창밖 가로등이 하나씩 꺼졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 160,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "powerdown"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "마지막 가로등 아래에, 내가 서 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "문자를 보낸 건, 내일의 나였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral",
+      "glow_eyes": 0.6
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s09",
+   "role": "sys",
+   "line": "도망쳐. 지금.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "speaker": "문자",
+   "rec": 1.93,
+   "dur": 1.93
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 답장한다? 차단한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "답장한다면 좋아요, 차단한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "flicker": true,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ]
+}

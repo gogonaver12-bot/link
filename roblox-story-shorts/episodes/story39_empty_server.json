@@ -1,0 +1,445 @@
+{
+ "series": "블록sull",
+ "episode": 35,
+ "clip_tag": "story39_empty_server",
+ "out_name": "story39_empty_server",
+ "title": "접속자 0명인 서버에 들어갔다｜로블록스 스토리",
+ "title_bar": [
+  "접속자 0명인",
+  "서버의 비밀"
+ ],
+ "thumb_text": "접속자 0명",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "데리고 나간다",
+  "혼자 나간다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "감동",
+  "반전",
+  "shorts"
+ ],
+ "description": "아무도 없는 서버에 혼자 들어갔다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "0명",
+  "십 년"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "접속자 0명인 서버에 들어갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "가게도, 집도, 불은 전부 켜져 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 200,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그런데 채팅창에 글자가 떴다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        120,
+        255,
+        160
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s04",
+   "role": "sys",
+   "line": "드디어 누가 왔네.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "speaker": "채팅",
+   "rec": 2.12,
+   "dur": 2.12
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "뒤를 돌아봤지만, 아무도 없었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.5
+    },
+    "dark": 0.1
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s06",
+   "role": "sys",
+   "line": "나는 여기서 십 년째 혼자 있어.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "채팅",
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "서버가 닫히던 날, 나가지 못한 플레이어였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad",
+      "pose": "sit"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "survivor",
+     "side": -0.4
+    }
+   },
+   "sfx": [],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "같이 나가자.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "survivor",
+      "pose": "touch",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "survivor",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "hero2",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "survivor",
+     "to": "hero2",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "나",
+   "rec": 1.74,
+   "dur": 1.74
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "손을 잡는 순간, 서버의 불이 하나씩 꺼졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     255,
+     255
+    ]
+   },
+   "sfx": [
+    "powerdown@0.25"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 데리고 나간다? 혼자 나간다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "데리고 나간다면 좋아요, 혼자 나간다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 5.35,
+   "dur": 5.35
+  }
+ ]
+}

@@ -1,0 +1,503 @@
+{
+ "series": "블록sull",
+ "episode": 41,
+ "clip_tag": "story45_vote_out",
+ "out_name": "story45_vote_out",
+ "title": "매일 밤 투표로 한 명을 내보내는 서버｜로블록스 스토리",
+ "title_bar": [
+  "매일 밤 투표로",
+  "한 명이 사라진다"
+ ],
+ "thumb_text": "마지막 한 표",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "나를 뽑는다",
+  "친구를 뽑는다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "우정",
+  "반전",
+  "shorts"
+ ],
+ "description": "마지막 한 표가 나한테 있었다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "투표",
+  "마지막 한 표"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 서버는 매일 밤, 투표로 한 명을 내보낸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "murmur"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s02",
+   "role": "sys",
+   "line": "오늘의 투표를 시작합니다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "leader",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     40,
+     40
+    ]
+   },
+   "sfx": [
+    "siren@0.25"
+   ],
+   "speaker": "시스템",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "표가 나랑 친구, 딱 반반으로 갈렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "point",
+      "face": "shock",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "마지막 한 표는, 나한테 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        80,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero"
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s05",
+   "role": "rank",
+   "line": "괜찮아. 나 뽑아.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "친구",
+   "rec": 2.12,
+   "dur": 2.12
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "나는 내 이름을 눌렀다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그런데 사라진 건 내가 아니었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "leader",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "leader",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       50,
+       40
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     50,
+     40
+    ]
+   },
+   "sfx": [
+    "boom@0.5"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "자기를 뽑은 플레이어는 처음입니다. 투표 종료.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "speaker": "시스템",
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그날 이후, 이 서버에 투표는 없다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -1,
+       3
+      ],
+      "face_to": 20,
+      "face": "laugh"
+     },
+     {
+      "who": "friend",
+      "at": [
+       1.2,
+       3.5
+      ],
+      "face_to": -20,
+      "face": "laugh",
+      "pose": "wave"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 나를 뽑는다? 친구를 뽑는다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "나를 뽑는다면 좋아요, 친구를 뽑는다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 5.35,
+   "dur": 5.35
+  }
+ ]
+}
