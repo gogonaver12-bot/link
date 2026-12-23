@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:32:36+00:00",
+ "updated": "2026-12-23T18:32:51+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1877,33 +1877,6 @@
     "what if",
     "science",
     "space",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
-   "id": "bsci-whatif09-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif09/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif09/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif09/thumb.png",
-   "title": "What if all the ice melted? Seas rise 215 ft | What If #9",
-   "description": "If all the ice on land melted, sea level would rise about 215 feet (66 m), enough to swallow a 22-story building.\n\nAntarctica alone holds about 58 m of sea level, Greenland about 7.4 m, mountain glaciers about 0.3 m.\nCoastal cities around the world would flood. Estimates range from about 215 to 230 ft (66-70 m).\nFloating sea ice barely matters: it already displaces its own weight in water. A full melt would take thousands of years.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #10: What if you traveled at light speed?\n\nSubscribe so you never miss the next one.\n\nSources\n• NSIDC Ice Sheet Quick Facts: Greenland ice sheet ~7.4 m (24 ft), Antarctic ice sheet ~58 m (190 ft) of sea level; Farinotti et al. 2019 (Nature Geoscience): glaciers ~0.32 m\n• USGS: melting all glaciers and ice caps would raise sea level ~70 m (230 ft); National Geographic: ~216 ft, taking 5,000+ years\n• Archimedes: floating ice (0.917 g/cm3 in 1.025 g/cm3 seawater) already displaces its own weight, so melting sea ice barely changes sea level\n\n#allicemelted #sealevelrise #whatif #science #space",
-   "tags": [
-    "all ice melted",
-    "sea level rise",
-    "antarctica",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
     "pixel art",
     "science shorts"
    ],
@@ -4014,6 +3987,39 @@
    "youtube_id": "XSITDJ22ZG4",
    "locked_private": false,
    "youtube_url": "https://youtube.com/shorts/XSITDJ22ZG4"
+  },
+  {
+   "id": "bsci-whatif09-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif09/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif09/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif09/thumb.png",
+   "title": "What if all the ice melted? Seas rise 215 ft | What If #9",
+   "description": "If all the ice on land melted, sea level would rise about 215 feet (66 m), enough to swallow a 22-story building.\n\nAntarctica alone holds about 58 m of sea level, Greenland about 7.4 m, mountain glaciers about 0.3 m.\nCoastal cities around the world would flood. Estimates range from about 215 to 230 ft (66-70 m).\nFloating sea ice barely matters: it already displaces its own weight in water. A full melt would take thousands of years.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #10: What if you traveled at light speed?\n\nSubscribe so you never miss the next one.\n\nSources\n• NSIDC Ice Sheet Quick Facts: Greenland ice sheet ~7.4 m (24 ft), Antarctic ice sheet ~58 m (190 ft) of sea level; Farinotti et al. 2019 (Nature Geoscience): glaciers ~0.32 m\n• USGS: melting all glaciers and ice caps would raise sea level ~70 m (230 ft); National Geographic: ~216 ft, taking 5,000+ years\n• Archimedes: floating ice (0.917 g/cm3 in 1.025 g/cm3 seawater) already displaces its own weight, so melting sea ice barely changes sea level\n\n#allicemelted #sealevelrise #whatif #science #space",
+   "tags": [
+    "all ice melted",
+    "sea level rise",
+    "antarctica",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T18:32:51+00:00",
+   "method": "google",
+   "youtube_id": "AODFPOKjndQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/AODFPOKjndQ"
   }
  ]
 }
