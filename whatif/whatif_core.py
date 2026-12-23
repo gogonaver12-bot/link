@@ -164,7 +164,167 @@ def ff_video(lang):
     return (['-i', wm_png(lang)],
             ['-filter_complex', '[0:v]scale=1080:1920:flags=neighbor[v];[v][2:v]overlay=0:0:format=auto[o]', '-map', '[o]', '-map', '1:a'])
 
+
+# ---------- STYLE v2 (12-23, growth/rules.json common.ref_reel_infocard) — #31부터 ----------
+# 편 모듈에 STYLE = 'v2' 를 넣으면 frame_v2 가 쓰인다. 1~30편은 그대로.
+# 모듈이 더 정하는 것:
+#   TX[lang]: t1 (위 작은 제목 줄, 1배 33칸/한글 16자), t2 (큰 숫자 줄, 2배 16칸/한글 8자, '{n}' 자리에 카운트업 숫자),
+#             next (다음 편 짧은 제목, 2배 16칸)
+#   HOOK_NUM = {'en': (값, 소수자리), 'ko': (값, 소수자리)}   첫 1.6초 0 → 값 카운트업
+#   CAPS = {'en': [(시작, 끝, '문장'), ...], 'ko': [...]}     0.2~28.6초. 엔진이 2~4단어 덩어리로 잘라 차례로 보여 줌.
+#          숫자 낀 낱말은 주황 덩어리로 따로. 한국어판은 아래에 같은 시각의 영어 덩어리를 작게.
+#   그림 핵심은 그림 y 80~179 (글자층 y 120~269). 그림 y 208 아래는 엔진이 어둡게 눌러 비워 둠(배경 움직임만 은은히).
+#   장면 안 글자(ctx.text)는 글자층 y 120~262 안에만. 위 제목·자막 자리는 엔진이 씀.
+NAVY = (14, 16, 44); V2_ORANGE = (255, 138, 42); V2_YELLOW = (255, 216, 90)
+T_PILL = 28.6
+CAP_Y = 266; SUB_Y = 302; TITLE_Y1 = 62; TITLE_Y2 = 80; BRAND_Y = 44
+_CAPC = {}
+UNITS = {'mi', 'miles', 'mile', 'ft', 'feet', 'foot', 'km', 'm', 'mph', 'km/h', 'x', '%', 'tons', 'tonnes', 'years', 'year', 'days', 'day', 'hours', 'hour',
+         'minutes', 'minute', 'min', 'seconds', 'second', 's', '°f', '°c', 'billion', 'million', 'trillion', 'quadrillion', 'times', 'lbs', 'pounds', 'kg',
+         'g', 'atm', 'bar', 'psi', 'inches', 'in', 'yards', 'light-years', 'ly', 'mb', 'kb', 'wide', 'tall', 'deep', 'thick', 'high', 'long', 'up', 'away', 'old'}
+
+def _cap_w(s, scale=2):
+    return UNI.getlength(s) * scale
+
+def cap_chunks(lang):
+    """CAPS[lang] → [(t0, t1, text, is_num)]. 2~4단어, 2배 글씨로 한 줄(약 256px) 안."""
+    if lang in _CAPC: return _CAPC[lang]
+    out = []
+    for (a, b, line) in getattr(EP, 'CAPS', {}).get(lang, []):
+        toks = line.split(); groups = []; cur = []
+        i = 0
+        while i < len(toks):
+            tk = toks[i]
+            if any(ch.isdigit() for ch in tk):
+                num = [tk]
+                if i + 1 < len(toks) and toks[i + 1].lower().strip('.,!?') in UNITS and _cap_w(' '.join(num + [toks[i + 1]])) <= 256:
+                    num.append(toks[i + 1]); i += 1
+                if len(cur) == 1 and len(cur[0]) <= 3 and _cap_w(' '.join(cur + num)) <= 256:
+                    num = cur + num; cur = []
+                if cur: groups.append((cur, False)); cur = []
+                groups.append((num, True)); i += 1; continue
+            if cur and (len(cur) >= (4 if lang == 'en' else 3) or _cap_w(' '.join(cur + [tk])) > 256):
+                groups.append((cur, False)); cur = []
+            cur.append(tk); i += 1
+        if cur: groups.append((cur, False))
+        # 짧은 꼬리 한 낱말은 앞에 붙이기
+        if len(groups) > 1 and len(groups[-1][0]) == 1 and not groups[-1][1] and _cap_w(' '.join(groups[-2][0] + groups[-1][0])) <= 256:
+            g = groups.pop(); groups[-1] = (groups[-1][0] + g[0], groups[-1][1])
+        wts = [len(' '.join(g)) + 6 for g, _ in groups]; tot = sum(wts); t = a
+        for (g, isn), w in zip(groups, wts):
+            d = (b - a) * w / tot; out.append((t, t + d, ' '.join(g), isn)); t += d
+    _CAPC[lang] = out
+    return out
+
+def cap_at(lang, t):
+    for (a, b, s, isn) in cap_chunks(lang):
+        if a <= t < b: return a, b, s, isn
+    return None
+
+def _v2_title(ctx, t, th):
+    L = ctx.L; lay = ctx.lay
+    ctx.text(f'BIT SCIENCE · WHAT IF #{EP.N}' if L == 'en' else f'만약에 #{EP.N}', BRAND_Y, (140, 146, 200))
+    t1, t2 = ctx.TX['t1'], ctx.TX['t2']
+    if '{n}' in t2:
+        v, dec = EP.HOOK_NUM[L]
+        if th is not None and 0 <= th < 1.6: k = eob(th / 1.6)
+        elif th is not None and th < 0: k = 1 - ease((th + 1.2) / 1.0)      # 반복 이음새: 끝에서 0으로 감겨 처음 카운트업과 이어짐
+        else: k = 1.0
+        n = v * k
+        t2 = t2.replace('{n}', f'{n:,.{dec}f}')
+    d = ImageDraw.Draw(lay)
+    d.rectangle([0, TITLE_Y1 - 6, TW, TITLE_Y2 + 38], fill=NAVY + (150,))
+    ctx.text(t1, TITLE_Y1, WHITE)
+    ctx.text(t2, TITLE_Y2, V2_ORANGE, 2)
+
+def _v2_caption(ctx, t):
+    c0 = cap_at(ctx.L, t)
+    if not c0: return
+    a, b, s, isn = c0
+    sc = 2 if _cap_w(s) <= 256 else 1
+    w = _cap_w(s, sc); pop = 2 if t - a < 0.07 else 0
+    d = ImageDraw.Draw(ctx.lay); bh = 16 * sc + 6
+    x0 = (TW - w) / 2 - 7; y0 = CAP_Y - 3 + (0 if sc == 2 else 8) - pop
+    d.rounded_rectangle([x0, y0, x0 + w + 14, y0 + bh], radius=6, fill=(8, 8, 26, 200))
+    ctx.text(s, y0 + 2, V2_ORANGE if isn else WHITE, sc)
+    if ctx.L != 'en':
+        e = cap_at('en', t)
+        if e and UNI.getlength(e[2]) <= 262:
+            ctx.text(e[2], SUB_Y, (190, 196, 230))
+
+def _v2_end(ctx, t):
+    L = ctx.L; u = t - T_PILL; d = ImageDraw.Draw(ctx.lay)
+    a = min(1, u / 0.25); kp = ctx.kp
+    s = 'Subscribe + Comment' if L == 'en' else '구독 + 댓글'
+    w = UNI.getlength(s) * 1 + 34; bs = 1 + 0.06 * kp
+    bw, bh = w * bs, 26 * bs; bx = (TW - bw) / 2; by = 214 - (bh - 26) / 2 + (1 - a) * 10
+    d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=13, fill=V2_ORANGE + (int(255 * a),), outline=(10, 6, 24, int(255 * a)), width=2)
+    if a > 0.5: ctx.text(s, by + bh / 2 - 8, WHITE)
+    if u > 0.3:
+        ctx.text('Comment NEXT · sources pinned' if L == 'en' else "댓글에 '다음' · 출처는 고정 댓글", 246, V2_YELLOW)
+
+def _zoom(arr, z, cx=None, cy=None):
+    if z <= 1.0001: return arr
+    h, w = arr.shape[:2]; cx = w / 2 if cx is None else cx; cy = h / 2 if cy is None else cy
+    ys = np.clip(((np.arange(h) - cy) / z + cy).astype(int), 0, h - 1); xs = np.clip(((np.arange(w) - cx) / z + cx).astype(int), 0, w - 1)
+    return arr[ys][:, xs]
+
+def frame_v2(fi):
+    t = fi / FPS
+    kp = kick_pulse(t, AUDIO_EV['kick'])
+    img = np.zeros((H, W, 3)); img[:] = NAVY
+    lay = Image.new('RGBA', (TW, TH), (0, 0, 0, 0))
+    ctx = Ctx(t=t, kp=kp, img=img, lay=lay, TX=EP.TX[LANG], L=LANG, u=0.0, dur=0.0, th=t)
+    su = None; th = None
+    if t < T_HOOK or t >= T_LOOP:
+        th = t if t < T_HOOK else t - DUR; ctx.th = th; ctx.u = th; ctx.mode = 'hook'
+        EP.hook_art(ctx)
+        if t < T_HOOK: su = t + 9
+        if t >= T_LOOP: su = t - T_LOOP
+    elif t < T_CTA:
+        for (a, b, fn) in EP.SCENES:
+            if a <= t < b:
+                ctx.u, ctx.dur = t - a, b - a; ctx.mode = 'scene'; fn(ctx); su = t - a; break
+    else:
+        u = t - T_CTA; ctx.u = u; ctx.mode = 'cta'; ctx.th = t - DUR; su = u
+        (getattr(EP, 'cta_art', None) or EP.hook_art)(ctx)
+    # 아래 35% 눌러 비우기(그림 y 208 아래), 위 제목 자리 살짝 어둡게
+    ramp_rows = np.clip((np.arange(H) - 200) / 14.0, 0, 1)[:, None, None]
+    img[:] = img * (1 - 0.72 * ramp_rows) + np.array(NAVY) * 0.72 * ramp_rows
+    # 장면 바뀜: 0.28초 페이드 + 살짝 커지기
+    z = 1.0
+    if su is not None and su < 0.28:
+        e = ease(su / 0.28); z = 1 + 0.06 * (1 - e)
+        img[:] = img * (0.35 + 0.65 * e) + np.array(NAVY) * (0.65 * (1 - e))
+    if t >= T_CTA:
+        ctx.text(f'Next: WHAT IF #{EP.N + 1}' if LANG == 'en' else f'다음 만약에 #{EP.N + 1}', BRAND_Y, (140, 146, 200))
+        d = ImageDraw.Draw(lay); d.rectangle([0, TITLE_Y1 - 6, TW, TITLE_Y2 + 38], fill=NAVY + (150,))
+        ctx.text(ctx.TX['next'], TITLE_Y2 - 8, V2_ORANGE, 2)
+    else:
+        _v2_title(ctx, t, th if t < T_HOOK or t >= T_LOOP else None)
+        if t < T_PILL: _v2_caption(ctx, t)
+    if T_PILL <= t < T_LOOP: _v2_end(ctx, t)
+    a = np.clip(img, 0, 255).astype(np.uint8)
+    art = Image.fromarray(a).resize((540, 960), Image.NEAREST)
+    if z > 1.0001: art = Image.fromarray(_zoom(np.array(art), z, 270, 300))
+    art = art.convert('RGBA')
+    art.alpha_composite(lay.resize((540, 960), Image.NEAREST))
+    return np.array(art.convert('RGB'))
+
+def timeline_v2(lang):
+    cuts = [T_HOOK] + [a for (a, b, fn) in EP.SCENES[1:]] + [T_CTA]
+    return {'spans': [[round(a, 3), round(b, 3), s] for (a, b, s, _) in cap_chunks(lang)], 'cuts': cuts}
+
+def lint_v2(lang):
+    """자막 덩어리가 너무 빠르거나(0.3초 미만) 길면(1.2초 초과) 알려 줌."""
+    bad = []
+    for (a, b, s, isn) in cap_chunks(lang):
+        if b - a < 0.3 or b - a > 1.6: bad.append((round(a, 2), round(b - a, 2), s))
+    tw = [k for k in ('t1',) if UNI.getlength(EP.TX[lang][k]) > 262] + [k for k in ('t2', 'next') if UNI.getlength(EP.TX[lang][k].replace('{n}', '0' * 6)) * 2 > 262]
+    return {'chunks': len(cap_chunks(lang)), 'bad_chunks': bad, 'too_wide': tw}
+
 def frame(fi):
+    if getattr(EP, 'STYLE', '') == 'v2': return frame_v2(fi)
     t = fi / FPS
     kp = kick_pulse(t, AUDIO_EV['kick'])
     img = np.zeros((H, W, 3)); lay = Image.new('RGBA', (TW, TH), (0, 0, 0, 0))
@@ -235,7 +395,7 @@ def render(modname, lang, out_mp4):
     wav = out_mp4[:-4] + '.wav'; build_audio(wav)
     NF = int(DUR * FPS)
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '540x960', '-r', str(FPS), '-i', '-',
-                          '-i', wav] + ff_video(lang)[0] + ff_video(lang)[1] + ['-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100',
+                          '-i', wav] + ff_video(lang)[0] + ff_video(lang)[1] + ['-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false', '-ar', '44100',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                           '-shortest', '-movflags', '+faststart', out_mp4], stdin=subprocess.PIPE)
     with Pool(4, initializer=_init, initargs=(modname, lang)) as pool:
@@ -255,13 +415,16 @@ def package(modname, outdir):
     res = {}
     for lang, vid, txt in (('en', 'video_en.mp4', 'upload_en.txt'), ('ko', 'video.mp4', 'upload.txt')):
         render(modname, lang, os.path.join(outdir, vid))
+        if getattr(EP, 'STYLE', '') == 'v2':
+            json.dump(timeline_v2(lang), open(os.path.join(outdir, vid[:-4] + '_timeline.json'), 'w'), ensure_ascii=False)
         o = meta.build(EP.META[lang])
         with open(os.path.join(outdir, txt), 'w', encoding='utf-8') as f:
             f.write(o['title'] + '\n\n' + o['description'] + '\n\n태그: ' + ', '.join(o['tags']) + '\n고정 댓글: ' + o['pinned_comment']
                     + '\n관련 동영상: ' + o['related_video'] + '\n올릴 시간(KST): ' + ' 또는 '.join(o['post_time_kst']) + ' · 아동용 아님\n')
         json.dump(o['settings'], open(os.path.join(outdir, 'upload_settings_en.json' if lang == 'en' else 'upload_settings.json'), 'w'), ensure_ascii=False, indent=1)
         res[lang] = {'growth': check_growth.check(os.path.join(outdir, vid), 'beatscience'), 'title_score': o['title_score']['score']}
-        if lang == 'en': still(modname, 'en', 0.6, os.path.join(outdir, 'thumb.png'))
+        if lang == 'en': still(modname, 'en', getattr(EP, 'THUMB_T', 0.6) if getattr(EP, 'STYLE', '') != 'v2' else getattr(EP, 'THUMB_T', 2.0), os.path.join(outdir, 'thumb.png'))
+        if getattr(EP, 'STYLE', '') == 'v2': res[lang]['lint_v2'] = lint_v2(lang)
     res['facts'] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in getattr(EP, 'FACTS', {}).items()}
     res['checks'] = getattr(EP, 'CHECKS', [])
     json.dump(res, open(os.path.join(outdir, 'check.json'), 'w'), ensure_ascii=False, indent=1)
