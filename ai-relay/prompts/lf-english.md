@@ -1,5 +1,5 @@
 You are a native American English script editor for top science YouTube channels (style of Animagraffs, Jared Owen, Real Engineering). Review this 10-minute narration for: unnatural or non-native phrasing, words a TTS voice may mispronounce, sentences too long to follow by ear, and weak spots where viewers may click away. Do NOT change facts or numbers.
-Return: (1) a table of at most 15 specific fixes: original phrase, suggested phrase, reason; (2) a 1-10 score for hook strength, clarity, and pacing with one sentence each; (3) three title ideas under 60 characters that are accurate (not clickbait lies).
+Keep the answer under 300 words. Return: (1) at most 8 fixes as 'original -> suggested (reason)'; (2) scores 1-10 for hook, clarity, pacing, one short sentence each; (3) three accurate title ideas under 60 characters.
 
 NARRATION:
 [How a Car Works]

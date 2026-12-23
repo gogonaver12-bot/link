@@ -1,6 +1,6 @@
 You are a strict automotive engineering fact-checker for an English YouTube explainer video "How a Car Works". Check EVERY sentence below for technical accuracy and misleading simplification. Context the narration is based on (dimensions are from the animated models): 4-cylinder engine, bore 86 mm, stroke 86 mm, 2,000 rpm. Turbo modeled on a Garrett G25-550 (compressor exducer 60 mm, max 185,000 rpm), boost 0.5 bar, compressor efficiency 0.72 assumed, intercooler effectiveness 0.7 assumed. Clutch: 300 Nm engine, safety factor 1.3, friction coefficient 0.3, mean radius 0.1 m, 2 friction faces, disc 240 mm, release bearing travel 8 mm to plate lift 2 mm. Gearbox ratios Toyota W51: 3.625, 2.043, 1.394, 1.000, 0.802. Brake: pedal lever about 4.4:1, caliper piston area 4x master area. Car 1,500 kg at 100 km/h.
 
-Return a markdown table with columns: line (quote 6-10 words), verdict (OK / FIX / RISKY), problem, corrected sentence. List only FIX and RISKY rows, then one line "All other lines OK." Be concise. Do not rewrite style, only accuracy.
+Keep your answer SHORT (under 300 words). Output only a list of at most 8 items, each: quoted 5-8 words of the line, then FIX or RISKY, then a one-sentence reason and a corrected version. Then one line: 'All other lines OK.' Accuracy only, not style.
 
 NARRATION:
 [How a Car Works]
