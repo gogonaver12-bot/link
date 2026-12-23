@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c0912">
+<title>잿빛 맹세 — Ashen Oath</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div class="tl">
+    <div id="hp"><div class="ghost"></div><div class="fill"></div><span id="hptext"></span></div>
+    <div class="row2"><div id="pips"></div><div class="abs"><div class="ab" id="ab-skill"></div><div class="ab" id="ab-cast"></div></div></div>
+  </div>
+  <div class="tc"><div id="roomname"></div><div class="sub"><span id="roomcount"></span><span id="wave"></span></div></div>
+  <div class="tr"><div id="boons"></div></div>
+  <div id="boss"><div class="name"></div><div class="bar"><div class="ghost"></div><div class="fill"></div><i class="mark"></i></div></div>
+  <div id="combo"><div class="n">0</div><div class="lbl">연격</div><div class="w"></div></div>
+  <div id="hint"></div>
+  <button id="pausebtn" aria-label="일시정지"><i></i><i></i></button>
+</div>
+<div id="dmg"></div>
+<div id="banner"><div class="big"></div><div class="small"></div></div>
+
+<div id="touch">
+  <div class="stick-zone"></div>
+  <div class="stick"><div class="knob"></div></div>
+  <div class="btns">
+    <button data-act="attack" class="b-atk">공격</button>
+    <button data-act="dodge" class="b-dodge">회피</button>
+    <button data-act="heavy" class="b-heavy">강공</button>
+    <button data-act="parry" class="b-parry">막기</button>
+    <button data-act="skill" class="b-skill">회오리</button>
+    <button data-act="cast" class="b-cast">룬탄</button>
+  </div>
+</div>
+
+<div id="boon" class="modal"><div class="ttl">맹세를 고르라</div><div class="cards"></div><div class="foot">하나를 고르면 출구가 열린다</div></div>
+
+<div id="pause" class="modal">
+  <div class="panel">
+    <div class="ttl">멈춤</div>
+    <label>전체 음량 <input type="range" id="vol-master" min="0" max="1" step="0.05" value="0.8"></label>
+    <label>음악 <input type="range" id="vol-music" min="0" max="1" step="0.05" value="0.7"></label>
+    <label>효과음 <input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="0.9"></label>
+    <label class="chk"><input type="checkbox" id="opt-shake" checked> 화면 흔들림</label>
+    <div class="btnrow"><button id="resume" class="btn primary">계속하기</button><button id="quit" class="btn">처음으로</button></div>
+    <div class="keys" id="pausekeys"></div>
+  </div>
+</div>
+
+<div id="end" class="modal"><div class="panel">
+  <div class="ttl" id="endttl"></div><div class="sub" id="endsub"></div>
+  <div class="stats" id="endstats"></div>
+  <div class="btnrow"><button id="retry" class="btn primary">다시 도전</button><button id="totitle" class="btn">처음으로</button></div>
+</div></div>
+
+<div id="title" class="show">
+  <div class="logo"><div class="kr">잿빛 맹세</div><div class="en">ASHEN&nbsp;OATH</div><div class="line"></div></div>
+  <div class="tag">무너진 지하 묘지, 마지막 룬 기사의 맹세</div>
+  <button id="start" class="btn primary big">시작</button>
+  <div id="record"></div>
+  <div id="controls"></div>
+</div>
+<div id="fade" class="on"></div>
+<div id="loading"><div class="spin"></div><div>불러오는 중</div></div>
+<div id="err"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
