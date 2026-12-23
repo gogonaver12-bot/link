@@ -1,0 +1,35 @@
+엘리베이터는 왜 안 무거울까? | 원리 #36
+
+다음 원리: 에니그마는 어떻게 암호를 만들었을까?
+
+엘리베이터 반대편에는 '균형추'가 매달려 있습니다. 차(카)와 추는 같은 로프의 양 끝에 걸려 꼭대기 도르래를 넘어갑니다.
+추 무게는 카 무게 + 정원의 40~50%. 그래서 모터는 전체 무게가 아니라 둘의 '차이'만 들면 됩니다. (그림: 카 1,200kg 가정, 정원 1,000kg → 추 1,650kg, 꽉 차도 차이 550kg)
+로프는 도르래에 감기지 않고, 홈에 꽉 낀 로프와 도르래 사이 마찰(트랙션)로 움직입니다.
+내가 위로 올라가면 추는 아래로 내려가요.
+안전장치: 로프는 보통 4~8가닥이고 한 가닥으로도 카를 버팁니다. 너무 빨라지면 조속기가 로프를 붙잡아 카 아래 쐐기가 레일을 꽉 물고, 정전되면 스프링 브레이크가 도르래를 잡습니다. 맨 밑 피트에는 완충기가 있어요.
+
+HOW A TRACTION ELEVATOR WORKS
+The car and a counterweight hang on the same steel ropes over a motor-driven sheave. The counterweight equals the car plus 40-50% of the rated load, so the motor lifts only the difference. Friction in the sheave grooves drives the ropes. Overspeed governor, safety wedges, spring brake and pit buffers keep it safe.
+
+이해를 돕기 위해 단순화한 그림입니다(3개 층 예시 건물, 1:1 로핑, 기계실 방식, 카 무게 1,200kg과 로프 6가닥은 가정, 과속 장면은 연출). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 균형추 = 카 무게 + 정원의 40~50%: https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html
+• 균형추는 카 무게 + 정원의 40~50%, 로프와 도르래 사이 마찰이 트랙션, 브레이크는 스프링으로 걸리고 전기로 풀림(정전 시 걸림), 피트 완충기: https://en.wikipedia.org/wiki/Elevator
+• 로프는 보통 4~8가닥, 한 가닥으로도 카와 추를 버팀, 과속하면 세이프티가 레일을 잡음: https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm
+• 조속기가 정해진 속도를 넘으면 조속기 로프를 붙잡고, 멈춘 로프가 카의 레버를 당겨 비상정지장치가 레일을 잡음: https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html
+• 레버가 쐐기를 들어 올려 쐐기가 가이드 레일을 물음: https://www.firgelliauto.com/blogs/mechanisms/otis-stop-for-elevator-cars
+• 1명 75kg, 정원 1,000kg = 13명(EN 81-20 표 6): https://elevatorworld.com/article/rated-load-and-maximum-available-car-area
+• 1,000kg를 1명 75kg로 나누면 약 13명: 1000/75
+• 그림의 추 무게(카 1,200kg 가정 + 정원 1,000kg의 45%): 1200+0.45×1000
+• 꽉 찼을 때 모터가 들 차이(카 1,200 + 1,000 - 추 1,650): 1200+1000-1650
+• 추가 없다면 꽉 찬 카 무게(가정): 1200+1000
+• 추와 딱 균형이 되는 사람 수(450kg / 75kg): 0.45×1000/75
+• 느린 화면 1/4 속도(실제 1.0m/s, 화면 0.25m/s): 1.0/0.25
+• 실제 속도 구간: 한 마디(72bpm, 3.33초)에 카가 3.33m 이동(1.0m/s, 속도는 예시): 1.0×60/72×4
+• 반전 구간 평균 1m/s(5.4m를 5.4초에 올라가 3층에 도착, 남은 1.3초는 멈춤): 5.4/5.4
+• 도르래 지름 = 로프 지름 12mm x 40배(그림 가정): 12×40
+• 그림의 구동 도르래 감김 각(약 157°, 반사 도르래 위치로 계산): 180-22.84
+
+#엘리베이터 #균형추 #작동원리 #픽셀아트 #howitworks

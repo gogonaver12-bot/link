@@ -1,0 +1,101 @@
+{
+ "loudness_lufs": -14.4,
+ "true_peak_db": -1.7,
+ "frames": 1199,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "50×11 기어비",
+   "calc": "50/11",
+   "value": 4.545
+  },
+  {
+   "claim": "34×32 기어비",
+   "calc": "34/32",
+   "value": 1.062
+  },
+  {
+   "claim": "50×11에서 페달 1바퀴에 가는 거리(m)",
+   "calc": "50/11*2.105",
+   "value": 9.568
+  },
+  {
+   "claim": "34×32에서 페달 1바퀴에 가는 거리(m)",
+   "calc": "34/32*2.105",
+   "value": 2.237
+  },
+  {
+   "claim": "같은 바퀴 힘을 낼 때 50×11이 34×32보다 페달에 드는 힘 배수(이상적, 크랭크 길이 같음)",
+   "calc": "(50/11)/(34/32)",
+   "value": 4.278
+  },
+  {
+   "claim": "100m 갈 때 페달 바퀴 수: 34×32",
+   "calc": "100/(34/32*2.105)",
+   "value": 44.711
+  },
+  {
+   "claim": "100m 갈 때 페달 바퀴 수: 50×11",
+   "calc": "100/(50/11*2.105)",
+   "value": 10.451
+  },
+  {
+   "claim": "바퀴 수 × 힘(34×32의 힘 = 1): 50×11",
+   "calc": "100/(50/11*2.105)*(50/11)/(34/32)",
+   "value": 44.711
+  },
+  {
+   "claim": "실제 속도 구간 케이던스(rpm): 크랭크 1바퀴 = 90bpm 2박(예시)",
+   "calc": "60/(2*60/90)",
+   "value": 45.0
+  },
+  {
+   "claim": "케이던스 45rpm, 50×11일 때 속도(km/h)",
+   "calc": "45*50/11*2.105*60/1000",
+   "value": 25.834
+  },
+  {
+   "claim": "1/2 속도 (크랭크 1바퀴 = 4박 vs 실제 2박, 90bpm)",
+   "calc": "(4*60/90)/(2*60/90)",
+   "value": 2.0
+  },
+  {
+   "claim": "1/4 속도 (크랭크 1바퀴 = 8박 vs 실제 2박, 90bpm)",
+   "calc": "(8*60/90)/(2*60/90)",
+   "value": 4.0
+  },
+  {
+   "claim": "50T 체인링 피치원 지름(mm) = 12.7 / sin(3.6°), sin(3.6°) = 0.062791",
+   "calc": "12.7/0.062791",
+   "value": 202.258
+  },
+  {
+   "claim": "11T 톱니 피치원 지름(mm) = 12.7 / sin(16.36°), sin(16.36°) = 0.281733",
+   "calc": "12.7/0.281733",
+   "value": 45.078
+  },
+  {
+   "claim": "700×25C 바깥 반지름(mm)",
+   "calc": "2105/(2*3.14159)",
+   "value": 335.021
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.05,
+  "kick_offset_ms": -8.2,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.44,
+  "shot_min_s": 2.67,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}
