@@ -133,7 +133,11 @@ export function createFX(scene) {
           float fill = step(vD, uP);
           float front = (1.0 - smoothstep(0.0, 0.035, abs(vD - uP))) * step(0.02, uP);
           float rim = smoothstep(0.9, 0.995, vD);
-          a = 0.1 + fill * 0.32 + rim * 0.75 + front * 0.8 + edgeS * 0.6;
+          float soft = 0.06 + fill * 0.22;
+          vec3 cN = uC / max(1.0, max(uC.r, max(uC.g, uC.b)));
+          float hard = rim * 0.75 + front * 0.8 + edgeS * 0.6 + uA * (0.5 + 0.2 * sin(uT * 60.0));
+          gl_FragColor = vec4((cN * soft + uC * hard) * uFade, 1.0);
+          return;
         }
         a += uA * (0.9 + 0.3 * sin(uT * 60.0));
         gl_FragColor = vec4(uC * a * uFade, 1.0);

@@ -175,4 +175,6 @@ body.touch.playing #touch { display: block; }
   .card .nm { margin: 4px 0; font-size: 17px; } .card .ds { font-size: 12.5px; } .card .st { margin-top: 6px; }
   #boon .cards { gap: 10px; } #hint { font-size: 12px; bottom: calc(250px + var(--sab)); }
   #boss { bottom: calc(250px + var(--sab)); }
+  #hud .tc { top: calc(96px + var(--sat)); left: calc(16px + var(--sal, 0px)); transform: none; text-align: left; }
+  #hud .tc .sub { justify-content: flex-start; }
 }

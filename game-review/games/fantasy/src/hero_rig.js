@@ -642,7 +642,7 @@ function buildModel(B) {
   };
   const runeMats = []; const runeCache = new Map();
   const runeMat = (k = 2.4) => { if (runeCache.has(k)) return runeCache.get(k); const m = glow(PAL.rune, k); m.userData.k = k; runeMats.push(m); runeCache.set(k, m); return m; };
-  const hiMat = glow(0xffffff, 1.6);
+  const hiMat = glow(0xffffff, 0.95);
   const OL = 0.02;
   const add = (parent, geo, mat, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1], ol = OL) => {
     const m = new THREE.Mesh(geo, mat);
