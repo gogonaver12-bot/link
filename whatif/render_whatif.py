@@ -550,8 +550,9 @@ if __name__ == '__main__':
     if len(sys.argv) > 2:
         Image.fromarray(frame(int(sys.argv[2]))).save(out); sys.exit()
     NF = int(dur * FPS)
+    import whatif_core as _wc
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '540x960', '-r', str(FPS), '-i', '-',
-                          '-i', os.path.join(HERE, f'whatif01_{LANG}.wav'), '-vf', 'scale=1080:1920:flags=neighbor',
+                          '-i', os.path.join(HERE, f'whatif01_{LANG}.wav')] + _wc.ff_video(LANG)[0] + _wc.ff_video(LANG)[1] + [
                           '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                           '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)

@@ -14,7 +14,7 @@
 """
 import numpy as np, subprocess, sys, math, os, json, importlib, types
 from multiprocessing import Pool
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import chip
@@ -140,19 +140,29 @@ def _hook_texts(ctx, th):
     if ctx.TX.get('note'): ctx.text(ctx.TX['note'], 456, (110, 110, 150))
 
 WM_TEXT = {'en': 'Bit science', 'ko': '비트 머신'}
-WM_Y, WM_X, WM_ALPHA = 352, 8, 0.34   # 글자층(270x480) 기준: 아래쪽 73%, 왼쪽(쇼츠 오른쪽 버튼·맨 아래 제목 줄 피함), 은은하게
+# 공장 기본 워터마크(12-23 민님 "엄청 작게 … 있는 듯 없는 듯"): 최종 1080x1920에 원래 크기 도트 글자(16px), 아주 흐리게.
+WM_FX, WM_FY, WM_ALPHA = 40, 1418, 0.15   # 아래쪽 왼쪽(쇼츠 오른쪽 버튼·맨 아래 제목 줄 피함)
 _WM = {}
+
 def watermark(lay, lang):
-    """공장 기본 워터마크: 아래 왼쪽, 작고 반투명. 모든 편에 자동으로 들어감."""
+    """예전 호출 자리(글자층). 이제 워터마크는 ffmpeg에서 최종 해상도로 얹으므로 여기선 아무것도 안 함."""
+    return None
+
+def wm_png(lang):
+    """최종 해상도(1080x1920) 투명 PNG에 아주 작고 흐린 워터마크를 그려 경로를 돌려준다."""
     if lang not in _WM:
         t = WM_TEXT.get(lang, WM_TEXT['en'])
-        d0 = ImageDraw.Draw(Image.new('RGBA', (1, 1)))
-        w = int(d0.textlength(t, font=UNI)) + 4
-        im = Image.new('RGBA', (w, 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        d.text((2, 2), t, font=UNI, fill=(10, 6, 24, int(255 * WM_ALPHA * 0.8)))
-        d.text((1, 1), t, font=UNI, fill=(255, 255, 255, int(255 * WM_ALPHA)))
-        _WM[lang] = im
-    lay.alpha_composite(_WM[lang], (WM_X, WM_Y))
+        f = ImageFont.truetype('/usr/share/fonts/opentype/unifont/unifont.otf', 16)
+        im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.text((WM_FX + 1, WM_FY + 1), t, font=f, fill=(10, 6, 24, int(255 * WM_ALPHA * 0.6)))
+        d.text((WM_FX, WM_FY), t, font=f, fill=(255, 255, 255, int(255 * WM_ALPHA)))
+        path = os.path.join('/tmp', f'whatif_wm_{lang}.png'); im.save(path); _WM[lang] = path
+    return _WM[lang]
+
+def ff_video(lang):
+    """ffmpeg 입력/필터: 540x960 원본(0번)을 2배로 키운 뒤 워터마크 PNG(2번)를 얹는다. 오디오는 1번."""
+    return (['-i', wm_png(lang)],
+            ['-filter_complex', '[0:v]scale=1080:1920:flags=neighbor[v];[v][2:v]overlay=0:0:format=auto[o]', '-map', '[o]', '-map', '1:a'])
 
 def frame(fi):
     t = fi / FPS
@@ -225,7 +235,7 @@ def render(modname, lang, out_mp4):
     wav = out_mp4[:-4] + '.wav'; build_audio(wav)
     NF = int(DUR * FPS)
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '540x960', '-r', str(FPS), '-i', '-',
-                          '-i', wav, '-vf', 'scale=1080:1920:flags=neighbor', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100',
+                          '-i', wav] + ff_video(lang)[0] + ff_video(lang)[1] + ['-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100',
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
                           '-shortest', '-movflags', '+faststart', out_mp4], stdin=subprocess.PIPE)
     with Pool(4, initializer=_init, initargs=(modname, lang)) as pool:
