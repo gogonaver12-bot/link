@@ -107,3 +107,6 @@
 
 ## 보고(마지막 메시지)
 편마다 한 줄: 번호, 통과 여부(en/ko pass_all, title_score), 고친 주요 문제, 확신 못 한 숫자. 실패한 편이 있으면 이유.
+
+## AI 역할(12-24)
+ai-relay/roles.json. 사실 점검=role:facts, 계산=role:calc, 화면 평가=role:visual, 완성 영상 평가=role:video, 영어 다듬기=role:polish, 제목·태그=role:meta. 한 역할엔 한 AI만, 한도면 다음 AI로 자동.
