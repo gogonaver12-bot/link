@@ -218,6 +218,14 @@ def ground_truth(exe, gpu):
         ref = hr.crop((0, 0, w // 4 * 4, h // 4 * 4))
         bic = lr.resize(ref.size, Image.BICUBIC)
         lan = lr.resize(ref.size, Image.LANCZOS)
+        variants = {"ai": sr, "lanczos": lan}
+        for a in (0.2, 0.35):
+            variants[f"blend{int(a*100)}"] = Image.blend(sr, lan, a)
+        for vn, vim in variants.items():
+            res.setdefault("_variants", {}).setdefault(vn, []).append(
+                (round(psnr(ref, vim), 2), round(ssim_gray(ref, vim), 4)))
+            cx2, cy2 = ref.width // 2 - 256, ref.height // 2 - 256
+            vim.crop((cx2, cy2, cx2 + 512, cy2 + 512)).save(gt_dir / f"{p.stem}__{vn}.jpg", quality=95)
         res[p.stem] = {"ai_psnr": round(psnr(ref, sr), 2), "bicubic_psnr": round(psnr(ref, bic), 2),
                        "lanczos_psnr": round(psnr(ref, lan), 2),
                        "ai_ssim": round(ssim_gray(ref, sr), 4), "bicubic_ssim": round(ssim_gray(ref, bic), 4),
@@ -229,12 +237,41 @@ def ground_truth(exe, gpu):
             strip.paste(im.crop((cx, cy, cx + s, cy + s)), (k * (s + 4), 0))
         strip.save(gt_dir / f"{p.stem}_compare.png")
         print(f"정답비교 {p.stem}: {res[p.stem]}", flush=True)
+    for vn, rows in res.get("_variants", {}).items():
+        print(f"변형 평균 {vn}: PSNR {sum(r[0] for r in rows)/len(rows):.2f} SSIM {sum(r[1] for r in rows)/len(rows):.4f}", flush=True)
+    return res
+
+
+def judge_variants():
+    """같은 조각을 AI만 / 섞기 / 보통확대로 각각 판정 (어느 쪽인지 모델에 안 알려줌)."""
+    gt_dir = OUT / "groundtruth"
+    res = {}
+    for jp in sorted(gt_dir.glob("*__*.jpg")):
+        b = base64.b64encode(jp.read_bytes()).decode()
+        res[jp.stem] = []
+        for fn in (judge_gemini, judge_nvidia, judge_openai):
+            if len(res[jp.stem]) >= 2:
+                break
+            try:
+                verdict, who = fn([b])
+                res[jp.stem].append({"by": who, **verdict})
+            except Exception as e:
+                print(f"  {fn.__name__} 판정 실패: {short_err(e)}", flush=True)
+        print(f"판정 {jp.stem}: " + json.dumps(res[jp.stem], ensure_ascii=False)[:300], flush=True)
+    agg = {}
+    for k, vs in res.items():
+        vn = k.split("__")[1]
+        for v in vs:
+            if isinstance(v.get("score"), (int, float)):
+                agg.setdefault(vn, {}).setdefault(v["by"].split(":")[0], []).append(v["score"])
+    for vn, by in agg.items():
+        print(f"판정 평균 {vn}: " + ", ".join(f"{k} {sum(x)/len(x):.1f}" for k, x in by.items()), flush=True)
     return res
 
 
 # ------------------------------------------------ AI 판정 (제미나이·NVIDIA 독립, 막히면 OpenAI)
-JUDGE_Q = ("You are an Adobe Stock image reviewer. These are two 100% crops from one AI-upscaled image "
-           "(4x, Real-ESRGAN). Judge only upscaling quality: oversmoothing/waxy skin, halos, ringing, "
+JUDGE_Q = ("You are a strict Adobe Stock image reviewer. These are 100% crops from an image that may have been "
+           "upscaled 4x. Judge only technical quality as a reviewer would at 100% zoom: oversmoothing/waxy skin, halos, ringing, "
            "tiling seams, color shift, garbled fine texture, noise. Reply ONLY JSON: "
            '{"score":1-10,"stock_ready":true/false,"issues":["..."]}')
 
@@ -382,6 +419,10 @@ def main():
     gpu, gpus = su.detect_gpu(exe)
     summary["gpu"] = gpus
     summary["groundtruth"] = ground_truth(exe, gpu)
+    if os.environ.get("CI_LIGHT"):
+        summary["variant_judges"] = judge_variants()
+        (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), "utf-8")
+        return 0
     t = time.time()
     su.main(["--root", str(ROOT), "--no-git"])
     summary["full_run_seconds"] = round(time.time() - t, 1)
