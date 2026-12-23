@@ -1,84 +1,140 @@
 {
- "narr_style": "Say in a natural young Korean man's voice, like a tense cinematic storyteller, calm and low with a slight smirk:",
- "rank_style": "Say mockingly, like a rude snickering teenage gamer:",
- "sys_style": "Say coldly and evenly, like a game system announcer:",
+ "narr_style": "Read aloud as a warm, clear, curious documentary narrator:",
+ "rank_style": "",
+ "sys_style": "",
  "lines": [
   {
-   "id": "n1",
+   "id": "lf_intro_0",
    "role": "narr",
-   "t": 0.05,
-   "end": 4.4,
-   "text": "새 서버 첫날, 나는 큰 실수를 했다."
+   "t": 0,
+   "end": 0,
+   "text": "Right now, cruising gently at two thousand rpm, a four-cylinder engine fires about sixty-seven times every second. At full throttle, a single one of those bangs can shove its piston down with around three tons of force. And yet, all of that violence turns into one smooth push on your wheels. Then, with one foot, you take it all away again. In this video, we'll follow the power through a real car, part by part, slowed down until you can see every move."
   },
   {
-   "id": "r1",
-   "role": "rank",
-   "t": 4.6,
-   "end": 7.0,
-   "text": "야, 무료 옷이냐?"
-  },
-  {
-   "id": "n2",
+   "id": "lf_intro_1",
    "role": "narr",
-   "t": 7.2,
-   "end": 11.7,
-   "text": "기본 옷 하나로, 랭커들의 표적이 됐다."
+   "t": 0,
+   "end": 0,
+   "text": "The engine. The turbo. The clutch. The gearbox. And the brakes. Every part is drawn to real-world proportions."
   },
   {
-   "id": "n3",
+   "id": "lf_engine_0",
    "role": "narr",
-   "t": 11.8,
-   "end": 14.3,
-   "text": "매일 이어진 괴롭힘..."
+   "t": 0,
+   "end": 0,
+   "text": "Let's start inside one cylinder. This one is eighty-six millimeters wide, and the piston travels eighty-six millimeters, top to bottom. That sweeps about half a liter. Four of them make a two-liter engine. Stroke one: intake. The piston slides down, the intake valve opens, and a mist of air and fuel rushes in. Stroke two: compression. Both valves close, and the rising piston squeezes that mixture into roughly a tenth of its space. Stroke three: power. A spark ignites it, the gas burns and expands, and the piston is driven down hard. This is the only stroke that makes power."
   },
   {
-   "id": "n4",
+   "id": "lf_engine_1",
    "role": "narr",
-   "t": 14.4,
-   "end": 16.5,
-   "text": "하지만 그들은 몰랐다."
+   "t": 0,
+   "end": 0,
+   "text": "Stroke four: exhaust. The exhaust valve opens, and the piston pushes the burnt gas out. Four strokes take two full turns of the crankshaft. At two thousand rpm, the whole cycle is over in six hundredths of a second. So who opens the valves on time? The camshaft. It turns at exactly half the speed of the crank, so each valve opens once per cycle. Egg-shaped lobes press the valves open, and springs snap them shut. For a brief moment both valves are open together. Engineers call it overlap."
   },
   {
-   "id": "n5",
+   "id": "lf_engine_2",
    "role": "narr",
-   "t": 16.6,
-   "end": 21.1,
-   "text": "내가 이 도시를 만든, 서버 관리자라는 걸."
+   "t": 0,
+   "end": 0,
+   "text": "Down below, the connecting rod and crankshaft turn the up-and-down shove into rotation, the same trick as your legs on a bicycle. But only one stroke in four actually pushes. The other three coast on momentum, stored in the heavy flywheel at the end. That's why we use several cylinders. In this inline four, they fire in the order one, three, four, two. A power stroke lands every half turn, so the push never really stops."
   },
   {
-   "id": "s1",
-   "role": "sys",
-   "t": 21.3,
-   "end": 23.7,
-   "text": "관리자 명령, 실행."
-  },
-  {
-   "id": "s2",
-   "role": "sys",
-   "t": 23.9,
-   "end": 26.2,
-   "text": "가해자 전원, 영구 추방."
-  },
-  {
-   "id": "n6",
+   "id": "lf_engine_3",
    "role": "narr",
-   "t": 26.4,
-   "end": 30.9,
-   "text": "겉모습만 보고 판단하면, 이렇게 됩니다."
+   "t": 0,
+   "end": 0,
+   "text": "But notice: this engine only breathes air at normal atmospheric pressure. What if you could force more in?"
   },
   {
-   "id": "n7",
+   "id": "lf_turbo_0",
    "role": "narr",
-   "t": 31.1,
-   "end": 33.85,
-   "text": "용서한다, 절대 안 한다?"
+   "t": 0,
+   "end": 0,
+   "text": "Every exhaust stroke throws away hot, fast-moving gas. A turbocharger catches some of that wasted energy. It's two fans on one shaft. A turbine wheel sits in the exhaust. A compressor wheel sits in the intake. The proportions here come from a real performance turbo: a compressor wheel just sixty millimeters across. Exhaust spirals in through the snail-shaped housing, pushes on the turbine blades, and leaves through the middle. On the other end, the compressor grabs fresh air at its center, flings it outward, and the housing slows it down, turning speed into pressure."
   },
   {
-   "id": "n8",
+   "id": "lf_turbo_1",
    "role": "narr",
-   "t": 33.95,
-   "end": 40.35,
-   "text": "용서한다면 좋아요, 절대 안 된다면 댓글! 구독도 꾹!"
+   "t": 0,
+   "end": 0,
+   "text": "And it spins fast. This one is rated to about one hundred eighty-five thousand rpm. That's over three thousand turns every second. At that speed, the shaft doesn't touch metal at all. It floats on a thin film of pressurized engine oil. Squeezing air heats it. Half a bar of boost warms twenty-five degree air to around seventy-five degrees Celsius. So it passes through an intercooler, which brings it back to about forty. Now each breath holds about forty percent more air than without a turbo."
+  },
+  {
+   "id": "lf_turbo_2",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "More air means the engine can burn more fuel, and make more power from the same size engine. Too much boost could hurt the engine. So a wastegate, a small flap, opens at the set pressure and lets some exhaust skip the turbine. There is a catch. When you stomp on the pedal, the wheel needs a moment to spin up. That delay is turbo lag. Now the engine is stronger than ever, and it never stops spinning, even when the car is standing still. So how do you connect it to wheels that aren't moving?"
+  },
+  {
+   "id": "lf_clutch_0",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "That's the job of the clutch. It sits between the engine and the gearbox. Bolted to the crankshaft is the flywheel. Then comes the clutch disc, then the pressure plate, and a big diaphragm spring inside the cover. With your foot off the pedal, the spring clamps the disc between the flywheel and the pressure plate. Engine and gearbox now turn as one. How hard? To pass three hundred newton meters with a safety margin, a disc twenty-four centimeters across needs roughly six and a half thousand newtons of clamping force."
+  },
+  {
+   "id": "lf_clutch_1",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "That's about six hundred sixty kilograms, like nine adults standing on it. Press the pedal, and the release bearing pushes the spring's fingers in by about eight millimeters. The diaphragm acts like a lever. It pivots on a ring, so the outer edge lifts the pressure plate back only two millimeters. That leaves a gap of about one millimeter on each side of the disc. Thinner than a coin, but enough to cut the engine loose."
+  },
+  {
+   "id": "lf_clutch_2",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "Let the pedal up slowly, and the surfaces start to rub. The disc slips, friction heats the lining, and the car eases forward without stalling. Even the disc has tricks. Small coil springs in its center soak up the shocks of each power stroke. Connected or not, there's still a problem. An engine only makes useful power in a narrow range of speeds. Your wheels need far more range than that."
+  },
+  {
+   "id": "lf_gearbox_0",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "Here's a five-speed manual gearbox, cut in half. Power comes in from the clutch on the input shaft. It drives a countershaft below, and the countershaft drives the output shaft, which heads off to the wheels. Here's the surprise: the gear pairs are always meshed. The gears on the output shaft just spin freely on bearings, until one gets locked. In first gear, a small gear drives a large one. In this real gearbox, the engine turns three point six times for every turn of the output."
+  },
+  {
+   "id": "lf_gearbox_1",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "Speed goes down, but torque goes up by about the same factor, minus a little friction. That's what gets a heavy car rolling from a stop. Fourth gear is one to one. And fifth is an overdrive: the output actually spins faster than the engine, so you can cruise at low rpm. But how do you lock a gear that's spinning at a different speed without grinding? With a synchronizer. As you move the lever, a sliding sleeve first pushes a brass cone ring against the gear. Friction matches their speeds."
+  },
+  {
+   "id": "lf_gearbox_2",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "Only then can the sleeve slide over and engage the dog teeth. Synchronizers first appeared on cars in the late nineteen-twenties, so drivers no longer had to double-clutch. Real ratios, from first to fifth: three point six two, two point oh four, one point three nine, one, and zero point eight. After the gearbox, a final drive multiplies the torque again, usually by about three to four, before the power reaches the wheels. Getting a car moving is the easy part, though. Stopping it quickly takes even more force."
+  },
+  {
+   "id": "lf_brakes_0",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "Hit the brakes, and a ton and a half of car comes to a halt in seconds. Your leg alone could never do that. First, the pedal is a lever. This one multiplies your push about four times. Then a vacuum booster adds even more help. The push goes into the master cylinder, which presses on brake fluid. The fluid can't be squeezed, so the pressure travels instantly through the lines. Here's the key idea, Pascal's principle. The pressure is the same everywhere in the fluid."
+  },
+  {
+   "id": "lf_brakes_1",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "So if the caliper piston has four times the area, it pushes with four times the force. The trade-off: it moves only a quarter as far. At the wheel, the caliper squeezes two pads against a spinning iron disc. A floating caliper slides sideways, so one piston can pull the outer pad in too. And where does all that motion go? Into heat. Stopping a fifteen hundred kilo car from one hundred kilometers per hour, about sixty-two miles per hour, makes roughly five hundred eighty kilojoules of heat."
+  },
+  {
+   "id": "lf_brakes_2",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "That's the same energy as dropping the car from a thirteen-story building. Hard stops can make the discs glow red, which is why many have cooling vents inside. Brake too hard, and a wheel can lock. A skidding tire grips less, and you can't steer. So ABS watches every wheel with a speed sensor. When one starts to lock, it releases and reapplies the pressure, up to about fifteen times a second, so you can stop and steer at the same time."
+  },
+  {
+   "id": "lf_outro_0",
+   "role": "narr",
+   "t": 0,
+   "end": 0,
+   "text": "So that's the whole chain. A spark pushes a piston. Wasted exhaust spins a turbine. A spring connects the engine. Gears trade speed for force. And a little fluid, squeezed by your foot, turns all of it into heat. Every time you drive, all of this happens thousands of times a minute. If you enjoyed seeing machines slowed down like this, subscribe, and tell us in the comments which machine we should open up next."
   }
  ],
  "candidates": {
@@ -88,118 +144,14 @@
     "Charon"
    ],
    [
-    "gemini",
-    "Fenrir"
-   ],
-   [
-    "gemini",
-    "Orus"
-   ],
-   [
-    "gemini",
-    "Algenib"
-   ],
-   [
-    "gemini",
-    "Leda"
+    "edge",
+    "en-US-AndrewMultilingualNeural|-3%|+0Hz"
    ],
    [
     "edge",
-    "ko-KR-HyunsuMultilingualNeural|+0%|+0Hz"
-   ],
-   [
-    "edge",
-    "ko-KR-InJoonNeural|+5%|-2Hz"
-   ]
-  ],
-  "rank": [
-   [
-    "gemini",
-    "Puck"
-   ]
-  ],
-  "sys": [
-   [
-    "edge",
-    "ko-KR-SunHiNeural|-5%|-15Hz"
+    "en-US-BrianMultilingualNeural|-3%|+0Hz"
    ]
   ]
  },
- "sfx": [
-  [
-   0.0,
-   "whoosh",
-   -6
-  ],
-  [
-   4.5,
-   "pop",
-   -9
-  ],
-  [
-   11.75,
-   "thud",
-   -7
-  ],
-  [
-   12.95,
-   "thud",
-   -9
-  ],
-  [
-   13.25,
-   "riser",
-   -12
-  ],
-  [
-   14.35,
-   "boom",
-   -5
-  ],
-  [
-   16.45,
-   "whoosh",
-   -12
-  ],
-  [
-   21.05,
-   "glitch",
-   -10
-  ],
-  [
-   21.25,
-   "chime",
-   -6
-  ],
-  [
-   23.8,
-   "zap",
-   -10
-  ],
-  [
-   23.95,
-   "boom",
-   -4
-  ],
-  [
-   26.25,
-   "whoosh",
-   -11
-  ],
-  [
-   33.9,
-   "pop",
-   -9
-  ],
-  [
-   34.85,
-   "pop",
-   -9
-  ],
-  [
-   35.9,
-   "ding",
-   -8
-  ]
- ]
+ "sfx": []
 }
