@@ -1,108 +1,592 @@
 {
  "_about": "몸·건강 상식 과학 쇼츠(가제) 대본. say = 읽을 말, cap = 화면 자막(줄바꿈 \\n, 한 줄 12자 이하), hl = 빨강/노랑으로 칠할 말, shot = 그림 장면 이름. 끝 두 줄(share/ask)은 모든 편 공통 틀.",
- "voice": "ko-KR-InJoonNeural", "rate": "+15%",
+ "voice": "ko-KR-InJoonNeural",
+ "rate": "+15%",
  "episodes": [
-  {"id": "bs01_goosebumps", "title": ["소름이 돋는", "진짜 이유"], "bar": "마침내 밝혀진 소름의 진짜 쓸모",
-   "lines": [
-    {"say": "소름, 그냥 무서워서 돋는 줄 아셨죠?", "cap": "그냥 무서워서\n돋는 줄 알았던 소름", "hl": ["소름"], "shot": "arm_goosebumps"},
-    {"say": "털 하나마다", "cap": "털 하나마다", "hl": [], "shot": "skin_zoom"},
-    {"say": "아주 작은 근육이 붙어 있는데", "cap": "아주 작은 근육이\n붙어 있는데", "hl": ["근육"], "shot": "follicle_muscle"},
-    {"say": "추위나 공포를 느끼면", "cap": "추위나 공포를 느끼면", "hl": ["추위", "공포"], "shot": "cold_snow"},
-    {"say": "이 근육이 털을 확 잡아당겨요.", "cap": "이 근육이 털을\n확 잡아당겨요", "hl": ["잡아당겨요"], "shot": "muscle_pull"},
-    {"say": "털이 많던 우리 조상에겐", "cap": "털이 많던 조상에겐", "hl": ["조상"], "shot": "fur_ancestor"},
-    {"say": "털 사이에 공기층을 만들어 몸을 덥히고", "cap": "털 사이 공기층으로\n몸을 덥히고", "hl": ["공기층"], "shot": "air_layer"},
-    {"say": "몸을 더 커 보이게 하는 무기였죠.", "cap": "몸을 커 보이게 하는\n무기였죠", "hl": ["무기"], "shot": "puff_up"},
-    {"say": "그런데 2020년 하버드 연구에서", "cap": "그런데 2020년\n하버드 연구에서", "hl": ["2020년"], "shot": "lab_microscope"},
-    {"say": "놀라운 사실이 밝혀졌어요.", "cap": "놀라운 사실이\n밝혀졌어요", "hl": ["놀라운 사실"], "shot": "reveal_flash"},
-    {"say": "이 근육에 붙은 신경이", "cap": "이 근육에 붙은 신경이", "hl": ["신경"], "shot": "nerve_signal"},
-    {"say": "털을 만드는 줄기세포를 깨운다는 것.", "cap": "털 만드는 줄기세포를\n깨운다는 것", "hl": ["줄기세포"], "shot": "stem_cell_wake"},
-    {"say": "쥐 실험에선 추위가 오래가면 털이 더 자랐어요.", "cap": "쥐 실험에선\n추위에 털이 더 자랐어요", "hl": ["털이 더"], "shot": "hair_grow"},
-    {"say": "소름은 쓸모없는 흔적이 아니라", "cap": "소름은 쓸모없는\n흔적이 아니라", "hl": [], "shot": "skin_zoom_out"},
-    {"say": "몸의 난방 스위치였던 셈이에요.", "cap": "몸의 난방 스위치", "hl": ["난방 스위치"], "shot": "heat_switch"}
+  {
+   "id": "bs01_goosebumps",
+   "title": [
+    "소름이 돋는",
+    "진짜 이유"
    ],
-   "share": "소름 잘 돋는 친구에게 알려줘야겠네..", "ask": "진짜 처음 알았죠?",
-   "facts": [
-    {"claim": "털마다 입모근(arrector pili)이 붙어 있고 교감신경이 수축시켜 소름이 돋는다", "src": "https://www.ncbi.nlm.nih.gov/books/NBK545231/"},
-    {"claim": "2020년 하버드 Ya-Chieh Hsu 연구팀(Cell): 소름 근육에 붙은 교감신경이 모낭 줄기세포를 활성화, 쥐에서 오랜 추위에 털 성장 촉진", "src": "https://news.harvard.edu/gazette/story/2020/07/why-do-we-get-goosebumps/"}
-   ]},
-  {"id": "bs02_pruney_fingers", "title": ["물에 불은 손가락", "쭈글쭈글한 진짜 이유"], "bar": "피부가 물을 먹어서가 아니었다",
+   "bar": "쥐 실험이 밝힌 소름의 숨은 역할",
    "lines": [
-    {"say": "목욕하면 손가락이 쭈글쭈글해지죠?", "cap": "목욕하면 손가락이\n쭈글쭈글해지죠?", "hl": ["쭈글쭈글"], "shot": "bath_hand"},
-    {"say": "피부가 물을 먹어서 그런 줄 알았다면", "cap": "피부가 물을 먹어서\n그런 줄 알았다면", "hl": [], "shot": "water_soak"},
-    {"say": "사실은 신경이 일부러 만드는 거예요.", "cap": "사실은 신경이\n일부러 만드는 것", "hl": ["신경", "일부러"], "shot": "nerve_hand"},
-    {"say": "물이 닿으면 신경이 신호를 보내", "cap": "물이 닿으면\n신경이 신호를 보내", "hl": ["신호"], "shot": "signal_travel"},
-    {"say": "피부 아래 혈관을 좁혀요.", "cap": "피부 아래 혈관을\n좁혀요", "hl": ["혈관"], "shot": "vessel_narrow"},
-    {"say": "속이 줄어드니 겉 피부가 주름지는 거죠.", "cap": "속이 줄어드니\n겉 피부가 주름져요", "hl": ["주름"], "shot": "skin_fold"},
-    {"say": "그래서 손 신경이 다친 사람은", "cap": "그래서 손 신경이\n다친 사람은", "hl": ["다친"], "shot": "nerve_cut"},
-    {"say": "물에 오래 있어도 주름이 안 생겨요.", "cap": "물에 오래 있어도\n주름이 안 생겨요", "hl": ["안 생겨요"], "shot": "smooth_finger"},
-    {"say": "그럼 왜 이런 기능이 있을까요?", "cap": "왜 이런 기능이\n있을까요?", "hl": ["왜"], "shot": "question"},
-    {"say": "2013년 실험에선 쭈글한 손가락이", "cap": "2013년 실험에선\n쭈글한 손가락이", "hl": ["2013년"], "shot": "marble_test"},
-    {"say": "젖은 구슬을 더 빨리 옮겼어요.", "cap": "젖은 구슬을\n더 빨리 옮겼어요", "hl": ["더 빨리"], "shot": "marble_move"},
-    {"say": "타이어 홈처럼 물을 빼 주는 거죠.", "cap": "타이어 홈처럼\n물을 빼 주는 것", "hl": ["타이어 홈"], "shot": "tire_tread"},
-    {"say": "다만 차이가 없다는 연구도 있어 아직 연구 중이에요.", "cap": "반대 결과도 있어\n아직 연구 중", "hl": ["연구 중"], "shot": "research_page"}
+    {
+     "say": "소름, 그냥 무서워서 돋는 줄 아셨죠?",
+     "cap": "그냥 무서워서\n돋는 줄 알았던 소름",
+     "hl": [
+      "소름"
+     ],
+     "shot": "arm_goosebumps"
+    },
+    {
+     "say": "몸의 털 대부분에",
+     "cap": "몸의 털 대부분에",
+     "hl": [],
+     "shot": "skin_zoom"
+    },
+    {
+     "say": "아주 작은 근육이 붙어 있는데",
+     "cap": "아주 작은 근육이\n붙어 있는데",
+     "hl": [
+      "근육"
+     ],
+     "shot": "follicle_muscle"
+    },
+    {
+     "say": "추위나 공포를 느끼면",
+     "cap": "추위나 공포를 느끼면",
+     "hl": [
+      "추위",
+      "공포"
+     ],
+     "shot": "cold_snow"
+    },
+    {
+     "say": "이 근육이 털을 확 잡아당겨요.",
+     "cap": "이 근육이 털을\n확 잡아당겨요",
+     "hl": [
+      "잡아당겨요"
+     ],
+     "shot": "muscle_pull"
+    },
+    {
+     "say": "털이 많던 우리 조상에겐",
+     "cap": "털이 많던 조상에겐",
+     "hl": [
+      "조상"
+     ],
+     "shot": "fur_ancestor"
+    },
+    {
+     "say": "털 사이에 공기층을 만들어 몸을 덥히고",
+     "cap": "털 사이 공기층으로\n몸을 덥히고",
+     "hl": [
+      "공기층"
+     ],
+     "shot": "air_layer"
+    },
+    {
+     "say": "몸을 더 커 보이게 하는 무기였죠.",
+     "cap": "몸을 커 보이게 하는\n무기였죠",
+     "hl": [
+      "무기"
+     ],
+     "shot": "puff_up"
+    },
+    {
+     "say": "그런데 2020년 하버드의 쥐 연구에서",
+     "cap": "2020년 하버드\n쥐 연구에서",
+     "hl": [
+      "2020년"
+     ],
+     "shot": "lab_microscope"
+    },
+    {
+     "say": "놀라운 사실이 밝혀졌어요.",
+     "cap": "놀라운 사실이\n밝혀졌어요",
+     "hl": [
+      "놀라운 사실"
+     ],
+     "shot": "reveal_flash"
+    },
+    {
+     "say": "이 근육에 붙은 신경이",
+     "cap": "이 근육에 붙은 신경이",
+     "hl": [
+      "신경"
+     ],
+     "shot": "nerve_signal"
+    },
+    {
+     "say": "털을 만드는 줄기세포를 깨운다는 것.",
+     "cap": "털 만드는 줄기세포를\n깨운다는 것",
+     "hl": [
+      "줄기세포"
+     ],
+     "shot": "stem_cell_wake"
+    },
+    {
+     "say": "쥐 실험에선 추위가 오래가면 털이 더 자랐어요.",
+     "cap": "쥐 실험에선\n털이 더 자랐어요",
+     "hl": [
+      "털이 더"
+     ],
+     "shot": "hair_grow"
+    },
+    {
+     "say": "소름 근육이 그냥 흔적만은 아닐 수 있어요.",
+     "cap": "그냥 흔적만은\n아닐 수 있어요",
+     "hl": [],
+     "shot": "skin_zoom_out"
+    },
+    {
+     "say": "털을 다시 키우는 스위치일지도 몰라요.",
+     "cap": "털을 키우는\n스위치일지도",
+     "hl": [
+      "스위치"
+     ],
+     "shot": "heat_switch"
+    }
    ],
-   "share": "목욕 오래 하는 친구에게 알려줘야겠네..", "ask": "이건 몰랐죠?",
+   "share": "소름 잘 돋는 친구에게 알려줘야겠네..",
+   "ask": "진짜 처음 알았죠?",
    "facts": [
-    {"claim": "물속 손가락 주름은 교감신경을 통한 혈관 수축으로 생기며, 손가락 신경이 손상되면 생기지 않는다(1935년 관찰, 신경 기능 검사로 쓰임)", "src": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3565515/"},
-    {"claim": "Kareklas 외 2013(Biology Letters): 주름진 손가락이 젖은 물건을 더 빨리 옮김", "src": "https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999"},
-    {"claim": "Haseleu 외 2014(PLOS ONE): 차이 없음", "src": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0084949"}
-   ]},
-  {"id": "bs03_stomach_growl", "title": ["배에서 꼬르륵", "소리가 나는 진짜 이유"], "bar": "배고프다는 신호가 아니었다",
+    {
+     "claim": "털마다 입모근(arrector pili)이 붙어 있고 교감신경이 수축시켜 소름이 돋는다",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK545231/"
+    },
+    {
+     "claim": "2020년 하버드 Ya-Chieh Hsu 연구팀(Cell): 소름 근육에 붙은 교감신경이 모낭 줄기세포를 활성화, 쥐에서 오랜 추위에 털 성장 촉진",
+     "src": "https://news.harvard.edu/gazette/story/2020/07/why-do-we-get-goosebumps/"
+    }
+   ]
+  },
+  {
+   "id": "bs02_pruney_fingers",
+   "title": [
+    "물에 불은 손가락",
+    "쭈글쭈글한 진짜 이유"
+   ],
+   "bar": "피부가 물을 먹어서가 아니었다",
    "lines": [
-    {"say": "꼬르륵, 배고프다는 신호일까요?", "cap": "꼬르륵\n배고프다는 신호일까?", "hl": ["꼬르륵"], "shot": "belly_growl"},
-    {"say": "사실 이건 청소하는 소리예요.", "cap": "사실 이건\n청소하는 소리", "hl": ["청소"], "shot": "clean_sweep"},
-    {"say": "위와 장이 비어 있으면", "cap": "위와 장이\n비어 있으면", "hl": ["비어"], "shot": "empty_gut"},
-    {"say": "약 90분에서 2시간마다", "cap": "약 90분~2시간마다", "hl": ["90분~2시간"], "shot": "clock_cycle"},
-    {"say": "강한 수축 파도가 지나가요.", "cap": "강한 수축 파도가\n지나가요", "hl": ["수축 파도"], "shot": "peristalsis_wave"},
-    {"say": "남은 찌꺼기와 세균을 아래로 싹 밀어내는 거죠.", "cap": "남은 찌꺼기와 세균을\n싹 밀어내요", "hl": ["밀어내요"], "shot": "push_debris"},
-    {"say": "이걸 이동성 운동 복합체라고 불러요.", "cap": "이동성 운동 복합체", "hl": ["이동성 운동 복합체"], "shot": "label_mmc"},
-    {"say": "속이 비어 공기와 가스만 남으니", "cap": "공기와 가스만\n남으니", "hl": ["공기", "가스"], "shot": "gas_bubbles"},
-    {"say": "빈 통처럼 소리가 크게 울리는 거예요.", "cap": "빈 통처럼\n크게 울려요", "hl": ["빈 통"], "shot": "drum_echo"},
-    {"say": "배가 불러도 소화하며 소리는 나지만", "cap": "배가 불러도\n소리는 나지만", "hl": [], "shot": "full_gut"},
-    {"say": "음식이 소리를 덮어 잘 안 들려요.", "cap": "음식이 소리를 덮어\n잘 안 들려요", "hl": ["덮어"], "shot": "muffled"}
+    {
+     "say": "목욕하면 손가락이 쭈글쭈글해지죠?",
+     "cap": "목욕하면 손가락이\n쭈글쭈글해지죠?",
+     "hl": [
+      "쭈글쭈글"
+     ],
+     "shot": "bath_hand"
+    },
+    {
+     "say": "피부가 물을 먹어서 그런 줄 알았다면",
+     "cap": "피부가 물을 먹어서\n그런 줄 알았다면",
+     "hl": [],
+     "shot": "water_soak"
+    },
+    {
+     "say": "사실은 신경이 직접 만드는 거예요.",
+     "cap": "사실은 신경이\n만드는 주름",
+     "hl": [
+      "신경"
+     ],
+     "shot": "nerve_hand"
+    },
+    {
+     "say": "물이 닿으면 신경이 신호를 보내",
+     "cap": "물이 닿으면\n신경이 신호를 보내",
+     "hl": [
+      "신호"
+     ],
+     "shot": "signal_travel"
+    },
+    {
+     "say": "피부 아래 혈관을 좁혀요.",
+     "cap": "피부 아래 혈관을\n좁혀요",
+     "hl": [
+      "혈관"
+     ],
+     "shot": "vessel_narrow"
+    },
+    {
+     "say": "속이 줄어드니 겉 피부가 주름지는 거죠.",
+     "cap": "속이 줄어드니\n겉 피부가 주름져요",
+     "hl": [
+      "주름"
+     ],
+     "shot": "skin_fold"
+    },
+    {
+     "say": "그래서 신경이 끊긴 손가락은",
+     "cap": "신경이 끊긴\n손가락은",
+     "hl": [
+      "끊긴"
+     ],
+     "shot": "nerve_cut"
+    },
+    {
+     "say": "물에 오래 있어도 주름이 안 생겨요.",
+     "cap": "물에 오래 있어도\n주름이 안 생겨요",
+     "hl": [
+      "안 생겨요"
+     ],
+     "shot": "smooth_finger"
+    },
+    {
+     "say": "그럼 왜 이런 기능이 있을까요?",
+     "cap": "왜 이런 기능이\n있을까요?",
+     "hl": [
+      "왜"
+     ],
+     "shot": "question"
+    },
+    {
+     "say": "2013년 실험에선 쭈글한 손가락이",
+     "cap": "2013년 실험에선\n쭈글한 손가락이",
+     "hl": [
+      "2013년"
+     ],
+     "shot": "marble_test"
+    },
+    {
+     "say": "젖은 구슬을 더 빨리 옮겼어요.",
+     "cap": "젖은 구슬을\n더 빨리 옮겼어요",
+     "hl": [
+      "더 빨리"
+     ],
+     "shot": "marble_move"
+    },
+    {
+     "say": "타이어 홈처럼 물을 빼 준다는 해석이죠.",
+     "cap": "타이어 홈처럼\n물을 뺀다는 해석",
+     "hl": [
+      "타이어 홈"
+     ],
+     "shot": "tire_tread"
+    },
+    {
+     "say": "다만 차이가 없다는 연구도 있어 아직 연구 중이에요.",
+     "cap": "반대 결과도 있어\n아직 연구 중",
+     "hl": [
+      "연구 중"
+     ],
+     "shot": "research_page"
+    }
    ],
-   "share": "꼬르륵 소리에 민망했던 친구에게 알려줘야겠네..", "ask": "이제 덜 민망하죠?",
+   "share": "목욕 오래 하는 친구에게 알려줘야겠네..",
+   "ask": "이건 몰랐죠?",
    "facts": [
-    {"claim": "공복 시 이동성 운동 복합체(MMC)가 약 90~120분 주기로 위장관을 쓸어내며 꼬르륵 소리의 원인이 됨", "src": "https://www.ncbi.nlm.nih.gov/books/NBK551690/"},
-    {"claim": "꼬르륵(복명)은 장 속 공기·액체 움직임 소리로, 빈 장에서 더 크게 들림", "src": "https://www.scientificamerican.com/article/what-causes-a-stomach-to-growl/"}
-   ]},
-  {"id": "bs04_stomach_acid", "title": ["위산에 위가", "녹지 않는 진짜 이유"], "bar": "위는 며칠마다 새로 태어난다",
+    {
+     "claim": "물속 손가락 주름은 교감신경을 통한 혈관 수축으로 생기며, 손가락 신경이 손상되면 생기지 않는다(1930년대 관찰, 신경 기능 검사로 쓰임)",
+     "src": "https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999"
+    },
+    {
+     "claim": "Kareklas 외 2013(Biology Letters): 주름진 손가락이 젖은 물건을 더 빨리 옮김",
+     "src": "https://royalsocietypublishing.org/doi/10.1098/rsbl.2012.0999"
+    },
+    {
+     "claim": "Haseleu 외 2014(PLOS ONE): 차이 없음",
+     "src": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0084949"
+    }
+   ]
+  },
+  {
+   "id": "bs03_stomach_growl",
+   "title": [
+    "배에서 꼬르륵",
+    "소리가 나는 진짜 이유"
+   ],
+   "bar": "배고픔 신호만은 아니었다",
    "lines": [
-    {"say": "위산은 금속도 부식시킬 만큼 강한데", "cap": "위산은 금속도\n부식시킬 만큼 강한데", "hl": ["금속"], "shot": "acid_metal"},
-    {"say": "왜 내 위는 멀쩡할까요?", "cap": "왜 내 위는\n멀쩡할까?", "hl": ["멀쩡"], "shot": "stomach_hero"},
-    {"say": "위산의 산도는 피에이치 1에서 2.", "cap": "위산 pH 1~2", "hl": ["pH 1~2"], "shot": "ph_meter"},
-    {"say": "레몬즙보다 훨씬 강한 산이에요.", "cap": "레몬즙보다\n훨씬 강한 산", "hl": ["레몬즙"], "shot": "lemon_compare"},
-    {"say": "위벽은 두꺼운 점액으로 덮여 있고", "cap": "위벽은 두꺼운\n점액으로 덮여 있고", "hl": ["점액"], "shot": "mucus_layer"},
-    {"say": "점액 속 중탄산염이 산을 막아 줘요.", "cap": "점액 속 중탄산염이\n산을 막아요", "hl": ["중탄산염"], "shot": "bicarb_shield"},
-    {"say": "그래도 표면 세포는 조금씩 상하는데", "cap": "그래도 표면 세포는\n조금씩 상해요", "hl": ["상해요"], "shot": "cell_damage"},
-    {"say": "약 3일에서 5일마다", "cap": "약 3~5일마다", "hl": ["3~5일"], "shot": "calendar_flip"},
-    {"say": "새 세포로 싹 갈아 끼워요.", "cap": "새 세포로\n싹 갈아 끼워요", "hl": ["새 세포"], "shot": "cell_renew"},
-    {"say": "내 위 표면은 일주일 전과 다른 세포인 셈이죠.", "cap": "일주일 전과\n다른 세포인 셈", "hl": ["다른 세포"], "shot": "stomach_glow"}
+    {
+     "say": "꼬르륵, 배고프다는 신호일까요?",
+     "cap": "꼬르륵\n배고프다는 신호일까?",
+     "hl": [
+      "꼬르륵"
+     ],
+     "shot": "belly_growl"
+    },
+    {
+     "say": "사실 청소하는 소리일 때가 많아요.",
+     "cap": "사실 청소하는\n소리일 때가 많아요",
+     "hl": [
+      "청소"
+     ],
+     "shot": "clean_sweep"
+    },
+    {
+     "say": "위와 장이 비어 있으면",
+     "cap": "위와 장이\n비어 있으면",
+     "hl": [
+      "비어"
+     ],
+     "shot": "empty_gut"
+    },
+    {
+     "say": "약 90분에서 2시간마다",
+     "cap": "약 90분~2시간마다",
+     "hl": [
+      "90분~2시간"
+     ],
+     "shot": "clock_cycle"
+    },
+    {
+     "say": "강한 수축 파도가 지나가요.",
+     "cap": "강한 수축 파도가\n지나가요",
+     "hl": [
+      "수축 파도"
+     ],
+     "shot": "peristalsis_wave"
+    },
+    {
+     "say": "남은 찌꺼기와 세균을 아래로 싹 밀어내는 거죠.",
+     "cap": "남은 찌꺼기와 세균을\n싹 밀어내요",
+     "hl": [
+      "밀어내요"
+     ],
+     "shot": "push_debris"
+    },
+    {
+     "say": "이걸 이동성 운동 복합체라고 불러요.",
+     "cap": "이동성 운동 복합체",
+     "hl": [
+      "이동성 운동 복합체"
+     ],
+     "shot": "label_mmc"
+    },
+    {
+     "say": "속이 비어 공기와 가스만 남으니",
+     "cap": "공기와 가스만\n남으니",
+     "hl": [
+      "공기",
+      "가스"
+     ],
+     "shot": "gas_bubbles"
+    },
+    {
+     "say": "빈 통처럼 소리가 크게 울리는 거예요.",
+     "cap": "빈 통처럼\n크게 울려요",
+     "hl": [
+      "빈 통"
+     ],
+     "shot": "drum_echo"
+    },
+    {
+     "say": "배가 불러도 소화하며 소리는 나지만",
+     "cap": "배가 불러도\n소리는 나지만",
+     "hl": [],
+     "shot": "full_gut"
+    },
+    {
+     "say": "음식이 소리를 덮어 잘 안 들려요.",
+     "cap": "음식이 소리를 덮어\n잘 안 들려요",
+     "hl": [
+      "덮어"
+     ],
+     "shot": "muffled"
+    }
    ],
-   "share": "위 약한 친구에게 알려줘야겠네..", "ask": "진짜 신기하죠?",
+   "share": "꼬르륵 소리에 민망했던 친구에게 알려줘야겠네..",
+   "ask": "이제 덜 민망하죠?",
    "facts": [
-    {"claim": "위산 pH 약 1~2(1.5~3.5 범위로도 기술)", "src": "https://www.ncbi.nlm.nih.gov/books/NBK507793/"},
-    {"claim": "위 점막은 점액과 중탄산염 층으로 보호됨", "src": "https://www.ncbi.nlm.nih.gov/books/NBK537005/"},
-    {"claim": "위 표면 점막 세포는 약 3~5일마다 교체", "src": "https://www.ncbi.nlm.nih.gov/books/NBK26855/"}
-   ]},
-  {"id": "bs05_hiccups", "title": ["딸꾹질이", "나는 진짜 이유"], "bar": "딸꾹질 68년 기록의 비밀",
+    {
+     "claim": "공복 시 이동성 운동 복합체(MMC)가 약 90~120분 주기로 위장관을 쓸어내며 꼬르륵 소리의 원인이 됨",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK551690/"
+    },
+    {
+     "claim": "꼬르륵(복명)은 장 속 공기·액체 움직임 소리로, 빈 장에서 더 크게 들림",
+     "src": "https://www.scientificamerican.com/article/what-causes-a-stomach-to-growl/"
+    }
+   ]
+  },
+  {
+   "id": "bs04_stomach_acid",
+   "title": [
+    "위산에 위가",
+    "녹지 않는 진짜 이유"
+   ],
+   "bar": "위 표면은 며칠마다 새로 바뀐다",
    "lines": [
-    {"say": "딸꾹질을 68년 동안 한 사람이 있어요.", "cap": "딸꾹질을 68년 동안\n한 사람이 있어요", "hl": ["68년"], "shot": "record_68"},
-    {"say": "미국의 찰스 오스본, 기네스 기록이죠.", "cap": "미국 찰스 오스본\n기네스 기록", "hl": ["기네스"], "shot": "record_book"},
-    {"say": "딸꾹질은 가슴 아래 근육,", "cap": "딸꾹질은\n가슴 아래 근육", "hl": [], "shot": "torso_xray"},
-    {"say": "횡격막이 갑자기 경련하면서 시작돼요.", "cap": "횡격막이 갑자기\n경련하면서 시작", "hl": ["횡격막", "경련"], "shot": "diaphragm_spasm"},
-    {"say": "숨이 확 들어오는 순간", "cap": "숨이 확\n들어오는 순간", "hl": [], "shot": "air_rush"},
-    {"say": "약 0.035초 만에 성대가 탁 닫히고", "cap": "0.035초 만에\n성대가 탁 닫히고", "hl": ["0.035초"], "shot": "glottis_close"},
-    {"say": "그때 나는 소리가 딸꾹이에요.", "cap": "그때 나는 소리가\n'딸꾹'", "hl": ["딸꾹"], "shot": "hic_wave"},
-    {"say": "놀랍게도 엄마 배 속 아기도", "cap": "놀랍게도\n엄마 배 속 아기도", "hl": ["아기"], "shot": "fetus"},
-    {"say": "딸꾹질을 해요.", "cap": "딸꾹질을 해요", "hl": ["딸꾹질"], "shot": "fetus_hic"},
-    {"say": "숨 쉬는 근육을 미리 연습한다는 가설도 있죠.", "cap": "숨 쉬는 근육을\n연습한다는 가설도", "hl": ["가설"], "shot": "breath_practice"}
+    {
+     "say": "위산은 금속도 부식시킬 만큼 강한데",
+     "cap": "위산은 금속도\n부식시킬 만큼 강한데",
+     "hl": [
+      "금속"
+     ],
+     "shot": "acid_metal"
+    },
+    {
+     "say": "왜 내 위는 멀쩡할까요?",
+     "cap": "왜 내 위는\n멀쩡할까?",
+     "hl": [
+      "멀쩡"
+     ],
+     "shot": "stomach_hero"
+    },
+    {
+     "say": "위산의 산도는 피에이치 1에서 2.",
+     "cap": "위산 pH 1~2",
+     "hl": [
+      "pH 1~2"
+     ],
+     "shot": "ph_meter"
+    },
+    {
+     "say": "레몬즙과 비슷하거나 더 센 산이에요.",
+     "cap": "레몬즙만큼\n또는 더 센 산",
+     "hl": [
+      "레몬즙"
+     ],
+     "shot": "lemon_compare"
+    },
+    {
+     "say": "위벽은 두꺼운 점액으로 덮여 있고",
+     "cap": "위벽은 두꺼운\n점액으로 덮여 있고",
+     "hl": [
+      "점액"
+     ],
+     "shot": "mucus_layer"
+    },
+    {
+     "say": "점액 속 중탄산염이 산을 막아 줘요.",
+     "cap": "점액 속 중탄산염이\n산을 막아요",
+     "hl": [
+      "중탄산염"
+     ],
+     "shot": "bicarb_shield"
+    },
+    {
+     "say": "그래도 표면 세포는 조금씩 상하는데",
+     "cap": "그래도 표면 세포는\n조금씩 상해요",
+     "hl": [
+      "상해요"
+     ],
+     "shot": "cell_damage"
+    },
+    {
+     "say": "약 3일에서 6일마다",
+     "cap": "약 3~6일마다",
+     "hl": [
+      "3~6일"
+     ],
+     "shot": "calendar_flip"
+    },
+    {
+     "say": "새 세포로 싹 갈아 끼워요.",
+     "cap": "새 세포로\n싹 갈아 끼워요",
+     "hl": [
+      "새 세포"
+     ],
+     "shot": "cell_renew"
+    },
+    {
+     "say": "내 위 표면은 일주일 전과 다른 세포인 셈이죠.",
+     "cap": "일주일 전과\n다른 세포인 셈",
+     "hl": [
+      "다른 세포"
+     ],
+     "shot": "stomach_glow"
+    }
    ],
-   "share": "딸꾹질 자주 하는 친구에게 알려줘야겠네..", "ask": "이건 처음 알았죠?",
+   "share": "위 약한 친구에게 알려줘야겠네..",
+   "ask": "진짜 신기하죠?",
    "facts": [
-    {"claim": "찰스 오스본(미국) 1922~1990 68년간 딸꾹질, 기네스 기록", "src": "https://www.guinnessworldrecords.com/world-records/longest-attack-of-hiccups"},
-    {"claim": "딸꾹질: 횡격막 등 흡기근의 불수의적 수축 후 약 35ms 뒤 성문이 닫혀 '딸꾹' 소리", "src": "https://www.ncbi.nlm.nih.gov/books/NBK538225/"},
-    {"claim": "태아도 자궁 안에서 딸꾹질을 하며 호흡근 발달과 관련된 가설이 있음", "src": "https://www.ucl.ac.uk/news/2019/nov/hiccups-could-help-babies-regulate-their-breathing"}
-   ]}
+    {
+     "claim": "위산 pH 약 1~2(1.5~3.5 범위로도 기술)",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK507793/"
+    },
+    {
+     "claim": "위 점막은 점액과 중탄산염 층으로 보호됨",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK537005/"
+    },
+    {
+     "claim": "위 표면 점막 세포는 약 3~6일마다 교체",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK26855/"
+    }
+   ]
+  },
+  {
+   "id": "bs05_hiccups",
+   "title": [
+    "딸꾹질이",
+    "나는 진짜 이유"
+   ],
+   "bar": "딸꾹질 68년 기록의 비밀",
+   "lines": [
+    {
+     "say": "딸꾹질을 68년 동안 한 사람이 있어요.",
+     "cap": "딸꾹질을 68년 동안\n한 사람이 있어요",
+     "hl": [
+      "68년"
+     ],
+     "shot": "record_68"
+    },
+    {
+     "say": "미국의 찰스 오스본, 기네스 기록이죠.",
+     "cap": "미국 찰스 오스본\n기네스 기록",
+     "hl": [
+      "기네스"
+     ],
+     "shot": "record_book"
+    },
+    {
+     "say": "딸꾹질은 가슴 아래 근육,",
+     "cap": "딸꾹질은\n가슴 아래 근육",
+     "hl": [],
+     "shot": "torso_xray"
+    },
+    {
+     "say": "횡격막이 갑자기 경련하면서 시작돼요.",
+     "cap": "횡격막이 갑자기\n경련하면서 시작",
+     "hl": [
+      "횡격막",
+      "경련"
+     ],
+     "shot": "diaphragm_spasm"
+    },
+    {
+     "say": "숨이 확 들어오는 순간",
+     "cap": "숨이 확\n들어오는 순간",
+     "hl": [],
+     "shot": "air_rush"
+    },
+    {
+     "say": "약 0.035초 만에 성대가 탁 닫히고",
+     "cap": "0.035초 만에\n성대가 탁 닫히고",
+     "hl": [
+      "0.035초"
+     ],
+     "shot": "glottis_close"
+    },
+    {
+     "say": "그때 나는 소리가 딸꾹이에요.",
+     "cap": "그때 나는 소리가\n'딸꾹'",
+     "hl": [
+      "딸꾹"
+     ],
+     "shot": "hic_wave"
+    },
+    {
+     "say": "놀랍게도 엄마 배 속 아기도",
+     "cap": "놀랍게도\n엄마 배 속 아기도",
+     "hl": [
+      "아기"
+     ],
+     "shot": "fetus"
+    },
+    {
+     "say": "딸꾹질을 해요.",
+     "cap": "딸꾹질을 해요",
+     "hl": [
+      "딸꾹질"
+     ],
+     "shot": "fetus_hic"
+    },
+    {
+     "say": "숨 쉬는 근육을 미리 연습한다는 가설도 있죠.",
+     "cap": "숨 쉬는 근육을\n연습한다는 가설도",
+     "hl": [
+      "가설"
+     ],
+     "shot": "breath_practice"
+    }
+   ],
+   "share": "딸꾹질 자주 하는 친구에게 알려줘야겠네..",
+   "ask": "이건 처음 알았죠?",
+   "facts": [
+    {
+     "claim": "찰스 오스본(미국) 1922~1990 68년간 딸꾹질, 기네스 기록",
+     "src": "https://www.guinnessworldrecords.com/world-records/longest-attack-of-hiccups"
+    },
+    {
+     "claim": "딸꾹질: 횡격막 등 흡기근의 불수의적 수축 후 약 35ms 뒤 성문이 닫혀 '딸꾹' 소리",
+     "src": "https://www.ncbi.nlm.nih.gov/books/NBK538225/"
+    },
+    {
+     "claim": "태아도 자궁 안에서 딸꾹질을 하며 호흡근 발달과 관련된 가설이 있음",
+     "src": "https://www.ucl.ac.uk/news/2019/nov/hiccups-could-help-babies-regulate-their-breathing"
+    }
+   ]
+  }
  ]
 }

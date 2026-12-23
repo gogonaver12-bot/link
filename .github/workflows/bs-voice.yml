@@ -14,10 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q edge-tts
-      - name: tts (two voices to compare)
+      - name: tts
         run: |
           python voice/tts.py
-          VOICE=ko-KR-SunHiNeural python voice/tts.py
       - name: save to body-science-out
         run: |
           cd out && git init -q && git checkout -q -b body-science-out
