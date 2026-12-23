@@ -94,6 +94,7 @@ def puff_poly(cv, pts, col, soft=12, spec=0.5, rim=0.4, sss=0.3, a=1.0, col2=Non
     b = _box(cv, pts[:, 0].min() - pad, pts[:, 1].min() - pad, pts[:, 0].max() + pad, pts[:, 1].max() + pad)
     if not b: return
     x0, y0, x1, y1 = b; S = 2
+    if x1 - x0 < 3 or y1 - y0 < 3: return
     im = Image.new('L', ((x1 - x0) * S, (y1 - y0) * S), 0); d = ImageDraw.Draw(im)
     d.polygon([((x - x0) * S, (y - y0) * S) for x, y in pts], fill=255)
     for hp in (holes or []):
