@@ -1,0 +1,198 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.19,
+   "scene": "s01",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",wave",
+   "audio": [
+    "narr",
+    "coins"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.19,
+   "len": 3.04,
+   "scene": "s02",
+   "shot": "close",
+   "on": "rich2",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 6.23,
+   "len": 3.12,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 9.35,
+   "len": 2.88,
+   "scene": "s04",
+   "shot": "close",
+   "on": "rich2",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 12.23,
+   "len": 2.02,
+   "scene": "s05",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.25,
+   "len": 3.08,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "seori",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.33,
+   "len": 2.85,
+   "scene": "s07",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.18,
+   "len": 2.33,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 22.51,
+   "len": 3.1,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 25.61,
+   "len": 3.5,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 29.11,
+   "len": 6.02,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.19,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": 0.024,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story51_only_i_see",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res",
+   "sys"
+  ],
+  "sfx": 5,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "무료 로벅스 준다는 사람을 따라갔다 | 로블록스 썰 48화",
+   "description": "광장에서 누가 무료 로벅스를 준다고 했다.\n\n끝까지 보면 반전이 있어요.\n너라면 따라간다? 신고한다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #사기",
+   "tags": [
+    "사기",
+    "교훈",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 따라간다야 신고한다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "광장에서 누가 무료 로벅스를 준다고 했다.\n\n너라면 따라간다? 신고한다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #사기 #릴스 #reels",
+   "cover_text": "무료 로벅스?"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 4.12,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "chime"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 4.12,
+   "len": 2.41,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 6.53,
+   "len": 3.27,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "chime",
+    "boom"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 9.8,
+   "len": 2.86,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps",
+    "scream"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 12.66,
+   "len": 2.81,
+   "scene": "s05",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",wave",
+   "audio": [
+    "res"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 15.47,
+   "len": 2.9,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 18.37,
+   "len": 3.3,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 21.67,
+   "len": 1.99,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 23.66,
+   "len": 1.94,
+   "scene": "s09",
+   "shot": "close",
+   "on": "monster",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 25.6,
+   "len": 3.46,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 29.06,
+   "len": 5.88,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.18,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.1
+  },
+  "vs_prev": {
+   "prev": "story45_vote_out",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 10,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "종이 13번 울리면 숨어야 하는 마을 | 로블록스 썰 42화",
+   "description": "이 마을에선 종이 열세 번 울리면, 무조건 숨어야 한다.\n\n끝까지 보면 반전이 있어요.\n너라면 숨는다? 구경한다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "규칙",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 숨는다야 구경한다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을에선 종이 열세 번 울리면, 무조건 숨어야 한다.\n\n너라면 숨는다? 구경한다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "13번째 종"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

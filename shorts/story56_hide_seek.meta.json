@@ -1,0 +1,198 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.28,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.28,
+   "len": 2.56,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.84,
+   "len": 2.91,
+   "scene": "s03",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.75,
+   "len": 2.01,
+   "scene": "s04",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 10.76,
+   "len": 2.71,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.47,
+   "len": 3.05,
+   "scene": "s06",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.52,
+   "len": 2.81,
+   "scene": "s07",
+   "shot": "ots",
+   "on": "hero2",
+   "action": ",touch",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.33,
+   "len": 3.19,
+   "scene": "s08",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 22.52,
+   "len": 3.43,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "run",
+   "audio": [
+    "narr",
+    "laugh",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 25.95,
+   "len": 3.35,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 29.3,
+   "len": 5.91,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.21,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story55_lv999_grandma",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 7,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "3년째 술래가 안 찾으러 오는 숨바꼭질 | 로블록스 썰 52화",
+   "description": "3년 전, 친구들이랑 숨바꼭질을 했다.\n\n끝까지 보면 반전이 있어요.\n너라면 나간다? 기다린다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "기다림",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 나간다야 기다린다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "3년 전, 친구들이랑 숨바꼭질을 했다.\n\n너라면 나간다? 기다린다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "숨바꼭질 3년"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

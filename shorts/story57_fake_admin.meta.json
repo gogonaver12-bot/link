@@ -1,0 +1,201 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.75,
+   "scene": "s01",
+   "shot": "close",
+   "on": "rich1",
+   "action": "",
+   "audio": [
+    "narr",
+    "sting"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.75,
+   "len": 3.0,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 5.75,
+   "len": 2.69,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "coins",
+    "murmur"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 8.44,
+   "len": 2.43,
+   "scene": "s04",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.87,
+   "len": 3.23,
+   "scene": "s05",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 14.1,
+   "len": 2.1,
+   "scene": "s06",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "narr",
+    "fanfare"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.2,
+   "len": 3.28,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.48,
+   "len": 2.55,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "coins",
+    "laugh"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 22.03,
+   "len": 3.03,
+   "scene": "s09",
+   "shot": "close",
+   "on": "leader",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 25.06,
+   "len": 3.77,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 28.83,
+   "len": 6.49,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.22,
+ "low_variation_cuts": 3,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story56_hide_seek",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "sys"
+  ],
+  "sfx": 9,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "관리자를 사칭한 아이의 최후 | 로블록스 썰 53화",
+   "description": "자기가 관리자라고 소리치는 애가 나타났다.\n\n끝까지 보면 반전이 있어요.\n너라면 통쾌하다? 불쌍하다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #사칭",
+   "tags": [
+    "사칭",
+    "교훈",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 통쾌하다야 불쌍하다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "자기가 관리자라고 소리치는 애가 나타났다.\n\n너라면 통쾌하다? 불쌍하다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #사칭 #릴스 #reels",
+   "cover_text": "가짜 관리자"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

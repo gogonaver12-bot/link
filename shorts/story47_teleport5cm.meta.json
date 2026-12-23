@@ -1,0 +1,200 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.27,
+   "scene": "s01",
+   "shot": "free",
+   "on": null,
+   "action": "raise",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.27,
+   "len": 2.56,
+   "scene": "s02",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 4.83,
+   "len": 2.71,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "newbie",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 7.54,
+   "len": 1.75,
+   "scene": "s04",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 9.29,
+   "len": 3.23,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "fire"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 12.52,
+   "len": 2.67,
+   "scene": "s06",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.19,
+   "len": 2.39,
+   "scene": "s07",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "fire"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 17.58,
+   "len": 2.02,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "run",
+   "audio": [
+    "narr",
+    "whoosh",
+    "steps"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 19.6,
+   "len": 2.51,
+   "scene": "s09",
+   "shot": "close",
+   "on": "ranker",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 22.11,
+   "len": 4.11,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 26.22,
+   "len": 6.67,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.0,
+ "low_variation_cuts": 3,
+ "continuity": {
+  "look": {
+   "warm": -0.012,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story46_bell13",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 9,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "순간이동 능력인데 딱 5cm만 간다 | 로블록스 썰 43화",
+   "description": "능력 뽑기에서 순간이동이 나왔다.\n\n끝까지 보면 반전이 있어요.\n너라면 쓸모 있다? 쓸모없다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #능력",
+   "tags": [
+    "능력",
+    "웃긴",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 쓸모 있다야 쓸모없다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "능력 뽑기에서 순간이동이 나왔다.\n\n너라면 쓸모 있다? 쓸모없다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #능력 #릴스 #reels",
+   "cover_text": "5cm 순간이동"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

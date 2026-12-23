@@ -1,0 +1,464 @@
+{
+ "series": "블록sull",
+ "episode": 54,
+ "clip_tag": "story58_one_hp",
+ "out_name": "story58_one_hp",
+ "title": "체력 1로 시작하는 서버｜로블록스 스토리",
+ "title_bar": [
+  "체력 1로",
+  "시작하는 서버"
+ ],
+ "thumb_text": "체력 1",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "도전한다",
+  "포기한다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "도전",
+  "성장",
+  "반전",
+  "shorts"
+ ],
+ "description": "한 대만 맞아도 끝나는 서버에 들어갔다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "체력 1",
+  "한 대"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 서버는 모두 체력 1로 시작한다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "white",
+     "to": "dim",
+     "at": 0.2
+    },
+    "cast": [],
+    "crowd": {
+     "layout": "line",
+     "mood": "murmur"
+    },
+    "cam": {
+     "shot": "bigorb"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 2.72,
+   "dur": 2.72,
+   "voice_len": 2.4
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "한 대만 맞아도, 처음부터 다시.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     60,
+     60
+    ],
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 2.89,
+   "dur": 2.89,
+   "voice_len": 2.57
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "나는 첫날만 백 번 죽었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.4,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "glitch"
+   ],
+   "rec": 2.3,
+   "dur": 2.3,
+   "voice_len": 1.98
+  },
+  {
+   "id": "s04",
+   "role": "rank",
+   "line": "포기해. 여긴 아무도 못 깨.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "cross",
+      "face": "neutral",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "survivor",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "survivor",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "speaker": "고인물",
+   "rec": 2.97,
+   "dur": 2.97,
+   "voice_len": 2.65
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그래도 나는 매일 조금씩 더 갔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.46,
+   "dur": 2.46,
+   "voice_len": 2.14
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "괴물 발소리, 바닥 무늬, 전부 외웠다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.4,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.53,
+   "dur": 3.53,
+   "voice_len": 3.21
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그리고 천 번째 날, 마지막 문 앞에 섰다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "hold",
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "sting"
+   ],
+   "rec": 3.27,
+   "dur": 3.27,
+   "voice_len": 2.95
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "최초 클리어. 체력 1로 끝까지.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [
+    "fanfare@0.25"
+   ],
+   "speaker": "시스템",
+   "rec": 3.72,
+   "dur": 3.72,
+   "voice_len": 3.4
+  },
+  {
+   "id": "s09",
+   "role": "rank",
+   "line": "너... 진짜 해냈구나.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "survivor",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "survivor",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "speaker": "고인물",
+   "rec": 2.65,
+   "dur": 2.65,
+   "voice_len": 2.33
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "체력 1 서버, 도전한다? 포기한다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "rec": 3.63,
+   "dur": 3.63,
+   "voice_len": 3.31
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "도전한다면 좋아요, 포기한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 4
+   },
+   "sfx": [],
+   "rec": 6.01,
+   "dur": 6.01,
+   "voice_len": 4.29
+  }
+ ],
+ "style2": "infocard",
+ "look": {
+  "warm": 0.0,
+  "sat": 1.1
+ }
+}

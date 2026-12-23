@@ -1,0 +1,197 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.0,
+   "scene": "s01",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.0,
+   "len": 2.9,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.9,
+   "len": 3.02,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "hajun",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.92,
+   "len": 3.36,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 12.28,
+   "len": 1.58,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 13.86,
+   "len": 3.31,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "hajun",
+   "action": ",raise",
+   "audio": [
+    "narr",
+    "creak"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 17.17,
+   "len": 3.41,
+   "scene": "s07",
+   "shot": "hand",
+   "on": "hajun",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.58,
+   "len": 3.67,
+   "scene": "s08",
+   "shot": "close",
+   "on": "seori",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 24.25,
+   "len": 3.51,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "fanfare"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 27.76,
+   "len": 3.46,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 31.22,
+   "len": 5.98,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hajun",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.39,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": -0.024,
+   "sat": 1.13
+  },
+  "vs_prev": {
+   "prev": "story49_red_door",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank",
+   "res"
+  ],
+  "sfx": 5,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "반장 선거에서 0표 받은 아이 | 로블록스 썰 46화",
+   "description": "반장 선거 결과, 나는 0표였다.\n\n끝까지 보면 반전이 있어요.\n너라면 감동이다? 소름이다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "학교",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 감동이다야 소름이다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "반장 선거 결과, 나는 0표였다.\n\n너라면 감동이다? 소름이다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "0표의 반전"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.98,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.98,
+   "len": 2.67,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 4.65,
+   "len": 2.19,
+   "scene": "s03",
+   "shot": "close",
+   "on": "s4",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 6.84,
+   "len": 2.04,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "s4",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.88,
+   "len": 3.24,
+   "scene": "s05",
+   "shot": "close",
+   "on": "s4",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 12.12,
+   "len": 2.74,
+   "scene": "s06",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",wave",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 14.86,
+   "len": 2.65,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr",
+    "knock"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 17.51,
+   "len": 2.7,
+   "scene": "s08",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "scream"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.21,
+   "len": 2.61,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 22.82,
+   "len": 3.93,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 26.75,
+   "len": 6.35,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.02,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.0,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story50_zero_vote",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 5,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "나한테만 보이는 친구 | 로블록스 썰 47화",
+   "description": "나한테만 보이는 친구가 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 믿는다? 안 믿는다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "우정",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 믿는다야 안 믿는다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "나한테만 보이는 친구가 있다.\n\n너라면 믿는다? 안 믿는다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "나만 보이는 친구"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

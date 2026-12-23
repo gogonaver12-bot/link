@@ -1,0 +1,593 @@
+{
+ "series": "블록sull",
+ "episode": 51,
+ "clip_tag": "story55_lv999_grandma",
+ "out_name": "story55_lv999_grandma",
+ "title": "레벨 999 할머니의 정체｜로블록스 스토리",
+ "title_bar": [
+  "레벨 999",
+  "할머니의 정체"
+ ],
+ "thumb_text": "레벨 999",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "존경한다",
+  "무섭다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "웃긴",
+  "고수",
+  "반전",
+  "shorts"
+ ],
+ "description": "초보 아바타 할머니가 레벨 999였다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "999",
+  "할머니"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "광장에 기본 아바타 할머니가 나타났다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.4
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 2.52,
+   "dur": 2.52,
+   "voice_len": 2.2
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "할머니, 여기 초보 오는 데 아니에요!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "teacher",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "teacher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "ranker",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "teacher",
+     "to": "ranker",
+     "side": 1
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "speaker": "랭커",
+   "rec": 2.75,
+   "dur": 2.75,
+   "voice_len": 2.43
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "다들 킥킥 웃었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "teacher"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 1.5,
+   "dur": 1.5,
+   "voice_len": 1.1
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그때 보스가 마을에 쳐들어왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ],
+     "side": -0.5
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ],
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "scream@0.45"
+   ],
+   "rec": 2.1,
+   "dur": 2.1,
+   "voice_len": 1.78
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "랭커들이 하나씩 쓰러졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "ranker",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       50,
+       40
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     50,
+     40
+    ],
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "boom@0.5"
+   ],
+   "rec": 1.88,
+   "dur": 1.88,
+   "voice_len": 1.56
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "할머니가 지팡이를 한 번 들었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "smirk",
+      "fx": "fire_hand",
+      "fx_at": 0.2
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.3,
+      "pos": [
+       0,
+       6,
+       2
+      ],
+      "color": [
+       255,
+       200,
+       120
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": 0.3,
+     "punch": [
+      0.3,
+      0.12
+     ]
+    },
+    "flash": 0.3,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     200,
+     120
+    ],
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "boom@0.3"
+   ],
+   "rec": 2.17,
+   "dur": 2.17,
+   "voice_len": 1.85
+  },
+  {
+   "id": "s07",
+   "role": "sys",
+   "line": "보스 처치. 처치자, 레벨 999.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     220,
+     120
+    ],
+    "life": true,
+    "walkers": 5,
+    "cam2": {
+     "shot": "medium",
+     "on": "teacher",
+     "side": -0.6
+    },
+    "cut_at": 0.4
+   },
+   "sfx": [
+    "fanfare@0.25",
+    "whoosh@1.89"
+   ],
+   "speaker": "시스템",
+   "rec": 4.72,
+   "dur": 4.72,
+   "voice_len": 4.4
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "이 게임, 내가 처음 만들 때부터 했단다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "teacher",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "speaker": "할머니",
+   "rec": 3.02,
+   "dur": 3.02,
+   "voice_len": 2.7
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그날 랭커들은 할머니 제자가 됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 2.39,
+   "dur": 2.39,
+   "voice_len": 2.07
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 할머니, 존경한다? 무섭다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 3.79,
+   "dur": 3.79,
+   "voice_len": 3.47
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "존경한다면 좋아요, 무섭다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    },
+    "life": true,
+    "walkers": 5
+   },
+   "sfx": [],
+   "rec": 6.29,
+   "dur": 6.29,
+   "voice_len": 4.57
+  }
+ ],
+ "style2": "infocard",
+ "look": {
+  "warm": 0.012,
+  "sat": 1.1
+ }
+}

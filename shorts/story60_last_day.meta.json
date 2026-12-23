@@ -1,0 +1,199 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.56,
+   "scene": "s01",
+   "shot": "bigorb",
+   "on": null,
+   "action": "",
+   "audio": [
+    "sys",
+    "powerdown"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.56,
+   "len": 2.17,
+   "scene": "s02",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "murmur"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 4.73,
+   "len": 2.49,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 7.22,
+   "len": 3.44,
+   "scene": "s04",
+   "shot": "ots",
+   "on": "hero",
+   "action": ",wave",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 10.66,
+   "len": 3.14,
+   "scene": "s05",
+   "shot": "medium",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 13.8,
+   "len": 2.52,
+   "scene": "s06",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 16.32,
+   "len": 3.26,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 19.58,
+   "len": 2.47,
+   "scene": "s08",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "res"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 22.05,
+   "len": 4.08,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "wave",
+   "audio": [
+    "narr",
+    "powerdown",
+    "chime"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 26.13,
+   "len": 3.23,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 29.36,
+   "len": 5.55,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.18,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.036,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story59_secret_gift",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "res",
+   "sys"
+  ],
+  "sfx": 7,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "서버가 닫히는 마지막 날 | 로블록스 썰 56화",
+   "description": "이 서버는 내일 영원히 닫힙니다.\n\n끝까지 보면 반전이 있어요.\n너라면 운다? 안 운다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #감동",
+   "tags": [
+    "감동",
+    "마지막",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 운다야 안 운다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 서버는 내일 영원히 닫힙니다.\n\n너라면 운다? 안 운다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #감동 #릴스 #reels",
+   "cover_text": "마지막 날"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

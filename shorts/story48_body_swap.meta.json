@@ -1,0 +1,196 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 3.0,
+   "scene": "s01",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "narr",
+    "boom"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 3.0,
+   "len": 2.47,
+   "scene": "s02",
+   "shot": "ots",
+   "on": "friend",
+   "action": ",point",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.47,
+   "len": 2.73,
+   "scene": "s03",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 8.2,
+   "len": 2.87,
+   "scene": "s04",
+   "shot": "medium",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 11.07,
+   "len": 2.48,
+   "scene": "s05",
+   "shot": "hand",
+   "on": "friend",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 13.55,
+   "len": 1.89,
+   "scene": "s06",
+   "shot": "close",
+   "on": "friend",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 15.44,
+   "len": 2.15,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "sit",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.59,
+   "len": 2.9,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 20.49,
+   "len": 3.62,
+   "scene": "s09",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 24.11,
+   "len": 3.33,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 27.44,
+   "len": 5.89,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.04,
+ "low_variation_cuts": 2,
+ "continuity": {
+  "look": {
+   "warm": 0.012,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story47_teleport5cm",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 5,
+  "music": "upbeat"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "친구랑 몸이 바뀐 하루 | 로블록스 썰 44화",
+   "description": "아침에 눈을 떴는데, 친구 몸이었다.\n\n끝까지 보면 반전이 있어요.\n너라면 바꿔 본다? 싫다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #웃긴",
+   "tags": [
+    "웃긴",
+    "우정",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 바꿔 본다야 싫다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "아침에 눈을 떴는데, 친구 몸이었다.\n\n너라면 바꿔 본다? 싫다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #웃긴 #릴스 #reels",
+   "cover_text": "몸이 바뀌었다"
+  }
+ },
+ "self_check": {
+  "variation_ok": false,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}

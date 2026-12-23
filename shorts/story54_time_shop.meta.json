@@ -1,0 +1,200 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 2.74,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 2.74,
+   "len": 3.09,
+   "scene": "s02",
+   "shot": "close",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 5.83,
+   "len": 2.8,
+   "scene": "s03",
+   "shot": "ots",
+   "on": "fisher",
+   "action": ",raise",
+   "audio": [
+    "narr",
+    "coins"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 8.63,
+   "len": 1.85,
+   "scene": "s04",
+   "shot": "hand",
+   "on": "newbie",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "coins",
+    "fanfare"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 10.48,
+   "len": 3.41,
+   "scene": "s05",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "murmur"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 13.89,
+   "len": 3.41,
+   "scene": "s06",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 17.3,
+   "len": 3.3,
+   "scene": "s07",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "run",
+   "audio": [
+    "narr",
+    "steps"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 20.6,
+   "len": 3.96,
+   "scene": "s08",
+   "shot": "close",
+   "on": "fisher",
+   "action": "",
+   "audio": [
+    "rank"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 24.56,
+   "len": 3.52,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "newbie",
+   "action": "walk",
+   "audio": [
+    "narr",
+    "steps",
+    "laugh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 28.08,
+   "len": 3.43,
+   "scene": "s10",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 31.51,
+   "len": 5.56,
+   "scene": "s11",
+   "shot": "close",
+   "on": "newbie",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 11,
+ "avg_cut_s": 3.37,
+ "low_variation_cuts": 1,
+ "continuity": {
+  "look": {
+   "warm": -0.012,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story53_blackout",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "rank"
+  ],
+  "sfx": 9,
+  "music": "calm"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "시간을 사고파는 가게 | 로블록스 썰 50화",
+   "description": "이 마을엔 시간을 사고파는 가게가 있다.\n\n끝까지 보면 반전이 있어요.\n너라면 산다? 판다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #판타지",
+   "tags": [
+    "판타지",
+    "교훈",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 산다야 판다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "이 마을엔 시간을 사고파는 가게가 있다.\n\n너라면 산다? 판다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #판타지 #릴스 #reels",
+   "cover_text": "시간 가게"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": false,
+  "verdict": "hold"
+ }
+}
