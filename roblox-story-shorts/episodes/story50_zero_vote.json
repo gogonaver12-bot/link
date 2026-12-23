@@ -1,0 +1,427 @@
+{
+ "series": "블록sull",
+ "episode": 46,
+ "clip_tag": "story50_zero_vote",
+ "out_name": "story50_zero_vote",
+ "title": "반장 선거에서 0표 받은 아이｜로블록스 스토리",
+ "title_bar": [
+  "반장 선거에서",
+  "0표 받은 아이"
+ ],
+ "thumb_text": "0표의 반전",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "calm",
+ "cta": [
+  "감동이다",
+  "소름이다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "감동",
+  "학교",
+  "반전",
+  "shorts"
+ ],
+ "description": "반장 선거에서 0표가 나왔다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "0표",
+  "반장"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "반장 선거 결과, 나는 0표였다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hajun",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     255,
+     255
+    ]
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "내 표조차, 다른 애한테 줬으니까.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hajun",
+     "side": 0.4,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "0표래! 자기도 안 찍었대!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich1",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hajun",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hajun",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich1",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hajun",
+     "to": "rich1",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "반 친구",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그날 이후로도 나는 매일 일찍 와서 교실을 치웠다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hajun",
+     "side": -0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "아무도 보지 않아도.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hajun",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "학기 말, 선생님이 상자 하나를 열었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "teacher",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hajun",
+      "pose": "raise",
+      "face": "smirk",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hajun",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "teacher",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hajun",
+     "to": "teacher",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "creak"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그 안엔 반 친구들이 몰래 쓴 쪽지가 가득했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        240,
+        200
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hajun"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s08",
+   "role": "res",
+   "line": "매일 고마웠어. 다음엔 꼭 너 찍을게.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "seori",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "seori",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "쪽지",
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "다음 학기, 나는 만장일치 반장이 됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hajun"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "fanfare"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 결말, 감동이다? 소름이다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hajun",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "감동이라면 좋아요, 소름이라면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hajun",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hajun",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

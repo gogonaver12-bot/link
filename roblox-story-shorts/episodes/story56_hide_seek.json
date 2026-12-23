@@ -1,0 +1,458 @@
+{
+ "series": "블록sull",
+ "episode": 52,
+ "clip_tag": "story56_hide_seek",
+ "out_name": "story56_hide_seek",
+ "title": "3년째 술래가 안 찾으러 오는 숨바꼭질｜로블록스 스토리",
+ "title_bar": [
+  "3년째 끝나지 않는",
+  "숨바꼭질"
+ ],
+ "thumb_text": "숨바꼭질 3년",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "나간다",
+  "기다린다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "기다림",
+  "반전",
+  "shorts"
+ ],
+ "description": "숨바꼭질 술래가 3년째 안 찾으러 온다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "3년",
+  "술래"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "3년 전, 친구들이랑 숨바꼭질을 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hero2"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "나는 아무도 못 찾을 곳에 숨었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "dark": 0.12,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그런데 술래가 끝내 찾으러 오지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "dark": 0.15,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그게 벌써 3년째다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "dark": 0.15,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     140,
+     140,
+     255
+    ]
+   },
+   "sfx": [
+    "sting@0.25"
+   ],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "오늘 밖에서 누가 내 이름을 불렀다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 180,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s06",
+   "role": "rank",
+   "line": "찾았다. 진짜 오래 숨었네.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "술래",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "술래는 3년 동안 서버를 떠나 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero2",
+      "pose": "touch",
+      "face": "sad",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "이사 가서 못 들어왔어. 미안해.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "술래",
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "우리는 3년 만에 다시 숨바꼭질을 시작했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     },
+     {
+      "who": "friend",
+      "at": [
+       0.5,
+       22
+      ],
+      "walk_to": [
+       0.5,
+       5
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "glow_eyes": 0.8
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "laugh",
+    "steps"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 나간다? 기다린다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "나간다면 좋아요, 기다린다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

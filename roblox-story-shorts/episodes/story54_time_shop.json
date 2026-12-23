@@ -1,0 +1,439 @@
+{
+ "series": "블록sull",
+ "episode": 50,
+ "clip_tag": "story54_time_shop",
+ "out_name": "story54_time_shop",
+ "title": "시간을 사고파는 가게｜로블록스 스토리",
+ "title_bar": [
+  "시간을 사고파는",
+  "이상한 가게"
+ ],
+ "thumb_text": "시간 가게",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "calm",
+ "cta": [
+  "산다",
+  "판다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "판타지",
+  "교훈",
+  "반전",
+  "shorts"
+ ],
+ "description": "1시간에 100코인, 시간을 파는 가게\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "시간",
+  "1시간"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을엔 시간을 사고파는 가게가 있다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "fisher",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "한 시간에 백 코인. 팔겠니?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "fisher",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "가게 주인",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "나는 지루한 수업 시간을 전부 팔았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "fisher",
+      "pose": "raise",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "fisher",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "newbie",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "fisher",
+     "to": "newbie",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "coins"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "순식간에 부자가 됐다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "laugh",
+      "item": {
+       "color": [
+        255,
+        220,
+        120
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "coins",
+    "fanfare"
+   ],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그런데 친구들 얼굴이 하나도 기억나지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "murmur",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "murmur"
+   ],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "같이 웃던 시간까지, 전부 팔아 버린 거다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 번 코인을 전부 들고 가게로 달려갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s08",
+   "role": "rank",
+   "line": "시간은 되살 수 있어. 대신 두 배 값이지.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "fisher",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "fisher",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "가게 주인",
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그날 이후, 나는 지루한 시간도 아껴 쓴다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     },
+     {
+      "who": "friend",
+      "at": [
+       -2.0,
+       13
+      ],
+      "walk_to": [
+       -2.0,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps",
+    "laugh"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 시간을 산다? 판다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "산다면 좋아요, 판다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

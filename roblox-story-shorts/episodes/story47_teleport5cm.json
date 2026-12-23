@@ -1,0 +1,499 @@
+{
+ "series": "블록sull",
+ "episode": 43,
+ "clip_tag": "story47_teleport5cm",
+ "out_name": "story47_teleport5cm",
+ "title": "순간이동 능력인데 딱 5cm만 간다｜로블록스 스토리",
+ "title_bar": [
+  "순간이동 능력인데",
+  "딱 5cm"
+ ],
+ "thumb_text": "5cm 순간이동",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "쓸모 있다",
+  "쓸모없다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "능력",
+  "웃긴",
+  "반전",
+  "shorts"
+ ],
+ "description": "순간이동 능력을 뽑았는데 5cm만 움직인다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "5cm",
+  "순간이동"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "능력 뽑기에서 순간이동이 나왔다.",
+   "scene3d": {
+    "set": "hall",
+    "orb": {
+     "color": "light"
+    },
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3.4
+      ],
+      "face_to": 0,
+      "pose": "raise",
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "line",
+     "mood": "shock",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      3.0,
+      9.4
+     ],
+     "tgt": [
+      0,
+      6.4,
+      3.4
+     ],
+     "eye2": [
+      0.6,
+      3.2,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "chime",
+    "whoosh"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "그런데 한 번에 딱 5센티미터만 간다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "whoosh"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "푸하하, 그게 무슨 순간이동이야!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "point",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "ranker",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "ranker",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "랭커",
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "다들 배를 잡고 웃었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "newbie"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "그날 보스전, 레이저가 나를 향해 날아왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "fire@0.45"
+   ],
+   "rec": 4.21,
+   "dur": 4.21
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "나는 딱 5센티미터 옆으로 움직였다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     120,
+     200,
+     255
+    ]
+   },
+   "sfx": [
+    "whoosh@0.25"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "레이저는 내 볼을 스치고 지나갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "fire"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "나는 그렇게 천 번을 피했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     },
+     {
+      "who": "monster",
+      "at": [
+       0.5,
+       22
+      ],
+      "walk_to": [
+       0.5,
+       5
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face_to": 180,
+      "glow_eyes": 0.8
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "whoosh",
+    "steps"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s09",
+   "role": "rank",
+   "line": "너... 회피 랭킹 1위야.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "ranker",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "ranker",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "랭커",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "이 능력, 쓸모 있다? 쓸모없다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "쓸모 있다면 좋아요, 쓸모없다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

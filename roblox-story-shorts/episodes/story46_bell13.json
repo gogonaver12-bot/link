@@ -1,0 +1,647 @@
+{
+ "series": "블록sull",
+ "episode": 42,
+ "clip_tag": "story46_bell13",
+ "out_name": "story46_bell13",
+ "title": "종이 13번 울리면 숨어야 하는 마을｜로블록스 스토리",
+ "title_bar": [
+  "종이 13번 울리면",
+  "숨어야 하는 마을"
+ ],
+ "thumb_text": "13번째 종",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "숨는다",
+  "구경한다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "규칙",
+  "반전",
+  "shorts"
+ ],
+ "description": "이 마을에선 종이 13번 울리면 무조건 숨어야 한다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "13번",
+  "종"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "이 마을에선 종이 열세 번 울리면, 무조건 숨어야 한다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "clock": [
+     0,
+     -10
+    ],
+    "clock_strike": 0.3,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps",
+    "chime"
+   ],
+   "rec": 4.97,
+   "dur": 4.97
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "열두 번까지는 평범한 밤이다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "clock": [
+     0,
+     -10
+    ],
+    "clock_strike": 0.3,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 180,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "그런데 오늘, 열세 번째 종이 울렸다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     60,
+     60
+    ]
+   },
+   "sfx": [
+    "chime",
+    "boom@0.25"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "사람들이 한꺼번에 집으로 뛰어 들어갔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       14
+      ],
+      "walk_to": [
+       0,
+       -4
+      ],
+      "pose": "run",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps",
+    "scream"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s05",
+   "role": "res",
+   "line": "빨리 들어와! 문 닫는다!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "seori",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero2",
+      "pose": "wave",
+      "face": "shock",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero2",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "seori",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero2",
+     "to": "seori",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "서리",
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "나는 궁금해서 창문 틈으로 밖을 봤다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.4
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "텅 빈 광장 한가운데, 누군가 서 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.8,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "sting@0.45"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그건 종을 치는 사람이었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s09",
+   "role": "rank",
+   "line": "다음 종은, 네 차례야.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "red_sky": 0.01,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "monster",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "종지기",
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 숨는다? 구경한다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "숨는다면 좋아요, 구경한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

@@ -1,0 +1,550 @@
+{
+ "series": "블록sull",
+ "episode": 47,
+ "clip_tag": "story51_only_i_see",
+ "out_name": "story51_only_i_see",
+ "title": "나한테만 보이는 친구｜로블록스 스토리",
+ "title_bar": [
+  "나한테만 보이는",
+  "친구 한 명"
+ ],
+ "thumb_text": "나만 보이는 친구",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "믿는다",
+  "안 믿는다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "우정",
+  "반전",
+  "shorts"
+ ],
+ "description": "아무도 못 보는 친구가 나한테만 보인다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "나한테만",
+  "보이"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "나한테만 보이는 친구가 있다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     },
+     {
+      "who": "s4",
+      "at": [
+       -2.0,
+       13
+      ],
+      "walk_to": [
+       -2.0,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "다른 사람들은 내가 혼자 떠든다고 했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "hero"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s03",
+   "role": "rank",
+   "line": "괜찮아. 나만 믿어.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "s4",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "s4",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "그 친구",
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "그 애는 매일 같은 말만 했다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "s4",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "s4",
+     "side": -0.4
+    }
+   },
+   "sfx": [],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s05",
+   "role": "rank",
+   "line": "내일 밤 아홉 시엔, 절대 집 밖에 나가지 마.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "s4",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral",
+      "glow_eyes": 0.4
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "s4",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "그 친구",
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "그날 밤, 친구들이 나를 불러냈다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "hero",
+      "pose": "wave",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "hero",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "friend",
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "hero",
+     "to": "friend",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 그 애 말을 믿고 나가지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "knock"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "그 밤, 광장에 괴물이 나타났다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "scream@0.45"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "다음 날부터 그 친구는 보이지 않았다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 200,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "그 친구 말, 믿는다? 안 믿는다?",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "믿는다면 좋아요, 안 믿는다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

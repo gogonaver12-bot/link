@@ -1,0 +1,504 @@
+{
+ "series": "블록sull",
+ "episode": 49,
+ "clip_tag": "story53_blackout",
+ "out_name": "story53_blackout",
+ "title": "정전된 서버, 손전등은 하나뿐｜로블록스 스토리",
+ "title_bar": [
+  "정전된 서버",
+  "손전등은 하나"
+ ],
+ "thumb_text": "정전",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-InJoonNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "같이 간다",
+  "혼자 간다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "공포",
+  "우정",
+  "선택",
+  "shorts"
+ ],
+ "description": "서버 전체가 정전됐다. 손전등은 하나뿐\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "정전",
+  "손전등"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "서버 전체에 갑자기 불이 꺼졌다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.25,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 200,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [
+    "powerdown"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s02",
+   "role": "narr",
+   "line": "내 손엔 손전등 하나뿐이었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.2,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "shock",
+      "item": {
+       "color": [
+        255,
+        250,
+        220
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "hero2"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s03",
+   "role": "res",
+   "line": "거기 누구 있어? 나 아무것도 안 보여!",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.25,
+    "cast": [
+     {
+      "who": "seori",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "seori",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "서리",
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "손전등을 쓰면, 나 혼자는 빨리 나갈 수 있었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.2,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": -0.4
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "나는 서리 손을 잡았다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.2,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "seori",
+      "pose": "touch",
+      "face": "determined",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "seori",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "hero2",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "seori",
+     "to": "hero2",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "rec": 2.5,
+   "dur": 2.5
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "우리는 천천히, 같이 걸었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.2,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "determined"
+     },
+     {
+      "who": "seori",
+      "at": [
+       -2.0,
+       13
+      ],
+      "walk_to": [
+       -2.0,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero2",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "그때 어둠 속에서 뭔가 다가왔다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.2,
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0.6,
+       0
+      ],
+      "face_to": 0,
+      "face": "shock"
+     },
+     {
+      "who": "monster",
+      "id": "behind",
+      "at": [
+       -1.4,
+       -3.4
+      ],
+      "face_to": 15,
+      "glow_eyes": 0.9,
+      "appear_at": 0.45
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      3,
+      4.6,
+      8
+     ],
+     "tgt": [
+      -0.4,
+      3.8,
+      -1.5
+     ],
+     "eye2": [
+      2.6,
+      4.4,
+      7
+     ],
+     "fov": 50,
+     "punch": [
+      0.45,
+      0.15
+     ]
+    },
+    "flash": 0.45,
+    "flash_amt": 0.3,
+    "flash_col": [
+     255,
+     30,
+     30
+    ]
+   },
+   "sfx": [
+    "sting@0.45"
+   ],
+   "rec": 3.26,
+   "dur": 3.26
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "괴물은 빛을 든 사람만 쫓는다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "dark": 0.2,
+    "cast": [
+     {
+      "who": "monster",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.9
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "monster",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "나는 손전등을 끄고, 서리 목소리만 따라 나갔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     255,
+     255
+    ]
+   },
+   "sfx": [
+    "powerdown@0.1",
+    "chime"
+   ],
+   "rec": 4.59,
+   "dur": 4.59
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 같이 간다? 혼자 간다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "같이 간다면 좋아요, 혼자 간다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

@@ -46,7 +46,7 @@ def main():
             cam["side"] = -(cam.get("side", 0) or 0.5)
         prev = (cam.get("shot"), cam.get("on"), round(float(cam.get("side", 0)), 1))
         last = i == len(ep["scenes"]) - 1
-        if sc.get("rec", 0) > CUT_OVER and not s3.get("cam2") and not sc.get("no_cut") and not last:
+        if sc.get("rec", 0) > (4.2 if ep.get("style2") == "infocard" else CUT_OVER) and not s3.get("cam2") and not sc.get("no_cut") and not last:
             c2 = second_cam(sc)
             if c2:
                 s3["cam2"] = c2; s3["cut_at"] = round(min(0.62, max(0.4, 1.25 / sc["rec"] + 0.1)), 2)

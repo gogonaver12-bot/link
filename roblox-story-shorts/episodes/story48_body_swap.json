@@ -1,0 +1,699 @@
+{
+ "series": "블록sull",
+ "episode": 44,
+ "clip_tag": "story48_body_swap",
+ "out_name": "story48_body_swap",
+ "title": "친구랑 몸이 바뀐 하루｜로블록스 스토리",
+ "title_bar": [
+  "친구랑 몸이",
+  "바뀐 하루"
+ ],
+ "thumb_text": "몸이 바뀌었다",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "upbeat",
+ "cta": [
+  "바꿔 본다",
+  "싫다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "웃긴",
+  "우정",
+  "반전",
+  "shorts"
+ ],
+ "description": "아침에 일어나 보니 친구 몸이었다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "몸",
+  "바뀌"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "아침에 눈을 떴는데, 친구 몸이었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "punch": [
+      0.25,
+      0.18
+     ],
+     "shake": [
+      0.25,
+      0.6
+     ],
+     "shake_amp": 0.12
+    },
+    "flash": 0.25,
+    "flash_amt": 0.5,
+    "flash_col": [
+     255,
+     255,
+     255
+    ]
+   },
+   "sfx": [
+    "boom@0.25"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "야! 내 몸 돌려 놔!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "friend",
+      "pose": "point",
+      "face": "shock",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "friend",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "hero",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "friend",
+     "to": "hero",
+     "side": 1
+    }
+   },
+   "sfx": [],
+   "speaker": "내 몸에 들어간 친구",
+   "rec": 2.12,
+   "dur": 2.12
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "우리는 하루 동안 서로인 척하기로 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       -1.2,
+       3
+      ],
+      "face_to": 30,
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       1.2,
+       3
+      ],
+      "face_to": -30,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      -8,
+      9,
+      18
+     ],
+     "tgt": [
+      0,
+      3,
+      2
+     ],
+     "eye2": [
+      -6,
+      8,
+      15
+     ],
+     "fov": 52
+    }
+   },
+   "sfx": [],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s04",
+   "role": "narr",
+   "line": "친구 집에 가 보니, 아무도 없었다.",
+   "scene3d": {
+    "set": "town",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "friend",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "식탁 위엔 식은 밥과 쪽지 하나.",
+   "scene3d": {
+    "set": "town",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "sad",
+      "item": {
+       "color": [
+        255,
+        255,
+        230
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "friend"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s06",
+   "role": "narr",
+   "line": "늦게 와. 혼자 먹어.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "friend",
+     "side": -0.3,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 2.31,
+   "dur": 2.31
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "친구는 매일 혼자였던 거다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "sit",
+      "face": "sad"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [],
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s08",
+   "role": "narr",
+   "line": "다음 날, 몸은 원래대로 돌아왔다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     },
+     {
+      "who": "friend",
+      "at": [
+       -2.0,
+       13
+      ],
+      "walk_to": [
+       -2.0,
+       4
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "hero",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.45,
+   "dur": 3.45
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그날부터 나는 매일 친구네서 같이 밥을 먹는다.",
+   "scene3d": {
+    "set": "town",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "friend",
+      "at": [
+       0,
+       3
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "crowd": {
+     "layout": "ring",
+     "mood": "laugh",
+     "look_at": "friend"
+    },
+    "cam": {
+     "shot": "free",
+     "eye": [
+      9,
+      8,
+      17
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      7,
+      7,
+      15
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [
+    "laugh"
+   ],
+   "rec": 4.4,
+   "dur": 4.4
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "친구랑 몸, 바꿔 본다? 싫다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "바꿔 본다면 좋아요, 싫다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "hero",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "laugh"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "hero",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}

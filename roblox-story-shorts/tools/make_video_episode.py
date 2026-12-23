@@ -7,7 +7,7 @@ episodes/epXX_video.json + clips/epXX/<id>.mp4  ->  out/epXX_video.mp4
 - 각 장면 길이 = 대사(목소리) 길이와 클립 길이 중 긴 쪽에 맞춰 클립을 자연스럽게 늦추거나 자름
 - 9:16(1080x1920)로 맞추고, 굵은 자막·화자 이름표·효과음·배경음(클립 원래 소리 작게) 합성
 """
-import argparse, json, subprocess, sys, tempfile, wave
+import argparse, json, re, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,6 +24,17 @@ def title_bar_png(ep, path):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     l1, l2 = ep.get("title_bar", [ep["title"].split("｜")[0], ""])
+    if ep.get("style2") == "infocard":   # 정보 카드형: 제목 2줄을 위 16~22%에 고정, 둘째 줄은 주황 + 'N화'
+        for y in range(0, 500):
+            a = 255 if y < 380 else int(255 * (1 - (y - 380) / 120))
+            d.line([(0, y), (W, y)], fill=(8, 10, 22, a))
+        l2 = (l2 + f" {ep['episode']}화").strip()
+        size = 84
+        while size > 50 and max(d.textlength(l1, font=cap_font(size - 16)), d.textlength(l2, font=cap_font(size))) > W - 150:
+            size -= 4
+        d.text((W // 2, 300), l1, font=cap_font(size - 16), fill=(255, 255, 255), anchor="mm")
+        d.text((W // 2, 398), l2, font=cap_font(size), fill=(255, 138, 42), anchor="mm", stroke_width=3, stroke_fill=(8, 10, 22))
+        img.save(path); return
     d.rectangle([0, 0, W, 400], fill=(0, 0, 0, 255))
     size = 80
     while size > 50 and max(d.textlength(l1, font=cap_font(size)), d.textlength(l2, font=cap_font(size))) > W - 160:
@@ -143,6 +154,49 @@ def phrases(line):
     return [clean(o) for o in out if clean(o)]
 
 
+def chunk_caps(line):
+    """정보 카드형: 쉼표·마침표에서 먼저 끊고, 2~4어절 덩어리로 나눈다(관형어 뒤에선 안 끊음)."""
+    out = []
+    for part in re.split(r"[.,!?…]+\s*", line):
+        ws = part.split()
+        if not ws: continue
+        n = len(ws); best = {0: (0, [])}
+        for i in range(1, n + 1):
+            for j in range(max(0, i - 4), i):
+                if j not in best: continue
+                seg = ws[j:i]; txt = " ".join(seg)
+                c = best[j][0] + 10 + max(0, len(txt) - 9) * 4 + (6 if len(seg) == 1 and n > 1 else 0)
+                if i < n and seg[-1] in DET: c += 20
+                if i < n and len(ws[i]) == 1: c += 8
+                if i not in best or c < best[i][0]: best[i] = (c, best[j][1] + [txt])
+        out += best[n][1]
+    return out
+
+
+def box_cap_png(text, speaker, path, scale=1.0):
+    """정보 카드형 자막: 진한 반투명 둥근 상자 위 흰 굵은 글자, 강조어는 주황."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    fs = int(84 * scale); ws = text.split(" ")
+    while True:
+        f = cap_font(fs); sp = d.textlength(" ", font=f)
+        wl = [d.textlength(w, font=f) for w in ws]; tw = sum(wl) + sp * (len(ws) - 1)
+        if tw <= W - 200 or fs < 50: break
+        fs -= 4
+    hgt = fs + 44
+    d.rounded_rectangle([W / 2 - tw / 2 - 34, CAP_Y - hgt / 2, W / 2 + tw / 2 + 34, CAP_Y + hgt / 2], radius=hgt // 2, fill=(10, 12, 26, 190))
+    x = W / 2 - tw / 2
+    for w, wd in zip(ws, wl):
+        core = w.strip("?!,.…")
+        col = (255, 138, 42, 255) if (any(h and h in core for h in HL) or re.search(r"\d", core)) else (255, 255, 255, 255)
+        d.text((x, CAP_Y), w, font=f, fill=col, anchor="lm")
+        x += wd + sp
+    if speaker:
+        lf = cap_font(40); sw = d.textlength(speaker, font=lf); y0 = CAP_Y - hgt / 2 - 70
+        d.rounded_rectangle([W // 2 - sw / 2 - 24, y0, W // 2 + sw / 2 + 24, y0 + 56], radius=28, fill=(255, 217, 61, 235))
+        d.text((W // 2, y0 + 28), speaker, font=lf, fill=(20, 20, 24), anchor="mm")
+    img.save(path)
+
+
 def clean_cap_png(text, speaker, path, scale=1.0):
     from PIL import ImageFilter
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -228,7 +282,8 @@ def main():
         if not bar.exists():
             title_bar_png(ep, bar)
         # 대사를 구절 조각으로 나눠 글자 수 비율로 시간 배분 (조각마다 한 번에 표시)
-        cs = phrases(sc["line"]) if sc["line"].strip() else []
+        IC = ep.get("style2") == "infocard"
+        cs = (chunk_caps(sc["line"]) if IC else phrases(sc["line"])) if sc["line"].strip() else []
         t = sc.get("cap_at", 0.08 if d < 2 else 0.15)
         talk = d - t - 0.1
         if v is not None:
@@ -246,7 +301,7 @@ def main():
                 if a1 - a0 <= 0.001:
                     continue
                 pth = tmp / f"{sc['id']}_c{ci}_{si}.png"
-                clean_cap_png(c, sc.get("speaker") if ci == 0 else None, pth, scale=scl)
+                (box_cap_png if IC else clean_cap_png)(c, sc.get("speaker") if ci == 0 else None, pth, scale=scl)
                 inputs += ["-i", str(pth)]
                 filt.append(f"[{last}][{k_in}:v]overlay=0:0:enable='between(t,{a0:.3f},{a1:.3f})'[o{k_in}]")
                 last = f"o{k_in}"; k_in += 1

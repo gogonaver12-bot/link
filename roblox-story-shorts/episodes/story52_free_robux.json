@@ -1,0 +1,541 @@
+{
+ "series": "블록sull",
+ "episode": 48,
+ "clip_tag": "story52_free_robux",
+ "out_name": "story52_free_robux",
+ "title": "무료 로벅스 준다는 사람을 따라갔다｜로블록스 스토리",
+ "title_bar": [
+  "무료 로벅스 준다는",
+  "사람의 정체"
+ ],
+ "thumb_text": "무료 로벅스?",
+ "voice": {
+  "backend": "wav"
+ },
+ "narr_voice": "ko-KR-HyunsuMultilingualNeural",
+ "format": "video",
+ "style": "roblox",
+ "fps": 24,
+ "music": "dark",
+ "cta": [
+  "따라간다",
+  "신고한다"
+ ],
+ "tags": [
+  "로블록스",
+  "roblox",
+  "로블록스썰",
+  "로블록스 스토리",
+  "사기",
+  "교훈",
+  "반전",
+  "shorts"
+ ],
+ "description": "무료 로벅스 준다는 말, 따라가면 생기는 일\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+ "hl": [
+  "무료",
+  "비밀번호"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "narr",
+   "line": "광장에서 누가 무료 로벅스를 준다고 했다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       -1.6,
+       5
+      ],
+      "face_to": "newbie",
+      "pose": "wave",
+      "face": "laugh",
+      "talk": [
+       0.05,
+       0.9
+      ]
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.6,
+       3
+      ],
+      "face_to": "rich2",
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "ots",
+     "on": "newbie",
+     "to": "rich2",
+     "side": 1
+    }
+   },
+   "sfx": [
+    "coins"
+   ],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s02",
+   "role": "rank",
+   "line": "따라와. 딱 만 로벅스 줄게.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich2",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "낯선 사람",
+   "rec": 2.88,
+   "dur": 2.88
+  },
+  {
+   "id": "s03",
+   "role": "narr",
+   "line": "따라간 곳은, 아무도 없는 골목이었다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0.6,
+       12
+      ],
+      "walk_to": [
+       0.6,
+       3
+      ],
+      "pose": "walk",
+      "walk_span": [
+       0,
+       1
+      ],
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "newbie",
+     "side": 0.4
+    }
+   },
+   "sfx": [
+    "steps"
+   ],
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s04",
+   "role": "rank",
+   "line": "로벅스 넣어 주게, 비밀번호만 알려 줘.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk",
+      "glow_eyes": 0.4
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "rich2",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "speaker": "낯선 사람",
+   "rec": 3.83,
+   "dur": 3.83
+  },
+  {
+   "id": "s05",
+   "role": "narr",
+   "line": "순간 엄마 말이 떠올랐다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "shock"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": -0.4,
+     "push": true
+    }
+   },
+   "sfx": [
+    "heart"
+   ],
+   "rec": 2.69,
+   "dur": 2.69
+  },
+  {
+   "id": "s06",
+   "role": "res",
+   "line": "비밀번호는 절대, 누구한테도 말하지 마.",
+   "scene3d": {
+    "set": "town",
+    "props": [
+     {
+      "pos": [
+       0,
+       4,
+       -8
+      ],
+      "size": [
+       14,
+       8,
+       1
+      ],
+      "color": [
+       196,
+       184,
+       164
+      ],
+      "mat": 1
+     },
+     {
+      "pos": [
+       0,
+       2.1,
+       -7.42
+      ],
+      "size": [
+       2.4,
+       4.2,
+       0.2
+      ],
+      "color": [
+       96,
+       62,
+       40
+      ],
+      "mat": 2
+     },
+     {
+      "pos": [
+       2.0,
+       4.9,
+       -7.35
+      ],
+      "size": [
+       0.5,
+       0.5,
+       0.3
+      ],
+      "color": [
+       255,
+       214,
+       150
+      ],
+      "glow": true,
+      "light": 0.7
+     },
+     {
+      "pos": [
+       0,
+       8.4,
+       -7.6
+      ],
+      "size": [
+       15,
+       0.8,
+       2.2
+      ],
+      "color": [
+       120,
+       60,
+       50
+      ],
+      "mat": 2
+     }
+    ],
+    "cast": [
+     {
+      "who": "seori",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "medium",
+     "on": "seori",
+     "side": 0.4
+    }
+   },
+   "sfx": [],
+   "speaker": "엄마",
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s07",
+   "role": "narr",
+   "line": "나는 그 자리에서 신고 버튼을 눌렀다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "look_hand",
+      "face": "determined",
+      "item": {
+       "color": [
+        255,
+        80,
+        80
+       ]
+      }
+     }
+    ],
+    "cam": {
+     "shot": "hand",
+     "on": "newbie"
+    }
+   },
+   "sfx": [
+    "chime"
+   ],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s08",
+   "role": "sys",
+   "line": "사기 계정이 정지되었습니다.",
+   "scene3d": {
+    "set": "town",
+    "time": "night",
+    "life": false,
+    "walkers": 0,
+    "cast": [
+     {
+      "who": "rich2",
+      "at": [
+       -1.5,
+       5
+      ],
+      "face_to": 0,
+      "face": "shock",
+      "vanish_at": 0.55
+     },
+     {
+      "who": "newbie",
+      "at": [
+       1.5,
+       4
+      ],
+      "face_to": "rich2",
+      "face": "shock"
+     }
+    ],
+    "bursts": [
+     {
+      "at": 0.55,
+      "pos": [
+       -1.5,
+       3.5,
+       5
+      ],
+      "color": [
+       255,
+       80,
+       80
+      ],
+      "n": 60
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      6,
+      5.5,
+      14
+     ],
+     "tgt": [
+      0,
+      3,
+      3
+     ],
+     "eye2": [
+      5,
+      5,
+      12
+     ],
+     "fov": 50
+    },
+    "flash": 0.55,
+    "flash_amt": 0.35,
+    "flash_col": [
+     255,
+     80,
+     80
+    ]
+   },
+   "sfx": [
+    "glitch@0.5"
+   ],
+   "speaker": "시스템",
+   "rec": 3.07,
+   "dur": 3.07
+  },
+  {
+   "id": "s09",
+   "role": "narr",
+   "line": "그 사람은 같은 수법으로 백 명을 속였었다.",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "pose": "cross",
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "free",
+     "eye": [
+      1.2,
+      1.6,
+      9.5
+     ],
+     "tgt": [
+      0,
+      5.2,
+      2
+     ],
+     "eye2": [
+      0.8,
+      1.8,
+      8.6
+     ],
+     "fov": 50
+    }
+   },
+   "sfx": [],
+   "rec": 4.02,
+   "dur": 4.02
+  },
+  {
+   "id": "s10",
+   "role": "narr",
+   "line": "당신이라면, 따라간다? 신고한다?",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "neutral"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.0,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 3.64,
+   "dur": 3.64
+  },
+  {
+   "id": "s11",
+   "role": "narr",
+   "line": "따라간다면 좋아요, 신고한다면 댓글! 구독도 꾹!",
+   "scene3d": {
+    "set": "town",
+    "cast": [
+     {
+      "who": "newbie",
+      "at": [
+       0,
+       2
+      ],
+      "face_to": 0,
+      "face": "smirk"
+     }
+    ],
+    "cam": {
+     "shot": "close",
+     "on": "newbie",
+     "side": 0.3,
+     "push": true
+    }
+   },
+   "sfx": [],
+   "rec": 4.8,
+   "dur": 4.8
+  }
+ ],
+ "style2": "infocard"
+}
