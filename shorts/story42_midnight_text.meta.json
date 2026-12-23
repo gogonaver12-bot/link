@@ -1,0 +1,283 @@
+{
+ "cut_sheet": [
+  {
+   "t": 0.0,
+   "len": 1.56,
+   "scene": "s01",
+   "shot": "hand",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime",
+    "whoosh"
+   ],
+   "transition": "open"
+  },
+  {
+   "t": 1.56,
+   "len": 1.49,
+   "scene": "s01",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 3.05,
+   "len": 1.79,
+   "scene": "s02",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "glitch"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 4.84,
+   "len": 2.43,
+   "scene": "s03",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 7.27,
+   "len": 2.45,
+   "scene": "s04",
+   "shot": "hand",
+   "on": "hero2",
+   "action": "look_hand",
+   "audio": [
+    "narr",
+    "chime"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 9.72,
+   "len": 1.5,
+   "scene": "s05",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "boom"
+   ],
+   "transition": "match cut"
+  },
+  {
+   "t": 11.22,
+   "len": 1.53,
+   "scene": "s06",
+   "shot": "free",
+   "on": null,
+   "action": "",
+   "audio": [
+    "narr",
+    "powerdown",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 12.75,
+   "len": 1.42,
+   "scene": "s06",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 14.17,
+   "len": 1.55,
+   "scene": "s07",
+   "shot": "free",
+   "on": null,
+   "action": "cross",
+   "audio": [
+    "narr",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 15.72,
+   "len": 1.44,
+   "scene": "s07",
+   "shot": "close",
+   "on": "hero2",
+   "action": "cross",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 17.16,
+   "len": 1.53,
+   "scene": "s08",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "heart",
+    "whoosh"
+   ],
+   "transition": "hard cut"
+  },
+  {
+   "t": 18.69,
+   "len": 1.2,
+   "scene": "s08",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 19.89,
+   "len": 1.51,
+   "scene": "s09",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "sys",
+    "sting",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 21.4,
+   "len": 1.14,
+   "scene": "s09",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "sys"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 22.54,
+   "len": 1.62,
+   "scene": "s10",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr",
+    "whoosh"
+   ],
+   "transition": "sound lead-in"
+  },
+  {
+   "t": 24.16,
+   "len": 1.9,
+   "scene": "s10",
+   "shot": "medium",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "cut-whoosh",
+    "narr"
+   ],
+   "transition": "hard cut (inner)"
+  },
+  {
+   "t": 26.06,
+   "len": 6.09,
+   "scene": "s11",
+   "shot": "close",
+   "on": "hero2",
+   "action": "",
+   "audio": [
+    "narr"
+   ],
+   "transition": "match cut"
+  }
+ ],
+ "cuts": 17,
+ "avg_cut_s": 1.9,
+ "low_variation_cuts": 0,
+ "continuity": {
+  "look": {
+   "warm": 0.036,
+   "sat": 1.16
+  },
+  "vs_prev": {
+   "prev": "story41_old_shop",
+   "same_lines": 0,
+   "same_look": false
+  }
+ },
+ "audio": {
+  "voices": [
+   "narr",
+   "sys"
+  ],
+  "sfx": 14,
+  "music": "dark"
+ },
+ "meta": {
+  "youtube_shorts": {
+   "title": "매일 밤 12시에 오는 같은 문자 | 로블록스 썰 38화",
+   "description": "매일 밤 열두 시, 똑같은 문자가 온다.\n\n끝까지 보면 반전이 있어요.\n너라면 답장한다? 차단한다? 댓글로 알려 주세요.\n\n구독하면 다음 편 알림이 가요.\n\n#로블록스 #로블록스썰 #roblox #공포",
+   "tags": [
+    "공포",
+    "문자",
+    "반전",
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "pinned_comment": "너라면 답장한다야 차단한다야? 👇 다음 화도 내일 같은 시간",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ]
+  },
+  "instagram_reels": {
+   "caption": "매일 밤 열두 시, 똑같은 문자가 온다.\n\n너라면 답장한다? 차단한다? 댓글로!\n\n#로블록스 #로블록스썰 #roblox #공포 #릴스 #reels",
+   "cover_text": "창밖 보지 마"
+  }
+ },
+ "self_check": {
+  "variation_ok": true,
+  "dup_ok": true,
+  "audio_layers_ok": true,
+  "length_ok": true,
+  "avg_cut_ok": true,
+  "verdict": "pass"
+ }
+}
