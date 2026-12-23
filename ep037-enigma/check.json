@@ -1,0 +1,66 @@
+{
+ "loudness_lufs": -14.4,
+ "true_peak_db": -2.2,
+ "frames": 1107,
+ "longest_still_frames": 11,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "회전자 고르기·순서(5개 중 3개)",
+   "calc": "5*4*3",
+   "value": 60
+  },
+  {
+   "claim": "회전자 시작 위치",
+   "calc": "26**3",
+   "value": 17576
+  },
+  {
+   "claim": "플러그 10쌍 경우의 수 26!/(6! x 10! x 2^10)",
+   "calc": "(26*25*24*23*22*21*20*19*18*17*16*15*14*13*12*11*10*9*8*7)//(3628800*1024)",
+   "value": 150738274937250
+  },
+  {
+   "claim": "전체 설정 수",
+   "calc": "60*26**3*150738274937250",
+   "value": 158962555217826360000
+  },
+  {
+   "claim": "전체 설정 수를 '해'(10^20) 단위로: 약 1해 5,896경",
+   "calc": "158962555217826360000/10**20",
+   "value": 1.59
+  },
+  {
+   "claim": "화면 1박 길이(91bpm) = 실제 속도 구간의 키 한 번(가정한 실제 간격 약 0.66초와 거의 같음)",
+   "calc": "60/91",
+   "value": 0.659
+  },
+  {
+   "claim": "'키 8번' 구간: 1박 0.659초 / 가정 0.66초 = 실제와 거의 같은 속도",
+   "calc": "60/91/0.66",
+   "value": 0.999
+  },
+  {
+   "claim": "전류 길 구간은 순식간에 끝나는 흐름을 12박(7.9초)에 나눠 보여 줌",
+   "calc": "12*60/91",
+   "value": 7.912
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.67,
+  "kick_offset_ms": -5.5,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.62,
+  "shot_min_s": 2.64,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

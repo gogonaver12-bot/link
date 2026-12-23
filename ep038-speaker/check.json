@@ -1,0 +1,51 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.4,
+ "frames": 1107,
+ "longest_still_frames": 7,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "1W를 넣을 때 전류 I = √(1/6.05) ≈ 0.41A",
+   "calc": "(1/6.05)**0.5",
+   "value": 0.407
+  },
+  {
+   "claim": "그때 코일을 미는 힘 F = BL × I ≈ 2.4N",
+   "calc": "5.98*(1/6.05)**0.5",
+   "value": 2.431
+  },
+  {
+   "claim": "이 우퍼 효율 약 0.45%(≈0.5%), 나머지 99% 넘게는 열",
+   "calc": "10**((88.5-112)/10)*100",
+   "value": 0.447
+  },
+  {
+   "claim": "느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(91bpm, 0.6593초)으로 → 약 1/36 속도",
+   "calc": "(60/91)*54",
+   "value": 35.604
+  },
+  {
+   "claim": "54Hz 소리 물결 하나 길이(파장) ≈ 343/54 ≈ 6.4m (20°C 공기, 소리 343m/s)",
+   "calc": "343/54",
+   "value": 6.352
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.83,
+  "kick_offset_ms": -11.5,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.62,
+  "shot_min_s": 2.64,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

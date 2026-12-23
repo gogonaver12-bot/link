@@ -1,0 +1,56 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.3,
+ "frames": 1000,
+ "longest_still_frames": 15,
+ "pass_motion": false,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "각막 몫: 43D ÷ 60D ≈ 0.72 (약 2/3)",
+   "calc": "43/60",
+   "value": 0.717
+  },
+  {
+   "claim": "25cm 물체를 보려면 굴절력이 1/0.25m = 4디옵터 더 필요",
+   "calc": "1/0.25",
+   "value": 4.0
+  },
+  {
+   "claim": "광선 계산(스넬 법칙, 모형 눈): 25cm 물체 + 납작한 수정체 → 초점이 망막 뒤 약 1.6mm",
+   "calc": "13.6-12.0",
+   "value": 1.6
+  },
+  {
+   "claim": "모형 수정체 두께: 멀리 3.6mm → 가까이 약 4.0mm(+0.38mm)",
+   "calc": "(1.68+2.3)-(1.4+2.2)",
+   "value": 0.38
+  },
+  {
+   "claim": "실제 속도 구간: 초점 바꾸기 약 0.9초(반응 지연 0.22초 + 모양 변화 약 0.7초로 가정)",
+   "calc": "0.22+0.7",
+   "value": 0.92
+  },
+  {
+   "claim": "설명 구간: 가까이→멀리 한 번 = 1마디(72bpm) 3.33초",
+   "calc": "60/72*4",
+   "value": 3.333
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.0,
+  "kick_offset_ms": null,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": false,
+  "pass_loudness": true,
+  "shot_mean_s": 4.17,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

@@ -1,0 +1,33 @@
+스피커는 어떻게 울릴까? 전기의 0.5%만 소리 | 원리 #38
+
+스피커 속에는 링 모양 자석과, 그 틈에 떠 있는 작은 코일(보이스 코일)이 있습니다. 앰프가 노래를 교류 전기로 바꿔 코일에 흘리면, 자기장과 전류가 만나 코일을 앞뒤로 미는 힘(로런츠 힘)이 생겨요.
+코일은 종이 콘에 붙어 있어서 콘이 함께 움직이고, 콘이 공기를 밀었다 당겼다 하며 빽빽한 곳(압축)과 듬성한 곳(팽창)이 번갈아 퍼집니다. 그게 소리예요. 바깥 고무 테(서라운드)와 노란 물결 천(스파이더)이 콘을 가운데로 잡아 줍니다.
+기준으로 그린 6.5인치 우퍼는 콘 지름 약 13.4cm, 코일 지름 25.7mm, 자기 틈 높이 6mm. 1W를 넣으면 코일을 미는 힘은 약 2.4N입니다(BL 5.98T·m × 전류 약 0.41A).
+54Hz 저음 물결 하나의 길이는 약 6.4m. 그래서 저음은 큰 우퍼가, 2,000~20,000Hz 고음은 25mm짜리 작은 트위터가 맡아요.
+반전: 다이내믹 마이크도 똑같은 구조입니다. 소리가 진동판과 코일을 흔들면, 거꾸로 코일에 전기가 생겨요.
+그리고 이 우퍼(감도 88.5dB, 1W/1m)에서 실제 소리가 되는 건 전기의 약 0.5%. 나머지 99% 넘게는 코일을 데우는 열이 됩니다.
+
+HOW DOES A SPEAKER WORK?
+An amplifier sends the music as AC current through a voice coil sitting in a magnet's gap. Field x current = a force (Lorentz force) that pushes the coil and its paper cone in and out, squeezing and stretching the air into sound waves. The surround and spider keep it centred. Big woofers do bass, small tweeters (about 2-20 kHz) do treble. A dynamic microphone is the same build in reverse. This 6.5-inch woofer turns only about 0.5% of the power into sound; the rest is heat.
+
+우퍼 치수는 실제 데이터시트(Peerless SDS 6.5인치) 비율로 그렸고, 자석·통 크기는 흔한 값이에요. 느린 구간의 움직임과 물결 간격은 보기 쉽게 크게 그렸습니다. Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 트위터는 대략 2,000~20,000Hz를 맡는다(1초에 최대 약 2만 번 떨림): https://en.wikipedia.org/wiki/Tweeter
+• 돔 트위터는 19~38mm, 25mm(1인치)가 가장 흔함: https://en.wikipedia.org/wiki/Tweeter
+• 기준 우퍼(Peerless SDS 6.5인치 830657): 유효 콘 지름 13.4cm, Sd 141cm², 보이스 코일 지름 25.73mm, 자기 틈 높이 6mm, Xmax 3.5mm, BL 5.98T·m, Re 6.05Ω, 감도 88.5dB(1W/1m): https://img.audiomania.ru/data/peerless_sds_6-5_8_ohm_830657.pdf
+• 1W를 넣을 때 전류 I = √(1/6.05) ≈ 0.41A: (1/6.05)^0.5
+• 그때 코일을 미는 힘 F = BL × I ≈ 2.4N: 5.98×(1/6.05)^0.5
+• 감도 → 효율: η = 10^((감도 − 112)/10): https://sengpielaudio.com/calculator-efficiency.htm
+• 이 우퍼 효율 약 0.45%(≈0.5%), 나머지 99% 넘게는 열: 10^((88.5-112)/10)×100
+• 보통 가정용 스피커는 앰프 전기의 약 1%만 소리로 바뀜: https://en.wikipedia.org/wiki/Loudspeaker
+• 다이내믹 스피커는 다이내믹 마이크와 같은 기본 구조, 마이크의 반대로 작동: https://en.wikipedia.org/wiki/Loudspeaker
+• 다이내믹(무빙 코일) 마이크는 진동판 뒤에 코일, 둘레에 자석 — 스피커처럼 만들어짐: https://www.neumann.com/fr-be/what-is-a-dynamic-microphone/
+• 스파이더는 콘·코일을 아래 프레임에 이어 되돌리는 힘의 대부분을 줌, 서라운드는 고무나 폼: https://en.wikipedia.org/wiki/Loudspeaker
+• 이 노래 킥 저음 약 54~58Hz (킥 음색 150·e^(-30t)+45Hz 사인을 FFT, 킥 뒤 30~150ms 창 최대 약 57Hz, 곡 빠르기와 무관): 측정: beats/s-speaker/beat.wav 킥 음색(chip.kick)
+• 느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(91bpm, 0.6593초)으로 → 약 1/36 속도: (60/91)×54
+• 54Hz 소리 물결 하나 길이(파장) ≈ 343/54 ≈ 6.4m (20°C 공기, 소리 343m/s): 343/54
+• 자석(페라이트 링 100×50×15mm)·통(200×330×240mm) 크기는 흔한 값으로 그린 가정(자막에 쓰지 않음): 가정
+
+#스피커 #작동원리 #자석 #전자기 #픽셀아트

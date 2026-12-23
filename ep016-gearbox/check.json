@@ -1,0 +1,56 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -2.4,
+ "frames": 1199,
+ "longest_still_frames": 9,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "3,000rpm이면 입력축은 1초에 50바퀴",
+   "calc": "3000/60",
+   "value": 50.0
+  },
+  {
+   "claim": "그림의 잇수: 1단 = 37/25 × 44/18",
+   "calc": "37/25*44/18",
+   "value": 3.618
+  },
+  {
+   "claim": "그림의 잇수: 5단 = 37/25 × 22/40",
+   "calc": "37/25*22/40",
+   "value": 0.814
+  },
+  {
+   "claim": "그림의 기어 모듈(잇수 합 62, 축 거리 75mm)",
+   "calc": "2*75/62",
+   "value": 2.419
+  },
+  {
+   "claim": "1단에서 엔진 3.6바퀴에 출력축 1바퀴, 토크는 손실 빼고 약 3.6배",
+   "calc": "3.625",
+   "value": 3.625
+  },
+  {
+   "claim": "느린 화면 1/143 속도 (입력축 1바퀴 = 4박, 84bpm)",
+   "calc": "(4*60/84)/(60/3000)",
+   "value": 142.857
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.23,
+  "kick_offset_ms": -7.6,
+  "pass_accent": false,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.0,
+  "shot_min_s": 2.86,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

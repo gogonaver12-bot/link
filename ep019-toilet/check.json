@@ -1,0 +1,61 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -1.6,
+ "frames": 1100,
+ "longest_still_frames": 15,
+ "pass_motion": false,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "누름 → 사이펀 → 꾸르륵 약 4초(위키: 4~7초)를 16박(13.3초)으로 보여 줌 → 1/3.3 속도",
+   "calc": "(16*60/72)/4",
+   "value": 3.333
+  },
+  {
+   "claim": "다시 채우기 약 50초(30~60초)를 4박(3.3초)으로 → 15배 빠르게",
+   "calc": "50/(4*60/72)",
+   "value": 15.0
+  },
+  {
+   "claim": "1994년 전 미국 변기 약 3.4갤런(13L), 1994년부터 1.6갤런(6.1L) 기준",
+   "calc": "3.4*3.785",
+   "value": 12.869
+  },
+  {
+   "claim": "미국 WaterSense 절수 변기는 1.28갤런(약 4.8L) 이하, 변기는 집 안 물 사용의 약 30%",
+   "calc": "1.28*3.785",
+   "value": 4.845
+  },
+  {
+   "claim": "13L → 6L: 약 54% 줄어듦",
+   "calc": "(1-6/13)*100",
+   "value": 53.846
+  },
+  {
+   "claim": "그림의 탱크 안쪽 13 x 39.6cm, 물이 11.66cm 내려가면 6L",
+   "calc": "13*39.6*11.66/1000",
+   "value": 6.003
+  },
+  {
+   "claim": "1L = 한 변 10cm 정육면체",
+   "calc": "10*10*10/1000",
+   "value": 1.0
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.57,
+  "kick_offset_ms": -7.0,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": false,
+  "pass_loudness": true,
+  "shot_mean_s": 3.33,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

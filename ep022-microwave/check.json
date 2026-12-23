@@ -1,0 +1,71 @@
+{
+ "loudness_lufs": -14.3,
+ "true_peak_db": -2.3,
+ "frames": 1200,
+ "longest_still_frames": 16,
+ "pass_motion": false,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "가정용 전자레인지는 2,450MHz(2.45GHz)로 동작 → 전기장이 1초에 24.5억 번 왕복",
+   "calc": "2.45e9/1e8",
+   "value": 24.5
+  },
+  {
+   "claim": "2.45GHz의 파장 약 12.2cm (빛의 속도 ÷ 주파수)",
+   "calc": "299792458/2.45e9*100",
+   "value": 12.236
+  },
+  {
+   "claim": "느린 화면: 한 주기(1/2.45GHz = 0.41ns)를 2박(1.667초)으로 → 약 1/41억 속도",
+   "calc": "(2*60/72)/(1/2.45e9)",
+   "value": 4083333333.333
+  },
+  {
+   "claim": "뜨거운 곳 간격 = 반 파장 약 6.1cm",
+   "calc": "299792458/2.45e9*100/2",
+   "value": 6.118
+  },
+  {
+   "claim": "전파 12.2cm는 구멍 1mm보다 약 122배 큼",
+   "calc": "122/1",
+   "value": 122.0
+  },
+  {
+   "claim": "USDA: 전파는 음식 속 1~1.5인치(약 2.5~3.8cm)까지 들어가고, 두꺼운 음식의 가운데는 바깥 열의 전도로 익음. 저어 주고 최소 3분 기다리기",
+   "calc": "1*2.54",
+   "value": 2.54
+  },
+  {
+   "claim": "전자레인지 조리실 크기 조사: 28~35 x 27~33 x 17~21cm. 그림은 29 x 29.5 x 19cm(약 16L)",
+   "calc": "29*29.5*19/1000",
+   "value": 16.255
+  },
+  {
+   "claim": "도파관 WR-340 안쪽 86.36 x 43.18mm, 2.45GHz에서 관 속 파장 약 17.3cm",
+   "calc": "12.24/(1-(12.24/17.272)**2)**0.5",
+   "value": 17.348
+  },
+  {
+   "claim": "회전 접시: 영상 40초 동안 3바퀴(약 4.5rpm)로 그림",
+   "calc": "3/(12*4*60/72)*60",
+   "value": 4.5
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.34,
+  "kick_offset_ms": -6.4,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": false,
+  "pass_loudness": true,
+  "shot_mean_s": 4.44,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

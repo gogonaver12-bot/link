@@ -1,0 +1,32 @@
+폰 터치, 장갑 끼면 왜 안 될까? | 원리 #39
+
+다음 원리: 자전거 기어는 왜 가볍게 해 줄까?
+
+스마트폰 화면 유리(두께 약 0.5~0.7mm) 바로 밑에는 눈에 안 보이는 투명 전극(ITO)이 가로줄과 세로줄로 격자를 이루고 있습니다. 줄 간격은 약 5mm.
+칩이 가로줄에 차례로 전기 펄스를 보내면, 교차점마다 전기장이 세로줄로 건너가고 칩은 세로줄이 받은 양(상호 정전용량)을 잽니다.
+손가락은 전기가 통하는 몸의 일부라서 그 전기장 일부를 가져갑니다. 그래서 손가락 밑 교차점의 값만 줄어들고, 칩은 그 칸을 터치 위치로 계산합니다.
+이 검사를 갤럭시 S20은 1초에 240번(아이폰 X는 120번) 합니다.
+반전: 장갑은 전기가 안 통하는 부도체이고 두께만큼 손가락을 유리에서 떨어뜨립니다. 값이 거의 안 바뀌어 폰은 무시합니다. 일반 플라스틱 펜도 마찬가지예요. (터치용 장갑은 손끝에 전도성 실이 들어 있어요.)
+옛날 감압식(저항막) 화면은 위 막을 눌러 아래 막에 붙여야 반응해서, 장갑이나 아무 막대로도 됩니다. 대신 꾹 눌러야 하죠.
+
+WHY GLOVES DON'T WORK ON PHONES
+Under the cover glass is a grid of transparent ITO rows and columns. The controller pulses each row and measures how much field reaches each column (mutual capacitance). A finger is a conductor connected to your body, so it steals part of that field and the reading drops at that crossing. A glove is an insulator and keeps the finger away, so almost nothing changes. Old resistive screens press two layers together, so they work with gloves.
+
+이해를 돕기 위해 단순화한 그림입니다(격자는 6x6칸만, 장갑 두께 1.5mm와 유리 아래 층 두께는 예시, 전극 두께와 전기장 변화량은 보이게 과장, 실제 폰은 터치 격자가 디스플레이 위에 바로 붙어 있기도 함). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 상호 정전용량 센서는 가로줄·세로줄 교차점마다 축전기가 있고, 손가락이 전기장을 바꿔 상호 정전용량을 줄이며, 모든 교차점의 변화를 잴 수 있음: https://en.wikipedia.org/wiki/Capacitive_sensors
+• 장갑 낀 손가락은 감지되지 않을 수 있고 일반 스타일러스는 정전식에 못 씀, ITO 전극은 투명: https://en.wikipedia.org/wiki/Capacitive_sensors
+• 갤럭시 S20 시리즈 터치 감지 240Hz(1초에 240번): https://mobilesyrup.com/2020/02/11/samsung-galaxy-s20-display-120hz-refresh-rate-240hz-touch-sensing/
+• 아이폰 X 터치 샘플링 120Hz: https://www.macworld.com/article/3235709/iphone-ipad/iphone-x-samples-touch-input-at-120hz-for-faster-smoother-response.html
+• 커버 유리(Gorilla Glass 7i) 표준 두께 0.50~0.70mm → 그림은 0.55mm: https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/Corning_Gorilla_Glass_7i_PI%20Sheet.pdf
+• 터치 센서 전극 간격 약 5mm(이상적 간격, 다이아몬드 무늬 4~10mm): https://onlinedocs.microchip.com/oxy/GUID-A8A0085D-58D1-4E41-A07D-B93BFDE11AFE-en-US-4/GUID-69FF5E85-92B6-41AD-B363-1058F826A57D.html
+• 감압식은 두 막이 공기 틈(미세 점)으로 떨어져 있다가 누르면 붙음, 장갑 낀 손으로도 됨: https://en.wikipedia.org/wiki/Resistive_touchscreen
+• 느린 화면 1/939 속도(그림 격자 한 번 훑기 6박, 92bpm, 실제 1/240초): 6×(60/92)×240
+• 240Hz면 한 번 검사에 걸리는 시간(ms): 1000/240
+• 실제 속도 구간 탭 빠르기: 1박에 한 번 = 1초에 약 1.5번: 92/60
+• 손가락 끝 폭 약 14mm(그림 가정, 반지름 7mm): 2×7
+• 장갑 두께 1.5mm(가정) → 손가락이 유리에서 떨어진 거리는 유리 위 1.5mm, 유리 밑 전극까지 0.55+1.5: 0.55+1.5
+
+#터치스크린 #정전식 #작동원리 #픽셀아트 #howitworks

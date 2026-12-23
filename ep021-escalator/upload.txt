@@ -1,0 +1,33 @@
+에스컬레이터 계단은 어디로 사라질까? | 원리 #16
+
+다음 원리: 차단기는 왜 '탁' 내려갈까?
+
+에스컬레이터 계단은 사라지지 않습니다. 계단 53개가 사슬(스텝 체인) 고리 하나에 줄줄이 붙어 있어요.
+꼭대기 기계실의 모터가 구동 스프로킷(톱니바퀴)을 돌려 체인을 감습니다. 속도는 보통 1초에 0.5m.
+계단마다 바퀴가 2쌍입니다. 앞바퀴(체인 롤러)는 체인에 붙어 끌려가고, 뒷바퀴는 따로 놓인 둘째 선로를 탑니다. 두 선로의 높이 차가 계단을 늘 수평으로 지켜요.
+위층에 다다르면 뒷바퀴 선로가 내려가 계단이 납작한 바닥이 되고, 콤 플레이트 밑으로 들어간 뒤 스프로킷을 돌며 통째로 뒤집혀 바닥 밑을 거꾸로 달려 내려갑니다.
+손잡이도 같은 모터로 돌아 계단과 같은 속도로 움직입니다.
+
+HOW AN ESCALATOR WORKS
+53 steps ride one loop chain pulled by a sprocket at the top. Two wheel pairs on two tracks keep each step level; at the landings the trailing track drops, the steps flatten, slide under the comb plate, flip around the sprocket and ride back upside down.
+
+이해를 돕기 위해 단순화한 그림입니다(층 높이 3m 예시, 계단 옆 프레임 단순화). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 에스컬레이터 경사 27.3°·30°·35°, 속도 0.5·0.65·0.75m/s, 폭 600·800·1000mm, 평평한 계단 2~4개, 꺾임 반지름 위·아래 1.0m(0.5m/s): https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf
+• 폭 1000mm, 0.5m/s면 1시간에 6,000명: https://www.kone.co.uk/Images/Escalator%20planning%20guide%20GBIR_tcm45-86614.pdf
+• 계단 깊이 400mm가 보통: https://elevatorworld.com/?p=32784
+• 트러스 깊이 1050mm, 꺾임 반지름 1050mm(평평한 계단 2개), 체인 롤러 지름 75mm: https://www.tkelevator.com/media/usa_canada/products_4/product_brochures/escalator_movingwalk_planningguide.pdf
+• 모터가 꼭대기 구동 기어로 체인 고리를 돌리고, 계단마다 바퀴 2쌍이 다른 선로를 타 늘 수평, 끝에서 납작해짐, 손잡이도 같은 모터·같은 속도: https://science.howstuffworks.com/transport/engines-equipment/escalator1.htm
+• 계단 한 칸(400mm)이 지나가는 시간(0.5m/s): 0.4/0.5
+• 30° 경사에서 단 높이(체인 400mm × sin30°): 400×0.5
+• 경사에서 뒷바퀴 선로가 체인 선로보다 높은 정도(그림: 뒷바퀴는 체인 롤러에서 뒤로 280mm·아래로 100mm, tan30°=1/√3): 280/3^0.5-100
+• 구동 스프로킷 반지름(16이빨, 체인 피치 400/3mm): 16×(400/3)/(2×3.14159265)
+• 고리 하나의 계단 수(그림: 층 높이 3m, 고리 길이 21,200mm): 21200/400
+• 보이는 계단 수(아래 콤~위 콤 8,677mm): 8677/400
+• 바닥 밑에 숨은 계단 수(약 31개): 53-8677/400
+• 느린 화면 1/1.8 속도(한 칸 = 2박, 85bpm): (2×60/85)/0.8
+• 느린 화면 1/3.5 속도(한 칸 = 4박, 85bpm): (4×60/85)/0.8
+
+#에스컬레이터 #작동원리 #원리 #픽셀아트 #howitworks

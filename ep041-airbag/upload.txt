@@ -1,0 +1,32 @@
+에어백은 어떻게 0.03초 만에 부풀까? | 원리 #41
+
+다음 원리: 매일 원리 하나씩!
+
+충돌하면 차 속 가속도 센서(MEMS)가 급감속을 느끼고, 에어백 제어기가 '진짜 충돌인지' 판단합니다. 실제 사고 기록(EDR) 연구에서 운전석 1단계 점화 시각의 중앙값은 약 15ms였습니다.
+점화 신호(전류)가 들어오면 점화기가 터지고, 인플레이터 속 가스 발생기가 가스를 만들어 필터를 지나 구멍으로 뿜습니다. 가스는 접힌 나일론 백을 펴서 핸들 커버를 찢고 나옵니다. 백이 부푸는 데 약 20~30ms, NHTSA 표현으로 '1/20초보다 빠르게' 부풉니다.
+반전: 몸이 닿을 때 백은 이미 뒤쪽 배출 구멍으로 가스를 빼는 중입니다. 탱탱한 공처럼 튕겨내지 않고, 빠지면서 받아내야 푹신하게 멈추니까요.
+원리: 충격량 = 힘 × 시간. 멈추는 시간을 늘리고 넓은 면으로 받으면 같은 충격량이라도 힘이 작아집니다(그림의 10ms vs 50ms, 5배는 예시).
+같은 순간 안전띠 프리텐셔너도 띠를 확 당겨 느슨함을 없앱니다. 에어백은 안전띠와 함께 쓰도록 만든 '보조' 장치예요.
+
+HOW AN AIRBAG WORKS
+A MEMS accelerometer senses the sudden deceleration and the airbag control unit decides to fire (real-world median about 15 ms for the first stage driver bag in an EDR study). An electric igniter sets off the gas generator; gas passes a filter and unfolds the nylon bag in roughly 20-30 ms, faster than 1/20 s. The bag is already venting when you hit it, so it stretches the stopping time and spreads the force (impulse = force x time). Pretensioners tighten the belt at the same moment; airbags supplement seat belts.
+
+이해를 돕기 위해 단순화한 그림입니다(타임라인은 예시: 15ms 점화 + 30ms 부풂 = 45ms 꽉, 60ms 닿음. 충돌 속도·찌그러짐·더미 움직임은 연출, 핸들 지름 370mm·인플레이터 지름 60mm는 가정, 가스 발생기 속 화학은 생략). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 실제 사고 EDR 기록에서 운전석 1단계 점화 중앙값 15ms(75백분위 22.5ms, 알고리즘 시작 기준): https://pmc.ncbi.nlm.nih.gov/articles/PMC3256779/
+• 가스가 에어백을 약 20~30ms 만에 부풀림, 에어백 센서는 MEMS 가속도계, 배출 구멍으로 가스가 빠짐, 점화기(이니시에이터): https://en.wikipedia.org/wiki/Airbag
+• 에어백은 1/20초보다 빠르게 부풂, 에어백은 안전띠와 함께 쓰는 보조 장치, 핸들 커버에서 10인치 이상 떨어져 앉기 권장: https://www.nhtsa.gov/airbags
+• 풀사이즈 운전석 에어백은 60~65L, 쿠션의 배출구로 가스가 빠져 부드럽게 받음: https://www.seat.com/car-terms/d/driven-and-passenger-airbags
+• 가속도 센서가 신호를 보내면 제어기가 충돌 세기에 따라 전개를 결정: https://cecas.clemson.edu/cvel/auto/systems/airbag_deployment.html
+• 가스가 나일론 백을 채움, 가장자리 작은 구멍으로 가스가 빠짐: https://www.scienceabc.com/innovation/airbags-deploy-fast-car-accident-threshold-working-mechanism-accelerometer-acu-sensor.html
+• 프리텐셔너는 충돌 때 센서 신호로 띠를 순식간에 당겨 느슨함을 없앰: https://en.wikipedia.org/wiki/Seat_belt
+• 느린 화면 1/83 속도(1박 0.625초에 실제 7.5ms): (60/96)/0.0075
+• 그림 타임라인: 15ms 점화 + 30ms 부풂 = 45ms 완전히 부풂(1/20초 = 50ms보다 빠름): 15+30
+• 그림의 백 두께: 60L 타원체, 지름 680mm 가정 → 두께 약 248mm: 2×0.06/(4/3×3.14159×0.34^2)×1000
+• 시간 5배 → 평균 힘 1/5(충격량이 같을 때, 10ms vs 50ms 예시): 50/10
+• 그림 충돌 속도 예시 15.6m/s = 시속 약 56km: 15.6×3.6
+• 그림 속 모든 과정(0~90ms)이 0.1초 안: 90/1000
+
+#에어백 #자동차 #안전띠 #작동원리 #픽셀아트

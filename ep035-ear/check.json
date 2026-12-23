@@ -1,0 +1,66 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -2.1,
+ "frames": 1100,
+ "longest_still_frames": 11,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "소리(약 343m/s, 20°C 공기)가 귀길 25mm를 지나는 시간 약 0.07ms",
+   "calc": "0.025/343*1000",
+   "value": 0.073
+  },
+  {
+   "claim": "그림 속 고막 넓이 약 60mm² = 발판 3.03mm² × 20",
+   "calc": "3.03*20",
+   "value": 60.6
+  },
+  {
+   "claim": "공기→물 경계에서 튕겨 나가는 소리 에너지 약 99.9% (1 − 4Z₁Z₂/(Z₁+Z₂)²)",
+   "calc": "1-4*420*1.48e6/(420+1.48e6)**2",
+   "value": 0.999
+  },
+  {
+   "claim": "Greenwood 공식: 꼭대기(x=0) 약 20Hz",
+   "calc": "165.4*(10**(2.1*0)-0.88)",
+   "value": 19.848
+  },
+  {
+   "claim": "Greenwood 공식: 바닥(x=1) 약 20,700Hz",
+   "calc": "165.4*(10**(2.1*1)-0.88)",
+   "value": 20677.074
+  },
+  {
+   "claim": "1kHz 자리: 꼭대기부터 약 40%(바닥부터 약 60%)",
+   "calc": "__import__('math').log10(1000/165.4+0.88)/2.1",
+   "value": 0.4
+  },
+  {
+   "claim": "느린 화면: 160Hz 한 번 떨림(6.25ms)을 1박(72bpm, 0.833초)으로 → 약 1/133 속도",
+   "calc": "(60/72)*160",
+   "value": 133.333
+  },
+  {
+   "claim": "실제 속도 구간: 노크 한 번 = 1박 0.833초(72bpm), 소리는 그 사이 귀길·고막·달팽이관을 1ms 안에 지남",
+   "calc": "60/72",
+   "value": 0.833
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.86,
+  "kick_offset_ms": null,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.07,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

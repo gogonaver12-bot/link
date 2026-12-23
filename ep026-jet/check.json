@@ -1,0 +1,71 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -1.6,
+ "frames": 1200,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "3,894rpm이면 1초에 약 65바퀴",
+   "calc": "3894/60",
+   "value": 64.9
+  },
+  {
+   "claim": "바이패스비 11:1이면 12덩이 중 11덩이(약 92%)가 바깥으로",
+   "calc": "11/12*100",
+   "value": 91.667
+  },
+  {
+   "claim": "팬 날개 끝 속도: 지름 1.98m × π × 1초에 64.9바퀴 ≈ 404m/s",
+   "calc": "3.14159*1.98*3894/60",
+   "value": 403.701
+  },
+  {
+   "claim": "소리 속도(15°C 해수면) 약 340m/s",
+   "calc": "331.3*(1+15/273.15)**0.5",
+   "value": 340.275
+  },
+  {
+   "claim": "고압축은 팬(저압축)의 약 5배 빠르기",
+   "calc": "19391/3894",
+   "value": 4.98
+  },
+  {
+   "claim": "느린 화면 1/162 속도(팬 한 바퀴 = 96bpm 한 마디)",
+   "calc": "(4*60/96)/(60/3894)",
+   "value": 162.25
+  },
+  {
+   "claim": "흡입·배기 화면 1/324 속도(팬 한 바퀴 = 두 마디)",
+   "calc": "(8*60/96)/(60/3894)",
+   "value": 324.5
+  },
+  {
+   "claim": "압축·연소 화면 1/649 속도(팬 한 바퀴 = 네 마디)",
+   "calc": "(16*60/96)/(60/3894)",
+   "value": 649.0
+  },
+  {
+   "claim": "압력 계기는 압축기 8박 동안 40배까지 같은 비율로(박마다 40^(1/8) ≈ 1.59배)",
+   "calc": "40**(1/8)",
+   "value": 1.586
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.78,
+  "kick_offset_ms": -11.5,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.0,
+  "shot_min_s": 2.5,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.2,
+ "frames": 1101,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "계단 한 칸(400mm)이 지나가는 시간(0.5m/s)",
+   "calc": "0.4/0.5",
+   "value": 0.8
+  },
+  {
+   "claim": "30° 경사에서 단 높이(체인 400mm × sin30°)",
+   "calc": "400*0.5",
+   "value": 200.0
+  },
+  {
+   "claim": "경사에서 뒷바퀴 선로가 체인 선로보다 높은 정도(그림: 뒷바퀴는 체인 롤러에서 뒤로 280mm·아래로 100mm, tan30°=1/√3)",
+   "calc": "280/3**0.5-100",
+   "value": 61.658
+  },
+  {
+   "claim": "구동 스프로킷 반지름(16이빨, 체인 피치 400/3mm)",
+   "calc": "16*(400/3)/(2*3.14159265)",
+   "value": 339.531
+  },
+  {
+   "claim": "고리 하나의 계단 수(그림: 층 높이 3m, 고리 길이 21,200mm)",
+   "calc": "21200/400",
+   "value": 53.0
+  },
+  {
+   "claim": "보이는 계단 수(아래 콤~위 콤 8,677mm)",
+   "calc": "8677/400",
+   "value": 21.692
+  },
+  {
+   "claim": "바닥 밑에 숨은 계단 수(약 31개)",
+   "calc": "53-8677/400",
+   "value": 31.308
+  },
+  {
+   "claim": "느린 화면 1/1.8 속도(한 칸 = 2박, 85bpm)",
+   "calc": "(2*60/85)/0.8",
+   "value": 1.765
+  },
+  {
+   "claim": "느린 화면 1/3.5 속도(한 칸 = 4박, 85bpm)",
+   "calc": "(4*60/85)/0.8",
+   "value": 3.529
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.06,
+  "kick_offset_ms": -12.7,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.59,
+  "shot_min_s": 2.82,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

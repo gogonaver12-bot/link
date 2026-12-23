@@ -1,0 +1,51 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.7,
+ "frames": 1017,
+ "longest_still_frames": 6,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "넓이 4배 피스톤이면 힘 4배: 10N → 40N",
+   "calc": "10*4",
+   "value": 40
+  },
+  {
+   "claim": "작은 피스톤이 16칸 내려가면 넓이 4배인 큰 피스톤은 4칸 올라감(부피 같음)",
+   "calc": "16/4",
+   "value": 4.0
+  },
+  {
+   "claim": "페달은 지렛대로 발 힘을 키움(위키 예: 3배), 그림의 페달도 발판 30칸·푸시로드 10칸",
+   "calc": "30/10",
+   "value": 3.0
+  },
+  {
+   "claim": "ABS 장면: 92BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/10 속도",
+   "calc": "15/(92/60)",
+   "value": 9.783
+  },
+  {
+   "claim": "첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속",
+   "calc": "(60/3.6)/1.8/9.81",
+   "value": 0.944
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.01,
+  "kick_offset_ms": -17.3,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.65,
+  "shot_min_s": 2.61,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

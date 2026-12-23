@@ -1,0 +1,76 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -2.3,
+ "frames": 1200,
+ "longest_still_frames": 16,
+ "pass_motion": false,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "1,000kg를 1명 75kg로 나누면 약 13명",
+   "calc": "1000/75",
+   "value": 13.333
+  },
+  {
+   "claim": "그림의 추 무게(카 1,200kg 가정 + 정원 1,000kg의 45%)",
+   "calc": "1200+0.45*1000",
+   "value": 1650.0
+  },
+  {
+   "claim": "꽉 찼을 때 모터가 들 차이(카 1,200 + 1,000 - 추 1,650)",
+   "calc": "1200+1000-1650",
+   "value": 550
+  },
+  {
+   "claim": "추가 없다면 꽉 찬 카 무게(가정)",
+   "calc": "1200+1000",
+   "value": 2200
+  },
+  {
+   "claim": "추와 딱 균형이 되는 사람 수(450kg / 75kg)",
+   "calc": "0.45*1000/75",
+   "value": 6.0
+  },
+  {
+   "claim": "느린 화면 1/4 속도(실제 1.0m/s, 화면 0.25m/s)",
+   "calc": "1.0/0.25",
+   "value": 4.0
+  },
+  {
+   "claim": "실제 속도 구간: 한 마디(72bpm, 3.33초)에 카가 3.33m 이동(1.0m/s, 속도는 예시)",
+   "calc": "1.0*60/72*4",
+   "value": 3.333
+  },
+  {
+   "claim": "반전 구간 평균 1m/s(5.4m를 5.4초에 올라가 3층에 도착, 남은 1.3초는 멈춤)",
+   "calc": "5.4/5.4",
+   "value": 1.0
+  },
+  {
+   "claim": "도르래 지름 = 로프 지름 12mm x 40배(그림 가정)",
+   "calc": "12*40",
+   "value": 480
+  },
+  {
+   "claim": "그림의 구동 도르래 감김 각(약 157°, 반사 도르래 위치로 계산)",
+   "calc": "180-22.84",
+   "value": 157.16
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.99,
+  "kick_offset_ms": -7.0,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": false,
+  "pass_loudness": true,
+  "shot_mean_s": 4.44,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

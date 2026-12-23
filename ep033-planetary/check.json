@@ -1,0 +1,61 @@
+{
+ "loudness_lufs": -14.4,
+ "true_peak_db": -3.6,
+ "frames": 1199,
+ "longest_still_frames": 3,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "태양 기어가 2,000rpm이면 1초에 약 33바퀴(첫 화면, 입력 회전수 2,000rpm은 가정)",
+   "calc": "2000/60",
+   "value": 33.333
+  },
+  {
+   "claim": "그림의 1단(링 고정): 1 + 66/30",
+   "calc": "1+66/30",
+   "value": 3.2
+  },
+  {
+   "claim": "그림의 후진(캐리어 고정): -66/30",
+   "calc": "-66/30",
+   "value": -2.2
+  },
+  {
+   "claim": "그림의 잇수 조립 조건: 링 66 = 태양 30 + 2 × 유성 18",
+   "calc": "30+2*18",
+   "value": 66
+  },
+  {
+   "claim": "유성 4개 등간격 조건: (30+66)/4 이 정수",
+   "calc": "(30+66)/4",
+   "value": 24.0
+  },
+  {
+   "claim": "그림 가정 모듈 1.75mm일 때 링 피치 지름(mm)",
+   "calc": "1.75*66",
+   "value": 115.5
+  },
+  {
+   "claim": "느린 화면 1/119 속도 (태양 0.8바퀴 = 4박, 84bpm, 입력 2,000rpm)",
+   "calc": "(4*60/84)/(0.8*60/2000)",
+   "value": 119.048
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.93,
+  "kick_offset_ms": -3.2,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 4.44,
+  "shot_min_s": 2.86,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}
