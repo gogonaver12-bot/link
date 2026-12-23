@@ -1,3 +1,4 @@
+import re
 """업로드 글(제목·설명·태그·고정 댓글·관련 동영상) 만들기. 규칙은 rules.json.
 사용: python3 meta.py spec.json > upload_growth.txt
 spec 예: {"channel":"beatmachine","title":"...","hook":"첫 줄","body":["...","..."],"series":"원리","ep":12,
@@ -22,7 +23,7 @@ def build(s):
     if len(title) > lim:
         title = title[:lim].rsplit(' ', 1)[0]
     tags = list(dict.fromkeys(s.get('extra_tags', []) + ch.get('tags', [])))[:15]
-    hashtags = list(dict.fromkeys([('#' + t.replace(' ', '')) for t in s.get('extra_tags', [])[:2]] + ch.get('hashtags', [])))[:5]
+    hashtags = list(dict.fromkeys([('#' + re.sub(r'[^\w]', '', t)) for t in s.get('extra_tags', [])[:2]] + ch.get('hashtags', [])))[:5]
     desc = [s['hook'], '']
     desc += s.get('body', [])
     if s.get('next'):
