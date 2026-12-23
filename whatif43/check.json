@@ -1,0 +1,93 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 9,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.1,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.03973,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.49,
+   "qa_cut_pace": false,
+   "line_starts": 34,
+   "line_starts_on_cut": 7,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 98,
+  "lint_v2": {
+   "chunks": 35,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.16666666666666666,
+   "longest_still_frames": 10,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.0,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.410706,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.49,
+   "qa_cut_pace": false,
+   "line_starts": 30,
+   "line_starts_on_cut": 7,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 31,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "t_moon_s": 1.4055,
+  "t_earth_vacuum_s": 0.5711,
+  "g_ratio": 0.1651,
+  "one_over_ratio": 6.0556,
+  "drop_ft": 5.2493,
+  "impact_speed_moon_ms": 2.2768,
+  "impact_speed_moon_mph": 5.0932,
+  "slowdown_x": 2.4608
+ },
+ "checks": [
+  "Moon fall time t = sqrt(2h/g) = sqrt(2*1.6/1.62) = 1.41 s",
+  "Earth (no air) t = sqrt(2*1.6/9.81) = 0.57 s; ratio = 2.46 = sqrt(9.81/1.62)",
+  "g ratio 1.62/9.81 = 0.165 = 1/6.1 (about one sixth)",
+  "1.6 m = 5.2 ft (about 5 feet)",
+  "Impact speed on Moon v = sqrt(2*1.62*1.6) = 2.28 m/s = 5.1 mph"
+ ]
+}

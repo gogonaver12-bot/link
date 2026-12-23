@@ -1,0 +1,94 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00013605442176870748,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 4,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.8,
+   "lufs": -13.6,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.864697,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.92,
+   "qa_cut_pace": false,
+   "line_starts": 34,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 35,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00013605442176870748,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 4,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.0,
+   "lufs": -13.6,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.518586,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.49,
+   "qa_cut_pace": false,
+   "line_starts": 29,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 30,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "distance_ly": 548.0,
+  "radius_x_sun": 724.0,
+  "radius_au": 3.3669,
+  "mars_orbit_au": 1.524,
+  "jupiter_orbit_au": 5.203,
+  "xray_danger_ly": 160.0,
+  "times_farther_than_danger": 3.425,
+  "distance_miles": 3221476328243060.5,
+  "explode_within_years": 100000
+ },
+ "checks": [
+  "Betelgeuse radius: 724 x 695,700 km = 503,686,800 km = 3.37 AU > Mars orbit 1.524 AU, < Jupiter 5.203 AU",
+  "Width ratio equals radius ratio: diameter = 724 x Sun diameter",
+  "Safety: 548 ly / 160 ly X-ray danger radius = 3.42x farther",
+  "Distance in miles: 548 x 9.4607e12 km x 0.6214 = 3.22e+15 miles",
+  "Light seen today left Betelgeuse about 548 years earlier (light-year definition)"
+ ]
+}

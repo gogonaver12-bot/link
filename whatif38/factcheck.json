@@ -1,0 +1,95 @@
+{
+ "ep": 38,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Empire State Building roof (highest floor) is 1,250 ft (381 m)",
+   "value": "1,250 ft / 381 m",
+   "source": "Empire State Building official facts & figures",
+   "url": "https://esbnyc.com/about/facts-figures",
+   "ok": true,
+   "note": "site says 1,250 ft (380 m); 1,250 x 0.3048 = 381.0 m"
+  },
+  {
+   "claim": "A US penny weighs 2.5 g",
+   "value": "2.50 g",
+   "source": "U.S. Mint: penny specifications",
+   "url": "https://www.usmint.gov/learn/coins-and-medals/circulating-coins/penny",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "With no air, a drop from the roof would reach about 193 mph (311 km/h)",
+   "value": "86.4 m/s",
+   "source": "python recomputation v = sqrt(2gh)",
+   "url": "",
+   "ok": true,
+   "note": "h = 381.0 m, g = 9.80665; Scientific American quotes 208 mph, which matches the 1,454 ft antenna tip (sqrt(2g*443 m) = 93 m/s)"
+  },
+  {
+   "claim": "No-air fall time about 8.8 s",
+   "value": "8.81 s",
+   "source": "python recomputation t = sqrt(2h/g)",
+   "url": "",
+   "ok": true,
+   "note": "used in upload text bonus line"
+  },
+  {
+   "claim": "A falling penny flutters and tops out at about 25 mph (40 km/h)",
+   "value": "25 mph",
+   "source": "Scientific American / Live Science: physicist Louis Bloomfield (UVA), wind tunnel and helium balloon tests",
+   "url": "https://www.scientificamerican.com/article/could-a-penny-dropped-off/",
+   "ok": true,
+   "note": "also https://livescience.com/18832-penny-dropped-skyscraper.html; UIUC Ask the Van estimates 20-30 mph; stated as \"about\""
+  },
+  {
+   "claim": "It reaches terminal speed after about 50 ft (15 m)",
+   "value": "50 ft / 15 m",
+   "source": "Scientific American / Live Science (Bloomfield)",
+   "url": "https://www.scientificamerican.com/article/could-a-penny-dropped-off/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "It flips and flutters like a leaf",
+   "value": "",
+   "source": "Scientific American; ABC News 20/20 (Bloomfield: \"it flutters as it comes down\")",
+   "url": "https://abcnews.com/2020/story?id=3131332",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Hitting someone would feel like a flick on the forehead; it would not kill",
+   "value": "",
+   "source": "Scientific American (Bloomfield)",
+   "url": "https://www.scientificamerican.com/article/could-a-penny-dropped-off/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Impact energy about 60x less than at 193 mph",
+   "value": "9.34 J vs 0.156 J",
+   "source": "python recomputation 0.5 m v^2",
+   "url": "",
+   "ok": true,
+   "note": "ratio = (86.45/11.18)^2"
+  },
+  {
+   "claim": "25 mph is New York City's default street speed limit",
+   "value": "25 mph",
+   "source": "NYC DOT press release 2014 (in effect Nov 7, 2014)",
+   "url": "https://www.nyc.gov/html/dot/html/pr2014/pr14-085.shtml",
+   "ok": true,
+   "note": "ko version: 40 km/h"
+  },
+  {
+   "claim": "With air the drop takes about half a minute",
+   "value": "~35 s",
+   "source": "python estimate",
+   "url": "",
+   "ok": true,
+   "note": "(381-15)/11.18 + ~2.5 s = 35 s; stated as \"about\""
+  }
+ ]
+}

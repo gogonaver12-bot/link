@@ -1,0 +1,105 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.9,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.256631,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 34,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 35,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.5,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.115408,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 28,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 29,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "lava_creek_years_ago": 631000,
+  "lava_creek_km3": 1000.0,
+  "lava_creek_mi3": 239.913,
+  "huckleberry_km3": 2450.0,
+  "huckleberry_mi3": 587.7868,
+  "st_helens_ash_km3": 1.3,
+  "st_helens_ash_mi3": 0.3119,
+  "caldera_mi": [
+   52.81655134017338,
+   27.96170365068003
+  ],
+  "annual_odds_pct": 0.0001,
+  "lc_over_msh": 769.2308,
+  "cube_edge_km": {
+   "msh": 1.091392883061106,
+   "lc": 9.999999999999998,
+   "hr": 13.48099749887925
+  },
+  "near_zone_mi": 310.6856
+ },
+ "checks": [
+  "Lava Creek 1,000 km3 * 0.2399 = 240 cubic miles; Huckleberry Ridge 2,450 km3 = 588 cubic miles",
+  "Mount St. Helens 1980 ash about 1.3 km3 = 0.31 cubic miles; Lava Creek / St. Helens = 769 (different measures, so \"hundreds of times\")",
+  "Caldera 85 x 45 km = 53 x 28 miles",
+  "Annual odds 1/730,000 = 0.00014 %",
+  "Cube edges (km): St. Helens 1.09, Lava Creek 10.0, Huckleberry 13.5",
+  "Near zone 500 km = 311 miles"
+ ]
+}

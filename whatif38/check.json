@@ -1,0 +1,99 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00022675736961451248,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 5,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 7.9,
+   "lufs": -13.3,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.918907,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 3.49,
+   "qa_cut_pace": false,
+   "line_starts": 32,
+   "line_starts_on_cut": 7,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 33,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00027210884353741496,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 5,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 8.1,
+   "lufs": -13.3,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.65773,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 2.85,
+   "qa_cut_pace": false,
+   "line_starts": 29,
+   "line_starts_on_cut": 9,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 30,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "roof_ft": 1250.0,
+  "roof_m": 381.0,
+  "penny_g": 2.5,
+  "v_vacuum_ms": 86.4446,
+  "v_vacuum_mph": 193.371,
+  "v_vacuum_kmh": 311.2005,
+  "t_vacuum_s": 8.8149,
+  "v_terminal_mph": 25.0,
+  "v_terminal_kmh": 40.2336,
+  "e_vacuum_J": 9.3408,
+  "e_real_J": 0.1561,
+  "energy_ratio": 59.8278,
+  "t_real_s_est": 35.2487,
+  "nyc_speed_limit_mph": 25
+ },
+ "checks": [
+  "Roof 1,250 ft x 0.3048 = 381.0 m",
+  "No air: v = sqrt(2*9.80665*381.0) = 86.4 m/s = 193 mph = 311 km/h, time sqrt(2h/g) = 8.8 s",
+  "Measured terminal speed about 25 mph = 11.18 m/s = 40 km/h, reached after about 50 ft (15 m)",
+  "Energy, 2.5 g penny: 0.5*0.0025*86.4^2 = 9.34 J vs 0.5*0.0025*11.18^2 = 0.156 J -> 60x less",
+  "Real fall time estimate: (381-15)/11.18 + ~2.5 s = 35 s (about half a minute)"
+ ]
+}

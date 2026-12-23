@@ -1,0 +1,96 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.0,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.174776,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.49,
+   "qa_cut_pace": false,
+   "line_starts": 39,
+   "line_starts_on_cut": 7,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 40,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00013605442176870748,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.0,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.3052,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.92,
+   "qa_cut_pace": false,
+   "line_starts": 30,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 31,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "gravity_m_s2": 1.3543,
+  "gravity_fraction": 0.1381,
+  "jump_x_higher": 7.2412,
+  "pressure_bar": 1.5,
+  "temp_c": -179,
+  "temp_f": -290,
+  "air_density_kg_m3": 5.3656,
+  "air_density_x_earth": 4.3801,
+  "titan_radius_km": 2574.76,
+  "mercury_radius_km": 2439.7,
+  "earth_record_low_c": -89.2
+ },
+ "checks": [
+  "g = GM/r^2 = 8978.137e9 / (2574.76e3)^2 = 1.354 m/s^2 = 13.8% of 9.807",
+  "Same push: jump height scales as 1/g -> 7.24x higher (ignoring air drag)",
+  "Air density = P*M/(R*T) = 1.5e5*0.028/(8.314*94.15) = 5.37 kg/m^3 = 4.4x Earth sea level 1.225",
+  "-179 C = -290 F; Earth record low -89.2 C = -128.6 F",
+  "Titan radius 2,575 km > Mercury 2,440 km (1.055x)"
+ ]
+}

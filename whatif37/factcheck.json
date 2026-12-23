@@ -1,0 +1,111 @@
+{
+ "ep": 37,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Titan surface is about -290°F (-179°C)",
+   "value": "-290°F / -179°C",
+   "source": "NASA Science: Titan facts",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "ok": true,
+   "note": "(-179 x 9/5)+32 = -290.2"
+  },
+  {
+   "claim": "That is far colder than Earth's record low",
+   "value": "-89.2°C / -128.6°F",
+   "source": "WMO: Vostok, Antarctica, 21 July 1983",
+   "url": "https://wmo.int/asu-map?map=Temp_020",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Titan is Saturn's biggest moon, larger than Mercury",
+   "value": "2,574.76 km vs 2,439.7 km radius",
+   "source": "NASA Science: Titan facts; JPL SSD",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "ok": true,
+   "note": "NASA: \"larger than even the planet Mercury\""
+  },
+  {
+   "claim": "A thick orange haze hides its surface",
+   "value": "",
+   "source": "NASA Science: Titan facts",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Air pressure is about 1.5x Earth's",
+   "value": "1.5 bar",
+   "source": "ESA: Facts about Titan",
+   "url": "https://esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Facts_about_Titan",
+   "ok": true,
+   "note": "ESA: \"1500 mbar (1.5 times Earth's)\"; NASA says ~60% greater; Huygens 1.467 bar = 1.45x"
+  },
+  {
+   "claim": "You would need oxygen and a heavily insulated, heated suit",
+   "value": "",
+   "source": "The Planetary Society",
+   "url": "https://www.planetary.org/articles/what-would-it-be-like-to-stand-on-the-surface-of-titan",
+   "ok": true,
+   "note": "\"need a heavily insulated space suit\"; lack of oxygen listed as hazard"
+  },
+  {
+   "claim": "Gravity is about 14% of Earth's",
+   "value": "1.354 m/s² = 13.8%",
+   "source": "JPL SSD (GM, radius); Planetary Society",
+   "url": "https://ssd.jpl.nasa.gov/sats/phys_par/sep.html",
+   "ok": true,
+   "note": "g = 8978.137e9/(2574.76e3)^2 = 1.354 m/s²; Planetary Society: 1.35 m/s², 14%"
+  },
+  {
+   "claim": "So the same jump goes about 7x higher",
+   "value": "7.2x",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "9.807/1.354 = 7.24, ignoring air drag"
+  },
+  {
+   "claim": "Air about 4x denser than Earth's",
+   "value": "~4.4x",
+   "source": "OpenStax Astronomy 2e 12.3; ideal-gas recomputation",
+   "url": "https://openstax.org/books/astronomy-2e/pages/12-3-titan-and-triton",
+   "ok": true,
+   "note": "OpenStax: surface density \"four times greater than that on Earth\"; 1.5e5*0.028/(8.314*94.15) = 5.37 kg/m³ / 1.225 = 4.4"
+  },
+  {
+   "claim": "Strapped-on wings could in theory let you fly",
+   "value": "",
+   "source": "The Planetary Society",
+   "url": "https://www.planetary.org/articles/what-would-it-be-like-to-stand-on-the-surface-of-titan",
+   "ok": true,
+   "note": "stated as \"could in theory\""
+  },
+  {
+   "claim": "Up north, seas of liquid methane like Kraken Mare, nearly the size of all five Great Lakes combined",
+   "value": "",
+   "source": "Cornell University (2021)",
+   "url": "https://as.cornell.edu/news/astronomers-estimate-titans-largest-sea-1000-feet-deep",
+   "ok": true,
+   "note": "\"nearly the size of all five Great Lakes combined\"; liquid \"methane-dominated\" mix of methane and ethane"
+  },
+  {
+   "claim": "Rain falls at about 1/5 the speed of rain on Earth (pinned comment)",
+   "value": "1/5",
+   "source": "The Planetary Society",
+   "url": "https://www.planetary.org/articles/what-would-it-be-like-to-stand-on-the-surface-of-titan",
+   "ok": true,
+   "note": "\"about a fifth the speed of rain on Earth\""
+  }
+ ],
+ "fixes": [
+  "Hook caption \"far below Earth's coldest ever\" -> \"far colder than Earth's record low\" (lint bad chunk)",
+  "Flying line now says \"could in theory\"",
+  "\"lakes\" -> \"seas\"; Kraken Mare \"about\" -> \"nearly\" the size of the Great Lakes; source corrected to Cornell 2021",
+  "Label \"1.5x AIR\" -> \"1.5x PRESSURE\"",
+  "Scene 1 layout: Mercury label no longer under caption box, Saturn label off the rings"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,111 @@
+{
+ "ep": 45,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Saturn's mean density is 0.687 g/cm³, less than water (1.0)",
+   "value": "687 kg/m³",
+   "source": "NASA Saturn Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Saturn could float in a bathtub if one were big enough",
+   "value": "",
+   "source": "NASA Science: Saturn facts",
+   "url": "https://science.nasa.gov/saturn/facts",
+   "ok": true,
+   "note": "Thought experiment; video says no such tub exists"
+  },
+  {
+   "claim": "It would float with about 69% of its volume underwater",
+   "value": "68.7%",
+   "source": "Archimedes: submerged fraction = 0.687/1.000",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "ok": true,
+   "note": "Fresh water 1.0 g/cm³; drawn waterline 0.25 R above center from sphere-cap volume"
+  },
+  {
+   "claim": "Saturn is about 9 times wider than Earth",
+   "value": "120,536/12,756 = 9.45",
+   "source": "NASA Science: Saturn facts ('9 times wider'); NASA Planetary Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "ok": true,
+   "note": "Equatorial diameters"
+  },
+  {
+   "claim": "About 764 Earths could fit inside Saturn",
+   "value": "763.59",
+   "source": "NASA Saturn Fact Sheet (volume ratio Saturn/Earth)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "ok": true,
+   "note": "By volume; dots on screen are a count, not to scale"
+  },
+  {
+   "claim": "The tub must be over 74,900 miles (120,536 km) long",
+   "value": "120,536 km = 74,898 mi",
+   "source": "NASA Saturn Fact Sheet: equatorial radius 60,268 km",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "ok": true,
+   "note": "Ko caption rounds to '12만km'"
+  },
+  {
+   "claim": "That is about 3 trips around Earth's equator",
+   "value": "3.01",
+   "source": "NASA Planetary Fact Sheet: Earth diameter 12,756 km -> circumference 40,075 km",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Earth is 5.5 times denser than water and sinks",
+   "value": "5.514 g/cm³",
+   "source": "NASA Planetary Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "ok": true,
+   "note": "Sinking speed in the animation is simplified"
+  },
+  {
+   "claim": "Jupiter, at 1.3 g/cm³, sinks too",
+   "value": "1.326 g/cm³",
+   "source": "NASA Planetary Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Only Saturn floats (the only planet less dense than water)",
+   "value": "",
+   "source": "NASA Science: Saturn facts",
+   "url": "https://science.nasa.gov/saturn/facts",
+   "ok": true,
+   "note": "Uranus 1.27, Neptune 1.638 also sink"
+  },
+  {
+   "claim": "Saturn is mostly hydrogen and helium with a dense core",
+   "value": "H2 96.3%, He 3.25% (atmosphere)",
+   "source": "NASA Saturn Fact Sheet; NASA Science: Saturn facts (dense core of iron and nickel)",
+   "url": "https://science.nasa.gov/saturn/facts",
+   "ok": true,
+   "note": "Cutaway layers simplified"
+  },
+  {
+   "claim": "A day on Saturn lasts about 10.7 hours",
+   "value": "10.656 h",
+   "source": "NASA Saturn Fact Sheet; NASA Science",
+   "url": "https://science.nasa.gov/saturn/facts",
+   "ok": true,
+   "note": "Pinned comment bonus"
+  },
+  {
+   "claim": "Saturn's gravity would pull the water onto it",
+   "value": "",
+   "source": "Physics: Saturn mass 568.32e24 kg (NASA) dwarfs any water body",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "ok": true,
+   "note": "Stated as caveat"
+  }
+ ]
+}

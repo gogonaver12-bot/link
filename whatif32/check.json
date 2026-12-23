@@ -1,0 +1,101 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.2,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.790455,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 3.49,
+   "qa_cut_pace": false,
+   "line_starts": 32,
+   "line_starts_on_cut": 7,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 33,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.6,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.612043,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 5.03,
+   "cut_gap_mean_s": 3.14,
+   "qa_cut_pace": false,
+   "line_starts": 30,
+   "line_starts_on_cut": 8,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 31,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "v_infall_kms": 59.5,
+  "v_infall_mph": 133097.7094,
+  "v_infall_kmh": 214200.0,
+  "v_infall_mi_per_s": 36.9716,
+  "gravity_ratio_eq": 2.364,
+  "galileo_entry_mph": 106000.0,
+  "galileo_entry_kmh": 170590.464,
+  "galileo_entry_kms": 47.3862,
+  "galileo_peak_g": 228,
+  "galileo_minutes": 58,
+  "galileo_depth_km": 180.0,
+  "galileo_depth_mi": 112.0,
+  "galileo_final_bar": 23.0008,
+  "galileo_final_C": 152.0,
+  "galileo_final_F": 305.0,
+  "shock_vs_sun_surface": 2.8249
+ },
+ "checks": [
+  "Infall from far away = escape velocity 59.5 km/s; 59.5*3600 = 214,200 km/h = 133,098 mph; 59.5/1.609 = 37.0 miles per second",
+  "Gravity ratio at equator, 1 bar: 23.12/9.78 = 2.36",
+  "Galileo probe entry 106,000 mph = 170,590 km/h = 47.4 km/s",
+  "Final pressure 22.7 atm * 1.01325 = 23.0 bar; 152 C = 305 F",
+  "Shock layer about 15,500 C vs Sun surface about 5,500 C: 2.8x hotter"
+ ]
+}

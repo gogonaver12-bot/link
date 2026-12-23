@@ -1,0 +1,96 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.8,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.432485,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 2.62,
+   "qa_cut_pace": false,
+   "line_starts": 34,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 35,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.8,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.340962,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 2.62,
+   "qa_cut_pace": false,
+   "line_starts": 32,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 33,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "cat5_ms": 70.1853,
+  "drag_N": 2068.9089,
+  "drag_lbf": 465.1094,
+  "times_body_weight": 3.0128,
+  "times_weight_range": [
+   2.152019890204631,
+   3.873635802368336
+  ],
+  "heat_W": 601851851851851.9,
+  "heat_vs_world_power": 200,
+  "wind_ke_vs_world_power": 0.5
+ },
+ "checks": [
+  "157 mph x 0.44704 = 70.2 m/s; 252 km/h / 3.6 = 70.0 m/s",
+  "Drag D = Cd*A * rho * V^2 / 2 = 0.7 * 1.2 * 70.2^2 / 2 = 2,069 N = 465 lbf",
+  "Weight of 70 kg person = 70 * 9.81 = 687 N; ratio = 3.0 (Cd*A 0.5-0.9 m2 gives 2.2-3.9)",
+  "Heat release 5.2e19 J/day / 86,400 s = 6.02e+14 W (AOML: 6.0e14 W, about 200x world electric generating capacity)",
+  "Category 1 = 74-95 mph (119-153 km/h); Category 5 = 157 mph or higher (252 km/h or higher)"
+ ]
+}

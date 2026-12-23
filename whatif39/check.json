@@ -1,0 +1,99 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00022675736961451248,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.4,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.991662,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.92,
+   "qa_cut_pace": false,
+   "line_starts": 33,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 34,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00027210884353741496,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.1,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.007534,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 3.92,
+   "qa_cut_pace": false,
+   "line_starts": 27,
+   "line_starts_on_cut": 6,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 28,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "distance_ly": 4.25,
+  "distance_km": 40208000000000.0,
+  "distance_mi": 24984092897478.723,
+  "parker_kms": 192.2272,
+  "parker_kmh": 692017.92,
+  "parker_years": 6628.1704,
+  "voyager_kms": 17.3,
+  "voyager_mph": 38698.9979,
+  "voyager_years": 73648.2448,
+  "light_years_trip": 4.25,
+  "pyramid_age_years": 4500,
+  "starshot_years": 21.25,
+  "parker_vs_pyramid": 1.4729
+ },
+ "checks": [
+  "Distance 4.25 ly = 40.208e12 km = 25.0 trillion miles",
+  "Parker 430,000 mph = 692,018 km/h = 192.2 km/s",
+  "Time = 40.208e12 km / 192.2 km/s / 31,557,600 s = 6,628 years (about 6,600)",
+  "Voyager 1 at 17.3 km/s (38,699 mph): 40.208e12/17.3/31,557,600 = 73,648 years (NASA: over 73,000)",
+  "6,600 / 4,500 = 1.47: longer than the Great Pyramid has existed",
+  "Light: 4.25 years; Starshot at 0.2c: 4.25/0.2 = 21 years"
+ ]
+}

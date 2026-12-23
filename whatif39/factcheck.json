@@ -1,0 +1,79 @@
+{
+ "ep": 39,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Proxima Centauri is 4.25 light-years away (about 40.2 trillion km / 25 trillion miles)",
+   "value": "4.25 ly; 40,208,000,000,000 km",
+   "source": "NASA Imagine the Universe: the nearest star",
+   "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html",
+   "ok": true,
+   "note": "NASA: \"4.25 light years\", \"40,208,000,000,000 km\"; 40.208e12/1.609344 = 25.0 trillion miles (shown as 25.0 trillion mi / ko 40조 km)"
+  },
+  {
+   "claim": "Parker Solar Probe hit about 430,000 mph (about 692,000 km/h), the fastest human-made object",
+   "value": "430,000 mph (= 692,000 km/h rounded, 192.2 km/s)",
+   "source": "NASA Science: Parker Solar Probe makes history with closest pass to Sun (Dec 24, 2024)",
+   "url": "https://science.nasa.gov/missions/parker-solar-probe/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/",
+   "ok": true,
+   "note": "NASA: \"a blazing 430,000 miles per hour\" on Dec. 24, 2024; ko shows 약 69만 km / 692,000 km/h (rounded from converted mph). Speed reached near the Sun; probe cannot leave the solar system, stated as hypothetical"
+  },
+  {
+   "claim": "At that speed the trip would take about 6,600 years",
+   "value": "6,628 years",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "40.208e12 km / 192.2 km/s / 31,557,600 s"
+  },
+  {
+   "claim": "The Great Pyramid is about 4,500 years old",
+   "value": "~4,500 years (c. 2550 BC)",
+   "source": "National Geographic: How were the pyramids of Giza built?",
+   "url": "https://www.nationalgeographic.com/history/article/giza-pyramids",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Voyager 1 (about 38,000 mph / 17 km/s) would need over 73,000 years",
+   "value": "17.3 km/s; >73,000 yr",
+   "source": "NASA Imagine the Universe: the nearest star",
+   "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html",
+   "ok": true,
+   "note": "NASA page: \"at a rate of 17.3 km/s ... it would take over 73,000 years to arrive\"; recomputed 73,648 years; 38,000 mph = 17.3 km/s converted"
+  },
+  {
+   "claim": "Voyager 1 is not headed toward Proxima (it heads toward Gliese 445, about 40,000 years)",
+   "value": "",
+   "source": "NASA JPL Photojournal: Heading toward Gliese 445",
+   "url": "https://science.nasa.gov/photojournal/heading-toward-gliese-445",
+   "ok": true,
+   "note": "upload text only"
+  },
+  {
+   "claim": "Light makes the trip in 4.25 years",
+   "value": "4.25 yr",
+   "source": "definition of light-year",
+   "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Breakthrough Starshot aims for 20% of light speed, about 20 years",
+   "value": "0.2c; ~20 yr",
+   "source": "Scientific American: Inside the Breakthrough Starshot mission",
+   "url": "https://www.scientificamerican.com/article/inside-the-breakthrough-starshot-mission-to-alpha-centauri/",
+   "ok": true,
+   "note": "upload text only; 4.25/0.2 = 21 years"
+  },
+  {
+   "claim": "On-screen counter values: 6,600 years (rounded from 6,628), 430,000 mph, 692,000 km/h, 25.0 trillion mi, 40.2 trillion km",
+   "value": "see above",
+   "source": "python recomputation from NASA values",
+   "url": "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html",
+   "ok": true,
+   "note": "re-checked 2026-12-23"
+  }
+ ]
+}

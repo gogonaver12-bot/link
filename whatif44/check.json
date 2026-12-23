@@ -1,0 +1,98 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 7.8,
+   "lufs": -13.3,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -0.434416,
+   "qa_no_clip": false,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 39,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 40,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 7.7,
+   "lufs": -13.3,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.322127,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 5.23,
+   "qa_cut_pace": false,
+   "line_starts": 33,
+   "line_starts_on_cut": 4,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 34,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "avg_speed_kms": 2361.0775,
+  "avg_speed_mph": 5281579.9587,
+  "transit_h": 17.6,
+  "cost_trillion_usd": [
+   0.6,
+   2.6
+  ],
+  "people_million": [
+   20,
+   40
+  ],
+  "outage_min_days": 16,
+  "dst_ratio_1859_vs_2024": 2.5641
+ },
+ "checks": [
+  "Average CME speed = 149,597,871 km / (17.6 h * 3600 s) = 2,361 km/s = 5.3 million mph",
+  "Fastest CMEs reach Earth in 15-18 h (NOAA SWPC); 17.6 h is in that range; slower ones take several days",
+  "Storm strength by Dst: 1859 about -900 nT vs May 2024 -351 nT (USGS) -> 2.56x, i.e. more than twice",
+  "Lloyd's 2013: US cost $0.6-2.6 trillion, 20-40 million people at risk, outages 16 days to 1-2 years",
+  "Aurora reports in 1859 reached Cuba (~22 N), Jamaica (~18 N), Hawaii (~20 N): NASA 2008 / NOAA"
+ ]
+}

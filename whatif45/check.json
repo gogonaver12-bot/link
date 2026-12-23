@@ -1,0 +1,97 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00036281179138321996,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.1,
+   "lufs": -13.2,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.742005,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.6,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 37,
+   "line_starts_on_cut": 4,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 38,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00045351473922902497,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.6,
+   "lufs": -13.3,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -2.63453,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 5.23,
+   "qa_cut_pace": false,
+   "line_starts": 30,
+   "line_starts_on_cut": 4,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 31,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "saturn_density": 0.687,
+  "wider_than_earth": 9.4494,
+  "earths_by_volume": 763.59,
+  "tub_km": 120536.0,
+  "tub_mi": 74897.598,
+  "laps_of_earth_equator": 3.0078,
+  "submerged_fraction": 0.687,
+  "waterline_depth_over_R": 1.2549,
+  "earth_density_vs_water": 5.514,
+  "jupiter_density_vs_water": 1.326,
+  "polar_over_equatorial": 0.902
+ },
+ "checks": [
+  "Saturn mean density 687 kg/m3 = 0.687 g/cm3 < water 1.0 -> floats; submerged volume fraction = 0.687/1.0 = 68.7%",
+  "Sphere cap: x^2(3-x)/4 = 0.687 -> x = 1.255, waterline 0.25 R above center",
+  "Width: 120,536 / 12,756 = 9.45x (NASA says about 9 times wider)",
+  "Volume ratio Saturn/Earth = 763.59 (NASA) -> about 764 Earths",
+  "Tub at least 120,536 km = 74,898 mi; Earth equator 2*pi*6,378.137 = 40,075 km -> 3.01 laps",
+  "Earth 5.514 g/cm3 = 5.5x water; Jupiter 1.326 -> sinks; only Saturn is below 1.0 (NASA)"
+ ]
+}

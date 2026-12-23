@@ -1,0 +1,95 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.8,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.05733,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 5.23,
+   "qa_cut_pace": false,
+   "line_starts": 31,
+   "line_starts_on_cut": 4,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 32,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 0.00013605442176870748,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 1,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.1,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -0.693136,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 5.23,
+   "qa_cut_pace": false,
+   "line_starts": 28,
+   "line_starts_on_cut": 4,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 29,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "ring_inner_km_from_center": 7901.0246,
+  "ring_outer_km_from_center": 14474.8405,
+  "ring_span_km": 28949.681,
+  "ring_span_mi": 17988.4978,
+  "alt_inner_mi": 946.2785,
+  "alt_outer_mi": 5031.0583,
+  "span_vs_earth_diameter": 2.2694,
+  "paper_width_km": 2.82,
+  "paper_width_mi": 1.7523,
+  "roche_rigid_ice_km": 14597.9106
+ },
+ "checks": [
+  "Scale Saturn ring radii to Earth: 74,658/60,268*6,378 = 7,901 km, 136,775/60,268*6,378 = 14,475 km from center",
+  "Span = 2*14,475 = 28,950 km = 17,988 mi = 2.27x Earth diameter",
+  "Altitude above surface: 946 to 5,031 mi",
+  "Thin: 282,000 km / 10 m = 2.82e+07; paper 0.1 mm x that = 2.82 km = 1.75 mi",
+  "Rigid Roche limit for ice around Earth: 1.26*6,378*(5.514/0.92)^(1/3) = 14,598 km > outer edge 14,475 km"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "ep": 43,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "In 1971 Apollo 15 astronaut David Scott dropped a hammer and a feather on the Moon",
+   "value": "1971 (end of 3rd EVA, GET 167:22)",
+   "source": "NASA APOD 2011-11-01; NASA NSSDC; Apollo 15 Lunar Surface Journal",
+   "url": "https://science.nasa.gov/apod/?date=111101",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Both hit the surface at the same time",
+   "value": "simultaneous",
+   "source": "NASA NSSDC: Apollo 15 Hammer-Feather Drop",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Dropped from about 5 feet (1.6 m)",
+   "value": "1.6 m = 5.2 ft",
+   "source": "NASA NSSDC / Apollo 15 Preliminary Science Report (\"approximately 1.6 m\")",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+   "ok": true,
+   "note": "ALSJ notes a video-frame estimate of ~1.1-1.2 m and ~1.2 s fall; video therefore states the computed time for a 5-ft fall, not a measured time"
+  },
+  {
+   "claim": "Hammer 1.32 kg aluminum geology hammer",
+   "value": "1.32 kg",
+   "source": "NASA NSSDC",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Moon gravity about 1/6 of Earth's",
+   "value": "1.62 m/s2; ratio 0.165 = 1/6.1",
+   "source": "NASA Moon Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "A 5-foot fall takes about 1.4 s on the Moon, about 0.6 s on an airless Earth",
+   "value": "sqrt(2*1.6/1.62) = 1.41 s; sqrt(2*1.6/9.81) = 0.57 s",
+   "source": "calculation from NASA g values",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Gravity accelerates every object at the same rate (no air)",
+   "value": "equivalence of free-fall acceleration",
+   "source": "NASA NSSDC / APOD (Galileo)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "On Earth, air resistance slows the feather",
+   "value": "qualitative",
+   "source": "NASA NSSDC (demonstration contrasts with Earth)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Scott: \"Which proves that Mr. Galileo was correct in his findings.\"",
+   "value": "quote",
+   "source": "Apollo 15 Lunar Surface Journal transcript",
+   "url": "https://www.nasa.gov/history/alsj/a15/a15.clsout3.html",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

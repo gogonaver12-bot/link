@@ -1,0 +1,99 @@
+{
+ "ep": 32,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Falling in from far away you hit Jupiter at about its escape velocity, 59.5 km/s = about 133,000 mph (214,000 km/h, 37 miles per second)",
+   "value": "59.5 km/s",
+   "source": "NASA NSSDC Jupiter Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "ok": true,
+   "note": "59.5*3600 = 214,200 km/h = 133,098 mph; ignores air drag, so an upper value at entry"
+  },
+  {
+   "claim": "Jupiter has no solid surface; mostly gas and liquid",
+   "value": "",
+   "source": "NASA Science: Jupiter Facts",
+   "url": "https://science.nasa.gov/jupiter/facts/",
+   "ok": true,
+   "note": "\"Jupiter doesn't have a true surface\""
+  },
+  {
+   "claim": "Gravity about 2.4x Earth's",
+   "value": "2.36x",
+   "source": "NASA NSSDC Jupiter Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+   "ok": true,
+   "note": "equatorial 1-bar acceleration 23.12 vs 9.78 m/s2 (ratio 2.364); mean 1-bar gravity ratio is 2.64"
+  },
+  {
+   "claim": "The air ahead heats beyond the Sun's surface (shock layer about 15,500-16,000 C vs Sun surface about 5,500 C)",
+   "value": "~2.8x",
+   "source": "NASA Galileo probe page; NASA Sun facts",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe ; https://science.nasa.gov/sun/facts",
+   "ok": true,
+   "note": "Galileo shock wave up to 28,000 F (15,537 C) / 16,000 C; photosphere about 5,500 C"
+  },
+  {
+   "claim": "In 1995 NASA dropped a probe in at 106,000 mph (about 170,600 km/h)",
+   "value": "106,000 mph",
+   "source": "NASA Science: Galileo Jupiter Atmospheric Probe",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+   "ok": true,
+   "note": "arrived 7 Dec 1995"
+  },
+  {
+   "claim": "It braked at over 200 g behind a heat shield",
+   "value": "228 g",
+   "source": "NASA Science: Galileo Jupiter Atmospheric Probe",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+   "ok": true,
+   "note": "page gives 228 g (also 350 g in trivia); stated as 200+ g"
+  },
+  {
+   "claim": "It sent data for 58 minutes",
+   "value": "57.6-58 min",
+   "source": "NASA Galileo probe page; Galileo quick-look science summary",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe ; https://astro.sci.muni.cz/pub/galileo/first_science_summary.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "It went silent about 112 miles (180 km) deep",
+   "value": "180 km",
+   "source": "NASA Science: Galileo Jupiter Atmospheric Probe",
+   "url": "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+   "ok": true,
+   "note": "below the entry point; NASA meta text also says 95 miles of upper atmosphere"
+  },
+  {
+   "claim": "Signal ended at about 23 bar (22.7 atm) and 305 F (152 C)",
+   "value": "23 bar / 152 C",
+   "source": "Galileo Probe quick-look science summary (NASA Ames 1996); NASA probe page",
+   "url": "https://astro.sci.muni.cz/pub/galileo/first_science_summary.html ; https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe",
+   "ok": true,
+   "note": "22.7 atm*1.01325 = 23.0 bar"
+  },
+  {
+   "claim": "Deeper, hydrogen becomes liquid, then electrically conducting liquid metallic hydrogen",
+   "value": "",
+   "source": "NASA Science: Jupiter Facts",
+   "url": "https://science.nasa.gov/jupiter/facts/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "You (and the probe) would be destroyed long before reaching the metallic layer; probe vaporized within hours",
+   "value": "",
+   "source": "NASA Jupiter facts; NASA Galileo probe FAQ",
+   "url": "https://science.nasa.gov/jupiter/facts/ ; https://science.nasa.gov/solar-system/resources/faq/what-was-the-galileo-probe-and-what-did-it-do-at-jupiter/",
+   "ok": true,
+   "note": "NASA: probe completely vaporized by about 3 a.m. EST, 8 Dec 1995"
+  }
+ ],
+ "fixes": [
+  "Factcheck file written (was missing); no on-screen changes needed"
+ ],
+ "hangul_scan_en": "OK"
+}

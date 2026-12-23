@@ -1,0 +1,89 @@
+{
+ "ep": 35,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Betelgeuse is roughly 548 light-years away (uncertain)",
+   "value": "548 ly",
+   "source": "NASA Watch the Skies (2024-09-06)",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+   "ok": true,
+   "note": "NASA: \"an uncertain distance of roughly 548 light-years\"; also 400-600 ly. = Joyce et al. 2020 168 pc x 3.2616"
+  },
+  {
+   "claim": "Betelgeuse is the red star on Orion's shoulder",
+   "value": "",
+   "source": "NASA Watch the Skies (2024-09-06)",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About 724 times wider than the Sun; in the Sun's place it would swallow the orbits out to Mars",
+   "value": "724x radius = 3.37 AU",
+   "source": "NASA Watch the Skies (2024-09-06)",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+   "ok": true,
+   "note": "724 x 695,700 km = 5.04e8 km = 3.37 AU > Mars 1.524 AU, < Jupiter 5.203 AU"
+  },
+  {
+   "claim": "When its core collapses it explodes; in a split second it releases the energy the Sun makes in its whole lifetime",
+   "value": "",
+   "source": "NASA Watch the Skies (2024-09-06)",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+   "ok": true,
+   "note": "NASA wording: \"as much energy in a split-second as our Sun generates in its entire lifetime\""
+  },
+  {
+   "claim": "From Earth it could shine about as bright as a half Moon (half Moon ~9x fainter than full)",
+   "value": "half Moon",
+   "source": "Astronomy.com, Goldberg & Bauer (UCSB) simulations",
+   "url": "https://www.astronomy.com/science/when-betelgeuse-goes-supernova-what-will-it-look-like-from-earth/",
+   "ok": true,
+   "note": "\"as bright as the half-Moon — nine times fainter than the full Moon — for more than three months\""
+  },
+  {
+   "claim": "Visible in daylight for months",
+   "value": "~1 year",
+   "source": "Astronomy.com, Goldberg & Bauer (UCSB)",
+   "url": "https://www.astronomy.com/science/when-betelgeuse-goes-supernova-what-will-it-look-like-from-earth/",
+   "ok": true,
+   "note": "source says daytime for roughly a year; \"months\" is conservative"
+  },
+  {
+   "claim": "Supernova X-rays can harm planets out to about 160 light-years",
+   "value": "160 ly",
+   "source": "NASA Chandra press release (2023-04-20, Brunton et al.)",
+   "url": "https://chandra.harvard.edu/press/23_releases/press_042023.html",
+   "ok": true,
+   "note": "\"can damage the atmospheres of planets up to 160 light-years away\""
+  },
+  {
+   "claim": "At 548 ly Earth would be safe; over 3x farther than the danger radius",
+   "value": "3.43x",
+   "source": "NASA Watch the Skies + Chandra 2023",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+   "ok": true,
+   "note": "548/160 = 3.43; NASA: \"far too distant to have any effect on our solar system\""
+  },
+  {
+   "claim": "It could explode anytime in roughly the next 100,000 years",
+   "value": "100,000 yr",
+   "source": "NASA Watch the Skies (2024-09-06)",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season",
+   "ok": true,
+   "note": "\"likely will burn for another 100,000 years or so\""
+  },
+  {
+   "claim": "Light seen today left about 548 years ago (pinned comment)",
+   "value": "548 yr",
+   "source": "definition of light-year",
+   "url": "",
+   "ok": true,
+   "note": "follows from 548 ly"
+  }
+ ],
+ "fixes": [],
+ "hangul_scan_en": "OK"
+}

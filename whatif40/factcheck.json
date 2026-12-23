@@ -1,0 +1,87 @@
+{
+ "ep": 40,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "About 20 quadrillion (20,000 trillion; 2경) ants on Earth",
+   "value": "2e16 (19.8e15 ± 5e15)",
+   "source": "Schultheiss et al. 2022, PNAS 119(40): e2201550119",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+   "ok": true,
+   "note": "paper calls it conservative"
+  },
+  {
+   "claim": "Based on 489 studies from every continent",
+   "value": "489",
+   "source": "Schultheiss et al. 2022 (abstract)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+   "ok": true,
+   "note": "Results section counts 465 ground-dwelling studies + 24 arboreal"
+  },
+  {
+   "claim": "About 2.4 million ants per person (244만)",
+   "value": "2.44 million",
+   "source": "python recomputation with UN WPP 2024 population 8.2 billion",
+   "url": "https://www.un.org/sustainabledevelopment/blog/2024/07/press-release-wpp2024/",
+   "ok": true,
+   "note": "20e15 / 8.2e9"
+  },
+  {
+   "claim": "Ant biomass is about 12 million tons of dry carbon",
+   "value": "12 Mt C (12.3 ± 3.1)",
+   "source": "Schultheiss et al. 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+   "ok": true,
+   "note": "abstract: \"∼12 megatons of dry carbon\" (metric tons); dry carbon, not live weight — title/captions say carbon"
+  },
+  {
+   "claim": "All wild birds and wild mammals hold about 9 million tons of carbon",
+   "value": "7 + 2 = 9 Mt C",
+   "source": "Bar-On, Phillips & Milo 2018, PNAS: The biomass distribution on Earth",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6016768",
+   "ok": true,
+   "note": "Bar-On 2018: wild mammals ≈0.007 Gt C, wild birds ≈0.002 Gt C, humans ≈0.06 Gt C"
+  },
+  {
+   "claim": "Ants outweigh all wild birds and mammals combined",
+   "value": "",
+   "source": "Schultheiss et al. 2022 (abstract)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Humans hold about 60 million tons of carbon, five times the ants (ants ~20% of human biomass)",
+   "value": "60 Mt C; 60/12 = 5",
+   "source": "Bar-On et al. 2018; Schultheiss et al. 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6016768",
+   "ok": true,
+   "note": "Schultheiss abstract: \"equivalent to ∼20% of human biomass\"; on screen HUMANS 60 / ANTS 12 / x5"
+  },
+  {
+   "claim": "Most ants live in tropical forests and savannas (61% of ground-dwelling ants in two tropical biomes)",
+   "value": "61%",
+   "source": "Schultheiss et al. 2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+   "ok": true,
+   "note": "tropical moist forests + tropical savannas"
+  },
+  {
+   "claim": "Tree-dwelling and underground ants are hard to count, so the real number may be higher",
+   "value": "",
+   "source": "Schultheiss et al. 2022 / phys.org",
+   "url": "https://phys.org/news/2022-09-ants-earth-quadrillion.html",
+   "ok": true,
+   "note": "upload text bonus line"
+  },
+  {
+   "claim": "Title: about 20 quadrillion ants on Earth (shown as 20,000 trillion counter)",
+   "value": "20e15",
+   "source": "Schultheiss et al. 2022 PNAS abstract: \"almost 20 × 10^15 individuals\"",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+   "ok": true,
+   "note": "conservative estimate"
+  }
+ ]
+}

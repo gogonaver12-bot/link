@@ -1,0 +1,93 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.5,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.380822,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 33,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 34,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 0,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.4,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.209138,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 28,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 29,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "last_flip_years": 780000,
+  "flips_83_myr": 183,
+  "average_gap_years": 453551.9126,
+  "field_min_percent": 10,
+  "laschamp_years_ago": 41000,
+  "weakened_200y_percent": 9,
+  "pole_drift_mi_per_yr": 34,
+  "pole_drift_km_per_yr": 54.7177
+ },
+ "checks": [
+  "Average gap: 83,000,000 years / 183 flips = 453,552 years",
+  "Last flip 780,000 years ago is longer than that average gap (1.72x)",
+  "Field at about 10% means a drop of about 90% (matches USGS \"as much as ninety percent\")",
+  "Pole drift 34 mi/yr = 55 km/yr",
+  "A compass needle points to the magnetic pole in the north; after a full reversal that pole is in the south"
+ ]
+}

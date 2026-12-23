@@ -1,0 +1,107 @@
+{
+ "ep": 34,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Challenger Deep is about 10,935 m (35,876 ft, 6.8 miles) deep",
+   "value": "10,935 m ± 6 m",
+   "source": "Greenaway et al. 2021, Deep-Sea Research I (NOAA repository)",
+   "url": "https://repository.library.noaa.gov/view/noaa/33477",
+   "ok": true,
+   "note": "NOAA NCEI cites 10,994 ± 40 m (2010 sonar); estimates differ by tens of meters"
+  },
+  {
+   "claim": "Bottom pressure about 1,086 bar = about 15,750 psi",
+   "value": "1,086 bar",
+   "source": "UCL Culture Online case study",
+   "url": "https://www.ucl.ac.uk/culture-online/case-studies/2021/apr/how-much-pressure-builds-deepest-point-ocean",
+   "ok": true,
+   "note": "1,086*14.5038 = 15,751 psi"
+  },
+  {
+   "claim": "Over 1,000 times the air pressure at sea level (ko: about 1,070 atm)",
+   "value": "1,072 atm",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "1,086/1.01325 = 1,072"
+  },
+  {
+   "claim": "About 8 tons per square inch (a heavy truck on one square inch)",
+   "value": "7.9 short tons",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "15,751 lb / 2,000 = 7.88 short tons; truck is an illustration of ~8 tons"
+  },
+  {
+   "claim": "ko: about 1.1 tonnes on 1 cm2 (thumbnail)",
+   "value": "1,107 kg",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "1.086e8 Pa * 1e-4 m2 = 10,860 N = 1,107 kg-force"
+  },
+  {
+   "claim": "Sunlight does not reach below about 1,000 m (3,280 ft, \"about 3,300 ft\")",
+   "value": "1,000 m",
+   "source": "NOAA Ocean Exploration",
+   "url": "https://oceanexplorer.noaa.gov/facts/light-distributed.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Mount Everest (8,848.86 m) would fit with about 2.1 km (1.3 miles) of water above it",
+   "value": "2,086 m",
+   "source": "China-Nepal 2020 height (Al Jazeera report) + python",
+   "url": "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres",
+   "ok": true,
+   "note": "10,935 - 8,849 = 2,086 m = 1.30 mi"
+  },
+  {
+   "claim": "In 1960 two men (Don Walsh, Jacques Piccard) reached it in the Trieste",
+   "value": "23 Jan 1960",
+   "source": "Naval History and Heritage Command H-Gram 041-6",
+   "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Descent took 4 h 47 min (\"nearly 5 hours\"); about 20 minutes on the bottom",
+   "value": "4:47 / 20 min",
+   "source": "Naval History and Heritage Command H-Gram 041-6",
+   "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Trieste crew sphere walls 5 inches (12.7 cm) thick; hull held about 22,000 gallons of gasoline for buoyancy (pinned bonus)",
+   "value": "5 in",
+   "source": "Naval History and Heritage Command H-Gram 041-6",
+   "url": "https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-041/h-041-6.html",
+   "ok": true,
+   "note": "22,000 gal = 83,000 L"
+  },
+  {
+   "claim": "Bottom water near freezing, about 2 C (36 F), and amphipods live there",
+   "value": "2 C",
+   "source": "Kobayashi et al. 2019 PLoS ONE (Hirondellea gigas from 10,897 m, Challenger Deep)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6449124",
+   "ok": true,
+   "note": "2*9/5+32 = 35.6 F"
+  },
+  {
+   "claim": "Without a thick steel sub you could not survive",
+   "value": "",
+   "source": "general physiology; NOAA deep-ocean pressure",
+   "url": "https://oceanexplorer.noaa.gov/facts/deep-ocean.html",
+   "ok": true,
+   "note": "phrased as \"couldn't survive\", not a specific injury claim"
+  }
+ ],
+ "fixes": [
+  "New episode"
+ ],
+ "hangul_scan_en": "OK"
+}

@@ -1,0 +1,111 @@
+{
+ "ep": 33,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Last giant (caldera-forming) eruption about 631,000 years ago (Lava Creek)",
+   "value": "631,000 yr",
+   "source": "USGS YVO Caldera Chronicles",
+   "url": "https://www.usgs.gov/observatories/yvo/news/yellowstones-magmatic-system-over-past-631000-years",
+   "ok": true,
+   "note": "older USGS summary table rounds to 0.640 Ma"
+  },
+  {
+   "claim": "Lava Creek erupted about 1,000 km3 = about 240 cubic miles",
+   "value": "1,000 km3",
+   "source": "USGS YVO",
+   "url": "https://www.usgs.gov/observatories/yvo/news/yellowstones-magmatic-system-over-past-631000-years ; https://www.usgs.gov/volcanoes/yellowstone/science/summary-yellowstone-eruption-history",
+   "ok": true,
+   "note": "1,000*0.2399 = 240 mi3"
+  },
+  {
+   "claim": "Huckleberry Ridge (about 2.1 million years ago) about 2,450 km3 = about 588 cubic miles",
+   "value": "2,450 km3",
+   "source": "USGS Summary of Yellowstone eruption history",
+   "url": "https://www.usgs.gov/volcanoes/yellowstone/science/summary-yellowstone-eruption-history",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Yellowstone caldera about 85 x 45 km = 53 x 28 miles",
+   "value": "85 x 45 km",
+   "source": "USGS Summary of Yellowstone eruption history",
+   "url": "https://www.usgs.gov/volcanoes/yellowstone/science/summary-yellowstone-eruption-history",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "The magma below is mostly solid crystal mush",
+   "value": "~10-20% melt",
+   "source": "USGS YVO: Yellowstone magma reservoir comes into sharper focus",
+   "url": "https://www.usgs.gov/observatories/yvo/news/yellowstones-magma-reservoir-comes-sharper-focus",
+   "ok": true,
+   "note": "\"a mostly solid crystalline mush\"; peak melt 16-20%"
+  },
+  {
+   "claim": "Mount St. Helens 1980 ash about 0.3 cubic mile (1.3 km3)",
+   "value": "1.3 km3",
+   "source": "USGS FAQ",
+   "url": "https://usgs.gov/faqs/how-much-ash-was-there-may-18-1980-eruption-mount-st-helens",
+   "ok": true,
+   "note": "uncompacted ash volume"
+  },
+  {
+   "claim": "Yellowstone's blasts were hundreds of times bigger",
+   "value": "~770-1,900x",
+   "source": "python recomputation",
+   "url": "",
+   "ok": true,
+   "note": "1,000/1.3 = 769; 2,450/1.3 = 1,885 (different volume measures, so stated loosely)"
+  },
+  {
+   "claim": "Ash spreads like a bull's-eye: 3+ feet (over 1 m) nearby, inches (cm) in the Midwest, millimeters (a dusting) on the coasts",
+   "value": "",
+   "source": "AGU press release on USGS-led 2014 model (Mastin et al., G-cubed)",
+   "url": "https://news.agu.org/press-release/yellowstone-supereruption-would-send-ash-across-north-america/",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Global climate could change (cool) for years to decades",
+   "value": "",
+   "source": "USGS: Questions about supervolcanoes",
+   "url": "https://www.usgs.gov/volcanoes/yellowstone/questions-about-supervolcanoes",
+   "ok": true,
+   "note": "\"short-term (years to decades) changes to global climate\"; stated with could"
+  },
+  {
+   "claim": "Annual odds about 1 in 730,000 (0.00014%)",
+   "value": "1/730,000",
+   "source": "USGS: Questions about supervolcanoes",
+   "url": "https://www.usgs.gov/volcanoes/yellowstone/questions-about-supervolcanoes",
+   "ok": true,
+   "note": "USGS notes it is a rough estimate from two intervals"
+  },
+  {
+   "claim": "Yellowstone is not \"overdue\"",
+   "value": "",
+   "source": "USGS FAQ",
+   "url": "https://usgs.gov/faqs/yellowstone-overdue-eruption-when-will-yellowstone-erupt",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Most likely hazards in coming centuries are steam explosions and earthquakes (pinned bonus)",
+   "value": "",
+   "source": "USGS Fact Sheet 2005-3024",
+   "url": "https://pubs.usgs.gov/publication/fs20053024",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Still frames (23/25) at 27-28.6 s fixed: odds dot grid now has a sweeping highlight row, twinkles, expanding rings, motes and slow push-in",
+  "Ash rings clipped so they no longer cover the top title",
+  "Volume cubes rescaled/moved so the largest cube is not cut at the right edge and St. Helens label no longer touches the Lava Creek cube",
+  "Caption \"crater\" changed to \"caldera\"",
+  "Bonus line softened to match USGS fact sheet (centuries, most likely hazards)"
+ ],
+ "hangul_scan_en": "OK"
+}

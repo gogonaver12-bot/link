@@ -1,0 +1,103 @@
+{
+ "ep": 44,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "A Carrington-level storm today could cost the US $0.6-2.6 trillion",
+   "value": "$0.6-2.6 trillion",
+   "source": "Lloyd's / AER (2013) Solar storm risk to the North American electric grid",
+   "url": "https://coefficientgiving.org/wp-content/uploads/Lloyds_2013.pdf",
+   "ok": true,
+   "note": "Shown as 'up to $2.6 trillion' (upper end), US only"
+  },
+  {
+   "claim": "20-40 million people in the US at risk of extended outage",
+   "value": "20-40 million",
+   "source": "Lloyd's / AER (2013)",
+   "url": "https://coefficientgiving.org/wp-content/uploads/Lloyds_2013.pdf",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Outages could last weeks or longer (16 days to 1-2 years)",
+   "value": "16 days to 1-2 years",
+   "source": "Lloyd's / AER (2013)",
+   "url": "https://coefficientgiving.org/wp-content/uploads/Lloyds_2013.pdf",
+   "ok": true,
+   "note": "Caption says 'for weeks or longer'"
+  },
+  {
+   "claim": "Large grid transformers could be damaged by induced currents",
+   "value": "",
+   "source": "Lloyd's / AER (2013); NASA Science 2014 (transformers could take years to fix)",
+   "url": "https://science.nasa.gov/science-news/science-at-nasa/2014/23jul_superstorm/",
+   "ok": true,
+   "note": "Worded as 'could'"
+  },
+  {
+   "claim": "The flare was seen on September 1, 1859 (white-light flare)",
+   "value": "1859-09-01, ~11:18",
+   "source": "NOAA NESDIS: What was the Carrington Event?",
+   "url": "https://www.nesdis.noaa.gov/about/k-12-education/space-weather/what-was-the-carrington-event",
+   "ok": true,
+   "note": "NASA 2008 gives 11:18 AM"
+  },
+  {
+   "claim": "The CME reached Earth in 17.6 hours",
+   "value": "17.6 h",
+   "source": "Lloyd's / AER (2013): 'CME transit time ... 17.6 hours'",
+   "url": "https://coefficientgiving.org/wp-content/uploads/Lloyds_2013.pdf",
+   "ok": true,
+   "note": "NOAA NESDIS: about 17 h; NOAA Research: within 18 h"
+  },
+  {
+   "claim": "Most CMEs take longer (fastest 15-18 h, slower ones several days)",
+   "value": "15-18 h / several days",
+   "source": "NOAA SWPC: Coronal mass ejections",
+   "url": "https://www.spaceweather.gov/phenomena/coronal-mass-ejections",
+   "ok": true,
+   "note": "Caption 'not days'"
+  },
+  {
+   "claim": "Average speed about 2,360 km/s (about 5.3 million mph)",
+   "value": "2,361 km/s; 5.28 million mph",
+   "source": "Computed from 17.6 h (Lloyd's 2013) and 1 AU = 149,597,871 km",
+   "url": "https://coefficientgiving.org/wp-content/uploads/Lloyds_2013.pdf",
+   "ok": true,
+   "note": "Upload pinned bonus only"
+  },
+  {
+   "claim": "Auroras were seen over Cuba, Jamaica and Hawaii",
+   "value": "~18-22 N",
+   "source": "NASA Science (2008) 'A Super Solar Flare' (republished by phys.org): Cuba, the Bahamas, Jamaica, El Salvador, Hawaii",
+   "url": "https://phys.org/news/2008-05-super-solar-flare.pdf",
+   "ok": true,
+   "note": "NOAA NESDIS: as far south as Panama; NOAA Research: the Caribbean"
+  },
+  {
+   "claim": "More than twice as strong as the May 2024 storm (by Dst)",
+   "value": "about -900 nT vs -351 nT = 2.6x",
+   "source": "USGS Geomagnetism: Space weather events of May 10, 2024",
+   "url": "https://www.usgs.gov/programs/geomagnetism/science/may-10-2024-magnetic-disturbance",
+   "ok": true,
+   "note": "Final Kyoto May 2024 value about -412 nT still gives >2x; 1859 Dst is an estimate"
+  },
+  {
+   "claim": "Telegraph lines sparked, shocked operators and set paper on fire",
+   "value": "",
+   "source": "NASA Science (2008) 'A Super Solar Flare'; NOAA Research",
+   "url": "https://research.noaa.gov/?p=22740",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Some lines kept working with their batteries unplugged",
+   "value": "Boston-Portland",
+   "source": "NOAA Research: operators disconnected batteries and worked on aurora-induced current",
+   "url": "https://research.noaa.gov/?p=22740",
+   "ok": true,
+   "note": "NOAA says 15 minutes; other accounts say about 2 hours, so no duration given on screen"
+  }
+ ]
+}

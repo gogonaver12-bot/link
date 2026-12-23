@@ -1,0 +1,99 @@
+{
+ "ep": 36,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "The poles last flipped about 780,000 years ago",
+   "value": "780,000 yr",
+   "source": "NASA Science: Flip Flop; USGS FAQ",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": "USGS: \"The last reversal was about 780,000 years ago\""
+  },
+  {
+   "claim": "Earth's magnetic field shields us from the solar wind",
+   "value": "",
+   "source": "NASA Science: Flip Flop",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "It has flipped 183 times in 83 million years",
+   "value": "183 / 83 Myr",
+   "source": "NASA Science: Flip Flop",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": "average gap 83e6/183 = 453,552 yr"
+  },
+  {
+   "claim": "During a flip the field could weaken to about 10%",
+   "value": "~10% (drop ~90%)",
+   "source": "British Geological Survey; USGS FAQ",
+   "url": "https://eap.bgs.ac.uk/education/reversals.html",
+   "ok": true,
+   "note": "BGS: \"may be no more than a tenth\"; USGS: \"decreases by as much as ninety percent\""
+  },
+  {
+   "claim": "The poles wander for hundreds to thousands of years",
+   "value": "hundreds-thousands of yr",
+   "source": "NASA Science: Flip Flop; USGS FAQ",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": "NASA/USGS: \"over hundreds to thousands of years\""
+  },
+  {
+   "claim": "A compass would end up pointing south",
+   "value": "",
+   "source": "definition of polarity reversal",
+   "url": "https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity",
+   "ok": true,
+   "note": "after a full reversal the magnetic north pole sits near geographic south"
+  },
+  {
+   "claim": "Auroras could glow far from the poles (41,000 years ago auroras likely reached North Africa)",
+   "value": "41,000 yr; ~10% field",
+   "source": "Mukhopadhyay et al. 2025, Science Advances (U. Michigan release)",
+   "url": "https://news.umich.edu/sunscreen-clothes-and-caves-may-have-helped-homo-sapiens-survive-41000-years-ago",
+   "ok": true,
+   "note": "\"aurora to be seen all over Europe and into northern Africa\""
+  },
+  {
+   "claim": "Satellites would take more radiation hits",
+   "value": "",
+   "source": "ESA Swarm; BGS",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Swarm/Swarm_probes_weakening_of_Earth_s_magnetic_field",
+   "ok": true,
+   "note": "ESA: in weak-field regions charged particles reach LEO altitudes and satellites have more malfunctions"
+  },
+  {
+   "claim": "Life survived past flips with no mass extinctions",
+   "value": "",
+   "source": "NASA Science: Flip Flop; BGS",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": "NASA: records show nothing remarkable \"such as doomsday events or major extinctions\""
+  },
+  {
+   "claim": "Field weakened about 9% over the past 200 years (data)",
+   "value": "9%",
+   "source": "NASA Science: Flip Flop",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": "in FACTS only"
+  },
+  {
+   "claim": "North magnetic pole drifting up to about 34 miles (55 km) a year (pinned comment)",
+   "value": "34 mi / 55 km per yr",
+   "source": "NASA Science: Flip Flop",
+   "url": "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "fixes": [
+  "Title \"183 flips so far\" changed to \"1st in 780,000 yrs\" (183 counts only the last 83 million years); ko title cut to one number (78만 년 전). Upload text rebuilt with remeta.py, check.json title_score recomputed (94/94); video unchanged."
+ ],
+ "hangul_scan_en": "OK"
+}

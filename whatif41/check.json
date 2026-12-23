@@ -1,0 +1,106 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 2,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.9,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.079302,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 30,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 31,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 3,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.7,
+   "lufs": -13.1,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.326859,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 7.0,
+   "cut_gap_mean_s": 4.49,
+   "qa_cut_pace": false,
+   "line_starts": 28,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 100,
+  "lint_v2": {
+   "chunks": 29,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "height_km": 21.9,
+  "height_ft": 71850.396,
+  "everest_ft": 29031.6938,
+  "ratio_vs_everest": 2.4749,
+  "width_mi": 372.8227,
+  "area_vs_arizona": 1.0161,
+  "area_vs_south_korea": 2.9877,
+  "cliff_mi": [
+   3.7282271534240037,
+   4.970969537898672
+  ],
+  "slope_deg": 2.8624,
+  "caldera_mi": 49.7097,
+  "horizon_km": 3.3947,
+  "horizon_mi": 2.1094,
+  "summit_pressure_pa": 86.8593,
+  "summit_pressure_pct_earth": 0.0857
+ },
+ "checks": [
+  "Height ratio: 21.9 km / 8.849 km = 2.47 (about 2.5x Everest)",
+  "21.9 km x 3,280.84 ft/km = 71,850 ft (about 72,000 ft); Everest 8,848.86 m = 29,032 ft",
+  "Width 600 km x 0.6214 = 373 miles (about 370 miles)",
+  "Area: about 300,000 km2 vs Arizona 295,234 km2 = 1.02; vs South Korea 100,413 km2 = 2.99",
+  "Cliff up to 6-8 km = 3.7-5.0 miles (about 4-5 miles)",
+  "5% grade: atan(0.05) = 2.86 degrees",
+  "Horizon for 1.7 m eye on Mars: sqrt(2 x 3,389.5 km x 1.7 m) = 3.39 km = 2.1 miles",
+  "Summit pressure: 636 Pa x exp(-21.9/11.0) = 87 Pa = 0.086% of 101,325 Pa (under 0.1%)",
+  "Caldera 80 km x 0.6214 = 50 miles"
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "en": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 6,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 3.5,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.196999,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 3.92,
+   "qa_cut_pace": false,
+   "line_starts": 38,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 39,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "ko": {
+  "growth": {
+   "duration_s": 32.6,
+   "first_sound_s": 9.070294784580499e-05,
+   "first_motion_s": 0.03333333333333333,
+   "longest_still_frames": 6,
+   "end3s_sound_ratio": 0.95,
+   "loop_seam_diff": 2.9,
+   "lufs": -13.0,
+   "pass_length": true,
+   "pass_first_sound": true,
+   "pass_first_motion": true,
+   "pass_no_still": true,
+   "pass_end_sound": true,
+   "pass_loop": true,
+   "pass_loudness": true,
+   "pass_all": true,
+   "qa_format": true,
+   "dead_air": [],
+   "qa_dead_air": true,
+   "peak_db": -1.193198,
+   "qa_no_clip": true,
+   "cut_gap_max_s": 6.0,
+   "cut_gap_mean_s": 3.92,
+   "qa_cut_pace": false,
+   "line_starts": 30,
+   "line_starts_on_cut": 5,
+   "qa_cut_on_line": false,
+   "qa_all": false
+  },
+  "title_score": 94,
+  "lint_v2": {
+   "chunks": 31,
+   "bad_chunks": [],
+   "too_wide": []
+  }
+ },
+ "facts": {
+  "depth_m": 10935.0,
+  "depth_ft": 35875.9854,
+  "depth_mi": 6.7947,
+  "everest_gap_m": 2086.14,
+  "everest_gap_mi": 1.2963,
+  "pressure_bar": 1086.0,
+  "pressure_psi": 15751.1268,
+  "pressure_atm": 1071.7987,
+  "short_tons_per_in2": 7.8756,
+  "kg_per_cm2": 1107.4118,
+  "trieste_descent_min": 287,
+  "trieste_bottom_min": 20,
+  "trieste_wall_cm": 12.7,
+  "bottom_C": 2.0,
+  "bottom_F": 35.6
+ },
+ "checks": [
+  "Depth 10,935 m * 3.28084 = 35,876 ft = 6.79 miles",
+  "Everest 8,848.86 m fits: 10,935 - 8,849 = 2,086 m = 1.30 miles of water above the summit",
+  "Pressure 1,086 bar * 14.5038 = 15,751 psi = 1,072 atm (over 1,000 times sea-level air pressure)",
+  "15,751 lb per square inch / 2,000 = 7.9 short tons per square inch (about 8 tons)",
+  "1,086 bar on 1 cm2 = 1.086e8 Pa * 1e-4 m2 = 10,860 N = 1,107 kg (about 1.1 tonnes)",
+  "No sunlight below 1,000 m = 3,281 ft (about 3,300 ft)",
+  "Trieste descent 4 h 47 min = 287 min (nearly 5 hours); about 20 min on the bottom",
+  "Trieste sphere walls 5 in = 12.7 cm; bottom water about 2 C = 35.6 F"
+ ]
+}

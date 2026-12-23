@@ -1,0 +1,111 @@
+{
+ "ep": 41,
+ "status": "verified",
+ "checked_at": "2026-12-23",
+ "claims": [
+  {
+   "claim": "Olympus Mons is about 22 km (~72,000 ft) tall",
+   "value": "21.9 km = 71,850 ft",
+   "source": "ESA Mars Express (22 km); Wikipedia infobox (21.9 km local relief)",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Olympus_Mons_-_the_caldera_in_close-up",
+   "ok": true,
+   "note": "Height depends on baseline: MOLA 21.287 km above datum (69,840 ft), 21.9 km local relief, ~26 km from Amazonis plains; shown as \"about/~\""
+  },
+  {
+   "claim": "About 2.5 times taller than Mount Everest",
+   "value": "21.9/8.849 = 2.47",
+   "source": "Wikipedia: \"about 2.5 times the elevation of Mount Everest\"",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+   "ok": true,
+   "note": "2.41 with MOLA datum value; rounded \"about 2.5\""
+  },
+  {
+   "claim": "Everest tops out at 29,032 ft (8,849 m)",
+   "value": "8,848.86 m = 29,031.69 ft",
+   "source": "China-Nepal 2020 survey (NPR report)",
+   "url": "https://www.npr.org/2020/12/08/944152693/everest-gets-a-growth-spurt-as-china-nepal-revise-official-elevation-upward",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "About 370 miles (600 km) wide",
+   "value": "600 km x 0.6214 = 373 mi",
+   "source": "Wikipedia: \"about 600 km (370 mi) wide\"",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Base would cover roughly all of Arizona",
+   "value": "~300,000 km2 vs Arizona ~295,000 km2",
+   "source": "NASA JPL PIA25223: \"base covering an area as large as the state of Arizona\"",
+   "url": "https://www.jpl.nasa.gov/images/pia25223-olympus-mons",
+   "ok": true,
+   "note": "Area 300,000 km2 from Wikipedia; Arizona land 113,594 sq mi (Census) = 294,207 km2"
+  },
+  {
+   "claim": "Base about 3x South Korea (ko)",
+   "value": "300,000/100,364 = 2.99",
+   "source": "Wikipedia area; Korean Cultural Centre UK (100,364 km2)",
+   "url": "https://kccuk.org.uk/en/about-korea/society/south-korea-summary/",
+   "ok": true,
+   "note": "code uses 100,413 km2; either gives ~3x"
+  },
+  {
+   "claim": "Edge cliffs up to 4-5 miles (6-8 km) high",
+   "value": "6-8 km = 3.7-5.0 mi",
+   "source": "NASA StarChild (\"as high as six kilometers\"); Wikipedia (\"up to 8 km\")",
+   "url": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/olympus_mons.html",
+   "ok": true,
+   "note": "range shown because sources differ"
+  },
+  {
+   "claim": "Average flank slope about 5% (2.9 degrees)",
+   "value": "atan(0.05) = 2.86 deg",
+   "source": "Wikipedia: \"average slope on the volcano's flanks is only 5%\"",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Summit caldera about 60 x 80 km (~50 mi)",
+   "value": "80 km = 49.7 mi",
+   "source": "Wikipedia: \"60 km x 80 km across, up to 3.2 km deep\"",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+   "ok": true,
+   "note": "ESA: caldera about 3 km deep"
+  },
+  {
+   "claim": "Summit air pressure under 0.1% of Earth's",
+   "value": "72-87 Pa = 0.07-0.09% of 101,325 Pa",
+   "source": "Wikipedia (72 Pa at summit); NASA Mars Fact Sheet 6.36 mb, scale height 11 km -> 636*exp(-21.9/11) = 87 Pa",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Horizon only about 2 miles (3.4 km) away, so the summit slope extends past it",
+   "value": "sqrt(2*3389.5 km*1.7 m) = 3.39 km",
+   "source": "NASA Mars Fact Sheet radius 3,389.5 km; Wikipedia: horizon \"a mere 3 kilometers away\"",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "Mars gravity 38% of Earth's",
+   "value": "0.380",
+   "source": "NASA Mars Fact Sheet",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "claim": "You could walk up but would need a spacesuit",
+   "value": "gentle slope; pressure ~0.1%",
+   "source": "Wikipedia slope; Mars Fact Sheet pressure",
+   "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+   "ok": true,
+   "note": "cliffs at the edge would need a climb or a gentler gap"
+  }
+ ]
+}
