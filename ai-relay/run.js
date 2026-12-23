@@ -42,7 +42,7 @@ async function call(name, cfg) {
         const r = await fetch(cfg.base + '/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
-          body: JSON.stringify({ model, messages: [{ role: 'user', content: basePrompt + roleOf(cfg.role || name) }] }),
+          body: JSON.stringify({ model, messages: [{ role: 'user', content: basePrompt + (roleOf(name) || roleOf(cfg.role || name)) }] }),
         });
         if (!r.ok) { console.log(`${name}/${model}: HTTP ${r.status}`); if ((r.status === 429 || r.status === 503) && !cfg._retried) { cfg._retried = 1; await new Promise(z => setTimeout(z, 20000)); } continue; }
         const j = await r.json();
