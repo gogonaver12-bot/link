@@ -252,8 +252,10 @@ def music(total, style="calm"):
     n = int(total * SR); t = np.arange(n) / SR
     if style == "dark":   # 공포·긴장: 낮은 드론 + 맥박
         out = 0.06 * np.sin(2 * np.pi * 55 * t) + 0.04 * np.sin(2 * np.pi * 58.3 * t) + 0.03 * np.sin(2 * np.pi * 82.4 * t)
-        pulse = (np.sin(2 * np.pi * 1.2 * t) > 0.92).astype(float)
-        out += 0.08 * np.convolve(pulse, np.exp(-np.arange(2000) / 300), mode="same") * np.sin(2 * np.pi * 45 * t)
+        gate = (np.sin(2 * np.pi * 1.2 * t) > 0.92).astype(float)
+        onset = np.maximum(0, np.diff(gate, prepend=0))   # 박마다 한 번만(예전엔 덩어리를 통째로 더해 소리가 찢어졌음)
+        env = np.convolve(onset, np.exp(-np.arange(int(0.35 * SR)) / (0.07 * SR)))[:n]
+        out += 0.14 * env * np.sin(2 * np.pi * 45 * t)
         return out * (0.8 + 0.2 * np.sin(2 * np.pi * 0.11 * t))
     if style == "upbeat":   # 밝은 비트
         out = np.zeros(n)

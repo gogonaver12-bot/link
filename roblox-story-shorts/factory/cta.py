@@ -48,7 +48,7 @@ def main():
         print(a.out, round(dur, 2)); return
     j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
-          f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+          f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.84:level=false")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.src, "-vf", vf, "-af", ln, "-ar", "48000", "-c:v", "libx264", "-preset", "medium",
                     "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", a.out], check=True)
     print(a.out, round(dur, 2))
