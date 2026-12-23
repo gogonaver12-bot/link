@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:32:16+00:00",
+ "updated": "2026-12-23T18:32:23+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1832,33 +1832,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "bsci-whatif05-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif05/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif05/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif05/thumb.png",
-   "title": "What if you jumped on Pluto? 26 ft high | What If #5",
-   "description": "The same jump that lifts you 1.6 ft on Earth would send you 26 ft up on Pluto and keep you in the air for 10 seconds.\n\nMoon: 9.9 ft, 3.9 s in the air. Mars: 4.3 ft.\nJupiter: only 8 inches, and it has no surface to land on.\nPluto wins: 26 ft and 10 seconds of hang time.\nAssumes the same take-off speed everywhere. Simplified visuals; all art and music are made with code.\n\n▶ Next: What If #6: What if you had a teaspoon of neutron star?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA fact sheets: surface gravity Earth 9.81, Moon 1.62, Mars 3.71, Pluto 0.62 m/s^2; Jupiter 24.79 (classic 1-bar value; NSSDC now lists 23.1 at the equator to 27.0 at the poles)\n• Same take-off speed (from a 0.5 m Earth jump): height = 0.5 m x 9.81 / g, air time = 2 v0 / g\n• NASA: Jupiter is a gas giant with no solid surface\n\n#jumponotherplanets #gravity #whatif #science #space",
-   "tags": [
-    "jump on other planets",
-    "gravity",
-    "pluto",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
   },
   {
    "id": "bsci-whatif06-en",
@@ -4002,6 +3975,39 @@
    "youtube_id": "aOOqNRnrxMQ",
    "locked_private": false,
    "youtube_url": "https://youtube.com/shorts/aOOqNRnrxMQ"
+  },
+  {
+   "id": "bsci-whatif05-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif05/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif05/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif05/thumb.png",
+   "title": "What if you jumped on Pluto? 26 ft high | What If #5",
+   "description": "The same jump that lifts you 1.6 ft on Earth would send you 26 ft up on Pluto and keep you in the air for 10 seconds.\n\nMoon: 9.9 ft, 3.9 s in the air. Mars: 4.3 ft.\nJupiter: only 8 inches, and it has no surface to land on.\nPluto wins: 26 ft and 10 seconds of hang time.\nAssumes the same take-off speed everywhere. Simplified visuals; all art and music are made with code.\n\n▶ Next: What If #6: What if you had a teaspoon of neutron star?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA fact sheets: surface gravity Earth 9.81, Moon 1.62, Mars 3.71, Pluto 0.62 m/s^2; Jupiter 24.79 (classic 1-bar value; NSSDC now lists 23.1 at the equator to 27.0 at the poles)\n• Same take-off speed (from a 0.5 m Earth jump): height = 0.5 m x 9.81 / g, air time = 2 v0 / g\n• NASA: Jupiter is a gas giant with no solid surface\n\n#jumponotherplanets #gravity #whatif #science #space",
+   "tags": [
+    "jump on other planets",
+    "gravity",
+    "pluto",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T18:32:23+00:00",
+   "method": "google",
+   "youtube_id": "KNOSYbTYhrs",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/KNOSYbTYhrs"
   }
  ]
 }
