@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:31:58+00:00",
+ "updated": "2026-12-23T18:32:08+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1850,32 +1850,6 @@
     "space",
     "earth",
     "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
-   "id": "bsci-whatif04-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif04/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif04/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif04/thumb.png",
-   "title": "What if you fell through Earth? 38 minutes to the other side",
-   "description": "Jump into a tunnel through Earth and you would reach the other side in about 38 minutes, hitting about 22,200 mph at the center.\n\nGravity speeds you up until the center, then slows you down. Real Earth: about 38 min. A uniform Earth would take 42 min.\nTop speed at the center: about 22,182 mph, faster than the ISS.\nYou stop right at the far surface, then fall back. Without air you would swing back and forth forever.\nThought experiment: pole-to-pole tunnel, no air, no heat. Simplified visuals; all art and music are made with code.\n\n▶ Next: What If #5: What if you jumped on other planets?\n\nSubscribe so you never miss the next one.\n\nSources\n• Klotz, A. R. (2015), \"The gravity tunnel in a non-uniform Earth\", American Journal of Physics 83, 231: 38 min 11 s\n• Dziewonski & Anderson (1981), Preliminary Reference Earth Model (PREM) density profile, integrated here\n• Uniform-density textbook answer: pi*sqrt(R/g) = 42 min (peak ~8 km/s); PREM peak speed computed here: 9.9 km/s; ISS ~7.66 km/s (NASA: about 17,500 mph)\n\n#gravitytunnel #holethroughearth #whatif #science #space",
-   "tags": [
-    "gravity tunnel",
-    "hole through earth",
-    "physics",
-    "what if",
-    "science",
-    "space",
-    "earth",
     "pixel art",
     "science shorts"
    ],
@@ -3988,6 +3962,38 @@
     "is_short": true,
     "at": "2026-12-23T17:51:17+00:00"
    }
+  },
+  {
+   "id": "bsci-whatif04-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif04/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif04/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif04/thumb.png",
+   "title": "What if you fell through Earth? 38 minutes to the other side",
+   "description": "Jump into a tunnel through Earth and you would reach the other side in about 38 minutes, hitting about 22,200 mph at the center.\n\nGravity speeds you up until the center, then slows you down. Real Earth: about 38 min. A uniform Earth would take 42 min.\nTop speed at the center: about 22,182 mph, faster than the ISS.\nYou stop right at the far surface, then fall back. Without air you would swing back and forth forever.\nThought experiment: pole-to-pole tunnel, no air, no heat. Simplified visuals; all art and music are made with code.\n\n▶ Next: What If #5: What if you jumped on other planets?\n\nSubscribe so you never miss the next one.\n\nSources\n• Klotz, A. R. (2015), \"The gravity tunnel in a non-uniform Earth\", American Journal of Physics 83, 231: 38 min 11 s\n• Dziewonski & Anderson (1981), Preliminary Reference Earth Model (PREM) density profile, integrated here\n• Uniform-density textbook answer: pi*sqrt(R/g) = 42 min (peak ~8 km/s); PREM peak speed computed here: 9.9 km/s; ISS ~7.66 km/s (NASA: about 17,500 mph)\n\n#gravitytunnel #holethroughearth #whatif #science #space",
+   "tags": [
+    "gravity tunnel",
+    "hole through earth",
+    "physics",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-23T18:32:08+00:00",
+   "method": "google",
+   "youtube_id": "aOOqNRnrxMQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/aOOqNRnrxMQ"
   }
  ]
 }
