@@ -1,0 +1,46 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -2.1,
+ "frames": 1100,
+ "longest_still_frames": 14,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "그림의 펌프: 피스톤 지름 12mm, 행정 16mm → 한 번 약 1.8mL(28-410 표준 펌프의 1.8~2mL급)",
+   "calc": "3.1416*6**2*16/1000",
+   "value": 1.81
+  },
+  {
+   "claim": "250mL 한 통 ÷ 1.81mL ≈ 138번",
+   "calc": "250/1.81",
+   "value": 138.122
+  },
+  {
+   "claim": "실제 누름 약 0.5초를 4박(72bpm, 3.33초)으로 보여 줌 → 1/7 속도",
+   "calc": "(4*60/72)/0.5",
+   "value": 6.667
+  },
+  {
+   "claim": "그림의 병 안지름 49mm, 몸통 약 125mm → 약 236mL",
+   "calc": "3.1416*24.5**2*125/1000",
+   "value": 235.718
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 2.46,
+  "kick_offset_ms": -6.3,
+  "pass_accent": false,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 3.33,
+  "shot_min_s": 3.33,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}

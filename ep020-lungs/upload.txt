@@ -1,0 +1,32 @@
+숨은 어떻게 들어올까? 폐는 스스로 못 부푼다 | 원리 #15
+
+다음 편: 에스컬레이터 계단은 어디로 사라질까?
+
+숨을 들이쉴 때 일하는 건 폐가 아니라 가슴입니다. 가슴 바닥의 둥근 근육 '횡격막'이 수축하면 아래로 내려가며 납작해지고, 갈비사이근이 갈비뼈를 위·앞으로 들어 올려 가슴 속 공간이 커져요.
+폐는 가슴막(흉막)으로 가슴벽에 붙어 있어서 같이 끌려 커지고, 부피가 커지면 압력이 내려갑니다(보일의 법칙). 폐 속 압력이 바깥 공기보다 낮아지면 공기가 코·입 → 기관 → 기관지 → 세기관지를 지나 허파꽈리까지 밀려 들어와요.
+허파꽈리는 약 4억 8천만 개, 다 펼치면 약 70m²나 됩니다. 쉴 때 한 번에 들어오는 공기는 약 500mL예요.
+쉴 때 내쉬는 숨은 근육을 거의 쓰지 않아요. 근육이 힘을 빼면 늘어났던 폐가 고무줄처럼 오므라들며(탄성 반동) 공기가 나갑니다.
+(기관지에는 굵기를 조절하는 민무늬근이 있지만, 폐를 부풀리는 근육은 폐 안에 없어요.)
+
+HOW DO WE BREATHE?
+The diaphragm contracts and flattens while the intercostal muscles lift the ribs, so the chest gets bigger. The lungs, held to the chest wall by the pleura, are pulled open; their pressure drops below the air outside (Boyle's law) and air flows in through the trachea, bronchi and bronchioles to about 480 million alveoli. At rest, breathing out is mostly passive elastic recoil.
+
+이해를 돕기 위해 단순화한 그림입니다(횡격막 움직임은 잘 보이게 조금 키움). 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 쉴 때 어른의 숨 쉬는 횟수는 1분에 12~20번: https://www.lung.org/blog/respiratory-rate-vital-signs
+• 하루 약 2만 번 숨 쉰다(1분 14번 기준, 12~20번이면 약 1.7만~2.9만 번): 14×60×24
+• 실제 속도 구간: 숨 1번 4초 = 1분 15번: 60/4
+• 설명 구간: 숨 1번 = 1마디(72bpm) 3.33초 → 실제(4초)보다 화면 1.2배 빠르게: 4/(60/72×4)
+• 들숨: 횡격막이 수축해 아래로 내려가고 바깥갈비사이근도 가슴을 키워, 가슴 속 압력이 내려가 공기가 들어온다: https://en.wikipedia.org/wiki/Thoracic_diaphragm
+• 보일의 법칙: 닫힌 공간에서 압력과 부피는 반비례 → 가슴이 커지면 압력이 바깥보다 낮아져 공기가 밀려 들어옴: https://openstax.org/books/biology-ap-courses-2e/pages/30-3-breathing
+• 폐는 가슴막으로 가슴벽에 붙어 가슴벽이 움직이면 따라 움직이고, 쉴 때 날숨은 폐 탄성으로 저절로(수동적) 일어난다: https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=27
+• 쉴 때 날숨은 수동적이며 내쉬려고 수축하는 근육이 없다(탄성 반동): https://openstax.org/books/biology-2e/pages/39-3-breathing
+• 허파꽈리 약 4억 8천만 개(Ochs 2004, 어른 6명 범위 2.74억~7.9억): https://pmc.ncbi.nlm.nih.gov/articles/PMC3386788
+• 허파꽈리 가스 교환 면적 약 70~80m², 허파꽈리 지름 약 0.2~0.5mm: https://en.wikipedia.org/wiki/Pulmonary_alveolus
+• 쉴 때 한 번 숨에 약 500mL(1회 호흡량): https://en.wikipedia.org/wiki/Tidal_volume
+• 쉴 때 1분에 들고 나는 공기 약 7.5L(1분 15번 × 500mL): 15×0.5
+• 오른쪽 폐는 3엽, 왼쪽 폐는 2엽(심장 자리): https://en.wikipedia.org/wiki/Lung
+
+#숨쉬기 #폐 #횡격막 #작동원리 #픽셀아트

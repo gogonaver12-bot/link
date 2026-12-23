@@ -1,0 +1,33 @@
+전구는 왜 뜨거울까? 전기 95%가 열 | 원리 #26
+
+다음 편: 볼펜 딸깍의 비밀
+
+백열전구 안의 텅스텐 필라멘트에 전류가 흐르면 전자가 텅스텐 원자에 계속 부딪히고, 원자가 떨리면서 열이 납니다. 60W 전구의 필라멘트는 약 2,780K(약 2,500℃)까지 달궈져서 빛을 냅니다(열복사).
+그런데 이 온도에서 나오는 빛은 대부분 눈에 안 보이는 적외선, 즉 열이에요. 전기 가운데 보이는 빛이 되는 건 5%도 안 됩니다.
+필라멘트는 펴면 약 58cm(120V 60W 기준, 지름 0.046mm)나 되는 철사를 두 번 감은 이중 코일이라 약 2cm 안에 들어가요. 감아 두면 열이 덜 새서 더 뜨겁고 밝게 빛납니다.
+유리구 속은 아르곤(+질소) 가스가 약 0.7기압으로 들어 있어, 텅스텐 원자가 날아가는(증발) 것을 늦춰 수명을 늘립니다.
+LED는 아무것도 달구지 않아요. 반도체의 p-n 접합에서 전자가 구멍(정공)에 빠질 때 빛 알갱이(광자)가 나옵니다. 열로 버리는 전기가 적어 같은 밝기에 전기를 최소 75% 덜 씁니다. 흰색 LED는 파란 칩 위에 노란 형광체를 덮어 흰빛을 만들어요.
+
+WHY ARE LIGHT BULBS SO HOT?
+Current through the tungsten filament makes its atoms shake: heat. At about 2,780 K it glows, but most of that glow is infrared. Less than 5% of the power comes out as visible light. The 58 cm wire is a coiled coil about 2 cm long, and argon gas slows tungsten evaporation. An LED heats nothing to glow: electrons drop into holes at a p-n junction and emit photons. White LEDs are blue chips under a yellow phosphor, using at least 75% less energy for the same light.
+
+이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 코일 감은 수와 원자는 줄여 그림). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 60W 백열전구 필라멘트 온도 약 2,780K: https://hyperphysics.gsu.edu/hbase/electric/lighting2.html
+• 2,780K는 약 2,507℃ → '약 2,500℃': 2780-273.15
+• 백열전구 전력 가운데 보이는 빛은 5% 미만(60W 120V 전구 광효율 2.1%, 14.5lm/W): https://en.wikipedia.org/wiki/Incandescent_light_bulb
+• 백열전구는 에너지의 약 90%를 열로 내보냄: https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting
+• 60W 120V 전구 필라멘트: 펴면 약 580mm, 지름 0.046mm, 여러 번 감은 코일(이중 코일)로 증발·열 손실을 줄임: https://en.wikipedia.org/wiki/Incandescent_light_bulb
+• 58cm 철사를 약 2cm로 감음 → 약 29배 짧아짐: 580/20
+• 전구 속 불활성 가스(주로 아르곤 + 질소, 약 70kPa)가 필라멘트 증발과 산화를 줄임: https://en.wikipedia.org/wiki/Incandescent_light_bulb
+• 가스 압력이 텅스텐 원자가 표면에서 날아가는 것을 늦춤: https://lamptech.co.uk/Documents/IN%20Atmosphere.htm
+• LED: n형·p형 반도체 사이에서 전자와 정공이 만나 재결합하며 빛이 생기고, 빛의 색(파장)은 반도체 재료로 정해짐: https://nobelprize.org/prizes/physics/2014/popular-information
+• 흰빛 LED: 파란 빛으로 형광체를 비춰 다른 색을 내게 해 흰빛을 만듦(노란빛을 띠는 형광체): https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting
+• 가정용 LED 전구는 백열전구보다 전기를 최소 75% 덜 씀: https://www.energy.gov/energysaver/led-lighting
+• 같은 800lm: 60W 백열전구 → 75% 덜 쓰면 15W 이하: 60×(1-0.75)
+• 60Hz 교류 한 주기(1/60초)를 2박(72bpm, 1.6667초)으로 → 1/100 속도: (2×60/72)/(1/60)
+• A60(A19) 전구 지름 약 60mm, E26 나사 베이스: https://en.wikipedia.org/wiki/Incandescent_light_bulb
+
+#전구 #LED #작동원리 #픽셀아트 #howitworks

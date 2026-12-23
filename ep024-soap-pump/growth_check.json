@@ -1,0 +1,17 @@
+{
+ "duration_s": 36.69,
+ "first_sound_s": 0.010068027210884354,
+ "first_motion_s": 0.03333333333333333,
+ "longest_still_frames": 16,
+ "end3s_sound_ratio": 0.94,
+ "loop_seam_diff": 3.8,
+ "lufs": -14.1,
+ "pass_length": true,
+ "pass_first_sound": true,
+ "pass_first_motion": true,
+ "pass_no_still": false,
+ "pass_end_sound": true,
+ "pass_loop": true,
+ "pass_loudness": true,
+ "pass_all": false
+}

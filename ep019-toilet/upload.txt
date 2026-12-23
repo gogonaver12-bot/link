@@ -1,0 +1,31 @@
+변기 물은 왜 한 번에 빠질까? 6L가 3초 | 원리 #14
+
+다음 편: 숨은 어떻게 들어올까?
+
+양변기 안에는 S자로 굽은 배수로가 있어요. 평소엔 고개(가장 높은 곳)까지만 물이 차 있어서 그릇 물이 그대로 남습니다.
+손잡이를 누르면 사슬이 고무마개(플래퍼)를 들어 올리고, 물탱크의 물이 테두리 구멍과 아래쪽 분사구로 한꺼번에 쏟아져요. 탱크는 약 3초 만에 비워집니다.
+그릇 물이 차올라 고개를 넘치고, S자 길이 물로 꽉 차는 순간 사이펀이 걸립니다. 아래로 떨어지는 물기둥의 무게가 그릇 물을 끌어당겨 한 번에 빼내요. 미는 게 아니라 당기는 거예요.
+물이 줄어 입구로 공기가 들어오면 '꾸르륵' 소리와 함께 사이펀이 끊기고, S자 길에 남은 물이 하수 냄새를 막는 물막이가 됩니다(배관 규정 약 5~10cm).
+탱크는 부레식 급수 밸브가 다시 채우고, 부레가 떠오르면 밸브가 잠겨요. 바가지로 천천히 부으면 넘쳐 흐를 뿐 사이펀이 안 걸리고, 한 번에 확 부어야 빠집니다.
+1994년 전 미국 변기는 한 번에 약 13L를 썼지만, 지금은 6L 이하(절수형 4.8L)가 기준이에요. 변기는 집 안에서 쓰는 물의 약 30%를 차지합니다.
+
+WHY DOES A TOILET FLUSH ALL AT ONCE?
+Lifting the flapper dumps the tank (about 3 s) through the rim holes and the siphon jet. The S-shaped trapway fills completely, and the falling water column pulls the bowl empty: a siphon. When air reaches the inlet it gurgles and stops, leaving a water seal against sewer gas.
+
+이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 사이펀식 변기는 S자 배수로가 물로 차면 사이펀이 시작되고, 공기가 들어오면 꾸르륵 소리와 함께 멈춘다. 그릇에 남은 물이 하수 가스를 막는다: https://en.wikipedia.org/wiki/Flush_toilet
+• 물탱크는 플러시 밸브(지름 2~3인치 구멍)가 열리면 약 3초 만에 비워지고, 다시 채우는 데 30~60초 걸린다: https://home.howstuffworks.com/toilet.htm/printable
+• 누름 → 사이펀 → 꾸르륵 약 4초(위키: 4~7초)를 16박(13.3초)으로 보여 줌 → 1/3.3 속도: (16×60/72)/4
+• 다시 채우기 약 50초(30~60초)를 4박(3.3초)으로 → 15배 빠르게: 50/(4×60/72)
+• 고무마개를 들면 탱크 물이 테두리 구멍과 아래로 내려가고, 배수로가 차면 사이펀이 걸림. 탱크 수위가 내려가면 급수 밸브 부레가 내려가 밸브가 열리고, 차오르면 잠김: https://assist.kohler.com/en/toilets-and-seats/How-a-Toilet-Flushes
+• 1994년 전 미국 변기 약 3.4갤런(13L), 1994년부터 1.6갤런(6.1L) 기준: https://en.wikipedia.org/wiki/Flush_toilet
+• 미국 WaterSense 절수 변기는 1.28갤런(약 4.8L) 이하, 변기는 집 안 물 사용의 약 30%: https://www.epa.gov/watersense/residential-toilets
+• 13L → 6L: 약 54% 줄어듦: (1-6/13)×100
+• 배관 트랩 물막이 깊이 2~4인치(51~102mm) 규정(IPC 1002.4). 그림의 물막이 약 7.3cm: https://open-exam-prep.com/study-guides/icc-plumbing-plans-examiner/traps-interceptors-special-waste/fixture-traps-trap-seals
+• 그림의 탱크 안쪽 13 x 39.6cm, 물이 11.66cm 내려가면 6L: 13×39.6×11.66/1000
+• 1L = 한 변 10cm 정육면체: 10×10×10/1000
+
+#변기원리 #사이펀 #작동원리 #픽셀아트 #howitworks

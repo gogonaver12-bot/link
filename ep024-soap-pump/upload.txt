@@ -1,0 +1,25 @@
+비누 펌프는 어떻게 짜낼까? 한 번에 약 2mL | 원리 #20
+
+다음 편: 재봉틀은 실을 어떻게 묶을까?
+
+로션·물비누 펌프 속은 작은 주사기예요. 펌프 머리 아래로 속 빈 줄기(스템)가 내려가고, 그 끝에 피스톤과 스프링이 들어 있는 원통(하우징)이 있습니다. 문(밸브)은 두 개: 원통 바닥의 구슬 밸브, 그리고 피스톤과 줄기 머리 사이의 위 문이에요.
+누르면 아래 구슬이 바닥 구멍을 꽉 막고, 위 문이 열리면서 방 속 비누가 줄기를 타고 노즐로 밀려 나갑니다. 피스톤 지름 12mm, 행정 16mm라면 한 번에 약 1.8mL예요.
+손을 떼면 스프링이 피스톤을 밀어 올리고 위 문은 닫혀요. 방이 넓어지며 압력이 낮아지니 구슬이 들리고, 빨대(딥튜브)로 새 비누가 빨려 올라와 방을 채웁니다. 반전: 비누는 누를 때가 아니라 뗄 때 들어와요.
+구슬이 없으면 누를 때 비누가 빨대로 도로 내려가 버려요. 지름 4mm 구슬 하나가 길을 한 방향으로 만듭니다. 새 펌프는 처음에 방에 공기만 있어서 몇 번 눌러야(마중 펌핑) 비누가 나오고, 비누가 빨대 끝보다 낮아지면 공기만 쉭쉭 빨아들여요.
+
+HOW DOES A SOAP PUMP WORK?
+Pressing seals the bottom ball valve and opens the stem valve, so the chamber pushes about 1.8 mL out of the nozzle. Releasing, the spring lifts the piston, the stem valve closes, and the low pressure lifts the ball and sucks new soap up the dip tube.
+
+이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사). Simplified visuals for education.
+그림과 음악은 모두 코드로 만들었습니다.
+
+출처
+• 로션 펌프는 펌프 머리, 뚜껑, 하우징, 스템·피스톤·스프링·구슬, 딥튜브로 이루어지고, 놓으면 스프링이 피스톤을 되돌리며 구슬이 들려 비누가 딥튜브로 올라오고, 구슬이 다시 앉아 역류를 막는다. 큰 펌프는 마중 펌핑이 여러 번 필요: https://www.oberk.com/packaging-crash-course/whats-inside-a-lotion-pump
+• 일반 로션 펌프 토출량은 한 번에 0.5~4mL: https://www.oberk.com/packaging-crash-course/pump-output-consistency
+• 시판 로션 펌프 도면: 구슬 지름 4.0mm, 딥튜브 바깥 5.3mm(두께 0.7mm): https://cdn.shopify.com/s/files/1/0010/1502/1627/files/Stock_White_Lotion_Pump_for_Aluminum_Bottles_Technical_Drawing.pdf
+• 그림의 펌프: 피스톤 지름 12mm, 행정 16mm → 한 번 약 1.8mL(28-410 표준 펌프의 1.8~2mL급): 3.1416×6^2×16/1000
+• 250mL 한 통 ÷ 1.81mL ≈ 138번: 250/1.81
+• 실제 누름 약 0.5초를 4박(72bpm, 3.33초)으로 보여 줌 → 1/7 속도: (4×60/72)/0.5
+• 그림의 병 안지름 49mm, 몸통 약 125mm → 약 236mL: 3.1416×24.5^2×125/1000
+
+#비누펌프 #작동원리 #체크밸브 #픽셀아트 #howitworks
