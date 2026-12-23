@@ -10,7 +10,7 @@ export const SPIRE = { x: 0, z: 0, w: 44, h: 300, top: 300 };
 
 function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-const PALETTE = [0x3a4a6b, 0x445577, 0x2f3c5c, 0x56607e, 0x5d6b8c, 0x4a5f7a, 0x6b6a88, 0x384f63, 0x7a7090, 0x2d4a5a];
+const PALETTE = [0x55688f, 0x6475a0, 0x4b5a85, 0x7a84a6, 0x8a95b8, 0x5f7a99, 0x9a8db0, 0x4f6b80, 0xa597b5, 0x47667a, 0xc9a48f, 0xb5806e];
 
 // ---------------------------------------------------------------- data
 export function genCity(seed = 7) {
@@ -31,6 +31,14 @@ export function genCity(seed = 7) {
       continue;
     }
     // parks / plazas: open arenas (a few, never adjacent to spire)
+    if (j === NB - 1) { // 항구 구역: 낮은 창고 + 컨테이너 + 크레인
+      const w0 = blockW - 6; add(bx, bz - 10, w0, blockW * 0.45, 0, 10 + R() * 8, 'warehouse', [0x8a5a4a, 0x5a6a7a, 0x9a7a5a][(R() * 3) | 0]);
+      for (let k = 0; k < 10; k++) { const pr = { x: bx - w0 / 2 + 3 + R() * (w0 - 6), z: bz + 12 + R() * 14, y: 0, t: 5, s: 1, r: R() < 0.5 ? 0 : Math.PI / 2, c: (R() * 6) | 0, stack: 1 + ((R() * 3) | 0) }; props.push(pr);
+        const hx = pr.r ? 3.05 : 1.25, hz = pr.r ? 1.25 : 3.05; boxes.push({ minX: pr.x - hx, maxX: pr.x + hx, minZ: pr.z - hz, maxZ: pr.z + hz, minY: 0, maxY: pr.stack * 2.6, kind: 'container', color: 0, seed: 0 }); }
+      const cx0 = bx + (R() - 0.5) * 20, cz0 = bz + 30; props.push({ x: cx0, z: cz0, y: 0, t: 4, s: 1, r: Math.PI, c: 0 });
+      boxes.push({ minX: cx0 - 1, maxX: cx0 + 1, minZ: cz0 - 34, maxZ: cz0 + 18, minY: 33.9, maxY: 36.1, kind: 'crane', color: 0, seed: 0 });
+      continue;
+    }
     const park = (i + j * 3 + seed) % 11 === 0 && dist > 0.25;
     if (park) { parks.push({ x: bx, z: bz, w: blockW }); add(bx, bz, blockW, blockW, 0, 0.6, 'park', 0x2f5d4a); continue; }
     const split = R(); let lots;
@@ -186,17 +194,20 @@ export function buildCityMeshes(city, scene, quality = 1) {
             vec2 g = f / cell; vec2 id = floor(g); vec2 fr = fract(g);
             float mx = style < 2.0 ? 0.16 : 0.06;
             float win = step(mx, fr.x) * step(fr.x, 1.0 - mx) * step(0.2, fr.y) * step(fr.y, 0.8);
+            float aa = clamp(max(fwidth(g.x), fwidth(g.y)) * 1.6 - 0.3, 0.0, 1.0);
             // corner fins: darken a band near box edges in local space
             vec2 lc = xf ? vec2(vLoc.z, vLoc.y) : vec2(vLoc.x, vLoc.y);
             float edge = 1.0 - smoothstep(0.44, 0.48, abs(lc.x));
             win *= edge;
             float h = ah(id + vec2(vSeed * 91.0, xf ? 17.0 : 3.0));
             float lit = step(1.0 - uLit, h) * step(4.5, vW.y);
+            // far / grazing windows: blend to their average so they don't sparkle
+            win = mix(win, 0.5 * edge, aa); lit = mix(lit, uLit * 0.8, aa); h = mix(h, 0.5, aa);
             vec3 wc = mix(vec3(1.0, 0.70, 0.40), vec3(0.45, 0.85, 1.0), step(0.86, h));
             wc = mix(wc, vec3(1.0, 0.45, 0.75), step(0.97, h));
             vec3 glass = vec3(0.10, 0.15, 0.28) + vec3(0.25, 0.18, 0.30) * smoothstep(0.0, 1.0, fr.y);
             diffuseColor.rgb = mix(diffuseColor.rgb, glass, win * 0.85);
-            totalEmissiveRadiance += win * lit * wc * (0.55 + 1.1 * fract(h * 13.7));
+            totalEmissiveRadiance += win * lit * wc * (0.35 + 0.75 * fract(h * 13.7));
             // storefront band at street level
             float shop = step(0.8, vW.y) * step(vW.y, 4.2) * step(0.3, fract(f.x / 7.0)) * edge;
             vec3 sc = 0.5 + 0.5 * cos(6.2831 * (vSeed + floor(f.x / 7.0) * 0.17 + vec3(0.0, 0.33, 0.67)));
@@ -213,7 +224,7 @@ export function buildCityMeshes(city, scene, quality = 1) {
   };
   // buildings (one instanced mesh)
   const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, 0.5, 0);
-  const B = city.boxes.filter(b => b.kind !== 'park');
+  const B = city.boxes.filter(b => b.kind !== 'park' && b.kind !== 'container' && b.kind !== 'crane');
   const seeds = new Float32Array(B.length), sizes = new Float32Array(B.length * 3);
   const im = new THREE.InstancedMesh(geo, mat, B.length);
   const m4 = new THREE.Matrix4(), c = new THREE.Color();
@@ -248,6 +259,19 @@ export function buildCityMeshes(city, scene, quality = 1) {
     list.forEach((p, i) => { m4.makeRotationY(p.r); m4.scale(new THREE.Vector3(p.s, p.s, p.s)); m4.setPosition(p.x, p.y, p.z); pm.setMatrixAt(i, m4); if (t === 3) lights.push(new THREE.Vector3(p.x, p.y + 14.2, p.z)); });
     pm.castShadow = true; group.add(pm);
   });
+  // harbor cranes + containers
+  { const cr = city.props.filter(p => p.t === 4), co = city.props.filter(p => p.t === 5);
+    const craneMat = new THREE.MeshToonMaterial({ color: 0xf0a63a, gradientMap: ramp });
+    for (const p of cr) { const g = new THREE.Group(); const leg = new THREE.BoxGeometry(1.2, 34, 1.2);
+      for (const [lx, lz] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) { const m = new THREE.Mesh(leg, craneMat); m.position.set(lx, 17, lz); g.add(m); }
+      const boom = new THREE.Mesh(new THREE.BoxGeometry(2, 2.2, 52), craneMat); boom.position.set(0, 35, 8); g.add(boom);
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 4), new THREE.MeshToonMaterial({ color: 0xe8ecef, gradientMap: ramp })); cab.position.set(0, 33, -3); g.add(cab);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.5, 6, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 0.4, 0.5) })); lamp.position.set(0, 36.6, 33); g.add(lamp);
+      g.position.set(p.x, 0, p.z); g.rotation.y = p.r; g.traverse(o => { if (o.isMesh) o.castShadow = true; }); group.add(g); }
+    if (co.length) { const n = co.reduce((a, p) => a + p.stack, 0); const cm = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 2.6, 6.1).translate(0, 1.3, 0), new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: ramp }), n); const cc = [0xd9473b, 0x2f7fc4, 0xf2c14e, 0x3fa36b, 0xe07a2f, 0x8a5ab8]; let k = 0;
+      for (const p of co) for (let h = 0; h < p.stack; h++) { m4.makeRotationY(p.r); m4.setPosition(p.x, h * 2.6, p.z); cm.setMatrixAt(k, m4); cm.setColorAt(k, c.setHex(cc[(p.c + h) % 6])); k++; }
+      cm.castShadow = true; cm.receiveShadow = true; group.add(cm); }
+  }
   // blinking aircraft warning lights
   const lightMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 0.4, 0.5) });
   const lm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.45, 6, 4), lightMat, Math.max(1, lights.length));

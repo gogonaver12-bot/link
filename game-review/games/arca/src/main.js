@@ -18,21 +18,29 @@ const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.25 : 1.5));
 renderer.setSize(innerWidth, innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x7a4f7e, 0.0019);
+scene.fog = new THREE.FogExp2(0xa8708f, 0.0017);
 const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.2, 6000);
 
 const sky = makeSky(scene);
 const sunDir = new THREE.Vector3(-0.55, 0.16, -0.82).normalize();
-scene.add(new THREE.HemisphereLight(0xa9b8ff, 0x3b2440, 1.0));
+scene.add(new THREE.HemisphereLight(0xb9c4ff, 0x5a3550, 1.5));
 const sun = new THREE.DirectionalLight(0xffb27a, 2.6); sun.castShadow = true;
 sun.shadow.mapSize.set(touch ? 1024 : 2048, touch ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 600 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.6;
 scene.add(sun, sun.target);
 const rim = new THREE.DirectionalLight(0x6fd4ff, 0.9); rim.position.set(300, 200, 400); scene.add(rim);
 
+// fresnel rim light injected into every toon material (anime edge glow)
+const rimDone = new WeakSet();
+function addRim(root, color = new THREE.Color(1.0, 0.72, 0.5), power = 3.0, k = 0.9) {
+  root.traverse(o => { const m = o.material; if (!m || Array.isArray(m) || !m.isMeshToonMaterial || rimDone.has(m) || m.side === THREE.BackSide) return; rimDone.add(m);
+    const prev = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => { prev && prev.call(m, sh, r);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float rimF = pow(1.0 - clamp(dot(normalize(vViewPosition) * -1.0, normal), 0.0, 1.0), ${power.toFixed(1)}); outgoingLight += vec3(${color.r.toFixed(2)}, ${color.g.toFixed(2)}, ${color.b.toFixed(2)}) * rimF * ${k.toFixed(2)}; }\n#include <opaque_fragment>`); };
+    m.needsUpdate = true; });
+}
 const city = genCity(7);
 const cityMesh = buildCityMeshes(city, scene, quality);
 const fx = createFX(scene);
@@ -42,8 +50,10 @@ post.resize(innerWidth, innerHeight);
 // ---------------------------------------------------------------- player / hero / combat
 const START = new THREE.Vector3(-330, 0, -330); START.y = roofAt(city, START.x, START.z) + P.R + 0.1;
 const pl = createPlayer(city, START.clone());
-const hero = createHero(); scene.add(hero.root);
+const hero = createHero(); scene.add(hero.root); addRim(hero.root);
 const combat = createCombat(scene, city, pl);
+scene.addEventListener?.('childadded', () => {});
+let rimTick = 0;
 
 // shards (collectibles)
 const save = loadSave();
@@ -94,10 +104,11 @@ const M = [
   { id: 'boss', t: '바실리스크', h: '레이저를 피하고, 열린 배기구(빨간 빛)를 날아차기!', start() { mstate.target = null; combat.spawnBoss(); SFX.music('boss'); }, done: () => combat.boss && !combat.boss.alive },
   { id: 'free', t: '자유 비행', h: '빛 조각을 모아 강해지세요. 드론 순찰대가 돌아다녀요', start() { mstate.target = null; }, done: () => false },
 ];
+const LINES = ['카엘: 배송 하나 남았다. 첨탑까지… 빛줄이면 3분이면 가지.', '카엘: 올라갈 때 놓는다. 그게 제일 빠르지.', '카엘: 벽도 길이다. 멈추지 마.', '카엘: 보이는 데까지는 다 내 구역이야.', '??? : 최적화 대상 발견. 잿빛 기계단, 출동.', '카엘: 이 동네 배송 지연은 너희 때문이었구나.', '카엘: 늦으면 배송비 환불이야. 그건 못 참지.', '카엘: 첨탑 꼭대기… 저 위에 뭔가 있어.', '회색 지휘자: 완벽한 정적까지 남은 변수, 하나.', '카엘: 오늘 배송 끝. 이제부터는 자유 비행이다.'];
 let mi = Math.min(save.mission || 0, M.length - 1); const mstate = {};
 function startMission(i, announce = true) {
   mi = i; const m = M[mi]; setRings([]); mstate.checkpoint = pl.p.clone(); m.start();
-  if (announce) banner(m.t, m.h); writeSave();
+  if (announce) banner(m.t, LINES[mi] || m.h); writeSave();
 }
 function tallestNear(p, r) { let best = null; for (const b of city.boxes) { const d = Math.hypot((b.minX + b.maxX) / 2 - p.x, (b.minZ + b.maxZ) / 2 - p.z); if (d < r && d > 20 && b.maxY < 200 && (!best || b.maxY > best.maxY)) best = b; } return best || city.boxes[0]; }
 function sentriesNear(p, n) { const roofs = city.boxes.filter(b => b.kind === 'tower' && Math.hypot((b.minX + b.maxX) / 2 - p.x, (b.minZ + b.maxZ) / 2 - p.z) < 90).slice(0, n); for (const b of roofs) combat.spawn('sentry', new THREE.Vector3((b.minX + b.maxX) / 2, b.maxY, (b.minZ + b.maxZ) / 2)); }
@@ -197,7 +208,8 @@ function updateHUD(dt) {
   // objective marker
   const mk = $('marker'); let mp = mstate.target; if (!mp) { const nr = ringMeshes.find(x => !x.done); if (nr) mp = nr.p; }
   if (mp) { const v = mp.clone().project(camera); const behind = v.z > 1; let x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight; if (behind) { x = innerWidth - x; y = innerHeight - 40; } x = THREE.MathUtils.clamp(x, 30, innerWidth - 30); y = THREE.MathUtils.clamp(y, 60, innerHeight - 40); mk.style.display = 'block'; mk.style.left = x + 'px'; mk.style.top = y + 'px'; mk.querySelector('span').textContent = `${Math.round(mp.distanceTo(pl.p))}m`; } else mk.style.display = 'none';
-  bannerT += dt; if (bannerT > 3.2) $('banner').hidden = true;
+  bannerT += dt; if (bannerT > 2.6) $('banner').hidden = true;
+  $('objH').style.display = (bannerT < 9 || touch === false) ? '' : 'none';
 }
 
 // ---------------------------------------------------------------- events -> fx / audio / camera
@@ -319,6 +331,7 @@ function frame() {
     const m = M[mi];
     if (m.id === 'race') mstate.timer -= dtReal;
     for (const r of ringMeshes) if (!r.done && r.p.distanceTo(pl.p) < 6) { r.done = true; r.m.visible = false; SFX.play('ring', { pitch: 1 + ringMeshes.filter(x => x.done).length * 0.06 }); fx.burst(r.p, 40, new THREE.Color(3, 2, 0.6), 12, 0.5, 0.5); combat.ultG = Math.min(100, combat.ultG + 3); if (mi === 6) mstate.timer += 2; break; }
+    if (m.id === 'boss' && pl.p.y < SPIRE.h - 30 && !mstate.recovering) { mstate.recovering = true; $('fade').style.opacity = 1; setTimeout(() => { pl.p.set(0, SPIRE.h + 1.5, -26); pl.v.set(0, 0, 0); pl.setMode('air'); $('fade').style.opacity = 0; mstate.recovering = false; }, 400); }
     if (m.fail && m.fail()) { toast('시간 초과'); SFX.play('fail'); respawn(); }
     else if (m.done()) { SFX.play('mission_complete'); toast('미션 완료!'); combat.ultG = Math.min(100, combat.ultG + 25); startMission(Math.min(M.length - 1, mi + 1)); }
     // shards
@@ -362,6 +375,7 @@ function frame() {
   post.grade.uPerfect.value = Math.max(0, 1 - pl.perfectT * 3);
   post.grade.uFlash.value *= Math.pow(0.02, dtReal);
   if (state === 'play') updateHUD(dtReal);
+  if ((rimTick += dtReal) > 0.5) { rimTick = 0; for (const e of combat.enemies) addRim(e.art.root, new THREE.Color(1, 0.5, 0.75), 3.0, 0.7); if (combat.boss) addRim(combat.boss.art.root, new THREE.Color(1, 0.45, 0.7), 3.0, 0.7); }
   post.render();
 }
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); post.resize(innerWidth, innerHeight); fx.setScale(innerHeight); });

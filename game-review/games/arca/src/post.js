@@ -19,7 +19,7 @@ const Grade = {
       vec3 col; col.r = texture2D(tDiffuse, vUv + dir * ca * r).r; col.g = texture2D(tDiffuse, vUv).g; col.b = texture2D(tDiffuse, vUv - dir * ca * r).b;
       // anime speed lines: thin radial streaks near the edge
       float seg = floor(a * 70.0 / 6.2831 + 35.0); float lineN = h(seg + floor(uTime * 18.0));
-      float streak = step(0.72, lineN) * smoothstep(0.32, 0.62, r) * smoothstep(0.0, 0.012, 0.5 - abs(fract(a * 70.0 / 6.2831) - 0.5)) ;
+      float streak = step(0.72, lineN) * smoothstep(0.32, 0.62, r) * smoothstep(0.08, 0.0, abs(fract(a * 70.0 / 6.2831) - 0.5));
       col += vec3(1.0, 0.95, 0.9) * streak * uSpeed * 0.55;
       // flash-time (perfect dodge): desaturate + blue tint + ring
       float lum = dot(col, vec3(0.299, 0.587, 0.114));
@@ -41,7 +41,7 @@ export function createPost(renderer, scene, camera, quality) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const size = renderer.getSize(new THREE.Vector2());
-  const bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.75, 0.55, 0.86);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.5, 0.45, 0.9);
   composer.addPass(bloom);
   const grade = new ShaderPass(Grade); composer.addPass(grade);
   composer.addPass(new OutputPass());
