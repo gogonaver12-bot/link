@@ -1,0 +1,5 @@
+tts models: ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.8-flash-lite-tts'] judge: gemini-flash-latest
+made narr_gemini_Charon cached
+edge fail narr_edge_en-US-AndrewMultilingual ConnectionClosedBeforeAudio
+made narr_edge_en-US-BrianMultilingual cached
+narr [{"name": "narr_gemini_Charon", "model": "cached", "all": "narr_gemini_Charon__ALL.wav"}, {"name": "narr_edge_en-US-BrianMultilingual", "model": "cached", "all": "narr_edge_en-US-BrianMultilingual__ALL.wav"}]
