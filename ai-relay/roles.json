@@ -1,0 +1,13 @@
+{
+ "_about": "영상 공장(도트 원리·Bit science·로블록스·몸 상식 과학)에서 AI마다 맡는 일. chain 앞이 주 담당, 한도(429)·오류·키 없음이면 다음 AI로 자동 넘김. 주 담당이 역할마다 달라 서로 같은 일을 하거나 의견이 부딪히지 않게 함. Claude는 기획·최종 판단, 그림·영상은 코드 렌더.",
+ "roles": {
+  "script":   {"what": "대본 초안·훅 문장 후보(한국어/영어)", "chain": ["gemini", "openrouter", "mistral"]},
+  "facts":    {"what": "사실 점검(출처와 다른 말·과장·가설 단정 찾기)", "chain": ["chatgpt", "deepseek", "hf", "groq"]},
+  "calc":     {"what": "숫자·단위 계산 교차 확인", "chain": ["groq", "cerebras", "nvidia"]},
+  "visual":   {"what": "화면 캡처 평가(그림 품질·안전 영역·가독성)", "chain": ["nvidia", "groq", "openrouter"]},
+  "video":    {"what": "완성 영상(소리 포함) 시청 평가", "chain": ["gemini"]},
+  "polish":   {"what": "영어판 문장 다듬기·번역", "chain": ["mistral", "xai", "openrouter"]},
+  "meta":     {"what": "제목·태그·고정 댓글 후보", "chain": ["xai", "cerebras", "groq"]},
+  "voice":    {"what": "목소리(음성 합성)", "chain": ["edge-tts(무료, bs-voice/voice-lab)", "gemini-tts(voice-lab)"], "note": "음성은 ai-relay가 아니라 body-science 가지 bs-voice·voice-lab 작업으로 만듦"}
+ }
+}

@@ -18,7 +18,19 @@ const P = {
   nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: [process.env.NVIDIA_API_KEY], pref: ['openai/gpt-oss-120b', 'qwen/qwen3-235b-a22b', 'meta/llama-4-maverick-17b-128e-instruct', 'deepseek-ai/deepseek-v3.1', 'meta/llama-3.3-70b-instruct'], auto: /^(?!.*(vision|embed|guard|reward|vl|nemoretriever|rerank|parse|safety|riva|translate|coder|math|medical|4b|8b|1b|3b|mini|nano)).*(llama-3\.3-70b|llama-4|gpt-oss|qwen3|deepseek-v3|nemotron-super|nemotron-ultra)/i },
   groq: { base: 'https://api.groq.com/openai/v1', keys: [process.env.GROQ_API_KEY], pref: [...(fs.existsSync(path.join(__dirname, 'prompts', (process.argv[2] || '') + '.images')) ? ['meta-llama/llama-4-maverick-17b-128e-instruct', 'meta-llama/llama-4-scout-17b-16e-instruct'] : []), 'openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'moonshotai/kimi-k2-instruct'] },
   chatgpt: { base: 'https://api.openai.com/v1', keys: [process.env.OPENAI_API_KEY, process.env.CHATGPT_API_KEY, process.env.GPT_API_KEY], pref: ['gpt-5', 'gpt-5-mini', 'gpt-4.1', 'gpt-4o'] },
+  // 12-23 추가: 링크 메인 Actions 키로 쓸 수 있는 나머지 AI (키 없으면 건너뜀)
+  openrouter: { base: 'https://openrouter.ai/api/v1', keys: [process.env.OPENROUTER_API_KEY], pref: ['deepseek/deepseek-chat-v3.1:free', 'meta-llama/llama-3.3-70b-instruct:free', 'qwen/qwen3-235b-a22b:free', 'google/gemma-3-27b-it:free'], auto: /:free$/ },
+  mistral: { base: 'https://api.mistral.ai/v1', keys: [process.env.MISTRAL_API_KEY], pref: ['mistral-large-latest', 'mistral-medium-latest', 'mistral-small-latest'] },
+  cerebras: { base: 'https://api.cerebras.ai/v1', keys: [process.env.CEREBRAS_API_KEY], pref: ['gpt-oss-120b', 'llama-3.3-70b', 'qwen-3-235b-a22b-instruct-2507', 'llama3.1-8b'] },
+  deepseek: { base: 'https://api.deepseek.com/v1', keys: [process.env.DEEPSEEK_API_KEY], pref: ['deepseek-chat', 'deepseek-reasoner'] },
+  xai: { base: 'https://api.x.ai/v1', keys: [process.env.XAI_API_KEY, process.env.GROK_API_KEY], pref: ['grok-4', 'grok-3-mini', 'grok-3'] },
+  hf: { base: 'https://router.huggingface.co/v1', keys: [process.env.HF_TOKEN, process.env.HUGGINGFACE_TOKEN, process.env.HF_API_KEY, process.env.HUGGINGFACEHUB_API_TOKEN], pref: ['openai/gpt-oss-120b', 'meta-llama/Llama-3.3-70B-Instruct', 'Qwen/Qwen3-235B-A22B-Instruct-2507', 'deepseek-ai/DeepSeek-V3.1'], noList: true },
 };
+// 키 이름(값 아님): 어떤 시크릿이 있는지 보고용
+const KEYNAMES = { gemini: ['GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'], nvidia: ['NVIDIA_API_KEY'], groq: ['GROQ_API_KEY'], chatgpt: ['OPENAI_API_KEY', 'CHATGPT_API_KEY', 'GPT_API_KEY'],
+  openrouter: ['OPENROUTER_API_KEY'], mistral: ['MISTRAL_API_KEY'], cerebras: ['CEREBRAS_API_KEY'], deepseek: ['DEEPSEEK_API_KEY'], xai: ['XAI_API_KEY', 'GROK_API_KEY'], hf: ['HF_TOKEN', 'HUGGINGFACE_TOKEN', 'HF_API_KEY', 'HUGGINGFACEHUB_API_TOKEN'] };
+// 역할 → AI 순서(앞이 주 담당, 한도·오류면 다음으로 자동 넘김). 역할마다 주 담당이 달라 의견·일이 겹치지 않음.
+const ROLES = JSON.parse(fs.readFileSync(path.join(__dirname, 'roles.json'), 'utf8')).roles;
 
 const REPEAT = (() => { const f = path.join(__dirname, 'prompts', promptName + '.repeat'); return fs.existsSync(f) ? parseInt(fs.readFileSync(f, 'utf8')) || 1 : 1; })();
 async function callN(name, cfg) {
@@ -103,6 +115,27 @@ async function geminiVideo() {
 (async () => {
   const vres = await geminiVideo();
   if (vres) { console.log(JSON.stringify(vres)); if (vres[0].status !== 'ok') process.exit(1); return; }
+  if (which === 'probe') {   // 키마다 한 번씩: 모델 목록 + 짧은 대답 → 되는 키·안 되는 키(이름만) 표
+    const rows = [];
+    for (const [n, cfg] of Object.entries(P)) {
+      const have = KEYNAMES[n].filter(k => process.env[k]);
+      if (!have.length) { rows.push({ ai: n, keys_present: [], status: 'no key', want: KEYNAMES[n][0] }); continue; }
+      const r = await call(n, { ...cfg, _probe: true });
+      rows.push({ ai: n, keys_present: have, status: r.status, model: r.model || null });
+    }
+    console.log('PROBE ' + JSON.stringify(rows));
+    fs.writeFileSync(path.join(outDir, `${promptName}.probe.md`), rows.map(r => `${r.ai}\t${r.status}\t${r.model || ''}\t${(r.keys_present || []).join(',') || 'missing: ' + r.want}`).join('\n'));
+    return;
+  }
+  if (which.startsWith('role:')) {   // 역할 모드: 순서대로 시도, 처음 성공한 AI의 답만 저장
+    const role = which.slice(5); const chain = (ROLES[role] || {}).chain || [];
+    for (const n of chain) {
+      if (!P[n]) continue;
+      const r = await callN(n, P[n]); console.log(`role ${role}: ${n} -> ${r.status}${r.model ? ' (' + r.model + ')' : ''}`);
+      if (r.status === 'ok') { fs.writeFileSync(path.join(outDir, `${promptName}.summary.json`), JSON.stringify({ role, used: n, model: r.model }, null, 2)); return; }
+    }
+    console.log(`role ${role}: every AI in the chain failed`); process.exit(1);
+  }
   const names = which === 'all' ? Object.keys(P) : which.split(',');
   const results = [];
   for (const n of names) if (P[n]) results.push(await callN(n, P[n]));
