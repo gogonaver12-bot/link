@@ -6,7 +6,7 @@
    "first_motion_s": 0.03333333333333333,
    "longest_still_frames": 7,
    "end3s_sound_ratio": 0.95,
-   "loop_seam_diff": 3.3,
+   "loop_seam_diff": 3.4,
    "lufs": -13.1,
    "pass_length": true,
    "pass_first_sound": true,

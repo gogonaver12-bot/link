@@ -4,7 +4,7 @@
    "duration_s": 32.6,
    "first_sound_s": 0.0,
    "first_motion_s": 0.03333333333333333,
-   "longest_still_frames": 8,
+   "longest_still_frames": 4,
    "end3s_sound_ratio": 0.95,
    "loop_seam_diff": 1.0,
    "lufs": -13.1,
