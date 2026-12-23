@@ -3,7 +3,7 @@
   물탱크 안쪽 13 x 39.6cm, 물이 11.7cm 내려가면 6L (514.8cm2 x 11.66cm = 6,000cm3)
   플러시 밸브 구멍 지름 7.6cm(3인치, HowStuffWorks: 2~3인치), S자 배수로 안지름 5.4cm(약 2-1/8인치)
   물막이 = 고개(weir) 바닥 높이 - 입구 천장 높이 ≈ 7cm (배관 규정 5.1~10.2cm, IPC 1002.4)
-비트: beats/f-toilet 96bpm 11마디(박 0.625초). CYCLE_BEATS=4(한 사이클 = 한 마디), 모든 구간 1마디."""
+비트: beats/s-toilet 72bpm 11마디(박 0.833초). CYCLE_BEATS=4(한 사이클 = 한 마디), 모든 구간 1마디."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -12,10 +12,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
-REAL_PERIOD = 4.0      # 누름 → 꾸르륵까지 실제 약 4초(위키: 사이펀 4~7초). 느린 화면 16박 = 10초 → 1/2.5
+REAL_PERIOD = 4.0      # 누름 → 꾸르륵까지 실제 약 4초(위키: 사이펀 4~7초). 느린 화면 16박(1박 = 실제 0.25초) = 13.3초 → 1/3.3
 CYCLE_BEATS = 4
 NEXT_TEXT = '다음 원리: 숨은 어떻게 들어올까?'
-SLOW = '1/2.5 속도'
+BPM = 72               # 노래 beats/s-toilet
+BEAT = 60 / BPM
+SLOW = f'1/{BEAT / 0.25:.1f} 속도'          # 느린 화면 1박 = 실제 0.25초
+REFILL_S = 50           # 다시 채우기 약 50초를 4박으로
+FAST = f'{REFILL_S / (4 * BEAT):.0f}배 빠르게'
 
 TC = {'tank': (40, 110, 200), 'flap': (200, 50, 60), 'float': (200, 150, 30), 'trap': (60, 140, 90),
       'press': (200, 90, 40), 'rush': (30, 120, 200), 'siph': (20, 150, 190), 'air': (110, 100, 140),
@@ -43,7 +47,7 @@ SEGMENTS = [
          caps=[(0, '물이 줄어 공기가', '입구로 쑥', 'Air reaches the inlet'),
                (2, '꾸르륵! 하고', '사이펀이 끊김', 'Gurgle: the siphon breaks')],
          tags=[(0, 2, '6 꾸르륵|GURGLE', TC['air']), (2, 4, '7 끊김|BREAK', TC['air'])]),
-    dict(id='refill', bars=1, label='20배 빠르게', sub='부레식 급수 밸브 · 약 50초',
+    dict(id='refill', bars=1, label=FAST, sub='부레식 급수 밸브 · 약 50초',
          caps=[(0, '부레가 내려가면', '물이 다시 찬다', 'Float down: the valve opens'),
                (2, '부레가 뜨면', '딱! 잠긴다', 'Float up: the valve shuts')],
          tags=[(0, 3, '8 채움|REFILL', TC['fill']), (3, 4, '9 잠김|SHUT', TC['float'])]),
@@ -649,6 +653,10 @@ def drift(sh, t, ax=0.5, ay=0.35):
 def cam_lerp(a, b, k):
     return (tuple(lerp(a[0], b[0], k)), tuple(lerp(a[1], b[1], k)), float(lerp(a[2], b[2], k)))
 def camof(sh): return Cam(sh[0], sh[1], fov=sh[2])
+MOVE_B = 2   # 장면 안 카메라 이동 = 2박(박에서 시작, 2박 뒤 박에서 멈춤, smoothstep)
+def cmv(cx, b0, nb=MOVE_B):
+    """b0박에 출발해 nb박 뒤 멈추는 smoothstep 진행(박 강세로 몰리지 않는 실제 시간 cx.u 기준)."""
+    return sm((cx.u / cx.beat - b0) / nb)
 LIGHT2 = np.array([0.35, 0.75, 0.55]); LIGHT2 = LIGHT2 / np.linalg.norm(LIGHT2)   # 앞(+x)·자른 면(+z)이 밝게
 SCL = Sc(0.1)
 def rend(ms, cam): return render([m.xf(SCL) for m in ms if m is not None], cam, M, bg=BG, light=LIGHT2)
@@ -765,8 +773,7 @@ def _hand(img, x, y):
 def draw_parts(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = rest_state()
-    if db < 0.7: sh = cam_lerp(SHOT['iso'], SHOT['side'], eo(db / 0.7, 2.0))
-    else: sh = SHOT['side']
+    sh = SHOT['side']   # 각도가 달라(45°→정면) 구간 안에서 휙 돌지 않게, 처음부터 이 장면(이음은 공통 넘어가기)
     cam = Cam(*drift(sh, t, 0.4, 0.3)[:2], fov=sh[2])
     fr, img, wm = scene(cam, st, t=t, anim=t)
     sel = [(20, 21), (33, 34), (46, 47), (300,)][min(3, bi)]
@@ -796,11 +803,11 @@ def draw_flush(cx):
     anim = tau * 0.25 * 2.0
     # 카메라: 탱크 → (아래로 따라감) → 배수로 확대
     if sid == 'press':
-        if db < 0.6: sh = cam_lerp(SHOT['side'], SHOT['tank'], eo(db / 0.6, 2.0))
-        elif db < 2.0: sh = SHOT['tank']
-        else: sh = cam_lerp(SHOT['tank'], SHOT['trapw'], eo((db - 2.0) / 1.6, 2.0))
+        # 0→2박 탱크로 천천히 다가가고, 2→4박 물 따라 배수로 쪽으로 천천히 내려감
+        if db < 2.0: sh = cam_lerp(SHOT['side'], SHOT['tank'], cmv(cx, 0))
+        else: sh = cam_lerp(SHOT['tank'], SHOT['trapw'], cmv(cx, 2))
     elif sid == 'fill':
-        sh = cam_lerp(SHOT['trapw'], SHOT['trap'], eo(db / 0.8, 2.0))
+        sh = SHOT['trap']   # 눈높이(0°) 장면: 각도가 달라 처음부터 이 장면
     elif sid == 'siphon':
         sh = SHOT['trap']
     else:
@@ -891,8 +898,7 @@ def _level_meter(img, cam, W):
 def draw_refill(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = refill_state(db)
-    if db < 0.7: sh = cam_lerp(SHOT['trap'], SHOT['refill'], eo(db / 0.7, 2.0))
-    else: sh = SHOT['refill']
+    sh = SHOT['refill']   # 각도가 달라 처음부터 이 장면(이음은 공통 넘어가기)
     cam = Cam(*drift(sh, t, 0.3, 0.2)[:2], fov=sh[2])
     fr, img, wm = scene(cam, st, t=t, anim=db * 0.8)
     xf, yf = P2(cam, (FX, st['float_y'] + 3.0, FZ))
@@ -910,7 +916,7 @@ def draw_refill(cx):
     # 탱크 수위계(L)
     vol = (st['LV'] - LV_LOW) * T_AREA / 1000.0
     ptext(img, f'+{vol:.1f}L', 46, 182, hx('2ce8f5'), 15, box_=True, center=True, border=hx('124e89'))
-    sec = 50.0 * min(1.0, db / 4.0)
+    sec = REFILL_S * min(1.0, db / 4.0)
     ptext(img, f'{sec:.0f}초', 46, 210, hx('fee761'), 11, box_=True, center=True)
     spots = [(xf, yf + 10), P2(cam, (FX, LV_LOW + 4, FZ)), P2(cam, (OFX, 50, 0)), (xf, yf - 6)]
     x, y = spots[min(3, bi)]
@@ -943,8 +949,7 @@ def gas_points(fr, cam, anim, blocked_y):
 def draw_seal(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = rest_state()
-    if db < 0.7: sh = cam_lerp(SHOT['refill'], SHOT['seal'], eo(db / 0.7, 2.0))
-    else: sh = SHOT['seal']
+    sh = SHOT['seal']   # 각도가 달라 처음부터 이 장면(이음은 공통 넘어가기)
     cam = Cam(*drift(sh, t, 0.12, 0.1)[:2], fov=sh[2])
     fr, img, wm = scene(cam, st, t=t, anim=db * 0.3)
     gas_points(fr, cam, db, W0)
@@ -1029,8 +1034,7 @@ def cube_meshes(db):
 def draw_water(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = rest_state()
-    if db < 0.6: sh = cam_lerp(SHOT['pour'], SHOT['cubes'], eo(db / 0.6, 2.0))
-    else: sh = SHOT['cubes']
+    sh = SHOT['cubes']   # 각도가 달라 처음부터 이 장면(이음은 공통 넘어가기)
     cam = Cam(*drift(sh, t, 0.5, 0.3)[:2], fov=sh[2])
     fr, img, wm = scene(cam, st, extra=cube_meshes(db), t=t, anim=t)
     xo, yo = P2(cam, (56, 50, -20)); xn, yn = P2(cam, (62, 30, 14))
@@ -1048,8 +1052,7 @@ def draw_water(cx):
 def draw_end(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = rest_state()
-    if db < 0.6: sh = cam_lerp(SHOT['cubes'], SHOT['iso'], eo(db / 0.6, 2.0))
-    else: sh = SHOT['iso']
+    sh = cam_lerp(SHOT['cubes'], SHOT['iso'], cmv(cx, 0))   # 2박 동안 천천히 첫 장면 구도로 빠짐
     cam = Cam(*drift(sh, t, 0.6, 0.4)[:2], fov=sh[2])
     fr, img, wm = scene(cam, st, t=t, anim=t * 0.5)
     hx_, hy_ = P2(cam, (TX1 + 1.6, HAX[0], HAX[1] - 6.5))

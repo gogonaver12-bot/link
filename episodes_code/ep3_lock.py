@@ -1,19 +1,47 @@
 """자물쇠 편(2세대, 3D 도트). 핀 텀블러 실린더 절개도. 단위 1 = 1mm, 실제 치수:
 플러그(실린더) 지름 12.7mm(0.5"), 핀 지름 2.92mm(0.115"), 핀 간격 3.96mm(0.156"), 첫 핀은 어깨에서 5.87mm(Schlage식),
 홈 깊이 0.6mm 간격 6단계. 핀 5줄: 아랫핀(길이 다름) + 윗핀(같은 길이) + 스프링.
-비트 96bpm 11마디(박 0.625초), 구간은 모두 1마디라 효과음이 박마다 정확히 들어감(CYCLE_BEATS=4: 한 사이클 = 한 마디)."""
+비트 72bpm 11마디(박 0.833초), 구간은 모두 1마디라 효과음이 박마다 정확히 들어감(CYCLE_BEATS=4: 한 사이클 = 한 마디)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
-REAL_PERIOD = 0.4      # 실제로 열쇠를 끝까지 꽂는 데 약 0.4초(가정). 느린 화면은 5박(3.125초) → 약 1/8
+BPM = 72              # 곡 빠르기(beats/s-lock)
+REAL_PERIOD = 0.4      # 실제로 열쇠를 끝까지 꽂는 데 약 0.4초(가정). 느린 화면은 5박(4.17초) → 약 1/10
 CYCLE_BEATS = 4        # 한 사이클 = 한 마디(4박). SFX 위상 0, .25, .5, .75 = 1~4박
 
 TC = {'wrong': (200, 50, 60), 'right': (50, 150, 70), 'pin': (40, 120, 200), 'turn': (200, 130, 30), 'dig': (110, 80, 200), 'count': (150, 60, 170)}
-SLOW = '1/8 속도'
+SLOW = f'1/{round(5 * 60 / BPM / REAL_PERIOD)} 속도'   # 꽂기 5박 ÷ 실제 0.4초
 SEGMENTS = [
     dict(id='real', bars=1, label='실제 속도', sub='현관 열쇠 · 핀 텀블러 자물쇠',
          caps=[(0, '열쇠가 맞으면', '왜 돌아갈까?', 'Why does only the right key turn?')]),
@@ -51,7 +79,7 @@ SEGMENTS = [
                (2, '그중 딱 하나만', '경계선을 비운다', 'Only one clears the line')]),
 ]
 SFX = {
-    'real': [(0.0, 'whoosh', 0.7), (0.012, 'tick', 0.6), (0.026, 'tick', 0.6), (0.04, 'tick', 0.6), (0.054, 'tick', 0.6), (0.068, 'tick', 0.6),
+    'real': [(0.0, 'whoosh', 0.7)] + [(round(sec * BPM / 240, 4), 'tick', 0.6) for sec in (0.03, 0.065, 0.1, 0.135, 0.17)] + [   # 실제 초 → 한 마디 위상
              (0.25, 'tick', 0.5), (0.5, 'clunk', 0.9), (0.75, 'tick', 0.5)],
     'wrong1': [(0.0, 'click', 0.7), (0.25, 'click', 0.7), (0.5, 'click', 0.7), (0.75, 'click', 0.7)],
     'wrong2': [(0.0, 'clunk', 0.7), (0.25, 'buzz', 0.7), (0.5, 'buzz', 0.8), (0.75, 'whoosh', 0.6)],
@@ -478,11 +506,19 @@ def seg_beat(cx):
 
 def accent(cx): return math.exp(-cx.beat_since / 0.09)
 
+def sbeat(cx):
+    """카메라용 매끈한 박 시간(박 강세로 몰리지 않은 실제 시간 기준)."""
+    return BASE.get(cx.seg['id'], 0) + cx.u / cx.beat
+def cam_k(cx, b0, nb=1.0):
+    """b0박에서 시작해 nb박(최소 0.8초) 동안 천천히 시작·끝나는 카메라 진행 0~1."""
+    nb = max(nb, math.ceil(0.8 / cx.beat - 1e-9))
+    return (sbeat(cx) - b0) / nb   # glide_cam이 smoothstep을 씌움
+
 def draw_real(cx):
     u = cx.u; t = cx.t
-    # 실제 속도: 0~0.4초 꽂기, 1.25~1.55초 돌리기(빗장 빠짐)
+    # 실제 속도: 0~0.4초 꽂기, 3박째부터 0.3초 돌리기(빗장 빠짐)
     off = OFF_OUT - 6.0 + (0 - (OFF_OUT - 6.0)) * eo(u / 0.4, 1.6)
-    phi = (math.pi / 2) * eo((u - 1.25) / 0.3, 2.0)
+    phi = (math.pi / 2) * eo((u - 2 * cx.beat) / 0.3, 2.0)
     sh = SHOT['iso']; k = min(1.0, u / cx.seg_len)
     cam = Cam(*drift(sh, t, 0.4, 0.3)[:2], fov=sh[2] * (1 - 0.08 * k))
     tips = pin_tips(RIGHT, off)
@@ -533,9 +569,10 @@ def draw_side(cx):
     if not wrong:
         flash = [db >= 5 + i for i in range(5)]
     sh = SHOT['side']
-    if sid == 'right3' and db >= 10:
-        sh = cam_lerp(SHOT['side'], SHOT['sidec'], eo(db - 10, 2.0))
-    cam = Cam(*drift(sh, t)[:2], fov=sh[2])
+    if sid == 'right3':
+        cam = glide_cam(drift(SHOT['side'], t), drift(SHOT['sidec'], t), cam_k(cx, 10))
+    else:
+        cam = Cam(*drift(sh, t)[:2], fov=sh[2])
     fr, tips = side_scene(cam, bits, off, 0.0, flash=flash)
     bg_dots(fr, t)
     img = fr.col
@@ -613,10 +650,7 @@ def draw_turn(cx):
     else:
         phi = (math.pi / 2) * (1 - eo(db - 4, 2.6))
         if db >= 6: off = OFF_OUT * eo(db - 6, 2.2)
-    if db < 1: sh = SHOT['end']
-    elif db < 2: sh = cam_lerp(SHOT['end'], SHOT['endw'], eo(db - 1, 2.0))
-    else: sh = SHOT['endw']
-    cam = Cam(*drift(sh, t, 0.0, 0.2)[:2], fov=sh[2])
+    cam = glide_cam(drift(SHOT['end'], t, 0.0, 0.2), drift(SHOT['endw'], t, 0.0, 0.2), cam_k(cx, 1))
     # 빗장 쾅 순간 화면 1칸 흔들림
     fr = end_scene(cam, phi, RIGHT, off)
     bg_dots(fr, t)

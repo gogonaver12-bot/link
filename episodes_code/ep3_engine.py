@@ -1,5 +1,5 @@
 """엔진 편(2세대, 3D 도트). 직렬 4기통 DOHC 절개도. 실제 비율: 보어 86mm, 행정 86mm, 커넥팅로드 145mm(단위 0.1m=1).
-시간 구조와 자막은 1세대 ep_engine과 같고(비트 스레드 132bpm 15마디), 그림만 새로."""
+시간 구조와 자막은 1세대 ep_engine과 같고(느린 곡 beats/s-engine 92bpm 15마디), 그림만 새로."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -382,27 +382,27 @@ def cam_for(cx):
         sh = SHOT['real']; k = u / cx.seg_len
         return Cam(*drift(sh, t, 0.15, 0.08)[:2], fov=sh[2] * (1 - 0.06 * k))
     if sid == 'slow':
-        if u < b: return cam_blend(SHOT['real'], SHOT['slow'], 1 - (1 - u / b) ** 3)
-        if 15 * b <= u < 16 * b: return cam_blend(SHOT['slow'], SHOT['cams'], 1 - (1 - (u - 15 * b) / b) ** 3)
+        # 장 안 카메라 이동은 2박(약 1.3초)에 걸쳐 부드럽게(smoothstep, cam_blend 안에서 ease). 장 경계는 코어 글라이드가 이음
+        if 14 * b <= u < 16 * b: return cam_blend(drift(SHOT['slow'], t), drift(SHOT['cams'], t, 0.03, 0.02), (u - 14 * b) / (2 * b))
         if u >= 16 * b:
-            if u > cx.seg_len - b: return cam_blend(SHOT['cams'], SHOT['crank'], 1 - (1 - (u - (cx.seg_len - b)) / b) ** 3)
             sh = drift(SHOT['cams'], t, 0.03, 0.02); return Cam(*sh[:2], fov=sh[2])
         sh = drift(SHOT['slow'], t); return Cam(*sh[:2], fov=sh[2])
     if sid == 'crank':
-        if u > cx.seg_len - b: return cam_blend(SHOT['crank'], SHOT['four'], 1 - (1 - (u - (cx.seg_len - b)) / b) ** 3)
         sh = drift(SHOT['crank'], t); return Cam(*sh[:2], fov=sh[2])
     sh = drift(SHOT['four'], t, 0.12, 0.05); return Cam(*sh[:2], fov=sh[2])
 
 def draw3(cx):
     sid = cx.seg['id']
     ph1 = cx.ph
-    mode = 'z' if sid == 'four' or (sid == 'crank' and cx.u > cx.seg_len - cx.beat * 0.5) or sid == 'real' else 'x'
+    mode = 'z' if sid == 'four' or sid == 'real' else 'x'
     cam = cam_for(cx)
     if sid == 'real':
         # 실제 속도: 한 프레임 동안 크랭크가 반 바퀴 넘게 돈다 → 4장 겹쳐 흐림
+        # (위상은 실제 시간 기준: 한 사이클 = REAL_PERIOD 0.06초. 효과음은 마디 단위 그대로)
+        ph1 = (cx.u / REAL_PERIOD) % 1.0; dt_real = (1 / 30) / REAL_PERIOD
         acc = None
         for j in range(4):
-            phj = (ph1 + cx.dt_cyc * j / 4) % 1.0
+            phj = (ph1 + dt_real * j / 4) % 1.0
             fr = pix3d_render(scene(cx, phj, 'z'), cam)
             acc = fr.col if acc is None else acc + fr.col
         img = acc / 4
@@ -454,7 +454,7 @@ def draw3(cx):
             r = 3 + 6 * (1 - k)
             for a in np.linspace(0, 2 * math.pi, 8, endpoint=False):
                 line2(img, sx + 2 * math.cos(a), sy + 2 * math.sin(a), sx + r * math.cos(a), sy + r * math.sin(a), hx('fee761'))
-    if sid == 'slow' and cx.u >= 16 * cx.beat and cx.u < cx.seg_len - cx.beat:
+    if sid == 'slow' and cx.u >= 16 * cx.beat:
         cx.tag_xy = (8, 330)
     if sid == 'four':
         S, Z = cam.proj(np.array([[x, CTOP + 0.35, 0.0] for x in XS] + [[x, DECK - 0.4, 0.0] for x in XS]))

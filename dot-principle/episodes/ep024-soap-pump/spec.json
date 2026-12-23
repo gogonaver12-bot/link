@@ -1,96 +1,162 @@
 {
-  "id": "ep024-soap-pump",
-  "topic": "펌프 한 번에 비누가 나오는 원리 (로션·물비누 디스펜서 펌프)",
-  "group": "집 속",
-  "series": "원리 #20 · 집 속",
-  "episode_module": "ep3_soap_pump",
-  "song": {
-    "bpm": 96,
-    "bars": 11,
-    "style": "bright",
-    "seed": 241,
-    "use_shared_beat": true,
-    "from": "beats/f-soap-pump"
+ "id": "ep024-soap-pump",
+ "topic": "펌프 한 번에 비누가 나오는 원리 (로션·물비누 디스펜서 펌프)",
+ "group": "집 속",
+ "series": "원리 #20 · 집 속",
+ "episode_module": "ep3_soap_pump",
+ "song": {
+  "bpm": 72,
+  "bars": 11,
+  "style": "bright",
+  "seed": 241,
+  "use_shared_beat": true,
+  "from": "beats/s-soap-pump"
+ },
+ "thumb": {
+  "frame": 22,
+  "line1": "비누 펌프 속",
+  "line2": "구슬 하나의 비밀"
+ },
+ "title": "비누 펌프는 어떻게 짜낼까? 한 번에 약 2mL | 원리 #20",
+ "description": [
+  "다음 편: 재봉틀은 실을 어떻게 묶을까?",
+  "",
+  "로션·물비누 펌프 속은 작은 주사기예요. 펌프 머리 아래로 속 빈 줄기(스템)가 내려가고, 그 끝에 피스톤과 스프링이 들어 있는 원통(하우징)이 있습니다. 문(밸브)은 두 개: 원통 바닥의 구슬 밸브, 그리고 피스톤과 줄기 머리 사이의 위 문이에요.",
+  "누르면 아래 구슬이 바닥 구멍을 꽉 막고, 위 문이 열리면서 방 속 비누가 줄기를 타고 노즐로 밀려 나갑니다. 피스톤 지름 12mm, 행정 16mm라면 한 번에 약 1.8mL예요.",
+  "손을 떼면 스프링이 피스톤을 밀어 올리고 위 문은 닫혀요. 방이 넓어지며 압력이 낮아지니 구슬이 들리고, 빨대(딥튜브)로 새 비누가 빨려 올라와 방을 채웁니다. 반전: 비누는 누를 때가 아니라 뗄 때 들어와요.",
+  "구슬이 없으면 누를 때 비누가 빨대로 도로 내려가 버려요. 지름 4mm 구슬 하나가 길을 한 방향으로 만듭니다. 새 펌프는 처음에 방에 공기만 있어서 몇 번 눌러야(마중 펌핑) 비누가 나오고, 비누가 빨대 끝보다 낮아지면 공기만 쉭쉭 빨아들여요.",
+  "",
+  "HOW DOES A SOAP PUMP WORK?",
+  "Pressing seals the bottom ball valve and opens the stem valve, so the chamber pushes about 1.8 mL out of the nozzle. Releasing, the spring lifts the piston, the stem valve closes, and the low pressure lifts the ball and sucks new soap up the dip tube.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "로션 펌프는 펌프 머리, 뚜껑, 하우징, 스템·피스톤·스프링·구슬, 딥튜브로 이루어지고, 놓으면 스프링이 피스톤을 되돌리며 구슬이 들려 비누가 딥튜브로 올라오고, 구슬이 다시 앉아 역류를 막는다. 큰 펌프는 마중 펌핑이 여러 번 필요",
+   "source": "https://www.oberk.com/packaging-crash-course/whats-inside-a-lotion-pump",
+   "calc": null
   },
-  "thumb": {
-    "frame": 22,
-    "line1": "비누 펌프 속",
-    "line2": "구슬 하나의 비밀"
+  {
+   "claim": "일반 로션 펌프 토출량은 한 번에 0.5~4mL",
+   "source": "https://www.oberk.com/packaging-crash-course/pump-output-consistency",
+   "calc": null
   },
-  "title": "비누 펌프는 어떻게 짜낼까? 한 번에 약 2mL | 원리 #20",
-  "description": [
-    "다음 편: 재봉틀은 실을 어떻게 묶을까?",
-    "",
-    "로션·물비누 펌프 속은 작은 주사기예요. 펌프 머리 아래로 속 빈 줄기(스템)가 내려가고, 그 끝에 피스톤과 스프링이 들어 있는 원통(하우징)이 있습니다. 문(밸브)은 두 개: 원통 바닥의 구슬 밸브, 그리고 피스톤과 줄기 머리 사이의 위 문이에요.",
-    "누르면 아래 구슬이 바닥 구멍을 꽉 막고, 위 문이 열리면서 방 속 비누가 줄기를 타고 노즐로 밀려 나갑니다. 피스톤 지름 12mm, 행정 16mm라면 한 번에 약 1.8mL예요.",
-    "손을 떼면 스프링이 피스톤을 밀어 올리고 위 문은 닫혀요. 방이 넓어지며 압력이 낮아지니 구슬이 들리고, 빨대(딥튜브)로 새 비누가 빨려 올라와 방을 채웁니다. 반전: 비누는 누를 때가 아니라 뗄 때 들어와요.",
-    "구슬이 없으면 누를 때 비누가 빨대로 도로 내려가 버려요. 지름 4mm 구슬 하나가 길을 한 방향으로 만듭니다. 새 펌프는 처음에 방에 공기만 있어서 몇 번 눌러야(마중 펌핑) 비누가 나오고, 비누가 빨대 끝보다 낮아지면 공기만 쉭쉭 빨아들여요.",
-    "",
-    "HOW DOES A SOAP PUMP WORK?",
-    "Pressing seals the bottom ball valve and opens the stem valve, so the chamber pushes about 1.8 mL out of the nozzle. Releasing, the spring lifts the piston, the stem valve closes, and the low pressure lifts the ball and sucks new soap up the dip tube.",
-    "",
-    "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사). Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {
-      "claim": "로션 펌프는 펌프 머리, 뚜껑, 하우징, 스템·피스톤·스프링·구슬, 딥튜브로 이루어지고, 놓으면 스프링이 피스톤을 되돌리며 구슬이 들려 비누가 딥튜브로 올라오고, 구슬이 다시 앉아 역류를 막는다. 큰 펌프는 마중 펌핑이 여러 번 필요",
-      "source": "https://www.oberk.com/packaging-crash-course/whats-inside-a-lotion-pump",
-      "calc": null
-    },
-    {
-      "claim": "일반 로션 펌프 토출량은 한 번에 0.5~4mL",
-      "source": "https://www.oberk.com/packaging-crash-course/pump-output-consistency",
-      "calc": null
-    },
-    {
-      "claim": "시판 로션 펌프 도면: 구슬 지름 4.0mm, 딥튜브 바깥 5.3mm(두께 0.7mm)",
-      "source": "https://cdn.shopify.com/s/files/1/0010/1502/1627/files/Stock_White_Lotion_Pump_for_Aluminum_Bottles_Technical_Drawing.pdf",
-      "calc": null
-    },
-    {
-      "claim": "그림의 펌프: 피스톤 지름 12mm, 행정 16mm → 한 번 약 1.8mL(28-410 표준 펌프의 1.8~2mL급)",
-      "source": "계산",
-      "calc": "3.1416*6**2*16/1000"
-    },
-    {
-      "claim": "250mL 한 통 ÷ 1.81mL ≈ 138번",
-      "source": "계산",
-      "calc": "250/1.81"
-    },
-    {
-      "claim": "실제 누름 약 0.5초를 4박(2.5초)으로 보여 줌 → 1/5 속도",
-      "source": "계산",
-      "calc": "(4*60/96)/0.5"
-    },
-    {
-      "claim": "그림의 병 안지름 49mm, 몸통 약 125mm → 약 236mL",
-      "source": "계산",
-      "calc": "3.1416*24.5**2*125/1000"
-    }
-  ],
-  "tags": [
-    "비누펌프",
-    "작동원리",
-    "체크밸브",
-    "픽셀아트",
-    "howitworks"
-  ],
-  "pinned_comment": "덤: 펌프 머리를 돌려 잠그는 '록' 기능은 머리를 눌린 채로 걸어 두는 거예요. 그래서 여행 가방에서 눌려도 더 안 나와요. 여러분은 펌프를 끝까지 꾹 누르나요, 반만 누르나요? 👇",
-  "next": "재봉틀은 실을 어떻게 묶을까?",
-  "headline_fact": "펌프 한 번에 약 1.8mL — 250mL 한 통이면 약 138번 누른다",
-  "twist": "비누는 누를 때 들어오는 게 아니라 손을 뗄 때 빨려 올라온다. 지름 4mm 구슬이 없으면 누를 때 도로 빨대로 내려간다",
-  "cut_sheet": [
-    {"seg": "real", "bars": "1 (0~2.5s)", "camera": "3/4 위(방위 45°, 높이 30°) 반으로 자른 병+펌프, 천천히 흔들림", "transition": "첫 프레임부터 손가락 누름(딸깍+쉬익+훅)", "accent": "1·3박 머리 쪽 분홍 방울 퐁, 2·4박 손바닥에 방울 떨어짐 + mL 계수기"},
-    {"seg": "parts", "bars": "1 (2.5~5s)", "camera": "3/4 → 옆 단면(높이 14°) 0.7박 동안 돌아 들어감", "transition": "매치 컷(같은 자른 면)", "accent": "박마다 부품 하나 노란 테두리 + 이름표 + 틱(머리·스프링·피스톤·구슬)"},
-    {"seg": "press", "bars": "1 (5~7.5s)", "camera": "옆 → 펌프 확대(2.6칸/mm) 푸시 인", "transition": "푸시 인", "accent": "박마다 4mm씩 눌림: 1박 머리, 2박 구슬 닫힘 X(쿵), 3박 위 문 열림, 4박 노즐 방울"},
-    {"seg": "release", "bars": "1 (7.5~10s)", "camera": "펌프 확대 고정", "transition": "하드 컷(딸깍 리드인)", "accent": "박마다 4mm씩 올라옴: 1박 머리, 2박 구슬 들림 별(똑), 3·4박 빨대로 비누 쭉(휙)"},
-    {"seg": "valves", "bars": "1 (10~12.5s)", "camera": "방 확대(4.5칸/mm, 정면)", "transition": "푸시 인", "accent": "누름·뗌을 1박씩 번갈아: 위 문/아래 문이 번갈아 열림 별 + 딸깍·똑"},
-    {"seg": "noball", "bars": "1 (12.5~15s)", "camera": "방 → 펌프 전체(정면) 줌 아웃", "transition": "줌 아웃", "accent": "1·2박 빨간 화살표로 도로 내려감 + 안 나옴 X, 3박 구슬 떨어져 앉음(쿵), 4박 노즐 쭉 체크"},
-    {"seg": "prime", "bars": "1 (15~17.5s)", "camera": "펌프 확대", "transition": "하드 컷", "accent": "1박 공기 푹(흰 방울), 2박 빨대로 반쯤 참, 3박 공기 빼고 첫 방울, 4박 꽉 참"},
-    {"seg": "volume", "bars": "1 (17.5~20s)", "camera": "방 확대 → 병 전체(1.25칸/mm) 줌 아웃", "transition": "줌 아웃", "accent": "1·2박 노란 원기둥이 16mm 차오름 + 지름·높이 자, 3·4박 병 비누가 줄며 138번 계수기"},
-    {"seg": "last", "bars": "1 (20~22.5s)", "camera": "병 바닥 확대(3.4칸/mm)", "transition": "틸트 다운", "accent": "1·2박 빨대 끝 공기 방울 퐁 + 쉭쉭(buzz), 3·4박 빨대 끝·바닥 간격 체크(틱)"},
-    {"seg": "recap", "bars": "1 (22.5~25s)", "camera": "옆 단면 전체(2칸/mm)로 틸트 업", "transition": "틸트 업", "accent": "1박 누름, 2박 노즐, 3박 구슬 들림, 4박 손바닥 방울"},
-    {"seg": "end", "bars": "1 (25~27.5s)", "camera": "처음 3/4 장면(쉬는 펌프) + 구독 판", "transition": "마지막 박은 첫 장면(같은 위상)으로 이어져 반복 재생이 끊김 없음", "accent": "구독 판 박마다 딸깍, 마지막 박 휙"}
-  ]
+  {
+   "claim": "시판 로션 펌프 도면: 구슬 지름 4.0mm, 딥튜브 바깥 5.3mm(두께 0.7mm)",
+   "source": "https://cdn.shopify.com/s/files/1/0010/1502/1627/files/Stock_White_Lotion_Pump_for_Aluminum_Bottles_Technical_Drawing.pdf",
+   "calc": null
+  },
+  {
+   "claim": "그림의 펌프: 피스톤 지름 12mm, 행정 16mm → 한 번 약 1.8mL(28-410 표준 펌프의 1.8~2mL급)",
+   "source": "계산",
+   "calc": "3.1416*6**2*16/1000"
+  },
+  {
+   "claim": "250mL 한 통 ÷ 1.81mL ≈ 138번",
+   "source": "계산",
+   "calc": "250/1.81"
+  },
+  {
+   "claim": "실제 누름 약 0.5초를 4박(72bpm, 3.33초)으로 보여 줌 → 1/7 속도",
+   "source": "계산",
+   "calc": "(4*60/72)/0.5"
+  },
+  {
+   "claim": "그림의 병 안지름 49mm, 몸통 약 125mm → 약 236mL",
+   "source": "계산",
+   "calc": "3.1416*24.5**2*125/1000"
+  }
+ ],
+ "tags": [
+  "비누펌프",
+  "작동원리",
+  "체크밸브",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 펌프 머리를 돌려 잠그는 '록' 기능은 머리를 눌린 채로 걸어 두는 거예요. 그래서 여행 가방에서 눌려도 더 안 나와요. 여러분은 펌프를 끝까지 꾹 누르나요, 반만 누르나요? 👇",
+ "next": "재봉틀은 실을 어떻게 묶을까?",
+ "headline_fact": "펌프 한 번에 약 1.8mL — 250mL 한 통이면 약 138번 누른다",
+ "twist": "비누는 누를 때 들어오는 게 아니라 손을 뗄 때 빨려 올라온다. 지름 4mm 구슬이 없으면 누를 때 도로 빨대로 내려간다",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0~3.3s)",
+   "camera": "3/4 위(방위 45°, 높이 30°) 반으로 자른 병+펌프, 천천히 흔들림",
+   "transition": "첫 프레임부터 손가락 누름(딸깍+쉬익+훅)",
+   "accent": "실제 속도(약 0.8초에 한 번, 1박마다): 누를 때 머리 쪽 분홍 방울 퐁, 뗄 때 손바닥에 방울 떨어짐 + mL 계수기"
+  },
+  {
+   "seg": "parts",
+   "bars": "1 (3.3~6.7s)",
+   "camera": "3/4 → 옆 단면(높이 14°) 0.7박 동안 돌아 들어감",
+   "transition": "매치 컷(같은 자른 면)",
+   "accent": "박마다 부품 하나 노란 테두리 + 이름표 + 틱(머리·스프링·피스톤·구슬)"
+  },
+  {
+   "seg": "press",
+   "bars": "1 (6.7~10s)",
+   "camera": "옆 → 펌프 확대(2.6칸/mm) 푸시 인",
+   "transition": "푸시 인",
+   "accent": "박마다 4mm씩 눌림: 1박 머리, 2박 구슬 닫힘 X(쿵), 3박 위 문 열림, 4박 노즐 방울"
+  },
+  {
+   "seg": "release",
+   "bars": "1 (10~13.3s)",
+   "camera": "펌프 확대 고정",
+   "transition": "하드 컷(딸깍 리드인)",
+   "accent": "박마다 4mm씩 올라옴: 1박 머리, 2박 구슬 들림 별(똑), 3·4박 빨대로 비누 쭉(휙)"
+  },
+  {
+   "seg": "valves",
+   "bars": "1 (13.3~16.7s)",
+   "camera": "방 확대(4.5칸/mm, 정면)",
+   "transition": "푸시 인",
+   "accent": "누름·뗌을 1박씩 번갈아: 위 문/아래 문이 번갈아 열림 별 + 딸깍·똑"
+  },
+  {
+   "seg": "noball",
+   "bars": "1 (16.7~20s)",
+   "camera": "방 → 펌프 전체(정면) 줌 아웃",
+   "transition": "줌 아웃",
+   "accent": "1·2박 빨간 화살표로 도로 내려감 + 안 나옴 X, 3박 구슬 떨어져 앉음(쿵), 4박 노즐 쭉 체크"
+  },
+  {
+   "seg": "prime",
+   "bars": "1 (20~23.3s)",
+   "camera": "펌프 확대",
+   "transition": "하드 컷",
+   "accent": "1박 공기 푹(흰 방울), 2박 빨대로 반쯤 참, 3박 공기 빼고 첫 방울, 4박 꽉 참"
+  },
+  {
+   "seg": "volume",
+   "bars": "1 (23.3~26.7s)",
+   "camera": "방 확대 → 병 전체(1.25칸/mm) 줌 아웃",
+   "transition": "줌 아웃",
+   "accent": "1·2박 노란 원기둥이 16mm 차오름 + 지름·높이 자, 3·4박 병 비누가 줄며 138번 계수기"
+  },
+  {
+   "seg": "last",
+   "bars": "1 (26.7~30s)",
+   "camera": "병 바닥 확대(3.4칸/mm)",
+   "transition": "틸트 다운",
+   "accent": "1·2박 빨대 끝 공기 방울 퐁 + 쉭쉭(buzz), 3·4박 빨대 끝·바닥 간격 체크(틱)"
+  },
+  {
+   "seg": "recap",
+   "bars": "1 (30~33.3s)",
+   "camera": "옆 단면 전체(2칸/mm)로 틸트 업",
+   "transition": "틸트 업",
+   "accent": "1박 누름, 2박 노즐, 3박 구슬 들림, 4박 손바닥 방울"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (33.3~36.7s)",
+   "camera": "처음 3/4 장면(쉬는 펌프) + 구독 판",
+   "transition": "마지막 박은 첫 장면(같은 위상)으로 이어져 반복 재생이 끊김 없음",
+   "accent": "구독 판 박마다 딸깍, 마지막 박 휙"
+  }
+ ]
 }

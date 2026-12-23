@@ -5,12 +5,12 @@
  "series": "도시 속",
  "episode_module": "ep3_escalator",
  "song": {
-  "bpm": 108.0,
+  "bpm": 85.0,
   "bars": 13,
   "style": "tick",
   "seed": 547,
   "use_shared_beat": true,
-  "from": "beats/f-escalator"
+  "from": "beats/s-escalator"
  },
  "thumb": {
   "frame": 545,
@@ -95,14 +95,14 @@
    "calc": "53-8677/400"
   },
   {
-   "claim": "느린 화면 1/1.4 속도(한 칸 = 2박, 108bpm)",
+   "claim": "느린 화면 1/1.8 속도(한 칸 = 2박, 85bpm)",
    "source": "계산",
-   "calc": "(2*60/108)/0.8"
+   "calc": "(2*60/85)/0.8"
   },
   {
-   "claim": "느린 화면 1/2.8 속도(한 칸 = 4박, 108bpm)",
+   "claim": "느린 화면 1/3.5 속도(한 칸 = 4박, 85bpm)",
    "source": "계산",
-   "calc": "(4*60/108)/0.8"
+   "calc": "(4*60/85)/0.8"
   }
  ],
  "tags": [

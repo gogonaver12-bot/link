@@ -6,7 +6,7 @@
   가정용 수평 회전 고리: 북집 바깥 22.8mm, 고리 바깥 26mm(그림 가정), 바늘 오르내림 25mm(그림 가정), 땀 길이 2.5mm(흔한 기본값).
   고리는 바늘 1번 오르내릴 때 2바퀴(회전 고리 구동, firgelliauto 회전 고리 해설).
   천 2겹(각 1mm), 윗실 빨강·밑실 하늘색.
-속도: Brother NV180 최고 850땀/분 → 한 땀 0.0706초. 노래 132bpm 15마디, 한 땀 = 4박(1/26 속도)."""
+속도: Brother NV180 최고 850땀/분 → 한 땀 0.0706초. 노래 beats/s-sewing 92bpm 15마디, 한 땀 = 4박(1/37 속도)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,12 +16,12 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 제트엔진은 어떻게 비행기를 밀까?'
-BPM = 132.0
+BPM = 92.0
 BEAT = 60 / BPM
 SPM = 850.0
 REAL_PERIOD = 60 / SPM          # 한 땀 0.0706초
 CYCLE_BEATS = 4                 # 느린 화면 slow=1: 한 땀 = 4박
-REAL_PER_BAR = 26               # 실제 속도 화면: 한 마디(1.818초)에 26땀 = 858땀/분(850에 가장 가까운 정수, 반복 이음새용)
+REAL_PER_BAR = round(4 * BEAT / REAL_PERIOD)   # 실제 속도 화면: 한 마디(2.609초)에 37땀 = 851땀/분(850에 가장 가까운 정수, 반복 이음새용)
 
 TC = {'need': (200, 60, 70), 'hook': (40, 120, 200), 'take': (200, 120, 30), 'feed': (60, 150, 90), 'lock': (150, 70, 190)}
 def stitch_tags(nbeats, per=4):

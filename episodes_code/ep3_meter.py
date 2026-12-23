@@ -2,11 +2,11 @@
 기계식(유도형, 페라리스) 단상 계량기: 실제 크기 예 미쓰비시 M1B(30A) 겉 155 x 137 x 113mm, 계기정수 200V 600 rev/kWh.
   알루미늄 원판(지름 90, 두께 1) 뒤쪽에 구동 소자: 위 E자 철심 + 전압 코일(가는 선 수천 번), 아래 U자 철심 + 전류 코일(굵은 선 몇 번).
   앞 오른쪽에 C자 영구자석(브레이크), 축 위 웜 → 톱니 → 숫자 바퀴(계량 숫자판).
-박: 100bpm 12마디(박 0.6초). 한 사이클(CYCLE_BEATS=4박=2.4초) = 원판 한 바퀴.
-  600 rev/kWh 계량기에서 2.5kW를 쓰면 한 바퀴 = 3600/(600x2.5) = 2.4초 → 첫 구간은 진짜 '실제 속도'.
-  교류 60Hz 한 주기(1/60초)를 한 마디(2.4초)로 → 1/144 속도(구간 slow=144).
+박: 78bpm 12마디(박 0.769초, 노래 beats/s-meter). 한 사이클(CYCLE_BEATS=4박=3.08초) = 원판 한 바퀴.
+  600 rev/kWh 계량기에서 2kW를 쓰면 한 바퀴 = 3600/(600x2) = 3.0초 → 첫 구간은 한 마디(3.08초)에 한 바퀴, 실제와 2.6% 차이('실제 속도').
+  교류 60Hz 한 주기(1/60초)를 한 마디(3.08초)로 → 약 1/185 속도(구간 slow=60*REAL_PERIOD, 원판도 같은 배율).
 전자식: 션트(전류) + 분압 저항(전압) → 계량 칩이 1초 약 4,000번 V x I를 곱해 더함 → 1Wh마다 LED 1번(1000 imp/kWh).
-  6kW면 1Wh = 0.6초 = 한 박 → LED가 박마다 깜빡(실제 속도)."""
+  4.8kW면 1Wh = 0.75초 ≈ 한 박(0.769초, 2.5% 차이) → LED가 박마다 깜빡(실제 속도)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -17,26 +17,31 @@ ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 전구는 왜 뜨거울까?'
 LOOP_MODE = 'cycle'           # 첫 구간(실제 속도)은 한 마디에 한 바퀴로 되풀이 → 끝 1박이 같은 위상으로 이어짐
-BPM = 100.0
+BPM = 78.0
 BEAT = 60 / BPM
 K_REV = 600                   # rev/kWh
-P_KW = 2.5
-REAL_PERIOD = 3600 / (K_REV * P_KW)   # 2.4초 = 한 바퀴
+P_KW = 2.0
+REAL_PERIOD = 3600 / (K_REV * P_KW)   # 3.0초 = 한 바퀴(한 마디 3.08초와 2.6% 차이)
+AC_SLOW = 60 * REAL_PERIOD           # 교류 한 주기(1/60초)를 한 마디로 늘리는 구간의 slow(원판도 같은 배율)
+P_LED = 4.8                          # kW: 1000 imp/kWh에서 1Wh = 0.75초 ≈ 한 박
+T_LED = 3600 / (1000 * P_LED)        # 0.75초
+def _n(x): return f'{x:g}'
+T_COUNT = round(3600 * 10 / (K_REV * P_KW))   # 10바퀴 시간(초) = 30
 CYCLE_BEATS = 4
 
 TC = {'vc': (196, 96, 30), 'cc': (190, 74, 47), 'mag': (162, 38, 51), 'reg': (90, 105, 136), 'field': (18, 120, 170),
       'eddy': (200, 120, 20), 'tq': (60, 130, 80), 'nob': (180, 40, 60), 'brk': (40, 110, 200), 'k': (150, 110, 30),
       'shunt': (110, 80, 190), 'led': (200, 40, 60)}
 SEGMENTS = [
-    dict(id='real', bars=2, slow=1, label='실제 속도', sub='2.5kW 사용 · 600 rev/kWh',
+    dict(id='real', bars=2, slow=1, label='실제 속도', sub=f'{_n(P_KW)}kW 사용 · 600 rev/kWh',
          caps=[(0, '원판 600바퀴', '= 전기 1kWh', '600 disc turns = 1 kWh'),
-               (4, '2.5kW를 쓰면', '2.4초에 한 바퀴', '2.5 kW → one turn every 2.4 s')]),
+               (4, f'{_n(P_KW)}kW를 쓰면', f'{_n(REAL_PERIOD)}초에 한 바퀴', f'{_n(P_KW)} kW → one turn every {_n(REAL_PERIOD)} s')]),
     dict(id='parts', bars=1, slow=2, sub='기계식(유도형) 계량기 · 덮개를 벗김',
          caps=[(0, '덮개를 벗기면', '코일 2개와 원판', 'Voltage coil, current coil, disc'),
                (2, '앞엔 브레이크 자석', '위엔 숫자 바퀴', 'Brake magnet + register')],
          tags=[(0, 1, '전압 코일|VOLTAGE COIL', TC['vc']), (1, 2, '전류 코일|CURRENT COIL', TC['cc']),
                (2, 3, '브레이크 자석|BRAKE MAGNET', TC['mag']), (3, 4, '숫자 바퀴|REGISTER', TC['reg'])]),
-    dict(id='eddy', bars=3, slow=144, no_snap=True, sub='60Hz를 느리게 · 교류 한 주기 = 1마디',
+    dict(id='eddy', bars=3, slow=AC_SLOW, no_snap=True, sub='60Hz를 느리게 · 교류 한 주기 = 1마디',
          caps=[(0, '전압·전류 자기장이', '90° 엇갈려 뛴다', 'Two fluxes out of step (90° at PF 1)'),
                (4, '옆으로 가는 자기장이', '원판에 맴돌이 전류', 'Moving field → eddy currents'),
                (8, '미는 힘이 V×I에 비례', '= 쓰는 전력을 잰다', 'Torque ∝ V·I·cosφ = power')],
@@ -47,18 +52,18 @@ SEGMENTS = [
                (4, '빠를수록 세게 제동', '속도가 전력에 비례', 'Eddy brake ∝ speed → speed ∝ power')],
          tags=[(0, 4, '제동 없음|NO BRAKE', TC['nob']), (4, 8, '와전류 제동|EDDY BRAKE', TC['brk'])]),
     dict(id='count', bars=1, slow=1, label='전기기능사 공식', sub='계기정수 K = 600 rev/kWh',
-         caps=[(0, 'P = 3600n / tK', '24초 10바퀴=2.5kW', 'P[kW] = 3600·n / (t·K)')],
+         caps=[(0, 'P = 3600n / tK', f'{T_COUNT}초 10바퀴={_n(P_KW)}kW', 'P[kW] = 3600·n / (t·K)')],
          tags=[(0, 4, '계기정수|METER CONSTANT', TC['k'])]),
-    dict(id='smart', bars=1, slow=144, sub='전자식 계량기 · 원리 그림 · 60Hz를 느리게',
+    dict(id='smart', bars=1, slow=AC_SLOW, sub='전자식 계량기 · 원리 그림 · 60Hz를 느리게',
          caps=[(0, '전자식은 원판 대신', '칩이 V×I를 곱한다', 'Smart meter: a chip multiplies V×I'),
                (2, '1초에 약 4,000번', '곱해서 쌓는다', '~4,000 samples/s, summed to kWh')],
          tags=[(0, 4, '션트+분압 저항|SHUNT + DIVIDER', TC['shunt'])]),
-    dict(id='led', bars=1, slow=1, label='6kW일 때 실제 속도', sub='1000 imp/kWh · 깜빡 1번 = 1Wh',
+    dict(id='led', bars=1, slow=1, label=f'{_n(P_LED)}kW일 때 실제 속도', sub='1000 imp/kWh · 깜빡 1번 = 1Wh',
          caps=[(0, '1Wh마다 LED 깜빡', '깜빡임 수 = 요금', '1 blink = 1 Wh (1000 imp/kWh)')],
          tags=[(0, 4, 'LED 1번 = 1Wh|1000 imp/kWh', TC['led'])]),
-    dict(id='end', bars=1, slow=1, label='실제 속도', sub='2.5kW 사용 · 600 rev/kWh'),
+    dict(id='end', bars=1, slow=1, label='실제 속도', sub=f'{_n(P_KW)}kW 사용 · 600 rev/kWh'),
 ]
-_AC = 144 * 4    # slow=144 구간: 한 사이클 = 576박
+_AC = AC_SLOW * 4    # slow=AC_SLOW 구간: 한 사이클 = 720박
 SFX = {
     'real': [(0.0, 'click', 0.8), (0.0, 'buzz', 0.3)] + [(k / 4, 'tick', 0.55) for k in (1, 2, 3)],
     'end': [(0.0, 'click', 0.8), (0.0, 'buzz', 0.3)] + [(k / 4, 'tick', 0.55) for k in (1, 2, 3)],
@@ -366,6 +371,25 @@ def drift(sh, t, ax=0.0, ay=0.0):
 def cam_lerp(a, b, k):
     return (tuple(lerp(a[0], b[0], k)), tuple(lerp(a[1], b[1], k)), float(lerp(a[2], b[2], k)))
 def camof(sh): return Cam(np.asarray(sh[0], float) * US, np.asarray(sh[1], float) * US, fov=sh[2])
+MOVE_B = 2   # 장면 안 카메라 이동 = 2박(박에서 시작, 2박 뒤 박에서 멈춤, smoothstep)
+def _dir(sh):
+    d = np.asarray(sh[0], float) - np.asarray(sh[1], float); return d / np.linalg.norm(d), float(np.linalg.norm(d))
+def _dmix(a, b, k):
+    H, W = a.shape[:2]
+    bay = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 + 1 / 32
+    thr = np.tile(bay, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    out = a.copy(); m = thr < k; out[m] = b[m]; return out
+def two_view(shA, shB, k, paint):
+    """A샷 → B샷을 천천히: 위치·확대는 smoothstep으로 미끄러지고, 각도는 45° 칸으로만 되므로
+    두 각도 그림을 도트 디더로 서서히 섞는다(한 번에 휙 돌지 않게). paint(cam) -> img. 반환 (img, 주 카메라)."""
+    e = ease(k)
+    (dA, LA), (dB, LB) = _dir(shA), _dir(shB)
+    tg = lerp(shA[1], shB[1], e); fv = float(lerp(shA[2], shB[2], e)); L = LA + (LB - LA) * e
+    def mk(d): return camof((tuple(tg + d * L), tuple(tg), fv))
+    if np.allclose(dA, dB) or e <= 0 or e >= 1:
+        cam = mk(dB if e >= 0.5 else dA); return paint(cam), cam
+    ca, cb = mk(dA), mk(dB)
+    return _dmix(paint(ca), paint(cb), e), (cb if e >= 0.5 else ca)
 def rend(ms, cam, light=None): return render([m.xf(_USM) for m in ms if m is not None], cam, M, bg=BG, light=LIGHT if light is None else light)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
@@ -591,17 +615,14 @@ def draw_real(cx):
 PART_HOT = ['v', 'c', 'b', 'r']
 def draw_parts(cx):
     u = cx.u; b = cx.beat; nb = u / b
-    k_in = eo(nb / 0.8)
-    sh0 = SHOT['front']; sh1 = SHOT['parts']
-    sh = cam_lerp(sh0, sh1, k_in) if nb < 0.8 else sh1
     th = disc_theta(cx.mt)
     q = min(3, int(nb + 1e-6))
     hot = {0: ('v', 'e'), 1: ('c', 'u'), 2: ('b',), 3: ()}[q]
-    cam = camof(sh)
-    fr = rend(meter(th, cover=nb < 0.35, plate=nb < 0.35, hot=hot), cam)
-    img = fr.col
-    bg_dots(fr, cx.t)
-    reg_digits(img, cam, 4725.3, hl=q == 3)
+    def paint(cm):
+        fr = rend(meter(th, cover=nb < 0.35, plate=nb < 0.35, hot=hot), cm)
+        bg_dots(fr, cx.t); reg_digits(fr.col, cm, 4725.3, hl=q == 3); return fr.col
+    # 정면 → 비스듬히(-45°): 2박 동안 천천히 돌아 들어감
+    img, cam = two_view(SHOT['front'], SHOT['parts'], nb / MOVE_B, paint)
     pts = {'v': (0, 20, ZD + 12), 'c': (-12, -15, ZD + 12.4), 'b': (45 * math.cos(BRK_A), 6, -45 * math.sin(BRK_A)), 'r': (20, REG_Y + 6, REG_Z)}
     lab = {'v': ('전압 코일', (214, 236)), 'c': ('전류 코일', (52, 356)), 'b': ('브레이크 자석', (214, 356)), 'r': ('숫자 바퀴', (62, 172))}
     for j, key in enumerate(PART_HOT):
@@ -616,7 +637,7 @@ def draw_parts(cx):
     return img
 
 # =====================================================================
-# 3. 맴돌이 전류(정면 단면, 교류 1/144 속도)
+# 3. 맴돌이 전류(정면 단면, 교류 약 1/185 속도)
 # =====================================================================
 def ac_phase(cx): return (cx.u / (4 * cx.beat)) % 1.0
 def fluxes(ph):
@@ -711,15 +732,15 @@ def draw_eddy(cx):
     u = cx.u; b = cx.beat; nb = u / b
     ph = ac_phase(cx)
     Fi, Fv = fluxes(ph)
-    sh = cam_lerp(SHOT['parts'], SHOT['eddy'], eo(nb / 0.9)) if nb < 0.9 else SHOT['eddy']
     th = disc_theta(cx.mt)
     hot = []
     if abs(Fv) > 0.7: hot += ['v', 'e']
     if abs(Fi) > 0.7: hot += ['c', 'u']
-    cam = camof(sh)
-    fr = rend(meter(th, cover=False, plate=False, hot=hot, clipz=-17.0, brake_out=999, reg=nb < 0.9), cam)
-    img = fr.col
-    bg_dots(fr, cx.t)
+    def paint(cm):
+        fr = rend(meter(th, cover=False, plate=False, hot=hot, clipz=-17.0, brake_out=999, reg=nb < 0.9), cm)
+        bg_dots(fr, cx.t); return fr.col
+    # 비스듬히 → 정면 단면: 2박 동안 천천히
+    img, cam = two_view(SHOT['parts'], SHOT['eddy'], nb / MOVE_B, paint)
     if nb >= 0.9:
         flux_arrow(img, cam, 0.0, Fv, Fv, CYA, top=True)
         for x, s in ((-12.0, 1), (12.0, -1)):
@@ -747,7 +768,7 @@ def draw_eddy(cx):
 # =====================================================================
 # 4. 반전: 브레이크 자석을 빼면
 # =====================================================================
-W0 = 2 * math.pi / REAL_PERIOD       # 2.5kW 정상 속도(rad/s)
+W0 = 2 * math.pi / REAL_PERIOD       # P_KW 정상 속도(rad/s)
 ACC = W0 * 1.1                       # 제동 없을 때 각가속(그림용, 과장)
 TAU = 0.35
 def brake_state(uu, beat):
@@ -839,7 +860,7 @@ def draw_count(cx):
     ptext(img, 'P[kW] = 3600 × n', 135, y0 + 6, WHT, 11, box=False, center=True)
     img[y0 + 22:y0 + 24, x0 + 70:x0 + 172] = WHT
     ptext(img, 't[초] × K', 135, y0 + 28, WHT, 11, box=False, center=True)
-    vals = [('n=10바퀴', YEL), ('t=24초', CYA), ('K=600', ORA), ('= 2.5kW', GRN)]
+    vals = [('n=10바퀴', YEL), (f't={T_COUNT}초', CYA), ('K=600', ORA), (f'= {_n(P_KW)}kW', GRN)]
     xs = [44, 106, 166, 222]
     for j in range(q + 1):
         s, col = vals[j]
@@ -954,11 +975,11 @@ def draw_led(cx):
             circle2(img, pled[0], pled[1], r + int(4 * k), hx('ff5a50'), 1)
         burst(img, pled[0], pled[1], k, hx('ff5a50'), r1=18)
     ptext(img, '펄스 LED', pled[0] - 6, pled[1] - 34, WHT, 11, box=True, center=True, border=hx('a22633'))
-    # 에너지 막대: 한 박(0.6초) 동안 6kW → 3,600J = 1Wh가 차오름
+    # 에너지 막대: 한 박(≈0.75초) 동안 4.8kW → 3,600J = 1Wh가 차오름
     x0, y0, w = 22, 330, 226
     panel(img, x0, y0, w, 44)
     f = (cx.ph * 4) % 1.0
-    ptext(img, '6kW × 0.6초', x0 + 6, y0 + 4, hx('8b9bb4'), 11, box=False)
+    ptext(img, f'{_n(P_LED)}kW × {_n(T_LED)}초', x0 + 6, y0 + 4, hx('8b9bb4'), 11, box=False)
     ptext(img, f'{int(round(f * 3600)):d} / 3600 J', x0 + w - 8 - tsize('3600 / 3600 J')[0], y0 + 4, WHT, 11, box=False)
     img[y0 + 20:y0 + 28, x0 + 6:x0 + w - 6] = hx('262b44')
     img[y0 + 20:y0 + 28, x0 + 6:x0 + 6 + int((w - 12) * f)] = ORA

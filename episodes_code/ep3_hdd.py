@@ -4,7 +4,7 @@
 헤드(펨토 슬라이더 0.85 x 0.7 x 0.23mm)는 공기 쿠션 위 약 5nm에 떠서 난다.
 비트: 1.5 Tbit/in², 비트 가로세로비 4 → 비트 길이 약 10.4nm, 트랙 간격 약 41.5nm(수직 자기 기록, 위/아래 = N/S).
 SSD: M.2 2280(22 x 80mm), 낸드 셀은 플로팅 게이트에 전자를 가둬 저장. 움직이는 부품 0개.
-노래: beats/f-hdd 118bpm 14마디. CYCLE_BEATS=4 → slow=1이면 원판 한 바퀴 = 한 마디(1/244 속도)."""
+노래: beats/s-hdd 92bpm 14마디. CYCLE_BEATS=4 → slow=1이면 원판 한 바퀴 = 한 마디(1/313 속도)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -18,11 +18,12 @@ NEXT_TEXT = '다음 원리: 비행기 날개는 왜 접혔다 펴질까?'
 REAL_PERIOD = 1 / 120       # 원판 한 바퀴(7,200rpm)
 CYCLE_BEATS = 4
 
-BEAT = 60 / 118.0
+BEAT = 60 / 92.0
 R_TRACK = 40.0              # 바깥쪽 데이터 트랙 반지름(mm)
 BIT_NM = math.sqrt((25.4e6 ** 2) / 1.5e12 / 4)     # 약 10.37nm
-SLOW_FLY = 320              # 1/78,102 속도: 박마다 표면 0.196mm
-SLOW_BITS = 2 * math.pi * R_TRACK * 1e6 / (4 * BIT_NM)   # 박마다 1비트 → 약 1/14.8억 속도
+SLOW_FLY = 320              # 1/100,174 속도(92bpm): 박마다 표면 0.196mm(박 길이와 무관)
+SLOW_BITS = 2 * math.pi * R_TRACK * 1e6 / (4 * BIT_NM)   # 박마다 1비트 → 약 1/19.0억 속도(92bpm)
+BITS_LABEL = f'1/{4 * BEAT * SLOW_BITS / REAL_PERIOD / 1e8:.1f}억 속도'
 
 TC = {'pl': (40, 110, 190), 'sp': (110, 80, 190), 'arm': (176, 120, 40), 'vcm': (200, 70, 60), 'mag': (60, 90, 190),
       'air': (40, 150, 120), 'bit': (200, 90, 40), 'nand': (40, 140, 90), 'fg': (110, 80, 190)}
@@ -42,7 +43,7 @@ SEGMENTS = [
          caps=[(0, '원판 바깥쪽은', '시속 108km', 'Outer edge: ~108 km/h'),
                (4, '반전! 헤드는 안 닿고', '5nm 떠서 난다', 'Twist: the head flies 5 nm up')],
          tags=[(0, 4, '슬라이더 0.85mm|SLIDER', TC['arm']), (4, 8, '공기 쿠션|AIR BEARING', TC['air'])]),
-    dict(id='bits', bars=3, slow=SLOW_BITS, label='1/14.8억 속도', sub='트랙 확대 · 1칸 = 1비트(약 10nm)',
+    dict(id='bits', bars=3, slow=SLOW_BITS, label=BITS_LABEL, sub='트랙 확대 · 1칸 = 1비트(약 10nm)',
          caps=[(0, '원판엔 아주 작은', '자석이 줄지어 있다', 'Rows of tiny magnets'),
                (4, '쓸 땐 헤드가', 'N·S를 뒤집고', 'Write: flip N or S'),
                (8, '읽을 땐 바뀐 곳을', '1로 읽는다', 'Read: a flip = 1')],
@@ -491,8 +492,8 @@ def draw_real(cx, calm=False):
 # =====================================================================
 def draw_parts(cx):
     t, u, b = cx.t, cx.u, cx.beat
-    k = min(1.0, u / (b * 0.9))
-    kk = 1 - (1 - k) ** 3
+    k = min(1.0, u / (b * 2.0))   # 장 안 카메라 이동: 0→2박(약 1.3초) smoothstep
+    kk = ease(k)
     sh = drift(oshot((12.0 * kk, 9.0 + kk, -6.0 * kk), -45, 30, 150 - 32 * kk, yc=276 - 4 * kk), t, 0.3, 0.2)
     cam = mkcam(sh)
     rot = 2 * math.pi * cx.mt
@@ -642,7 +643,7 @@ def draw_fly(cx):
     t, u, b = cx.t, cx.u, cx.beat
     mt0 = seg_mt0(cx)
     s_mm = (cx.mt - mt0) * 2 * math.pi * R_TRACK
-    k = min(1.0, u / (b * 1.2)); kk = 1 - (1 - k) ** 3
+    k = min(1.0, u / (b * 2.0)); kk = ease(k)   # 0→2박 smoothstep
     e, tg, fv = FSHOT
     sh = drift((e, tg, fv * (1.25 - 0.25 * kk)), t, 0.004, 0.003)
     cam = mkcam(sh)
@@ -732,9 +733,9 @@ BSHOT = oshot((0.0, 0.0, 0.0), 0, 30, 88, yc=292)
 def draw_bits(cx):
     t, u, b = cx.t, cx.u, cx.beat
     s = bits_info(cx)
-    k = min(1.0, u / (b * 1.0))
+    k = min(1.0, u / (b * 2.0))   # 0→2박 smoothstep
     e, tg, fv = BSHOT
-    sh = drift((e, tg, fv * (1.25 - 0.25 * (1 - (1 - k) ** 3))), t, 0.25, 0.18)
+    sh = drift((e, tg, fv * (1.25 - 0.25 * ease(k))), t, 0.25, 0.18)
     cam = mkcam(sh)
     ms, vals = bits_scene(s, cx)
     fr = rend(ms, cam); img = fr.col
@@ -830,9 +831,9 @@ def cell_inset(u, b, beat_since):
 
 def draw_ssd(cx):
     t, u, b = cx.t, cx.u, cx.beat
-    k = min(1.0, u / (b * 1.0))
+    k = min(1.0, u / (b * 2.0))   # 0→2박 smoothstep
     e, tg, fv = SSHOT
-    sh = drift((e, tg, fv * (1.2 - 0.2 * (1 - (1 - k) ** 3))), t, 0.25, 0.18)
+    sh = drift((e, tg, fv * (1.2 - 0.2 * ease(k))), t, 0.25, 0.18)
     cam = mkcam(sh)
     ms = list(cached('ssd', ssd_static))
     ub = u / b

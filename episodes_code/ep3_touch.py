@@ -5,7 +5,7 @@
 전기장 일부를 가져가 그 교차점의 값이 줄어듦 → 위치 계산. 장갑(부도체, 두께만큼 손가락이 멀어짐)·플라스틱 펜은 거의 안 바뀜.
 비교: 감압식(저항막) = 두 막을 눌러 붙임 → 장갑도 됨.
 터치 검사 횟수: 갤럭시 S20 240Hz, 아이폰 X 120Hz.
-노래: beats/f-touch 108bpm 13마디. CYCLE_BEATS=6 → slow=1이면 6줄 한 번 훑기 = 6박(1/800 속도, 240Hz 기준)."""
+노래: beats/s-touch 92bpm 13마디. CYCLE_BEATS=6 → slow=1이면 6줄 한 번 훑기 = 6박(1/939 속도, 240Hz 기준)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -18,6 +18,9 @@ LOOP_MODE = 'cycle'          # 첫 구간(맨손 탭 + 장갑 탭)이 2박 주�
 NEXT_TEXT = '다음 원리: 자전거 기어는 왜 가볍게 해 줄까?'
 REAL_PERIOD = 1 / 240        # 터치 화면 한 번 전체 검사(갤럭시 S20 240Hz)
 CYCLE_BEATS = 6              # slow=1: 한 번 훑기(그림은 6줄) = 6박
+BPM = 92                     # 노래 beats/s-touch
+BEAT = 60 / BPM
+SCAN_SLOW = f'1/{CYCLE_BEATS * BEAT / REAL_PERIOD:.0f} 속도'
 
 TC = {'glass': (40, 120, 190), 'ito': (200, 120, 30), 'oled': (110, 80, 190), 'grid': (40, 140, 90),
       'tx': (220, 110, 30), 'rx': (40, 110, 200), 'finger': (200, 70, 60), 'glove': (150, 40, 60), 'pen': (90, 90, 120),
@@ -37,7 +40,7 @@ SEGMENTS = [
                (4, '손가락이 닿으면', '전기장을 뺏어 간다', 'A finger steals part of the field'),
                (6, '받는 양 줄어듦', '= 터치!', 'Less signal = touch!')],
          tags=[(0, 4, '전기장|ELECTRIC FIELD', TC['tx']), (4, 8, '손가락 = 도체|FINGER = CONDUCTOR', TC['finger'])]),
-    dict(id='scan', bars=3, slow=1, label='1/800 속도', sub='센서 격자 6×6칸 · 유리는 뺌',
+    dict(id='scan', bars=3, slow=1, label=SCAN_SLOW, sub='센서 격자 6×6칸 · 유리는 뺌',
          caps=[(0, '칩이 가로줄마다', '차례로 재 본다', 'Row by row, every crossing'),
                (4, '값이 줄어든 칸이', '손가락 자리!', 'The dip is your finger'),
                (8, '갤럭시 S20은', '1초에 240번!', '240 scans a second (S20)')],
@@ -418,8 +421,12 @@ def draw_layers(cx):
     if k >= 4: lift = 60.0 * snapk((k - 4) + f, 2.5) if k == 4 else 60.0
     act = None
     if k >= 4: act = (k - 4) % 4 - 1
-    if k < 4: sh = drift(blend(SHOT_L0, SHOT_L1, e), cx.t, 0.3, 0.2)
-    else: sh = blend(SHOT_L1, SHOT_L2, (k - 4 + f) / 0.6)
+    # 카메라는 층이 갈라지는 박(1박)에 출발해 2박 동안 smoothstep으로 따라 빠지고, 5번째 박(4)부터 2박 동안 위로 따라감
+    ub = cx.u / cx.beat
+    if k < 4: sh = drift(blend(SHOT_L0, SHOT_L1, (ub - 1) / 2), cx.t, 0.3, 0.2)
+    else:
+        q = ease(min(1.0, max(0.0, (ub - 4) / 2)))
+        sh = drift(blend(SHOT_L1, SHOT_L2, (ub - 4) / 2), cx.t, 0.3 * (1 - q), 0.2 * (1 - q))
     cam = mkcam(sh)
     ms = cached('desk', lambda: backdrop(-0.01)) + stack_meshes(e, lift, act)
     fr = rend(ms, cam); img = fr.col

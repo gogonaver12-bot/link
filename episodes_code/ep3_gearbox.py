@@ -5,7 +5,7 @@
     입력 25 / 카운터 37 (상시 물림), 1단 18/44 = 3.618, 2단 26/36 = 2.049, 3단 32/30 = 1.387, 4단 직결 1.000, 5단 40/22 = 0.814
     모든 쌍 잇수 합 62 → 모듈 2*75/62 ≈ 2.42mm (실제는 헬리컬, 그림은 읽기 쉽게 평기어)
   싱크로: 허브(축에 스플라인) + 슬리브(포크 홈) + 블로커 링(황동, 안쪽 원뿔) + 기어 쪽 원뿔 + 도그 이빨.
-노래: beats/f-gearbox 116bpm 14마디(약 29초). 한 사이클 = 입력축 1바퀴. slow=2 → 1마디에 1바퀴 = 1/103 속도."""
+노래: beats/s-gearbox 84bpm 14마디(40초, 원래 116bpm을 느리게). 한 사이클 = 입력축 1바퀴. slow=2 → 1마디에 1바퀴 = 1/143 속도."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,7 +16,8 @@ ENGINE3 = True
 SCENE_Y = 120
 REAL_PERIOD = 60 / 3000          # 3,000rpm 입력축 1바퀴 = 0.02초
 CYCLE_BEATS = 2                  # slow=1이면 1바퀴 = 2박
-BEAT = 60 / 116.0
+BPM = 84                         # beats/s-gearbox
+BEAT = 60 / BPM
 SLOW_REAL = REAL_PERIOD / (CYCLE_BEATS * BEAT)   # 실제 속도 구간: 사이클 = 0.02초
 NEXT_TEXT = "다음 원리: 손가락 '뚝' 소리의 정체"
 
@@ -665,10 +666,12 @@ def draw_layout(cx):
     # 카메라: 입력축 쪽에서 출력축 쪽으로 옆걸음(트럭)
     k = min(1.0, u / cx.seg_len)
     a_ = SHOT['sideA']; b_ = SHOT['sideB']
-    if u < 0.35 * cx.beat:   # 시작: 위에서 내려오는 짧은 매치 컷
-        cam = cam_lerp(SHOT['iso'], a_, u / (0.35 * cx.beat))
+    # 카메라는 실제 시간으로 부드럽게: 0~2박 위에서 옆으로 내려오고, 2~8박 입력축 → 출력축 옆걸음
+    B = cx.beat
+    if u < 2 * B:
+        cam = cam_lerp(SHOT['iso'], a_, u / (2 * B))
     else:
-        cam = cam_lerp(a_, b_, ease(min(1.0, db / 8.0)))   # 박에 몰린 시간으로(카메라도 박에 맞춰 툭툭)
+        cam = cam_lerp(a_, b_, (u - 2 * B) / (6 * B))
     stage = 0 if db < 2 else (1 if db < 4 else 2)
     hot = {'in'} if stage == 0 else ({'in', 'cs'} | {'c' + g for g in PAIRS}) if stage == 1 else ({'cs'} | {'c' + g for g in PAIRS} | {'m' + g for g in PAIRS})
     fr, A = side_scene(cam, th_in_of(cx), 'N', sleeve_state('N'), hot=hot)
@@ -700,8 +703,8 @@ def draw_free(cx):
     db = db_of(cx); u = cx.u; t = cx.t
     bi = bidx(cx)
     # 박마다 한 칸씩 당겨 들어가는 펀치 줌(박 위에서만 배율이 바뀜)
-    sh = SHOT['side'] if bi < 4 else SHOT['sideC']      # 4박째에 한 번 펀치 줌(박 위)
-    cam = camof(sh)
+    # 4박째에 시작해 2박 동안 부드럽게 당겨 들어감(순간 펀치 줌 대신)
+    cam = cam_lerp(SHOT['side'], SHOT['sideC'], (u - 4 * cx.beat) / (2 * cx.beat)) if u >= 4 * cx.beat else camof(SHOT['side'])
     fr, A = side_scene(cam, th_in_of(cx), 'N', sleeve_state('N'), hot={'m1', 'm2', 'm3', 'm5'} if db >= 4 else None)
     img = fr.col
     t2 = t
@@ -755,8 +758,10 @@ def sync_th_in(sid, db, mt0):
     return 2 * math.pi * rev
 
 def sync_cam(cx, sh):
-    if cx.seg['id'] == 'sync1' and cx.u < 0.45 * cx.beat:
-        return cam_lerp(SHOT['sideC'], sh, cx.u / (0.45 * cx.beat))
+    if cx.seg['id'] == 'sync1' and cx.u < 2 * cx.beat:     # 2박 동안 싱크로 쪽으로 미끄러져 들어감
+        k = ease(cx.u / (2 * cx.beat)); nud = 1.0 * accent(cx)
+        e0 = lerp(SHOT['sideC'][0], sh[0], k); t0 = lerp(SHOT['sideC'][1], sh[1], k)
+        return MCam(e0 + (0, nud, 0), t0 + (0, nud, 0), float(lerp(SHOT['sideC'][2], sh[2], k)))
     nud = 1.0 * accent(cx)
     return MCam(np.asarray(sh[0]) + (0, nud, 0), np.asarray(sh[1]) + (0, nud, 0), sh[2])
 
@@ -843,7 +848,7 @@ def draw_drive(cx):
     g = '1' if sid == 'first' else '5'
     # 카메라: 1단은 입력 → 1단 기어 → 출력으로 힘을 따라감, 5단은 뒤쪽에서 위로 살짝(매치 컷 후 고정)
     if sid == 'first':
-        cam = cam_lerp(SHOT['sideA'], SHOT['sideB'], ease(min(1.0, db / 8.0)))
+        cam = cam_lerp(SHOT['sideA'], SHOT['sideB'], cx.u / (8 * cx.beat))   # 실제 시간으로 8박 내내 부드럽게 옆걸음
     else:
         cam = camof(SHOT['g5'])
     hot = {'in', 'cs', 'c' + g, 'm' + g, 'out'}

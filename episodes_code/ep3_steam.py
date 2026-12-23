@@ -6,25 +6,56 @@
 밸브(안쪽 급기 피스톤 밸브): v = A sin(a + d), A = 80mm(행정 160), 랩 38mm, 리드 6mm → sin d = 44/80.
   v > 38: 앞쪽 실린더에 증기, 뒤쪽 배기 / v < -38: 뒤쪽 증기, 앞쪽 배기.
   배기(칙) = 한 실린더가 바퀴 한 바퀴에 2번, 양쪽 90° 어긋나 바퀴 한 바퀴에 4번 → 사이클 = 바퀴 한 바퀴 = 4박(박마다 칙).
-비트 beats/f-steam 104bpm 12마디. 실제 속도 화면: 한 마디에 바퀴 11바퀴(시속 약 99km, 1초에 칙 19번)라 반복 재생 이음새가 맞음."""
+비트 beats/s-steam 89bpm 12마디. 실제 속도 화면: 한 마디에 바퀴 13바퀴(시속 약 100km, 1초에 칙 19번)라 반복 재생 이음새가 맞음."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
+def path_smooth(keys, x, w=2.0, n=21):
+    """박마다 정한 카메라 자리(keys[i] = i박째)를 꺾은선으로 잇고 w박 폭으로 고르게 평균 → 끊김 없이 흐르는 이동."""
+    K = np.asarray(keys, float); K = K.reshape(len(K), -1); xs = np.linspace(x - w / 2, x + w / 2, n); ii = np.arange(len(K))
+    return np.array([np.interp(xs, ii, K[:, j]).mean() for j in range(K.shape[1])])
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 소리는 어떻게 귀에 들릴까?'
 LOOP_MODE = 'cycle'
-BPM = 104.0
+BPM = 89.0
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 WHEEL_D = 1829.0
 CIRC = math.pi * WHEEL_D                    # 5,746mm
 REAL_PERIOD = CIRC / (100000 / 3.6)          # 시속 100km에서 바퀴 한 바퀴 0.207초
-CYCLE_BEATS = 4                              # slow=1: 바퀴 한 바퀴 = 한 마디 → 1/11 속도
-REAL_REVS = 11                               # 실제 속도 화면: 한 마디에 11바퀴(시속 98.6km)
+CYCLE_BEATS = 4                              # slow=1: 바퀴 한 바퀴 = 한 마디 → 1/13 속도
+REAL_REVS = round(BAR / REAL_PERIOD)          # 실제 속도 화면: 한 마디에 13바퀴(89bpm, 시속 99.7km)
 
 TC = {'fire': (190, 74, 47), 'tube': (215, 118, 67), 'water': (18, 78, 137), 'steam': (90, 105, 136), 'reg': (162, 38, 51),
       'pipe': (58, 68, 102), 'front': (47, 109, 184), 'rear': (104, 56, 108), 'ex': (90, 105, 136), 'rod': (62, 137, 72),
@@ -140,8 +171,8 @@ Y_CLB = YA - 200.0                         # 결합 레버 아래 핀
 Y_CLT = YV + Q_CL / (1 - Q_CL) * (YV - Y_CLB)   # 결합 레버 위 핀(반경봉)
 X_VS = XC - 900.0                          # 밸브 크로스헤드(가운데) x
 U_LEN = X_VS - (XM + L_CR)                 # 유니언 링크 길이
-SLEEPER = REAL_REVS * CIRC / 83            # 침목 간격(한 마디 이동 거리에 83개)
-WIN_SP = 0.25 * REAL_REVS * CIRC / 6       # 벽 창문 간격(벽은 0.25배로 흘러감)
+SLEEPER = REAL_REVS * CIRC / round(83 * REAL_REVS / 11)   # 침목 간격 약 0.76m(한 마디 이동 거리에 98개)
+WIN_SP = 0.25 * REAL_REVS * CIRC / round(6 * REAL_REVS / 11)   # 벽 창문 간격 약 2.7m(벽은 0.25배로 흘러감)
 
 def valve_v(a): return V_A * math.sin(a + V_D)
 def crosshead_x(a): return XM + R_CR * math.cos(a) + math.sqrt(L_CR ** 2 - (R_CR * math.sin(a)) ** 2)
@@ -549,6 +580,13 @@ def drift(sh, t, ax=30.0, ay=20.0):
 def cam_lerp(a, b, k):
     return (tuple(lerp(a[0], b[0], k)), tuple(lerp(a[1], b[1], k)), float(lerp(a[2], b[2], k)))
 def camof(sh): return Cm(sh[0], sh[1], sh[2])
+def us(sh): return (tuple(np.asarray(sh[0], float) * US), tuple(np.asarray(sh[1], float) * US), sh[2])
+def gcm(a, b, k):
+    """Cm 단위로 a→b 연속 이동(smoothstep, 끝점은 원래 도트 카메라)."""
+    return glide_cam(us(a), us(b), k)
+def zoom_shot(sh, f):
+    return (sh[0], sh[1], 2 * math.degrees(math.atan(math.tan(math.radians(sh[2]) / 2) * f)))
+def sdb(cx): return cx.u / cx.beat   # 카메라용 매끈한 박(박 강세로 몰리지 않음)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
 
@@ -757,7 +795,7 @@ def draw_real(cx, calm=False):
         if j == 0: fr0 = fr
     fr0.col = acc / NS
     bg_dots(fr0, cx.t)
-    # 칙: 한 마디에 44번(1초에 19번) → 연기 줄기
+    # 칙: 한 마디에 52번(1초에 19번) → 연기 줄기
     dt = BAR / (4 * REAL_REVS)
     k1 = math.floor(u / dt)
     births = [(k1 - j) * dt for j in range(0, 22)]
@@ -799,8 +837,7 @@ def draw_boiler(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['boiler']; a_ = accent(cx); bi = bidx(cx)
     # 카메라: 화실에서 연관을 따라 연기실 쪽으로 박마다 한 걸음(돌리)
     i = min(7, int(db)); f = db - i
-    k = (i + eo(f, 2.4)) / 8.0
-    sh = cam_lerp(SHOT['boilA'], SHOT['boilB'], eo(k * 1.15, 1.6))
+    sh = cam_lerp(SHOT['boilA'], SHOT['boilB'], ease(sdb(cx) / 7))   # 박마다 한 걸음씩 툭 대신 0~7박 동안 계속 미끄러짐
     cam = Cm(*drift(sh, t, 12, 8)[:2], fov=sh[2])
     a = crank_a(cx)
     fr = base_frame(cx, cam, a, cut='boiler')
@@ -842,8 +879,7 @@ STEAM_PATH = [(XDOME, 3820, -60), (XDOME, 3330, -60), (BX1 + 300, 3330, -60), (B
               (XC - 250, YB - 100, 820), (XC - 50, YV + 190, ZC), (XC, YV, ZC)]
 def draw_path(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['path']; a_ = accent(cx); bi = bidx(cx)
-    k = eo(min(1.0, db / 3.2), 1.8)
-    sh = cam_lerp(SHOT['pathA'], SHOT['pathB'], k)
+    sh = cam_lerp(SHOT['pathA'], SHOT['pathB'], ease(sdb(cx) / 3))   # 0~3박 동안 천천히
     cam = Cm(*drift(sh, t, 12, 8)[:2], fov=sh[2])
     a = crank_a(cx)
     fr = base_frame(cx, cam, a, cut='boiler')
@@ -926,11 +962,19 @@ def fills(a):
 def draw_valve(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['valve']; a_ = accent(cx); bi = bidx(cx)
     a = crank_a(cx)
-    if db >= 8: return draw_blast(cx, a, db, a_, bi)
+    if db >= 8:
+        img = draw_blast(cx, a, db, a_, bi)
+        # 같은 구간 안에서 단면 → 블라스트관 장면으로 바뀜: 컷 대신 장면 사이와 같은 확대 넘어가기(0.8초)
+        p = (sdb(cx) - 8) * cx.beat / 0.8
+        if p < 1 and not cx.state.get('_in_glide'):
+            import dp3_core
+            cx.state['_in_glide'] = True
+            try: prev = cx.ep._scene(cx.seg['t0'] + 8 * cx.beat - 1e-3, cx.fi, cx.state)[0]
+            finally: cx.state['_in_glide'] = False
+            tg = cx.tag_xy; img = dp3_core.glide_mix(prev, np.asarray(img, float), max(0.0, p)); cx.tag_xy = tg
+        return img
     # 카메라: 단면을 정면으로, 박마다 조금씩 다가감(밀어 넣기)
-    sh = SHOT['valve']
-    zoom = 1 - 0.012 * min(db, 8)
-    cam = Cm(*drift(sh, t, 6, 4)[:2], fov=sh[2] * zoom)
+    cam = gcm(drift(SHOT['valve'], t, 6, 4), drift(zoom_shot(SHOT['valve'], 1 - 0.012 * 8), t, 6, 4), sdb(cx) / 8)   # 박마다 툭 대신 0~8박 동안 천천히 밀어 넣기
     sec = cached('csec', lambda: cyl_section(0))
     fl, (f, r, v) = fills(a)
     ms = cached('track', track_static) + sleepers(travel(cx)) + backdrop(travel(cx)) + loco(a, 'sect', far_side=False) + sec + fl
@@ -980,8 +1024,7 @@ def draw_valve(cx):
 def draw_blast(cx, a, db, a_, bi):
     """반전: 칙마다 블라스트관이 쏘는 증기가 연기실 공기를 빨아내 불까지 끌어당김."""
     t = cx.t
-    sh = SHOT['blast']
-    cam = Cm(*drift(sh, t, 10, 6)[:2], fov=sh[2] * (1 - 0.01 * (db - 8)))
+    cam = gcm(drift(SHOT['blast'], t, 10, 6), drift(zoom_shot(SHOT['blast'], 0.96), t, 10, 6), (sdb(cx) - 8) / 4)   # 8~12박 천천히
     fr = base_frame(cx, cam, a, cut='boiler')
     q = 4 * cx.mt; frac = q - math.floor(q)
     jet = math.exp(-frac * 3.0)                       # 칙 직후 강함
@@ -1018,7 +1061,7 @@ def draw_drive(cx):
     # 카메라: 실린더에서 바퀴 쪽으로 힘을 따라 박마다 한 칸(첫 마디), 둘째 마디는 밸브 장치를 따라 되돌아감
     i = min(7, int(db)); f = db - i
     keys = [5700, 5200, 4400, 3500, 2900, 3300, 3900, 4500, 5000]
-    xk = keys[i] + (keys[i + 1] - keys[i]) * eo(f, 2.4)
+    xk = float(path_smooth(keys, sdb(cx))[0])   # 박마다 툭 대신 힘을 따라 계속 흐름(2박 폭 평균)
     sh = drive_shot(xk)
     cam = Cm(*drift(sh, t, 10, 6)[:2], fov=sh[2])
     a = crank_a(cx)

@@ -4,7 +4,7 @@
   장치: 버튼 막대(플런저) 아래 톱니 8개, 회전 캠의 돌기 4개, 몸통 안 홈 기둥 4개(긴 홈 4 + 기둥 끝 짧은 홈 4)
   → 멈춤 자리 8칸(45°마다), 딸깍 한 번에 캠이 1/8바퀴(45°). 심 나오는 길이(행정) 3.5mm.
   (구조: pens.com 'parts of a pen' 캠의 홈·비탈·턱, US 3,051,132 깊은 홈과 얕은 턱이 번갈아 있는 회전 걸쇠)
-비트: beats/f-pen 120bpm 14마디(박 0.5초). CYCLE_BEATS=4(한 사이클 = 한 마디), 모든 구간 1마디."""
+비트: beats/s-pen 84bpm 14마디(박 0.714초). CYCLE_BEATS=4(한 사이클 = 한 마디), 모든 구간 1마디."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -13,11 +13,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
-REAL_PERIOD = 2.0      # 실제 속도 구간: 한 마디(2초)에 4번 딸깍
 CYCLE_BEATS = 4
+BPM = 84               # 노래 beats/s-pen
+BEAT = 60 / BPM
+REAL_PERIOD = CYCLE_BEATS * BEAT   # 실제 속도 구간: 한 마디(2.86초)에 4번 딸깍(딸깍 동작은 실제 0.12초)
+PRESS_S = 0.1          # 실제 누름 약 0.1초(가정)
 LOOP_MODE = 'cycle'
 NEXT_TEXT = '다음 원리: 냉장고는 차가움을 어떻게 만들까?'
-SLOW = '1/10 속도'     # 실제 누름 약 0.1초(가정)를 2박(1초)으로 → 1/10
+SLOW = f'1/{2 * BEAT / PRESS_S:.0f} 속도'     # 누름 0.1초를 2박(1.43초)으로 → 1/14
 
 TC = {'plunger': (90, 110, 150), 'cam': (200, 100, 30), 'spline': (40, 100, 190), 'spring': (100, 110, 130),
       'out': (50, 150, 70), 'in': (200, 60, 60), 'ball': (60, 130, 190), 'ink': (40, 80, 170), 'latch': (150, 80, 170),
@@ -648,9 +651,11 @@ def mech_cam(db_or_u, ppu=8.0, yc=104.0, ax=0.25, ay=0.15):
 def draw_parts(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = rest(0)
-    ppu = 1.75 + (7.0 - 1.75) * eo(db / 0.7, 2.0) if db < 0.7 else 7.0
-    yc = 62.0 + (98.0 - 62.0) * eo(db / 0.7, 2.0) if db < 0.7 else 98.0
-    xo = WHOLE_X * (1 - eo(db / 0.7, 2.0)) if db < 0.7 else 0.0
+    # 펜 전체 → 노크 부분 확대: 0.7박에 휙 하던 것을 2박 동안 smoothstep(확대는 배율이 고르게 늘도록 로그로)
+    kz = sm(cx.u / (2 * cx.beat))
+    ppu = 1.75 * (7.0 / 1.75) ** kz
+    yc = 62.0 + (98.0 - 62.0) * kz
+    xo = WHOLE_X * (1 - kz)
     dx, dy = drift(db * 0.5, 0.2, 0.15)
     cam = mkcam((xo + dx, yc + dy, 0.0), 0, EL, ppu, lift=LIFT)
     fr, img = scene(cam, st, t=t, spring=True)
@@ -867,7 +872,9 @@ def draw_tip(cx):
 def draw_tip2(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     lift = 0.0 if db < 2.0 else 0.6 * eo((db - 2.0) / 0.5)
-    fr, img, cam, b = tip_scene(cx, db if db < 2.0 else 2.0, 26.0, 2.6, t, lift_pen=lift)
+    # tip(60칸/cm)과 한 장면으로 이어짐: 경계에서 휙 빠지던 것을 2박 동안 천천히 빠짐
+    kz = sm(cx.u / (2 * cx.beat))
+    fr, img, cam, b = tip_scene(cx, db if db < 2.0 else 2.0, 60.0 * (26.0 / 60.0) ** kz, 0.75 + (2.6 - 0.75) * kz, t, lift_pen=lift)
     ball_marks(img, cam, b, -min(db, 2.0) * 1.7)
     # 잉크 흐름(중력)
     if db < 2.0:
@@ -973,7 +980,7 @@ def draw_recap(cx):
     # 빠른 한 번 딸깍: 2박 동안 누름(0~0.5박)+뗌(0.5~1.5박)
     ph2 = min(2.0, ph / 0.75)
     st = click(n0, ph2)
-    x0c = 0.6 * PITCH + PITCH * min(1.0, db / 4.0)
+    x0c = 0.6 * PITCH + PITCH * sm(cx.u / (4 * cx.beat))   # 한 마디 동안 부드럽게 옆으로(박마다 몰리지 않게)
     img, X, Y = unrolled_frame(cx, st, x0c, a=a, t=t)
     lx, ly = X(st['x']), Y(st['Lt'] - 1.3)
     labs = ['누름', '돌기', '턱' if n0 == 0 else '쑥']

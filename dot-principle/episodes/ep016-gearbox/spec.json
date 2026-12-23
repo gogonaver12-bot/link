@@ -5,12 +5,12 @@
  "series": "자동차 속",
  "episode_module": "ep3_gearbox",
  "song": {
-  "bpm": 116.0,
+  "bpm": 84,
   "bars": 14,
   "style": "drive",
   "seed": 650,
   "use_shared_beat": true,
-  "from": "beats/f-gearbox"
+  "from": "beats/s-gearbox"
  },
  "thumb": {
   "frame": 520,
@@ -79,9 +79,9 @@
    "calc": "3.625"
   },
   {
-   "claim": "느린 화면 1/103 속도 (입력축 1바퀴 = 4박, 116bpm)",
+   "claim": "느린 화면 1/143 속도 (입력축 1바퀴 = 4박, 84bpm)",
    "source": "계산",
-   "calc": "(4*60/116)/(60/3000)"
+   "calc": "(4*60/84)/(60/3000)"
   }
  ],
  "tags": [

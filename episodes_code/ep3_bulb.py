@@ -4,8 +4,8 @@
   60W 필라멘트: 텅스텐 이중 코일, 펴면 약 580mm · 지름 0.046mm (120V 기준), 감긴 길이 약 2cm, 온도 약 2,780K(≈2,500℃)
   안쪽: 유리 스템(플레어·프레스), 도입선 2개, 유리 막대 + 몰리브덴 지지선 2개, 아르곤(+질소) 약 0.7기압
   A60 LED 전구: 같은 지름 60mm, 높이 약 110mm, 위 반은 젖빛 덮개, 아래는 방열 몸통, 둥근 알루미늄 기판(지름 약 50mm) 위 2835 칩 12개, 몸통 속 구동 회로
-비트: beats/ep007-bulb 84bpm 10마디(박 0.714초), 킥 없는 잔잔한 곡. CYCLE_BEATS=2: 60Hz 교류 한 주기 = 2박(반 주기 = 1박, 박마다 전류 방향 반전).
-느린 화면: 2박(1.4286초) / (1/60초) = 약 86배 → '1/86 속도'."""
+비트: beats/s-bulb 72bpm 10마디(박 0.833초, 원래 84bpm을 느리게), 킥 없는 잔잔한 곡. CYCLE_BEATS=2: 60Hz 교류 한 주기 = 2박(반 주기 = 1박, 박마다 전류 방향 반전).
+느린 화면: 2박(1.6667초) / (1/60초) = 100배 → '1/100 속도'(dp_core가 자동 계산)."""
 import numpy as np, math, sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -561,7 +561,7 @@ def draw_parts(cx):
     return img
 
 # =====================================================================
-# 3. 전자 충돌 → 열 → 빛 (확대경, 1/86 속도)
+# 3. 전자 충돌 → 열 → 빛 (확대경, 72bpm에서 1/100 속도)
 # =====================================================================
 def lattice_inset(cx, R):
     S = 2 * R + 6; c = S / 2
@@ -872,8 +872,9 @@ def phos_inset(cx, R):
 
 def draw_led(cx):
     a = accent(cx); b = wb(cx); nb = cx.u / cx.beat
+    # 3박째부터 2박 동안 칩 쪽으로 천천히 미끄러져 다가감(컷 대신 이어지는 이동)
+    cam = camof(SHOT['led']) if nb < 3 else cam_blend(SHOT['led'], SHOT['ledb'], (nb - 3) / 2.0)
     if nb < 3:
-        cam = camof(SHOT['led'])
         fr = led_scene(cam)
         img = fr.col
         # 박마다 칩이 하나씩 켜짐 → 3박째 다 켜짐
@@ -885,7 +886,6 @@ def draw_led(cx):
         dx, dy = P2(cam, (0, 40, 0)); callout(img, '구동 회로', 64, 372, dx, dy, hx('63c74d'))
         sx, sy = P2(cam, (-27, 52, 0)); callout(img, '방열 몸통', 56, 198, sx, sy, hx('c0cbdc'))
     else:
-        cam = camof(SHOT['ledb'])
         fr = led_scene(cam)
         img = fr.col
         led_glow(img, fr, 0.7 + 0.3 * a)

@@ -2,7 +2,7 @@
   28-410 펌프: 목 바깥지름 28mm, 하우징 바깥 14mm / 안 12mm, 행정 16mm → 한 번 π·6²·16 = 1,810mm³ ≈ 1.8mL
   아래 문 = 구슬 체크 밸브(구슬 지름 4mm), 위 문 = 줄기(스템) 밸브(피스톤과 스템 머리 사이 틈), 빨대 바깥 5.3mm
   (구슬 4mm·빨대 5.3mm: 시판 로션 펌프 도면, 토출 0.5~4mL: O.Berk)
-비트: beats/f-soap-pump 96bpm 11마디(박 0.625초). CYCLE_BEATS=4(한 사이클 = 한 마디), 모든 구간 1마디."""
+비트: beats/s-soap-pump 72bpm 11마디(박 0.833초, 원래 96bpm을 느리게). CYCLE_BEATS=4(한 사이클 = 한 마디), 모든 구간 1마디."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -11,16 +11,20 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 90           # 장면을 위로: 보이는 원본 y 160~450(최종 570~1440)
-REAL_PERIOD = 1.0      # 실제로 한 번 누르고 떼는 데 약 1초(누름 0.5초 + 뗌 0.5초). 느린 화면은 누름만 4박(2.5초) → 1/5
+REAL_PERIOD = 60 / 72  # 실제로 한 번 누르고 떼는 데 약 0.8초(1박에 한 번, 비트 싱크 유지). 느린 화면은 누름만 4박(3.33초) → 1/7
 CYCLE_BEATS = 4
+BPM = 72               # beats/s-soap-pump
+BEAT = 60 / BPM
+REAL_PRESS = 0.5       # 실제 누름 약 0.5초
+SLOW_REAL = REAL_PERIOD / (CYCLE_BEATS * BEAT)   # 실제 속도 구간: 사이클 = 한 번 누르고 떼기 = 1초
 NEXT_TEXT = '다음 원리: 재봉틀은 실을 어떻게 묶을까?'
-SLOW = '1/5 속도'
+SLOW = f'1/{round(CYCLE_BEATS * BEAT / REAL_PRESS)} 속도'   # 누름 0.5초를 4박으로
 
 TC = {'head': (200, 90, 40), 'spring': (90, 100, 130), 'piston': (200, 50, 60), 'ball': (40, 110, 200),
       'press': (200, 60, 90), 'push': (180, 70, 150), 'ret': (60, 130, 90), 'suck': (30, 120, 200),
       'air': (110, 100, 140), 'calc': (200, 150, 30)}
 SEGMENTS = [
-    dict(id='real', bars=1, label='실제 속도', sub='로션 펌프 절개도 · 실제 비율',
+    dict(id='real', bars=1, slow=SLOW_REAL, label='실제 속도', sub='로션 펌프 절개도 · 실제 비율',
          caps=[(0, '펌프 한 번에', '약 2mL 쭉!', 'One press = about 2 mL')]),
     dict(id='parts', bars=1, label='구조', sub='반으로 자른 펌프',
          caps=[(0, '속은 작은 주사기', '+ 문이 두 개', 'A tiny syringe + two valves')],
@@ -60,8 +64,7 @@ SEGMENTS = [
 ]
 SFX = {
     # 펌프 소리 성격: 딸깍(머리 바닥 닿음) → 쉬익(비누 짜짐) → 똑(구슬 앉음) → 휙(빨아올림). 저음(clunk·hit)은 박 위에만.
-    'real': [(0.0, 'clunk', 0.7), (0.02, 'click', 1.0), (0.06, 'hiss', 0.9), (0.25, 'tick', 0.9), (0.28, 'whoosh', 0.5),
-             (0.5, 'clunk', 0.7), (0.52, 'click', 1.0), (0.56, 'hiss', 0.9), (0.75, 'tick', 0.9), (0.78, 'whoosh', 0.5)],
+    'real': [(0.0, 'clunk', 0.7), (0.04, 'click', 1.0), (0.12, 'hiss', 0.9), (0.5, 'tick', 0.9), (0.56, 'whoosh', 0.5)],   # 사이클 = 실제 1번(1초)
     'parts': [(0.0, 'tick', 0.8), (0.25, 'tick', 0.8), (0.5, 'tick', 0.8), (0.75, 'tick', 0.8)],
     'press': [(0.0, 'click', 1.0), (0.25, 'clunk', 0.7), (0.5, 'hiss', 0.9), (0.75, 'hiss', 0.8)],
     'release': [(0.0, 'click', 0.7), (0.25, 'tick', 1.0), (0.5, 'whoosh', 0.9), (0.75, 'whoosh', 0.7)],
@@ -152,7 +155,7 @@ def release(f, st=None):
     return st
 
 def real_state(x):
-    """x: 0~2 (박). 한 번 = 2박: 0~0.5 누름, 0.5~1 누른 채, 1~1.7 뗌, 방울은 1~1.9 사이 떨어져 손바닥에 스밈."""
+    """x: 0~2 (한 칸 = 실제 0.5초). 한 번 = 2칸(1초): 0~0.5 누름, 0.5~1 누른 채, 1~1.7 뗌, 방울은 1~1.9 사이 떨어져 손바닥에 스밈."""
     if x < 0.5: st = press(eo(x / 0.5, 2.0))
     elif x < 1.0: st = press(1.0); st['flow_stem'] = 0.0
     else:
@@ -460,6 +463,35 @@ def drift(sh, t, ax=0.5, ay=0.35):
     return (tuple(np.asarray(e) + o), tuple(np.asarray(tg) + o), fv)
 def cam_lerp(a, b, k):
     return (tuple(lerp(a[0], b[0], k)), tuple(lerp(a[1], b[1], k)), float(lerp(a[2], b[2], k)))
+def smooth_cam(sa, sb, k, W=270, H=480):
+    """샷 sa → sb (eye, target, fov) 사이를 부드럽게(ease-in-out).
+    끝점은 도트 각도(45° 계단)·0.5칸 배율로 맞춘 카메라 그대로, 그 사이는 각도·배율·위치를 연속으로 보간한
+    정사영 카메라(스냅 없음)라 각도가 한 프레임에 툭 바뀌거나 배율이 계단처럼 튀지 않음."""
+    k = ease(k)
+    ca = Cam(sa[0], sa[1], fov=sa[2], W=W, H=H)
+    if k <= 0: return ca
+    cb = Cam(sb[0], sb[1], fov=sb[2], W=W, H=H)
+    if k >= 1: return cb
+    if not ca.ortho or not cb.ortho: return cam_blend(sa, sb, k)
+    da = ca.eye - ca.target; db = cb.eye - cb.target
+    ra = float(np.linalg.norm(da)); rb = float(np.linalg.norm(db))
+    ya, ea = math.atan2(da[0], da[2]), math.asin(max(-1.0, min(1.0, da[1] / ra)))
+    yb, eb = math.atan2(db[0], db[2]), math.asin(max(-1.0, min(1.0, db[1] / rb)))
+    y = ya + ((yb - ya + math.pi) % (2 * math.pi) - math.pi) * k; el = ea + (eb - ea) * k
+    d = np.array([math.sin(y) * math.cos(el), math.sin(el), math.cos(y) * math.cos(el)])
+    o = ca.ortho * (cb.ortho / ca.ortho) ** k
+    tg = ca.target * (1 - k) + cb.target * k; r = ra + (rb - ra) * k
+    c = Cam(tg + d * r, tg, ortho=o, W=W, H=H)
+    c.off = ca.off * (1 - k) + cb.off * k
+    return c
+
+def glide_cam(a, b, u, beat, nb=2):
+    """glide_sh와 같은 시간표로 카메라를 만듦: 각도·배율도 연속으로(smooth_cam)."""
+    return smooth_cam(a, b, u / (nb * beat)) if u < nb * beat else Cam(b[0], b[1], fov=b[2])
+
+def glide_sh(a, b, u, beat, nb=2):
+    """박(u=0)에서 시작해 nb박(기본 2박 = 1.7초) 동안 a → b로 부드럽게(ease-in-out), 그 뒤 b. 실제 시간 u 기준(박 몰림 없음)."""
+    return cam_lerp(a, b, ease(u / (nb * beat))) if u < nb * beat else b
 LIGHT2 = np.array([0.35, 0.75, 0.55]); LIGHT2 = LIGHT2 / np.linalg.norm(LIGHT2)
 SCL = Sc(0.1)
 def rend(ms, cam): return render([m.xf(SCL) for m in ms if m is not None], cam, M, bg=BG, light=LIGHT2)
@@ -520,28 +552,29 @@ def headp(cam, st):
 # =====================================================================
 def draw_real(cx):
     u, t = cx.u, cx.t
-    x = (u / cx.beat) % 2.0
+    hq = u / (REAL_PERIOD / 2)          # 실제 시간: 한 번 누르고 떼기 = REAL_PERIOD(1초) = x 2칸
+    x = hq % 2.0
     st = real_state(x)
     cam = Cam(*drift(SHOT['iso'], t, 0.5, 0.3)[:2], fov=SHOT['iso'][2])
     fr, img = scene(cam, st, t=t)
     flows(img, cam, st, u * 1.6)
-    a = accent(cx); bi = int(u / cx.beat + 1e-6) % 4
-    if bi % 2 == 0:
+    bi = int(hq + 1e-6) % 2; a = math.exp(-((hq % 1.0) * REAL_PERIOD / 2) / 0.09)   # 누름·뗌 순간마다 퐁
+    if bi == 0:
         hx_, hy_ = headp(cam, st); pop(img, hx_ - 14, hy_ - 4, 1 - a)
     else:
         px, py = P2(cam, (NOZ_X1 + 5, PALM_TOP + 3, 0)); pop(img, px, py, 1 - a)
     # 계수기: 나온 양(mL)
     ml = DOSE * (st['blob'] if st['blob'] > 0 else (1.0 if 0 <= st['drop'] < 1 else 0.0))
     ptext(img, f'{ml:.1f}mL', 214, 182, PINK, 15, box_=True, center=True, border=PINK_DK)
-    ptext(img, f'{int(u / (2 * cx.beat)) % 2 + 1}번째', 52, 182, hx('fee761'), 12, box_=True, center=True, border=hx('a8780e'))
+    ptext(img, f'{int(hq / 2) % 2 + 1}번째', 52, 182, hx('fee761'), 12, box_=True, center=True, border=hx('a8780e'))
     cx.tag_xy = None
     return img
 
 def draw_parts(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = rest()
-    sh = cam_lerp(SHOT['iso'], SHOT['side'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['side']
-    cam = Cam(*drift(sh, t, 0.3, 0.2)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['iso'], SHOT['side'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['iso'], t, 0.3, 0.2), drift(SHOT['side'], t, 0.3, 0.2), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t)
     sel = [(38, 39), None, (35, 37), (33,)][bi]
     if sel: outline_obj(img, fr, list(sel), hx('fee761'))
@@ -559,8 +592,8 @@ def draw_parts(cx):
 def draw_press(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = press(db / 4.0)
-    sh = cam_lerp(SHOT['side'], SHOT['head'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['head']
-    cam = Cam(*drift(sh, t, 0.15, 0.1)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['side'], SHOT['head'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['side'], t, 0.15, 0.1), drift(SHOT['head'], t, 0.15, 0.1), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t, palm=False)
     flows(img, cam, st, db * 0.9)
     bx, by = ballp(cam, st); gx, gy = gapp(cam, st)
@@ -599,8 +632,8 @@ def draw_valves(cx):
     x = db % 2.0
     st = press(x) if x < 1.0 else release(x - 1.0)
     st['drop'] = -1.0; st['blob'] = 0.0
-    sh = cam_lerp(SHOT['head'], SHOT['chamber'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['chamber']
-    cam = Cam(*drift(sh, t, 0.08, 0.05)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['head'], SHOT['chamber'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['head'], t, 0.08, 0.05), drift(SHOT['chamber'], t, 0.08, 0.05), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t, finger=False, palm=False)
     flows(img, cam, st, db * 0.9)
     bx, by = ballp(cam, st); gx, gy = gapp(cam, st)
@@ -627,8 +660,8 @@ def draw_noball(cx):
         st = press(min(1.0, max(0.0, (f - 0.15) / 1.85)))
         if f < 0.3: st['ball_y'] = 124.0 - (124.0 - BALL_Y0) * (f / 0.3) ** 2; st['noball'] = True; st['flow_stem'] = 0.0
     st['drop'] = -1.0
-    sh = cam_lerp(SHOT['chamber'], SHOT['twist'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['twist']
-    cam = Cam(*drift(sh, t, 0.1, 0.08)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['chamber'], SHOT['twist'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['chamber'], t, 0.1, 0.08), drift(SHOT['twist'], t, 0.1, 0.08), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t, finger=db >= 0.0, palm=False)
     flows(img, cam, st, db * 0.9)
     bx, by = P2(cam, (0, BALL_Y0, 0)); x, y = tip(cam, st)
@@ -673,8 +706,8 @@ def prime_state(db):
 def draw_prime(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     st = prime_state(db)
-    sh = cam_lerp(SHOT['twist'], SHOT['head'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['head']
-    cam = Cam(*drift(sh, t, 0.12, 0.08)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['twist'], SHOT['head'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['twist'], t, 0.12, 0.08), drift(SHOT['head'], t, 0.12, 0.08), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t, palm=False)
     flows(img, cam, st, db * 0.9)
     x, y = tip(cam, st)
@@ -706,8 +739,8 @@ def draw_volume(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     if db < 2.0:
         st = press(min(1.0, db / 1.6)); st['drop'] = -1.0
-        sh = cam_lerp(SHOT['head'], SHOT['chamber'], eo(db / 0.6, 2.0)) if db < 0.6 else SHOT['chamber']
-        cam = Cam(*drift(sh, t, 0.08, 0.05)[:2], fov=sh[2])
+        sh = glide_sh(SHOT['head'], SHOT['chamber'], cx.u, cx.beat)
+        cam = glide_cam(drift(SHOT['head'], t, 0.08, 0.05), drift(SHOT['chamber'], t, 0.08, 0.05), cx.u, cx.beat)
         fr, img = scene(cam, st, t=t, finger=False, palm=False)
         # 행정 16mm 원기둥(노랑 틀) + 치수
         x0, ya = P2(cam, (-BORE_R, PB0, 0)); x1, yb = P2(cam, (BORE_R, PB0 - STROKE, 0))
@@ -732,15 +765,16 @@ def draw_volume(cx):
     else:
         f = db - 2.0
         st = rest(); st['LV'] = LV0 - 30.0 * eo(f / 1.8)
-        sh = cam_lerp(SHOT['chamber'], SHOT['wide'], eo(f / 0.6, 2.0)) if f < 0.6 else SHOT['wide']
-        cam = Cam(*drift(sh, t, 0.3, 0.2)[:2], fov=sh[2])
+        sh = glide_sh(SHOT['chamber'], SHOT['wide'], cx.u - 2 * cx.beat, cx.beat)   # 2박째부터 2박 동안 물러남
+        cam = glide_cam(drift(SHOT['chamber'], t, 0.3, 0.2), drift(SHOT['wide'], t, 0.3, 0.2), cx.u - 2 * cx.beat, cx.beat)
         fr, img = scene(cam, st, t=t, finger=False, palm=False)
         n = int(138 * eo(f / 1.8))
         ptext(img, f'{n}번', 214, 214, hx('fee761'), 15, box_=True, center=True, border=hx('a8780e'))
         ptext(img, '250mL ÷ 1.8mL', 214, 186, hx('c0cbdc'), 11, box_=True, center=True)
-        xl, yl = P2(cam, (26.0, st['LV'], 0)); img[int(yl), int(xl) + 2:int(xl) + 12] = PINK_HI
+        xl, yl = P2(cam, (26.0, st['LV'], 0))
+        if 0 <= yl < img.shape[0] and 0 <= xl < img.shape[1] - 12: img[int(yl), int(xl) + 2:int(xl) + 12] = PINK_HI   # 카메라가 물러나는 중엔 화면 밖일 수 있음
         spots = {2: P2(cam, (0, st['LV'], 0)), 3: (214, 222)}
-        px, py = spots[bi]; pop(img, px, py, 1 - a)
+        px, py = spots[min(3, max(2, bi))]; pop(img, px, py, 1 - a)   # 박 경계 부동소수 오차로 bi가 1로 읽혀도 안전하게
     cx.tag_xy = (8, 380)
     return img
 
@@ -750,8 +784,8 @@ def draw_last(cx):
     wob = 0.9 * math.sin(db * math.pi * 2.0)
     st['LV'] = 3.6 + (0.5 * wob if db < 2.0 else 0.0)
     st['TL'] = TUBE_END + 0.6
-    sh = cam_lerp(SHOT['wide'], SHOT['tube'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['tube']
-    cam = Cam(*drift(sh, t, 0.1, 0.06)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['wide'], SHOT['tube'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['wide'], t, 0.1, 0.06), drift(SHOT['tube'], t, 0.1, 0.06), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t, finger=False, palm=False)
     # 빨대 속: 비누 덩이와 공기가 번갈아 올라감(2D)
     if db < 2.0:
@@ -780,8 +814,8 @@ def draw_recap(cx):
     t = cx.t; db = seg_db(cx); bi = seg_bi(cx); a = accent(cx)
     if db < 2.0: st = press(db / 2.0); st['drop'] = -1.0
     else: st = release((db - 2.0) / 2.0); st['drop'] = min(1.0, (db - 2.0) / 1.6)
-    sh = cam_lerp(SHOT['tube'], SHOT['side'], eo(db / 0.7, 2.0)) if db < 0.7 else SHOT['side']
-    cam = Cam(*drift(sh, t, 0.3, 0.2)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['tube'], SHOT['side'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['tube'], t, 0.3, 0.2), drift(SHOT['side'], t, 0.3, 0.2), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t)
     flows(img, cam, st, db * 0.9)
     hx_, hy_ = headp(cam, st)
@@ -799,8 +833,8 @@ def draw_recap(cx):
 def draw_end(cx):
     t = cx.t; db = seg_db(cx); a = accent(cx)
     st = rest()
-    sh = cam_lerp(SHOT['side'], SHOT['iso'], eo(db / 0.6, 2.0)) if db < 0.6 else SHOT['iso']
-    cam = Cam(*drift(sh, t, 0.5, 0.3)[:2], fov=sh[2])
+    sh = glide_sh(SHOT['side'], SHOT['iso'], cx.u, cx.beat)
+    cam = glide_cam(drift(SHOT['side'], t, 0.5, 0.3), drift(SHOT['iso'], t, 0.5, 0.3), cx.u, cx.beat)
     fr, img = scene(cam, st, t=t)
     hx_, hy_ = headp(cam, st)
     if a > 0.2: star(img, hx_ - 14, hy_ - 4, 2 + 4 * a)

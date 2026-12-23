@@ -1,60 +1,177 @@
 {
-  "id": "ep028-fridge",
-  "topic": "냉장고는 차가움을 어떻게 만들까? (압축기·응축기·모세관·증발기, 증기 압축 냉동 사이클)",
-  "group": "집 속",
-  "series": "원리 #28 · 집 속",
-  "episode_module": "ep3_fridge",
-  "song": {"bpm": 92, "bars": 11, "style": "calm", "seed": 109, "use_shared_beat": true, "from": "beats/f-fridge"},
-  "thumb": {"frame": 690, "line1": "냉장고 뒤는", "line2": "왜 따뜻할까?"},
-  "title": "냉장고는 차가움을 만들까? 영하 25도의 비밀 | 원리 #28",
-  "description": [
-    "다음 편: 하드디스크는 사진을 어디에 새길까?",
-    "",
-    "냉장고 속 관에는 냉매(요즘 가정용은 대부분 R600a, 이소부탄)가 한 바퀴 돌고 있어요.",
-    "① 압축기: 기계실의 검은 통 속 피스톤이 1초에 약 58번 기체를 꾹 눌러 뜨겁고 압력 높은 기체로 만듭니다.",
-    "② 응축기: 냉장고 뒷면(또는 옆·바닥)의 꼬불꼬불한 관에서 그 열을 방 공기로 버리고, 열을 잃은 기체는 액체가 됩니다.",
-    "③ 모세관: 안지름 1mm도 안 되는 아주 가는 관을 지나면 압력이 뚝 떨어져요. R600a는 0.58bar(대기압의 절반쯤)에서 영하 25도에 끓습니다.",
-    "④ 증발기: 냉동실 뒤 핀 달린 관 속에서 냉매가 끓으며 주변(음식·공기)의 열을 빼앗고, 팬이 찬바람을 돌립니다. 기체가 된 냉매는 다시 압축기로.",
-    "반전: 냉장고는 차가움을 '만드는' 기계가 아니라 열을 안에서 밖으로 '옮기는' 기계예요. 그래서 뒤가 따뜻합니다. 뒤로 나가는 열 = 음식에서 빼앗은 열 + 압축기 모터가 쓴 일.",
-    "",
-    "DOES A FRIDGE MAKE COLD?",
-    "No — it moves heat. A compressor squeezes refrigerant gas (usually isobutane, R600a) until it is hot and high-pressure; the coil on the back dumps that heat into the room and the gas condenses to liquid; a hair-thin capillary tube drops the pressure to about 0.58 bar, where R600a boils at about -25 °C; in the evaporator behind the freezer it boils and soaks up heat from your food, then returns to the compressor. That's why the back of a fridge is warm.",
-    "",
-    "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 관 길이·줄 수 단순화, 냉매 색은 온도·상태 표시). Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {"claim": "가정용 압축기 모터: 60Hz 2극 유도 전동기(동기 3,600rpm, 미끄럼 약 3%) → 약 3,500rpm = 1초 약 58번 압축", "source": "계산", "calc": "3500/60"},
-    {"claim": "느린 화면: 피스톤 1번(60/3,500 = 0.0171초)을 1박(60/92 = 0.652초)으로 → 약 1/38 속도", "source": "계산", "calc": "(60/92)/(60/3500)"},
-    {"claim": "R600a는 증발 -25°C에서 압력 약 0.58bar(R134a 1.07bar) — 가정용 냉장고 증발기는 대기압보다 낮은 압력에서 동작", "source": "https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf", "calc": null},
-    {"claim": "0.58bar는 대기압(1.013bar)의 약 57%", "source": "계산", "calc": "0.58/1.01325"},
-    {"claim": "독일에서 만드는 냉장고의 90% 이상이 냉매로 R600a(이소부탄)를 씀", "source": "https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf", "calc": null},
-    {"claim": "R600a의 지구온난화지수(GWP)는 3, R134a는 1,300", "source": "https://www.energy.gov/cmei/buildings/articles/next-generation-domestic-refrigerator-unprecedented-performance-using", "calc": "1300/3"},
-    {"claim": "R600a 압축기 시험 기준(ASHRAE LBP): 증발 -23.3°C · 응축 54.4°C, 배기량 8.59cc(Embraco EM R60CLP)", "source": "https://embraco.com/productselector/pdfs/FT024847_1.pdf", "calc": null},
-    {"claim": "그림의 실린더: 안지름 2.2cm × 행정 2.26cm = 약 8.59cc", "source": "계산", "calc": "3.14159/4*2.2**2*2.26"},
-    {"claim": "응축기 기준 온도 55°C(뜨거운 기체 표시 기준), 증발 기준 -25°C", "source": "https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf", "calc": null},
-    {"claim": "모세관 안지름 0.026~0.070인치(약 0.66~1.78mm), 가정용 냉장고는 모세관과 흡입관을 붙여(납땜) 열을 주고받게 함", "source": "https://achrnews.com/articles/104888-revisiting-the-cap-tube", "calc": "0.026*25.4"},
-    {"claim": "냉장고는 안의 열을 꺼내 방으로 옮김. 뒤(또는 바닥) 코일에서 느껴지는 열 = 음식에서 가져온 열 + 압축기가 쓴 에너지", "source": "https://courses.ems.psu.edu/egee102/node/2402", "calc": null},
-    {"claim": "압축기가 기체를 눌러 압력을 높이면 뜨거워지고, 응축기에서 식으며 액체가 되고, 모세관이 팽창 장치 역할을 함", "source": "https://www.danfoss.com/en/about-danfoss/our-businesses/cooling/the-fridge-how-it-works", "calc": null},
-    {"claim": "모세관이 액체 냉매를 증발기로 조금씩 보내고, 응축기 코일은 방 공기로 뜨거운 기체를 식힘", "source": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16911", "calc": null}
-  ],
-  "tags": ["냉장고", "작동원리", "과학", "픽셀아트", "howitworks"],
-  "pinned_comment": "덤: 여름에 냉장고 문을 열어 두면 방이 시원해질까요? 오히려 더워져요. 뒤로 내보내는 열이 '안에서 빼앗은 열 + 모터가 쓴 일'이라 빼앗은 열보다 항상 더 많거든요. 여러분 냉장고 뒤나 옆, 만져 보면 따뜻한가요? 👇",
-  "next": "하드디스크는 사진을 어디에 새길까?",
-  "headline_fact": "냉장고 속 냉매(R600a)는 대기압의 절반쯤(0.58bar)인 압력에서 영하 25도에 끓으면서 음식의 열을 빼앗는다 — 그리고 그 열은 냉장고 뒤로 방에 버려진다",
-  "twist": "냉장고는 차가움을 만들지 않는다. 열을 안에서 밖으로 옮길 뿐이라 뒤가 따뜻하다(뒤로 나가는 열 = 음식 열 + 모터 일)",
-  "cut_sheet": [
-    {"seg": "real", "bars": "1 (0~2.6s)", "camera": "앞오른쪽 3/4(방위 45°, 높이 30°), 오른쪽 옆면 절개(x=18cm) — 노란 단열 폼 단면, 1박 주기로 아주 작게 흔들림", "transition": "첫 프레임부터 작동(압축기 웅 + 냉매 알갱이 + 훅 + '1초 58번' 상자)", "accent": "박마다 압축기 통 쿵 + 빨간 별 + 진동 고리, 냉동실 서리 반짝"},
-    {"seg": "parts", "bars": "1 (2.6~5.2s)", "camera": "뒤오른쪽 3/4(방위 135°)로 반대편 매치 컷, 박마다 0.35박 동안 부품으로 미끄러지며 확대", "transition": "매치 컷(같은 절개 면, 반대 방향)", "accent": "박마다 부품 테두리 번쩍 + 그 관만 밝은 색 + 딸깍(압축기·응축기·모세관·증발기)"},
-    {"seg": "comp", "bars": "1 (5.2~7.8s)", "camera": "옆에서 압축기만 절개(방위 90°, 높이 14.5°, 12칸/cm) — 통 반쪽, 모터·크랭크·피스톤", "transition": "하드 컷(쿵 + 웅 리드인)", "accent": "박 = 윗사점: 실린더 속 기체가 빨갛게 + 밸브 번쩍·압력 고리, 확대경 속 분자 몰림, 부피 cc 숫자"},
-    {"seg": "cond", "bars": "2 (7.8~13.0s)", "camera": "뒷면 정면(방위 180°, 높이 14.5°, 2.2칸/cm), 응축기 관 15줄", "transition": "하드 컷(휙)", "accent": "박마다 관에서 열기 다발이 번갈아 피어오름 + 알갱이 한 칸 툭 + 별, 위 빨강 → 아래 노랑(액체)"},
-    {"seg": "cap", "bars": "1 (13.0~15.7s)", "camera": "뒷면 왼쪽 아래(모세관·건조기) + 가는 관 확대경 + 압력계 둘", "transition": "같은 뒷면에서 옆으로 이동(매치)", "accent": "박마다 가는 관 속 액체 한 칸 + 압력계 바늘 뚝 + 출구 거품 분사 별(쉭)"},
-    {"seg": "evap", "bars": "2 (15.7~20.9s)", "camera": "앞 절개(문 제거) 냉동실 정면(방위 0°, 4.4칸/cm)", "transition": "하드 컷(톡)", "accent": "박마다 관 위 거품이 터짐 + 알갱이 번쩍, 4박째부터 음식 열 화살표가 증발기로 빨려 감, 서리 점점 늘어남"},
-    {"seg": "twist", "bars": "2 (20.9~26.1s)", "camera": "뒤오른쪽 3/4 전체(방위 135°)로 줌 아웃", "transition": "줌 아웃 매치 컷", "accent": "박마다 열 꾸러미가 음식→증발기→흡입관→압축기→응축기→방으로 한 구간씩, 압축기 지나며 커짐(모터 일)"},
-    {"seg": "end", "bars": "1 (26.1~28.7s)", "camera": "처음 앞오른쪽 3/4 전체 + 구독 판", "transition": "마지막 박은 첫 장면과 같은 위상(1박 주기)으로 이어져 반복 재생 이음새 없음", "accent": "구독 판 박마다 딸깍 + 압축기 쿵"}
-  ],
-  "crosscheck": {
-    "facts": "미실시(이 작업에서는 다른 AI 교차 점검 안 함) — 출처 문장 직접 확인: Danfoss 응용 노트(-25°C 0.58bar·대기압 이하·독일 90%·응축 55°C), energy.gov(GWP 3), Embraco 자료표(8.59cc, ASHRAE LBP -23.3/54.4°C), ACHR News(모세관 0.026~0.070인치, 흡입관 납땜), Penn State EGEE102(열을 옮김, 뒤 열 = 음식 열 + 압축기 에너지).",
-    "calc": "식은 make_package가 직접 계산."
+ "id": "ep028-fridge",
+ "topic": "냉장고는 차가움을 어떻게 만들까? (압축기·응축기·모세관·증발기, 증기 압축 냉동 사이클)",
+ "group": "집 속",
+ "series": "원리 #28 · 집 속",
+ "episode_module": "ep3_fridge",
+ "song": {
+  "bpm": 72,
+  "bars": 11,
+  "style": "calm",
+  "seed": 109,
+  "use_shared_beat": true,
+  "from": "beats/s-fridge"
+ },
+ "thumb": {
+  "frame": 690,
+  "line1": "냉장고 뒤는",
+  "line2": "왜 따뜻할까?"
+ },
+ "title": "냉장고는 차가움을 만들까? 영하 25도의 비밀 | 원리 #28",
+ "description": [
+  "다음 편: 하드디스크는 사진을 어디에 새길까?",
+  "",
+  "냉장고 속 관에는 냉매(요즘 가정용은 대부분 R600a, 이소부탄)가 한 바퀴 돌고 있어요.",
+  "① 압축기: 기계실의 검은 통 속 피스톤이 1초에 약 58번 기체를 꾹 눌러 뜨겁고 압력 높은 기체로 만듭니다.",
+  "② 응축기: 냉장고 뒷면(또는 옆·바닥)의 꼬불꼬불한 관에서 그 열을 방 공기로 버리고, 열을 잃은 기체는 액체가 됩니다.",
+  "③ 모세관: 안지름 1mm도 안 되는 아주 가는 관을 지나면 압력이 뚝 떨어져요. R600a는 0.58bar(대기압의 절반쯤)에서 영하 25도에 끓습니다.",
+  "④ 증발기: 냉동실 뒤 핀 달린 관 속에서 냉매가 끓으며 주변(음식·공기)의 열을 빼앗고, 팬이 찬바람을 돌립니다. 기체가 된 냉매는 다시 압축기로.",
+  "반전: 냉장고는 차가움을 '만드는' 기계가 아니라 열을 안에서 밖으로 '옮기는' 기계예요. 그래서 뒤가 따뜻합니다. 뒤로 나가는 열 = 음식에서 빼앗은 열 + 압축기 모터가 쓴 일.",
+  "",
+  "DOES A FRIDGE MAKE COLD?",
+  "No — it moves heat. A compressor squeezes refrigerant gas (usually isobutane, R600a) until it is hot and high-pressure; the coil on the back dumps that heat into the room and the gas condenses to liquid; a hair-thin capillary tube drops the pressure to about 0.58 bar, where R600a boils at about -25 °C; in the evaporator behind the freezer it boils and soaks up heat from your food, then returns to the compressor. That's why the back of a fridge is warm.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 관 길이·줄 수 단순화, 냉매 색은 온도·상태 표시). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "가정용 압축기 모터: 60Hz 2극 유도 전동기(동기 3,600rpm, 미끄럼 약 3%) → 약 3,500rpm = 1초 약 58번 압축",
+   "source": "계산",
+   "calc": "3500/60"
+  },
+  {
+   "claim": "느린 화면: 피스톤 1번(60/3,500 = 0.0171초)을 1박(60/72 = 0.833초)으로 → 약 1/49 속도",
+   "source": "계산",
+   "calc": "(60/72)/(60/3500)"
+  },
+  {
+   "claim": "R600a는 증발 -25°C에서 압력 약 0.58bar(R134a 1.07bar) — 가정용 냉장고 증발기는 대기압보다 낮은 압력에서 동작",
+   "source": "https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf",
+   "calc": null
+  },
+  {
+   "claim": "0.58bar는 대기압(1.013bar)의 약 57%",
+   "source": "계산",
+   "calc": "0.58/1.01325"
+  },
+  {
+   "claim": "독일에서 만드는 냉장고의 90% 이상이 냉매로 R600a(이소부탄)를 씀",
+   "source": "https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf",
+   "calc": null
+  },
+  {
+   "claim": "R600a의 지구온난화지수(GWP)는 3, R134a는 1,300",
+   "source": "https://www.energy.gov/cmei/buildings/articles/next-generation-domestic-refrigerator-unprecedented-performance-using",
+   "calc": "1300/3"
+  },
+  {
+   "claim": "R600a 압축기 시험 기준(ASHRAE LBP): 증발 -23.3°C · 응축 54.4°C, 배기량 8.59cc(Embraco EM R60CLP)",
+   "source": "https://embraco.com/productselector/pdfs/FT024847_1.pdf",
+   "calc": null
+  },
+  {
+   "claim": "그림의 실린더: 안지름 2.2cm × 행정 2.26cm = 약 8.59cc",
+   "source": "계산",
+   "calc": "3.14159/4*2.2**2*2.26"
+  },
+  {
+   "claim": "응축기 기준 온도 55°C(뜨거운 기체 표시 기준), 증발 기준 -25°C",
+   "source": "https://assets.danfoss.com/documents/latest/27733/AN000086421702en-000101.pdf",
+   "calc": null
+  },
+  {
+   "claim": "모세관 안지름 0.026~0.070인치(약 0.66~1.78mm), 가정용 냉장고는 모세관과 흡입관을 붙여(납땜) 열을 주고받게 함",
+   "source": "https://achrnews.com/articles/104888-revisiting-the-cap-tube",
+   "calc": "0.026*25.4"
+  },
+  {
+   "claim": "냉장고는 안의 열을 꺼내 방으로 옮김. 뒤(또는 바닥) 코일에서 느껴지는 열 = 음식에서 가져온 열 + 압축기가 쓴 에너지",
+   "source": "https://courses.ems.psu.edu/egee102/node/2402",
+   "calc": null
+  },
+  {
+   "claim": "압축기가 기체를 눌러 압력을 높이면 뜨거워지고, 응축기에서 식으며 액체가 되고, 모세관이 팽창 장치 역할을 함",
+   "source": "https://www.danfoss.com/en/about-danfoss/our-businesses/cooling/the-fridge-how-it-works",
+   "calc": null
+  },
+  {
+   "claim": "모세관이 액체 냉매를 증발기로 조금씩 보내고, 응축기 코일은 방 공기로 뜨거운 기체를 식힘",
+   "source": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16911",
+   "calc": null
   }
+ ],
+ "tags": [
+  "냉장고",
+  "작동원리",
+  "과학",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 여름에 냉장고 문을 열어 두면 방이 시원해질까요? 오히려 더워져요. 뒤로 내보내는 열이 '안에서 빼앗은 열 + 모터가 쓴 일'이라 빼앗은 열보다 항상 더 많거든요. 여러분 냉장고 뒤나 옆, 만져 보면 따뜻한가요? 👇",
+ "next": "하드디스크는 사진을 어디에 새길까?",
+ "headline_fact": "냉장고 속 냉매(R600a)는 대기압의 절반쯤(0.58bar)인 압력에서 영하 25도에 끓으면서 음식의 열을 빼앗는다 — 그리고 그 열은 냉장고 뒤로 방에 버려진다",
+ "twist": "냉장고는 차가움을 만들지 않는다. 열을 안에서 밖으로 옮길 뿐이라 뒤가 따뜻하다(뒤로 나가는 열 = 음식 열 + 모터 일)",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0~3.3s)",
+   "camera": "앞오른쪽 3/4(방위 45°, 높이 30°), 오른쪽 옆면 절개(x=18cm) — 노란 단열 폼 단면, 1박 주기로 아주 작게 흔들림",
+   "transition": "첫 프레임부터 작동(압축기 웅 + 냉매 알갱이 + 훅 + '1초 58번' 상자)",
+   "accent": "박마다 압축기 통 쿵 + 빨간 별 + 진동 고리, 냉동실 서리 반짝"
+  },
+  {
+   "seg": "parts",
+   "bars": "1 (3.3~6.7s)",
+   "camera": "뒤오른쪽 3/4(방위 135°)로 반대편 매치 컷, 박마다 0.35박 동안 부품으로 미끄러지며 확대",
+   "transition": "매치 컷(같은 절개 면, 반대 방향)",
+   "accent": "박마다 부품 테두리 번쩍 + 그 관만 밝은 색 + 딸깍(압축기·응축기·모세관·증발기)"
+  },
+  {
+   "seg": "comp",
+   "bars": "1 (6.7~10s)",
+   "camera": "옆에서 압축기만 절개(방위 90°, 높이 14.5°, 12칸/cm) — 통 반쪽, 모터·크랭크·피스톤",
+   "transition": "하드 컷(쿵 + 웅 리드인)",
+   "accent": "박 = 윗사점: 실린더 속 기체가 빨갛게 + 밸브 번쩍·압력 고리, 확대경 속 분자 몰림, 부피 cc 숫자"
+  },
+  {
+   "seg": "cond",
+   "bars": "2 (10~16.7s)",
+   "camera": "뒷면 정면(방위 180°, 높이 14.5°, 2.2칸/cm), 응축기 관 15줄",
+   "transition": "하드 컷(휙)",
+   "accent": "박마다 관에서 열기 다발이 번갈아 피어오름 + 알갱이 한 칸 툭 + 별, 위 빨강 → 아래 노랑(액체)"
+  },
+  {
+   "seg": "cap",
+   "bars": "1 (16.7~20s)",
+   "camera": "뒷면 왼쪽 아래(모세관·건조기) + 가는 관 확대경 + 압력계 둘",
+   "transition": "같은 뒷면에서 옆으로 이동(매치)",
+   "accent": "박마다 가는 관 속 액체 한 칸 + 압력계 바늘 뚝 + 출구 거품 분사 별(쉭)"
+  },
+  {
+   "seg": "evap",
+   "bars": "2 (20~26.7s)",
+   "camera": "앞 절개(문 제거) 냉동실 정면(방위 0°, 4.4칸/cm)",
+   "transition": "하드 컷(톡)",
+   "accent": "박마다 관 위 거품이 터짐 + 알갱이 번쩍, 4박째부터 음식 열 화살표가 증발기로 빨려 감, 서리 점점 늘어남"
+  },
+  {
+   "seg": "twist",
+   "bars": "2 (26.7~33.3s)",
+   "camera": "뒤오른쪽 3/4 전체(방위 135°)로 줌 아웃",
+   "transition": "줌 아웃 매치 컷",
+   "accent": "박마다 열 꾸러미가 음식→증발기→흡입관→압축기→응축기→방으로 한 구간씩, 압축기 지나며 커짐(모터 일)"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (33.3~36.7s)",
+   "camera": "처음 앞오른쪽 3/4 전체 + 구독 판",
+   "transition": "마지막 박은 첫 장면과 같은 위상(1박 주기)으로 이어져 반복 재생 이음새 없음",
+   "accent": "구독 판 박마다 딸깍 + 압축기 쿵"
+  }
+ ],
+ "crosscheck": {
+  "facts": "미실시(이 작업에서는 다른 AI 교차 점검 안 함) — 출처 문장 직접 확인: Danfoss 응용 노트(-25°C 0.58bar·대기압 이하·독일 90%·응축 55°C), energy.gov(GWP 3), Embraco 자료표(8.59cc, ASHRAE LBP -23.3/54.4°C), ACHR News(모세관 0.026~0.070인치, 흡입관 납땜), Penn State EGEE102(열을 옮김, 뒤 열 = 음식 열 + 압축기 에너지).",
+  "calc": "식은 make_package가 직접 계산."
+ }
 }

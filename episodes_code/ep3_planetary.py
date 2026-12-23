@@ -7,8 +7,8 @@
     링 고정·태양 입력·캐리어 출력 = 1 + Zr/Zs = 3.2,  둘 묶음 = 1.0,  캐리어 고정 = -Zr/Zs = -2.2
   토크 컨버터 지름 약 260mm(그림), 밴드 브레이크·다판 클러치·밸브 보디는 단순화.
   ZF 8HP: 유성기어 4세트 + 클러치/브레이크 5개로 8단 + 후진(기어마다 3개 잠김).
-노래: beats/f-planetary 120bpm 14마디(28초). 한 사이클 = 태양 0.8바퀴(1단에서 캐리어 1/4바퀴라 그림이 그대로 반복).
-  slow=2 → 사이클 4박(2초) = 1/83 속도."""
+노래: beats/s-planetary 84bpm 14마디(40초). 한 사이클 = 태양 0.8바퀴(1단에서 캐리어 1/4바퀴라 그림이 그대로 반복).
+  slow=2 → 사이클 4박(2.86초) = 1/119 속도."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -17,7 +17,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
-BEAT = 0.5
+BPM = 84.0
+BEAT = 60 / BPM
 ZS, ZP, ZR, NPL = 30, 18, 66, 4
 MOD = 1.75
 IN_RPM = 2000
@@ -523,6 +524,7 @@ def path_chev(img, cam, pts3, t, col, gap=9):
 # 구간 공통
 # =====================================================================
 def db_of(cx): return (cx.cyc + cx.ph) * CYCLE_BEATS * cx.seg.get('slow', 1)
+def cam_db(cx): return cx.u / cx.beat   # 카메라용 박 수(박 강세로 휘지 않은 시간)
 def tin_of(cx): return CYC_TURNS * (cx.cyc + cx.ph)
 def accent(cx): return math.exp(-cx.beat_since / 0.09)
 def bidx(cx): return int(round((cx.u - cx.beat_since) / cx.beat))
@@ -582,10 +584,9 @@ def draw_real(cx):
 # ---------- 구성품(정면) ----------
 def draw_parts(cx):
     db = db_of(cx); u = cx.u; t = cx.t; bi = bidx(cx)
-    if u < 0.35 * cx.beat: cam = cam_lerp(SHOT['iso'], SHOT['face'], u / (0.35 * cx.beat))
-    else:
-        k = min(1.0, db / 8.0)
-        sh = SHOT['face']; cam = MCam(sh[0], sh[1], sh[2] * (1 - 0.06 * ease(k)))   # 박에 몰려 천천히 밀어 들어감
+    # 장 시작은 자기 장면(이음은 코어 글라이드), 장 내내 휘지 않은 시간으로 천천히 밀어 들어감
+    k = min(1.0, cam_db(cx) / 8.0)
+    sh = SHOT['face']; cam = MCam(sh[0], sh[1], sh[2] * (1 - 0.06 * ease(k)))
     stage = min(3, int(db // 2))
     roles = dict(ROLES['idle'])
     key = ['sun', 'pl', 'car', 'ring'][stage]
@@ -626,7 +627,7 @@ def counter_panel(img, n_in, n_out, out_name, out_col, ratio_txt=None):
 def draw_low(cx):
     db = db_of(cx); t = cx.t; bi = bidx(cx); u = cx.u
     sh = SHOT['face']
-    zoom = 1.0 if db < 4 else 1.0 + 0.06 * ease(min(1.0, (db - 4) / 4))
+    zoom = 1.0 if cam_db(cx) < 4 else 1.0 + 0.06 * ease(min(1.0, (cam_db(cx) - 4) / 4))   # 4→8박 smoothstep(휘지 않은 시간)
     cam = MCam(sh[0], sh[1], sh[2] / zoom)
     band_k = min(1.0, u / (0.12 * cx.beat)) if bi == 0 else 1.0
     tin = tin_of(cx)
@@ -671,9 +672,8 @@ def draw_low(cx):
 CLIP_SIDE = [((1.0, 0.0, 0.0), 0.0)]
 def draw_direct(cx):
     db = db_of(cx); t = cx.t; bi = bidx(cx); u = cx.u
-    if u < 0.4 * cx.beat: cam = cam_lerp(SHOT['face'], SHOT['cut'], u / (0.4 * cx.beat))
-    else:
-        sh = SHOT['cut']; k = ease(min(1.0, db / 8.0))
+    if True:   # 장 시작 당김 제거(코어 글라이드가 이음), 옆걸음은 휘지 않은 시간으로
+        sh = SHOT['cut']; k = ease(min(1.0, cam_db(cx) / 8.0))
         cam = MCam(np.asarray(sh[0]) + (0, 0, -10 * k), np.asarray(sh[1]) + (0, 0, -10 * k), sh[2])   # 클러치 쪽으로 옆걸음
     cl = min(1.0, max(0.0, (db - 0.05) / 0.3))
     roles = ROLES['direct']
@@ -707,7 +707,7 @@ def draw_reverse(cx):
     db = db_of(cx); t = cx.t; bi = bidx(cx); u = cx.u
     if db < 4: cam = camof(SHOT['face0'])
     else:
-        k = min(1.0, (db - 4) / 0.3); cam = cam_lerp(SHOT['face0'], SHOT['faceZ'], k)     # 4박째 펀치 줌(박 위)
+        k = min(1.0, max(0.0, cam_db(cx) - 4) / 2.0); cam = cam_lerp(SHOT['face0'], SHOT['faceZ'], k)     # 4박→6박(약 1.4초) smoothstep 밀어 들어감
     tin = tin_of(cx)
     fr, (th_s, th_c, th_r, pl) = scene(cam, 'rev', tin, ROLES['rev'], band_k=0.0)
     img = fr.col
@@ -773,7 +773,7 @@ def valve_overlay(img, cam, state, t, k_shift, a, bi):
 def draw_shift(cx):
     db = db_of(cx); t = cx.t; bi = bidx(cx); u = cx.u
     sh = SHOT['wide']
-    k = ease(min(1.0, db / 8.0))
+    k = ease(min(1.0, cam_db(cx) / 8.0))
     cam = MCam(np.asarray(sh[0]) + (0, 12 * k, 0), np.asarray(sh[1]) + (0, 12 * k, 0), sh[2])   # 밸브 보디 → 위로 기울여 올라감
     k_shift = 0.0 if db < 4 else min(1.0, (db - 4) / 0.35)
     band_k = 1.0 - k_shift; cl = k_shift
@@ -813,8 +813,8 @@ def draw_shift(cx):
 def draw_tc(cx):
     db = db_of(cx); t = cx.t; bi = bidx(cx); u = cx.u
     sh = SHOT['tc']
-    if u < 0.35 * cx.beat: cam = cam_lerp(SHOT['cut'], sh, u / (0.35 * cx.beat))
-    else: cam = MCam(np.asarray(sh[0]) + (0, 0, 6 * ease(db / 4)), np.asarray(sh[1]) + (0, 0, 6 * ease(db / 4)), sh[2])
+    kz = ease(cam_db(cx) / 4)   # 장 시작 당김 제거, 휘지 않은 시간으로 옆걸음
+    cam = MCam(np.asarray(sh[0]) + (0, 0, 6 * kz), np.asarray(sh[1]) + (0, 0, 6 * kz), sh[2])
     tin = tin_of(cx)
     fr, (th_s, th_c, th_r, pl) = scene(cam, 'direct', tin, ROLES['direct'], band_k=0.0, clip=CLIP_SIDE, tc=True)
     img = fr.col
@@ -852,8 +852,7 @@ def draw_eight(cx):
     db = db_of(cx); t = cx.t; bi = bidx(cx); u = cx.u
     gear = min(8, 1 + int(db * 2 + 1e-6))
     on = HP8[gear]
-    if u < 0.3 * cx.beat: cam = cam_lerp(SHOT['tc'], SHOT['eight'], u / (0.3 * cx.beat))
-    else: cam = camof(SHOT['eight'])
+    cam = camof(SHOT['eight'])   # 장 시작 당김 제거(코어 글라이드가 이음)
     ms = list(statics(False))
     tin = tin_of(cx)
     sc = 0.6

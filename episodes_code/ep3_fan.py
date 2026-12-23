@@ -2,7 +2,7 @@
 날개 지름 40cm(3장, 뿌리 34° → 끝 21° 비틀림, 끝이 뒤로 휜 모양), 안전망 지름 47cm(앞 볼록·뒤 볼록, 철사),
 모터: 콘덴서 운전 유도 모터(PSC, 4극) — 적층 고정자 24슬롯 + 주권선/보조권선, 농형 회전자(알루미늄 막대 18개, 비스듬히 + 끝 고리),
 뒤쪽 웜 → 웜휠(16이) → 크랭크 → 연결봉(기둥에 고정) 으로 고개가 좌우로.
-시간 구조·자막은 1세대 ep_fan과 같음(100bpm 12마디)."""
+시간 구조·자막은 1세대 ep_fan과 같음(12마디). 노래 beats/s-fan 92bpm(원래 100bpm을 느리게)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -24,6 +24,10 @@ def lift_shot(sh, px, H=480):
 RPM = 1200
 REAL_PERIOD = 60 / RPM / 3          # 날개 3장: 한 장이 다음 장 자리로 가는 시간(1/60초)
 CYCLE_BEATS = 1                      # 한 박마다 날개 한 장이 맨 위를 지남
+BPM = 92                             # beats/s-fan
+BEAT = 60 / BPM
+AC_HZ = 60
+MOTOR_SLOW = round(4 * BEAT * AC_HZ)  # 모터 그림: 교류 1주기(1/60초) = 4박 → 1/157
 
 TC = {'air': (30, 120, 200), 'blade': (40, 140, 170), 'react': (190, 60, 50), 'motor': (190, 110, 30),
       'field': (150, 60, 170), 'gear': (70, 130, 60)}
@@ -41,7 +45,7 @@ SEGMENTS = [
                (2, '공기를 앞으로 밀면', '날개는 뒤로 밀린다', 'Action and reaction'),
                (5, '뒤에서 들어온 공기가', '앞으로 빨라져 나감', 'Air speeds up forward')],
          tags=[(0, 2, '날개 단면|SECTION', TC['blade']), (2, 8, '작용과 반작용|ACTION-REACTION', TC['react'])]),
-    dict(id='motor', bars=3, label='1/144 속도', sub='모터 단면 · 60Hz 교류',
+    dict(id='motor', bars=3, label=f'1/{MOTOR_SLOW:,} 속도', sub='모터 단면 · 60Hz 교류',
          caps=[(0, '날개를 돌리는 건', '안쪽 모터', 'An AC motor inside'),
                (2, '코일 전기가 바뀌며', '자기장이 빙글', 'The field rotates'),
                (4, '회전자가 자기장을', '따라 돈다', 'The rotor follows'),
@@ -899,9 +903,10 @@ def twist_inset():
 def draw_blades(cx):
     b = cx.beat; u = cx.u
     sb, stw = drift_shot(SHOT['blades'], cx.t), drift_shot(SHOT['twist'], cx.t)
-    if u < b: cam = cam_blend(SHOT['real1'], sb, u / b)
-    elif u < 7.5 * b: cam = camof(sb)
-    elif u < 8.5 * b: cam = cam_blend(sb, stw, (u - 7.5 * b) / b)
+    # 카메라는 박에서 시작해 2박(1.3초) 동안 부드럽게 이동(컷처럼 보이지 않게)
+    if u < 2 * b: cam = cam_blend(SHOT['real1'], sb, u / (2 * b))
+    elif u < 7 * b: cam = camof(sb)
+    elif u < 9 * b: cam = cam_blend(sb, stw, (u - 7 * b) / (2 * b))
     else: cam = camof(stw)
     rot = rot_for(cx)
     fr, Mh = scene_full(cam, rot)
@@ -1342,7 +1347,8 @@ def draw3(cx):
     sid = cx.seg['id']
     fn = {'real': draw_real, 'blades': draw_blades, 'side': draw_side, 'motor': draw_motor, 'swing': draw_swing}[sid]
     img = fn(cx)
-    if sid in ('side', 'motor', 'swing') and cx.u < 0.2:
+    # 구간 경계는 dp3_core가 0.8초 확대 글라이드로 이어 주므로 따로 섞지 않음(예전 0.2초 디더 섞기는 끔)
+    if False and sid in ('side', 'motor', 'swing') and cx.u < 0.2:
         prev = {'side': 'blades', 'motor': 'side', 'swing': 'motor'}[sid]
         tag = cx.tag_xy
         a = {'blades': draw_blades, 'side': draw_side, 'motor': draw_motor}[prev](_prev_ctx(cx, prev))

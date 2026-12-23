@@ -1,133 +1,181 @@
 {
-  "id": "ep007-bulb",
-  "topic": "전구는 왜 뜨거울까? (백열전구 필라멘트 열복사 vs LED p-n 접합 원리)",
-  "group": "전기 속",
-  "series": "원리 #26 · 전기 속",
-  "episode_module": "ep3_bulb",
-  "song": {
-    "bpm": 84.0,
-    "bars": 10,
-    "style": "calm",
-    "seed": 16,
-    "use_shared_beat": true,
-    "from": "beats/ep007-bulb"
+ "id": "ep007-bulb",
+ "topic": "전구는 왜 뜨거울까? (백열전구 필라멘트 열복사 vs LED p-n 접합 원리)",
+ "group": "전기 속",
+ "series": "원리 #26 · 전기 속",
+ "episode_module": "ep3_bulb",
+ "song": {
+  "bpm": 72,
+  "bars": 10,
+  "style": "calm",
+  "seed": 16,
+  "use_shared_beat": true,
+  "from": "beats/s-bulb"
+ },
+ "thumb": {
+  "frame": 20,
+  "line1": "전구 전기의",
+  "line2": "95%가 열?"
+ },
+ "title": "전구는 왜 뜨거울까? 전기 95%가 열 | 원리 #26",
+ "description": [
+  "다음 편: 볼펜 딸깍의 비밀",
+  "",
+  "백열전구 안의 텅스텐 필라멘트에 전류가 흐르면 전자가 텅스텐 원자에 계속 부딪히고, 원자가 떨리면서 열이 납니다. 60W 전구의 필라멘트는 약 2,780K(약 2,500℃)까지 달궈져서 빛을 냅니다(열복사).",
+  "그런데 이 온도에서 나오는 빛은 대부분 눈에 안 보이는 적외선, 즉 열이에요. 전기 가운데 보이는 빛이 되는 건 5%도 안 됩니다.",
+  "필라멘트는 펴면 약 58cm(120V 60W 기준, 지름 0.046mm)나 되는 철사를 두 번 감은 이중 코일이라 약 2cm 안에 들어가요. 감아 두면 열이 덜 새서 더 뜨겁고 밝게 빛납니다.",
+  "유리구 속은 아르곤(+질소) 가스가 약 0.7기압으로 들어 있어, 텅스텐 원자가 날아가는(증발) 것을 늦춰 수명을 늘립니다.",
+  "LED는 아무것도 달구지 않아요. 반도체의 p-n 접합에서 전자가 구멍(정공)에 빠질 때 빛 알갱이(광자)가 나옵니다. 열로 버리는 전기가 적어 같은 밝기에 전기를 최소 75% 덜 씁니다. 흰색 LED는 파란 칩 위에 노란 형광체를 덮어 흰빛을 만들어요.",
+  "",
+  "WHY ARE LIGHT BULBS SO HOT?",
+  "Current through the tungsten filament makes its atoms shake: heat. At about 2,780 K it glows, but most of that glow is infrared. Less than 5% of the power comes out as visible light. The 58 cm wire is a coiled coil about 2 cm long, and argon gas slows tungsten evaporation. An LED heats nothing to glow: electrons drop into holes at a p-n junction and emit photons. White LEDs are blue chips under a yellow phosphor, using at least 75% less energy for the same light.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 코일 감은 수와 원자는 줄여 그림). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "60W 백열전구 필라멘트 온도 약 2,780K",
+   "source": "https://hyperphysics.gsu.edu/hbase/electric/lighting2.html",
+   "calc": null
   },
-  "thumb": {
-    "frame": 20,
-    "line1": "전구 전기의",
-    "line2": "95%가 열?"
+  {
+   "claim": "2,780K는 약 2,507℃ → '약 2,500℃'",
+   "source": "계산",
+   "calc": "2780-273.15"
   },
-  "title": "전구는 왜 뜨거울까? 전기 95%가 열 | 원리 #26",
-  "description": [
-    "다음 편: 볼펜 딸깍의 비밀",
-    "",
-    "백열전구 안의 텅스텐 필라멘트에 전류가 흐르면 전자가 텅스텐 원자에 계속 부딪히고, 원자가 떨리면서 열이 납니다. 60W 전구의 필라멘트는 약 2,780K(약 2,500℃)까지 달궈져서 빛을 냅니다(열복사).",
-    "그런데 이 온도에서 나오는 빛은 대부분 눈에 안 보이는 적외선, 즉 열이에요. 전기 가운데 보이는 빛이 되는 건 5%도 안 됩니다.",
-    "필라멘트는 펴면 약 58cm(120V 60W 기준, 지름 0.046mm)나 되는 철사를 두 번 감은 이중 코일이라 약 2cm 안에 들어가요. 감아 두면 열이 덜 새서 더 뜨겁고 밝게 빛납니다.",
-    "유리구 속은 아르곤(+질소) 가스가 약 0.7기압으로 들어 있어, 텅스텐 원자가 날아가는(증발) 것을 늦춰 수명을 늘립니다.",
-    "LED는 아무것도 달구지 않아요. 반도체의 p-n 접합에서 전자가 구멍(정공)에 빠질 때 빛 알갱이(광자)가 나옵니다. 열로 버리는 전기가 적어 같은 밝기에 전기를 최소 75% 덜 씁니다. 흰색 LED는 파란 칩 위에 노란 형광체를 덮어 흰빛을 만들어요.",
-    "",
-    "WHY ARE LIGHT BULBS SO HOT?",
-    "Current through the tungsten filament makes its atoms shake: heat. At about 2,780 K it glows, but most of that glow is infrared. Less than 5% of the power comes out as visible light. The 58 cm wire is a coiled coil about 2 cm long, and argon gas slows tungsten evaporation. An LED heats nothing to glow: electrons drop into holes at a p-n junction and emit photons. White LEDs are blue chips under a yellow phosphor, using at least 75% less energy for the same light.",
-    "",
-    "이해를 돕기 위해 단순화한 그림입니다(비율은 실제 크기 기준 근사, 코일 감은 수와 원자는 줄여 그림). Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {
-      "claim": "60W 백열전구 필라멘트 온도 약 2,780K",
-      "source": "https://hyperphysics.gsu.edu/hbase/electric/lighting2.html",
-      "calc": null
-    },
-    {
-      "claim": "2,780K는 약 2,507℃ → '약 2,500℃'",
-      "source": "계산",
-      "calc": "2780-273.15"
-    },
-    {
-      "claim": "백열전구 전력 가운데 보이는 빛은 5% 미만(60W 120V 전구 광효율 2.1%, 14.5lm/W)",
-      "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
-      "calc": null
-    },
-    {
-      "claim": "백열전구는 에너지의 약 90%를 열로 내보냄",
-      "source": "https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting",
-      "calc": null
-    },
-    {
-      "claim": "60W 120V 전구 필라멘트: 펴면 약 580mm, 지름 0.046mm, 여러 번 감은 코일(이중 코일)로 증발·열 손실을 줄임",
-      "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
-      "calc": null
-    },
-    {
-      "claim": "58cm 철사를 약 2cm로 감음 → 약 29배 짧아짐",
-      "source": "계산",
-      "calc": "580/20"
-    },
-    {
-      "claim": "전구 속 불활성 가스(주로 아르곤 + 질소, 약 70kPa)가 필라멘트 증발과 산화를 줄임",
-      "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
-      "calc": "70/101.325"
-    },
-    {
-      "claim": "가스 압력이 텅스텐 원자가 표면에서 날아가는 것을 늦춤",
-      "source": "https://lamptech.co.uk/Documents/IN%20Atmosphere.htm",
-      "calc": null
-    },
-    {
-      "claim": "LED: n형·p형 반도체 사이에서 전자와 정공이 만나 재결합하며 빛이 생기고, 빛의 색(파장)은 반도체 재료로 정해짐",
-      "source": "https://nobelprize.org/prizes/physics/2014/popular-information",
-      "calc": null
-    },
-    {
-      "claim": "흰빛 LED: 파란 빛으로 형광체를 비춰 다른 색을 내게 해 흰빛을 만듦(노란빛을 띠는 형광체)",
-      "source": "https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting",
-      "calc": null
-    },
-    {
-      "claim": "가정용 LED 전구는 백열전구보다 전기를 최소 75% 덜 씀",
-      "source": "https://www.energy.gov/energysaver/led-lighting",
-      "calc": null
-    },
-    {
-      "claim": "같은 800lm: 60W 백열전구 → 75% 덜 쓰면 15W 이하",
-      "source": "계산",
-      "calc": "60*(1-0.75)"
-    },
-    {
-      "claim": "60Hz 교류 한 주기(1/60초)를 2박(1.4286초)으로 → 약 1/86 속도",
-      "source": "계산",
-      "calc": "(2*60/84)/(1/60)"
-    },
-    {
-      "claim": "A60(A19) 전구 지름 약 60mm, E26 나사 베이스",
-      "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
-      "calc": null
-    }
-  ],
-  "tags": [
-    "전구",
-    "LED",
-    "작동원리",
-    "픽셀아트",
-    "howitworks"
-  ],
-  "pinned_comment": "덤: 같은 이유로 옛날 신호등은 겨울에 눈을 녹였는데, LED 신호등은 열이 적어서 눈이 쌓여 가려지는 일이 생겨요. 여러분 집에 아직 백열전구가 남아 있나요? 👇",
-  "next": "볼펜 딸깍의 비밀",
-  "headline_fact": "백열전구는 전기의 5%도 빛으로 못 바꾼다 — 나머지는 대부분 열(적외선). 필라멘트는 약 2,500℃",
-  "twist": "LED는 아무것도 달구지 않는다. 전자가 구멍(정공)에 빠지는 순간 빛 알갱이가 나오고, 흰빛은 사실 파란 칩 + 노란 형광체",
-  "cut_sheet": [
-    {"seg": "real", "bars": "1 (0~2.9s)", "camera": "정면 위 14.5°, 유리 앞 반 없는 절개도 전체(1.65칸/mm), 고정", "transition": "첫 프레임부터 작동(웅 + 팅 + 빛 번짐 + 훅 + 열/빛 막대)", "accent": "박마다 필라멘트 번쩍 별 + 열 물결 9줄(빨강)·빛 알갱이 4개(노랑)가 사방으로 퍼짐, 막대 '탁'"},
-    {"seg": "parts", "bars": "1 (2.9~5.7s)", "camera": "3/4 위(방위 45°, 높이 30°), 소켓 없이 분해도", "transition": "하드 컷(딸깍)", "accent": "박0 유리구가 위로 34mm 튀어 오름, 박1 아르곤 원자 등장, 박2 필라멘트 테두리 번쩍, 박3 베이스가 아래로 18mm 떨어짐 — 박마다 테두리·이름표·별"},
-    {"seg": "flow", "bars": "2 (5.7~11.4s)", "camera": "정면, 전구를 왼쪽으로 작게(1칸/mm) + 오른쪽 큰 확대경(텅스텐 격자)", "transition": "줌 아웃 매치 컷(필라멘트 → 확대경 점선)", "accent": "박마다 교류 방향 반전(전자 흐름·화살표 뒤집힘) + 충돌 별, 원자 색이 회색→흰빛으로 달궈짐(온도 계수기), 7박째 확대경이 스펙트럼 판으로 바뀜"},
-    {"seg": "coil", "bars": "1 (11.4~14.3s)", "camera": "필라멘트 확대(3칸/mm) + 위쪽 코일 판", "transition": "푸시 인(휙)", "accent": "박0 이중 코일, 박1 한 번 감은 코일로 풀림, 박2 곧은 철사가 화면 밖까지 쭉(58cm 계수기), 박3 다시 감김 — 박마다 별"},
-    {"seg": "gas", "bars": "1 (14.3~17.1s)", "camera": "옆 높이 0°, 유리구 위쪽 확대(3.6칸/mm)", "transition": "하드 컷(쉭)", "accent": "박마다 텅스텐 원자 하나 튀어 나감, 박0~1 유리 안쪽에 막이 쌓임, 박2부터 아르곤 원자가 가득 차 텅스텐을 되밀어냄(보라 별)"},
-    {"seg": "led", "bars": "2 (17.1~22.9s)", "camera": "반전: LED 전구 3/4 위(높이 30°) 절개도 → 전구 왼쪽 작게 + 확대경(p-n 접합 → 2835 칩 단면)", "transition": "하드 컷(틱) — 반전 자막과 동시", "accent": "박마다 LED 칩 번쩍 + 하늘색 별, p-n: 전자 하나가 구멍에 쏙 → 파란 광자 발사, 형광체: 파란 알갱이 일부가 노랑으로"},
-    {"seg": "cmp", "bars": "1 (22.9~25.7s)", "camera": "두 전구 나란히(1.32칸/mm, 정면 14.5°)", "transition": "줌 아웃(쿵)", "accent": "박마다 전력 막대가 한 칸씩 '탁' 채워짐(60W vs 15W) + 초록 별, 3박째 '75% 절약'"},
-    {"seg": "end", "bars": "1 (25.7~28.6s)", "camera": "처음 정면 절개도 + 구독 판", "transition": "마지막 박은 첫 장면(같은 2박 위상)으로 이어져 반복 재생이 끊김 없음", "accent": "구독 판 박마다 딸깍, 필라멘트 번쩍"}
-  ],
-  "crosscheck": {
-    "facts": "미실시(다른 AI 교차 점검 안 함) — 출처 문장 직접 확인: hyperphysics(60W 2,780K), Wikipedia 백열전구(5% 미만·2.1%·580mm·0.046mm·이중 코일·아르곤 70kPa·A60), lamptech(가스가 증발 억제), energy.gov(최소 75% 덜), Energy Star(90% 열·형광체), 노벨상 2014 해설(전자·정공 재결합, 파란 빛 + 형광체).",
-    "calc": "식은 make_package가 직접 계산."
+  {
+   "claim": "백열전구 전력 가운데 보이는 빛은 5% 미만(60W 120V 전구 광효율 2.1%, 14.5lm/W)",
+   "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "calc": null
+  },
+  {
+   "claim": "백열전구는 에너지의 약 90%를 열로 내보냄",
+   "source": "https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting",
+   "calc": null
+  },
+  {
+   "claim": "60W 120V 전구 필라멘트: 펴면 약 580mm, 지름 0.046mm, 여러 번 감은 코일(이중 코일)로 증발·열 손실을 줄임",
+   "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "calc": null
+  },
+  {
+   "claim": "58cm 철사를 약 2cm로 감음 → 약 29배 짧아짐",
+   "source": "계산",
+   "calc": "580/20"
+  },
+  {
+   "claim": "전구 속 불활성 가스(주로 아르곤 + 질소, 약 70kPa)가 필라멘트 증발과 산화를 줄임",
+   "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "calc": "70/101.325"
+  },
+  {
+   "claim": "가스 압력이 텅스텐 원자가 표면에서 날아가는 것을 늦춤",
+   "source": "https://lamptech.co.uk/Documents/IN%20Atmosphere.htm",
+   "calc": null
+  },
+  {
+   "claim": "LED: n형·p형 반도체 사이에서 전자와 정공이 만나 재결합하며 빛이 생기고, 빛의 색(파장)은 반도체 재료로 정해짐",
+   "source": "https://nobelprize.org/prizes/physics/2014/popular-information",
+   "calc": null
+  },
+  {
+   "claim": "흰빛 LED: 파란 빛으로 형광체를 비춰 다른 색을 내게 해 흰빛을 만듦(노란빛을 띠는 형광체)",
+   "source": "https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting",
+   "calc": null
+  },
+  {
+   "claim": "가정용 LED 전구는 백열전구보다 전기를 최소 75% 덜 씀",
+   "source": "https://www.energy.gov/energysaver/led-lighting",
+   "calc": null
+  },
+  {
+   "claim": "같은 800lm: 60W 백열전구 → 75% 덜 쓰면 15W 이하",
+   "source": "계산",
+   "calc": "60*(1-0.75)"
+  },
+  {
+   "claim": "60Hz 교류 한 주기(1/60초)를 2박(72bpm, 1.6667초)으로 → 1/100 속도",
+   "source": "계산",
+   "calc": "(2*60/72)/(1/60)"
+  },
+  {
+   "claim": "A60(A19) 전구 지름 약 60mm, E26 나사 베이스",
+   "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "calc": null
   }
+ ],
+ "tags": [
+  "전구",
+  "LED",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 같은 이유로 옛날 신호등은 겨울에 눈을 녹였는데, LED 신호등은 열이 적어서 눈이 쌓여 가려지는 일이 생겨요. 여러분 집에 아직 백열전구가 남아 있나요? 👇",
+ "next": "볼펜 딸깍의 비밀",
+ "headline_fact": "백열전구는 전기의 5%도 빛으로 못 바꾼다 — 나머지는 대부분 열(적외선). 필라멘트는 약 2,500℃",
+ "twist": "LED는 아무것도 달구지 않는다. 전자가 구멍(정공)에 빠지는 순간 빛 알갱이가 나오고, 흰빛은 사실 파란 칩 + 노란 형광체",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0~3.3s)",
+   "camera": "정면 위 14.5°, 유리 앞 반 없는 절개도 전체(1.65칸/mm), 고정",
+   "transition": "첫 프레임부터 작동(웅 + 팅 + 빛 번짐 + 훅 + 열/빛 막대)",
+   "accent": "박마다 필라멘트 번쩍 별 + 열 물결 9줄(빨강)·빛 알갱이 4개(노랑)가 사방으로 퍼짐, 막대 '탁'"
+  },
+  {
+   "seg": "parts",
+   "bars": "1 (3.3~6.7s)",
+   "camera": "3/4 위(방위 45°, 높이 30°), 소켓 없이 분해도",
+   "transition": "하드 컷(딸깍)",
+   "accent": "박0 유리구가 위로 34mm 튀어 오름, 박1 아르곤 원자 등장, 박2 필라멘트 테두리 번쩍, 박3 베이스가 아래로 18mm 떨어짐 — 박마다 테두리·이름표·별"
+  },
+  {
+   "seg": "flow",
+   "bars": "2 (6.7~13.3s)",
+   "camera": "정면, 전구를 왼쪽으로 작게(1칸/mm) + 오른쪽 큰 확대경(텅스텐 격자)",
+   "transition": "줌 아웃 매치 컷(필라멘트 → 확대경 점선)",
+   "accent": "박마다 교류 방향 반전(전자 흐름·화살표 뒤집힘) + 충돌 별, 원자 색이 회색→흰빛으로 달궈짐(온도 계수기), 7박째 확대경이 스펙트럼 판으로 바뀜"
+  },
+  {
+   "seg": "coil",
+   "bars": "1 (13.3~16.7s)",
+   "camera": "필라멘트 확대(3칸/mm) + 위쪽 코일 판",
+   "transition": "푸시 인(휙)",
+   "accent": "박0 이중 코일, 박1 한 번 감은 코일로 풀림, 박2 곧은 철사가 화면 밖까지 쭉(58cm 계수기), 박3 다시 감김 — 박마다 별"
+  },
+  {
+   "seg": "gas",
+   "bars": "1 (16.7~20s)",
+   "camera": "옆 높이 0°, 유리구 위쪽 확대(3.6칸/mm)",
+   "transition": "하드 컷(쉭)",
+   "accent": "박마다 텅스텐 원자 하나 튀어 나감, 박0~1 유리 안쪽에 막이 쌓임, 박2부터 아르곤 원자가 가득 차 텅스텐을 되밀어냄(보라 별)"
+  },
+  {
+   "seg": "led",
+   "bars": "2 (20~26.7s)",
+   "camera": "반전: LED 전구 3/4 위(높이 30°) 절개도 → 전구 왼쪽 작게 + 확대경(p-n 접합 → 2835 칩 단면)",
+   "transition": "하드 컷(틱) — 반전 자막과 동시",
+   "accent": "박마다 LED 칩 번쩍 + 하늘색 별, p-n: 전자 하나가 구멍에 쏙 → 파란 광자 발사, 형광체: 파란 알갱이 일부가 노랑으로"
+  },
+  {
+   "seg": "cmp",
+   "bars": "1 (26.7~30s)",
+   "camera": "두 전구 나란히(1.32칸/mm, 정면 14.5°)",
+   "transition": "줌 아웃(쿵)",
+   "accent": "박마다 전력 막대가 한 칸씩 '탁' 채워짐(60W vs 15W) + 초록 별, 3박째 '75% 절약'"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (30~33.3s)",
+   "camera": "처음 정면 절개도 + 구독 판",
+   "transition": "마지막 박은 첫 장면(같은 2박 위상)으로 이어져 반복 재생이 끊김 없음",
+   "accent": "구독 판 박마다 딸깍, 필라멘트 번쩍"
+  }
+ ],
+ "crosscheck": {
+  "facts": "미실시(다른 AI 교차 점검 안 함) — 출처 문장 직접 확인: hyperphysics(60W 2,780K), Wikipedia 백열전구(5% 미만·2.1%·580mm·0.046mm·이중 코일·아르곤 70kPa·A60), lamptech(가스가 증발 억제), energy.gov(최소 75% 덜), Energy Star(90% 열·형광체), 노벨상 2014 해설(전자·정공 재결합, 파란 빛 + 형광체).",
+  "calc": "식은 make_package가 직접 계산."
+ }
 }

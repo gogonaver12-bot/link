@@ -1,0 +1,383 @@
+{
+ "_about": "쇼츠 구독자 늘리기 규칙 (2026-12-23 조사). 공장 스레드가 편 만들 때 읽고 적용. 근거는 sources.md. 숫자 중 [미확인]은 블로그 주장이라 우리 채널 수치로 다시 맞출 것.",
+ "common": {
+  "hook": {
+   "first_sound_max_s": 0.15,
+   "first_motion_max_s": 0.2,
+   "hook_caption_words": [
+    4,
+    7
+   ],
+   "hook_caption_zone": "화면 위쪽 안전 영역(위 12~25%)",
+   "rule": "첫 0.1초에 결론 숫자나 질문이 화면에 있어야 함. 0.4초 무음도 끊긴 느낌 → 첫 프레임부터 소리. 결말의 가장 센 장면 2~3초를 맨 앞에 미리보기로 당겨도 됨."
+  },
+  "length_s": {
+   "target": [
+    28,
+    45
+   ],
+   "min": 15,
+   "max": 58,
+   "note": "15초 미만은 총 시청 시간 부족, 60초 넘으면 완주율 떨어짐"
+  },
+  "loop": "마지막 장면이 첫 장면으로 자연스럽게 이어지게(같은 구도·같은 소리 위치). 다시 재생도 조회 1회로 셈(2025-03-31부터).",
+  "midroll_cta": {
+   "at_s": 18,
+   "text": "구독하면 다음 편 알림",
+   "note": "끝까지 안 보는 사람이 많아 가운데에도 한 번 [미확인 수치: 20초 지점 권장]"
+  },
+  "end_cta": {
+   "last_s": 3,
+   "rule": "끝 3초 화면 글자로 '다음 편 예고 + 구독' (30~40%는 소리 끄고 봄)",
+   "forbid": "정지 화면 금지 — 끝 화면도 계속 움직이게"
+  },
+  "series": "번호 붙은 시리즈로 묶기(#1, #2…). 시리즈형이 단발보다 구독 전환 약 67% 높다는 주장 [미확인]. 같은 시청자층 유지, 주제 갈아타지 말기.",
+  "related_video": "업로드 때 '관련 동영상'에 같은 시리즈 다음 편(또는 이전 편) 연결. 설명 첫 줄에도 '다음 편' 안내.",
+  "pinned_comment": "본편에 없는 덤 사실 1개 + 질문 1개(댓글 유도) + 다음 편 예고. 링크 넣지 않음.",
+  "title": {
+   "max_chars": 40,
+   "rule": "질문형 또는 숫자 충격형. 검색어(주제 명사) 앞쪽. 해시태그 3~5개만, #shorts 필수 아님, 키워드 도배 금지."
+  },
+  "thumbnail": "쇼츠 피드엔 안 보이지만 검색·채널 화면엔 보임 → 2~3단어 큰 글자 + 가장 센 장면 한 컷.",
+  "volume": "주 3~5편 이상, 꾸준함이 한 편 퀄리티보다 중요(200편 넘은 채널이 조회수 꾸준히 오름). 첫 1만 조회 편은 보통 20~40번째 업로드쯤.",
+  "measure": "스튜디오 콘텐츠>쇼츠 '본 사람 vs 넘긴 사람': 70%↑ 좋음, 50~69% 보통, 50%↓ 첫 1초 고치기. 판단은 48시간·7일 뒤. '구독자 증가' 순으로 정렬해 잘 되는 형식 늘리기. 구독 전환 0.1% 미만이면 끝 유도·시리즈 고치기, 0.3% 넘으면 편수 늘리기.",
+  "ref_reel_infocard": {
+   "_from": "민님이 고른 잘 된 정보 릴스(2026-12, 좋아요 341·댓글 1K) 화면을 직접 재서 뽑은 기본값. 앞으로 만드는 모든 편에 적용(이미 만든 편은 그대로).",
+   "fixed_title": {
+    "rule": "영상 내내 위쪽에 제목 2줄 고정: 작은 줄(주제) + 큰 줄(핵심 숫자는 강조색)",
+    "y_pct": [
+     16,
+     22
+    ],
+    "key_number_color": "#FF8A2A"
+   },
+   "visual_zone": {
+    "rule": "그림·카드·화면은 가운데 띠에만",
+    "y_pct": [
+     25,
+     56
+    ],
+    "side_margin_pct": 7
+   },
+   "captions": {
+    "rule": "말하는 덩어리(2~4단어)마다 바뀌는 큰 자막, 진한 반투명 둥근 상자 위 흰 굵은 글자",
+    "y_pct": 58,
+    "chunk_words": [
+     2,
+     4
+    ],
+    "chunk_s": [
+     0.3,
+     0.8
+    ],
+    "numbers": "숫자·핵심어 덩어리는 강조색(주황)으로 따로 한 덩어리",
+    "sub_line": "한국어 영상은 바로 아래(y≈63%)에 작은 영어 한 줄. 영어판(Bit science)은 영어만"
+   },
+   "bottom_clear_pct": 35,
+   "hook": {
+    "rule": "첫 1.5~2초: 핵심 숫자가 0에서 세어 올라감(카운트업) + 그 숫자가 왜 대단한지 한 줄",
+    "count_up_s": [
+     1.2,
+     2.0
+    ]
+   },
+   "transitions": {
+    "rule": "카드 바뀔 때 0.2~0.3초 페이드·살짝 커지기, 목록은 한 줄씩 차례로(줄당 0.06~0.1초)",
+    "card_fade_s": [
+     0.2,
+     0.3
+    ],
+    "stagger_s": [
+     0.06,
+     0.1
+    ]
+   },
+   "chips": "꼬리표(예: '실제 화면')는 노란 작은 칩, 분류는 주황 칩",
+   "palette": "짙은 남색 그라데이션 바탕 + 흰 글자 + 주황 강조 하나 + 노랑 보조. 색은 3개 이하",
+   "end_cta": {
+    "rule": "끝 화면: 주황 알약 '구독 + 댓글' + 한 줄 보상(댓글에 단어 남기면 고정 댓글로 전체 목록·출처 공개). 인스타 DM 약속은 유튜브에선 안 씀",
+    "why": "이 릴스는 댓글이 좋아요의 약 3배"
+   },
+   "description": {
+    "rule": "첫 줄 = 숫자 한 줄 결론. 이어서 [대괄호 소제목] 묶음, 용어 풀기, 알아 둘 것, 출처(확인 날짜), 'AI·코드로 만든 설명용 그림' 표시, 다음 편 예고 한 줄"
+   },
+   "check": [
+    "fixed_title_present",
+    "captions_in_58pct_band",
+    "nothing_important_below_65pct",
+    "hook_count_up_first_2s",
+    "end_comment_cta"
+   ]
+  },
+  "ref_reel_cutaway_speedladder": {
+   "_from": "민님이 고른 도트 단면 릴스(engineeredwithin1 '드릴은 어떻게 돌까', 2026-11-26, 좋아요 36.5만·댓글 832, 2026-12-23 확인). 재생 중 화면을 순서대로 떠서 잰 값(프레임 growth/ref_frames/drill_DgNncIuxUZg/). 길이는 약 30~35초 추정(샘플 간격 4~5초라 ±3초). 도트 원리 #42부터 적용, 이미 만든 편은 그대로.",
+   "structure": {
+    "rule": "실제 속도 한 컷(훅) → 바로 가장 느린 속도로 떨어져 가장 안쪽 부품부터 → 장(챕터)마다 2배씩 빨라지며 바깥 부품으로 → 마지막에 실제 속도로 돌아와 첫 장면과 같은 상태(반복 재생 이음)",
+    "hook_real_speed_s": [
+     1.5,
+     3.0
+    ],
+    "start_slow_factor": 1024,
+    "speed_step": "장마다 x2(1024→…→1배), 장 5개 안팎",
+    "chapter_s": [
+     4,
+     6
+    ],
+    "chapters": [
+     4,
+     6
+    ],
+    "seen": "15,360rpm 실제 → 1024배 느리게(15rpm) ①무엇이 돌리나(코일·자석) ②… ③숫자는 왜(클러치 스프링) ④무엇이 비트를 잡나(척) ⑤무엇이 힘을 주나(방아쇠·칩·배터리) → 실제 속도"
+   },
+   "speed_hud": {
+    "rule": "위쪽 고정 계기판 한 줄: 왼쪽 속도 칩('1024배 느리게'·'2배 빨리!'·'실제 속도'), 가운데 막대 눈금(빨라질수록 한 칸씩 참), 오른쪽 숫자 계기(분당 회전수 등 실제 값, 바뀔 때 숫자가 돌아감)",
+    "y_pct": [
+     7,
+     10
+    ],
+    "step_pop": "2배로 바뀌는 순간 '2배 빨리!' 칩이 0.3초 튀어나옴(크기 1.15→1)"
+   },
+   "chapter_banner": {
+    "rule": "동그라미 번호 + 질문형 제목 띠(노란 사선 테두리) + 아래 작은 빨간 답 한 줄. 질문은 3~4단어",
+    "y_pct": [
+     14,
+     24
+    ],
+    "examples": [
+     "무엇이 돌리나?",
+     "숫자는 왜?",
+     "무엇이 잡나?",
+     "무엇이 힘을 주나?"
+    ]
+   },
+   "camera": {
+    "rule": "단면을 '부드럽게 확대'하며 다음 부품으로 미끄러지듯 이동(컷보다 연속 이동). 장 사이 이동은 0.6~1.0초 감속 곡선(ease-in-out), 확대 1.5~3배. 부품은 화면 가운데 55~70% 크기",
+    "pan_zoom_s": [
+     0.6,
+     1.0
+    ],
+    "zoom_x": [
+     1.5,
+     3.0
+    ],
+    "subject_fill_pct": [
+     55,
+     70
+    ],
+    "why": "댓글 최상위 반응이 '단면으로 부드럽게 확대되는 게 너무 만족스럽다'"
+   },
+   "callouts": {
+    "rule": "부품 이름표는 작은 흰 상자 + 가는 지시선, 한 장에 1~2개만, 장면이 바뀌면 사라짐",
+    "max_per_chapter": 2
+   },
+   "sfx": {
+    "rule": "보이는 기계 동작마다 소리: 모터 윙 소리 높이는 현재 회전수에 맞춰 장마다 올라감(2배마다 약 +5~7반음, 실제 속도에서 최고), 클러치 딸깍, 나사 박힘 금속음, 불꽃 치익. 효과음은 음악보다 약 6dB 작게, 단 접촉 순간은 음악과 같게",
+    "why": "해시태그 #satisfyingsounds, 댓글 '음악이 애니메이션과 너무 잘 맞는다'"
+   },
+   "palette": "짙은 남색 바탕 + 노랑(주인공 몸체) + 주황·빨강 강조 + 파랑(금속·자석). 도트 굵은 외곽선",
+   "end": "끝 화면 요소(팔로우·댓글 판)를 첫 장면 배경에 미리 넣어 두어 반복 재생 때도 보이게",
+   "merge_with_infocard": "도트 원리에선 정보 카드 규칙의 '위쪽 고정 제목'을 속도 계기판+장 제목 띠가 대신함. 자막 덩어리·아래 35% 비움·끝 '구독+댓글'은 그대로",
+   "check": [
+    "hook_real_speed_first_3s",
+    "speed_ladder_x2_per_chapter",
+    "speed_hud_present",
+    "ends_at_real_speed_same_as_open",
+    "smooth_zoom_between_chapters",
+    "sfx_pitch_follows_rpm",
+    "counter_matches_machine_type",
+    "real_time_chip_on_slowest_chapter"
+   ],
+   "variant_event_counter": {
+    "_from": "같은 계정의 컨트롤러 편(Df7FC6aR8pO, 2026-11-19, 좋아요 3.58만·댓글 112, 2026-12-23 확인, 프레임 growth/ref_frames/controller_Df7FC6aR8pO/). 같은 속도 사다리 구조(64배→32배→8배→2배→실제), 드릴 편보다 반응 약 1/10.",
+    "add": {
+     "event_counter": "회전 없는 기계는 계기판 오른쪽 숫자를 '쌓이는 횟수'로(누른 횟수 0000→0085처럼 영상 내내 올라감). 회전하는 기계는 회전수 그대로",
+     "real_time_chip": "아주 느리게 보여 줄 때 장 제목 아래 '실제 시간: 8ms' 같은 칩으로 실제 걸리는 시간을 같이 보여 줌",
+     "pain_point_fact": "장마다 답 한 줄 아래에 시청자가 겪어 본 문제와 잇는 사실 칩 하나(예: '탄소가 닳으면 = 스틱 쏠림', '1초에 250번 읽는다')",
+     "metaphor_titles": "장 제목은 짧은 비유('탄소가 금을 만나면', '고리가 손잡이를 돌린다') + 아래 빨간 답 한 줄",
+     "live_gauge": "부품 상태를 보여 주는 작은 계기(좌우 막대 등)를 부품 옆에 띄워 움직임과 같이 변하게",
+     "everyday_frame": "처음·끝 실제 속도 장면은 검은 바탕 대신 그 물건을 쓰는 일상 장면(어깨 너머 시점, 방, 화면) — 끝 장면이 첫 장면과 같아 반복 재생"
+    },
+    "lesson": "구조가 같아도 드릴 편(36.5만)이 컨트롤러 편(3.6만)보다 10배 강함 → 부드러운 단면 확대와 회전 기계음이 핵심. 클릭만 있는 기계는 소리·움직임이 약하니 회전·진동 부품을 꼭 한 장 넣기. 댓글에 'AI 티 난다' 반응이 있어 실제 비율·손으로 다듬은 도트 외곽선 유지."
+   }
+  }
+ },
+ "channels": {
+  "blocksull": {
+   "name": "블록sull (로블록스 썰)",
+   "post_time_kst": [
+    "17:30",
+    "20:30"
+   ],
+   "length_s": [
+    30,
+    50
+   ],
+   "hook": "첫 줄 대사로 사건 결론부터: '이 서버에선 관리자가 거짓말을 하면 안 됐다'",
+   "series_format": "[장편] '<제목> 1화/2화/3화' — 1·2화는 결정적 순간에서 끊기(절반~60%만 풀기). [단편] 한 편 완결 + 끝 VS 질문.",
+   "title_templates": [
+    "{hook} | {series} {ep}화",
+    "로블록스에서 {사건}한 썰 {ep}화"
+   ],
+   "end_cta": "끝 VS 장면: 'A vs B? 댓글로!' + '다음 화 내일 같은 시간' + 구독 화살표",
+   "pinned_comment": "{덤} — 너라면 A야 B야? 👇 다음 화: {next}",
+   "tags": [
+    "로블록스",
+    "로블록스썰",
+    "로블록스 스토리",
+    "roblox",
+    "roblox story"
+   ],
+   "hashtags": [
+    "#로블록스",
+    "#로블록스썰",
+    "#roblox"
+   ],
+   "audience_note": "10대 비중 큼 → 아동용 여부는 민님이 업로드 때 결정. 방과 후·저녁 시간대."
+  },
+  "beatmachine": {
+   "name": "비트 머신 (도트 원리)",
+   "post_time_kst": [
+    "07:30",
+    "19:00"
+   ],
+   "length_s": [
+    28,
+    42
+   ],
+   "hook": "첫 화면에 '1초에 N번' 같은 숫자 하나 + 질문. 숫자는 출처 있는 실제 값.",
+   "series_format": "'원리 #번호' + 묶음 주제(자동차 편, 몸 편, 집 편). 같은 묶음은 관련 동영상으로 서로 연결.",
+   "title_templates": [
+    "{대상} 속을 1/{배속} 속도로 보면? | 원리 #{ep}",
+    "{대상}은 1초에 {숫자}번 {동작}한다"
+   ],
+   "end_cta": "끝 3초: '다음 원리: {next}' + '구독하면 매일 하나씩' (비트 마지막 박에 맞춰 툭)",
+   "pinned_comment": "덤: {덤 사실}. 다음엔 뭐 뜯어볼까요? 👇",
+   "tags": [
+    "작동원리",
+    "원리",
+    "도트",
+    "픽셀아트",
+    "8비트",
+    "how it works",
+    "pixel art"
+   ],
+   "hashtags": [
+    "#작동원리",
+    "#픽셀아트",
+    "#howitworks"
+   ],
+   "audience_note": "조사: 몸(관절 꺾기 410만, 숨 참기 100만)·자동차 구동계 주제 강함. 비중 높이기.",
+   "whatif_ko": {
+    "series": "만약에",
+    "note": "만약에 한국어판은 비트 머신에 올림(민님 12-23). 첫 줄 라벨 \"만약에 #n\""
+   }
+  },
+  "beatscience": {
+   "name": "Bit science (만약에 영어판, 외국인 대상, @Bitscience-h5x)",
+   "post_time_kst": [
+    "22:00",
+    "09:00"
+   ],
+   "length_s": [
+    30,
+    45
+   ],
+   "hook": "'지구가 1초 만에 멈추면?' + 첫 결과 숫자(서울 시속 1,327km)",
+   "series_format": "'만약에 #번호'",
+   "tags": [
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "hashtags": [
+    "#whatif",
+    "#science",
+    "#space"
+   ],
+   "lang": "en",
+   "post_time_note": "미국 동부 오전 8시·저녁 7시 = 한국 22:00·09:00",
+   "title_templates": [
+    "What if {X}? {숫자}",
+    "What if {X}? | What If #{ep}"
+   ],
+   "end_cta": "Next: WHAT IF #{n+1} + Subscribe for #{n+1}"
+  },
+  "whatif_ko": {
+   "name": "만약에 한국어판(비트 머신에 올림)",
+   "post_time_kst": [
+    "07:30",
+    "21:00"
+   ],
+   "tags": [
+    "만약에",
+    "과학",
+    "우주",
+    "지구",
+    "도트",
+    "픽셀아트",
+    "과학쇼츠"
+   ],
+   "hashtags": [
+    "#만약에",
+    "#과학",
+    "#도트"
+   ]
+  }
+ },
+ "tools": {
+  "title_lint.py": "제목·썸네일 검사(70점 미만 고치기)",
+  "viral_ratio.py": "채널 중간값 대비 배수로 소재 고르기(2배 이상)",
+  "retention_read.py": "스튜디오 지속률 csv에서 훅 새는 곳·절벽·미끄럼 찾기",
+  "check_growth.py": "영상 검사",
+  "meta.py": "업로드 글(lang en 가능)"
+ },
+ "upload_settings": {
+  "_source": "YouTube 공식 도움말(동영상 설정 수정 support.google.com/youtube/answer/57404, 생성형 AI 공개 answer/14328491, 아동용 answer/9528076) 대조해 맞는 것만. 민님이 보낸 업로드 세팅 영상에서 확인된 것: 검색어를 제목·설명 앞쪽에, 설명에 짧은 요약+해시태그, 태그는 내용과 맞게 15개 이내, 아동용 아님, 썸네일 비교(테스트 앤 비교는 고급 기능 인증 필요).",
+  "made_for_kids": false,
+  "altered_or_synthetic": false,
+  "altered_note": "도트·애니메이션처럼 분명히 현실이 아닌 그림은 공개 대상 아님(공식). 실사처럼 보이는 AI 영상이면 True로.",
+  "paid_promotion": false,
+  "license": "youtube",
+  "embeddable": true,
+  "notify_subscribers": true,
+  "shorts_remixing": "allow_audio",
+  "comments": "on_hold_inappropriate",
+  "title_max": 100,
+  "description_max": 5000,
+  "tags_max_chars": 500,
+  "hashtags_max_used": 3,
+  "hashtags_ignored_over": 60,
+  "related_video": "같은 시리즈 다음 편(공개·일부 공개만 연결 가능, 쇼츠 관련 동영상은 고급 기능 필요)",
+  "per_channel": {
+   "beatscience": {
+    "category_id": 28,
+    "category": "Science & Technology",
+    "video_language": "en",
+    "title_description_language": "en"
+   },
+   "whatif_ko": {
+    "category_id": 28,
+    "category": "Science & Technology",
+    "video_language": "ko",
+    "title_description_language": "ko"
+   },
+   "beatmachine": {
+    "category_id": 28,
+    "category": "Science & Technology",
+    "video_language": "ko",
+    "title_description_language": "ko"
+   },
+   "blocksull": {
+    "category_id": 20,
+    "category": "Gaming",
+    "video_language": "ko",
+    "title_description_language": "ko"
+   }
+  },
+  "thumbnail_test": "썸네일 3장 비교(Test & compare)는 고급 기능 인증 뒤 스튜디오에서. 공장은 thumb.png 1장 + thumb_b.png(다른 장면) 준비."
+ }
+}

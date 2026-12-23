@@ -5,12 +5,12 @@
  "series": "도시 속",
  "episode_module": "ep3_elevator",
  "song": {
-  "bpm": 100.0,
+  "bpm": 72,
   "bars": 12,
   "style": "bright",
   "seed": 887,
   "use_shared_beat": true,
-  "from": "beats/f-elevator"
+  "from": "beats/s-elevator"
  },
  "thumb": {
   "frame": 45,
@@ -34,35 +34,159 @@
   "그림과 음악은 모두 코드로 만들었습니다."
  ],
  "facts": [
-  {"claim": "균형추 = 카 무게 + 정원의 40~50%", "source": "https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html", "calc": null},
-  {"claim": "균형추는 카 무게 + 정원의 40~50%, 로프와 도르래 사이 마찰이 트랙션, 브레이크는 스프링으로 걸리고 전기로 풀림(정전 시 걸림), 피트 완충기", "source": "https://en.wikipedia.org/wiki/Elevator", "calc": null},
-  {"claim": "로프는 보통 4~8가닥, 한 가닥으로도 카와 추를 버팀, 과속하면 세이프티가 레일을 잡음", "source": "https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm", "calc": null},
-  {"claim": "조속기가 정해진 속도를 넘으면 조속기 로프를 붙잡고, 멈춘 로프가 카의 레버를 당겨 비상정지장치가 레일을 잡음", "source": "https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html", "calc": null},
-  {"claim": "레버가 쐐기를 들어 올려 쐐기가 가이드 레일을 물음", "source": "https://www.firgelliauto.com/blogs/mechanisms/otis-stop-for-elevator-cars", "calc": null},
-  {"claim": "1명 75kg, 정원 1,000kg = 13명(EN 81-20 표 6)", "source": "https://elevatorworld.com/article/rated-load-and-maximum-available-car-area", "calc": null},
-  {"claim": "1,000kg를 1명 75kg로 나누면 약 13명", "source": "계산", "calc": "1000/75"},
-  {"claim": "그림의 추 무게(카 1,200kg 가정 + 정원 1,000kg의 45%)", "source": "계산", "calc": "1200+0.45*1000"},
-  {"claim": "꽉 찼을 때 모터가 들 차이(카 1,200 + 1,000 - 추 1,650)", "source": "계산", "calc": "1200+1000-1650"},
-  {"claim": "추가 없다면 꽉 찬 카 무게(가정)", "source": "계산", "calc": "1200+1000"},
-  {"claim": "추와 딱 균형이 되는 사람 수(450kg / 75kg)", "source": "계산", "calc": "0.45*1000/75"},
-  {"claim": "느린 화면 1/4 속도(실제 1.0m/s, 화면 0.25m/s)", "source": "계산", "calc": "1.0/0.25"},
-  {"claim": "실제 속도 구간: 한 마디(2.4초)에 카가 2.4m 이동(1.0m/s, 속도는 예시)", "source": "계산", "calc": "1.0*60/100*4"},
-  {"claim": "반전 구간 평균 1m/s(2마디 4.8초에 4.8m)", "source": "계산", "calc": "4.8/(2*4*60/100)"},
-  {"claim": "도르래 지름 = 로프 지름 12mm x 40배(그림 가정)", "source": "계산", "calc": "12*40"},
-  {"claim": "그림의 구동 도르래 감김 각(약 157°, 반사 도르래 위치로 계산)", "source": "계산", "calc": "180-22.84"}
+  {
+   "claim": "균형추 = 카 무게 + 정원의 40~50%",
+   "source": "https://www.tkelevator.com/us-en/tools/classroom-on-demand/counterweights.html",
+   "calc": null
+  },
+  {
+   "claim": "균형추는 카 무게 + 정원의 40~50%, 로프와 도르래 사이 마찰이 트랙션, 브레이크는 스프링으로 걸리고 전기로 풀림(정전 시 걸림), 피트 완충기",
+   "source": "https://en.wikipedia.org/wiki/Elevator",
+   "calc": null
+  },
+  {
+   "claim": "로프는 보통 4~8가닥, 한 가닥으로도 카와 추를 버팀, 과속하면 세이프티가 레일을 잡음",
+   "source": "https://science.howstuffworks.com/transport/engines-equipment/elevator4.htm",
+   "calc": null
+  },
+  {
+   "claim": "조속기가 정해진 속도를 넘으면 조속기 로프를 붙잡고, 멈춘 로프가 카의 레버를 당겨 비상정지장치가 레일을 잡음",
+   "source": "https://www.tkelevator.com/us-en/tools/classroom-on-demand/governor-module.html",
+   "calc": null
+  },
+  {
+   "claim": "레버가 쐐기를 들어 올려 쐐기가 가이드 레일을 물음",
+   "source": "https://www.firgelliauto.com/blogs/mechanisms/otis-stop-for-elevator-cars",
+   "calc": null
+  },
+  {
+   "claim": "1명 75kg, 정원 1,000kg = 13명(EN 81-20 표 6)",
+   "source": "https://elevatorworld.com/article/rated-load-and-maximum-available-car-area",
+   "calc": null
+  },
+  {
+   "claim": "1,000kg를 1명 75kg로 나누면 약 13명",
+   "source": "계산",
+   "calc": "1000/75"
+  },
+  {
+   "claim": "그림의 추 무게(카 1,200kg 가정 + 정원 1,000kg의 45%)",
+   "source": "계산",
+   "calc": "1200+0.45*1000"
+  },
+  {
+   "claim": "꽉 찼을 때 모터가 들 차이(카 1,200 + 1,000 - 추 1,650)",
+   "source": "계산",
+   "calc": "1200+1000-1650"
+  },
+  {
+   "claim": "추가 없다면 꽉 찬 카 무게(가정)",
+   "source": "계산",
+   "calc": "1200+1000"
+  },
+  {
+   "claim": "추와 딱 균형이 되는 사람 수(450kg / 75kg)",
+   "source": "계산",
+   "calc": "0.45*1000/75"
+  },
+  {
+   "claim": "느린 화면 1/4 속도(실제 1.0m/s, 화면 0.25m/s)",
+   "source": "계산",
+   "calc": "1.0/0.25"
+  },
+  {
+   "claim": "실제 속도 구간: 한 마디(72bpm, 3.33초)에 카가 3.33m 이동(1.0m/s, 속도는 예시)",
+   "source": "계산",
+   "calc": "1.0*60/72*4"
+  },
+  {
+   "claim": "반전 구간 평균 1m/s(5.4m를 5.4초에 올라가 3층에 도착, 남은 1.3초는 멈춤)",
+   "source": "계산",
+   "calc": "5.4/5.4"
+  },
+  {
+   "claim": "도르래 지름 = 로프 지름 12mm x 40배(그림 가정)",
+   "source": "계산",
+   "calc": "12*40"
+  },
+  {
+   "claim": "그림의 구동 도르래 감김 각(약 157°, 반사 도르래 위치로 계산)",
+   "source": "계산",
+   "calc": "180-22.84"
+  }
  ],
- "tags": ["엘리베이터", "균형추", "작동원리", "픽셀아트", "howitworks"],
+ "tags": [
+  "엘리베이터",
+  "균형추",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
  "pinned_comment": "덤: 정원의 절반쯤(그림에선 6명) 타면 카와 추가 거의 균형이라 모터가 드는 무게 차이가 0에 가까워요. 여러분이 자주 타는 엘리베이터는 몇 인승인가요?",
  "next": "에니그마는 어떻게 암호를 만들었을까?",
  "cut_sheet": [
-  {"seg": "real", "bars": 1, "camera": "정면 30° 위 절개도, 카를 따라 올라가는 추적(건물·추가 반대로 흘러감), 카와 추가 가운데서 엇갈림", "transition": "첫 화면부터 움직임, 끝 박에 되감기로 같은 장면 반복 이음", "accent": "박마다 로프 고정부→추 고정부→가이드 슈→추 바닥 순서 별, 모터 웅·층 틱 번갈아"},
-  {"seg": "rope", "bars": 2, "camera": "아이소 45° 크레인 업: 카 지붕에서 로프를 타고 기계실까지 올라간 뒤 권상기로 살짝 줌인", "transition": "하드 컷(휙 소리 리드인)", "accent": "1마디: 로프를 따라 한 박에 한 칸씩 올라가는 별 / 2마디: 구동 도르래 주황 + 회전 화살표, 도르래·모터·반사 도르래·접점 별"},
-  {"seg": "traction", "bars": 1, "camera": "정면 30° 도르래 클로즈업(브레이크 뺀 그림), 홈 단면 확대경", "transition": "매치 컷(같은 도르래)", "accent": "박마다 홈 안 마찰 불꽃(빨강) + 로프 위 별이 감김을 따라 이동, 쉭·딸깍"},
-  {"seg": "twist", "bars": 2, "camera": "아이소 45° 승강로 전체(3개 층+피트+기계실 바닥), 고정", "transition": "하드 컷(쿵 리드인)", "accent": "박마다 카(+m)와 추(-m)가 툭 이동하며 노랑·하늘 별 번갈아, 둘째 마디에 추 무게 식 판"},
-  {"seg": "balance", "bars": 2, "camera": "정면 14° 카+추 중간 샷, 좌우로 천천히 흔들림", "transition": "하드 컷", "accent": "박마다 사람 2명씩 '딸깍' 타고 카가 살짝 출렁, 시소 막대가 기울기 바꿈, 6명에서 초록 '균형!' 별"},
-  {"seg": "ropes", "bars": 1, "camera": "아이소 45° 카 지붕 로프 고정 스프링 클로즈업, 카와 함께 상승", "transition": "하드 컷", "accent": "박마다 로프 2가닥씩 불이 켜지고 번호, 4박째 1가닥만 남기고 쿵"},
-  {"seg": "gear", "bars": 1, "camera": "옆(-x)에서 가이드 레일을 정면으로, 내려가는 카 추적 → 멈춤", "transition": "하드 컷(휙 리드인)", "accent": "1박 과속(속도 막대 빨강), 2박 조속기 원심추 펼쳐짐 쿵, 3박 쐐기가 레일을 물며 불꽃 쾅, 4박 정지"},
-  {"seg": "brake", "bars": 1, "camera": "아이소 45° 권상기 브레이크 클로즈업(조명 어둡게) → 3박째 오프닝 구도로 맞춤 컷", "transition": "하드 컷, 중간 매치 컷", "accent": "1박 정전, 2박 브레이크 슈가 드럼을 꽉(양쪽 별, 쿵), 3~4박 카↑ 추↓ 오프닝 장면"},
-  {"seg": "end", "bars": 1, "camera": "오프닝 구도 고정, 카가 실제 속도로 내려옴, 구독 판 앞 3박, 끝 1박은 첫 장면 되감기", "transition": "끝 박 루프", "accent": "구독·좋아요 클릭 박, 끝 박이 첫 화면으로 이어짐"}
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "정면 30° 위 절개도, 카를 따라 올라가는 추적(건물·추가 반대로 흘러감), 카와 추가 가운데서 엇갈림",
+   "transition": "첫 화면부터 움직임, 끝 박에 되감기로 같은 장면 반복 이음",
+   "accent": "박마다 로프 고정부→추 고정부→가이드 슈→추 바닥 순서 별, 모터 웅·층 틱 번갈아"
+  },
+  {
+   "seg": "rope",
+   "bars": 2,
+   "camera": "아이소 45° 크레인 업: 카 지붕에서 로프를 타고 기계실까지 올라간 뒤 권상기로 살짝 줌인",
+   "transition": "하드 컷(휙 소리 리드인)",
+   "accent": "1마디: 로프를 따라 한 박에 한 칸씩 올라가는 별 / 2마디: 구동 도르래 주황 + 회전 화살표, 도르래·모터·반사 도르래·접점 별"
+  },
+  {
+   "seg": "traction",
+   "bars": 1,
+   "camera": "정면 30° 도르래 클로즈업(브레이크 뺀 그림), 홈 단면 확대경",
+   "transition": "매치 컷(같은 도르래)",
+   "accent": "박마다 홈 안 마찰 불꽃(빨강) + 로프 위 별이 감김을 따라 이동, 쉭·딸깍"
+  },
+  {
+   "seg": "twist",
+   "bars": 2,
+   "camera": "아이소 45° 승강로 전체(3개 층+피트+기계실 바닥), 고정",
+   "transition": "하드 컷(쿵 리드인)",
+   "accent": "박마다 카(+m)와 추(-m)가 툭 이동하며 노랑·하늘 별 번갈아, 둘째 마디에 추 무게 식 판"
+  },
+  {
+   "seg": "balance",
+   "bars": 2,
+   "camera": "정면 14° 카+추 중간 샷, 좌우로 천천히 흔들림",
+   "transition": "하드 컷",
+   "accent": "박마다 사람 2명씩 '딸깍' 타고 카가 살짝 출렁, 시소 막대가 기울기 바꿈, 6명에서 초록 '균형!' 별"
+  },
+  {
+   "seg": "ropes",
+   "bars": 1,
+   "camera": "아이소 45° 카 지붕 로프 고정 스프링 클로즈업, 카와 함께 상승",
+   "transition": "하드 컷",
+   "accent": "박마다 로프 2가닥씩 불이 켜지고 번호, 4박째 1가닥만 남기고 쿵"
+  },
+  {
+   "seg": "gear",
+   "bars": 1,
+   "camera": "옆(-x)에서 가이드 레일을 정면으로, 내려가는 카 추적 → 멈춤",
+   "transition": "하드 컷(휙 리드인)",
+   "accent": "1박 과속(속도 막대 빨강), 2박 조속기 원심추 펼쳐짐 쿵, 3박 쐐기가 레일을 물며 불꽃 쾅, 4박 정지"
+  },
+  {
+   "seg": "brake",
+   "bars": 1,
+   "camera": "아이소 45° 권상기 브레이크 클로즈업(조명 어둡게) → 3박째 오프닝 구도로 맞춤 컷",
+   "transition": "하드 컷, 중간 매치 컷",
+   "accent": "1박 정전, 2박 브레이크 슈가 드럼을 꽉(양쪽 별, 쿵), 3~4박 카↑ 추↓ 오프닝 장면"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "오프닝 구도 고정, 카가 실제 속도로 내려옴, 구독 판 앞 3박, 끝 1박은 첫 장면 되감기",
+   "transition": "끝 박 루프",
+   "accent": "구독·좋아요 클릭 박, 끝 박이 첫 화면으로 이어짐"
+  }
  ]
 }

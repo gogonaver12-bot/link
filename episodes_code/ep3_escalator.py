@@ -9,7 +9,7 @@
   뒷바퀴 선로 = 체인 선로를 (-280, -100)mm 옮긴 모양 → 계단은 기울지 않고 평행 이동만 함(위 구간).
   경사에서는 뒷바퀴 선로가 같은 x에서 체인 선로보다 62mm 위, 평지에서는 100mm 아래 → 꼭대기에서 뒷바퀴가 내려가며 계단이 납작해짐.
   스프로킷을 돌 때 계단은 통째로 180° 돌아 뒤집히고, 아래 귀환 구간을 거꾸로 달린다.
-노래: beats/f-escalator 108bpm 13마디(약 28.9초). 한 사이클 = 계단 한 칸(400mm) 지나감, slow=1이면 1박."""
+노래: beats/s-escalator 85bpm 13마디(약 36.7초). 한 사이클 = 계단 한 칸(400mm) 지나감, slow=1이면 1박."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -19,40 +19,41 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = "다음 원리: 차단기는 왜 '탁' 내려갈까?"
-BPM = 108.0
+BPM = 85.0
 BEAT = 60 / BPM
 SPEED = 500.0                    # mm/s
 PITCH = 400.0                    # 계단 한 칸(mm)
 REAL_PERIOD = PITCH / SPEED      # 0.8초에 한 칸
 CYCLE_BEATS = 1
-SLOW_REAL = REAL_PERIOD / (CYCLE_BEATS * BEAT)   # 1.44 → 실제 속도
+SLOW_REAL = REAL_PERIOD / (CYCLE_BEATS * BEAT)   # 1.13 → 실제 속도
+def slow_label(slow): return f'1/{slow * CYCLE_BEATS * BEAT / REAL_PERIOD:.1f} 속도'   # slow 2 → 1/1.8, slow 4 → 1/3.5
 
 TC = {'chain': (200, 150, 30), 'trail': (30, 150, 170), 'sprk': (200, 80, 40), 'comb': (200, 160, 20),
       'flip': (200, 50, 60), 'rail': (60, 150, 70), 'flat': (110, 90, 200)}
 SEGMENTS = [
     dict(id='real', bars=1, slow=SLOW_REAL, label='실제 속도', sub='0.5m/s · 30° · 폭 1m',
          caps=[(0, '계단은 어디로', '사라질까?', '0.5 m/s. Where do the steps go?')]),
-    dict(id='loop', bars=2, slow=2, label='1/1.4 속도', sub='절개도 · 층 높이 3m',
+    dict(id='loop', bars=2, slow=2, label=slow_label(2), sub='절개도 · 층 높이 3m',
          caps=[(0, '계단 53개가', '사슬 고리에 줄줄이', '53 steps on one loop chain'),
                (4, '꼭대기 모터가', '톱니바퀴로 감는다', 'A motor turns the top sprocket')],
          tags=[(0, 4, '스텝 체인|STEP CHAIN', TC['chain']), (4, 8, '구동 스프로킷|DRIVE SPROCKET', TC['sprk'])]),
-    dict(id='wheels', bars=2, slow=4, label='1/2.8 속도', sub='계단 바퀴 확대',
+    dict(id='wheels', bars=2, slow=4, label=slow_label(4), sub='계단 바퀴 확대',
          caps=[(0, '계단마다 바퀴 2쌍', '선로도 2줄', '2 wheel pairs, 2 tracks'),
                (4, '두 선로 높이 차가', '계단을 수평으로', 'The track gap keeps steps level')],
          tags=[(0, 4, '체인 롤러|CHAIN ROLLER', TC['chain']), (4, 8, '뒷바퀴 선로|TRAILING TRACK', TC['trail'])]),
-    dict(id='flat', bars=2, slow=4, label='1/2.8 속도', sub='위층 도착 구간',
+    dict(id='flat', bars=2, slow=4, label=slow_label(4), sub='위층 도착 구간',
          caps=[(0, '꼭대기에선 뒷바퀴', '선로가 쑥 내려가', 'Up top the trailing track dips'),
                (4, '계단이 납작한', '바닥으로 변신!', 'Steps flatten into a floor')],
          tags=[(0, 4, '계단 펴짐|FLATTENING', TC['flat']), (4, 8, '콤 플레이트|COMB PLATE', TC['comb'])]),
-    dict(id='under', bars=2, slow=2, label='1/1.4 속도', sub='바닥 밑 · 스프로킷',
+    dict(id='under', bars=2, slow=2, label=slow_label(2), sub='바닥 밑 · 스프로킷',
          caps=[(0, '반전! 계단은', '통째로 뒤집혀', 'Twist: each step flips over'),
                (4, '바닥 밑으로', '거꾸로 돌아간다', 'and rides back upside down')],
          tags=[(0, 4, '180° 회전|FLIP', TC['flip']), (4, 8, '귀환 구간|RETURN RUN', TC['flip'])]),
-    dict(id='rail', bars=2, slow=2, label='1/1.4 속도', sub='손잡이 · 같은 모터',
+    dict(id='rail', bars=2, slow=2, label=slow_label(2), sub='손잡이 · 같은 모터',
          caps=[(0, '손잡이도 같은 모터', '계단과 같은 속도', 'Handrail runs in sync'),
                (4, '폭 1m면 1시간에', '6,000명을 나른다', 'Up to 6,000 people an hour')],
          tags=[(0, 8, '핸드레일|HANDRAIL', TC['rail'])]),
-    dict(id='sum', bars=1, slow=2, label='1/1.4 속도', sub='보이는 계단 vs 숨은 계단',
+    dict(id='sum', bars=1, slow=2, label=slow_label(2), sub='보이는 계단 vs 숨은 계단',
          caps=[(0, '계단 53개 중', '31개는 늘 숨어 있다', '31 of 53 steps are always hidden')]),
     dict(id='end', bars=1, slow=2, label='에스컬레이터', sub='계단 53개 · 고리 1개'),
 ]
@@ -703,7 +704,7 @@ def draw_loop(cx):
 
 WHEEL_K = None
 def follow_cam(cx, k_follow, ppu, local=(-130, 0), dy=0.0, lag_beats=0.0):
-    x, y = step_xy(k_follow, cx.mt, local)
+    x, y = step_xy(k_follow, mt_at(cx, cx.t), local)   # 카메라는 박 강세로 휘지 않은 시간으로 따라감(계단만 박에 '툭')
     return MCam(*pshot((x, y + dy, 0.0), 0, EL, ppu)[:2], 240.0 / ppu)
 
 def draw_wheels(cx):
@@ -774,8 +775,9 @@ def draw_under(cx):
     seg = cx.seg; mt0 = mt_at(cx, seg['t0'])
     kf = k_at_s(s_of_upper_x(X_COMB - 280), mt0)
     db = cx.u / cx.beat
-    # 카메라: 강조 계단을 따라 스프로킷을 돌아 아래로(박에 맞춰 툭툭)
-    x, y, th = pose(step_s(kf, cx.mt))
+    # 카메라: 강조 계단을 따라 스프로킷을 돌아 아래로(카메라는 휘지 않은 시간으로 부드럽게, 계단은 박에 '툭')
+    x, y, _ = pose(step_s(kf, mt_at(cx, cx.t)))
+    th = pose(step_s(kf, cx.mt))[2]
     ct = G['ct']
     tx = 0.55 * x + 0.45 * (ct[0] - 150); ty = 0.55 * y + 0.45 * (ct[1] - 150)
     cam = MCam(*pshot((tx, ty, 0.0), 0, EL, 0.115)[:2], 240.0 / 0.115)

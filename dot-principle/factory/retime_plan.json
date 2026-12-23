@@ -1,0 +1,402 @@
+{
+ "ep002-watch": {
+  "old": 120.0,
+  "new": 92,
+  "bars": 14,
+  "src": "beats/ep002-watch",
+  "style": "tick",
+  "seed": 11,
+  "dur": 36.5,
+  "bar": 2.61
+ },
+ "ep003-keyboard": {
+  "old": 128.0,
+  "new": 92,
+  "bars": 15,
+  "src": "beats/ep003-keyboard",
+  "style": "drive",
+  "seed": 12,
+  "dur": 39.1,
+  "bar": 2.61
+ },
+ "ep004-scale": {
+  "old": 90.0,
+  "new": 72,
+  "bars": 10,
+  "src": "beats/ep004-scale",
+  "style": "bright",
+  "seed": 13,
+  "dur": 33.3,
+  "bar": 3.33
+ },
+ "ep005-lock": {
+  "old": 96.0,
+  "new": 72,
+  "bars": 11,
+  "src": "beats/ep005-lock",
+  "style": "tick",
+  "seed": 14,
+  "dur": 36.7,
+  "bar": 3.33
+ },
+ "ep006-meter": {
+  "old": 100.0,
+  "new": 78,
+  "bars": 12,
+  "src": "beats/ep006-meter",
+  "style": "electric",
+  "seed": 15,
+  "dur": 36.9,
+  "bar": 3.08
+ },
+ "ep007-bulb": {
+  "old": 84.0,
+  "new": 72,
+  "bars": 10,
+  "src": "beats/ep007-bulb",
+  "style": "calm",
+  "seed": 16,
+  "dur": 33.3,
+  "bar": 3.33
+ },
+ "ep008-breaker": {
+  "old": 110.0,
+  "new": 85,
+  "bars": 13,
+  "src": "beats/ep008-breaker",
+  "style": "drive",
+  "seed": 17,
+  "dur": 36.7,
+  "bar": 2.82
+ },
+ "ep009-transformer": {
+  "old": 120.0,
+  "new": 120,
+  "bars": 14,
+  "src": "beats/ep009-transformer",
+  "style": "electric",
+  "seed": 18,
+  "dur": 28.0,
+  "bar": 2.0
+ },
+ "ep010-motor": {
+  "old": 140.0,
+  "new": 96,
+  "bars": 16,
+  "src": "beats/ep010-motor",
+  "style": "electric",
+  "seed": 19,
+  "dur": 40.0,
+  "bar": 2.5
+ },
+ "ep011-camera": {
+  "old": 88.0,
+  "new": 72,
+  "bars": 10,
+  "src": "beats/ep011-camera",
+  "style": "bright",
+  "seed": 20,
+  "dur": 33.3,
+  "bar": 3.33
+ },
+ "ep012-fan": {
+  "old": 100.0,
+  "new": 92,
+  "bars": 12,
+  "src": "beats/x-fan",
+  "style": "bright",
+  "seed": 21,
+  "dur": 31.3,
+  "bar": 2.61
+ },
+ "ep013-engine": {
+  "old": 132.0,
+  "new": 92,
+  "bars": 15,
+  "src": "beats/x-engine",
+  "style": "drive",
+  "seed": 22,
+  "dur": 39.1,
+  "bar": 2.61
+ },
+ "ep014-brake": {
+  "old": 112.0,
+  "new": 92,
+  "bars": 13,
+  "src": "beats/x-brake",
+  "style": "drive",
+  "seed": 23,
+  "dur": 33.9,
+  "bar": 2.61
+ },
+ "ep015-clutch": {
+  "old": 124.0,
+  "new": 92,
+  "bars": 14,
+  "src": "beats/f-clutch",
+  "style": "drive",
+  "seed": 811,
+  "dur": 36.5,
+  "bar": 2.61
+ },
+ "ep016-gearbox": {
+  "old": 116.0,
+  "new": 84,
+  "bars": 14,
+  "src": "beats/f-gearbox",
+  "style": "drive",
+  "seed": 650,
+  "dur": 40.0,
+  "bar": 2.86
+ },
+ "ep017-knuckle": {
+  "old": 100.0,
+  "new": 78,
+  "bars": 12,
+  "src": "beats/f-knuckle",
+  "style": "bright",
+  "seed": 936,
+  "dur": 36.9,
+  "bar": 3.08
+ },
+ "ep018-turbo": {
+  "old": 140.0,
+  "new": 96,
+  "bars": 16,
+  "src": "beats/f-turbo",
+  "style": "electric",
+  "seed": 874,
+  "dur": 40.0,
+  "bar": 2.5
+ },
+ "ep019-toilet": {
+  "old": 96.0,
+  "new": 72,
+  "bars": 11,
+  "src": "beats/f-toilet",
+  "style": "bright",
+  "seed": 142,
+  "dur": 36.7,
+  "bar": 3.33
+ },
+ "ep020-lungs": {
+  "old": 84.0,
+  "new": 72,
+  "bars": 10,
+  "src": "beats/f-lungs",
+  "style": "calm",
+  "seed": 863,
+  "dur": 33.3,
+  "bar": 3.33
+ },
+ "ep021-escalator": {
+  "old": 108.0,
+  "new": 85,
+  "bars": 13,
+  "src": "beats/f-escalator",
+  "style": "tick",
+  "seed": 547,
+  "dur": 36.7,
+  "bar": 2.82
+ },
+ "ep022-microwave": {
+  "old": 104.0,
+  "new": 72,
+  "bars": 12,
+  "src": "beats/f-microwave",
+  "style": "electric",
+  "seed": 594,
+  "dur": 40.0,
+  "bar": 3.33
+ },
+ "ep023-zipper": {
+  "old": 112.0,
+  "new": 78,
+  "bars": 13,
+  "src": "beats/f-zipper",
+  "style": "tick",
+  "seed": 226,
+  "dur": 40.0,
+  "bar": 3.08
+ },
+ "ep024-soap-pump": {
+  "old": 96.0,
+  "new": 72,
+  "bars": 11,
+  "src": "beats/f-soap-pump",
+  "style": "bright",
+  "seed": 241,
+  "dur": 36.7,
+  "bar": 3.33
+ },
+ "ep025-sewing": {
+  "old": 132.0,
+  "new": 92,
+  "bars": 15,
+  "src": "beats/f-sewing",
+  "style": "drive",
+  "seed": 549,
+  "dur": 39.1,
+  "bar": 2.61
+ },
+ "ep026-jet": {
+  "old": 136.0,
+  "new": 96,
+  "bars": 16,
+  "src": "beats/f-jet",
+  "style": "electric",
+  "seed": 111,
+  "dur": 40.0,
+  "bar": 2.5
+ },
+ "ep027-pen": {
+  "old": 120.0,
+  "new": 84,
+  "bars": 14,
+  "src": "beats/f-pen",
+  "style": "tick",
+  "seed": 571,
+  "dur": 40.0,
+  "bar": 2.86
+ },
+ "ep028-fridge": {
+  "old": 92.0,
+  "new": 72,
+  "bars": 11,
+  "src": "beats/f-fridge",
+  "style": "calm",
+  "seed": 109,
+  "dur": 36.7,
+  "bar": 3.33
+ },
+ "ep029-hdd": {
+  "old": 118.0,
+  "new": 92,
+  "bars": 14,
+  "src": "beats/f-hdd",
+  "style": "electric",
+  "seed": 716,
+  "dur": 36.5,
+  "bar": 2.61
+ },
+ "ep030-wing": {
+  "old": 120.0,
+  "new": 91,
+  "bars": 14,
+  "src": "beats/f-wing",
+  "style": "bright",
+  "seed": 264,
+  "dur": 36.9,
+  "bar": 2.64
+ },
+ "ep031-eye": {
+  "old": 90.0,
+  "new": 72,
+  "bars": 10,
+  "src": "beats/f-eye",
+  "style": "calm",
+  "seed": 781,
+  "dur": 33.3,
+  "bar": 3.33
+ },
+ "ep032-differential": {
+  "old": 112.0,
+  "new": 85,
+  "bars": 13,
+  "src": "beats/f-differential",
+  "style": "drive",
+  "seed": 753,
+  "dur": 36.7,
+  "bar": 2.82
+ },
+ "ep033-planetary": {
+  "old": 120.0,
+  "new": 84,
+  "bars": 14,
+  "src": "beats/f-planetary",
+  "style": "drive",
+  "seed": 781,
+  "dur": 40.0,
+  "bar": 2.86
+ },
+ "ep034-steam": {
+  "old": 104.0,
+  "new": 89,
+  "bars": 12,
+  "src": "beats/f-steam",
+  "style": "tick",
+  "seed": 917,
+  "dur": 32.4,
+  "bar": 2.7
+ },
+ "ep035-ear": {
+  "old": 96.0,
+  "new": 72,
+  "bars": 11,
+  "src": "beats/f-ear",
+  "style": "calm",
+  "seed": 747,
+  "dur": 36.7,
+  "bar": 3.33
+ },
+ "ep036-elevator": {
+  "old": 100.0,
+  "new": 72,
+  "bars": 12,
+  "src": "beats/f-elevator",
+  "style": "bright",
+  "seed": 887,
+  "dur": 40.0,
+  "bar": 3.33
+ },
+ "ep037-enigma": {
+  "old": 116.0,
+  "new": 91,
+  "bars": 14,
+  "src": "beats/f-enigma",
+  "style": "tick",
+  "seed": 770,
+  "dur": 36.9,
+  "bar": 2.64
+ },
+ "ep038-speaker": {
+  "old": 124.0,
+  "new": 91,
+  "bars": 14,
+  "src": "beats/f-speaker",
+  "style": "electric",
+  "seed": 117,
+  "dur": 36.9,
+  "bar": 2.64
+ },
+ "ep039-touch": {
+  "old": 108.0,
+  "new": 92,
+  "bars": 13,
+  "src": "beats/f-touch",
+  "style": "electric",
+  "seed": 550,
+  "dur": 33.9,
+  "bar": 2.61
+ },
+ "ep040-bike": {
+  "old": 128.0,
+  "new": 90,
+  "bars": 15,
+  "src": "beats/f-bike",
+  "style": "bright",
+  "seed": 492,
+  "dur": 40.0,
+  "bar": 2.67
+ },
+ "ep041-airbag": {
+  "old": 136.0,
+  "new": 96,
+  "bars": 16,
+  "src": "beats/f-airbag",
+  "style": "drive",
+  "seed": 112,
+  "dur": 40.0,
+  "bar": 2.5
+ }
+}

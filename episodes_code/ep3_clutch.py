@@ -3,7 +3,7 @@
 압력판 두께 15mm, 다이어프램 스프링(손가락 18개, 지렛대비 4:1: 베어링 8mm → 압력판 2mm),
 릴리스 베어링, 포크(지렛대비 3:1), 유압 슬레이브 실린더, 변속기 입력축 지름 24mm.
 축은 x(왼쪽 = 엔진, 오른쪽 = 변속기), 플라이휠 마찰면 x=0.
-비트 beats/f-clutch 124bpm 14마디. CYCLE_BEATS=4 & slow=1: 플라이휠 한 바퀴 = 한 마디(2,000rpm의 1/65)."""
+비트 beats/s-clutch 92bpm 14마디. CYCLE_BEATS=4 & slow=1: 플라이휠 한 바퀴 = 한 마디(2,000rpm의 1/87)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -15,8 +15,8 @@ SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 모터는 어떻게 돌까?'
 RPM0 = 2000
 REAL_PERIOD = 60 / RPM0         # 플라이휠 한 바퀴(2,000rpm) = 0.03초
-CYCLE_BEATS = 4                 # slow=1이면 한 바퀴가 한 마디(4박) → 1/65 속도
-BEAT = 60 / 124.0
+CYCLE_BEATS = 4                 # slow=1이면 한 바퀴가 한 마디(4박) → 92bpm에서 1/87 속도
+BEAT = 60 / 92.0                # 노래 beats/s-clutch
 REAL_SLOW = REAL_PERIOD / (CYCLE_BEATS * BEAT)   # 실제 속도 구간: 한 사이클 = 실제 한 바퀴
 
 TC = {'fw': (150, 90, 60), 'disc': (196, 110, 40), 'pp': (90, 100, 130), 'dia': (40, 120, 200), 'brg': (40, 150, 120),
@@ -448,6 +448,28 @@ SHOT = {
     'wide':  lift_shot(oshot((40.0, 0.0, 0.0), 45, 30, 360.0), -36),
 }
 def camof(sh): return Cm(sh[0], sh[1], sh[2])
+MOVE_B = 2   # 장면 안 카메라 이동 = 2박(박에서 시작, 2박 뒤 박에서 멈춤, smoothstep)
+def mv(cx, b0, nb=MOVE_B):
+    """b0박에 출발해 nb박 뒤 멈추는 이동 진행 0~1(직선; ease()로 넣음). 박 강세로 몰리지 않는 실제 시간 cx.u 기준."""
+    return min(1.0, max(0.0, (cx.u / cx.beat - b0) / nb))
+def _dir(sh):
+    d = np.asarray(sh[0], float) - np.asarray(sh[1], float); return d / np.linalg.norm(d), float(np.linalg.norm(d))
+def _dmix(a, b, k):
+    H, W = a.shape[:2]
+    bay = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 + 1 / 32
+    thr = np.tile(bay, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    out = a.copy(); m = thr < k; out[m] = b[m]; return out
+def two_view(shA, shB, k, paint, post=lambda sh: sh):
+    """A샷 → B샷을 천천히: 위치·확대는 smoothstep으로 미끄러지고, 각도는 정해진 칸으로만 되므로
+    두 각도 그림을 도트 디더로 서서히 섞는다. paint(cam) -> img. 반환 (img, 주 카메라)."""
+    e = ease(k)
+    (dA, LA), (dB, LB) = _dir(shA), _dir(shB)
+    tg = lerp(shA[1], shB[1], e); fv = float(lerp(shA[2], shB[2], e)); L = LA + (LB - LA) * e
+    def mk(d): return camof(post((tuple(tg + d * L), tuple(tg), fv)))
+    if np.allclose(dA, dB) or e <= 0 or e >= 1:
+        cam = mk(dB if e >= 0.5 else dA); return paint(cam), cam
+    ca, cb = mk(dA), mk(dB)
+    return _dmix(paint(ca), paint(cb), e), (cb if e >= 0.5 else ca)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
 
@@ -649,10 +671,10 @@ def draw_parts(cx):
     ex = explode_offsets(db)
     i = min(7, int(db)); f = db - int(db)
     # 따라가는 카메라: 첫 마디는 튀어나온 부품 쪽으로 옆걸음, 둘째 마디는 들린 디스크를 따라 위로
-    order_x = [-60, 0, 60, 110]
-    if i < 4: tx = order_x[i] if i == 0 else order_x[i - 1] + (order_x[i] - order_x[i - 1]) * eo(f, 2.4)
-    else: tx = 110 + (0 - 110) * ex['up']
-    ty = 150 * ex['up']
+    # (박마다 1박씩 휙 따라가던 것을) 1박→4박 한 번에 천천히 옆걸음, 4박→6박 천천히 위로. 끝에서 되돌아가지 않음(장면 사이는 공통 넘어가기)
+    cu = ease(mv(cx, 4))
+    tx = -60 + (110 - -60) * ease(mv(cx, 1, 3)) + (0 - 110) * cu
+    ty = 150 * cu
     base = SHOT['parts']
     off = np.array([tx - 60, ty, 0])
     sh = (tuple(np.asarray(base[0]) + off), tuple(np.asarray(base[1]) + off), base[2])
@@ -774,10 +796,10 @@ def draw_press(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['press']
     p = pedal(B)
     a = accent(cx)
-    # 마디마다 한 단계씩 확대(하드 컷): 전체 → 베어링·손가락 → 다이어프램 지렛대
+    # 마디마다 한 단계씩 확대: 전체 → 베어링·손가락 → 다이어프램 지렛대(마디 첫 박에서 2박 동안 천천히 들어감)
     if db < 4: sh = SHOT['side']
-    elif db < 8: sh = SHOT['brg']
-    else: sh = SHOT['lever']
+    elif db < 8: sh = cam_lerp(SHOT['side'], SHOT['brg'], ease(mv(cx, 4)))
+    else: sh = cam_lerp(SHOT['brg'], SHOT['lever'], ease(mv(cx, 8)))
     cam = Cm(*drift(sh, t, 1.0, 1.0)[:2], fov=sh[2])
     fr, top, th_e, th_d = section_frame(cx, cam, p, B)
     img = fr.col
@@ -847,7 +869,7 @@ def draw_release(cx):
     e, d = rpm_at(B)
     slipping = (e - d) > 5 and p < 0.55
     sh = SHOT['rel']
-    sh = cam_lerp(sh, lift_shot(oshot((30.0, 50.0, 0.0), 45, 14.4775, 160.0), -37), eo(db / 8, 1.5))
+    sh = cam_lerp(sh, lift_shot(oshot((30.0, 50.0, 0.0), 45, 14.4775, 160.0), -37), ease(cx.u / cx.beat / 8))
     cam = Cm(*drift(sh, t, 2, 2)[:2], fov=sh[2])
     fr, top, th_e, th_d = section_frame(cx, cam, p, B, hot=slipping)
     img = fr.col
@@ -872,13 +894,14 @@ def draw_loop(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['loop']
     a = accent(cx)
     # 넓게 빠졌다가(첫 마디) 마지막 마디는 첫 장면 구도로 돌아옴
-    if db < 4: sh = cam_lerp(SHOT['rel'], SHOT['wide'], eo(db / 1.2, 2.0))
-    else: sh = cam_lerp(SHOT['wide'], SHOT['open'], eo((db - 4) / 2.0, 2.0))
-    cam = Cm(*drift(sh, t * 0.3, 2.0, 1.5)[:2], fov=sh[2])
     th_e, th_d = angles(B)
     ms, top = assembly(0.0, th_e, th_d, with_house='iso')
-    fr = rend(ms, cam); bg_dots(fr, t)
-    img = fr.col
+    def paint(cm):
+        fr = rend(ms, cm); bg_dots(fr, t); return fr.col
+    dr = lambda sh: drift(sh, t * 0.3, 2.0, 1.5)
+    # 2박 동안 천천히 넓게 빠지고(각도가 달라 디더로 섞음), 둘째 마디 첫 박부터 2박 동안 첫 장면 구도로 돌아옴
+    if db < 4: img, cam = two_view(SHOT['rel'], SHOT['wide'], mv(cx, 0), paint, dr)
+    else: img, cam = two_view(SHOT['wide'], SHOT['open'], mv(cx, 4), paint, dr)
     if a > 0.12 and db < 4:
         x, y = P2(cam, (4, R_LO, 0)); star(img, x, y, 2 + 5 * a)
     elif a > 0.12:

@@ -4,12 +4,12 @@
  "group": "전자",
  "episode_module": "ep3_keyboard",
  "song": {
-  "bpm": 128,
+  "bpm": 92,
   "bars": 15,
   "style": "drive",
   "seed": 12,
   "use_shared_beat": true,
-  "from": "beats/ep003-keyboard"
+  "from": "beats/s-keyboard"
  },
  "thumb": {
   "frame": 255,
@@ -66,14 +66,14 @@
    "calc": null
   },
   {
-   "claim": "느린 화면 1/8 (한 타를 2박에, 128bpm)",
+   "claim": "느린 화면 1/11 (한 타를 2박에, 92bpm)",
    "source": "계산",
-   "calc": "(60/128*2)/(60/(100*5))"
+   "calc": "(60/92*2)/(60/(100*5))"
   },
   {
-   "claim": "매트릭스 화면 스캔 1/234 (1ms 한 번 스캔을 반 박에, 128bpm)",
+   "claim": "매트릭스 화면 스캔 1/326 (1ms 한 번 스캔을 반 박에, 92bpm)",
    "source": "계산",
-   "calc": "(60/128/2)/(1/1000)"
+   "calc": "(60/92/2)/(1/1000)"
   }
  ],
  "tags": [

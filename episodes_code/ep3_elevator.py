@@ -5,7 +5,7 @@
   로프 지름 12mm, 도르래 지름 480mm(로프 지름의 40배 — 유럽 규정의 최소 비율, 그림 가정), 로프 6가닥(보통 4~8가닥)
   균형추 = 카 무게 + 정원의 40~50%(TK Elevator, Wikipedia). 카 무게 1,200kg은 가정 → 추 = 1,200 + 0.45 x 1,000 = 1,650kg
   피트 깊이 1,500mm, 꼭대기층 위 여유(오버헤드) 3,800mm, 기계실 높이 2,600mm(예시)
-박: beats/f-elevator 100bpm 12마디(박 0.6초). CYCLE_BEATS=4, 모든 구간 slow=1 → 한 사이클 = 한 마디(SFX 위상 0, .25, .5, .75 = 1~4박).
+박: beats/s-elevator 72bpm 12마디(박 0.833초, 원래 100bpm을 느리게). CYCLE_BEATS=4, 모든 구간 slow=1 → 한 사이클 = 한 마디(SFX 위상 0, .25, .5, .75 = 1~4박).
 움직임은 상태 없이 시간(박에 맞춰 당긴 시간)으로 계산: 카 높이 yc → 추 높이 6,600 - yc, 로프 길이 일정."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -18,10 +18,11 @@ SCENE_Y = 120
 LOOP_MODE = 'rewind'          # 첫 구간은 카가 한 방향으로 올라가는 장면 → 끝 1박은 되감기로 첫 장면에 이어짐
 NEXT_TEXT = '다음 원리: 에니그마는 어떻게 암호를 만들었을까?'
 V_REAL = 1000.0               # mm/s (1.0 m/s)
-REAL_PERIOD = 2.4             # 한 사이클 = 한 마디(2.4초) 동안 실제 속도로 2.4m
 CYCLE_BEATS = 4
-BPM = 100.0
+BPM = 72.0                    # beats/s-elevator
 BEAT = 60 / BPM
+REAL_PERIOD = CYCLE_BEATS * BEAT   # 한 사이클 = 한 마디(3.33초) 동안 실제 속도로 3.33m (카 움직임은 실제 초로 계산)
+TW_Y0, TW_Y1 = 600.0, 6000.0  # 반전 구간: 1층 위 0.6m → 3층, 5.4m를 1m/s로(5.4초), 남은 시간은 3층에 멈춤
 
 TC = {'rope': (200, 130, 30), 'sheave': (196, 80, 40), 'tr': (190, 60, 50), 'cw': (40, 110, 200), 'buf': (170, 140, 20),
       'bal': (60, 140, 80), 'ropes': (150, 110, 40), 'over': (200, 40, 60), 'gov': (130, 70, 180), 'gear': (200, 60, 60),
@@ -579,7 +580,7 @@ def floor_labels(img, cam, which=(0, 1, 2)):
         x, y = P2(cam, (SX0 - WT - 250, FLOORS[i] + 120, 0))
         ntext(img, f'{i + 1}F', x - 4, y - 14, hx('c0cbdc'), center=True, box=hx('3a4466'))
 
-def car_y_real(t): return 2100.0 + V_REAL * t      # 2,100→4,500: 카와 추가 가운데(약 3,275)에서 엇갈림
+def car_y_real(t): return 2100.0 + V_REAL * t      # 2,100→5,433(72bpm 한 마디): 카와 추가 가운데(약 3,275)에서 엇갈림
 
 # =====================================================================
 # 장면
@@ -620,17 +621,19 @@ def draw_real(cx):
     return draw_open(cx, car_y_real(cx.t))
 
 def draw_end(cx):
-    # 끝 마디: 실제 속도로 내려옴 → 마지막 1박(되감기)의 첫 장면(yc 2,700→2,100)으로 그대로 이어짐
-    yc = 2700.0 + V_REAL * (3 * cx.beat - cx.u)
+    # 끝 마디: 실제 속도로 내려옴 → 마지막 1박(되감기)의 첫 장면(yc 첫 박 끝 → 2,100)으로 그대로 이어짐
+    yc = car_y_real(cx.beat) + V_REAL * (3 * cx.beat - cx.u)
     return draw_open(cx, yc, calm=True, arrows=True)
 
 def draw_rope(cx):
     uw = uwarp(cx); db = uw / cx.beat
     yc = 3100.0 + 250.0 * uw                # 1/4 속도(0.25m/s)
-    k = ease(min(1.0, db / 4.0))
-    ty = lerp(yc + 2600, TS[1] - 250, k)
+    # 카메라는 박 몰림 없는 실제 시간(cx.u)으로 부드럽게 따라감(카는 박마다 툭 올라가도 화면 전체는 미끄러지듯)
+    ul = cx.u; dl = ul / cx.beat; yc_cam = 3100.0 + 250.0 * ul
+    k = ease(min(1.0, dl / 4.0))
+    ty = lerp(yc_cam + 2600, TS[1] - 250, k)
     tx = lerp(XC + 400, TS[0] + 350, k)
-    ppu = float(lerp(0.06, 0.095, ease(min(1.0, max(0.0, (db - 3) / 2)))))
+    ppu = float(lerp(0.06, 0.095, ease(min(1.0, max(0.0, (dl - 3) / 2)))))
     cam = shot_cam((tx, ty, 0.0), -45, 30, ppu, dy_px=40)
     stage = 0 if db < 4 else 1
     ms = car_meshes(yc, 0) + cw_meshes(yc) + rope_meshes(yc) + sheave_meshes(yc, hi=(stage == 1))
@@ -730,7 +733,7 @@ def ov_cam():
 
 def draw_twist(cx):
     uw = uwarp(cx); db = uw / cx.beat
-    yc = 600.0 + V_REAL * uw                 # 평균 1m/s, 박마다 툭
+    yc = TW_Y0 + V_REAL * min(uw, (TW_Y1 - TW_Y0) / V_REAL)   # 평균 1m/s, 박마다 툭 → 3층 도착 후 멈춤
     cam = ov_cam()
     stage = 0 if db < 4 else 1
     ms = car_meshes(yc, 2, hi='car') + cw_meshes(yc) + sheave_meshes(yc)
@@ -742,7 +745,7 @@ def draw_twist(cx):
     cxp = P2(cam, (XC, yc + 1100, 0)); cwp = P2(cam, (CW_X, cw_bottom(yc) + CW_H / 2, 0))
     arrow_v(img, cxp[0] - 32, cxp[1] + 14, cxp[1] - 18, hx('fee761'))
     arrow_v(img, cwp[0] + 26, cwp[1] - 16, cwp[1] + 16, hx('86c8f0'))
-    d = yc - 600.0
+    d = yc - TW_Y0
     ntext(img, f'+{d / 1000:.1f}m', cxp[0] - 32, cxp[1] + 22, hx('fee761'), center=True, box=hx('be4a2f'))
     ntext(img, f'-{d / 1000:.1f}m', cwp[0] + 28, cwp[1] + 22, hx('86c8f0'), center=True, box=hx('124e89'))
     if stage == 1:
@@ -913,21 +916,31 @@ def draw_gear(cx):
 def draw_brake(cx):
     db = cx.u / cx.beat
     if db >= 2:
-        # 끝맺음: 첫 장면 구도(맞춤 컷) — 내가 오르면 추는 내려감
+        # 끝맺음: 첫 장면 구도 — 내가 오르면 추는 내려감. 순간 컷 대신 1박(0.83초) 동안 확대 글라이드로 넘어감(dp3_core와 같은 방식)
         yc = car_y_real(cx.u - 2 * cx.beat)
-        return draw_open(cx, yc)
-    uw = uwarp(cx)
+        img = draw_open(cx, yc)
+        p = db - 2.0
+        if p < 1.0:
+            from dp3_core import glide_mix
+            tag = cx.tag_xy
+            prev = brake_img(cx, 2 * cx.beat - 1e-3, 2 * cx.beat, 0.0, 1)
+            cx.tag_xy = tag
+            img = glide_mix(prev, img, p)
+        return img
+    return brake_img(cx, cx.u, uwarp(cx), accent(cx), bidx(cx))
+
+def brake_img(cx, u, uw, a, bi):
+    """정전 브레이크 장면(u = 구간 안 시간, uw = 박에 당긴 시간, a = 박 강세)."""
+    db = u / cx.beat
     br = 0.0 if uw < cx.beat else min(1.0, (uw - cx.beat) / 0.08)
     yc = 5000.0 + 250.0 * min(uw, cx.beat)       # 1박에 브레이크 → 멈춤
-    t = cx.t
-    ppu = 0.17 + 0.01 * (cx.u / (2 * cx.beat))
+    ppu = 0.17 + 0.01 * (u / (2 * cx.beat))
     cam = shot_cam((TS[0] + 120, TS[1] + 60, 100.0), 45, 30, ppu, dy_px=40)
     ms = sheave_meshes(yc, brake=br) + rope_meshes(yc)
     fr = rend(ms, cam)
     img = fr.col
     dim = 0.55 if db >= 0.0 else 1.0
     img *= dim if uw >= 0.02 else 1.0
-    a = accent(cx); bi = bidx(cx)
     ntext(img, '전원 OFF', 60, 168, hx('f6757a'), center=True, box=hx('a22633'))
     sp = P2(cam, (TS[0], TS[1] + 400, 300))
     ntext(img, '스프링', sp[0], sp[1] - 26, hx('feae34'), center=True, box=hx('be4a2f'))

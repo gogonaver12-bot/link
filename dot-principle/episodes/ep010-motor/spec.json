@@ -1,143 +1,143 @@
 {
-  "id": "ep010-motor",
-  "topic": "DC 모터(브러시·정류자) 원리",
-  "group": "전기",
-  "series": "전기 속",
-  "series_no": 10,
-  "episode_module": "ep3_motor",
-  "song": {
-    "bpm": 140.0,
-    "bars": 16,
-    "style": "electric",
-    "seed": 19,
-    "use_shared_beat": true,
-    "from": "beats/ep010-motor"
+ "id": "ep010-motor",
+ "topic": "DC 모터(브러시·정류자) 원리",
+ "group": "전기",
+ "series": "전기 속",
+ "series_no": 10,
+ "episode_module": "ep3_motor",
+ "song": {
+  "bpm": 96,
+  "bars": 16,
+  "style": "electric",
+  "seed": 19,
+  "use_shared_beat": true,
+  "from": "beats/s-motor"
+ },
+ "thumb": {
+  "frame": 817,
+  "line1": "모터는 왜",
+  "line2": "계속 돌까?"
+ },
+ "title": "모터는 1초에 205바퀴? 정류자의 비밀 | 원리 #10",
+ "description": [
+  "다음 원리: 기어는 왜 바꿔야 할까?",
+  "장난감에 들어가는 130 모터는 건전지 2개(3V)로 1초에 약 205바퀴 돕니다.",
+  "쇠 깡통 안쪽 위아래에 영구자석 N·S, 가운데에 얇은 철판을 쌓은 회전자와 구리 코일이 있어요.",
+  "코일에 전류가 흐르면 전자석이 되어 자석 쪽으로 끌려가는데, 맞붙는 순간 뒤쪽 정류자와 브러시가 전류 방향을 뒤집어 다시 밀어냅니다.",
+  "그래서 힘은 늘 한 방향. 정류자가 없으면 반 바퀴 돌고 흔들리다 멈춰요.",
+  "실제 130 모터는 코일이 3개라 한 바퀴에 6번 전류를 바꿉니다(1초에 약 1,230번). 브러시 없는 모터(BLDC)는 홀 센서와 칩이 이 일을 대신해요.",
+  "",
+  "HOW A BRUSHED DC MOTOR WORKS",
+  "Magnets + coils on a laminated core. The commutator and brushes flip the coil current at alignment, so the torque keeps one direction. A 3-pole 130 motor switches 6 times per turn.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(코일 1개 원리 모형, BLDC 원리 그림). 작은 130 모터의 브러시는 보통 금속, 큰 모터는 탄소 브러시. Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "130 크기 모터: 몸통 약 25 x 15 x 20mm, 축 지름 2mm",
+   "source": "https://pololu.com/product/1117/specs",
+   "calc": null
   },
-  "thumb": {
-    "frame": 560,
-    "line1": "모터는 왜",
-    "line2": "계속 돌까?"
+  {
+   "claim": "Mabuchi FA-130RA-18100: 3V 무부하 약 12,300rpm (금속 브러시 모터)",
+   "source": "https://forums.parallax.com/uploads/attachments/53807/56129.pdf",
+   "calc": null
   },
-  "title": "모터는 1초에 205바퀴? 정류자의 비밀 | 원리 #10",
-  "description": [
-    "다음 원리: 기어는 왜 바꿔야 할까?",
-    "장난감에 들어가는 130 모터는 건전지 2개(3V)로 1초에 약 205바퀴 돕니다.",
-    "쇠 깡통 안쪽 위아래에 영구자석 N·S, 가운데에 얇은 철판을 쌓은 회전자와 구리 코일이 있어요.",
-    "코일에 전류가 흐르면 전자석이 되어 자석 쪽으로 끌려가는데, 맞붙는 순간 뒤쪽 정류자와 브러시가 전류 방향을 뒤집어 다시 밀어냅니다.",
-    "그래서 힘은 늘 한 방향. 정류자가 없으면 반 바퀴 돌고 흔들리다 멈춰요.",
-    "실제 130 모터는 코일이 3개라 한 바퀴에 6번 전류를 바꿉니다(1초에 약 1,230번). 브러시 없는 모터(BLDC)는 홀 센서와 칩이 이 일을 대신해요.",
-    "",
-    "HOW A BRUSHED DC MOTOR WORKS",
-    "Magnets + coils on a laminated core. The commutator and brushes flip the coil current at alignment, so the torque keeps one direction. A 3-pole 130 motor switches 6 times per turn.",
-    "",
-    "이해를 돕기 위해 단순화한 그림입니다(코일 1개 원리 모형, BLDC 원리 그림). 작은 130 모터의 브러시는 보통 금속, 큰 모터는 탄소 브러시. Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {
-      "claim": "130 크기 모터: 몸통 약 25 x 15 x 20mm, 축 지름 2mm",
-      "source": "https://pololu.com/product/1117/specs",
-      "calc": null
-    },
-    {
-      "claim": "Mabuchi FA-130RA-18100: 3V 무부하 약 12,300rpm (금속 브러시 모터)",
-      "source": "https://forums.parallax.com/uploads/attachments/53807/56129.pdf",
-      "calc": null
-    },
-    {
-      "claim": "12,300rpm = 1초에 약 205바퀴",
-      "source": "계산",
-      "calc": "12300/60"
-    },
-    {
-      "claim": "3극 회전자 + 브러시 2개 = 한 바퀴에 전류 전환 6번 → 1초에 약 1,230번",
-      "source": "계산(정류자 3조각, 브러시 2개가 60°마다 틈을 지남)",
-      "calc": "12300/60*6"
-    },
-    {
-      "claim": "느린 화면 약 1/527 속도 (한 바퀴 6박, 140bpm)",
-      "source": "계산",
-      "calc": "(6*60/140)/(60/12300)"
-    },
-    {
-      "claim": "원리 모형 화면 약 1/176 속도 (한 바퀴 2박, 140bpm)",
-      "source": "계산",
-      "calc": "(2*60/140)/(60/12300)"
-    },
-    {
-      "claim": "작은 브러시 DC 모터는 대부분 3극 이상, 2극은 맞붙은 자리에서 토크 0(죽은 점)이라 출발 못 할 수 있음, 철심은 얇은 판을 쌓은 적층 코어",
-      "source": "https://www.precisionmicrodrives.com/a-short-illustrated-primer-on-brushed-dc-motors",
-      "calc": null
-    },
-    {
-      "claim": "정류자는 회전 스위치: 2극 모터에서는 반 바퀴마다 코일 전류 방향을 뒤집어 토크 방향을 유지",
-      "source": "https://en.wikipedia.org/wiki/Commutator_(electric)",
-      "calc": null
-    },
-    {
-      "claim": "BLDC는 브러시 대신 홀 센서 등으로 회전자 위치를 읽고 전자 회로가 코일 전류를 전환(6스텝)",
-      "source": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor",
-      "calc": null
-    }
-  ],
-  "tags": [
-    "모터원리",
-    "DC모터",
-    "작동원리",
-    "픽셀아트",
-    "howitworks"
-  ],
-  "pinned_comment": "덤: 코일이 2개뿐인 모터는 자석과 딱 맞붙은 자리에 멈추면 다시 출발을 못 해요. 그래서 작은 장난감 모터도 코일을 3개 이상 씁니다. 여러분 집에서 제일 빨리 도는 모터는 뭘까요? 👇",
-  "next": "기어는 왜 바꿔야 할까?",
-  "cut_sheet": [
-    {
-      "seg": "real",
-      "bars": "1 (0-1)",
-      "camera": "45°/30° 옆 절개, 천천히 밀고 들어감(줌 4%)",
-      "transition": "첫 프레임부터(훅)",
-      "beat_accent": "박마다 브러시 불꽃 별 + 화면 번쩍, 프로펠러 흐림판"
-    },
-    {
-      "seg": "parts",
-      "bars": "3 (1-4)",
-      "camera": "자석(45°/14°) → 회전자(45°/30° 가까이) → 정류자(45°/30° 더 가까이), 마디마다 0.75박 미끄러짐",
-      "transition": "사운드 리드인(whoosh) 후 매치컷 줌",
-      "beat_accent": "3극 전환 = 박, 브러시 두 곳 별 + 극 끝 색 반전 + tick"
-    },
-    {
-      "seg": "flip",
-      "bars": "4 (4-8)",
-      "camera": "정류자 클로즈업 → 끝에서 본 절개(90°/14°)로 돌아 들어감, 끝 0.75박에 정면(0°)으로",
-      "transition": "매치컷(정류자 → 끝면)",
-      "beat_accent": "반 바퀴 = 1박: 극성 N↔S 반전, 극 끝 별, 정류자 확대판 +/- 조각 번쩍, buzz+tick"
-    },
-    {
-      "seg": "twist",
-      "bars": "2 (8-10)",
-      "camera": "정면 끝면 고정(살짝 흔들림)",
-      "transition": "하드컷(라벨 '정류자를 빼면?')",
-      "beat_accent": "흔들림 끝점이 박 위: 빨간 X + clunk"
-    },
-    {
-      "seg": "three",
-      "bars": "3 (10-13)",
-      "camera": "정면 끝면에서 3극 회전자로 확대",
-      "transition": "하드컷 + 0.75박 확대",
-      "beat_accent": "1/6바퀴마다 전환 = 박, 전환 횟수 계 +1, click"
-    },
-    {
-      "seg": "bldc",
-      "bars": "2 (13-15)",
-      "camera": "BLDC 고정자 전체(90°/14°) 넓게",
-      "transition": "매치컷(원형 끝면 → 원형 고정자)",
-      "beat_accent": "6스텝 = 박, 바뀐 홀 센서 별 + 구동 칩 번쩍, tick+buzz"
-    },
-    {
-      "seg": "loop",
-      "bars": "1 (15-16)",
-      "camera": "첫 장면(실제 속도)으로 복귀, 구독 판 뒤 차분",
-      "transition": "하드컷 → 마지막 박은 첫 박 재생(이음새 없는 반복)",
-      "beat_accent": "구독·좋아요 딸깍(코어), 브러시 별"
-    }
-  ]
+  {
+   "claim": "12,300rpm = 1초에 약 205바퀴",
+   "source": "계산",
+   "calc": "12300/60"
+  },
+  {
+   "claim": "3극 회전자 + 브러시 2개 = 한 바퀴에 전류 전환 6번 → 1초에 약 1,230번",
+   "source": "계산(정류자 3조각, 브러시 2개가 60°마다 틈을 지남)",
+   "calc": "12300/60*6"
+  },
+  {
+   "claim": "느린 화면 약 1/769 속도 (한 바퀴 6박, 96bpm)",
+   "source": "계산",
+   "calc": "(6*60/96)/(60/12300)"
+  },
+  {
+   "claim": "원리 모형 화면 약 1/256 속도 (한 바퀴 2박, 96bpm)",
+   "source": "계산",
+   "calc": "(2*60/96)/(60/12300)"
+  },
+  {
+   "claim": "작은 브러시 DC 모터는 대부분 3극 이상, 2극은 맞붙은 자리에서 토크 0(죽은 점)이라 출발 못 할 수 있음, 철심은 얇은 판을 쌓은 적층 코어",
+   "source": "https://www.precisionmicrodrives.com/a-short-illustrated-primer-on-brushed-dc-motors",
+   "calc": null
+  },
+  {
+   "claim": "정류자는 회전 스위치: 2극 모터에서는 반 바퀴마다 코일 전류 방향을 뒤집어 토크 방향을 유지",
+   "source": "https://en.wikipedia.org/wiki/Commutator_(electric)",
+   "calc": null
+  },
+  {
+   "claim": "BLDC는 브러시 대신 홀 센서 등으로 회전자 위치를 읽고 전자 회로가 코일 전류를 전환(6스텝)",
+   "source": "https://en.wikipedia.org/wiki/Brushless_DC_electric_motor",
+   "calc": null
+  }
+ ],
+ "tags": [
+  "모터원리",
+  "DC모터",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 코일이 2개뿐인 모터는 자석과 딱 맞붙은 자리에 멈추면 다시 출발을 못 해요. 그래서 작은 장난감 모터도 코일을 3개 이상 씁니다. 여러분 집에서 제일 빨리 도는 모터는 뭘까요? 👇",
+ "next": "기어는 왜 바꿔야 할까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0-1)",
+   "camera": "45°/30° 옆 절개, 천천히 밀고 들어감(줌 4%)",
+   "transition": "첫 프레임부터(훅)",
+   "beat_accent": "박마다 브러시 불꽃 별 + 화면 번쩍, 프로펠러 흐림판"
+  },
+  {
+   "seg": "parts",
+   "bars": "3 (1-4)",
+   "camera": "자석(45°/14°) → 회전자(45°/30° 가까이) → 정류자(45°/30° 더 가까이), 마디마다 0.75박 미끄러짐",
+   "transition": "사운드 리드인(whoosh) 후 매치컷 줌",
+   "beat_accent": "3극 전환 = 박, 브러시 두 곳 별 + 극 끝 색 반전 + tick"
+  },
+  {
+   "seg": "flip",
+   "bars": "4 (4-8)",
+   "camera": "정류자 클로즈업 → 끝에서 본 절개(90°/14°)로 돌아 들어감, 끝 0.75박에 정면(0°)으로",
+   "transition": "매치컷(정류자 → 끝면)",
+   "beat_accent": "반 바퀴 = 1박: 극성 N↔S 반전, 극 끝 별, 정류자 확대판 +/- 조각 번쩍, buzz+tick"
+  },
+  {
+   "seg": "twist",
+   "bars": "2 (8-10)",
+   "camera": "정면 끝면 고정(살짝 흔들림)",
+   "transition": "하드컷(라벨 '정류자를 빼면?')",
+   "beat_accent": "흔들림 끝점이 박 위: 빨간 X + clunk"
+  },
+  {
+   "seg": "three",
+   "bars": "3 (10-13)",
+   "camera": "정면 끝면에서 3극 회전자로 확대",
+   "transition": "하드컷 + 0.75박 확대",
+   "beat_accent": "1/6바퀴마다 전환 = 박, 전환 횟수 계 +1, click"
+  },
+  {
+   "seg": "bldc",
+   "bars": "2 (13-15)",
+   "camera": "BLDC 고정자 전체(90°/14°) 넓게",
+   "transition": "매치컷(원형 끝면 → 원형 고정자)",
+   "beat_accent": "6스텝 = 박, 바뀐 홀 센서 별 + 구동 칩 번쩍, tick+buzz"
+  },
+  {
+   "seg": "loop",
+   "bars": "1 (15-16)",
+   "camera": "첫 장면(실제 속도)으로 복귀, 구독 판 뒤 차분",
+   "transition": "하드컷 → 마지막 박은 첫 박 재생(이음새 없는 반복)",
+   "beat_accent": "구독·좋아요 딸깍(코어), 브러시 별"
+  }
+ ]
 }

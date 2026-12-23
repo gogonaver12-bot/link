@@ -1,7 +1,7 @@
 """영상용 노래를 따로 만드는 단계. 칩튠을 코드로 작곡·합성하고, 영상이 맞춰 움직일 박자표(JSON)를 같이 낸다.
 사용: python3 music_make.py 이름 --bpm 72 --bars 8 --style calm --seed 3
 결과: 이름.wav(노래), 이름.json(bpm, 마디·박·킥·스네어·멜로디 시각)
-스타일: calm(잔잔), bright(밝게), drive(빠르게 몰아치기)"""
+스타일: calm(잔잔), bright(밝게), drive(빠르게 몰아치기), tick(째깍 정밀), electric(전기 흐름)"""
 import argparse, json, numpy as np, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chip
@@ -10,6 +10,10 @@ STYLES = {
     'calm':   dict(prog=[(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (52, [52, 56, 59])], kick=[], snare=[], hat=2, arp=0.07, lead=0.12, bass=4),
     'bright': dict(prog=[(48, [48, 52, 55]), (55, [55, 59, 62]), (57, [57, 60, 64]), (53, [53, 57, 60])], kick=[0, 8], snare=[4, 12], hat=2, arp=0.09, lead=0.15, bass=2),
     'drive':  dict(prog=[(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (55, [55, 59, 62])], kick=[0, 8, 10], snare=[4, 12], hat=1, arp=0.10, lead=0.17, bass=2),
+    # 째깍째깍: 킥 한 번 + 뒤 스네어, 잔잔한 단조 (시계·자물쇠처럼 정밀한 기계)
+    'tick':   dict(prog=[(50, [50, 53, 57]), (46, [46, 50, 53]), (48, [48, 52, 55]), (45, [45, 49, 52])], kick=[0], snare=[8], hat=2, arp=0.08, lead=0.13, bass=4),
+    # 전기: 16분 베이스가 계속 흐르고 킥이 엇박 (변압기·모터·차단기)
+    'electric': dict(prog=[(52, [52, 55, 59]), (48, [48, 52, 55]), (50, [50, 53, 57]), (47, [47, 50, 54])], kick=[0, 6, 8, 14], snare=[4, 12], hat=1, arp=0.09, lead=0.15, bass=1),
 }
 
 def compose(bpm, bars, style, seed, intro_bars=1):

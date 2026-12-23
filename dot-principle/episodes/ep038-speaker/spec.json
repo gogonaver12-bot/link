@@ -5,15 +5,15 @@
  "series": "원리 #38 · 전기 속",
  "episode_module": "ep3_speaker",
  "song": {
-  "bpm": 124.0,
+  "bpm": 91,
   "bars": 14,
   "style": "electric",
   "seed": 117,
   "use_shared_beat": true,
-  "from": "beats/f-speaker"
+  "from": "beats/s-speaker"
  },
  "thumb": {
-  "frame": 245,
+  "frame": 334,
   "line1": "스피커 속엔",
   "line2": "자석과 코일?"
  },
@@ -89,14 +89,14 @@
    "calc": null
   },
   {
-   "claim": "이 노래 킥 바닥음 약 54Hz (beat.wav FFT 측정, 킥 뒤 30~150ms 창)",
-   "source": "측정: beats/f-speaker/beat.wav",
+   "claim": "이 노래 킥 저음 약 54~58Hz (킥 음색 150·e^(-30t)+45Hz 사인을 FFT, 킥 뒤 30~150ms 창 최대 약 57Hz, 곡 빠르기와 무관)",
+   "source": "측정: beats/s-speaker/beat.wav 킥 음색(chip.kick)",
    "calc": null
   },
   {
-   "claim": "느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(124bpm, 0.4839초)으로 → 약 1/26 속도",
+   "claim": "느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(91bpm, 0.6593초)으로 → 약 1/36 속도",
    "source": "계산",
-   "calc": "0.4839*54"
+   "calc": "(60/91)*54"
   },
   {
    "claim": "54Hz 소리 물결 하나 길이(파장) ≈ 343/54 ≈ 6.4m (20°C 공기, 소리 343m/s)",

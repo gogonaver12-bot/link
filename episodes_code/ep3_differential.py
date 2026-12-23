@@ -4,7 +4,7 @@
   액슬 튜브 지름 71mm(2.80인치), 뒤 트레드 1,598mm(2010 Mustang V6 62.9인치), 타이어 P215/60R17(지름 690mm).
   그림 단순화: 하이포이드 오프셋 없이 직선 베벨 기어, 피니언 베어링·심 생략.
 축: 액슬 = x(+x = 코너 바깥쪽 바퀴), 위 = y, 앞(드라이브축 쪽) = +z. 원점 = 캐리어 가운데(스파이더·사이드 기어 꼭짓점).
-노래: beats/f-differential 112bpm 13마디. CYCLE_BEATS=4: 한 사이클 = 링기어 1바퀴. slow=1이면 1마디에 1바퀴 = 60km/h의 1/16."""
+노래: beats/s-differential 85bpm 13마디(원래 112bpm을 느리게). CYCLE_BEATS=4: 한 사이클 = 링기어 1바퀴. slow=1이면 1마디에 1바퀴 = 60km/h의 1/22."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,7 +16,8 @@ SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 자동변속기는 어떻게 혼자 기어를 바꿀까?'
 LOOP_MODE = 'cycle'
 
-BEAT = 60 / 112.0
+BPM = 85                         # beats/s-differential
+BEAT = 60 / BPM
 TIRE_D = 17 * 25.4 + 2 * 215 * 0.60          # P215/60R17 = 689.8mm
 V_KMH = 60.0
 REAL_PERIOD = 1.0 / ((V_KMH / 3.6) / (math.pi * TIRE_D / 1000.0))   # 60km/h에서 바퀴(=링기어) 1바퀴 0.130초
@@ -410,6 +411,32 @@ SHOT = {
     'mid':   lift_shot(oshot((0.0, -120.0, 0.0), -45, 30, 1400.0), -60),   # 정리: 액슬 전체 대각선
 }
 def camof(sh): return Cm(*sh)
+def smooth_cam(sa, sb, k, W=270, H=480):
+    """샷 sa → sb (eye, target, fov) 사이를 부드럽게(ease-in-out).
+    끝점은 도트 각도(45° 계단)·0.5칸 배율로 맞춘 카메라 그대로, 그 사이는 각도·배율·위치를 연속으로 보간한
+    정사영 카메라(스냅 없음)라 각도가 한 프레임에 툭 바뀌거나 배율이 계단처럼 튀지 않음."""
+    k = ease(k)
+    ca = Cam(sa[0], sa[1], fov=sa[2], W=W, H=H)
+    if k <= 0: return ca
+    cb = Cam(sb[0], sb[1], fov=sb[2], W=W, H=H)
+    if k >= 1: return cb
+    if not ca.ortho or not cb.ortho: return cam_blend(sa, sb, k)
+    da = ca.eye - ca.target; db = cb.eye - cb.target
+    ra = float(np.linalg.norm(da)); rb = float(np.linalg.norm(db))
+    ya, ea = math.atan2(da[0], da[2]), math.asin(max(-1.0, min(1.0, da[1] / ra)))
+    yb, eb = math.atan2(db[0], db[2]), math.asin(max(-1.0, min(1.0, db[1] / rb)))
+    y = ya + ((yb - ya + math.pi) % (2 * math.pi) - math.pi) * k; el = ea + (eb - ea) * k
+    d = np.array([math.sin(y) * math.cos(el), math.sin(el), math.cos(y) * math.cos(el)])
+    o = ca.ortho * (cb.ortho / ca.ortho) ** k
+    tg = ca.target * (1 - k) + cb.target * k; r = ra + (rb - ra) * k
+    c = Cam(tg + d * r, tg, ortho=o, W=W, H=H)
+    c.off = ca.off * (1 - k) + cb.off * k
+    return c
+
+def smooth_cm(sa, sb, k):
+    """mm 샷 두 개 사이 연속 이동(Cm과 같은 축척 US)."""
+    sc = lambda sh: (np.asarray(sh[0], float) * US, np.asarray(sh[1], float) * US, sh[2])
+    return smooth_cam(sc(sa), sc(sb), k)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
 
@@ -586,9 +613,8 @@ PART_SHOTS = ['pin', 'ring', 'core', 'axle']
 def draw_parts(cx):
     db = db_of(cx); st = min(3, int(db // 2)); kk = db - 2 * st
     prev = 'open' if st == 0 else PART_SHOTS[st - 1]
-    k = min(1.0, kk / 0.5)
-    sh = cam_lerp(SHOT[prev], SHOT[PART_SHOTS[st]], ease(k))
-    cam = camof(sh)
+    k = min(1.0, max(0.0, (cx.u / cx.beat - 2 * st) / 2.0))   # 단계 첫 박에서 출발해 2박(1.4초) 내내 부드럽게 다음 부품으로
+    cam = smooth_cm(SHOT[prev], SHOT[PART_SHOTS[st]], k)
     fr, A = render_at(cx, cam)
     img = fr.col
     a = accent(cx)
@@ -668,9 +694,7 @@ def gamma_of(cx):
 
 def draw_turn_wide(cx):
     gam = gamma_of(cx)
-    sh = SHOT['wide']
-    if cx.u < 0.45 * cx.beat: sh = cam_lerp(SHOT['front'], sh, ease(cx.u / (0.45 * cx.beat)))
-    cam = camof(sh)
+    cam = smooth_cm(SHOT['front'], SHOT['wide'], cx.u / (2 * cx.beat))   # 2박 동안 위로 물러남(각도도 연속으로)
     A = angles(cx)
     fl = floor_mesh(gam)
     fr = rend(assembly(A, floor=fl, back=False), cam)
@@ -730,9 +754,9 @@ def draw_turn_wide(cx):
 # ---------- 5) 코너: 스파이더가 돈다 ----------
 def draw_turn_gears(cx):
     bi = bidx(cx)
-    sh = SHOT['back'] if db_of(cx) < 4 else SHOT['back2']
     nud = 1.5 * accent(cx)
-    cam = Cm(np.asarray(sh[0]) + (0, nud, 0), np.asarray(sh[1]) + (0, nud, 0), sh[2])
+    nd = lambda sh: (np.asarray(sh[0]) + (0, nud, 0), np.asarray(sh[1]) + (0, nud, 0), sh[2])
+    cam = smooth_cm(nd(SHOT['back']), nd(SHOT['back2']), (cx.u - 4 * cx.beat) / (2 * cx.beat))   # 4박째부터 2박 동안 부드럽게 당겨 들어감
     fr, A = render_at(cx, cam)
     img = fr.col
     spider_marks(img, cam, A, hx('fee761'))
@@ -757,10 +781,7 @@ def draw_turn_gears(cx):
 # ---------- 6) 반전: 얼음 ----------
 def draw_ice(cx):
     bi = bidx(cx); db = db_of(cx)
-    sh = SHOT['ice']
-    if cx.u < 0.4 * cx.beat: sh = cam_lerp(SHOT['back'], sh, ease(cx.u / (0.4 * cx.beat)))
-    sh = drift(sh, cx.t, 4.0, 2.0)
-    cam = camof(sh)
+    cam = smooth_cm(drift(SHOT['back2'], cx.t, 4.0, 2.0), drift(SHOT['ice'], cx.t, 4.0, 2.0), cx.u / (2 * cx.beat))   # 2박 동안 얼음 바퀴 쪽으로
     fr, A = render_at(cx, cam, ice=True)
     img = fr.col
     e = A['e']

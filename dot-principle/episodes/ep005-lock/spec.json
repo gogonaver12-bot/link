@@ -4,15 +4,15 @@
  "group": "기계",
  "episode_module": "ep3_lock",
  "song": {
-  "bpm": 96,
+  "bpm": 72,
   "bars": 11,
   "style": "tick",
   "seed": 14,
   "use_shared_beat": true,
-  "from": "beats/ep005-lock"
+  "from": "beats/s-lock"
  },
  "thumb": {
-  "frame": 430,
+  "frame": 573,
   "line1": "열쇠가 맞으면",
   "line2": "왜 돌아갈까?"
  },
@@ -46,9 +46,9 @@
    "calc": "6**5"
   },
   {
-   "claim": "느린 화면 약 1/8 속도 (열쇠를 끝까지 꽂는 데 실제 약 0.4초로 가정, 화면은 5박 = 96bpm)",
+   "claim": "느린 화면 약 1/10 속도 (열쇠를 끝까지 꽂는 데 실제 약 0.4초로 가정, 화면은 5박 = 72bpm)",
    "source": "계산",
-   "calc": "(5*60/96)/0.4"
+   "calc": "(5*60/72)/0.4"
   },
   {
    "claim": "열쇠를 돌리면 플러그 뒤 캠(테일피스)이 빗장을 움직인다",

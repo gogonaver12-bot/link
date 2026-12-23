@@ -4,12 +4,12 @@
  "group": "기계",
  "episode_module": "ep3_watch",
  "song": {
-  "bpm": 120,
+  "bpm": 92,
   "bars": 14,
   "style": "tick",
   "seed": 11,
   "use_shared_beat": true,
-  "from": "beats/ep002-watch"
+  "from": "beats/s-watch"
  },
  "thumb": {
   "frame": 150,
@@ -47,9 +47,9 @@
    "calc": "28800/3600/2"
   },
   {
-   "claim": "탈진 화면 1/4 속도 (왕복 한 번 2박, 120bpm)",
+   "claim": "탈진 화면 약 1/5 속도 (왕복 한 번 2박, 92bpm → 5.2배 느리게)",
    "source": "계산",
-   "calc": "(60/120*2)/(1/4)"
+   "calc": "(60/92*2)/(1/4)"
   },
   {
    "claim": "탈진바퀴 15톱니: 똑 한 번에 12° (왕복 한 번에 한 톱니)",

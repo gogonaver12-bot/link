@@ -4,15 +4,15 @@
  "group": "기계",
  "episode_module": "ep3_brake",
  "song": {
-  "bpm": 112,
+  "bpm": 92,
   "bars": 13,
   "style": "drive",
-  "seed": 31,
+  "seed": 23,
   "use_shared_beat": true,
-  "from": "beats/x-brake"
+  "from": "beats/s-brake"
  },
  "thumb": {
-  "frame": 455,
+  "frame": 554,
   "line1": "브레이크는",
   "line2": "어떻게 멈출까?"
  },
@@ -81,9 +81,9 @@
    "calc": null
   },
   {
-   "claim": "ABS 장면: 112BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/8 속도",
+   "claim": "ABS 장면: 92BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/10 속도",
    "source": "계산",
-   "calc": "15/(112/60)"
+   "calc": "15/(92/60)"
   },
   {
    "claim": "첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속",

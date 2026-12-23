@@ -5,12 +5,12 @@
  "series": "원리 #24 · 집 속",
  "episode_module": "ep3_scale",
  "song": {
-  "bpm": 90.0,
+  "bpm": 72.0,
   "bars": 10,
   "style": "bright",
   "seed": 13,
   "use_shared_beat": true,
-  "from": "beats/ep004-scale"
+  "from": "beats/s-scale"
  },
  "thumb": {
   "frame": 20,
@@ -100,9 +100,9 @@
    "calc": null
   },
   {
-   "claim": "느린 화면 1/5 속도(올라서서 자리 잡는 데 실제 약 0.5초로 가정, 화면은 한 마디 = 90bpm 4박)",
+   "claim": "느린 화면 약 1/7 속도(올라서서 자리 잡는 데 실제 약 0.5초로 가정, 화면은 한 마디 = 72bpm 4박)",
    "source": "계산",
-   "calc": "(4*60/90)/0.5"
+   "calc": "(4*60/72)/0.5"
   }
  ],
  "tags": [

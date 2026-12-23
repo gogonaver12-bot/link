@@ -2,11 +2,42 @@
 압축기 휠 인듀서 48mm · 익스듀서 60mm(날개 6 + 보조 날개 6), 터빈 휠 인듀서 54mm · 익스듀서 49mm(날개 10),
 최대 회전 185,000rpm, 웨이스트게이트 작동기 0.5bar. 축 지름 9mm, 저널 베어링 2개(오일 윤활).
 축은 x(왼쪽 = 터빈·배기, 오른쪽 = 압축기·흡기), 축 중심 y=z=0. 절개는 z>0 반쪽을 잘라냄.
-비트 beats/f-turbo 140bpm 16마디. CYCLE_BEATS=4 & slow=1: 축 한 바퀴 = 한 마디(180,000rpm의 1/5,143)."""
+비트 beats/s-turbo 96bpm 16마디. CYCLE_BEATS=4 & slow=1: 축 한 바퀴 = 한 마디(180,000rpm의 1/7,500)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
+def path_smooth(keys, x, w=2.0, n=21):
+    """박마다 정한 카메라 자리(keys[i] = i박째)를 꺾은선으로 잇고 w박 폭으로 고르게 평균 → 끊김 없이 흐르는 이동."""
+    K = np.asarray(keys, float); K = K.reshape(len(K), -1); xs = np.linspace(x - w / 2, x + w / 2, n); ii = np.arange(len(K))
+    return np.array([np.interp(xs, ii, K[:, j]).mean() for j in range(K.shape[1])])
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
@@ -14,8 +45,8 @@ SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 변기 물은 왜 한 번에 빠질까?'
 RPM0 = 180000
 REAL_PERIOD = 60 / RPM0          # 축 한 바퀴 = 1/3,000초
-CYCLE_BEATS = 4                  # slow=1이면 한 바퀴가 한 마디 → 1/5,143 속도
-BPM = 140.0
+CYCLE_BEATS = 4                  # slow=1이면 한 바퀴가 한 마디 → 1/7,500 속도
+BPM = 96.0
 BEAT = 60 / BPM
 BOOST_MAX = 0.5                  # 작동기 0.5bar(G25-550 기본)
 
@@ -363,7 +394,7 @@ def wg_open(B):
 
 _ANG = {}
 def shaft_angle(B):
-    """축 회전각. 180,000rpm = 한 마디(4박)에 한 바퀴(1/5,143)."""
+    """축 회전각. 180,000rpm = 한 마디(4박)에 한 바퀴(1/7,500)."""
     key = round(B, 4)
     if key in _ANG: return _ANG[key]
     b0 = 4.0
@@ -448,6 +479,11 @@ SHOT = {
     'wide':  lift_shot(oshot((10.0, -10.0, 0.0), 45, 30, 290.0), LIFT),
 }
 def camof(sh): return Cm(sh[0], sh[1], sh[2])
+def us(sh): return (tuple(np.asarray(sh[0], float) * US), tuple(np.asarray(sh[1], float) * US), sh[2])
+def gcm(a, b, k):
+    """Cm 단위로 a→b 연속 이동(smoothstep, 끝점은 원래 도트 카메라)."""
+    return glide_cam(us(a), us(b), k)
+def sdb(cx): return cx.u / cx.beat   # 카메라용 매끈한 박(박 강세로 몰리지 않음)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
 
@@ -716,8 +752,8 @@ def draw_parts(cx):
     ex = explode_offsets(db)
     i = min(7, int(db)); f = db - int(db)
     order_x = [-110, -60, -2, 52, 120, 60, 50, 0]
-    tx = order_x[i] if i == 0 else order_x[i - 1] + (order_x[i] - order_x[i - 1]) * eo(f, 2.4)
-    ty = 0.0 if i < 5 else (30.0 if i == 5 else 0.0)
+    # 카메라는 박마다 툭 옮기지 않고 부품 순서를 따라 계속 흐름(2박 폭 평균, i박 가운데에 i번 부품)
+    tx, ty = path_smooth([(x_, 30.0 if j == 5 else 0.0) for j, x_ in enumerate(order_x)], sdb(cx) - 0.5)
     sh = shot_move(SHOT['parts'], (tx, ty, 0))
     cam = Cm(*drift(sh, t, 1.5, 1.0)[:2], fov=sh[2])
     ms, top = turbo(th, clip=None, explode=ex, standv=False)
@@ -741,13 +777,9 @@ def draw_parts(cx):
 
 def section_cam(cx, which, B):
     """박마다 반 칸씩 다가가는 단면 카메라."""
-    db = B - SEG_B0[cx.seg['id']]
-    if which == 'turb':
-        sh = cam_lerp(SHOT['turb'], SHOT['turbz'], 0.0) if db < 4 else SHOT['turbz']
-    else:
-        sh = SHOT['comp'] if db < 4 else SHOT['compz']
-    sh = shot_move(sh, (0.0, 0.0, 0.0))
-    return Cm(*drift(sh, cx.t, 0.8, 0.6)[:2], fov=sh[2] * (1 - 0.012 * (db % 4)))
+    a, b = (SHOT['turb'], SHOT['turbz']) if which == 'turb' else (SHOT['comp'], SHOT['compz'])
+    # 둘째 마디 첫 박(4박)부터 2박 동안 천천히 다가감
+    return gcm(drift(a, cx.t, 0.8, 0.6), drift(b, cx.t, 0.8, 0.6), (sdb(cx) - 4) / mv_beats(cx))
 
 def draw_turbine(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['turbine']
@@ -809,11 +841,12 @@ def draw_wg(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['wg']
     th = shaft_angle(B); a = accent(cx)
     d = wg_open(B); bp = min(1.0, d / 10.0)
-    sh = SHOT['wg'] if db < 4 else (SHOT['wgz'] if db < 8 else SHOT['wg'])
     shake = 0.0
     if db < 4: shake = 0.6 * (db / 4) * math.sin(t * 90)   # 부스트 넘쳐 떨림
-    sh = shot_move(sh, (shake, 0, 0))
-    cam = Cm(*drift(sh, t, 0.8, 0.6)[:2], fov=sh[2])
+    sb = sdb(cx); nb = mv_beats(cx)
+    k = (sb - 4) / nb if sb < 8 else 1 - (sb - 8) / nb      # 4박부터 다가갔다가 8박부터 물러남(각 2박)
+    mvs = lambda sh: drift(shot_move(sh, (shake, 0, 0)), t, 0.8, 0.6)
+    cam = gcm(mvs(SHOT['wg']), mvs(SHOT['wgz']), k)
     ms, top = turbo(th, wg_d=d)
     fr = rend(ms, cam); bg_dots(fr, t)
     P, st = exhaust_pts(flow_s(B), bypass=bp)
@@ -903,7 +936,7 @@ def draw_ic(cx):
     # 카메라: 박마다 한 칸씩 흐름을 따라감(뜨거운 관 → 인터쿨러 → 돌아오는 관 → 엔진)
     keys = [(95, -10), (105, -10), (115, -10), (125, -10), (285, -30), (295, -30), (305, -30), (315, -30), (325, -30)]
     i = min(7, int(db)); f = db - i
-    p0 = np.array(keys[i]); p1 = np.array(keys[i + 1]); p = p0 + (p1 - p0) * eo(f, 2.0)
+    p = path_smooth(keys, sdb(cx))   # 박마다 툭 옮기지 않고 흐름을 따라 계속(2박 폭 평균)
     sh = lift_shot(oshot((p[0], p[1], -40.0), 0, 14.4775, 330.0), LIFT - 34)
     cam = Cm(*drift(sh, t, 2.0, 1.5)[:2], fov=sh[2])
     ms = cached('sys', system_static) + turbo(th, back=False, standv=False)[0]
@@ -945,7 +978,7 @@ def draw_lag(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['lag']
     th = shaft_angle(B); a = accent(cx)
     f = speed_f(B)
-    sh = cam_lerp(SHOT['lag'], shot_move(SHOT['lag'], (6, 0, 0)), eo(db / 8))
+    sh = cam_lerp(SHOT['lag'], shot_move(SHOT['lag'], (6, 0, 0)), ease(sdb(cx) / 8))
     if db >= 6: sh = shot_move(sh, (0.8 * math.sin(t * 70) * max(0, 1 - (db - 6) / 1.0), 0, 0))
     cam = Cm(*drift(sh, t, 0.8, 0.6)[:2], fov=sh[2] * (1 - (0.03 if db >= 6 else 0.0)))
     ms, _ = turbo(th)
@@ -969,9 +1002,9 @@ def draw_lag(cx):
 def draw_loop(cx):
     t = cx.t; B = gbeat(cx); db = B - SEG_B0['loop']
     th = shaft_angle(B); a = accent(cx)
-    if db < 4: sh = cam_lerp(SHOT['lag'], SHOT['wide'], eo(db / 1.5, 2.0))
-    else: sh = cam_lerp(SHOT['wide'], SHOT['open'], eo((db - 4) / 2.0, 2.0))
-    cam = Cm(*drift(sh, t * 0.3, 1.2, 0.9)[:2], fov=sh[2])
+    sb = sdb(cx); dd = lambda sh: drift(sh, t * 0.3, 1.2, 0.9)
+    if sb < 4: cam = gcm(dd(SHOT['lag']), dd(SHOT['wide']), sb / 3)                     # 0~3박 천천히 돌아 넓게
+    else: cam = gcm(dd(SHOT['wide']), dd(SHOT['open']), (sb - 4) / mv_beats(cx))     # 4~6박: 첫 장면 자리로(반복 이음)
     ms, _ = turbo(th)
     fr = rend(ms, cam); bg_dots(fr, t)
     P, st = exhaust_pts(flow_s(B)); draw_gas(fr, P, st, EXC, 2)

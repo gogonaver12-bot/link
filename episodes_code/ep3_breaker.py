@@ -6,7 +6,7 @@
 단락: 코일 자기장이 플런저를 순간 끌어당김 → 핀이 접점 팔을 침 + 트립 바를 돌림 → 아크는 소호실 철판에서 쪼개져 꺼짐.
 누전: 영상변류기(ZCT)가 들어간 전류와 나온 전류의 차이를 봄(30mA, 0.03초).
 구조 배치는 원리 설명용으로 단순화(제조사마다 배치가 다름).
-비트 beats/ep008-breaker 110bpm 13마디. CYCLE_BEATS=4."""
+비트 beats/s-breaker 85bpm 13마디. CYCLE_BEATS=4."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 전자레인지 가운데는 왜 차가울까?'
-BPM = 110.0
+BPM = 85.0
 BEAT = 60 / BPM
 HALF = 1 / 120                  # 60Hz 반 주기 = 8.33ms (단락 때 이 안에 끊음)
 REAL_PERIOD = HALF
@@ -34,7 +34,7 @@ SEGMENTS = [
          tags=[(0, 1, '단자|TERMINAL', TC['term']), (1, 2, '자석 코일|MAGNETIC COIL', TC['coil']), (2, 3, '접점|CONTACTS', TC['cont']),
                (3, 4, '소호실|ARC CHUTE', TC['arc']), (4, 5, '바이메탈|BIMETAL', TC['bim']), (5, 6, '트립 바·걸쇠|TRIP BAR', TC['trip']),
                (6, 7, '손잡이|HANDLE', TC['hdl']), (7, 8, '전기 길|CURRENT PATH', TC['path'])]),
-    dict(id='over', bars=2, slow=2, label='최대 1,100배 빠르게', sub='과부하 · 1시간을 3초로',
+    dict(id='over', bars=2, slow=2, label=f'최대 {3600 / (6 * BEAT):,.0f}배 빠르게', sub=f'과부하 · 1시간을 {6 * BEAT:.0f}초로',
          caps=[(0, '과부하: 전기를', '너무 많이 오래 쓰면', 'Overload: too much, too long'),
                (4, '바이메탈이 데워져', "휘다가 '탁!'", 'The bimetal bends, then trips')],
          tags=[(0, 3, '과부하 1.45배|OVERLOAD 1.45x', TC['hot']), (3, 6, '바이메탈 휨|BIMETAL BENDS', TC['bim']),
@@ -713,7 +713,7 @@ def draw_parts(cx):
     B = cx.u / cx.beat; bi = min(7, int(B + 1e-6)); a = accent(cx)
     name = PART_ORDER[bi]
     st = St(hl={name} if name else set())
-    k = eo(B / 1.2, 2.0) if B < 1.2 else 1.0
+    k = ease(B / 2.0)   # 장 안 카메라 이동: 0→2박(약 1.4초) smoothstep
     sh = cam_lerp(frame_shot(-5.0, 0.0, 2.0, sy=282), SHOT['side'], k)
     cam = camof(drift(sh, cx.t, 0.4, 0.3))
     fr = rend(breaker(st), cam); bg_dots(fr, cx.t)
@@ -769,7 +769,7 @@ def bimetal_inset(d, heat):
 def draw_over(cx):
     B = cx.u / cx.beat; bi = min(7, int(B + 1e-6)); a = accent(cx)
     st = over_state(B)
-    sh = SHOT['over'] if B < 6 else cam_lerp(SHOT['over'], frame_shot(8.0, -4.0, 4.0, sy=280), eo((B - 6) / 1.5, 2.0))
+    sh = SHOT['over'] if B < 6 else cam_lerp(SHOT['over'], frame_shot(8.0, -4.0, 4.0, sy=280), ease((B - 6) / 2.0))   # 6→8박 smoothstep
     cam = camof(drift(sh, cx.t, 0.3, 0.2))
     fr = rend(breaker(st), cam); bg_dots(fr, cx.t)
     img = fr.col
@@ -882,7 +882,7 @@ def draw_short(cx):
     B = cx.u / cx.beat; bi = min(7, int(B + 1e-6)); a = accent(cx)
     st = short_state(B)
     sh = SHOT['short']
-    if B >= 4.5: sh = cam_lerp(SHOT['short'], frame_shot(-16.0, -6.0, 4.5, sy=268), eo((B - 4.5) / 2.0, 2.0))
+    if B >= 4: sh = cam_lerp(SHOT['short'], frame_shot(-16.0, -6.0, 4.5, sy=268), ease((B - 4) / 2.0))   # 4→6박 smoothstep
     cam = camof(drift(sh, cx.t, 0.25, 0.2))
     fr = rend(breaker(st), cam); bg_dots(fr, cx.t)
     img = fr.col
@@ -930,7 +930,7 @@ def draw_arc(cx):
     B = cx.u / cx.beat; bi = min(7, int(B + 1e-6)); a = accent(cx)
     st = short_state(8.0); st.mag = max(0.0, 1 - B / 3.0); st.hot_coil = 1.0 if B < 3 else 0.0
     if B < 4: sh = SHOT['arc']
-    else: sh = cam_lerp(SHOT['arc'], frame_shot(-14.0, -9.0, 4.5, sy=262), eo((B - 4) / 1.5, 2.0))
+    else: sh = cam_lerp(SHOT['arc'], frame_shot(-14.0, -9.0, 4.5, sy=262), ease((B - 4) / 2.0))   # 4→6박 smoothstep
     cam = camof(drift(sh, cx.t, 0.2, 0.15))
     fr = rend(breaker(st), cam); bg_dots(fr, cx.t)
     img = fr.col

@@ -6,7 +6,7 @@
   오른쪽 횡격막 돔이 왼쪽보다 약간 높음(아래 간), 심장은 가운데에서 왼쪽으로
 원리: 횡격막 수축 → 돔이 내려가 납작, 바깥갈비사이근 → 갈비뼈 위·앞으로 → 가슴 부피 ↑ → 폐 속 압력 ↓(보일) → 공기 유입.
       쉴 때 날숨은 폐 탄성으로 저절로(근육 안 씀). 폐에는 스스로 움직이는 근육이 없다.
-비트: beats/f-lungs 84bpm 10마디(박 0.714초). CYCLE_BEATS=4(화면 숨 1번 = 1마디 2.86초), 실제 속도 구간은 숨 1번 4초(1분 15번)."""
+비트: beats/s-lungs 72bpm 10마디(박 0.833초, 원래 84bpm을 느리게). CYCLE_BEATS=4(화면 숨 1번 = 1마디 3.33초), 실제 속도 구간은 숨 1번 4초(1분 15번)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -17,19 +17,22 @@ ENGINE3 = True
 SCENE_Y = 120
 REAL_PERIOD = 4.0          # 쉴 때 숨 1번 약 4초(1분 15번)
 CYCLE_BEATS = 4
+BPM = 72                   # beats/s-lungs
+BEAT = 60 / BPM
+SCREEN_FAST = REAL_PERIOD / (BEAT * CYCLE_BEATS)   # 설명 구간(숨 1번 = 1마디)이 실제보다 빠른 배수 = 1.2
 NEXT_TEXT = '다음 원리: 에스컬레이터 계단은 어디로 사라질까?'
 
 TC = {'bone': (176, 120, 70), 'lung': (190, 70, 110), 'air': (30, 120, 200), 'mus': (180, 40, 50),
       'pl': (40, 150, 170), 'p': (200, 70, 60), 'ok': (50, 150, 70)}
 SEGMENTS = [
-    dict(id='real', bars=1, slow=1.4, label='실제 속도', sub='쉴 때 숨 1번 약 4초',
+    dict(id='real', bars=1, slow=SCREEN_FAST, label='실제 속도', sub='쉴 때 숨 1번 약 4초',
          caps=[(0, '숨은 어떻게', '들어올까?', 'You breathe ~20,000 times a day')]),
     dict(id='parts', bars=1, label='가슴 속 구조', sub='앞에서 자른 모습 · 실제 비율(cm)',
          caps=[(0, '갈비뼈 우리 안에', '폐 두 개', 'Two lungs inside the rib cage'),
                (2, '바닥엔 둥근 근육', '횡격막', 'The floor: the diaphragm')],
          tags=[(0, 1, '갈비뼈|RIBS', TC['bone']), (1, 2, '폐|LUNGS', TC['lung']),
                (2, 3, '기관|TRACHEA', TC['air']), (3, 4, '횡격막|DIAPHRAGM', TC['mus'])]),
-    dict(id='inhale', bars=2, label='들숨', sub='오른쪽 폐 세로 단면 · 화면 1.4배 빠르게',
+    dict(id='inhale', bars=2, label='들숨', sub=f'오른쪽 폐 세로 단면 · 화면 {SCREEN_FAST:.1f}배 빠르게',
          caps=[(0, '횡격막이 수축해', '아래로 납작!', 'The diaphragm contracts and flattens'),
                (4, '갈비뼈는 위·앞으로', '가슴이 커진다', 'Ribs swing up and out')],
          tags=[(0, 4, '횡격막 ↓|DIAPHRAGM DOWN', TC['mus']), (4, 8, '갈비사이근|INTERCOSTALS', TC['mus'])]),
@@ -669,6 +672,31 @@ def arrows_ring(img, cam, side, e, k, inward=True, col=None, n=6):
 # 구간별 그림
 # =====================================================================
 def cam_iso(t): return camof(drift(SHOT['iso'], t, 0.4, 0.25))
+def smooth_cam(sa, sb, k, W=270, H=480):
+    """샷 sa → sb (eye, target, fov) 사이를 부드럽게(ease-in-out).
+    끝점은 도트 각도(45° 계단)·0.5칸 배율로 맞춘 카메라 그대로, 그 사이는 각도·배율·위치를 연속으로 보간한
+    정사영 카메라(스냅 없음)라 각도가 한 프레임에 툭 바뀌거나 배율이 계단처럼 튀지 않음."""
+    k = ease(k)
+    ca = Cam(sa[0], sa[1], fov=sa[2], W=W, H=H)
+    if k <= 0: return ca
+    cb = Cam(sb[0], sb[1], fov=sb[2], W=W, H=H)
+    if k >= 1: return cb
+    if not ca.ortho or not cb.ortho: return cam_blend(sa, sb, k)
+    da = ca.eye - ca.target; db = cb.eye - cb.target
+    ra = float(np.linalg.norm(da)); rb = float(np.linalg.norm(db))
+    ya, ea = math.atan2(da[0], da[2]), math.asin(max(-1.0, min(1.0, da[1] / ra)))
+    yb, eb = math.atan2(db[0], db[2]), math.asin(max(-1.0, min(1.0, db[1] / rb)))
+    y = ya + ((yb - ya + math.pi) % (2 * math.pi) - math.pi) * k; el = ea + (eb - ea) * k
+    d = np.array([math.sin(y) * math.cos(el), math.sin(el), math.cos(y) * math.cos(el)])
+    o = ca.ortho * (cb.ortho / ca.ortho) ** k
+    tg = ca.target * (1 - k) + cb.target * k; r = ra + (rb - ra) * k
+    c = Cam(tg + d * r, tg, ortho=o, W=W, H=H)
+    c.off = ca.off * (1 - k) + cb.off * k
+    return c
+
+def glide_cam(sa, sb, u, b, nb=2):
+    """구간 시작 박부터 nb박(기본 2박 = 1.7초) 동안 sa → sb로 부드럽게(ease-in-out) 이동, 그 뒤 sb."""
+    return smooth_cam(sa, sb, u / (nb * b)) if u < nb * b else camof(sb)
 
 def draw_torso(cx, cam, e, mode='z', decor=True, air=True):
     fr = finish(rend(torso(e, mode), cam), cx.t)
@@ -699,7 +727,7 @@ def draw_real(cx):
 def draw_parts(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx))
     e = 0.43 * (1 - ease(u / b)) if u < b else 0.0
-    cam = blend(SHOT['iso'], SHOT['front'], eo(u / (0.7 * b), 3)) if u < 0.7 * b else camof(drift(SHOT['front'], cx.t, 0.2, 0.15))
+    cam = glide_cam(SHOT['iso'], drift(SHOT['front'], cx.t, 0.2, 0.15), u, b)
     fr = draw_torso(cx, cam, e, air=False)
     k = max(0.0, 1 - cx.beat_since / 0.3)
     groups = [[30, 31, 32], [60, 61], [50, 51, 52], [20, 21]]
@@ -789,7 +817,7 @@ def draw_twist(cx):
 def draw_boyle(cx):
     ph = cx.ph; e = e_screen(ph); bi = min(3, bidx(cx))
     u = cx.u; b = cx.beat
-    cam = blend(SHOT['twist'], SHOT['boyle'], eo(u / (0.7 * b), 3)) if u < 0.7 * b else camof(drift(SHOT['boyle'], cx.t, 0.2, 0.15))
+    cam = glide_cam(SHOT['twist'], drift(SHOT['boyle'], cx.t, 0.2, 0.15), u, b)
     fr = finish(rend(torso(e, 'z'), cam), cx.t)
     img = fr.col
     # 기류 방향: e의 변화
@@ -867,8 +895,7 @@ def magnifier2(img, inset, cx_, cy_, r, src):
 
 def draw_airway(cx):
     ph = cx.ph; e = e_screen(ph); u = cx.u; b = cx.beat; bi = min(7, bidx(cx))
-    if u < 0.8 * b: cam = blend(SHOT['boyle'], SHOT['airway'], eo(u / (0.8 * b), 3))
-    else: cam = camof(drift(SHOT['airway'], cx.t, 0.1, 0.08))
+    cam = glide_cam(SHOT['boyle'], drift(SHOT['airway'], cx.t, 0.1, 0.08), u, b)
     fr = finish(rend(torso(e, 'z'), cam), cx.t)
     # 박마다 한 세대씩 불이 켜짐(1~6세대), 그 뒤엔 잎
     gen_on = min(6, bi + 1)
@@ -902,8 +929,7 @@ def draw_airway(cx):
 def draw_exhale(cx):
     ph = cx.ph; u = cx.u; b = cx.beat; bi = min(3, bidx(cx))
     e = ease(ph / 0.25) if ph < 0.25 else 1 - ease((ph - 0.25) / 0.75)
-    if u < 0.7 * b: cam = blend(SHOT['airway'], SHOT['exh'], eo(u / (0.7 * b), 3))
-    else: cam = camof(drift(SHOT['exh'], cx.t, 0.3, 0.2))
+    cam = glide_cam(SHOT['airway'], drift(SHOT['exh'], cx.t, 0.3, 0.2), u, b)
     fr = finish(rend(torso(e, 'z'), cam), cx.t)
     k = max(0.0, 1 - cx.beat_since / 0.3)
     if bi >= 1: lung_edge(fr, hx('63c74d'), 2 if k > 0.3 else 1)
@@ -924,8 +950,7 @@ def draw_end(cx):
     """마지막 마디: 처음 장면으로 돌아가 천천히 들숨(끝 1박은 첫 장면 되감기로 이어짐)."""
     u = cx.u; b = cx.beat
     e = e_real((min(u, 3 * b) / (3 * b)) * (b / (REAL_PERIOD)))
-    if u < 0.7 * b: cam = blend(SHOT['exh'], SHOT['iso'], eo(u / (0.7 * b), 3))
-    else: cam = cam_iso(cx.t)
+    cam = glide_cam(SHOT['exh'], drift(SHOT['iso'], cx.t, 0.4, 0.25), u, b)
     fr = draw_torso(cx, cam, e)
     img = fr.col
     if cx.beat_since < 0.25:

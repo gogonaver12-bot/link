@@ -3,8 +3,8 @@
   압축기: 검은 밀폐형 통 지름 15cm · 높이 17.6cm, 실린더 안지름 2.2cm · 행정 2.26cm(배기량 8.59cc, Embraco EM R600a급)
   응축기(뒷면): 관 15줄 x 48cm(8cm 간격) + 철사, 모세관 안지름 약 0.7mm, 증발기: 냉동실 뒤 핀 달린 관 5줄 + 팬
   냉매 R600a(이소부탄): 증발 -25°C에서 0.58bar(대기압의 절반 쯤) — Danfoss 응용 노트
-비트: beats/f-fridge 92bpm 11마디(박 0.652초). CYCLE_BEATS=1: 피스톤 한 번 = 1박.
-느린 화면: 1박(0.652초) / (60/3,500rpm = 0.0171초) = 약 38배 → '1/38 속도'."""
+비트: beats/s-fridge 72bpm 11마디(박 0.833초, 원래 92bpm을 느리게). CYCLE_BEATS=1: 피스톤 한 번 = 1박.
+느린 화면: 1박(0.833초) / (60/3,500rpm = 0.0171초) = 약 49배 → '1/49 속도'(dp_core가 자동 계산)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,6 +16,9 @@ SCENE_Y = 114
 RPM = 3500                       # 60Hz 2극 유도 전동기(동기 3,600rpm, 미끄럼 약 3%)
 REAL_PERIOD = 60 / RPM           # 피스톤 한 번 = 1/58초
 CYCLE_BEATS = 1
+BPM = 72                         # beats/s-fridge
+BEAT = 60 / BPM
+VIB_PER_BEAT = round(BEAT / REAL_PERIOD)   # 실제 속도 화면: 1박 동안 피스톤 49번(정수라 1박 고리가 이어짐)
 LOOP_MODE = 'cycle'              # 첫 구간(실제 속도)은 1박 주기로 되풀이 → 끝 1박이 같은 위상으로 이어짐
 NEXT_TEXT = '다음 원리: 하드디스크는 사진을 어디에 새길까?'
 FPS = 30
@@ -563,8 +566,8 @@ def draw_real(cx, end=False):
     img = fr.col
     draw_pipes(img, fr, cam, bright=True)
     draw_flow(img, fr, cam, ph * 6.0 * 3, big=True)
-    # 압축기: 1초 58번 피스톤 → 통이 부르르(1박 주기 안에서 38번)
-    vib = math.sin(2 * math.pi * 38 * ph)
+    # 압축기: 1초 58번 피스톤 → 통이 부르르(1박 주기 안에서 VIB_PER_BEAT번)
+    vib = math.sin(2 * math.pi * VIB_PER_BEAT * ph)
     ys, xs = np.nonzero(fr.oid == 90)
     if len(xs):
         sub = img[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
@@ -602,7 +605,8 @@ def draw_parts(cx):
     def sh_of(k):
         if k < 0: return base
         tg, z = PART_T[k]; return oshot(tg, 135, 30, 1.5 * z, lift=-58)
-    A, B = sh_of(bi - 1), sh_of(bi); e = eo(f / 0.35, 2.0)
+    # 박에서 출발해 다음 박에 도착하도록 한 박(0.83초) 내내 부드럽게(ease-in-out) 미끄러짐 — 0.3초 휙 이동 대신
+    A, B = sh_of(bi - 1), sh_of(bi); e = ease(f)
     sh = (tuple(lerp(A[0], B[0], e)), tuple(lerp(A[1], B[1], e)), float(lerp(A[2], B[2], e)))
     cam = camof(sh)
     fr = scene('side135', cam, fan=2 * math.pi * cx.mt, light=LIGHTB)

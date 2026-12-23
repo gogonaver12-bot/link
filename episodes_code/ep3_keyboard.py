@@ -4,7 +4,7 @@
 떼어 놓고 있다가 다리가 내려가면 잎이 고정 잎에 붙어 회로가 닫힘. 딸깍은 별도 부품(클릭 재킷)이 걸렸다 툭 떨어지는 소리.
 멤브레인: 고무 돔이 찌그러지며 안쪽 돌기가 위 필름을 스페이서 구멍 속으로 눌러 아래 필름 접점에 닿게 함.
 키 매트릭스: 가로줄 × 세로줄, 칩이 줄마다 차례로 검사.
-노래: 비트 스레드 ep003-keyboard (128bpm, 15마디, drive)."""
+노래: beats/s-keyboard (92bpm, 15마디, drive; 원래 128bpm을 느리게)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -17,12 +17,16 @@ MAG_Y = 230                # 확대경 가운데 y(자막 아래)
 SCREEN_Y = 414             # 아래 글자 화면 y(쇼츠 아래 가림 위)
 REAL_PERIOD = 60 / (100 * 5)   # 1분 100단어(1단어=5타) 빠른 타이핑: 한 타 0.12초
 CYCLE_BEATS = 1                # 한 타 = 1박 (slow=2면 누름 1박 + 뗌 1박)
+BPM = 92                       # beats/s-keyboard
+BEAT = 60 / BPM
+SCAN_REAL = 0.001              # 실제 매트릭스 한 번 스캔 약 1ms(1000Hz)
+SCAN_SLOW = round(BEAT / 2 / SCAN_REAL)   # 화면에선 한 번 스캔 = 반 박
 
 TC = {'stem': (40, 110, 210), 'contact': (200, 140, 20), 'click': (210, 60, 70), 'spring': (40, 150, 120),
       'dome': (60, 130, 140), 'film': (50, 100, 190), 'spacer': (150, 120, 60), 'quiet': (90, 90, 120),
       'matrix': (40, 140, 80), 'scan': (220, 110, 30), 'send': (200, 50, 120)}
 SEGMENTS = [
-    dict(id='real', bars=1, slow=0.25, label='실제 속도', sub='빠른 타이핑 · 1초에 약 8타',
+    dict(id='real', bars=1, slow=REAL_PERIOD / (BEAT * CYCLE_BEATS), label='실제 속도', sub='빠른 타이핑 · 1초에 약 8타',
          caps=[(0, '키보드 딸깍 소리,', '정체가 뭘까?', 'What makes the click?')]),
     dict(id='mech', bars=4, slow=2, sub='기계식 스위치 단면 · 클릭형(청축)',
          caps=[(0, '키캡을 누르면', '스템이 스프링을 누른다', 'The keycap pushes the stem'),
@@ -38,7 +42,7 @@ SEGMENTS = [
                (12, '딸깍 부품이 없어서', '조용하다', 'No click part, so it is quiet')],
          tags=[(0, 4, '고무 돔|RUBBER DOME', TC['dome']), (4, 8, '필름 접점|MEMBRANE CONTACT', TC['film']),
                (8, 12, '스페이서|SPACER', TC['spacer']), (12, 16, '조용함|QUIET', TC['quiet'])]),
-    dict(id='matrix', bars=4, label='스캔 1/234 속도', sub='키 아래 배선 · 4×4 매트릭스', no_snap=True,
+    dict(id='matrix', bars=4, label=f'스캔 1/{SCAN_SLOW:,} 속도', sub='키 아래 배선 · 4×4 매트릭스', no_snap=True,
          caps=[(0, '키마다 선을 따로 안 깔고', '가로줄 × 세로줄 격자', 'Rows x columns: a key matrix'),
                (4, '칩이 가로줄마다', '차례로 전기를 흘려 본다', 'The chip scans row by row'),
                (8, '반전! 이 검사를', '1초에 약 1,000번', 'About 1,000 scans a second'),
@@ -209,8 +213,30 @@ def drift(sh, t, ax=0.25, ay=0.18):
     o = np.array([ax * math.sin(t * 0.9), ay * math.sin(t * 0.67 + 1.0), 0.0])
     return (tuple(np.asarray(e) + o), tuple(np.asarray(tg) + o), fv)
 
+def smooth_cam(sa, sb, k, W=270, H=480):
+    """샷 sa → sb (eye, target, fov) 사이를 부드럽게(ease-in-out).
+    끝점은 도트 각도(45° 계단)·0.5칸 배율로 맞춘 카메라 그대로, 그 사이는 각도·배율·위치를 연속으로 보간한
+    정사영 카메라(스냅 없음)라 각도가 한 프레임에 툭 바뀌거나 배율이 계단처럼 튀지 않음."""
+    k = ease(k)
+    ca = Cam(sa[0], sa[1], fov=sa[2], W=W, H=H)
+    if k <= 0: return ca
+    cb = Cam(sb[0], sb[1], fov=sb[2], W=W, H=H)
+    if k >= 1: return cb
+    if not ca.ortho or not cb.ortho: return cam_blend(sa, sb, k)
+    da = ca.eye - ca.target; db = cb.eye - cb.target
+    ra = float(np.linalg.norm(da)); rb = float(np.linalg.norm(db))
+    ya, ea = math.atan2(da[0], da[2]), math.asin(max(-1.0, min(1.0, da[1] / ra)))
+    yb, eb = math.atan2(db[0], db[2]), math.asin(max(-1.0, min(1.0, db[1] / rb)))
+    y = ya + ((yb - ya + math.pi) % (2 * math.pi) - math.pi) * k; el = ea + (eb - ea) * k
+    d = np.array([math.sin(y) * math.cos(el), math.sin(el), math.cos(y) * math.cos(el)])
+    o = ca.ortho * (cb.ortho / ca.ortho) ** k
+    tg = ca.target * (1 - k) + cb.target * k; r = ra + (rb - ra) * k
+    c = Cam(tg + d * r, tg, ortho=o, W=W, H=H)
+    c.off = ca.off * (1 - k) + cb.off * k
+    return c
+
 def blend(a, b, k):
-    k = ease(1 - (1 - min(1, max(0, k))) ** 3)
+    k = ease(k)                    # 부드럽게 시작·끝(ease-in-out)
     return (tuple(lerp(a[0], b[0], k)), tuple(lerp(a[1], b[1], k)), float(lerp(a[2], b[2], k)))
 
 # =====================================================================
@@ -493,7 +519,11 @@ def _scale(m, f):
 
 def R(ms, shot):
     f = WS
-    cam = Cam(np.asarray(shot[0], float) * f, np.asarray(shot[1], float) * f, fov=shot[2])
+    if shot[0] == 'smooth':        # ('smooth', 샷A, 샷B, k): 두 샷 사이 연속 이동
+        sc = lambda sh: (np.asarray(sh[0], float) * f, np.asarray(sh[1], float) * f, sh[2])
+        cam = smooth_cam(sc(shot[1]), sc(shot[2]), shot[3])
+    else:
+        cam = Cam(np.asarray(shot[0], float) * f, np.asarray(shot[1], float) * f, fov=shot[2])
     fr = render([_scale(m, f) for m in ms if m is not None], cam, M, bg=BG)
     fr.cam = ScaledCam(cam, f)
     return fr
@@ -544,7 +574,7 @@ def visible_keys():
     return _VIS
 
 def real_active(cx):
-    """빠른 타이핑: 한 사이클(=0.25박)마다 키 하나."""
+    """빠른 타이핑: 한 사이클(=실제 한 타 0.12초)마다 키 하나."""
     act = {}; n = int(math.floor(cx.mt)); ph = cx.ph; vis = visible_keys()
     for back, phk in ((0, ph), (1, ph + 1.0)):
         idx = vis[int(hash01(n - back, 7) * len(vis)) % len(vis)]
@@ -620,7 +650,7 @@ def cam_for(cx):
     if sid == 'real':
         return cam_of(drift(SHOT['kbd'], t, 1.2, 0.8))
     if sid == 'mech':
-        if u < b: return blend(SHOT['kbd'], SHOT['mech'], u / b)
+        if u < 2 * b: return ('smooth', drift(SHOT['kbd'], t, 1.2, 0.8), drift(SHOT['mech'], t), u / (2 * b))   # 2박(1.3초) 동안 미끄러지듯(각도도 연속으로)
         return cam_of(drift(SHOT['mech'], t))
     if sid == 'memb':
         return cam_of(drift(SHOT['memb'], t))

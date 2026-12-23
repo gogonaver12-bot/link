@@ -5,12 +5,12 @@
  "series": "전기 속",
  "episode_module": "ep3_meter",
  "song": {
-  "bpm": 100.0,
+  "bpm": 78,
   "bars": 12,
   "style": "electric",
   "seed": 15,
   "use_shared_beat": true,
-  "from": "beats/ep006-meter"
+  "from": "beats/s-meter"
  },
  "thumb": {
   "frame": 30,
@@ -25,8 +25,8 @@
   "전압 코일은 가는 선을 아주 많이 감아 전기선 두 가닥 사이에 걸리고, 전류 코일은 굵은 선을 몇 번만 감아 집으로 가는 전류가 그대로 지나갑니다.",
   "전압 코일의 자기장은 전류 코일보다 90° 늦게 뛰어서, 자기장이 옆으로 움직이는 것처럼 됩니다. 이 자기장이 원판에 맴돌이 전류(와전류)를 만들고, 원판을 미는 힘은 전압 × 전류(× 역률), 곧 쓰는 전력에 비례해요.",
   "반전: 미는 힘만 있으면 원판은 계속 빨라집니다. 앞쪽 영구자석(브레이크 자석)이 빠를수록 세게 제동해서, 원판 속도가 전력에 비례하게 맞춰져요. 축의 웜 톱니가 바퀴 수를 숫자판에 셉니다.",
-  "계기정수 600 rev/kWh 계량기라면 600바퀴 = 1kWh. 2.5kW를 쓰면 2.4초에 한 바퀴(첫 장면은 실제 속도).",
-  "시험 공식: P[kW] = 3600 × n / (t × K)  (n 바퀴, t 초, K rev/kWh). 예: 24초에 10바퀴, K=600이면 2.5kW.",
+  "계기정수 600 rev/kWh 계량기라면 600바퀴 = 1kWh. 2kW를 쓰면 3초에 한 바퀴(첫 장면은 실제 속도).",
+  "시험 공식: P[kW] = 3600 × n / (t × K)  (n 바퀴, t 초, K rev/kWh). 예: 30초에 10바퀴, K=600이면 2kW.",
   "전자식(스마트) 계량기는 원판 대신 션트(아주 작은 저항)로 전류를, 분압 저항으로 전압을 재고, 계량 칩이 1초에 수천 번 v × i를 곱해 더합니다. 1Wh가 쌓일 때마다 LED가 한 번 깜빡여요(1000 imp/kWh).",
   "",
   "HOW AN ELECTRICITY METER WORKS",
@@ -36,31 +36,137 @@
   "그림과 음악은 모두 코드로 만들었습니다."
  ],
  "facts": [
-  {"claim": "단상 2선식 계량기 예(미쓰비시 M1B 30A): 계기정수 200V 600 rev/kWh(100V 1200, 240V 500), 겉 치수 155 x 137 x 113mm", "source": "https://fa-dic.mitsubishielectric.co.jp/fa/document/others/pmd/spec_m1b/m1b.pdf", "calc": null},
-  {"claim": "유도형 계량기: 전압 코일 자기장은 90° 늦음, 두 자기장이 원판에 맴돌이 전류를 만들고 힘은 순간 전류 x 전압에 비례, 영구자석이 와전류 브레이크, 속도가 전력에 비례, 숫자판이 바퀴 수를 셈", "source": "https://en.wikipedia.org/wiki/Electricity_meter", "calc": null},
-  {"claim": "전압 코일은 가는 선을 많이 감아 전원에 병렬(자속이 전압보다 약 90° 늦음), 전류 코일은 부하와 직렬, 브레이크 자석의 제동 토크는 속도에 비례", "source": "https://electrical-engineering-portal.com/overview-of-single-phase-induction-type-energy-meter", "calc": null},
-  {"claim": "원판 지름 약 100~150mm, 두께 0.5~1mm(그림은 지름 100mm·두께 1mm)", "source": "https://industrialmonitordirect.com/blogs/knowledgebase/electromechanical-kwh-meter-induction-disk-principle-3-phase-design", "calc": null},
-  {"claim": "원판 테두리 100칸 눈금 + 검은 표시(한 바퀴 시간을 재서 전력 계산)", "source": "https://jidanni.org/geo/taipower/meter.html", "calc": null},
-  {"claim": "600 rev/kWh에서 2.5kW면 한 바퀴 2.4초(첫 장면 실제 속도 = 100bpm 한 마디)", "source": "계산", "calc": "3600/(600*2.5)"},
-  {"claim": "교류 60Hz 한 주기(1/60초)를 한 마디(2.4초)로 → 1/144 속도", "source": "계산", "calc": "(4*60/100)/(1/60)"},
-  {"claim": "시험 공식 P[kW] = 3600n/(tK): 24초에 10바퀴, K=600이면 2.5kW", "source": "계산", "calc": "3600*10/(24*600)"},
-  {"claim": "전자식: 션트 저항(보통 250~500µΩ)으로 전류, 분압(240V를 400:1~600:1)으로 전압, 칩이 전압·전류 샘플을 곱해 쌓아 에너지 계산", "source": "https://www.analog.com/en/resources/technical-articles/electricity-metering-with-lowcost-microcontrollers.html", "calc": null},
-  {"claim": "계량 칩 예: 1초에 3,906번 전력을 쌓음(TI MSP430 설계) → 자막 '약 4,000번'", "source": "https://www.ti.com/document-viewer/lit/html/SLAA494B/GUID-2AEFDC29-A96C-42C6-9B23-F55EE6E8B789", "calc": null},
-  {"claim": "전자식 계량기 LED는 보통 1000 imp/kWh: 한 번 깜빡 = 1Wh = 3600J", "source": "https://ssb22.user.srcf.net/elec/imp.html", "calc": null},
-  {"claim": "1000 imp/kWh에서 6kW면 0.6초(한 박)에 한 번 깜빡", "source": "계산", "calc": "3600/(1000*6)"},
-  {"claim": "6kW x 0.6초 = 3600J = 1Wh", "source": "계산", "calc": "6000*0.6"}
+  {
+   "claim": "단상 2선식 계량기 예(미쓰비시 M1B 30A): 계기정수 200V 600 rev/kWh(100V 1200, 240V 500), 겉 치수 155 x 137 x 113mm",
+   "source": "https://fa-dic.mitsubishielectric.co.jp/fa/document/others/pmd/spec_m1b/m1b.pdf",
+   "calc": null
+  },
+  {
+   "claim": "유도형 계량기: 전압 코일 자기장은 90° 늦음, 두 자기장이 원판에 맴돌이 전류를 만들고 힘은 순간 전류 x 전압에 비례, 영구자석이 와전류 브레이크, 속도가 전력에 비례, 숫자판이 바퀴 수를 셈",
+   "source": "https://en.wikipedia.org/wiki/Electricity_meter",
+   "calc": null
+  },
+  {
+   "claim": "전압 코일은 가는 선을 많이 감아 전원에 병렬(자속이 전압보다 약 90° 늦음), 전류 코일은 부하와 직렬, 브레이크 자석의 제동 토크는 속도에 비례",
+   "source": "https://electrical-engineering-portal.com/overview-of-single-phase-induction-type-energy-meter",
+   "calc": null
+  },
+  {
+   "claim": "원판 지름 약 100~150mm, 두께 0.5~1mm(그림은 지름 100mm·두께 1mm)",
+   "source": "https://industrialmonitordirect.com/blogs/knowledgebase/electromechanical-kwh-meter-induction-disk-principle-3-phase-design",
+   "calc": null
+  },
+  {
+   "claim": "원판 테두리 100칸 눈금 + 검은 표시(한 바퀴 시간을 재서 전력 계산)",
+   "source": "https://jidanni.org/geo/taipower/meter.html",
+   "calc": null
+  },
+  {
+   "claim": "600 rev/kWh에서 2kW면 한 바퀴 3초(첫 장면 실제 속도 ≈ 78bpm 한 마디 3.08초, 2.6% 차이)",
+   "source": "계산",
+   "calc": "3600/(600*2)"
+  },
+  {
+   "claim": "교류 60Hz 한 주기(1/60초)를 한 마디(3.08초)로 → 약 1/185 속도",
+   "source": "계산",
+   "calc": "(4*60/78)/(1/60)"
+  },
+  {
+   "claim": "시험 공식 P[kW] = 3600n/(tK): 30초에 10바퀴, K=600이면 2kW",
+   "source": "계산",
+   "calc": "3600*10/(30*600)"
+  },
+  {
+   "claim": "전자식: 션트 저항(보통 250~500µΩ)으로 전류, 분압(240V를 400:1~600:1)으로 전압, 칩이 전압·전류 샘플을 곱해 쌓아 에너지 계산",
+   "source": "https://www.analog.com/en/resources/technical-articles/electricity-metering-with-lowcost-microcontrollers.html",
+   "calc": null
+  },
+  {
+   "claim": "계량 칩 예: 1초에 3,906번 전력을 쌓음(TI MSP430 설계) → 자막 '약 4,000번'",
+   "source": "https://www.ti.com/document-viewer/lit/html/SLAA494B/GUID-2AEFDC29-A96C-42C6-9B23-F55EE6E8B789",
+   "calc": null
+  },
+  {
+   "claim": "전자식 계량기 LED는 보통 1000 imp/kWh: 한 번 깜빡 = 1Wh = 3600J",
+   "source": "https://ssb22.user.srcf.net/elec/imp.html",
+   "calc": null
+  },
+  {
+   "claim": "1000 imp/kWh에서 4.8kW면 0.75초(≈ 한 박 0.77초)에 한 번 깜빡",
+   "source": "계산",
+   "calc": "3600/(1000*4.8)"
+  },
+  {
+   "claim": "4.8kW x 0.75초 = 3600J = 1Wh",
+   "source": "계산",
+   "calc": "4800*0.75"
+  }
  ],
- "tags": ["전기계량기", "전기기능사", "작동원리", "픽셀아트", "howitworks"],
+ "tags": [
+  "전기계량기",
+  "전기기능사",
+  "작동원리",
+  "픽셀아트",
+  "howitworks"
+ ],
  "pinned_comment": "덤: 원판식 계량기 원판 가장자리엔 100칸 눈금과 검은 표시가 있어서, 한 바퀴 도는 시간만 재면 지금 집에서 쓰는 전력을 계산할 수 있어요(P = 3600 × n ÷ (t × K)). 우리 집 계량기는 원판이 도나요, LED가 깜빡이나요? 👇",
  "next": "전구는 왜 뜨거울까?",
  "cut_sheet": [
-  {"seg": "real", "bars": 2, "camera": "정면 14.5° 내려다봄, 덮개 유리창 너머 원판·숫자판(1mm=2.5칸), 고정", "transition": "첫 프레임부터 원판 실제 속도로 돎, 끝 박에 같은 위상으로 반복 이음", "accent": "마디 첫 박: 빨간 표시가 정면을 지날 때 노란 별 + '딸깍', 나머지 박: 표시 자리 흰 별 + 틱, 아래 '한 바퀴' 막대가 4칸씩"},
-  {"seg": "parts", "bars": 1, "camera": "덮개가 사라지며 앞-왼쪽 45°(정사영)로 돌아 들어감, 1mm=2.2칸", "transition": "하드 컷(덮개 벗김) + 카메라 미끄러짐", "accent": "박마다 부품 하나가 빛남: 전압 코일 → 전류 코일 → 브레이크 자석 → 숫자 바퀴, 별 + 틱"},
-  {"seg": "eddy", "bars": 3, "camera": "정면 14.5° 단면(원판 앞쪽 잘라냄), 구동 소자 1mm=2.5칸, 오른쪽 위에서 본 원판 확대경", "transition": "매치 컷(같은 철심으로 밀어 들어감)", "accent": "교류 1/144: 박마다 자속 꼭대기가 전류 코일(주황) → 전압 코일(하늘) → 전류(반대) → 전압(반대) 순으로 번쩍, 웅 소리"},
-  {"seg": "brake", "bars": 2, "camera": "정면 30° 내려다봄, 원판 전체(1mm=2.5칸) 고정", "transition": "사운드 리드인(쿵) 하드 컷", "accent": "0~3박 자석이 빠지고 박마다 속도계가 툭 올라가며 빨간 별, 4박 자석이 '탁' 들어오며 파란 별, 5~7박 속도 x1로 돌아옴"},
-  {"seg": "count", "bars": 1, "camera": "정면 14.5° 숫자판 가까이(1mm=2.5칸)", "transition": "하드 컷(겉모습으로 돌아옴)", "accent": "박마다 식에 n → t → K → 2.5kW가 하나씩 찍히고 빨간 소수 바퀴가 굴러감, 딸깍"},
-  {"seg": "smart", "bars": 1, "camera": "전자식 기판 정면 14.5°(1mm=1.5칸)", "transition": "하드 컷(새 장치)", "accent": "박마다 션트 → 분압 저항 → 계량 칩 → LCD가 빛남, 버스바 전류 알갱이가 교류로 앞뒤로 흔들림, v·i 그래프 진행"},
-  {"seg": "led", "bars": 1, "camera": "LCD·LED 가까이(1mm=2.5칸)", "transition": "매치 컷(같은 기판으로 확대)", "accent": "6kW 실제 속도: 박마다 LED 번쩍 + LCD 0.001kWh 올라감 + 에너지 막대 3600J 꽉 참"},
-  {"seg": "end", "bars": 1, "camera": "첫 장면 정면 구도", "transition": "매치 컷(오프닝 구도), 끝 1박 첫 장면 반복", "accent": "구독·좋아요 클릭 박, 끝 박에 첫 장면의 '딸깍'으로 이어짐"}
+  {
+   "seg": "real",
+   "bars": 2,
+   "camera": "정면 14.5° 내려다봄, 덮개 유리창 너머 원판·숫자판(1mm=2.5칸), 고정",
+   "transition": "첫 프레임부터 원판 실제 속도로 돎, 끝 박에 같은 위상으로 반복 이음",
+   "accent": "마디 첫 박: 빨간 표시가 정면을 지날 때 노란 별 + '딸깍', 나머지 박: 표시 자리 흰 별 + 틱, 아래 '한 바퀴' 막대가 4칸씩"
+  },
+  {
+   "seg": "parts",
+   "bars": 1,
+   "camera": "덮개가 사라지며 앞-왼쪽 45°(정사영)로 돌아 들어감, 1mm=2.2칸",
+   "transition": "하드 컷(덮개 벗김) + 카메라 미끄러짐",
+   "accent": "박마다 부품 하나가 빛남: 전압 코일 → 전류 코일 → 브레이크 자석 → 숫자 바퀴, 별 + 틱"
+  },
+  {
+   "seg": "eddy",
+   "bars": 3,
+   "camera": "정면 14.5° 단면(원판 앞쪽 잘라냄), 구동 소자 1mm=2.5칸, 오른쪽 위에서 본 원판 확대경",
+   "transition": "매치 컷(같은 철심으로 밀어 들어감)",
+   "accent": "교류 약 1/185: 박마다 자속 꼭대기가 전류 코일(주황) → 전압 코일(하늘) → 전류(반대) → 전압(반대) 순으로 번쩍, 웅 소리"
+  },
+  {
+   "seg": "brake",
+   "bars": 2,
+   "camera": "정면 30° 내려다봄, 원판 전체(1mm=2.5칸) 고정",
+   "transition": "사운드 리드인(쿵) 하드 컷",
+   "accent": "0~3박 자석이 빠지고 박마다 속도계가 툭 올라가며 빨간 별, 4박 자석이 '탁' 들어오며 파란 별, 5~7박 속도 x1로 돌아옴"
+  },
+  {
+   "seg": "count",
+   "bars": 1,
+   "camera": "정면 14.5° 숫자판 가까이(1mm=2.5칸)",
+   "transition": "하드 컷(겉모습으로 돌아옴)",
+   "accent": "박마다 식에 n → t → K → 2kW가 하나씩 찍히고 빨간 소수 바퀴가 굴러감, 딸깍"
+  },
+  {
+   "seg": "smart",
+   "bars": 1,
+   "camera": "전자식 기판 정면 14.5°(1mm=1.5칸)",
+   "transition": "하드 컷(새 장치)",
+   "accent": "박마다 션트 → 분압 저항 → 계량 칩 → LCD가 빛남, 버스바 전류 알갱이가 교류로 앞뒤로 흔들림, v·i 그래프 진행"
+  },
+  {
+   "seg": "led",
+   "bars": 1,
+   "camera": "LCD·LED 가까이(1mm=2.5칸)",
+   "transition": "매치 컷(같은 기판으로 확대)",
+   "accent": "4.8kW 실제 속도: 박마다 LED 번쩍 + LCD 0.001kWh 올라감 + 에너지 막대 3600J 꽉 참"
+  },
+  {
+   "seg": "end",
+   "bars": 1,
+   "camera": "첫 장면 정면 구도",
+   "transition": "매치 컷(오프닝 구도), 끝 1박 첫 장면 반복",
+   "accent": "구독·좋아요 클릭 박, 끝 박에 첫 장면의 '딸깍'으로 이어짐"
+  }
  ]
 }

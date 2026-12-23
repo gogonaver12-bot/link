@@ -4,12 +4,12 @@
  "group": "기계",
  "episode_module": "ep3_engine",
  "song": {
-  "bpm": 132,
+  "bpm": 92.0,
   "bars": 15,
   "style": "drive",
   "seed": 13,
   "use_shared_beat": true,
-  "from": "beats/x-engine"
+  "from": "beats/s-engine"
  },
  "thumb": {
   "frame": 160,
@@ -46,14 +46,14 @@
    "calc": "2000/60/2*4"
   },
   {
-   "claim": "느린 화면 1/61 (한 행정 2박, 132bpm)",
+   "claim": "느린 화면 1/87 (한 행정 2박, 92bpm)",
    "source": "계산",
-   "calc": "(60/132*8)/(2*60/2000)"
+   "calc": "(60/92*8)/(2*60/2000)"
   },
   {
-   "claim": "4기통 화면 1/30 (한 행정 1박, 132bpm)",
+   "claim": "4기통 화면 1/43 (한 행정 1박, 92bpm)",
    "source": "계산",
-   "calc": "(60/132*4)/(2*60/2000)"
+   "calc": "(60/92*4)/(2*60/2000)"
   },
   {
    "claim": "캠축은 크랭크축의 절반 속도로 돈다",

@@ -2,12 +2,43 @@
   바깥 48 x 28 x 36cm(23L급), 조리실 29 x 19 x 29cm (Vollmer 2004: 20대 조사 28~35 x 27~33 x 17~21cm, 예 29x29x19)
   도파관 WR-340 안쪽 8.6 x 4.3cm, 마그네트론(양극 지름 4.8cm, 냉각핀 9.6cm 사각), 회전 유리 접시 지름 25cm
   2.45GHz → 파장 12.2cm, 정지파 뜨거운 곳 간격 = 반 파장 6.1cm, 문 구멍 약 1mm, 물 침투 깊이 약 1.4cm
-비트: beats/f-microwave 104bpm 12마디(박 0.577초). CYCLE_BEATS=2: 전기장 한 번 왕복 = 2박(반 주기 = 1박, 박마다 방향 반전).
-느린 화면: 2박(1.154초) / (1/2.45GHz = 0.408ns) = 약 28억 배 → '1/28억 속도'."""
+비트: beats/s-microwave 72bpm 12마디(박 0.833초). CYCLE_BEATS=2: 전기장 한 번 왕복 = 2박(반 주기 = 1박, 박마다 방향 반전).
+느린 화면: 2박(1.667초) / (1/2.45GHz = 0.408ns) = 약 41억 배 → '1/41억 속도'."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
+def path_smooth(keys, x, w=2.0, n=21):
+    """박마다 정한 카메라 자리(keys[i] = i박째)를 꺾은선으로 잇고 w박 폭으로 고르게 평균 → 끊김 없이 흐르는 이동."""
+    K = np.asarray(keys, float); K = K.reshape(len(K), -1); xs = np.linspace(x - w / 2, x + w / 2, n); ii = np.arange(len(K))
+    return np.array([np.interp(xs, ii, K[:, j]).mean() for j in range(K.shape[1])])
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
@@ -15,7 +46,8 @@ SCENE_Y = 120
 REAL_PERIOD = 1 / 2.45e9
 CYCLE_BEATS = 2
 NEXT_TEXT = '다음 원리: 지퍼는 어떻게 맞물릴까?'
-SLOW = '1/28억 속도'
+BPM = 72
+SLOW = f'1/{round(CYCLE_BEATS * 60 / BPM / REAL_PERIOD / 1e8)}억 속도'   # 2박 ÷ 0.408ns
 FPS = 30
 
 TC = {'mag': (200, 90, 40), 'wg': (90, 110, 150), 'box': (70, 110, 170), 'tt': (30, 120, 200),
@@ -450,9 +482,9 @@ def seg_bi(cx): return int(round((cx.u - cx.beat_since) / cx.beat))
 def is_loop(cx): return cx.fi / FPS >= cx.ep.dur - cx.beat - 1e-6
 
 def theta(cx):
-    """접시 각도: 영상 전체에서 정확히 2바퀴(약 4.3rpm, 실제 5~6rpm 근처) → 끝과 처음이 같은 각도."""
+    """접시 각도: 영상 전체에서 정확히 3바퀴(40초에 약 4.5rpm, 실제 5~6rpm 근처) → 끝과 처음이 같은 각도."""
     T_ = cx.fi / FPS
-    th = 2 * math.pi * 2 * T_ / cx.ep.dur
+    th = 2 * math.pi * 3 * T_ / cx.ep.dur
     if cx.seg['id'] == 'turn':
         nb = cx.u / cx.beat; k = math.floor(nb + 1e-9); f = nb - k
         th += 2 * math.pi * (k + eo(f / 0.35, 2.5)) / 4
@@ -527,8 +559,8 @@ PARTS = [([100, 101, 102, 103, 104, 105, 106, 107, 108, 109], '마그네트론')
 def draw_parts(cx):
     T_ = cx.fi / FPS; th = theta(cx); a = accent(cx); bi = min(3, seg_bi(cx))
     f = (cx.u - bi * cx.beat) / cx.beat
-    t0 = PART_T[max(0, bi - 1)] if bi > 0 else (2.0, 13.0, 0.0)
-    tg = lerp(t0, PART_T[bi], eo(f / 0.3, 2.0))
+    # 카메라는 박마다 툭 옮기지 않고 부품을 따라 계속 흐름: i박 가운데에 i번 부품, 한 구간 = 1박(0.83초)
+    tg = path_smooth(PART_T, cx.u / cx.beat - 0.5, w=1.0)
     sh = oshot(tuple(tg), 45, 30, 4.5, lift=-40)
     cam = camof(drift(sh, T_, 0.4, 0.3))
     fr = scene('diag', cam, th)

@@ -10,7 +10,7 @@
   계산 결과: 멀리(평행광)·풀린 수정체 → 초점이 망막 위, 25cm 물체·풀린 수정체 → 망막 뒤 약 1.6mm, 둥근 수정체 → 다시 망막 위.
 원리(헬름홀츠): 섬모체근 수축 → 고리가 작아져 섬모체소대 느슨 → 수정체가 제 탄성으로 둥글게(가까이).
      섬모체근 이완 → 소대가 팽팽 → 수정체 납작(멀리).
-비트: beats/f-eye 90bpm 10마디(박 0.667초, 마디 2.667초). CYCLE_BEATS=4: 한 사이클(가까이→멀리) = 한 마디."""
+비트: beats/s-eye 72bpm 10마디(박 0.833초, 마디 3.333초). CYCLE_BEATS=4: 한 사이클(가까이→멀리) = 한 마디."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -19,11 +19,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
-REAL_PERIOD = 2.6667       # 실제 속도 구간: 가까이 보기 ↔ 멀리 보기 한 번씩(바꾸는 데 각각 약 1초)
 CYCLE_BEATS = 4
+BPM = 72                   # 노래 beats/s-eye
+BEAT = 60 / BPM
+REAL_PERIOD = CYCLE_BEATS * BEAT   # 실제 속도 구간(한 마디 3.33초): 가까이 보기 ↔ 멀리 보기 한 번씩(바꾸는 데 각각 약 1초)
 NEXT_TEXT = '매일 원리 하나씩!'
 LOOP_MODE = 'cycle'        # 첫 구간 = 정확히 한 사이클(한 마디) → 끝 박이 같은 위상으로 이어짐
-BAR = 4 * 60 / 90.0
+BAR = 4 * BEAT
 
 TC = {'cor': (30, 120, 200), 'lens': (90, 100, 140), 'mus': (180, 40, 50), 'ret': (200, 90, 60), 'z': (150, 120, 40),
       'img': (50, 140, 70), 'blind': (110, 60, 120), 'cam': (60, 70, 100), 'eye': (180, 60, 70), 'brain': (150, 70, 140)}
@@ -595,7 +597,7 @@ def draw_real(cx):
 
 def draw_parts(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx))
-    cam = blend(SHOT['iso'], SHOT['front'], eo(u / (0.7 * b), 3)) if u < 0.7 * b else camof(SHOT['front'])
+    cam = camof(SHOT['front'])   # 각도가 달라(45°→정면) 구간 안에서 휙 돌지 않게 처음부터 정면(이음은 공통 넘어가기)
     fr = finish(rend(eye_meshes(0.0), cam), cx.t)
     k = acc_k(cx)
     groups = [[10], [30, 31], [20], [14]]
@@ -626,7 +628,7 @@ def power_bar(img, x, y, w, bi, k):
 
 def draw_cornea(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx))
-    cam = blend(SHOT['front'], SHOT['twist'], eo(u / (0.5 * b), 3)) if u < 0.5 * b else camof(SHOT['twist'])
+    cam = blend(SHOT['front'], SHOT['twist'], u / (2 * b))   # 2박 동안 smoothstep(cam_blend 안에서 ease)
     fr = finish(rend(eye_meshes(0.0), cam), cx.t)
     k = acc_k(cx)
     if bi < 2: flash_oids(fr, [10], max(k, 0.3), col=hx('2ce8f5'))
@@ -709,7 +711,7 @@ def draw_focus(cx):
     if not bar2: cam = camof(drift(SHOT['zoom'], cx.t, 0.0, 0.15))
     else:
         uu = u - 4 * b
-        cam = blend(SHOT['zoom'], SHOT['wide'], eo(uu / (0.6 * b), 3)) if uu < 0.6 * b else camof(SHOT['wide'])
+        cam = blend(drift(SHOT['zoom'], cx.t, 0.0, 0.15 * (1 - ease(uu / (2 * b)))), SHOT['wide'], uu / (2 * b))   # 둘째 마디 첫 박부터 2박 동안 천천히 빠짐
     fr = finish(rend(eye_meshes(k), cam), cx.t)
     a = acc_k(cx)
     if bb in (0, 2): flash_oids(fr, [20], max(a, 0.25), col=hx('fee761') if bb == 0 else hx('c0cbdc'))
@@ -806,7 +808,7 @@ def retina_pt(alpha_deg, R=R_RET):
 
 def draw_blind(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx))
-    cam = blend(SHOT['front'], SHOT['blind'], eo(u / (0.6 * b), 3)) if u < 0.6 * b else camof(drift(SHOT['blind'], cx.t, 0.2, 0.15))
+    cam = blend(SHOT['front'], drift(SHOT['blind'], cx.t, 0.2, 0.15), u / (2 * b))   # 맹점 쪽으로 2박 동안 천천히
     fr = finish(rend(eye_meshes(0.0), cam), cx.t)
     a = acc_k(cx)
     if bi == 0: flash_oids(fr, [40], max(a, 0.3))
@@ -915,8 +917,7 @@ def draw_camera(cx):
 def draw_end(cx):
     """마지막 마디: 처음 장면(3/4 모형)으로 돌아가 멀리 보기(끝 1박은 첫 장면과 같은 위상으로 이어짐)."""
     u = cx.u; b = cx.beat
-    if u < 0.7 * b: cam = blend(oshot((3.0, 0.0, 0.0), 0, 0, half_for(4.5)), drift(SHOT['iso'], cx.t, 0.5, 0.3), eo(u / (0.7 * b), 3))
-    else: cam = cam_iso(cx.t)
+    cam = cam_iso(cx.t)   # 각도가 달라 처음부터 첫 장면 구도(이음은 공통 넘어가기)
     fr = scene_eye(cx, cam, 0.0, False)
     img = fr.col
     if cx.beat_since < 0.25:

@@ -4,23 +4,54 @@
   감도→효율 η = 10^((88.5-112)/10) ≈ 0.45% (sengpielaudio) → 전기의 99% 넘게는 열.
   자석(페라이트 링 지름 100×50×15mm)·바스켓·통 크기는 흔한 6.5인치 값으로 그림(가정, 자막엔 안 씀).
 트위터: 25mm 돔(가장 흔한 크기, 2,000~20,000Hz, Wikipedia Tweeter).
-노래 = 신호: beats/f-speaker 124bpm 14마디(박 0.4839초). 실제 속도 구간은 노래 킥·박 시각(song.json)으로 콘이 떨림.
-느린 구간: 54Hz 저음(이 노래 킥 바닥음, beat.wav FFT 측정) 한 번 떨림 = 1박 → 0.4839×54 ≈ 26 → '1/26 속도'.
+노래 = 신호: beats/s-speaker 91bpm 14마디(박 0.6593초). 실제 속도 구간은 노래 킥·박 시각(song.json)으로 콘이 떨림.
+느린 구간: 54Hz 저음(이 노래 킥 저음, 킥 음색 FFT 약 54~58Hz) 한 번 떨림 = 1박 → 0.6593×54 ≈ 36 → '1/36 속도'.
 좌표: 드라이버 축 = +z(앞), 단면은 x<0 반쪽을 잘라내고 -x 쪽에서 봄(화면 오른쪽 = +z)."""
 import numpy as np, math, sys, os, wave
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
+def path_smooth(keys, x, w=2.0, n=21):
+    """박마다 정한 카메라 자리(keys[i] = i박째)를 꺾은선으로 잇고 w박 폭으로 고르게 평균 → 끊김 없이 흐르는 이동."""
+    K = np.asarray(keys, float); K = K.reshape(len(K), -1); xs = np.linspace(x - w / 2, x + w / 2, n); ii = np.arange(len(K))
+    return np.array([np.interp(xs, ii, K[:, j]).mean() for j in range(K.shape[1])])
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
 F_LOW = 54.0                   # 느린 구간 저음 주파수(Hz)
 REAL_PERIOD = 1 / F_LOW        # 떨림 한 번
-CYCLE_BEATS = 1                # slow=1: 떨림 한 번 = 1박 → 1/26 속도
+CYCLE_BEATS = 1                # slow=1: 떨림 한 번 = 1박 → 1/36 속도
 NEXT_TEXT = '다음 원리: 장갑 끼면 폰이 왜 안 될까?'
 LOOP_MODE = 'rewind'           # 첫 구간은 노래 킥으로 떨려 같은 위상 반복이 아님 → 끝 박은 첫 장면으로 되감기
-BEAT = 60 / 124.0; BAR = 4 * BEAT
+BEAT = 60 / 91.0; BAR = 4 * BEAT
 
 TC = {'cone': (60, 70, 100), 'sur': (40, 40, 60), 'spi': (180, 140, 30), 'coil': (196, 96, 30), 'mag': (70, 80, 110),
       'pole': (90, 100, 130), 'gap': (30, 120, 200), 'ac': (200, 130, 20), 'force': (200, 70, 60), 'air': (30, 120, 200),
@@ -346,6 +377,10 @@ def drift(sh, t, ax=1.2, ay=0.8):
 US = 0.1   # 그릴 때 단위: cm(외곽선 깊이 문턱이 mm에선 너무 작아 단면 속이 까맣게 됨)
 SCL = Sc(US)
 def camof(sh, W=270, H=480): return Cam(np.asarray(sh[0]) * US, np.asarray(sh[1]) * US, fov=sh[2], W=W, H=H)
+def us(sh): return (tuple(np.asarray(sh[0], float) * US), tuple(np.asarray(sh[1], float) * US), sh[2])
+def gcm(a, b, k):
+    """camof 단위로 a→b 연속 이동(smoothstep, 끝점은 원래 도트 카메라). 방위가 바뀌어도 한 번에 뛰지 않고 돌아감."""
+    return glide_cam(us(a), us(b), k)
 def blend(a, b, k):
     e = ease(k)
     return (tuple(lerp(a[0], b[0], e)), tuple(lerp(a[1], b[1], e)), float(lerp(a[2], b[2], e)))
@@ -685,10 +720,8 @@ PARTS = [(30, (0.0, 44.0, -16.0)), (32, (0.0, 72.0, 0.5)), (33, (0.0, 30.0, Z_SP
          (38, (0.0, 37.5, -62.0)), (39, (0.0, 6.0, -60.0)), (37, (0.0, 30.0, -52.0)), (37, (0.0, 13.3, -52.0))]
 def draw_parts(cx):
     u = cx.u; b = cx.beat; bi = min(7, bidx(cx))
-    if u < b:     # 통 안 우퍼로 파고들어 옆 단면으로(매치 컷)
-        cam = camof(blend(drift(SHOT['iso2'], cx.t), SHOT['parts'], eo(u / b, 2.5)))
-    else:
-        cam = camof(drift(SHOT['parts'], cx.t, 1.0, 0.6))
+    # 통 안 우퍼로 파고들어 옆 단면으로: 첫 박부터 2박 동안 천천히 돌아 들어감
+    cam = gcm(drift(SHOT['iso2'], cx.t), drift(SHOT['parts'], cx.t, 1.0, 0.6), u / (mv_beats(cx) * b))
     d = 2.6 * knock(bph(cx))
     ms = (list(cabinet(True)) + woofer(d, at=(0, Y_WOOF, 0)) if u < 0.6 * b else woofer(d)) + list(side_wall())
     if u < 0.6 * b: ms = [m.xf(T(0, -Y_WOOF * eo(u / (0.6 * b)), 0)) for m in ms]
@@ -726,16 +759,13 @@ def force_state(ph):
 
 def draw_force(cx):
     u = cx.u; b = cx.beat; nb = u / b
-    if nb < 1:
-        cam = camof(blend(drift(SHOT['parts'], cx.t, 1.0, 0.6), SHOT['gap'], eo(nb, 2.6)))
-    else:
-        cam = camof(drift(SHOT['gap'], cx.t, 0.25, 0.15))
+    cam = gcm(drift(SHOT['parts'], cx.t, 1.0, 0.6), drift(SHOT['gap'], cx.t, 0.25, 0.15), nb / 3)   # 0~3박 천천히 틈으로(확대 폭이 커서 3박)
     f, I = force_state(cx.ph)
     d = 3.0 * f
     fr = rend(woofer(d) + list(side_wall()), cam)
     bg_dots(fr, cx.t); coil_hatch(fr)
     img = fr.col
-    zoom = nb >= 0.7
+    zoom = nb >= 2   # 틈 설명은 카메라가 거의 다가간 2박째 박 위에서
     if zoom:
         # 자기장 B: 폴피스 → 상판(틈을 가로지르는 화살표), 자석 길 점선
         # 자기 틈 공기(폴피스와 상판 사이)를 짙은 파랑으로 칠해 '틈'이 보이게
@@ -794,10 +824,7 @@ def draw_force(cx):
 # =====================================================================
 def draw_air(cx):
     u = cx.u; b = cx.beat; nb = u / b
-    if nb < 1:
-        cam = camof(blend(drift(SHOT['gap'], cx.t, 0.25, 0.15), SHOT['air'], eo(nb, 2.4)))
-    else:
-        cam = camof(drift(SHOT['air'], cx.t, 1.5, 0.8))
+    cam = gcm(drift(SHOT['gap'], cx.t, 0.25, 0.15), drift(SHOT['air'], cx.t, 1.5, 0.8), nb / 3)   # 0~3박 천천히 물러남(확대 폭이 커서 3박)
     f, I = force_state(cx.ph)
     d = 6.0 * f         # 크게 그림(실제 Xmax 3.5mm)
     fr = rend(woofer(d) + list(side_wall()), cam)

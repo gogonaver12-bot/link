@@ -5,7 +5,7 @@
   인플레이터(원반형) 지름 60mm·높이 35mm(가정). 가스 발생기 속 화학은 다루지 않음(일반 '가스 발생기').
 시간(예시 타임라인, 충돌 시작 = 0ms): 약 15ms 점화(NHTSA EDR 연구: 실제 사고 1단계 점화 중앙값 15ms),
   점화 후 약 30ms 동안 부풂(위키백과: 약 20~30ms) → 45ms 완전히 부풂(NHTSA: 1/20초 안), 60ms 몸이 닿음, 이후 구멍으로 빠짐.
-느린 화면: 1박(0.441초) = 7.5ms → 1/59 속도. 비트 beats/f-airbag 136bpm 16마디. CYCLE_BEATS=4: 한 사이클 = 한 마디."""
+느린 화면: 1박(0.625초) = 7.5ms → 1/83 속도. 비트 beats/s-airbag 96bpm 16마디. CYCLE_BEATS=4: 한 사이클 = 한 마디."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -14,8 +14,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
+BPM = 96.0
+BEAT = 60 / BPM
 MS_BEAT = 7.5                 # 느린 화면 1박 = 7.5ms
-REAL_PERIOD = 4 * MS_BEAT / 1000.0   # 한 마디(4박) = 30ms → 1/59 속도
+REAL_PERIOD = 4 * MS_BEAT / 1000.0   # 한 마디(4박) = 30ms → 1/83 속도
 CYCLE_BEATS = 4
 NEXT_TEXT = '다음 원리: 매일 원리 하나씩!'
 LOOP_MODE = 'rewind'          # 첫 구간은 이야기(달리다 쾅) → 끝 1박은 첫 장면(달리는 중)으로 되감기
@@ -23,7 +25,7 @@ LOOP_MODE = 'rewind'          # 첫 구간은 이야기(달리다 쾅) → 끝 1
 def C(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 TC = {'imp': C('c83028'), 'sense': C('2a6ad0'), 'fire': C('d0621c'), 'gas': C('2a8aa0'), 'full': C('2a9a4a'),
       'mems': C('7a50b8'), 'vent': C('2a8aa0'), 'belt': C('b07a1c'), 'phys': C('b0781c')}
-SLOW = '1/59 속도'
+SLOW = f'1/{BEAT / (MS_BEAT / 1000):.0f} 속도'   # 96bpm: 0.625초 / 7.5ms = 1/83
 SEGMENTS = [
     dict(id='real', bars=1, label='실제 속도', sub='충돌 시험 · 운전석 절개도',
          caps=[(0, '에어백은 어떻게', '0.03초 만에?', 'How does it fill in 0.03 s?')],
@@ -996,7 +998,8 @@ def draw_inside(cx):
         cur = ign = front = out = 1.0
         h = clamp01(db / 2.0) * 0.55 + 0.45 * clamp01(db - 2.0) if db >= 0.8 else 0.0
         op = clamp01((db - 2.0) / 0.6)
-    sh = SH_INF if sid == 'inside1' else oshot((0.0, 46.0, 0.0), 45, 30.0, 240 / 1.8)
+    # inside1→inside2는 이어진 한 장면(코어 글라이드 없음): 카메라를 0→2박(약 1.3초) smoothstep으로 물러나게(한 번에 툭 바뀌지 않게)
+    sh = SH_INF if sid == 'inside1' else shot_mix(SH_INF, oshot((0.0, 46.0, 0.0), 45, 30.0, 240 / 1.8), cx.u / (2 * cx.beat))
     sh = sdrift(sh, cx.u, 1.2, 0.8, per=4 * cx.beat)
     IS = 0.05                                  # mm 장면을 줄여 렌더(외곽선 깊이 문턱이 단위에 묶여 있어서)
     tg = np.asarray(sh[1]) * IS; dv = np.asarray(sh[0]) - np.asarray(sh[1]); dv = dv / np.linalg.norm(dv) * 400.0
@@ -1282,8 +1285,26 @@ def draw_recap(cx):
 def draw_end(cx):
     return draw_real(cx, u=cx.u, calm=True)
 
+def _glide_in(cx, prev_cx, new_fn, p):
+    """같은 장면 이름(끝 숫자만 다름) 안에서 그림이 통째로 바뀌는 곳: 코어처럼 확대·도트 디더로 넘어감."""
+    from dp3_core import glide_mix
+    prev = np.asarray(new_fn(prev_cx), float)
+    new = np.asarray(new_fn(cx), float)
+    return glide_mix(prev, new, p)
+def _cx_at(cx, seg_id, db):
+    import copy
+    c2 = copy.copy(cx); c2.seg = next(sg for sg in cx.ep.segs if sg['id'] == seg_id); c2.cyc = 0; c2.ph = db / 4.0
+    return c2
+def _glide_len(cx): return max(0.8, cx.beat)
+
 def draw3(cx):
     sid = cx.seg['id']
+    G = _glide_len(cx)
+    # 반전 1→2: 한 장면에서 두 칸 비교로 통째로 바뀜 → 시작 약 0.8초 확대·디더로 넘어감
+    if sid == 'twist2' and cx.u < G: return _glide_in(cx, _cx_at(cx, 'twist1', 4 - 1e-3), draw_twist, cx.u / G)
+    # 원리 확대 2: 2박째 그래프 → 면적 그림으로 통째로 바뀜 → 같은 방식으로 넘어감
+    if sid == 'impulse2' and 2 * cx.beat <= cx.u < 2 * cx.beat + G and 4 * (cx.cyc + cx.ph) >= 2:
+        return _glide_in(cx, _cx_at(cx, 'impulse2', 2 - 1e-3), draw_impulse, (cx.u - 2 * cx.beat) / G)
     if sid == 'real': return draw_real(cx)
     if sid == 'sense': return draw_sense(cx)
     if sid == 'inflate': return draw_inflate(cx)

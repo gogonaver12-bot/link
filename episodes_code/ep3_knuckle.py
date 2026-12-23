@@ -6,7 +6,7 @@
   관절 틈: 꺾기 전 0.93mm → 꺾은 뒤 1.89mm (Kawchuk 2015 PLOS ONE, MRI)
   거품(공동) 생기는 현상 전체 약 10ms (Chandran Suja & Barakat 2018, Sci Rep)
   다시 꺾이려면 약 20분 (Roston & Wheeler Haines 1947, Kawchuk 2015 인용)
-비트: beats/f-knuckle 100bpm 12마디(박 0.6초). CYCLE_BEATS=4(한 사이클 = 한 마디), 구간 모두 slow 1 또는 2."""
+비트: beats/s-knuckle 78bpm 12마디(박 0.77초). CYCLE_BEATS=4(한 사이클 = 한 마디), 구간 모두 slow 1 또는 2."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -15,10 +15,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
-REAL_PERIOD = 2.4          # 실제 속도 구간: 당기고-뚝-놓기 한 번(사람이 꺾는 한 동작) = 한 마디
+BPM = 78.0
+BEAT = 60 / BPM
+REAL_PERIOD = 4 * BEAT     # 실제 속도 구간: 당기고-뚝-놓기 한 번(사람이 꺾는 한 동작) = 한 마디(3.08초)
 CYCLE_BEATS = 4
 NEXT_TEXT = '다음 원리: 터보는 어떻게 힘을 더할까?'
-SLOW = '1/240 속도'        # 거품 생기는 10ms를 4박(2.4초)으로: (60/100*4)/0.01 = 240
+SLOW = f'1/{4 * BEAT / 0.01:.0f} 속도'   # 거품 생기는 10ms를 4박(3.08초)으로: (60/78*4)/0.01 = 308
 
 TC = {'bone': (176, 120, 70), 'cart': (40, 130, 200), 'cap': (170, 60, 130), 'fluid': (200, 140, 30),
       'gas': (60, 70, 120), 'mri': (90, 100, 130), 'time': (40, 150, 120), 'ok': (50, 150, 70), 'p': (200, 70, 60)}
@@ -363,6 +365,20 @@ def drift(sh, t, ax=0.5, ay=0.35):
     return (tuple(np.asarray(e) + o), tuple(np.asarray(tg) + o), fv)
 def camof(sh): return Cam(sh[0], sh[1], fov=sh[2])
 def blend(a, b, k): return cam_blend(a, b, k)
+def blend_free(a, b, k):
+    """각도가 바뀌는 이동용: 45° 칸 맞춤(snap) 없이 방향·크기를 연속으로 섞은 정사영 카메라(이동 중만)."""
+    e = ease(k); ea, ta = np.asarray(a[0], float), np.asarray(a[1], float); eb, tb = np.asarray(b[0], float), np.asarray(b[1], float)
+    da, db_ = ea - ta, eb - tb; la, lb = np.linalg.norm(da), np.linalg.norm(db_)
+    d = da / la * (1 - e) + db_ / lb * e; d /= np.linalg.norm(d)
+    oa = la * math.tan(math.radians(a[2]) / 2); ob = lb * math.tan(math.radians(b[2]) / 2)
+    tg = ta * (1 - e) + tb * e; L = la * (1 - e) + lb * e
+    return Cam(tg + d * L, tg, ortho=oa * (1 - e) + ob * e, snap=False)
+def dither_mix(a, b, e):
+    """도트 디더로 a→b 섞기(e 0~1)."""
+    H, W = a.shape[:2]
+    bay = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], float) / 16 + 1 / 32
+    th = np.tile(bay, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    return np.where((th < e)[..., None], b, a)
 def rend(ms, cam, mats=None): return render([m for m in ms if m is not None], cam, mats or M, bg=BG)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float)); return float(s[0]), float(s[1])
@@ -635,7 +651,7 @@ def draw_real(cx, cam=None, p=None, decor=True):
     return img
 
 def cam_parts(cx, db):
-    if db < 0.7: return blend(SHOT['iso'], SHOT['side'], eo(db / 0.7, 3))
+    # 장 시작은 자기 장면에서(이전 장면과의 이음은 코어 글라이드)
     sh = drift(SHOT['side'], cx.t, 0.2, 0.15); return camof(sh)
 
 def draw_parts(cx):
@@ -687,8 +703,7 @@ def gap_ruler(img, cam, gap, dx, y_w=-2.0, col=None):
 
 def draw_pull(cx):
     db = seg_db(cx); t = cx.t
-    if db < 0.8: cam = blend(SHOT['side'], SHOT['gap'], eo(db / 0.8, 3))
-    else: cam = camof(drift(SHOT['gap'], t, 0.08, 0.06))
+    cam = camof(drift(SHOT['gap'], t, 0.08, 0.06))   # 장 시작 당김 제거(코어 글라이드가 이음)
     f = db / 8.0
     gap = GAP0 + 0.28 * ei(f, 1.3)            # 연골끼리 버팀: 조금만 벌어짐
     dx = gap - GAP0
@@ -719,11 +734,12 @@ def cam_crack(cx, db):
         sx = 0.9 * accent(cx, 0.06) * math.sin(cx.t * 90)   # 뚝 순간 화면 떨림
         e, tg, fv = drift(sh, cx.t, 0.06, 0.05)
         return Cam(np.asarray(e) + (sx, 0, 0), np.asarray(tg) + (sx, 0, 0), fov=fv)
-    if db < 4.7: return blend(SHOT['gap'], SHOT['gapz'], eo((db - 4.0) / 0.7, 3))
+    ub = cx.u / cx.beat   # 카메라는 박 강세로 휘지 않은 시간으로(부드럽게)
+    if ub < 6.0: return blend(drift(SHOT['gap'], cx.t, 0.06, 0.05), drift(SHOT['gapz'], cx.t, 0.05, 0.04), (ub - 4.0) / 2.0)   # 4→6박 smoothstep(cam_blend 안 ease)
     return camof(drift(SHOT['gapz'], cx.t, 0.05, 0.04))
 
 def crack_state(db):
-    """1/240 속도: db 0~4 = 실제 10ms. 0박에 틈이 확 벌어지고, 거품이 1박 안에 커짐."""
+    """느린 화면(1/308 속도): db 0~4 = 실제 10ms. 0박에 틈이 확 벌어지고, 거품이 1박 안에 커짐."""
     if db < 0.0: return GAP0 + 0.28, 0.0
     g = GAP0 + 0.28 + (GAP1 - GAP0 - 0.28) * eo(db / 0.6, 3)
     b = 3.6 * eo(db / 1.4, 2.4)
@@ -832,8 +848,7 @@ def draw_twist(cx):
 
 def draw_wait(cx):
     db = seg_db(cx); t = cx.t
-    if db < 0.6: cam = blend(SHOT['mri'], SHOT['gap'], eo(db / 0.6, 3))
-    else: cam = camof(drift(SHOT['gap'], t, 0.08, 0.06))
+    cam = camof(drift(SHOT['gap'], t, 0.08, 0.06))   # 장 시작 당김 제거(코어 글라이드가 이음)
     bi = min(3, int(db + 1e-6))
     fr = finish(rend(joint(0.0, 0.0, grip_on=False), cam), t)
     # 작은 거품들이 박마다 줄어듦(다시 녹음)
@@ -871,7 +886,7 @@ def draw_myth(cx):
     db = seg_db(cx); t = cx.t
     bi = min(7, int(db + 1e-6))
     if db < 4.0:
-        cam = blend(SHOT['gap'], SHOT['two'], eo(db / 0.7, 3)) if db < 0.7 else camof(drift(SHOT['two'], t, 0.4, 0.3))
+        cam = camof(drift(SHOT['two'], t, 0.4, 0.3))   # 장 시작 당김 제거(코어 글라이드가 이음)
         k = db % 1.0
         g, b, _ = real_state(min(0.99, k * 0.9)) if bi < 2 else (GAP0, 0.0, 0.0)
         fr = two_fingers(cam, g - GAP0, 3.4 * b, t, 0)
@@ -899,10 +914,13 @@ def draw_myth(cx):
         cx.tag_xy = (8, 382)
         return img
     # 마무리: 처음 장면(iso)으로 돌아가며 정리 문장
-    k = eo((db - 4.0) / 1.2, 2.5)
-    cam = blend(SHOT['two'], SHOT['iso'], k) if k < 1 else camof(drift(SHOT['iso'], t, 0.6, 0.4))
+    k = min(1.0, max(0.0, cx.u / cx.beat - 4.0) / 2.0)   # 4→6박(약 1.5초) smoothstep(cam_blend 안 ease)
+    cam = blend_free(drift(SHOT['two'], t, 0.4, 0.3), drift(SHOT['iso'], t, 0.6, 0.4), k) if 0 < k < 1 else camof(drift(SHOT['two' if k <= 0 else 'iso'], t, 0.4 if k <= 0 else 0.6, 0.3 if k <= 0 else 0.4))
     p = 0.0 + 0.24 * min(1.0, (db - 4.0) / 4.0)
-    img = draw_real(cx, cam=cam, p=0.3, decor=False) if k >= 1 else two_fingers(cam, 0.0, 0.0, t, 0).col
+    if k >= 1: img = draw_real(cx, cam=cam, p=0.3, decor=False)
+    elif k > 0.55:   # 두 손가락 → 한 관절: 이동 뒷부분에 도트 디더로 바꿈(한 번에 바뀌지 않게)
+        img = dither_mix(two_fingers(cam, 0.0, 0.0, t, 0).col, np.asarray(draw_real(cx, cam=cam, p=0.3, decor=False), float), ease((k - 0.55) / 0.45))
+    else: img = two_fingers(cam, 0.0, 0.0, t, 0).col
     jx, jy = P2(cam, JOINT_P)
     if k < 1 and cx.beat_since < 0.3: star(img, jx, jy, cx.beat_since / 0.3, r1=12)
     if k >= 1:

@@ -5,12 +5,12 @@
  "series": "집 속",
  "episode_module": "ep3_zipper",
  "song": {
-  "bpm": 112.0,
+  "bpm": 78,
   "bars": 13,
   "style": "tick",
   "seed": 226,
   "use_shared_beat": true,
-  "from": "beats/f-zipper"
+  "from": "beats/s-zipper"
  },
  "thumb": {
   "frame": 236,
@@ -81,9 +81,9 @@
    "calc": "250/1.5"
   },
   {
-   "claim": "느린 화면 1/89 속도(물림 4번 = 4박, 112bpm)",
+   "claim": "느린 화면 1/128 속도(물림 4번 = 4박, 78bpm)",
    "source": "계산",
-   "calc": "(4*60/112)/(4*1.5/250)"
+   "calc": "(4*60/78)/(4*1.5/250)"
   },
   {
    "claim": "그림 지퍼 45mm에 이빨 30개(한 줄 3mm 간격 × 2줄)",

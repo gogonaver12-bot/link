@@ -5,12 +5,12 @@
   "series": "원리 #12 · 몸 속",
   "episode_module": "ep3_knuckle",
   "song": {
-    "bpm": 100,
+    "bpm": 78.0,
     "bars": 12,
     "style": "bright",
     "seed": 936,
     "use_shared_beat": true,
-    "from": "beats/f-knuckle"
+    "from": "beats/s-knuckle"
   },
   "thumb": {
     "frame": 330,
@@ -56,9 +56,9 @@
       "calc": null
     },
     {
-      "claim": "느린 화면 1/240 속도 (10ms를 4박, 100bpm)",
+      "claim": "느린 화면 1/308 속도 (10ms를 4박, 78bpm)",
       "source": "계산",
-      "calc": "(60/100*4)/0.01"
+      "calc": "(60/78*4)/0.01"
     },
     {
       "claim": "2018년 수학 모델은 공동의 부분 붕괴가 소리를 낸다고 봄(논쟁 중)",

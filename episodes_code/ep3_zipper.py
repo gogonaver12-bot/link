@@ -6,7 +6,7 @@
   슬라이더: Y자 통로(위 두 갈래 → 아래 한 줄), 가운데 쐐기(다이아몬드), 앞판·뒷판 사이 틈 2.8mm.
   위 멈춤쇠 2개, 아래 멈춤쇠 1개(Wikipedia Zipper).
 속도: 슬라이더를 1초에 25cm 끈다고 가정 → 1.5mm마다 한 번 물림 = 0.006초.
-노래: beats/f-zipper 112bpm 13마디(27.9초). 한 사이클 = 한 마디(4박) = 이빨 4번 물림 → 실제 0.024초 → 1/89 속도."""
+노래: beats/s-zipper 78bpm 13마디(40초). 한 사이클 = 한 마디(4박) = 이빨 4번 물림 → 실제 0.024초 → 1/128 속도."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 펌프 한 번에 비누가 나오는 원리'
-BPM = 112.0
+BPM = 78.0                      # 노래 beats/s-zipper
 BEAT = 60 / BPM
 V_PULL = 250.0                  # mm/s (가정)
 LOCK_MM = 1.5                   # 물림 한 번에 슬라이더가 가는 거리
@@ -300,6 +300,15 @@ def oshot(target, yaw, elev, half):
 def camat(target, yaw, elev, half): return Cam(*oshot(target, yaw, elev, half)[:2], fov=oshot(target, yaw, elev, half)[2])
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float)); return float(s[0]), float(s[1])
+def _dmix(a, b, k):
+    """도트 디더로 a→b 섞기(k 0~1)."""
+    H, W = a.shape[:2]
+    bay = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 + 1 / 32
+    thr = np.tile(bay, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    out = a.copy(); m = thr < k; out[m] = b[m]; return out
+def ub(cx):
+    """구간 안 박 수(박 강세로 몰리지 않는 실제 시간) — 카메라 이동용."""
+    return cx.u / cx.beat
 
 def backdrop(ms, cx_, cy_, w, h, z=-3.2):
     """뒤 천(재킷 안감 느낌) 판."""
@@ -487,16 +496,22 @@ def draw_tooth(cx):
     if db < 4:
         # 벌어진 두 줄(테이프 + 이빨) → 2~3박에 왼쪽 이빨 하나로 확대
         ys = 1000.0; PL = 2.6   # 슬라이더 없이 두 줄을 2.6mm씩 벌려 놓음(엇갈림이 보이게)
-        zk = eo((db - 2) / 2, 2.0) if db >= 2 else 0.0
+        # 2박→4박: smoothstep으로 천천히 확대. 위에서 보던 각도(14.5°)→눈높이(0°)는 칸으로만 되므로 중간에 휙 꺾지 않고 디더로 섞음
+        zk = ease((ub(cx) - 2) / 2)
         tx_ = -0.875 - PL
         tgt = lerp((0.0, 30.5, 0.0), (tx_, 30.2 + 1.3, 0.0), zk)
         half = 13.0 * (1 - zk) + 6.0 * zk
-        cam = camat(tuple(tgt), 0, 14.4775 if zk < 0.5 else 0, half)
         ms = []
         backdrop(ms, 0, 30, 70, 70)
         ms += tape_meshes(ys, 10.0, 52.0, pull=PL, weave=0.0)
         ms += teeth_list(ys, 14.0, 47.0, pull=PL, hl_rng=(29.9, 30.1) if db < 2 else None, nib_rng=(29.9, 30.1))
-        fr = rend(ms, cam); bg_dots(fr, tq); img = fr.col
+        def paint(el):
+            c_ = camat(tuple(tgt), 0, el, half); fr = rend(ms, c_); bg_dots(fr, tq); return fr.col, c_
+        if zk <= 0: img, cam = paint(14.4775)
+        elif zk >= 1: img, cam = paint(0)
+        else:
+            (ia, ca), (ib, cb) = paint(14.4775), paint(0)
+            img = _dmix(ia, ib, zk); cam = cb if zk >= 0.5 else ca
         if db < 2:
             side = -1 if bi % 2 == 0 else 1
             for k in range(3):
@@ -516,26 +531,34 @@ def draw_tooth(cx):
         return img
     # 4~8박: 이빨 하나를 45°씩 돌려 보기(박마다 '탁' 돌아감)
     k = int(math.floor(db)) - 4
-    yaw = [0, 45, 90, -45][min(3, k)]
-    el = [0, 30, 14.4775, 30][min(3, k)]
-    cam = camat((-0.9, 1.3, 0.0), yaw, el, 6.0)
+    # 카메라를 박마다 휙 바꾸던 것을: 카메라는 눈높이에 두고 이빨 자체가 1박 동안 부드럽게 돌아(smoothstep)
+    # 다음 자세에 박 맞춰 멈춤. 자세 = 예전 카메라 각도(정면 → 45°/30° → 90°/14.5° → -45°/30°)
+    POSE = [(0.0, 0.0), (45.0, 30.0), (90.0, 14.4775), (-45.0, 30.0)]
+    q = min(3.0, max(0.0, ub(cx) - 4)); j = min(2, int(math.floor(q))); w = ease(q - j) if q < 3 else 1.0
+    if q >= 3: j = 2
+    yaw = POSE[j][0] + (POSE[j + 1][0] - POSE[j][0]) * w; el = POSE[j][1] + (POSE[j + 1][1] - POSE[j][1]) * w
+    piv = np.array([-0.9, 1.3, 0.0])
+    MW = chain(T(*piv), Rx(math.radians(el)), Ry(-math.radians(yaw)), T(*(-piv)))
+    def tp(p): return tuple((MW @ np.array([p[0], p[1], p[2], 1.0]))[:3])
+    cam = camat(tuple(piv), 0, 0, 6.0)
     ms = []
     base, nib = tooth_base(-1, False)
     ms += [m.copy(oid=110) for m in base]
     nm = tooth_base(-1, True)[1].copy(oid=110); ms.append(nm)
     # 테이프 조각(이빨 다리에 물림)
     ms.append(box(3.6, 5.6, 0.52, 'tapeL', oid=301).xf(T(-3.9, 0.0, 0.0)))
+    ms = [m.xf(MW) for m in ms]
     fr = rend(ms, cam); bg_dots(fr, tq); img = fr.col
     # 혹(노랑) · 홈(하늘) 표시
-    nx, ny = P2(cam, (0.0, 1.02, 0.0)); hx_, hy_ = P2(cam, (0.0, -0.32, 0.0))
+    nx, ny = P2(cam, tp((0.0, 1.02, 0.0))); hx_, hy_ = P2(cam, tp((0.0, -0.32, 0.0)))
     callout(img, '혹 (돌기)', 200, 182, nx, ny, hx('fee761'), 12)
     callout(img, '홈 (오목)', 200, 374, hx_, hy_ - 1, hx('2ce8f5'), 12)
     if k in (0, 2):
-        outline_poly(img, cam, [(-0.45, -0.7, 1.05), (-0.45, -0.32, 1.05), (0.45, -0.32, 1.05), (0.45, -0.7, 1.05)], hx('2ce8f5'))
+        outline_poly(img, cam, [tp(p_) for p_ in [(-0.45, -0.7, 1.05), (-0.45, -0.32, 1.05), (0.45, -0.32, 1.05), (0.45, -0.7, 1.05)]], hx('2ce8f5'))
     if a > 0.1:
         star(img, nx, ny, 2 + 6 * a); burst(img, nx, ny, 1 - a, n=8, r0=6, r1=16)
     if k == 0:
-        x0, _ = P2(cam, (-3.0, 0, 0)); x1, _ = P2(cam, (1.25, 0, 0)); _, yb = P2(cam, (0, -1.3, 0))
+        x0, _ = P2(cam, tp((-3.0, 0, 0))); x1, _ = P2(cam, tp((1.25, 0, 0))); _, yb = P2(cam, tp((0, -1.3, 0)))
         dim_h(img, x0, x1, yb + 12, WHT, '4.25mm')
     cx.tag_xy = (8, 160)
     return img
@@ -595,8 +618,8 @@ def draw_nest(cx):
     db, bi = seg_db(cx); a = accent(cx); tq = qtime(cx)
     shift = LOCK_MM * db
     f = db - math.floor(db)
-    # 카메라: 박마다 방금 물린 이빨을 따라 살짝 내려갔다가(톱니처럼) 다음 박에 다시 위로
-    follow = -0.9 * eo(f, 1.6)
+    # 카메라: (박마다 내려갔다 휙 올라가던 것을) 한 마디에 한 번 천천히 내려갔다 올라오는 흔들림으로
+    follow = -0.45 * (1 - math.cos(2 * math.pi * ub(cx) / 4))
     cam = camat((0.0, YM + 0.6 + follow, 0.0), 0, 0, 8.6)
     hl = (YM - LOCK_MM, YM)
     ms = []

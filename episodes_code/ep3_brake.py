@@ -3,11 +3,38 @@
 플로팅 캘리퍼(피스톤 지름 54mm, 슬라이드 핀 2개), 패드(마찰재 10mm + 철판 5mm), 허브 볼트 5개(PCD 114.3).
 페달(지렛대 4:1) → 푸시로드 → 진공 부스터(지름 230mm) → 탠덤 마스터 실린더(보어 22mm) → 브레이크 관 → 캘리퍼.
 패드·캘리퍼 움직임은 실제(0.1~0.3mm)보다 크게 보여 줌.
-시간 구조·자막·효과음은 1세대 ep_brake와 같음(노래 ep014-brake, 112bpm 13마디)."""
+시간 구조·자막·효과음은 1세대 ep_brake와 같음(노래 s-brake, 92bpm 13마디)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
@@ -25,6 +52,7 @@ def lift_shot(sh, px, H=480):
     return (tuple(e - up * w), tuple(tg - up * w), fv)
 ABS_RATE = 15                        # 초당 최대 15번(위키백과 Anti-lock braking system)
 REAL_PERIOD = 1 / ABS_RATE
+STOP_S = 1.8                         # 첫 장면: 시속 60km에서 1.8초 만에 정지(약 0.95g)
 CYCLE_BEATS = 1
 
 def C(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
@@ -649,7 +677,7 @@ def R3(ms, cam, bg=BG):
 def real_kin(t, beat):
     """시속 60km(16.7m/s) → 1박째 밟고 약 1.8초 만에 정지(약 0.95g)."""
     w0 = 16.7 / 0.317
-    tp, ts = beat * 1 + 0.08, beat * 4 - 0.18
+    tp = beat * 1 + 0.08; ts = min(tp + STOP_S, beat * 4 - 0.05)   # 92bpm: 0.73초에 밟고 1.8초 뒤 정지
     al = w0 / (ts - tp)
     if t < tp: return w0 * t, w0
     if t < ts: u = t - tp; return w0 * tp + w0 * u - 0.5 * al * u * u, w0 - al * u
@@ -826,8 +854,7 @@ def draw_real(cx):
     if u < tp: dip = 0.0
     elif u < ts: dip = 0.022 * (1 - math.exp(-(u - tp) / 0.12))
     else: dip = 0.022 * math.exp(-(u - ts) / 0.35) * math.cos(2 * math.pi * (u - ts) / 0.45)
-    k = ease_io(u / cx.seg_len)
-    cam = cam_blend(SHOT['real0'], SHOT['real1'], k)
+    cam = glide_cam(SHOT['real0'], SHOT['real1'], u / cx.seg_len)   # 구간 내내 천천히(smoothstep)
     s = ang * RT
     base = lab_ms() + road_meshes(s) + place(cached('car', car_static), body_tilt(dip)) + [shadow2(-0.5, -2.5, 11, 5.5)]
     grip = 1.0 if u > tp else 0.0
@@ -861,19 +888,16 @@ FLOW_CLOSE = lift_shot(((0.95, 4.5, 10.6), (0.65, 4.0, 0.0), 30), 36)
 
 def flow_cam(cx):
     u = cx.u; b = cx.beat
-    if u < b * 3: k = 0.0
-    else: k = (u - b * 3) / b
-    sh = FLOW_WIDE if k <= 0 else (FLOW_CLOSE if k >= 1 else None)
-    dr = np.array([0.35 * math.sin(u * 0.5), 0.15 * math.sin(u * 0.37), 0])
-    if sh is None:
-        c_ = cam_blend(FLOW_WIDE, FLOW_CLOSE, k); return Cam(c_.eye + dr, c_.target, fov=float(lerp(FLOW_WIDE[2], FLOW_CLOSE[2], ease(k))))
-    return Cam(np.asarray(sh[0]) + dr, sh[1], fov=sh[2])
+    k = (u - b * 3) / (mv_beats(cx) * b)          # 3박째부터 2박 동안 천천히 다가감
+    dr = np.array([0.35 * math.sin(u * 0.5), 0.15 * math.sin(u * 0.37), 0])   # 흔들림은 평행 이동(각도는 그대로)
+    mv = lambda sh: (tuple(np.asarray(sh[0]) + dr), tuple(np.asarray(sh[1]) + dr), sh[2])
+    return glide_cam(mv(FLOW_WIDE), mv(FLOW_CLOSE), k)
 
 def draw_flow(cx):
     ph = cx.ph; u = cx.u; b = cx.beat
     press, front, pres, clamp = flow_state(ph)
     ang = flow_spin(cx)
-    cam = flow_cam(cx); close = u > b * 3.5
+    cam = flow_cam(cx); close = u > b * 4
     clip = CLIP_ASM
     pres_on = pres > 0.05
     ms = list(lab_ms()) + [shadow(-1.2, 0, 4.8, 1.8)]
@@ -1086,10 +1110,9 @@ def draw_clamp(cx):
     grip = clamp_state(u, b)
     ang = integ(lambda x: clamp_w(x, b), 0, u, 64)
     heat = clamp_heat(u, b)
-    k = ease_io((u - b * 4.5) / b)
-    drift = (0.4 * math.sin(u * 0.5), 0.2 * math.sin(u * 0.33), 0)
-    cam = cam_blend(SHOT['clamp'], SHOT['clamp2'], k)
-    cam = Cam(cam.eye + np.array(drift), cam.target, fov=float(lerp(SHOT['clamp'][2], SHOT['clamp2'][2], ease(k))))
+    drift = np.array([0.4 * math.sin(u * 0.5), 0.2 * math.sin(u * 0.33), 0])
+    mv = lambda sh: (tuple(np.asarray(sh[0]) + drift), tuple(np.asarray(sh[1]) + drift), sh[2])
+    cam = glide_cam(mv(SHOT['clamp']), mv(SHOT['clamp2']), (u - b * 4) / (mv_beats(cx) * b))   # 4박째부터 2박 동안
     ms = list(lab_ms()) + cached('rig', rig_static) + [shadow2(0.0, -0.8, 3.2, 2.2, floor_y=0.0)]
     ms += wheel_group(ang, M_OUT, parts=('disc', 'hub'))
     ms += corner_fixed(M_OUT, grip)
@@ -1168,9 +1191,9 @@ def draw_lock_abs(cx):
         ang = 0.6 + abs_angle(cx); pr, slip = abs_slip(cx.ph)
         s_end = 16.0 * (sl['t1'] - sl['t0']) - 16.0 * 0.025 * (sl['t1'] - sl['t0']) ** 2
         skid = (s - s_end, s)
-        k = ease_io(u / (cx.beat * 2))
-        cam = cam_blend(SHOT['lock'], SHOT['abs'], k)
-        cam = Cam(cam.eye + np.array([0.4 * math.sin(u * 0.5), 0, 0]), cam.target, fov=34)
+        dr = np.array([0.4 * math.sin(u * 0.5), 0, 0])
+        mv = lambda sh: (tuple(np.asarray(sh[0]) + dr), tuple(np.asarray(sh[1]) + dr), sh[2])
+        cam = glide_cam(mv(SHOT['lock']), mv(SHOT['abs']), u / (mv_beats(cx) * cx.beat))   # 구간 첫 박부터 2박 동안
     ms = list(lab_ms()) + road_meshes(s) + place(cached('car', car_static), body_tilt(0.012)) + [shadow2(-0.5, -2.5, 11, 5.5)]
     ms += corner_fixed(M_OUT, pr)
     ms += wheel_group(ang, M_OUT)

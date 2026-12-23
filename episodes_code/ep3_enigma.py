@@ -5,7 +5,7 @@
 작동: 키 = 스위치. 전지 → 키 → 플러그판(쌍 교환) → 입력판(ETW) → 회전자 R → M → L → 반사판(UKW-B) → L → M → R → 플러그판 → 램프.
 키를 누르면 오른쪽 회전자가 먼저 한 칸 돌고(cryptomuseum 'working') 회로가 닫힘. 홈(노치)이 맞으면 옆 회전자도 한 칸(이중 스텝 포함).
 배선은 실제 회전자 I·II·III + 반사판 B, 링 A. 시험값 AAA에서 AAAAA → BDZGO 확인(코드 아래 assert).
-비트 f-enigma (116bpm, 14마디, tick)."""
+비트 s-enigma (91bpm, 14마디, tick)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -16,7 +16,7 @@ ENGINE3 = True
 SCENE_Y = 120
 LOOP_MODE = 'rewind'       # 첫 구간은 회전자 위치가 계속 바뀌는 타자 장면 → 끝 1박은 되감기로 첫 화면에 이어짐
 NEXT_TEXT = '다음 원리: 스피커는 어떻게 소리를 낼까?'
-REAL_PERIOD = 0.5          # 숙련 통신병이 키 하나 누르는 간격 약 0.5초(가정). 화면 1박 = 60/116 = 0.517초 → 실제 속도
+REAL_PERIOD = 0.66         # 통신병이 키 하나 누르는 간격 약 0.66초(가정). 화면 1박 = 60/91 = 0.659초 → 실제 속도
 CYCLE_BEATS = 1
 
 TC = {'key': (200, 130, 30), 'plug': (200, 60, 120), 'rotor': (40, 110, 210), 'ukw': (150, 60, 170), 'back': (30, 140, 150),
@@ -360,7 +360,10 @@ def _scale(m, f):
 LIGHT_R = np.array([0.6, 0.7, 0.4]); LIGHT_R = LIGHT_R / np.linalg.norm(LIGHT_R)   # 오른쪽 위에서(회전자 오른면이 보이는 장면)
 def R(ms, shot, light=None):
     f = WS
-    cam = Cam(np.asarray(shot[0], float) * f, np.asarray(shot[1], float) * f, fov=shot[2])
+    if len(shot) == 4:   # 각도가 바뀌는 이동 중: 칸 맞춤(snap) 없는 정사영(shot[3] = ortho, 월드 단위)
+        cam = Cam(np.asarray(shot[0], float) * f, np.asarray(shot[1], float) * f, ortho=shot[3] * f, snap=False)
+    else:
+        cam = Cam(np.asarray(shot[0], float) * f, np.asarray(shot[1], float) * f, fov=shot[2])
     fr = render([_scale(m, f) for m in ms if m is not None], cam, M, bg=BG, light=LIGHT if light is None else light)
     fr.cam = ScaledCam(cam, f)
     return fr
@@ -377,6 +380,14 @@ def drift(sh, t, ax=1.0, ay=0.7):
 def blend(a, b, k):
     k = ease(min(1, max(0, k)))
     return (tuple(lerp(a[0], b[0], k)), tuple(lerp(a[1], b[1], k)), float(lerp(a[2], b[2], k)))
+def blend_free(a, b, k):
+    """각도가 바뀌는 이동용 4-튜플 샷: 방향·크기를 연속으로 섞음(R이 snap 없이 그림)."""
+    e = ease(min(1, max(0, k))); ea, ta = np.asarray(a[0], float), np.asarray(a[1], float); eb, tb = np.asarray(b[0], float), np.asarray(b[1], float)
+    da, db_ = ea - ta, eb - tb; la, lb = np.linalg.norm(da), np.linalg.norm(db_)
+    d = da / la * (1 - e) + db_ / lb * e; d /= np.linalg.norm(d)
+    oa = la * math.tan(math.radians(a[2]) / 2); ob = lb * math.tan(math.radians(b[2]) / 2)
+    tg = ta * (1 - e) + tb * e; L = la * (1 - e) + lb * e
+    return (tuple(tg + d * L), tuple(tg), float(lerp(a[2], b[2], e)), oa * (1 - e) + ob * e)
 def P2(fr, p):
     s, _ = fr.cam.proj(np.asarray(p, float)); return float(s[0]), float(s[1])
 
@@ -588,9 +599,10 @@ def draw_same(cx):
 def draw_end(cx):
     db = beats(cx); bi = int(db + 1e-6); f = db - bi
     # 1마디: 회전자 가까이 → 첫 화면 구도로 물러남 / 2마디: 첫 화면 그대로(끝 판 뒤 차분히)
-    k = min(1.0, db / 4.0)
-    sh = blend(SHOT['count'], SHOT['real'], k) if db < 4 else SHOT['real']
-    sh = drift(sh, cx.t, 2.0, 1.4)
+    k = min(1.0, cx.u / cx.beat / 4.0)   # 0→4박 smoothstep, 휘지 않은 시간. 각도(14.5°→30°)가 바뀌어 이동 중엔 snap 없이
+    if k <= 0: sh = drift(SHOT['count'], cx.t, 2.0, 1.4)
+    elif k < 1: sh = blend_free(drift(SHOT['count'], cx.t, 2.0, 1.4), drift(SHOT['real'], cx.t, 2.0, 1.4), k)
+    else: sh = drift(SHOT['real'], cx.t, 2.0, 1.4)
     fr, img, pos3 = machine_frame(cx, END_SEQ, sh, bi, f, show_lamp_label=db < 4)
     bg_dots(fr, cx.t)
     cx.tag_xy = None
@@ -601,7 +613,7 @@ def draw_end(cx):
 # =====================================================================
 def draw_plug(cx):
     db = beats(cx); bi = int(db + 1e-6); f = db - bi
-    sh = drift(blend(SHOT['real'], SHOT['plug'], cx.u / (cx.beat * 0.9)), cx.t, 0.8, 0.5)
+    sh = drift(SHOT['plug'], cx.t, 0.8, 0.5)   # 장 시작 당김 제거(코어 글라이드가 이음)
     s = REAL_SEQ[0]; lamp = s['out']
     d = press_depth(min(0.5, db / 4 * 2)) if db < 3.2 else press_depth(0.6 + (db - 3.2) * 0.25)
     pos3 = pos_cont(REAL_SEQ, 0, min(1.0, db))
@@ -687,7 +699,9 @@ def draw_path(cx):
     ms.append(cyl(5.0, 8.0, 10, 'steel', y0=LAMP3[1] - 15, oid=35).xf(T(LAMP3[0], 0, LAMP3[2])))
     # 카메라: 전류를 따라 왼쪽으로 갔다가 돌아옴
     stx = [150, 130, 108, 54, -6, -66, -110, -66, -6, 54, 110, 150]
-    x_now = stx[bi] + (stx[min(11, bi + 1)] - stx[bi]) * ease(min(1, f)) if bi < 11 else stx[11]
+    # 휘지 않은 시간으로 박 지점들을 잇고 ±0.5박 평균으로 다듬어 끊김 없이 흐르게(박마다 툭 서지 않음)
+    ub = cx.u / cx.beat
+    x_now = float(np.mean([np.interp(ub + o, np.arange(12), stx) for o in np.linspace(-0.5, 0.5, 9)]))
     tx = 14 + 0.25 * (x_now - 14)
     e, tg, fv = SHOT['path']
     sh = (tuple(np.asarray(e) + (tx - tg[0], 0, 0)), (tx, tg[1], tg[2]), fv)
@@ -821,7 +835,15 @@ def big_window(img, pos3, y, hl=None, a=0.0, labels=('왼', '가운데', '오른
 # =====================================================================
 def draw_mirror(cx):
     db = beats(cx)
-    if db < 4: return draw_ukw(cx, db)
+    ub = cx.u / cx.beat
+    if ub < 4: return draw_ukw(cx, db)
+    G = max(0.8, cx.beat)   # 반사판 → 봄베: 한 번에 바뀌지 않게 코어처럼 확대·디더로 넘어감(약 0.8초)
+    p = (cx.u - 4 * cx.beat) / G
+    if p < 1:
+        from dp3_core import glide_mix
+        prev = np.asarray(draw_ukw(cx, 4 - 1e-3), float)
+        new = np.asarray(draw_bombe(cx, max(0.0, db - 4)), float)
+        return glide_mix(prev, new, p)
     return draw_bombe(cx, db - 4)
 
 def draw_ukw(cx, db):

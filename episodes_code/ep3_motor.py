@@ -2,13 +2,40 @@
 실제 비율: 130 크기 브러시 DC 모터(Mabuchi FA-130 계열, 몸통 25 x 20 x 15mm, 축 지름 2mm, 3V 무부하 12,300rpm).
   쇠 깡통(두께 0.6, 납작면 15mm) 안 위아래에 페라이트 자석 N·S(호 100°), 가운데 3극 회전자(얇은 규소강판 적층 지름 11.6, 길이 10),
   뒤 플라스틱 캡 안에 3조각 정류자(지름 4.6)와 브러시 2개(위 +, 아래 -), 앞에 2날 프로펠러.
-박: 140bpm 16마디. 한 사이클(CYCLE_BEATS=6박) = 회전자 한 바퀴. 3극은 한 바퀴에 전류 전환 6번 → 전환 한 번 = 한 박.
+박: 96bpm 16마디. 한 사이클(CYCLE_BEATS=6박) = 회전자 한 바퀴. 3극은 한 바퀴에 전류 전환 6번 → 전환 한 번 = 한 박.
   2극 원리 모형은 slow=1/3(한 바퀴 2박) → 반 바퀴마다 반전 = 한 박.  BLDC는 6스텝 = 6박에 한 바퀴.
-실제 12,300rpm은 한 바퀴 60/12300 = 0.00488초 → 6박(2.571초)이면 1/527 속도."""
+실제 12,300rpm은 한 바퀴 60/12300 = 0.00488초 → 6박(3.75초)이면 1/769 속도."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
@@ -458,6 +485,10 @@ SHOT = {
 }
 def camof(sh): return Cam(sh[0], sh[1], fov=sh[2])
 def blend(a, b, k): return cam_blend(a, b, 1 - (1 - min(1, max(0, k))) ** 3)
+def shb(a, b, k):
+    """카메라 자리(shot) 사이를 smoothstep으로 천천히 시작·끝나게 섞음."""
+    e = ease(k)
+    return (tuple(lerp(a[0], b[0], e)), tuple(lerp(a[1], b[1], e)), float(lerp(a[2], b[2], e)))
 LIGHT_END = np.array([0.62, 0.62, 0.48]); LIGHT_END = LIGHT_END / np.linalg.norm(LIGHT_END)
 def rend(ms, cam, light=None): return render(ms, cam, M, bg=BG, light=LIGHT if light is None else light)
 
@@ -681,10 +712,9 @@ PARTS_ORDER = ['mag', 'rot', 'com']
 def draw_parts(cx):
     u, b = cx.u, cx.beat
     i = min(2, int(u / (4 * b)))
-    if u < 0.75 * b: cam = blend(SHOT['real'], SHOT['mag'], u / (0.75 * b))
-    elif i > 0 and u - 4 * b * i < 0.75 * b: cam = blend(SHOT[PARTS_ORDER[i - 1]], SHOT[PARTS_ORDER[i]], (u - 4 * b * i) / (0.75 * b))
-    else:
-        sh = drift(SHOT[PARTS_ORDER[i]], cx.t, 0.2, 0.15); cam = camof(sh)
+    nb = mv_beats(cx)
+    prev = SHOT['real'] if i == 0 else SHOT[PARTS_ORDER[i - 1]]
+    cam = glide_cam(drift(prev, cx.t, 0.2, 0.15), drift(SHOT[PARTS_ORDER[i]], cx.t, 0.2, 0.15), (u - 4 * b * i) / (nb * b))   # 마디 첫 박부터 nb박 동안 천천히
     th = theta_of(cx.mt, 3); q = pole_q(th, 3)
     fr = rend(scene_side(th, q), cam); img = fr.col
     wires(fr)
@@ -736,11 +766,7 @@ def end_overlay(img, cx, cam, theta, q, N, poles, commutate=True, theta_fix=0.0,
 def draw_flip(cx):
     u, b = cx.u, cx.beat
     th = theta_of(cx.mt, 2); q = pole_q(th, 2)
-    if u < b:
-        cam = blend(SHOT['com'], SHOT['end'], u / (0.8 * b)) if u < 0.8 * b else camof(SHOT['end'])
-    else:
-        sh = drift(SHOT['end'], cx.t, 0.12, 0.08); cam = camof(sh)
-        if u > cx.seg_len - 0.75 * b: cam = blend(SHOT['end'], SHOT['end0'], (u - (cx.seg_len - 0.75 * b)) / (0.75 * b))
+    cam = glide_cam(drift(SHOT['com'], cx.t, 0.12, 0.08), drift(SHOT['end'], cx.t, 0.12, 0.08), u / (mv_beats(cx) * b))   # 끝까지 end 장면(다음 구간과는 core가 이어 줌)
     fr = rend(scene_end(th, q, 2), cam, LIGHT_END); img = fr.col
     end_overlay(img, cx, cam, th, q, 2, POLES2, inset=u >= 4 * b)
     cx.tag_xy = TAG_XY
@@ -768,9 +794,7 @@ def draw_twist(cx):
 def draw_three(cx):
     u, b = cx.u, cx.beat
     th = theta_of(cx.mt, 3); q = pole_q(th, 3)
-    if u < 0.75 * b: cam = blend(SHOT['end0'], SHOT['end3'], u / (0.75 * b))
-    else:
-        sh = drift(SHOT['end3'], cx.t, 0.1, 0.07); cam = camof(sh)
+    cam = glide_cam(drift(SHOT['end0'], cx.t, 0.1, 0.07), drift(SHOT['end3'], cx.t, 0.1, 0.07), u / (mv_beats(cx) * b))
     fr = rend(scene_end(th, q, 3), cam, LIGHT_END); img = fr.col
     end_overlay(img, cx, cam, th, q, 3, POLES3)
     # 전환 횟수 계(박마다 +1)
@@ -783,9 +807,7 @@ def draw_three(cx):
 
 def draw_bldc(cx):
     u, b = cx.u, cx.beat
-    if u < 0.75 * b: cam = blend(SHOT['end3'], SHOT['bldc'], u / (0.75 * b))
-    else:
-        sh = drift(SHOT['bldc'], cx.t, 0.15, 0.1); cam = camof(sh)
+    cam = glide_cam(drift(SHOT['end3'], cx.t, 0.15, 0.1), drift(SHOT['bldc'], cx.t, 0.15, 0.1), u / (mv_beats(cx) * b))
     ms = list(cached('backe', backdrop_end)) + list(cached('bldcs', bldc_static)) + bldc_moving(cx.mt)
     fr = rend(ms, cam, LIGHT_END); img = fr.col
     aN, step, psi = bldc_state(cx.mt)

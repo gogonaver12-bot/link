@@ -6,7 +6,7 @@
   막 이동 시간 약 4ms로 가정(1/250초 동기 카메라: 동기 속도 = 두 막이 센서 전체를 여는 가장 짧은 노출)
   → 1/1000초 틈 = 24mm x 1ms / 4ms = 6mm
   센서 픽셀: 2,400만 화소(6000 x 4000) → 픽셀 간격 36/6000 = 6µm. 베이어 RGGB(초록 절반).
-비트 beats/ep011-camera 88bpm 10마디(박 0.682초). CYCLE_BEATS=4: 한 사이클 = 한 마디, 구간은 모두 1마디."""
+비트 beats/s-camera 72bpm 10마디(박 0.833초). CYCLE_BEATS=4: 한 사이클 = 한 마디, 구간은 모두 1마디."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -17,6 +17,10 @@ ENGINE3 = True
 SCENE_Y = 120
 REAL_PERIOD = 0.004          # 셔터 막이 센서(24mm)를 지나는 시간 약 4ms(가정)
 CYCLE_BEATS = 4
+BPM = 72                     # 노래 beats/s-camera
+BEAT = 60 / BPM
+MS1, MS2 = 4.0, 1.25         # 느린 구간 1박 = 몇 ms(그림이 박 단위라 고정, 속도 배율은 BEAT로 계산)
+def slow_lab(ms): return f'1/{int(round(BEAT / (ms / 1000))):,} 속도'
 NEXT_TEXT = '다음 원리: 체중계는 몸무게를 어떻게 잴까?'
 LOOP_MODE = 'cycle'          # 첫 구간(박마다 찰칵)은 한 마디 주기로 반복 → 같은 위상으로 이어짐
 
@@ -26,12 +30,12 @@ TC = {'c1': (60, 66, 90), 'open': (200, 150, 20), 'c2': (90, 110, 150), 'cock': 
 SEGMENTS = [
     dict(id='real', bars=1, label='실제 속도', sub='미러리스 절개도 · 박마다 찰칵',
          caps=[(0, '찰칵 1/1000초', '빛을 어떻게 잡지?', 'How does a camera catch light?')]),
-    dict(id='slow1', bars=1, label='1/170 속도', sub='셔터 정면 · 1/125초 · 1박 = 4ms',
+    dict(id='slow1', bars=1, label=slow_lab(MS1), sub='셔터 정면 · 1/125초 · 1박 = 4ms',
          caps=[(0, '센서 앞에 커튼 2장', '앞막이 내려가 열고', 'Two curtains guard the sensor'),
                (2, '뒷막이 따라 내려와', '닫으면 찰칵 끝', 'The 2nd curtain closes it')],
          tags=[(0, 1, '앞막|1ST CURTAIN', TC['c1']), (1, 2, '활짝 열림|FULLY OPEN', TC['open']),
                (2, 3, '뒷막|2ND CURTAIN', TC['c2']), (3, 4, '다시 장전|RECOCK', TC['cock'])]),
-    dict(id='slow2', bars=1, label='1/545 속도', sub='1/1000초 · 1박 = 1.25ms',
+    dict(id='slow2', bars=1, label=slow_lab(MS2), sub='1/1000초 · 1박 = 1.25ms',
          caps=[(0, '1/1000초는 다르다', '뒷막이 바로 출발', 'At 1/1000 s the 2nd curtain chases'),
                (2, '6mm 틈이 4ms 만에', '센서를 훑는다', 'A 6 mm slit sweeps the sensor')],
          tags=[(0, 4, '틈 6mm|SLIT 6 mm', TC['slit'])]),
@@ -247,6 +251,25 @@ def drift(sh, t, ax=0.5, ay=0.35, per=None):
     o = np.array([ax * math.sin(t * w), ay * math.sin(t * w + 1.3), 0.0])
     return (tuple(np.asarray(e) + o), tuple(np.asarray(tg) + o), fv)
 def camof(sh): return Cam(sh[0], sh[1], fov=sh[2])
+MOVE_B = 2   # 장면 안 카메라 이동 = 2박(박에서 시작, 2박 뒤 박에서 멈춤, smoothstep)
+def _dir(sh):
+    d = np.asarray(sh[0], float) - np.asarray(sh[1], float); return d / np.linalg.norm(d), float(np.linalg.norm(d))
+def _dmix(a, b, k):
+    H, W = a.shape[:2]
+    bay = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 + 1 / 32
+    thr = np.tile(bay, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    out = a.copy(); m = thr < k; out[m] = b[m]; return out
+def two_view(shA, shB, k, paint):
+    """A샷 → B샷을 천천히: 위치·확대는 smoothstep으로 미끄러지고, 각도는 정해진 칸으로만 되므로
+    두 각도 그림을 도트 디더로 서서히 섞는다(한 번에 휙 바뀌지 않게). paint(cam) -> img. 반환 (img, 주 카메라)."""
+    e = ease(k)
+    (dA, LA), (dB, LB) = _dir(shA), _dir(shB)
+    tg = lerp(shA[1], shB[1], e); fv = float(lerp(shA[2], shB[2], e)); L = LA + (LB - LA) * e
+    def mk(d): return camof((tuple(tg + d * L), tuple(tg), fv))
+    if np.allclose(dA, dB) or e <= 0 or e >= 1:
+        cam = mk(dB if e >= 0.5 else dA); return paint(cam), cam
+    ca, cb = mk(dA), mk(dB)
+    return _dmix(paint(ca), paint(cb), e), (cb if e >= 0.5 else ca)
 def rend(ms, cam, light=None):
     if light is None: return render([m for m in ms if m is not None], cam, M, bg=BG)
     return render([m for m in ms if m is not None], cam, M, bg=BG, light=light)
@@ -480,15 +503,18 @@ def draw_shutter2(cx):
     """1/1000초: 1박 = 1.25ms. 앞막 0~3.2박에 이동(4ms), 뒷막은 0.8박(1ms) 뒤 출발 → 틈 6mm."""
     db, bi = seg_beat(cx); a = accent(cx); t = cx.t
     p1 = clamp01(db / 3.2); p2 = clamp01((db - 0.8) / 3.2)
-    cam = camof(drift(SHB2, t, 0.4, 0.3))
     bl, e1, e2 = blades(p1, p2)
-    fr = rend(list(shutter_static()) + bl, cam)
     def E(y):
         t1 = 3.2 * (GY - y) / (2 * GY); t2 = t1 + 0.8
         return np.clip((np.minimum(db, t2) - t1) / 0.8, 0, 1)
     def lit(y): return (y < e2) & (y > e1)
-    expose_img(fr, E, lit)
-    img = fr.col; bg_dots(img, fr.oid, t)
+    def paint(cm):
+        fr = rend(list(shutter_static()) + bl, cm)
+        expose_img(fr, E, lit); bg_dots(fr.col, fr.oid, t); return fr.col
+    # slow1(위에서 비스듬히)과 한 장면으로 이어짐: 2박 동안 정면 눈높이로 천천히 내려옴(예전엔 경계에서 휙 바뀜)
+    k = clamp01(cx.u / (MOVE_B * cx.beat)); e = ease(k)
+    img, cam = two_view(drift(SHB1, t, 0.6 + (0.4 - 0.6) * e, 0.4 + (0.3 - 0.4) * e),
+                        drift(SHB2, t, 0.6 + (0.4 - 0.6) * e, 0.4 + (0.3 - 0.4) * e), k, paint)
     # 틈 치수(오른쪽)
     xg = P2(cam, (GX + 0.5, 0, 4.6))[0] + 4
     y1 = P2(cam, (GX, min(e2, GY), 4.6))[1]; y2 = P2(cam, (GX, max(e1, -GY), 4.6))[1]

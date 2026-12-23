@@ -7,7 +7,7 @@
   레버 끝이 스프링 판을 누르면 스프링이 늘어남(훅의 법칙, 세기 k=10N/mm로 가정) → 꺾인 지렛대(벨 크랭크)가 아래 움직임을 옆으로 →
   톱니 막대(랙)가 작은 톱니(피니언, 반지름 3mm)를 돌려 눈금판이 돔(150kg = 한 바퀴).
 쇳덩이: 철 60kg 정육면체 한 변 197mm(밀도 7.87).
-비트 beats/ep004-scale 90bpm 10마디. CYCLE_BEATS=4(한 사이클 = 한 마디)."""
+비트 beats/s-scale 72bpm 10마디. CYCLE_BEATS=4(한 사이클 = 한 마디)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -17,9 +17,9 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 전기 요금은 어떻게 셀까?'
-BPM = 90.0
+BPM = 72.0
 BEAT = 60 / BPM
-REAL_PERIOD = 0.5          # 올라선 뒤 바늘·숫자가 자리 잡는 데 약 0.5초(가정). 느린 화면 1마디(2.67초) → 1/5
+REAL_PERIOD = 0.5          # 올라선 뒤 바늘·숫자가 자리 잡는 데 약 0.5초(가정). 느린 화면 1마디(3.33초) → 1/7
 CYCLE_BEATS = 4
 
 TC = {'dig': (40, 110, 200), 'lev': (200, 130, 30), 'spr': (40, 150, 120), 'rack': (160, 90, 40), 'cell': (104, 56, 108),
@@ -559,7 +559,7 @@ def reading_text(W):
 SH_REAL = frame_shot(0, 70, 0, 0.62, yaw=-45, elev=30, sy=300)
 HOVER = 70.0
 def real_state(u):
-    """(쇳덩이 높이 mm, 표시 kg, 눌린 정도 0~1). 한 마디(2.667초) 주기, 끝 = 처음."""
+    """(쇳덩이 높이 mm, 표시 kg, 눌린 정도 0~1). 한 마디(3.333초) 주기, 끝 = 처음."""
     L = 4 * BEAT
     u = u % L
     t_land = 0.12
@@ -626,9 +626,9 @@ def draw_real(cx, u=None):
 # =====================================================================
 SH_LEV = frame_shot(0, 20, 0, 0.82, yaw=-45, elev=30, sy=290)
 def slow_W(cx, wmax=60.0):
-    """1/5 속도로 올라서기: 한 마디 동안 0 → 60kg(살짝 넘쳤다 자리 잡음)."""
+    """느린 속도로 올라서기: 한 마디 동안 0 → 60kg(살짝 넘쳤다 자리 잡음)."""
     f = cx.u / cx.seg_len
-    tt = f * 4 * BEAT / 5.33   # 실제 시간
+    tt = f * REAL_PERIOD   # 실제 시간(한 마디 = 실제 0.5초)
     return wmax * (1 - math.exp(-tt / 0.10) * math.cos(2 * math.pi * tt / 0.32)) if tt < 0.5 else wmax
 
 def seg_db(cx):
@@ -872,7 +872,8 @@ def draw_digital(cx):
     lit = tuple(order[k] for k in range(4) if db >= k)
     h = 0.0 if db >= 0.15 else HOVER * (1 - (db / 0.15) ** 2) * 0.4
     sh = SH_DIG
-    if db > 2.5: sh = cam_lerp(SH_DIG, frame_shot(-118, 14, 118, 1.0, yaw=-45, elev=30, sy=300), sm((db - 2.5) / 1.5))
+    # '살짝 휜다'(2박)부터 귀퉁이로 천천히 밀어 들어감: 2박→4박(약 1.7초) smoothstep
+    if db > 2.0: sh = cam_lerp(SH_DIG, frame_shot(-118, 14, 118, 1.0, yaw=-45, elev=30, sy=300), sm((db - 2.0) / 2.0))
     cam = camof(drift(sh, t, 1.0, 0.7))
     ms = list(digi_static(lit, cut_pod=2)) + iron_cube(GLASS_Y1 + h, 0, -30) + [floor_mesh()]
     fr = rend(ms, cam); bg_dots(fr, t); img = fr.col

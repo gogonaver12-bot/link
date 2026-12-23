@@ -8,24 +8,56 @@
         슬랫은 휜 트랙(톱니 랙)을 피니언 기어가 돌려 앞·아래로 원호를 그리며 나옴.
 단면: NACA 2412식 두께 12%를 바탕으로 앞 15% 슬랫, 60~75% 윗면 스포일러, 70~100% 플랩으로 나눔(단순화).
 절개: 날개 토막을 트랙이 지나는 갈비 위치(z = ZC)에서 잘라 단면과 트랙 기구를 보여 줌.
-비트 beats/f-wing 120bpm 14마디. REAL_PERIOD = 시위 4.29m를 접근 속도 70.5m/s로 지나는 시간 0.061초.
+비트 beats/s-wing 91bpm 14마디. REAL_PERIOD = 시위 4.29m를 접근 속도 70.5m/s로 지나는 시간 0.061초.
 이 편만의 것: 박마다 '설정 한 칸'(플랩 레버 딸깍)씩 날개가 변신, 기류선이 박마다 바뀐 날개 모양을 따라 다시 휨."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
+def path_smooth(keys, x, w=2.0, n=21):
+    """박마다 정한 카메라 자리(keys[i] = i박째)를 꺾은선으로 잇고 w박 폭으로 고르게 평균 → 끊김 없이 흐르는 이동."""
+    K = np.asarray(keys, float); K = K.reshape(len(K), -1); xs = np.linspace(x - w / 2, x + w / 2, n); ii = np.arange(len(K))
+    return np.array([np.interp(xs, ii, K[:, j]).mean() for j in range(K.shape[1])])
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
 LOOP_MODE = 'cycle'
 NEXT_TEXT = '다음 원리: 눈은 초점을 어떻게 맞출까?'
-BPM = 120.0
+BPM = 91.0
 BEAT = 60 / BPM
 C = 4290.0                       # 시위(mm)
 V_APP = 137 * 0.514444           # 70.5 m/s
 V_CRZ = 450 * 0.514444           # 231.5 m/s
 REAL_PERIOD = C / 1000 / V_APP   # 0.0609초
+OPEN_CLOCK = 1.12 * round(BEAT / REAL_PERIOD / 1.12)   # 실제 속도 장면: 1박에 지나는 시위 수(10.8개 → 11.2, 점선 칸이 박마다 정수 번)
 CYCLE_BEATS = 4
 
 TC = {'slat': (62, 137, 72), 'box': (90, 105, 136), 'spoil': (190, 40, 50), 'flap': (47, 109, 184), 'speed': (210, 120, 30),
@@ -491,6 +523,11 @@ def shot_move(sh, dv):
 def zoom_shot(sh, f):
     return (sh[0], sh[1], 2 * math.degrees(math.atan(math.tan(math.radians(sh[2]) / 2) * f)))
 def camof(sh, W=270, H=480): return Cam(np.asarray(sh[0]) * US, np.asarray(sh[1]) * US, fov=sh[2], W=W, H=H)
+def us(sh): return (tuple(np.asarray(sh[0], float) * US), tuple(np.asarray(sh[1], float) * US), sh[2])
+def gcm(a, b, k):
+    """camof 단위로 a→b 연속 이동(smoothstep, 끝점은 원래 도트 카메라)."""
+    return glide_cam(us(a), us(b), k)
+def sdb(cx): return cx.u / cx.beat   # 카메라용 매끈한 박(박 강세로 몰리지 않음)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
 def S2(cam, sxy, z=ZC + 40):
@@ -718,14 +755,14 @@ def lever_badge(img, x, y, name, col=hx('fee761')):
 # =====================================================================
 def draw_open(cx, ph, B):
     """여는 장면(실제 속도, 1박 주기): 착륙 설정(FULL) 날개 토막, 공기가 실제 속도로 휙휙.
-    1박(0.5초)에 공기는 35m = 시위 8.2개 → 점선이 박마다 정수 번 돌게(8칸)."""
+    1박(0.659초)에 공기는 46m = 시위 10.8개 → 점선이 박마다 정수 번 돌게(OPEN_CLOCK = 11.2)."""
     th, d, sp = FULL
     cam = camof(SHOT['open'])
     ms = section_scene(th, d, sp, zf=ZF_OPEN)
     fr = rend(ms, cam); bg_dots(fr, 0)
     img = fr.col
     flow = streamlines(th, d, sp)
-    draw_flow(img, cam, flow, fr=fr, clock= ph * 7.84, streak=True)   # 위 1박에 9.8시위, 아래 5.9시위(평균 ≈ 실제 8.2시위), 점선 칸 정수 번
+    draw_flow(img, cam, flow, fr=fr, clock= ph * OPEN_CLOCK, streak=True)   # 위 1박에 14시위, 아래 8.4시위(평균 11.2 ≈ 실제 10.8시위), 점선 칸 정수 번
     a = accent(cx)
     x, y = S2(cam, (-0.05, -0.02))
     if a > 0.12: star(img, x, y, 3 + 7 * a); burst(img, x, y, 1 - a, n=8, r0=5, r1=14, col=AIR_HI)
@@ -759,7 +796,7 @@ def speed_gauge(img, x0, y0, kt, a):
 def draw_clean(cx):
     B = gbeat(cx); db = B - SEG_B0['clean']; k = min(7, int(db)); a = accent(cx)
     th, d, sp = CONF['0']
-    sh = shot_move(SHOT['side'], ((k - 3.5) * 40.0, 0, 0))
+    sh = shot_move(SHOT['side'], ((min(7.0, max(0.0, sdb(cx) - 0.5)) - 3.5) * 40.0, 0, 0))   # 박마다 툭 대신 일정하게 천천히 옆으로
     cam = camof(sh)
     ms = section_scene(th, d, sp)
     fr = rend(ms, cam); bg_dots(fr, B)
@@ -795,8 +832,7 @@ def draw_lift(cx):
     seq = ['0', '0', '0', '0', '0', '1F', '2', '3', 'F']
     c0 = CONF[seq[k]]; c1 = CONF[seq[min(8, k + 1)]]
     th = c0[0] + (c1[0] - c0[0]) * f; d = c0[1] + (c1[1] - c0[1]) * f
-    sh = zoom_shot(SHOT['lift'], 1.0 - 0.012 * k)
-    cam = camof(sh)
+    cam = gcm(SHOT['lift'], zoom_shot(SHOT['lift'], 1.0 - 0.012 * 7), sdb(cx) / 7)   # 박마다 툭 대신 0~7박 동안 천천히 다가감
     ms = section_scene(th, d, 0)
     fr = rend(ms, cam); bg_dots(fr, B)
     img = fr.col
@@ -840,8 +876,7 @@ def draw_slat(cx):
     B = gbeat(cx); db = B - SEG_B0['slat']; k = min(7, int(db)); a = accent(cx)
     keys = [0, 6, 12, 18, 20, 22, 24.5, 27, 27]
     th = keyed(keys, db)
-    sh = zoom_shot(SHOT['le'], 1.0 - 0.015 * min(k, 6))
-    cam = camof(sh)
+    cam = gcm(SHOT['le'], zoom_shot(SHOT['le'], 1.0 - 0.015 * 6), sdb(cx) / 6)   # 박마다 툭 대신 0~6박 동안 천천히
     ms = section_scene(th, 0, 0)
     fr = rend(ms, cam); bg_dots(fr, B)
     img = fr.col
@@ -869,7 +904,7 @@ def draw_flap(cx):
     B = gbeat(cx); db = B - SEG_B0['flap']; k = min(7, int(db)); a = accent(cx)
     keys = [0, 5, 10, 15, 20, 27, 34, 40, 40]
     d = keyed(keys, db)
-    dx, _ = flap_kin(d)
+    dx, _ = flap_kin(float(path_smooth(keys, sdb(cx))[0]))   # 카메라는 플랩을 박마다 툭 따라가지 않고 2박 폭으로 고르게
     sh = shot_move(SHOT['te'], (dx * C * 0.45, 0, 0))
     cam = camof(sh)
     ms = section_scene(27, d, 0)
@@ -1042,9 +1077,8 @@ def draw_spoil(cx):
     sps = [50 * eo(min(1.0, max(0.0, db - i)), 3.0) if db >= i else 0.0 for i in range(5)]
     # 박 0 = 바퀴 닿음(쿵): 장면이 살짝 내려앉음
     bump = int(round(4 * math.exp(-cx.u / 0.12))) if k == 0 else 0
-    sh = SHOT_PLAN
-    if k >= 5: sh = zoom_shot(SHOT_PLAN, 1.0 - 0.03 * (k - 4))
-    cam = camof(lift_shot(sh, bump))
+    # 5박부터 2박 동안 천천히 다가감(박마다 3%씩 툭 대신). 바퀴 닿는 쿵(bump)은 그대로
+    cam = gcm(lift_shot(SHOT_PLAN, bump), lift_shot(zoom_shot(SHOT_PLAN, 0.91), bump), (sdb(cx) - 5) / mv_beats(cx))
     ms = cached('wfix', wing_fixed) + cached(('wmov', tuple(round(s, 1) for s in sps)), lambda: wing_moving(27, 40, sps))
     fr = rend(ms, cam); bg_dots(fr, B)
     img = fr.col

@@ -5,7 +5,7 @@
   앞 체인링 50/34T(컴팩트), 뒤 카세트 11-32T 11단(11·12·13·14·16·18·20·22·25·28·32, Shimano CS-R7000), 톱니 간격 3.74mm
   체인스테이 410mm, BB 낮춤 70mm, 크랭크 172.5mm, 케이지 풀리 11T 중심 거리 72mm (그림용 예시)
   체인 길이는 50×32에서 케이지가 앞으로 40° 되게 정하고, 매 프레임 '체인 길이 = 그대로'가 되도록 케이지 각을 풀어서 그림(실제 원리).
-노래: beats/f-bike 128bpm 15마디(28.1초). 한 사이클 = 크랭크 1바퀴 = 2박(케이던스 64rpm, 페달 한 발 = 1박)."""
+노래: beats/s-bike 90bpm 15마디(40초, 원래 128bpm을 느리게). 한 사이클 = 크랭크 1바퀴 = 2박(케이던스 45rpm, 페달 한 발 = 1박)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -15,15 +15,17 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 LOOP_MODE = 'cycle'
-BEAT = 60 / 128.0
+BPM = 90                                  # beats/s-bike
+BEAT = 60 / BPM
 CYCLE_BEATS = 2
-REAL_PERIOD = CYCLE_BEATS * BEAT          # 0.9375초 = 64rpm
+REAL_PERIOD = CYCLE_BEATS * BEAT          # 1.333초 = 45rpm(예시 케이던스, 페달 한 발 = 1박)
+CADENCE = round(60 / REAL_PERIOD)
 NEXT_TEXT = '다음 원리: 에어백은 어떻게 0.03초 만에 터질까?'
 
 TC = {'ring': (200, 110, 30), 'chain': (90, 100, 130), 'cas': (40, 120, 190), 'rd': (190, 60, 60), 'cable': (110, 80, 190),
       'cage': (40, 140, 110), 'low': (60, 150, 70), 'stop': (200, 40, 70)}
 SEGMENTS = [
-    dict(id='real', bars=1, slow=1, label='실제 속도', sub='케이던스 64rpm · 50×11T',
+    dict(id='real', bars=1, slow=1, label='실제 속도', sub=f'케이던스 {CADENCE}rpm · 50×11T',
          caps=[(0, '페달 한 바퀴에', '9.6m 간다?', 'One pedal turn: 9.6 m?')]),
     dict(id='parts', bars=2, slow=2, sub='드라이브 쪽 · 체인 따라가기',
          caps=[(0, '앞 톱니 체인링이', '체인을 끌고', 'The chainring pulls the chain'),
@@ -660,9 +662,9 @@ def draw_parts(cx):
     db = db_of(cx); bi = bidx(cx)
     seq = [SHOT['ringC'], SHOT['chainC'], SHOT['casC'], SHOT['rdC']]
     stg = min(3, int(db // 2)); k = db - 2 * stg
-    if cx.u < 0.3 * cx.beat: cam = cam_lerp(SHOT['hero'], seq[0], cx.u / (0.3 * cx.beat))
-    elif stg < 3 and k > 1.4: cam = cam_lerp(seq[stg], seq[stg + 1], (k - 1.4) / 0.6)
-    else: cam = camof(seq[stg])
+    # 체인 따라가기: 단계 첫 박에서 출발해 2박(1.3초) 내내 부드럽게 그 단계 부품으로 미끄러짐(실제 시간 기준, 끝 무렵 휙 당기기 없음)
+    kc = min(1.0, max(0.0, (cx.u / cx.beat - 2 * stg) / 2.0))
+    cam = cam_lerp(SHOT['hero'] if stg == 0 else seq[stg - 1], seq[stg], kc)
     hot_ring = 50 if stg == 0 else None
     hot_cog = 0 if stg == 2 else None
     fr, st = scene(cx, cam, hot_cog=hot_cog, hot_ring=hot_ring, rd_hot='link' if stg == 3 else None,
@@ -698,7 +700,7 @@ def draw_parts(cx):
 def draw_ratio(cx):
     db = db_of(cx); bi = bidx(cx)
     sh = SHOT['ratio']
-    cam = MCam(sh[0], sh[1], sh[2] * (1 - 0.03 * min(1.0, db / 8)))
+    cam = MCam(sh[0], sh[1], sh[2] * (1 - 0.03 * min(1.0, cx.u / (8 * cx.beat))))   # 실제 시간으로 천천히 당김
     fr, st = scene(cx, cam, hot_cog=0, hot_ring=50)
     img = fr.col
     foot_push(img, cam, st, cx)
@@ -741,7 +743,7 @@ def draw_cable_lines(fr, st, pulled):
 def draw_cable(cx):
     db = db_of(cx); bi = bidx(cx)
     sh = SHOT['cable']
-    if cx.u < 0.3 * cx.beat: cam = cam_lerp(SHOT['rdC'], sh, cx.u / (0.3 * cx.beat))
+    if cx.u < 2 * cx.beat: cam = cam_lerp(SHOT['rdC'], sh, cx.u / (2 * cx.beat))   # 2박 동안 부드럽게
     else:
         nud = 1.2 * accent(cx) if bi % 2 == 1 else 0.0
         cam = MCam(np.asarray(sh[0]) + (0, nud, 0), np.asarray(sh[1]) + (0, nud, 0), sh[2])
@@ -778,7 +780,7 @@ def draw_cable(cx):
 def draw_climb(cx):
     db = db_of(cx); bi = bidx(cx)
     sh = SHOT['rear']
-    if cx.u < 0.35 * cx.beat: cam = cam_lerp(SHOT['cable'], sh, cx.u / (0.35 * cx.beat))
+    if cx.u < 2 * cx.beat: cam = cam_lerp(SHOT['cable'], sh, cx.u / (2 * cx.beat))   # 2박 동안 부드럽게
     else:
         jig = 1.0 if (4 <= db < 6 and (cx.fi // 3) % 2) else 0.0
         cam = MCam(np.asarray(sh[0]) + (0, 0, jig), np.asarray(sh[1]) + (0, 0, jig), sh[2])
@@ -812,7 +814,7 @@ def draw_climb(cx):
 def draw_slack(cx):
     db = db_of(cx); bi = bidx(cx)
     sh = SHOT['slack']
-    if cx.u < 0.3 * cx.beat: cam = cam_lerp(SHOT['rear'], sh, cx.u / (0.3 * cx.beat))
+    if cx.u < 2 * cx.beat: cam = cam_lerp(SHOT['rear'], sh, cx.u / (2 * cx.beat))   # 2박 동안 부드럽게
     else: cam = camof(sh)
     fr, st = scene(cx, cam, hot_cog='cur', hide=('wheel',))
     img = fr.col
@@ -823,7 +825,7 @@ def draw_slack(cx):
     for k in range(24):
         aa = -math.pi / 2 + math.radians(-60 + 110 * k / 23)
         x = xg + R * math.cos(aa) * 1.0; y = yg - R * math.sin(aa) * 0.97
-        if k % 2 == 0: img[int(y), int(x)] = hx('5a6988')
+        if k % 2 == 0 and 0 <= y < img.shape[0] and 0 <= x < img.shape[1]: img[int(y), int(x)] = hx('5a6988')   # 카메라 이동 중 화면 밖 점은 건너뜀
     deg = math.degrees(st['phi'])
     ntext(img, f'케이지 {deg:+.0f}°', xl, yl + 26, hx('63c74d'), center=True, box=hx('265c42'))
     # 스프링(케이지 축의 코일)
@@ -831,7 +833,8 @@ def draw_slack(cx):
     for k in range(10):
         aa = st['phi'] * 1.0 + k * 0.7 + math.pi
         r = 5 + k * 0.5
-        img[int(yg + r * math.sin(aa)), int(xg + r * math.cos(aa))] = hx('feae34')
+        py_, px_ = int(yg + r * math.sin(aa)), int(xg + r * math.cos(aa))
+        if 0 <= py_ < img.shape[0] and 0 <= px_ < img.shape[1]: img[py_, px_] = hx('feae34')
     # 체인 길이 막대: 늘 같음
     px0, py0 = 14, 162
     panel(img, px0 - 4, py0 - 4, px0 + 150, py0 + 34, edge=hx('63c74d'))
@@ -855,7 +858,7 @@ def draw_slack(cx):
 def draw_light(cx):
     db = db_of(cx); bi = bidx(cx)
     sh = SHOT['light']
-    k = min(1.0, db / 8)
+    k = min(1.0, cx.u / (8 * cx.beat))      # 실제 시간으로 천천히 당김(박 몰림 없음)
     cam = MCam(sh[0], sh[1], sh[2] * (1 - 0.05 * k))
     fr, st = scene(cx, cam, hot_cog=10, hot_ring=34)
     img = fr.col

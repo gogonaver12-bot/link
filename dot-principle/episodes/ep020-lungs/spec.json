@@ -1,172 +1,172 @@
 {
-  "id": "ep020-lungs",
-  "topic": "숨은 어떻게 들어올까? (숨쉬기·폐 원리)",
-  "group": "몸 속",
-  "series": "원리 #15 · 몸 속",
-  "episode_module": "ep3_lungs",
-  "song": {
-    "bpm": 84,
-    "bars": 10,
-    "style": "calm",
-    "seed": 863,
-    "use_shared_beat": true,
-    "from": "beats/f-lungs"
+ "id": "ep020-lungs",
+ "topic": "숨은 어떻게 들어올까? (숨쉬기·폐 원리)",
+ "group": "몸 속",
+ "series": "원리 #15 · 몸 속",
+ "episode_module": "ep3_lungs",
+ "song": {
+  "bpm": 72,
+  "bars": 10,
+  "style": "calm",
+  "seed": 863,
+  "use_shared_beat": true,
+  "from": "beats/s-lungs"
+ },
+ "thumb": {
+  "frame": 380,
+  "line1": "폐는 스스로",
+  "line2": "못 부푼다?"
+ },
+ "title": "숨은 어떻게 들어올까? 폐는 스스로 못 부푼다 | 원리 #15",
+ "description": [
+  "다음 편: 에스컬레이터 계단은 어디로 사라질까?",
+  "",
+  "숨을 들이쉴 때 일하는 건 폐가 아니라 가슴입니다. 가슴 바닥의 둥근 근육 '횡격막'이 수축하면 아래로 내려가며 납작해지고, 갈비사이근이 갈비뼈를 위·앞으로 들어 올려 가슴 속 공간이 커져요.",
+  "폐는 가슴막(흉막)으로 가슴벽에 붙어 있어서 같이 끌려 커지고, 부피가 커지면 압력이 내려갑니다(보일의 법칙). 폐 속 압력이 바깥 공기보다 낮아지면 공기가 코·입 → 기관 → 기관지 → 세기관지를 지나 허파꽈리까지 밀려 들어와요.",
+  "허파꽈리는 약 4억 8천만 개, 다 펼치면 약 70m²나 됩니다. 쉴 때 한 번에 들어오는 공기는 약 500mL예요.",
+  "쉴 때 내쉬는 숨은 근육을 거의 쓰지 않아요. 근육이 힘을 빼면 늘어났던 폐가 고무줄처럼 오므라들며(탄성 반동) 공기가 나갑니다.",
+  "(기관지에는 굵기를 조절하는 민무늬근이 있지만, 폐를 부풀리는 근육은 폐 안에 없어요.)",
+  "",
+  "HOW DO WE BREATHE?",
+  "The diaphragm contracts and flattens while the intercostal muscles lift the ribs, so the chest gets bigger. The lungs, held to the chest wall by the pleura, are pulled open; their pressure drops below the air outside (Boyle's law) and air flows in through the trachea, bronchi and bronchioles to about 480 million alveoli. At rest, breathing out is mostly passive elastic recoil.",
+  "",
+  "이해를 돕기 위해 단순화한 그림입니다(횡격막 움직임은 잘 보이게 조금 키움). 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "쉴 때 어른의 숨 쉬는 횟수는 1분에 12~20번",
+   "source": "https://www.lung.org/blog/respiratory-rate-vital-signs",
+   "calc": null
   },
-  "thumb": {
-    "frame": 380,
-    "line1": "폐는 스스로",
-    "line2": "못 부푼다?"
+  {
+   "claim": "하루 약 2만 번 숨 쉰다(1분 14번 기준, 12~20번이면 약 1.7만~2.9만 번)",
+   "source": "계산",
+   "calc": "14*60*24"
   },
-  "title": "숨은 어떻게 들어올까? 폐는 스스로 못 부푼다 | 원리 #15",
-  "description": [
-    "다음 편: 에스컬레이터 계단은 어디로 사라질까?",
-    "",
-    "숨을 들이쉴 때 일하는 건 폐가 아니라 가슴입니다. 가슴 바닥의 둥근 근육 '횡격막'이 수축하면 아래로 내려가며 납작해지고, 갈비사이근이 갈비뼈를 위·앞으로 들어 올려 가슴 속 공간이 커져요.",
-    "폐는 가슴막(흉막)으로 가슴벽에 붙어 있어서 같이 끌려 커지고, 부피가 커지면 압력이 내려갑니다(보일의 법칙). 폐 속 압력이 바깥 공기보다 낮아지면 공기가 코·입 → 기관 → 기관지 → 세기관지를 지나 허파꽈리까지 밀려 들어와요.",
-    "허파꽈리는 약 4억 8천만 개, 다 펼치면 약 70m²나 됩니다. 쉴 때 한 번에 들어오는 공기는 약 500mL예요.",
-    "쉴 때 내쉬는 숨은 근육을 거의 쓰지 않아요. 근육이 힘을 빼면 늘어났던 폐가 고무줄처럼 오므라들며(탄성 반동) 공기가 나갑니다.",
-    "(기관지에는 굵기를 조절하는 민무늬근이 있지만, 폐를 부풀리는 근육은 폐 안에 없어요.)",
-    "",
-    "HOW DO WE BREATHE?",
-    "The diaphragm contracts and flattens while the intercostal muscles lift the ribs, so the chest gets bigger. The lungs, held to the chest wall by the pleura, are pulled open; their pressure drops below the air outside (Boyle's law) and air flows in through the trachea, bronchi and bronchioles to about 480 million alveoli. At rest, breathing out is mostly passive elastic recoil.",
-    "",
-    "이해를 돕기 위해 단순화한 그림입니다(횡격막 움직임은 잘 보이게 조금 키움). 의학적 조언이 아닙니다. Simplified visuals for education, not medical advice.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {
-      "claim": "쉴 때 어른의 숨 쉬는 횟수는 1분에 12~20번",
-      "source": "https://www.lung.org/blog/respiratory-rate-vital-signs",
-      "calc": null
-    },
-    {
-      "claim": "하루 약 2만 번 숨 쉰다(1분 14번 기준, 12~20번이면 약 1.7만~2.9만 번)",
-      "source": "계산",
-      "calc": "14*60*24"
-    },
-    {
-      "claim": "실제 속도 구간: 숨 1번 4초 = 1분 15번",
-      "source": "계산",
-      "calc": "60/4"
-    },
-    {
-      "claim": "설명 구간: 숨 1번 = 1마디(84bpm) 2.86초 → 실제(4초)보다 화면 1.4배 빠르게",
-      "source": "계산",
-      "calc": "4/(60/84*4)"
-    },
-    {
-      "claim": "들숨: 횡격막이 수축해 아래로 내려가고 바깥갈비사이근도 가슴을 키워, 가슴 속 압력이 내려가 공기가 들어온다",
-      "source": "https://en.wikipedia.org/wiki/Thoracic_diaphragm",
-      "calc": null
-    },
-    {
-      "claim": "보일의 법칙: 닫힌 공간에서 압력과 부피는 반비례 → 가슴이 커지면 압력이 바깥보다 낮아져 공기가 밀려 들어옴",
-      "source": "https://openstax.org/books/biology-ap-courses-2e/pages/30-3-breathing",
-      "calc": null
-    },
-    {
-      "claim": "폐는 가슴막으로 가슴벽에 붙어 가슴벽이 움직이면 따라 움직이고, 쉴 때 날숨은 폐 탄성으로 저절로(수동적) 일어난다",
-      "source": "https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=27",
-      "calc": null
-    },
-    {
-      "claim": "쉴 때 날숨은 수동적이며 내쉬려고 수축하는 근육이 없다(탄성 반동)",
-      "source": "https://openstax.org/books/biology-2e/pages/39-3-breathing",
-      "calc": null
-    },
-    {
-      "claim": "허파꽈리 약 4억 8천만 개(Ochs 2004, 어른 6명 범위 2.74억~7.9억)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3386788",
-      "calc": null
-    },
-    {
-      "claim": "허파꽈리 가스 교환 면적 약 70~80m², 허파꽈리 지름 약 0.2~0.5mm",
-      "source": "https://en.wikipedia.org/wiki/Pulmonary_alveolus",
-      "calc": null
-    },
-    {
-      "claim": "쉴 때 한 번 숨에 약 500mL(1회 호흡량)",
-      "source": "https://en.wikipedia.org/wiki/Tidal_volume",
-      "calc": null
-    },
-    {
-      "claim": "쉴 때 1분에 들고 나는 공기 약 7.5L(1분 15번 × 500mL)",
-      "source": "계산",
-      "calc": "15*0.5"
-    },
-    {
-      "claim": "오른쪽 폐는 3엽, 왼쪽 폐는 2엽(심장 자리)",
-      "source": "https://en.wikipedia.org/wiki/Lung",
-      "calc": null
-    }
-  ],
-  "tags": [
-    "숨쉬기",
-    "폐",
-    "횡격막",
-    "작동원리",
-    "픽셀아트"
-  ],
-  "pinned_comment": "덤: 오른쪽 폐는 3엽, 왼쪽 폐는 심장 자리 때문에 2엽이라 왼쪽이 조금 더 작아요. 지금 1분 동안 숨을 몇 번 쉬는지 세어 보고 댓글로 알려 주세요 👇",
-  "next": "에스컬레이터 계단은 어디로 사라질까?",
-  "headline_fact": "허파꽈리 약 4억 8천만 개, 다 펼치면 약 70m² (그리고 하루 약 2만 번 숨 쉰다)",
-  "twist": "폐에는 스스로 부풀리는 근육이 없다 — 횡격막과 갈비사이근이 가슴을 키우면, 가슴막으로 붙은 폐가 끌려서 커진다",
-  "cut_sheet": [
-    {
-      "seg": "real",
-      "bars": "1 (0~2.86s)",
-      "camera": "위 30°·방위 45° 3/4 해부 모형(앞 절반 잘라냄), 천천히 흔들림",
-      "transition": "첫 프레임부터 들숨(휙+쿵 소리, 공기 알갱이가 기관으로 들어감, 훅 자막)",
-      "accent": "박마다 횡격막 위 노란 별 + 목에서 숨 '훅' 별"
-    },
-    {
-      "seg": "parts",
-      "bars": "1 (2.86~5.71s)",
-      "camera": "3/4 → 정면(관상면) 0.7박 동안 스르륵",
-      "transition": "매치 컷(같은 가슴 중심)",
-      "accent": "박마다 부품 하나 노란 테두리 + 이름표(갈비뼈→폐→기관→횡격막) + 틱"
-    },
-    {
-      "seg": "inhale",
-      "bars": "2 (5.71~11.43s)",
-      "camera": "옆(시상면, 오른쪽 폐 x=-6cm에서 자름), 등 왼쪽·배 오른쪽",
-      "transition": "하드 컷(소리 리드인: 휙+쿵이 컷과 동시)",
-      "accent": "1~4박 횡격막 테두리 번쩍 + 아래 화살표 + '들숨 전' 점선, 5~8박 갈비뼈·복장뼈 번쩍 + 위·앞 화살표(펌프 손잡이)"
-    },
-    {
-      "seg": "twist",
-      "bars": "1 (11.43~14.29s)",
-      "camera": "정면 가까이(7.5칸/cm), 폐만 회색",
-      "transition": "하드 컷(옆 → 정면, 쿵)",
-      "accent": "1·2박 '혼자선 못 커짐' 도장 + 횡격막·갈비뼈 주황/노랑 번갈아, 3·4박 가슴막 청록 선 + 바깥으로 끌리는 화살표"
-    },
-    {
-      "seg": "boyle",
-      "bars": "1 (14.29~17.14s)",
-      "camera": "정면 → 살짝 뒤로(6.5칸/cm)",
-      "transition": "줌 아웃(첫 박)",
-      "accent": "박마다 압력 막대(바깥 vs 폐 속) 별 + 공기 알갱이가 기관지를 따라 들어가고 나감 + 목 화살표"
-    },
-    {
-      "seg": "airway",
-      "bars": "2 (17.14~22.86s)",
-      "camera": "오른쪽 폐로 밀고 들어감(11칸/cm) → 5박부터 노란 확대경(허파꽈리 포도송이 + 모세혈관)",
-      "transition": "푸시 인",
-      "accent": "1~4박 기관지 세대가 하나씩 불 켜짐 + 'N번째 갈림', 5~8박 확대경 별 + 4.8억 개 → 70m² 숫자"
-    },
-    {
-      "seg": "exhale",
-      "bars": "1 (22.86~25.71s)",
-      "camera": "방위 -45° 3/4(반대쪽), 높이 14°",
-      "transition": "줌 아웃 + 반대편으로",
-      "accent": "1박 들숨 훅, 2~4박 가슴막 초록 선 + 안으로 오므라드는 화살표 + '근육 OFF'"
-    },
-    {
-      "seg": "end",
-      "bars": "1 (25.71~28.57s)",
-      "camera": "처음 3/4 장면으로 돌아가 천천히 들숨 + 구독 판",
-      "transition": "마지막 박은 첫 장면 되감기(들숨 0.18 → 0)로 이어져 반복 재생이 끊김 없음",
-      "accent": "구독 판 박마다 딸깍(좋아요·구독), 목에서 작은 별, 마지막 박 휙(첫 박 들숨 직전)"
-    }
-  ]
+  {
+   "claim": "실제 속도 구간: 숨 1번 4초 = 1분 15번",
+   "source": "계산",
+   "calc": "60/4"
+  },
+  {
+   "claim": "설명 구간: 숨 1번 = 1마디(72bpm) 3.33초 → 실제(4초)보다 화면 1.2배 빠르게",
+   "source": "계산",
+   "calc": "4/(60/72*4)"
+  },
+  {
+   "claim": "들숨: 횡격막이 수축해 아래로 내려가고 바깥갈비사이근도 가슴을 키워, 가슴 속 압력이 내려가 공기가 들어온다",
+   "source": "https://en.wikipedia.org/wiki/Thoracic_diaphragm",
+   "calc": null
+  },
+  {
+   "claim": "보일의 법칙: 닫힌 공간에서 압력과 부피는 반비례 → 가슴이 커지면 압력이 바깥보다 낮아져 공기가 밀려 들어옴",
+   "source": "https://openstax.org/books/biology-ap-courses-2e/pages/30-3-breathing",
+   "calc": null
+  },
+  {
+   "claim": "폐는 가슴막으로 가슴벽에 붙어 가슴벽이 움직이면 따라 움직이고, 쉴 때 날숨은 폐 탄성으로 저절로(수동적) 일어난다",
+   "source": "https://pressbooks.lib.vt.edu/pulmonaryphysiology/?p=27",
+   "calc": null
+  },
+  {
+   "claim": "쉴 때 날숨은 수동적이며 내쉬려고 수축하는 근육이 없다(탄성 반동)",
+   "source": "https://openstax.org/books/biology-2e/pages/39-3-breathing",
+   "calc": null
+  },
+  {
+   "claim": "허파꽈리 약 4억 8천만 개(Ochs 2004, 어른 6명 범위 2.74억~7.9억)",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3386788",
+   "calc": null
+  },
+  {
+   "claim": "허파꽈리 가스 교환 면적 약 70~80m², 허파꽈리 지름 약 0.2~0.5mm",
+   "source": "https://en.wikipedia.org/wiki/Pulmonary_alveolus",
+   "calc": null
+  },
+  {
+   "claim": "쉴 때 한 번 숨에 약 500mL(1회 호흡량)",
+   "source": "https://en.wikipedia.org/wiki/Tidal_volume",
+   "calc": null
+  },
+  {
+   "claim": "쉴 때 1분에 들고 나는 공기 약 7.5L(1분 15번 × 500mL)",
+   "source": "계산",
+   "calc": "15*0.5"
+  },
+  {
+   "claim": "오른쪽 폐는 3엽, 왼쪽 폐는 2엽(심장 자리)",
+   "source": "https://en.wikipedia.org/wiki/Lung",
+   "calc": null
+  }
+ ],
+ "tags": [
+  "숨쉬기",
+  "폐",
+  "횡격막",
+  "작동원리",
+  "픽셀아트"
+ ],
+ "pinned_comment": "덤: 오른쪽 폐는 3엽, 왼쪽 폐는 심장 자리 때문에 2엽이라 왼쪽이 조금 더 작아요. 지금 1분 동안 숨을 몇 번 쉬는지 세어 보고 댓글로 알려 주세요 👇",
+ "next": "에스컬레이터 계단은 어디로 사라질까?",
+ "headline_fact": "허파꽈리 약 4억 8천만 개, 다 펼치면 약 70m² (그리고 하루 약 2만 번 숨 쉰다)",
+ "twist": "폐에는 스스로 부풀리는 근육이 없다 — 횡격막과 갈비사이근이 가슴을 키우면, 가슴막으로 붙은 폐가 끌려서 커진다",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": "1 (0~3.33s)",
+   "camera": "위 30°·방위 45° 3/4 해부 모형(앞 절반 잘라냄), 천천히 흔들림",
+   "transition": "첫 프레임부터 들숨(휙+쿵 소리, 공기 알갱이가 기관으로 들어감, 훅 자막)",
+   "accent": "박마다 횡격막 위 노란 별 + 목에서 숨 '훅' 별"
+  },
+  {
+   "seg": "parts",
+   "bars": "1 (3.33~6.67s)",
+   "camera": "3/4 → 정면(관상면) 0.7박 동안 스르륵",
+   "transition": "매치 컷(같은 가슴 중심)",
+   "accent": "박마다 부품 하나 노란 테두리 + 이름표(갈비뼈→폐→기관→횡격막) + 틱"
+  },
+  {
+   "seg": "inhale",
+   "bars": "2 (6.67~13.33s)",
+   "camera": "옆(시상면, 오른쪽 폐 x=-6cm에서 자름), 등 왼쪽·배 오른쪽",
+   "transition": "하드 컷(소리 리드인: 휙+쿵이 컷과 동시)",
+   "accent": "1~4박 횡격막 테두리 번쩍 + 아래 화살표 + '들숨 전' 점선, 5~8박 갈비뼈·복장뼈 번쩍 + 위·앞 화살표(펌프 손잡이)"
+  },
+  {
+   "seg": "twist",
+   "bars": "1 (13.33~16.67s)",
+   "camera": "정면 가까이(7.5칸/cm), 폐만 회색",
+   "transition": "하드 컷(옆 → 정면, 쿵)",
+   "accent": "1·2박 '혼자선 못 커짐' 도장 + 횡격막·갈비뼈 주황/노랑 번갈아, 3·4박 가슴막 청록 선 + 바깥으로 끌리는 화살표"
+  },
+  {
+   "seg": "boyle",
+   "bars": "1 (16.67~20s)",
+   "camera": "정면 → 살짝 뒤로(6.5칸/cm)",
+   "transition": "줌 아웃(첫 박)",
+   "accent": "박마다 압력 막대(바깥 vs 폐 속) 별 + 공기 알갱이가 기관지를 따라 들어가고 나감 + 목 화살표"
+  },
+  {
+   "seg": "airway",
+   "bars": "2 (20~26.67s)",
+   "camera": "오른쪽 폐로 밀고 들어감(11칸/cm) → 5박부터 노란 확대경(허파꽈리 포도송이 + 모세혈관)",
+   "transition": "푸시 인",
+   "accent": "1~4박 기관지 세대가 하나씩 불 켜짐 + 'N번째 갈림', 5~8박 확대경 별 + 4.8억 개 → 70m² 숫자"
+  },
+  {
+   "seg": "exhale",
+   "bars": "1 (26.67~30s)",
+   "camera": "방위 -45° 3/4(반대쪽), 높이 14°",
+   "transition": "줌 아웃 + 반대편으로",
+   "accent": "1박 들숨 훅, 2~4박 가슴막 초록 선 + 안으로 오므라드는 화살표 + '근육 OFF'"
+  },
+  {
+   "seg": "end",
+   "bars": "1 (30~33.33s)",
+   "camera": "처음 3/4 장면으로 돌아가 천천히 들숨 + 구독 판",
+   "transition": "마지막 박은 첫 장면 되감기(들숨 0.18 → 0)로 이어져 반복 재생이 끊김 없음",
+   "accent": "구독 판 박마다 딸깍(좋아요·구독), 목에서 작은 별, 마지막 박 휙(첫 박 들숨 직전)"
+  }
+ ]
 }

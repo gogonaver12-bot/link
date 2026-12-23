@@ -9,7 +9,7 @@
   자리-소리 높이: Greenwood(1990) f = 165.4·(10^(2.1·x) − 0.88), x = 꼭대기부터 비율 → x=0: 약 20Hz, x=1: 약 20.7kHz
   사람이 듣는 범위 약 20Hz~20kHz (HyperPhysics)
 움직임 크기는 수백만 배 크게 그렸다(실제 고막 떨림은 나노미터 수준).
-비트: beats/f-ear 96bpm 11마디(박 0.625초, 마디 2.5초). CYCLE_BEATS=4(한 사이클 = 한 마디)."""
+비트: beats/s-ear 72bpm 11마디(박 0.833초, 마디 3.33초). CYCLE_BEATS=4(한 사이클 = 한 마디)."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -18,11 +18,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
 SCENE_Y = 120
-REAL_PERIOD = 2.5          # 실제 속도 구간: 노크 4번(박마다 한 번) = 한 마디, 소리가 고막~달팽이관까지 가는 건 1ms도 안 걸림
+BEAT = 60 / 72.0; BAR = 4 * BEAT   # 노래 beats/s-ear
+REAL_PERIOD = BAR          # 실제 속도 구간: 노크 4번(박마다 한 번) = 한 마디, 소리가 고막~달팽이관까지 가는 건 1ms도 안 걸림
+SND_HZ = 160               # 느린 화면: 160Hz 한 번 떨림 = 1박
+SLOW = f'1/{BEAT * SND_HZ:.0f} 속도'
 CYCLE_BEATS = 4
 NEXT_TEXT = '다음 원리: 엘리베이터는 왜 무겁지 않을까?'
 LOOP_MODE = 'cycle'        # 첫 구간은 박마다 같은 노크가 반복되는 한 마디 → 끝 박이 같은 위상으로 이어짐
-BEAT = 60 / 96.0; BAR = 4 * BEAT
 
 TC = {'air': (30, 120, 200), 'drum': (90, 100, 140), 'bone': (176, 120, 70), 'coch': (40, 140, 160), 'p': (200, 70, 60),
       'hi': (200, 70, 60), 'lo': (40, 90, 190), 'hair': (180, 60, 120), 'nerve': (170, 130, 30), 'ok': (50, 150, 70)}
@@ -34,7 +36,7 @@ SEGMENTS = [
                (2, '맨 안쪽은', '물이 찬 달팽이관', 'Then the fluid-filled cochlea')],
          tags=[(0, 1, '귀길 25mm|EAR CANAL', TC['air']), (1, 2, '고막|EARDRUM', TC['drum']),
                (2, 3, '귓속뼈 3개|OSSICLES', TC['bone']), (3, 4, '달팽이관|COCHLEA', TC['coch'])]),
-    dict(id='bones', bars=2, label='1/100 속도', sub='160Hz 소리 · 움직임은 크게 그림',
+    dict(id='bones', bars=2, label=SLOW, sub='160Hz 소리 · 움직임은 크게 그림',
          caps=[(0, '망치뼈가 고막에', '붙어 흔들린다', 'The hammer rides the eardrum'),
                (2, '모루뼈를 지나', '등자뼈로 전달', 'Anvil passes it to the stirrup'),
                (4, '등자뼈 높이', '약 3.3mm', 'Stirrup: about 3.3 mm tall'),
@@ -45,7 +47,7 @@ SEGMENTS = [
          caps=[(0, '반전! 물에 바로', '닿으면 99.9% 튕김', 'Air to water: ~99.9% bounces off'),
                (2, '고막 넓이는', '발판의 약 20배', 'Eardrum is ~20x the footplate')],
          tags=[(0, 2, '튕겨 나감|REFLECTED', TC['p']), (2, 4, '넓이 20배|AREA 20x', TC['ok'])]),
-    dict(id='coch', bars=1, label='1/100 속도', sub='등자뼈 피스톤 · 달팽이관 속 액체',
+    dict(id='coch', bars=1, label=SLOW, sub='등자뼈 피스톤 · 달팽이관 속 액체',
          caps=[(0, '등자뼈가 창을', '밀면 물이 출렁', 'The stirrup pumps the fluid'),
                (2, '둥근 창이 부풀어', '압력을 빼 준다', 'The round window bulges out')],
          tags=[(0, 2, '타원창|OVAL WINDOW', TC['coch']), (2, 4, '둥근창|ROUND WINDOW', TC['coch'])]),
@@ -584,7 +586,7 @@ def bidx(cx): return int(cx.u / cx.beat + 1e-6)
 def bph(cx): return (cx.u % cx.beat) / cx.beat
 def acc_k(cx, tau=0.3): return max(0.0, 1 - cx.beat_since / tau)
 def knock(bp): return math.exp(-bp / 0.07)                       # 노크: 박 순간 눌렸다 바로 돌아옴
-def vib(bp): return math.sin(2 * math.pi * bp)                   # 160Hz 한 번 떨림 = 1박(1/100 속도)
+def vib(bp): return math.sin(2 * math.pi * bp)                   # 160Hz 한 번 떨림 = 1박(72bpm에서 1/133 속도)
 
 # =====================================================================
 # 공통 장면
@@ -667,7 +669,7 @@ def draw_real(cx, cam=None, calm=False):
 
 def draw_parts(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx))
-    cam = blend(drift(SHOT['iso'], cx.t, 0.6, 0.35), SHOT['front'], eo(u / (0.7 * b), 3)) if u < 0.7 * b else camof(SHOT['front'])
+    cam = camof(SHOT['front'])   # 각도가 달라(14.5°→0°) 구간 안에서 휙 꺾지 않게 처음부터 정면(이음은 공통 넘어가기)
     th = TH_MAX * 0.5 * knock(bph(cx))
     fr = scene(cx, cam, th)
     groups = [[22, 20], [30], [40, 41, 42], [50, 51, 52]]
@@ -700,10 +702,10 @@ def draw_bones(cx):
     u = cx.u; b = cx.beat; bi = bidx(cx); bb = bi % 4; bp = bph(cx)
     bar2 = bi >= 4
     if not bar2:
-        cam = blend(SHOT['front'], SHOT['bones'], eo(u / (0.6 * b), 3)) if u < 0.6 * b else camof(drift(SHOT['bones'], cx.t, 0.0, 0.12))
+        cam = camof(drift(SHOT['bones'], cx.t, 0.0, 0.12))   # 각도가 달라 처음부터 이 장면
     else:
         uu = u - 4 * b
-        cam = blend(SHOT['bones'], SHOT['bones2'], eo(uu / (0.6 * b), 3)) if uu < 0.6 * b else camof(drift(SHOT['bones2'], cx.t, 0.0, 0.08))
+        cam = blend(drift(SHOT['bones'], cx.t, 0.0, 0.12), drift(SHOT['bones2'], cx.t, 0.0, 0.08), uu / (2 * b))   # 둘째 마디 첫 박부터 2박 동안 smoothstep
     v = vib(bp); th = TH_MAX * v
     fr = scene(cx, cam, th, bd=True)
     a = acc_k(cx)
@@ -803,7 +805,7 @@ def area_panel(img, x, y, k_in, a, label=True):
 
 def draw_twist(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx)); bp = bph(cx)
-    cam = blend(SHOT['bones2'], SHOT['twist'], eo(u / (0.5 * b), 3)) if u < 0.5 * b else camof(drift(SHOT['twist'], cx.t, 0.0, 0.1))
+    cam = camof(drift(SHOT['twist'], cx.t, 0.0, 0.1))   # 각도가 달라 처음부터 이 장면
     th = TH_MAX * vib(bp) * 0.7
     fr = scene(cx, cam, th)
     a = acc_k(cx)
@@ -866,7 +868,7 @@ def coch_wave_dots(img, cam, k, amp, col=None, n=22):
 
 def draw_coch(cx):
     u = cx.u; b = cx.beat; bi = min(3, bidx(cx)); bp = bph(cx)
-    cam = blend(SHOT['twist'], SHOT['coch'], eo(u / (0.5 * b), 3)) if u < 0.5 * b else camof(drift(SHOT['coch'], cx.t, 0.0, 0.1))
+    cam = blend(drift(SHOT['twist'], cx.t, 0.0, 0.1), drift(SHOT['coch'], cx.t, 0.0, 0.1), u / (2 * b))   # 2박 동안 smoothstep
     v = vib(bp); th = TH_MAX * v
     fr = scene(cx, cam, th)
     a = acc_k(cx)
@@ -988,7 +990,7 @@ def draw_uncoil(cx):
     k = eo(min(1.0, u / (1.7 * b)), 1.6)
     kq = round(k * 32) / 32
     cut = kq >= 1.0
-    cam = cam_unc(kq)
+    cam = cam_unc(min(1.0, u / (2 * b)))   # 카메라는 2박 동안 smoothstep(관 펴짐은 그대로 1.7박)
     ms = unc_backdrop() + [cached(('unc', kq, cut), lambda: uncoil_mesh(kq, cut))]
     fr = rend(ms, cam); bg_dots(fr, cx.t)
     a = acc_k(cx)
@@ -1124,8 +1126,7 @@ def draw_range(cx):
 def draw_end(cx):
     """마지막 마디: 처음 장면(3/4 모형)으로 돌아가 잔잔한 노크(끝 1박은 첫 구간 같은 위상으로 이어짐)."""
     u = cx.u; b = cx.beat
-    if u < 0.7 * b: cam = blend(SHOT['range'], drift(SHOT['iso'], cx.t, 0.6, 0.35), eo(u / (0.7 * b), 3))
-    else: cam = cam_iso(cx.t)
+    cam = cam_iso(cx.t)   # 각도가 달라 처음부터 첫 장면 구도(이음은 공통 넘어가기)
     return draw_real(cx, cam=cam, calm=True)
 
 DRAW = {'real': draw_real, 'parts': draw_parts, 'bones': draw_bones, 'twist': draw_twist, 'coch': draw_coch,

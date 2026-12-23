@@ -9,6 +9,33 @@ import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
@@ -580,12 +607,9 @@ def draw_real(cx):
 def draw_cut(cx):
     b = cx.beat; u = cx.u; nb = u / b
     if nb < 2:
-        sh = blend(SHOT['wide2'], SHOT['mid'], nb / 2)
-    elif nb < 3:
-        sh = blend(SHOT['mid'], SHOT['close'], nb - 2)
+        cam = glide_cam(drift(SHOT['wide2'], cx.t), drift(SHOT['mid'], cx.t), nb / 2)     # 0~2박(1초) 천천히
     else:
-        sh = SHOT['close']
-    cam = camof(drift(sh, cx.t))
+        cam = glide_cam(drift(SHOT['mid'], cx.t), drift(SHOT['close'], cx.t), (nb - 2) / 2)   # 2~4박(1초) 천천히 돌아 들어감
     # 잘라내는 면: 박 2~4 동안 앞에서 가운데로
     kc = ease((nb - 2.2) / 1.6)
     clipz = None if nb < 2.2 else C[2] + TR + 0.05 - (TR + 0.05) * kc
@@ -594,11 +618,12 @@ def draw_cut(cx):
     hot = on and cx.beat_since < 0.13
     flash_p = -1
     if 8 <= nb < 10: flash_p = int(((nb - 8) / 2) * NP) % NP
-    fr = inside_scene(cx, cam, clipz, hot_s=hot, flash_p=flash_p, full=nb < 2.5,
+    fr = inside_scene(cx, cam, clipz, hot_s=hot, flash_p=flash_p, full=nb < 2,   # 먼 배경은 박(2박째, 돌기 시작) 위에서 뺌
+                     
                       flash_s=(int(((nb - 10) / 2) * NS) % NS) if nb >= 10 else -1)
     img = fr.col
     sky_stars(img, cx.t)
-    line_wires(fr, wide=nb < 2.5)
+    line_wires(fr, wide=nb < 2)
     if nb >= 3:
         inner_leads(fr, img)
     if on:
@@ -641,8 +666,7 @@ def labels_pv(img, cam, vp, vs, show=True):
 
 def draw_flux(cx):
     b = cx.beat; u = cx.u; nb = u / b
-    sh = blend(SHOT['close'], SHOT['core'], ease(nb / 2)) if nb < 2 else SHOT['core']
-    cam = camof(drift(sh, cx.t))
+    cam = glide_cam(drift(SHOT['close'], cx.t), drift(SHOT['core'], cx.t), nb / 2)   # 0~2박(1초) 천천히
     phi, v2 = ac_state(cx.ph)
     hot = cx.beat_since < 0.13
     fr = inside_scene(cx, cam, C[2], hot_s=hot)

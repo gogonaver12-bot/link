@@ -3,7 +3,7 @@
   (탈진바퀴 15톱니 클럽 톱니, 팔레트 포크 + 루비 2개, 밸런스 지름 8.8mm 팔 3개, 헤어스프링 13바퀴, 진폭 250°),
   태엽통 → 센터 바퀴 → 3번 → 4번(1분에 1바퀴, 스몰 세컨드) → 탈진바퀴.
 쿼츠: 수정 진동자(소리굽쇠, 2×6mm 통) 32,768Hz = 2^15 → 15단 나누기 → 1초에 한 번 펄스 → 라베 스테퍼 모터 반 바퀴 → 초침 6°.
-노래: beats/ep002-watch 120bpm 14마디(28초). 1초 = 2박이라 쿼츠 초침은 2박마다, 반쪽 펄스(15번째 단)는 박마다."""
+노래: beats/s-watch 92bpm 14마디(36.5초). 실제 속도 구간(첫 장면·쿼츠·비교)은 slow를 박 길이로 계산해 진짜 1초 = 1초."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
@@ -13,12 +13,16 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120              # 쇼츠 배치: 장면 위 끝(최종 px). 중요한 그림은 원본 y 160~400
 REAL_PERIOD = 0.25          # 밸런스 한 번 왕복(4Hz) = 똑·딱 두 번
-CYCLE_BEATS = 2             # slow=1이면 왕복 한 번이 2박(똑 = 1박) → 1/4 속도
+CYCLE_BEATS = 2             # slow=1이면 왕복 한 번이 2박(똑 = 1박) → 92bpm에서 약 1/5 속도
+BPM = 92                    # 노래 beats/s-watch
+BEAT = 60 / BPM
+SLOW_REAL = REAL_PERIOD / (BEAT * CYCLE_BEATS)   # 왕복 한 번 = 0.25초(진짜 속도)
+SLOW_1S = 1.0 / (BEAT * CYCLE_BEATS)             # 한 사이클 = 1초(쿼츠 펄스·비교 화면 효과음이 1초에 맞게)
 
 TC = {'mech': (176, 120, 40), 'esc': (40, 120, 200), 'bal': (200, 70, 60), 'hs': (60, 90, 190),
       'q': (40, 150, 120), 'ic': (110, 80, 190), 'motor': (200, 90, 40)}
 SEGMENTS = [
-    dict(id='real', bars=1, slow=0.25, label='실제 속도', sub='기계식 시계 · 28,800진동/시',
+    dict(id='real', bars=1, slow=SLOW_REAL, label='실제 속도', sub='기계식 시계 · 28,800진동/시',
          caps=[(0, '시계는 1초를', '어떻게 알까?', 'How does a watch know a second?')]),
     dict(id='esc', bars=4, slow=1, no_snap=True, sub='탈진기 확대 · 똑 한 번 = 1박',
          caps=[(0, '태엽 힘만 있으면', '바퀴가 한 번에 풀린다', 'A spring alone would spin out'),
@@ -32,14 +36,14 @@ SEGMENTS = [
                (4, '4번 바퀴는 1분에 1바퀴,', '그 축이 바로 초침', '4th wheel: one turn a minute')],
          tags=[(0, 2, '1 태엽통|BARREL', TC['mech']), (2, 4, '2 센터 바퀴|CENTER WHEEL', TC['mech']),
                (4, 6, '3·4번 바퀴|3RD · 4TH WHEEL', TC['mech']), (6, 8, '탈진바퀴|ESCAPE WHEEL', TC['esc'])]),
-    dict(id='quartz', bars=4, slow=1, label='실제 속도', sub='쿼츠 시계 · 수정 진동자',
+    dict(id='quartz', bars=4, slow=SLOW_1S, label='실제 속도', sub='쿼츠 시계 · 수정 진동자',
          caps=[(0, '반전! 쿼츠 시계 속 수정은', '1초에 32,768번 떤다', 'Twist: quartz shakes 32,768×/s'),
                (4, '반으로, 또 반으로…', '15번 나누면 딱 1번', 'Halve it 15 times: 1 per second'),
                (8, '1초마다 전기 한 번,', '모터가 반 바퀴', 'One pulse a second: half a turn'),
                (12, '그래서 쿼츠 초침은', '1초에 한 칸 뚝', 'So the hand jumps once a second')],
          tags=[(0, 4, '수정 진동자|QUARTZ CRYSTAL', TC['q']), (4, 8, '나누기 회로 (반씩 15번)|DIVIDER IC', TC['ic']),
                (8, 12, '코일 + 스테퍼 모터|COIL + STEPPER', TC['motor']), (12, 16, '초침 6°|SECOND HAND', TC['motor'])]),
-    dict(id='compare', bars=3, slow=1, label='실제 속도', sub='위 기계식 · 아래 쿼츠',
+    dict(id='compare', bars=3, slow=SLOW_1S, label='실제 속도', sub='위 기계식 · 아래 쿼츠',
          caps=[(0, '스르륵 가면 기계식,', '뚝뚝 끊기면 쿼츠', 'Sweep = mechanical, jump = quartz'),
                (4, '기계식은 하루 몇 초,', '쿼츠는 한 달 ±15초', 'Secs a day vs ±15 s a month'),
                (8, '1초는 결국', '떨림을 세는 것', 'A second is counted vibrations')]),
@@ -738,16 +742,19 @@ ESHOT = {
     'fork': oshot((POS['P'][0], POS['P'][1] + 2.8, 0.0), 0, 14.4775, 6.5),
     'hs': oshot((POS['B'][0], POS['B'][1] + 1.15, 0.0), 0, 14.4775, 9.0),
 }
+def smix(A, B, k):
+    """두 샷 사이를 smoothstep(천천히 시작·천천히 멈춤)으로. k는 0~1 직선."""
+    e = ease(k)
+    return (tuple(lerp(A[0], B[0], e)), tuple(lerp(A[1], B[1], e)), float(lerp(A[2], B[2], e)))
+MOVE_B = 2   # 장면 안 카메라 이동 = 2박(박에서 시작해 2박 뒤 박에서 멈춤)
+
 def cam_esc(cx):
     u, b = cx.u, cx.beat
-    if u < b: return cam_blend(SHOT['real'], SHOT['esc'], 1 - (1 - u / b) ** 3)
     order = ['esc', 'fork', 'esc', 'hs']
     i = min(3, int(u / (4 * b)))
-    if i > 0 and u - 4 * b * i < b * 0.75:
-        return cam_blend(ESHOT[order[i - 1]], ESHOT[order[i]], 1 - (1 - (u - 4 * b * i) / (b * 0.75)) ** 3)
-    if u > cx.seg_len - 0.6 * b:   # 끝: 전체 무브먼트로 빠짐(다음 구간과 이어짐)
-        return cam_blend(ESHOT['hs'], SHOT['train'], 1 - (1 - (u - (cx.seg_len - 0.6 * b)) / (0.6 * b)) ** 3)
-    sh = drift(ESHOT[order[i]], cx.t, 0.1, 0.07); return Cam(*sh[:2], fov=sh[2])
+    if i == 0: sh = smix(SHOT['real'], ESHOT['esc'], u / (MOVE_B * b))      # 전체 시계에서 탈진기로 미끄러져 들어감
+    else: sh = smix(ESHOT[order[i - 1]], ESHOT[order[i]], (u - 4 * b * i) / (MOVE_B * b))
+    sh = drift(sh, cx.t, 0.1, 0.07); return Cam(*sh[:2], fov=sh[2])
 
 def draw_esc(cx):
     cam = cam_esc(cx)
@@ -783,9 +790,8 @@ def cam_quartz(cx):
     u, b = cx.u, cx.beat
     order = ['q1', 'q2', 'q3', 'q4']
     i = min(3, int(u / (4 * b)))
-    if i > 0 and u - 4 * b * i < b * 0.75:
-        return cam_blend(QSHOT[order[i - 1]], QSHOT[order[i]], 1 - (1 - (u - 4 * b * i) / (b * 0.75)) ** 3)
-    sh = drift(QSHOT[order[i]], cx.t, 0.1, 0.08); return Cam(*sh[:2], fov=sh[2])
+    sh = QSHOT[order[i]] if i == 0 else smix(QSHOT[order[i - 1]], QSHOT[order[i]], (u - 4 * b * i) / (3 * b))   # 쿼츠 칸 이동은 길어서 3박
+    sh = drift(sh, cx.t, 0.1, 0.08); return Cam(*sh[:2], fov=sh[2])
 
 def divider_strip(img, t, y=404):
     """15단 나누기: 왼쪽 32,768Hz → 오른쪽 1Hz. 칸마다 반으로."""
@@ -822,14 +828,15 @@ def draw_quartz(cx):
     # 펄스 길: 수정 → IC → 코일 (박마다 노란 점이 달림)
     since = t % b
     S = proj(cam, [[*QP['XT'], XT_Z + 0.3], [*QP['IC'], 1.2], [QP['COIL'][0] - 3.2, QP['COIL'][1], 2.8], [*QP['ROT'], 2.4], [*QP['S'], 4.3]])
-    if since < 0.25:
-        kk = since / 0.25
-        if u >= 4 * b and (t % 1.0) < 0.25 + 1e-6:
+    if since < 0.25 or (t % 1.0) < 0.25:
+        kk = since / 0.25 if since < 0.25 else 1.0
+        if u >= 4 * b and (t % 1.0) < 0.25 + 1e-6:   # 1초 펄스(박과 따로, 실제 1초마다)
+            kk1 = (t % 1.0) / 0.25
             a, c = S[1], S[2]
-            px, py = a[0] + (c[0] - a[0]) * kk, a[1] + (c[1] - a[1]) * kk
+            px, py = a[0] + (c[0] - a[0]) * kk1, a[1] + (c[1] - a[1]) * kk1
             if 3 <= px < 266 and 3 <= py < 476:
                 img[int(py) - 2:int(py) + 3, int(px) - 2:int(px) + 3] = INK; img[int(py) - 1:int(py) + 2, int(px) - 1:int(px) + 2] = hx('fee761')
-        star(img, S[1][0], S[1][1], kk, col=hx('b55088'), r1=8)
+        if since < 0.25: star(img, S[1][0], S[1][1], kk, col=hx('b55088'), r1=8)
     # 수정 떨림 표시(양옆 작은 물결) + 박마다 소리굽쇠 끝 반짝
     xs, ys = S[0]
     if u < 4 * b and since < 0.2:

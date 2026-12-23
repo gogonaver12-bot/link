@@ -1,73 +1,206 @@
 {
-  "id": "ep030-wing",
-  "topic": "비행기 날개는 왜 접혔다 펴질까 (슬랫·플랩·스포일러)",
-  "group": "하늘 속",
-  "series": "원리 #30 · 하늘 속",
-  "episode_module": "ep3_wing",
-  "song": {
-    "bpm": 120.0,
-    "bars": 14,
-    "style": "bright",
-    "seed": 264,
-    "use_shared_beat": true,
-    "from": "beats/f-wing"
+ "id": "ep030-wing",
+ "topic": "비행기 날개는 왜 접혔다 펴질까 (슬랫·플랩·스포일러)",
+ "group": "하늘 속",
+ "series": "원리 #30 · 하늘 속",
+ "episode_module": "ep3_wing",
+ "song": {
+  "bpm": 91,
+  "bars": 14,
+  "style": "bright",
+  "seed": 264,
+  "use_shared_beat": true,
+  "from": "beats/s-wing"
+ },
+ "thumb": {
+  "frame": 702,
+  "line1": "날개가 변신?",
+  "line2": "양력 1/10"
+ },
+ "title": "비행기 날개는 왜 착륙 때 펴질까? 양력 1/10 | 원리 #30",
+ "description": [
+  "다음 원리: 눈은 초점을 어떻게 맞출까?",
+  "",
+  "A320급 여객기 날개를 트랙이 지나는 자리에서 잘라 봤어요. 기준 단면은 평균 시위 4.29m, 두께 약 12%.",
+  "순항은 약 450노트(시속 약 830km), 착륙 접근은 약 137노트(시속 약 254km). 속도가 1/3.3이 되면 양력(½ρv²SC)은 속도 제곱이라 1/10.8로 줄어요.",
+  "낮은 하늘 공기는 순항 고도(약 1만 m)보다 약 3.2배 진해서 일부를 메워 주지만, 그래도 약 3.3배가 모자랍니다. 그 몫을 날개가 직접 커지고(면적 S) 더 휘어서(양력계수 CL) 채워요.",
+  "① 앞전 슬랫: 휜 트랙(톱니 랙)을 피니언 기어가 돌려 앞·아래로 원호를 그리며 나와요. 레버 1에서 18°, 2·3에서 22°, FULL에서 27°.",
+  "② 파울러 플랩: 전동축이 돌리는 볼스크루(나사)가 트랙 위 캐리지를 밀어, 플랩이 먼저 뒤로 빠지고(면적) 다음에 꺾여요(휨). 레버 1+F 10°, 2 15°, 3 20°, FULL 40°.",
+  "③ 반전: 슬랫·플랩 사이 틈(슬롯)은 실수가 아니에요. 아래의 센 바람이 틈으로 빠져 윗면을 따라 흐르며 공기가 날개에서 떨어지는(실속) 것을 늦춥니다.",
+  "④ 착지하면 윗면 스포일러 5장이 벌떡 서서 양력을 버려요. 그래야 무게가 바퀴에 실려 브레이크가 잘 들어요.",
+  "",
+  "HOW AIRLINER HIGH-LIFT DEVICES WORK",
+  "At 1/3 of cruise speed a wing makes about 1/10 of the lift. Slats roll forward and down on curved racks, Fowler flaps are pushed back and down by ball screws on tracks, adding area and camber; the slots between them keep the airflow attached. After touchdown 5 spoilers per wing pop up to dump lift.",
+  "",
+  "A320 공개 자료 비율로 그렸지만 단면 모양·트랙 위치·기구는 이해를 돕기 위해 단순화했습니다. Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "A320-200: 날개 면적 122.4m², 평균 공력 시위(MAC) 4.29m, 1/4시위 후퇴각 25°, 최대 착륙 무게 64,500kg, 접근 속도 134노트",
+   "source": "https://booksite.elsevier.com/9780340741528/appendices/data%2Da/table-1/table.htm",
+   "calc": null
   },
-  "thumb": {
-    "frame": 532,
-    "line1": "날개가 변신?",
-    "line2": "양력 1/10"
+  {
+   "claim": "A320: 접근 속도 137노트, 순항 450노트(마하 0.79), 날개폭 35.8m",
+   "source": "https://skybrary.aero/aircraft/a320",
+   "calc": null
   },
-  "title": "비행기 날개는 왜 착륙 때 펴질까? 양력 1/10 | 원리 #30",
-  "description": [
-    "다음 원리: 눈은 초점을 어떻게 맞출까?",
-    "",
-    "A320급 여객기 날개를 트랙이 지나는 자리에서 잘라 봤어요. 기준 단면은 평균 시위 4.29m, 두께 약 12%.",
-    "순항은 약 450노트(시속 약 830km), 착륙 접근은 약 137노트(시속 약 254km). 속도가 1/3.3이 되면 양력(½ρv²SC)은 속도 제곱이라 1/10.8로 줄어요.",
-    "낮은 하늘 공기는 순항 고도(약 1만 m)보다 약 3.2배 진해서 일부를 메워 주지만, 그래도 약 3.3배가 모자랍니다. 그 몫을 날개가 직접 커지고(면적 S) 더 휘어서(양력계수 CL) 채워요.",
-    "① 앞전 슬랫: 휜 트랙(톱니 랙)을 피니언 기어가 돌려 앞·아래로 원호를 그리며 나와요. 레버 1에서 18°, 2·3에서 22°, FULL에서 27°.",
-    "② 파울러 플랩: 전동축이 돌리는 볼스크루(나사)가 트랙 위 캐리지를 밀어, 플랩이 먼저 뒤로 빠지고(면적) 다음에 꺾여요(휨). 레버 1+F 10°, 2 15°, 3 20°, FULL 40°.",
-    "③ 반전: 슬랫·플랩 사이 틈(슬롯)은 실수가 아니에요. 아래의 센 바람이 틈으로 빠져 윗면을 따라 흐르며 공기가 날개에서 떨어지는(실속) 것을 늦춥니다.",
-    "④ 착지하면 윗면 스포일러 5장이 벌떡 서서 양력을 버려요. 그래야 무게가 바퀴에 실려 브레이크가 잘 들어요.",
-    "",
-    "HOW AIRLINER HIGH-LIFT DEVICES WORK",
-    "At 1/3 of cruise speed a wing makes about 1/10 of the lift. Slats roll forward and down on curved racks, Fowler flaps are pushed back and down by ball screws on tracks, adding area and camber; the slots between them keep the airflow attached. After touchdown 5 spoilers per wing pop up to dump lift.",
-    "",
-    "A320 공개 자료 비율로 그렸지만 단면 모양·트랙 위치·기구는 이해를 돕기 위해 단순화했습니다. Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {"claim": "A320-200: 날개 면적 122.4m², 평균 공력 시위(MAC) 4.29m, 1/4시위 후퇴각 25°, 최대 착륙 무게 64,500kg, 접근 속도 134노트", "source": "https://booksite.elsevier.com/9780340741528/appendices/data%2Da/table-1/table.htm", "calc": null},
-    {"claim": "A320: 접근 속도 137노트, 순항 450노트(마하 0.79), 날개폭 35.8m", "source": "https://skybrary.aero/aircraft/a320", "calc": null},
-    {"claim": "A320 플랩 레버: 1 = 슬랫 18°/플랩 0·10°, 2 = 22°/15°, 3 = 22°/20°, FULL = 27°/40°", "source": "https://docs.flybywiresim.com/pilots-corner/a32nx-briefing/flight-deck/pedestal/flaps/", "calc": null},
-    {"claim": "A320 한쪽 날개: 앞전 슬랫 5조각, 파울러 플랩 2조각, 플랩 앞 스포일러 5장", "source": "https://airvectors.net/ava320.html", "calc": null},
-    {"claim": "플랩을 뒤로, 슬랫을 앞으로 내면 날개 면적이 커지고, 앞뒤를 숙이면 휨(캠버)이 커져 양력이 늘어난다. 착지 후 윗면 스포일러를 세워 양력을 줄인다", "source": "https://www.grc.nasa.gov/www/k-12/airplane/aflap.html", "calc": null},
-    {"claim": "에어버스 고양력 장치: 중앙 유압 동력장치(PCU) → 기계식 전동축 → 액추에이터가 플랩을 트랙 위로 움직임", "source": "https://trimis.ec.europa.eu/system/files/project/documents/20121030_122633_15453_Advanced_High_Lift_System_Architecture_with_Distributed_Electrical_Flap_Actuation.pdf", "calc": null},
-    {"claim": "접근 속도는 순항의 약 1/3.3", "source": "계산", "calc": "450/137"},
-    {"claim": "양력은 속도 제곱 → 1/10.8", "source": "계산", "calc": "(450/137)**2"},
-    {"claim": "순항 고도 35,000ft(10,668m) 공기 밀도(표준 대기) 약 0.38kg/m³", "source": "계산", "calc": "1.225*(1-2.25577e-5*10668)**4.2559"},
-    {"claim": "해면 공기는 순항 고도보다 약 3.2배 진하다", "source": "계산", "calc": "1.225/(1.225*(1-2.25577e-5*10668)**4.2559)"},
-    {"claim": "그래도 모자라는 몫(S×CL을 키워야 할 배수) 약 3.3배", "source": "계산", "calc": "(450/137)**2/(1.225/(1.225*(1-2.25577e-5*10668)**4.2559))"},
-    {"claim": "착륙 접근 양력계수 CL ≈ 1.7 (64,500kg, 137노트, 122.4m², 해면)", "source": "계산", "calc": "64500*9.81/(0.5*1.225*(137*0.514444)**2*122.4)"},
-    {"claim": "순항 양력계수 CL ≈ 0.5 (같은 무게, 450노트, 35,000ft)", "source": "계산", "calc": "64500*9.81/(0.5*0.3796*(450*0.514444)**2*122.4)"},
-    {"claim": "450노트 = 시속 약 833km", "source": "계산", "calc": "450*1.852"},
-    {"claim": "137노트 = 시속 약 254km", "source": "계산", "calc": "137*1.852"},
-    {"claim": "공기가 시위 4.29m를 지나는 시간(137노트) 약 0.061초", "source": "계산", "calc": "4.29/(137*0.514444)"},
-    {"claim": "1/33 속도(공기가 시위 하나 지나는 데 2초 = 120bpm 한 마디)", "source": "계산", "calc": "2.0/(4.29/(137*0.514444))"},
-    {"claim": "1/66 속도(시위 하나에 4초 = 두 마디)", "source": "계산", "calc": "4.0/(4.29/(137*0.514444))"},
-    {"claim": "실제 속도 화면: 1박(0.5초)에 공기가 약 35m = 시위 약 8.2개", "source": "계산", "calc": "137*0.514444*0.5/4.29"}
-  ],
-  "tags": ["비행기날개", "플랩", "작동원리", "howitworks", "픽셀아트"],
-  "pinned_comment": "덤: A320 날개 한쪽에는 슬랫 5조각, 플랩 2조각, 스포일러 5장이 달려 있어요. 창가 자리에서 착륙할 때 날개가 쭉 늘어나는 걸 본 적 있나요? 👇",
-  "next": "눈은 초점을 어떻게 맞출까?",
-  "cut_sheet": [
-    {"segment": "real", "bars": "1 (0-1)", "camera": "앞 낮은 3/4(-45°/14.5°) 날개 토막 절개, 착륙 설정(슬랫 27°·플랩 40°), 기류가 실제 속도로 휙휙(1박 주기 반복)", "transition": "첫 프레임부터 움직임(제목 카드 없음)", "beat_accent": "박마다 슬랫 코 앞 별 + '휙'(whoosh), 뒤박 '쉭'"},
-    {"segment": "clean", "bars": "2 (1-3)", "camera": "정옆 낮은(0°/14.5°) 순항 설정 단면, 박마다 반 칸씩 옆걸음", "transition": "하드 컷(펼친 날개 → 접힌 날개)", "beat_accent": "앞 4박 부품 하나씩 별(슬랫·연료 상자·스포일러·플랩) + '쿵', 뒤 4박 속도계 바늘이 박마다 한 칸(450 → 137노트)"},
-    {"segment": "lift", "bars": "2 (3-5)", "camera": "앞 낮은 3/4(-45°/14.5°) 넓게, 박마다 살짝 밀어 들어감", "transition": "사운드 리드인(틱) 컷", "beat_accent": "앞 3박 계산판 한 줄씩(v ÷3.3 → ρ ×3.2), 뒤 4박 플랩 레버 한 칸씩(1 → 2 → 3 → FULL) + 양력 막대 박마다 자람 + '틱'"},
-    {"segment": "slat", "bars": "2 (5-7)", "camera": "앞전 확대 정면(0°/14.5°), 박마다 조금씩 줌 인, 피니언 확대경", "transition": "매치 컷(같은 슬랫에서 확대)", "beat_accent": "박마다 슬랫 한 칸(0→6→12→18→20→22→24.5→27°), 피니언 '딸깍' + 톱니 틱 2번, 짝수 박 clunk"},
-    {"segment": "flap", "bars": "2 (7-9)", "camera": "뒷전 확대 높은(0°/30°), 캐리지를 따라 옆걸음, 볼스크루 확대경", "transition": "하드 컷", "beat_accent": "박마다 플랩 한 칸(5→10→15→20→27→34→40°), 모터 buzz + 반박 clunk, 나사 줄무늬가 돎"},
-    {"segment": "gap", "bars": "2 (9-11)", "camera": "정옆 수평(0°/0°) 평면 단면, 배경 없이 기류만", "transition": "하드 컷 + 둘째 마디 첫 박 하드 컷(틈 막음 → 틈 열림)", "beat_accent": "첫 마디 박마다 소용돌이가 커지고 양력 막대가 줄어듦(약한 whoosh), 둘째 마디 박마다 틈 1·2에서 흰 바람 터짐 + 센 whoosh"},
-    {"segment": "spoil", "bars": "2 (11-13)", "camera": "앞 높은(-90°/30°) 날개 전체 평면 + 활주로, 6박부터 살짝 줌 인", "transition": "하드 컷 + 첫 박 화면이 '쿵' 내려앉음(바퀴 닿음)", "beat_accent": "박마다 스포일러 1장씩 벌떡(1/5 → 5/5) + hit, 뒤 3박 양력 막대 줄고 바퀴 누름 막대 자람"},
-    {"segment": "loop", "bars": "1 (13-14)", "camera": "첫 장면 구도(-45°/14.5°)로 돌아옴, 실제 속도 기류", "transition": "끝 1박이 첫 장면을 같은 위상으로 다시 재생(이음새 없는 반복)", "beat_accent": "앞 3박 구독·좋아요 판 딸깍, 끝 1박 첫 장면"}
-  ],
-  "crosscheck": {"facts": "대기(제미나이 wf-facts)", "calc": "make_package 계산 확인"}
+  {
+   "claim": "A320 플랩 레버: 1 = 슬랫 18°/플랩 0·10°, 2 = 22°/15°, 3 = 22°/20°, FULL = 27°/40°",
+   "source": "https://docs.flybywiresim.com/pilots-corner/a32nx-briefing/flight-deck/pedestal/flaps/",
+   "calc": null
+  },
+  {
+   "claim": "A320 한쪽 날개: 앞전 슬랫 5조각, 파울러 플랩 2조각, 플랩 앞 스포일러 5장",
+   "source": "https://airvectors.net/ava320.html",
+   "calc": null
+  },
+  {
+   "claim": "플랩을 뒤로, 슬랫을 앞으로 내면 날개 면적이 커지고, 앞뒤를 숙이면 휨(캠버)이 커져 양력이 늘어난다. 착지 후 윗면 스포일러를 세워 양력을 줄인다",
+   "source": "https://www.grc.nasa.gov/www/k-12/airplane/aflap.html",
+   "calc": null
+  },
+  {
+   "claim": "에어버스 고양력 장치: 중앙 유압 동력장치(PCU) → 기계식 전동축 → 액추에이터가 플랩을 트랙 위로 움직임",
+   "source": "https://trimis.ec.europa.eu/system/files/project/documents/20121030_122633_15453_Advanced_High_Lift_System_Architecture_with_Distributed_Electrical_Flap_Actuation.pdf",
+   "calc": null
+  },
+  {
+   "claim": "접근 속도는 순항의 약 1/3.3",
+   "source": "계산",
+   "calc": "450/137"
+  },
+  {
+   "claim": "양력은 속도 제곱 → 1/10.8",
+   "source": "계산",
+   "calc": "(450/137)**2"
+  },
+  {
+   "claim": "순항 고도 35,000ft(10,668m) 공기 밀도(표준 대기) 약 0.38kg/m³",
+   "source": "계산",
+   "calc": "1.225*(1-2.25577e-5*10668)**4.2559"
+  },
+  {
+   "claim": "해면 공기는 순항 고도보다 약 3.2배 진하다",
+   "source": "계산",
+   "calc": "1.225/(1.225*(1-2.25577e-5*10668)**4.2559)"
+  },
+  {
+   "claim": "그래도 모자라는 몫(S×CL을 키워야 할 배수) 약 3.3배",
+   "source": "계산",
+   "calc": "(450/137)**2/(1.225/(1.225*(1-2.25577e-5*10668)**4.2559))"
+  },
+  {
+   "claim": "착륙 접근 양력계수 CL ≈ 1.7 (64,500kg, 137노트, 122.4m², 해면)",
+   "source": "계산",
+   "calc": "64500*9.81/(0.5*1.225*(137*0.514444)**2*122.4)"
+  },
+  {
+   "claim": "순항 양력계수 CL ≈ 0.5 (같은 무게, 450노트, 35,000ft)",
+   "source": "계산",
+   "calc": "64500*9.81/(0.5*0.3796*(450*0.514444)**2*122.4)"
+  },
+  {
+   "claim": "450노트 = 시속 약 833km",
+   "source": "계산",
+   "calc": "450*1.852"
+  },
+  {
+   "claim": "137노트 = 시속 약 254km",
+   "source": "계산",
+   "calc": "137*1.852"
+  },
+  {
+   "claim": "공기가 시위 4.29m를 지나는 시간(137노트) 약 0.061초",
+   "source": "계산",
+   "calc": "4.29/(137*0.514444)"
+  },
+  {
+   "claim": "1/43 속도(공기가 시위 하나 지나는 데 2.64초 = 91bpm 한 마디)",
+   "source": "계산",
+   "calc": "(4*60/91)/(4.29/(137*0.514444))"
+  },
+  {
+   "claim": "1/87 속도(시위 하나에 5.27초 = 두 마디)",
+   "source": "계산",
+   "calc": "(8*60/91)/(4.29/(137*0.514444))"
+  },
+  {
+   "claim": "실제 속도 화면: 1박(0.659초)에 공기가 약 46m = 시위 약 10.8개",
+   "source": "계산",
+   "calc": "137*0.514444*(60/91)/4.29"
+  }
+ ],
+ "tags": [
+  "비행기날개",
+  "플랩",
+  "작동원리",
+  "howitworks",
+  "픽셀아트"
+ ],
+ "pinned_comment": "덤: A320 날개 한쪽에는 슬랫 5조각, 플랩 2조각, 스포일러 5장이 달려 있어요. 창가 자리에서 착륙할 때 날개가 쭉 늘어나는 걸 본 적 있나요? 👇",
+ "next": "눈은 초점을 어떻게 맞출까?",
+ "cut_sheet": [
+  {
+   "segment": "real",
+   "bars": "1 (0-1)",
+   "camera": "앞 낮은 3/4(-45°/14.5°) 날개 토막 절개, 착륙 설정(슬랫 27°·플랩 40°), 기류가 실제 속도로 휙휙(1박 주기 반복)",
+   "transition": "첫 프레임부터 움직임(제목 카드 없음)",
+   "beat_accent": "박마다 슬랫 코 앞 별 + '휙'(whoosh), 뒤박 '쉭'"
+  },
+  {
+   "segment": "clean",
+   "bars": "2 (1-3)",
+   "camera": "정옆 낮은(0°/14.5°) 순항 설정 단면, 박마다 반 칸씩 옆걸음",
+   "transition": "하드 컷(펼친 날개 → 접힌 날개)",
+   "beat_accent": "앞 4박 부품 하나씩 별(슬랫·연료 상자·스포일러·플랩) + '쿵', 뒤 4박 속도계 바늘이 박마다 한 칸(450 → 137노트)"
+  },
+  {
+   "segment": "lift",
+   "bars": "2 (3-5)",
+   "camera": "앞 낮은 3/4(-45°/14.5°) 넓게, 박마다 살짝 밀어 들어감",
+   "transition": "사운드 리드인(틱) 컷",
+   "beat_accent": "앞 3박 계산판 한 줄씩(v ÷3.3 → ρ ×3.2), 뒤 4박 플랩 레버 한 칸씩(1 → 2 → 3 → FULL) + 양력 막대 박마다 자람 + '틱'"
+  },
+  {
+   "segment": "slat",
+   "bars": "2 (5-7)",
+   "camera": "앞전 확대 정면(0°/14.5°), 박마다 조금씩 줌 인, 피니언 확대경",
+   "transition": "매치 컷(같은 슬랫에서 확대)",
+   "beat_accent": "박마다 슬랫 한 칸(0→6→12→18→20→22→24.5→27°), 피니언 '딸깍' + 톱니 틱 2번, 짝수 박 clunk"
+  },
+  {
+   "segment": "flap",
+   "bars": "2 (7-9)",
+   "camera": "뒷전 확대 높은(0°/30°), 캐리지를 따라 옆걸음, 볼스크루 확대경",
+   "transition": "하드 컷",
+   "beat_accent": "박마다 플랩 한 칸(5→10→15→20→27→34→40°), 모터 buzz + 반박 clunk, 나사 줄무늬가 돎"
+  },
+  {
+   "segment": "gap",
+   "bars": "2 (9-11)",
+   "camera": "정옆 수평(0°/0°) 평면 단면, 배경 없이 기류만",
+   "transition": "하드 컷 + 둘째 마디 첫 박 하드 컷(틈 막음 → 틈 열림)",
+   "beat_accent": "첫 마디 박마다 소용돌이가 커지고 양력 막대가 줄어듦(약한 whoosh), 둘째 마디 박마다 틈 1·2에서 흰 바람 터짐 + 센 whoosh"
+  },
+  {
+   "segment": "spoil",
+   "bars": "2 (11-13)",
+   "camera": "앞 높은(-90°/30°) 날개 전체 평면 + 활주로, 6박부터 살짝 줌 인",
+   "transition": "하드 컷 + 첫 박 화면이 '쿵' 내려앉음(바퀴 닿음)",
+   "beat_accent": "박마다 스포일러 1장씩 벌떡(1/5 → 5/5) + hit, 뒤 3박 양력 막대 줄고 바퀴 누름 막대 자람"
+  },
+  {
+   "segment": "loop",
+   "bars": "1 (13-14)",
+   "camera": "첫 장면 구도(-45°/14.5°)로 돌아옴, 실제 속도 기류",
+   "transition": "끝 1박이 첫 장면을 같은 위상으로 다시 재생(이음새 없는 반복)",
+   "beat_accent": "앞 3박 구독·좋아요 판 딸깍, 끝 1박 첫 장면"
+  }
+ ],
+ "crosscheck": {
+  "facts": "대기(제미나이 wf-facts)",
+  "calc": "make_package 계산 확인"
+ }
 }

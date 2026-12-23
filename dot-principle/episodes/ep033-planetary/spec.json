@@ -5,12 +5,12 @@
  "series": "자동차 속",
  "episode_module": "ep3_planetary",
  "song": {
-  "bpm": 120.0,
+  "bpm": 84.0,
   "bars": 14,
   "style": "drive",
   "seed": 781,
   "use_shared_beat": true,
-  "from": "beats/f-planetary"
+  "from": "beats/s-planetary"
  },
  "thumb": {
   "frame": 270,
@@ -91,9 +91,9 @@
    "calc": null
   },
   {
-   "claim": "느린 화면 1/83 속도 (태양 0.8바퀴 = 4박, 120bpm, 입력 2,000rpm)",
+   "claim": "느린 화면 1/119 속도 (태양 0.8바퀴 = 4박, 84bpm, 입력 2,000rpm)",
    "source": "계산",
-   "calc": "(4*60/120)/(0.8*60/2000)"
+   "calc": "(4*60/84)/(0.8*60/2000)"
   }
  ],
  "tags": [

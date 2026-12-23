@@ -2,12 +2,43 @@
 팬 지름 1,980mm(78인치) · 팬 날개 18장 · 바이패스비 11:1 · 전체 압력비 40:1 · 저압 압축기 3단 · 고압 압축기 10단 ·
 연소실(연료 노즐 19개) · 고압 터빈 2단 · 저압 터빈 7단 · 길이 3,328mm · 저압축 3,894rpm · 고압축 19,391rpm(약 5배).
 축은 x(왼쪽 = 공기 들어옴, 오른쪽 = 배기), 축 중심 y=z=0. 절개는 z>0 반쪽을 잘라냄.
-비트 beats/f-jet 136bpm 16마디. CYCLE_BEATS=4 & slow=1: 팬 한 바퀴 = 한 마디(3,894rpm의 1/115).
+비트 beats/s-jet 96bpm 16마디. CYCLE_BEATS=4 & slow=1: 팬 한 바퀴 = 한 마디(3,894rpm의 1/162).
 이 편만의 것: 박마다 '공기 한 덩이'가 한 칸씩 뛰며 눌리고(작아짐) 불붙고(커짐) 빠져나감, 부품 소개는 절개면이 박마다 뒤로 밀려나며 잘림."""
 import numpy as np, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pix3d import *
 from lab3d import *
+
+# ---------- 카메라 연속 이동(장면 안) ----------
+def _grid_dir(d):
+    """도트 카메라처럼 방향을 45° 방위·3단 고도에 맞춘 (방위, 고도)."""
+    L = float(np.linalg.norm(d)); yaw = math.atan2(d[0], d[2]); el = math.asin(max(-1.0, min(1.0, d[1] / L)))
+    yaw = float(YAWS[np.argmin(np.abs(((YAWS - yaw + math.pi) % (2 * math.pi)) - math.pi))]); el = float(ELEVS[np.argmin(np.abs(ELEVS - el))])
+    return yaw, el, L
+def _snap_ortho(sh, H=480):
+    L = float(np.linalg.norm(np.asarray(sh[0], float) - np.asarray(sh[1], float)))
+    o = L * math.tan(math.radians(sh[2]) / 2); ppu = max(0.5, round((H / 2) / o * 2) / 2)
+    return (H / 2) / ppu
+def glide_cam(a, b, k):
+    """shot a→b를 smoothstep으로 천천히 시작·끝나게 이동. 끝점은 원래 도트 카메라(각도·칸 맞춤),
+    중간은 방위·고도·확대를 연속으로(각도 맞춤 없이) 돌려서 화면이 한 번에 뛰지 않게."""
+    e = ease(k)
+    if e <= 1e-4: return Cam(a[0], a[1], fov=a[2])
+    if e >= 1 - 1e-4: return Cam(b[0], b[1], fov=b[2])
+    ta, tb = np.asarray(a[1], float), np.asarray(b[1], float)
+    ya, ea, la = _grid_dir(np.asarray(a[0], float) - ta); yb, eb, lb = _grid_dir(np.asarray(b[0], float) - tb)
+    yaw = ya + (((yb - ya + math.pi) % (2 * math.pi)) - math.pi) * e; el = ea + (eb - ea) * e
+    d = np.array([math.sin(yaw) * math.cos(el), math.sin(el), math.cos(yaw) * math.cos(el)])
+    tg = ta + (tb - ta) * e; L = la + (lb - la) * e
+    oa, ob = _snap_ortho(a), _snap_ortho(b)
+    return Cam(tg + d * L, tg, ortho=math.exp(math.log(oa) + (math.log(ob) - math.log(oa)) * e), snap=False)
+def mv_beats(cx):
+    """장면 안 카메라 이동 길이(박): 최소 0.8초, 박에서 박까지."""
+    return max(1, math.ceil(0.8 / cx.beat - 1e-9))
+def path_smooth(keys, x, w=2.0, n=21):
+    """박마다 정한 카메라 자리(keys[i] = i박째)를 꺾은선으로 잇고 w박 폭으로 고르게 평균 → 끊김 없이 흐르는 이동."""
+    K = np.asarray(keys, float); K = K.reshape(len(K), -1); xs = np.linspace(x - w / 2, x + w / 2, n); ii = np.arange(len(K))
+    return np.array([np.interp(xs, ii, K[:, j]).mean() for j in range(K.shape[1])])
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
@@ -18,8 +49,8 @@ RPM_LP = 3894.0                  # 팬(저압축) 최대 rpm
 RPM_HP = 19391.0                 # 고압축 최대 rpm
 HP_RATIO = 5.0                   # 19,391/3,894 = 4.98
 REAL_PERIOD = 60 / RPM_LP        # 팬 한 바퀴 = 0.0154초
-CYCLE_BEATS = 4                  # slow=1이면 팬 한 바퀴가 한 마디 → 1/115 속도
-BPM = 136.0
+CYCLE_BEATS = 4                  # slow=1이면 팬 한 바퀴가 한 마디 → 1/162 속도
+BPM = 96.0
 BEAT = 60 / BPM
 
 TC = {'fan': (47, 109, 184), 'lpc': (58, 120, 160), 'hpc': (18, 120, 170), 'comb': (210, 80, 40), 'hpt': (190, 74, 47),
@@ -444,6 +475,11 @@ def shot_move(sh, d):
 def zoom_shot(sh, f):
     return (sh[0], sh[1], 2 * math.degrees(math.atan(math.tan(math.radians(sh[2]) / 2) * f)))
 def camof(sh): return Cm(sh[0], sh[1], sh[2])
+def us(sh): return (tuple(np.asarray(sh[0], float) * US), tuple(np.asarray(sh[1], float) * US), sh[2])
+def gcm(a, b, k):
+    """Cm 단위로 a→b 연속 이동(smoothstep, 끝점은 원래 도트 카메라)."""
+    return glide_cam(us(a), us(b), k)
+def sdb(cx): return cx.u / cx.beat   # 카메라용 매끈한 박(박 강세로 몰리지 않음)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float) * US); return float(s[0]), float(s[1])
 
@@ -695,7 +731,7 @@ def draw_parts(cx):
     B = gbeat(cx); db = B - SEG_B0['parts']; k = min(7, int(db)); f = db - k
     xs = PARTS_XS[k] if k == 0 else PARTS_XS[k - 1] + (PARTS_XS[k] - PARTS_XS[k - 1]) * eo(f, 3.0)
     thL = fan_angle(cx)
-    sh = shot_move(SHOT['side'], ((k - 3.5) * 60.0, 0, 0))
+    sh = shot_move(SHOT['side'], ((min(7.0, max(0.0, sdb(cx) - 0.5)) - 3.5) * 60.0, 0, 0))   # 박마다 툭 대신 일정하게 천천히 옆으로
     cam = camof(sh)
     ms = engine(cx, thL, xs=xs)
     fr = rend(ms, cam); bg_dots(fr, B)
@@ -726,8 +762,7 @@ def draw_parts(cx):
 def draw_suck(cx):
     B = gbeat(cx); db = B - SEG_B0['suck']; k = min(7, int(db)); a = accent(cx)
     thL = fan_angle(cx)
-    sh = zoom_shot(SHOT['fan'], 1.0 - 0.04 * min(k, 4))
-    cam = camof(sh)
+    cam = gcm(SHOT['fan'], zoom_shot(SHOT['fan'], 0.84), sdb(cx) / 4)   # 박마다 4%씩 툭 대신 0~4박 동안 천천히 다가감
     ms = engine(cx, thL)
     fr = rend(ms, cam); bg_dots(fr, B)
     clock = B / 10.0
@@ -768,7 +803,8 @@ def draw_squeeze(cx):
     # 덩이 위치(저압 압축기 끝 → 고압 압축기 10단을 8박에): 카메라도 박마다 한 칸 따라감
     st = [560, 700] + [HPC_PTS[i] for i in (1, 3, 4, 5, 6, 7, 9)]
     px = st[k] + (st[k + 1] - st[k]) * eo(f, 3.0)
-    sh = shot_move(SHOT['hpc'], ((px - 1000) * 0.35, 0, 0))
+    pc = float(path_smooth(st, sdb(cx))[0])   # 카메라는 덩이를 박마다 툭 따라가지 않고 2박 폭으로 고르게 따라감
+    sh = shot_move(SHOT['hpc'], ((pc - 1000) * 0.35, 0, 0))
     cam = camof(sh)
     ms = engine(cx, thL)
     fr = rend(ms, cam); bg_dots(fr, B)
@@ -808,8 +844,7 @@ def draw_squeeze(cx):
 def draw_bang(cx):
     B = gbeat(cx); db = B - SEG_B0['bang']; k = min(7, int(db)); f = db - k; a = accent(cx)
     thL = fan_angle(cx)
-    sh = zoom_shot(SHOT['comb'], 1.0 - 0.03 * min(k, 5))
-    cam = camof(sh)
+    cam = gcm(SHOT['comb'], zoom_shot(SHOT['comb'], 0.85), sdb(cx) / 5)   # 박마다 3%씩 툭 대신 0~5박 동안 천천히
     ms = engine(cx, thL)
     fr = rend(ms, cam); bg_dots(fr, B)
     P, stg, s = gas_core(B / 16.0, 200); sel = (P[:, 0] > 1100) & (P[:, 0] < 2000); draw_gas(fr, P[sel], CORE_COL[stg[sel]], 2)
@@ -832,11 +867,7 @@ def draw_bang(cx):
 def draw_blow(cx):
     B = gbeat(cx); db = B - SEG_B0['blow']; k = min(7, int(db)); f = db - k; a = accent(cx)
     thL = fan_angle(cx)
-    if db < 4: sh = SHOT['turb']
-    else:
-        e = eo(db - 4, 2.0)
-        sh = (tuple(lerp(SHOT['turb'][0], SHOT['shafts'][0], e)), tuple(lerp(SHOT['turb'][1], SHOT['shafts'][1], e)), float(lerp(SHOT['turb'][2], SHOT['shafts'][2], e)))
-    cam = camof(sh)
+    cam = gcm(SHOT['turb'], SHOT['shafts'], (sdb(cx) - 4) / mv_beats(cx))   # 4박부터 2박 동안 천천히 물러남
     ms = engine(cx, thL)
     fr = rend(ms, cam); bg_dots(fr, B)
     P, stg, s = gas_core(B / 8.0, 200); sel = P[:, 0] > 1300; draw_gas(fr, P[sel], CORE_COL[stg[sel]], 2)
@@ -868,9 +899,7 @@ def draw_blow(cx):
 def draw_twist(cx):
     B = gbeat(cx); db = B - SEG_B0['twist']; k = min(11, int(db)); f = db - k; a = accent(cx)
     thL = fan_angle(cx)
-    if db < 8: sh = SHOT['wide']
-    else: sh = SHOT['tip']
-    cam = camof(sh)
+    cam = gcm(SHOT['wide'], SHOT['tip'], (sdb(cx) - 8) / mv_beats(cx))   # 8박부터 2박 동안 천천히 날개 끝으로
     ms = engine(cx, thL)
     fr = rend(ms, cam); bg_dots(fr, B)
     clock = B / 4.0

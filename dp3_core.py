@@ -105,14 +105,38 @@ def ptextlayer(items, W=None, H=None):
     a = np.asarray(im).repeat(SC, 0).repeat(SC, 1).astype(float)
     return a[..., :3], a[..., 3] > 110
 
+
+GLIDE_S = float(os.environ.get('DP_GLIDE', '0.8'))   # 장면 사이 확대 넘어가기 길이(초). 0이면 예전처럼 바로 컷
+_BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], float) / 16 + 1 / 32
+def _zoom(a, z, cy=0.5, cx=0.5):
+    """원본 도트 그림을 가운데 기준 z배 확대(가장 가까운 칸, z>=1)."""
+    if z <= 1.0001: return a
+    H, W = a.shape[:2]; h, w = H / z, W / z
+    y0 = (H - h) * cy; x0 = (W - w) * cx
+    ys = np.clip((y0 + (np.arange(H) + 0.5) * h / H).astype(int), 0, H - 1)
+    xs = np.clip((x0 + (np.arange(W) + 0.5) * w / W).astype(int), 0, W - 1)
+    return a[ys][:, xs]
+import re as _re0
+def new_shot(a, b):
+    """구간 a→b가 다른 장면인가: id 끝 숫자만 다르거나 b에 cont=True면 같은 장면."""
+    if b.get('cont'): return False
+    return _re0.sub(r'\d+$', '', str(a.get('id', ''))) != _re0.sub(r'\d+$', '', str(b.get('id', '')))
+def glide_mix(prev, new, p):
+    """이전 장면은 점점 확대되며 사라지고, 새 장면은 살짝 확대된 상태에서 제자리로(도트 디더로 섞음)."""
+    p = min(1.0, max(0.0, p)); e = p * p * (3 - 2 * p)
+    a = _zoom(prev, 1 + 0.9 * e); b = _zoom(new, 1.3 - 0.3 * e)
+    H, W = new.shape[:2]
+    th = np.tile(_BAYER, (H // 4 + 1, W // 4 + 1))[:H, :W]
+    return np.where((th < e)[..., None], b, a)
+
 def tw(s, f):
     return ImageDraw.Draw(Image.new('L', (1, 1))).textlength(s, font=f)
 
 class Episode3(Episode):
-    def frame(self, fi, state):
-        t = fi / FPS
+    def _scene(self, t, fi, state):
+        """시각 t의 장면(원본 270x480)과 문맥. 끝 한 박은 첫 장면으로 이어짐."""
         i, s, u, ph, cyc, mt = self.mech(t)
-        loop = False
+        loop = False; t_scene = t
         if SHORTS:
             # 끝 한 박은 첫 장면(같은 위상)으로 돌아가 다시 재생될 때 이음새 없이 이어지게
             s0 = self.segs[0]; C = self.cyc_len(s0); L0 = s0['t1'] - s0['t0']
@@ -128,13 +152,35 @@ class Episode3(Episode):
             wf = 1 - (1 - f) ** SNAP_POW
             t_w = min(s["t1"] - 1e-6, s["t0"] + (k + wf) * self.beat)
             i, s, _, ph, cyc, mt = self.mech(t_w)
-        cx = Ctx(); cx.t = t_scene if loop else t; cx.seg = s; cx.si = i; cx.u = u; cx.ph = ph; cx.cyc = cyc; cx.mt = mt
+        cx = Ctx(); cx.t = t_scene; cx.seg = s; cx.si = i; cx.u = u; cx.ph = ph; cx.cyc = cyc; cx.mt = mt
         cx.beat = self.beat; cx.seg_len = s['t1'] - s['t0']; cx.dt_cyc = (1 / FPS) / self.cyc_len(s)
         cx.state = state; cx.beat_since = (t % self.beat); cx.beat_idx = int(t / self.beat + 1e-6)
         cx.ep = self; cx.tag_xy = None; cx.fi = fi
         nat = quantize(np.clip(np.asarray(self.m.draw3(cx), float), 0, 255).round())
-        # 박 치는 순간 장면이 1칸 툭 내려앉았다 돌아옴
-        if cx.beat_since < 2.5 / FPS: nat = np.vstack([nat[:1], nat[:-1]])
+        return nat, cx, s, i, u, loop
+
+    def _glide(self, t):
+        """장면이 바뀐 직후면 (이전 장면 시각, 진행 0~1). 참고 릴스처럼 컷 대신 확대하며 넘어가기."""
+        G = float(getattr(self.m, 'GLIDE_S', GLIDE_S))
+        if G <= 0: return None
+        t_loop = self.dur - self.beat
+        if SHORTS and t_loop <= t < t_loop + min(G, self.beat * 0.75):
+            return (t_loop - 1e-3, (t - t_loop) / min(G, self.beat * 0.75))
+        for j in range(1, len(self.segs)):
+            if not new_shot(self.segs[j - 1], self.segs[j]): continue   # 같은 장면을 둘로 나눈 구간(sync1→sync2)은 그대로 이어짐
+            b = self.segs[j]['t0']; g = min(G, 0.35 * (self.segs[j]['t1'] - b))
+            if b <= t < b + g: return (b - 1e-3, (t - b) / g)
+        return None
+
+    def frame(self, fi, state):
+        t = fi / FPS
+        nat, cx, s, i, u, loop = self._scene(t, fi, state)
+        gl = self._glide(t)
+        if gl:
+            nat_prev = self._scene(gl[0], fi, state)[0]
+            nat = glide_mix(nat_prev, nat, gl[1])
+        # 박 치는 순간 장면이 1칸 툭 내려앉았다 돌아옴(넘어가는 중엔 생략)
+        elif cx.beat_since < 2.5 / FPS: nat = np.vstack([nat[:1], nat[:-1]])
         return self.compose(nat, cx, s, i, u, loop)
 
     def cta_state(self, t):

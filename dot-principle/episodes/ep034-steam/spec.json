@@ -1,66 +1,166 @@
 {
-  "id": "ep034-steam",
-  "topic": "증기기관차가 바퀴를 굴리는 원리",
-  "group": "기계",
-  "series": "기계 속",
-  "episode_module": "ep3_steam",
-  "song": {
-    "bpm": 104.0,
-    "bars": 12,
-    "style": "tick",
-    "seed": 917,
-    "use_shared_beat": true,
-    "from": "beats/f-steam"
+ "id": "ep034-steam",
+ "topic": "증기기관차가 바퀴를 굴리는 원리",
+ "group": "기계",
+ "series": "기계 속",
+ "episode_module": "ep3_steam",
+ "song": {
+  "bpm": 89,
+  "bars": 12,
+  "style": "tick",
+  "seed": 917,
+  "use_shared_beat": true,
+  "from": "beats/s-steam"
+ },
+ "thumb": {
+  "frame": 386,
+  "line1": "1초에 19번",
+  "line2": "칙칙 원리"
+ },
+ "title": "증기기관차, 100km/h면 1초에 19번 칙? | 원리 #34",
+ "description": [
+  "다음 원리: 소리는 어떻게 귀에 들릴까?",
+  "",
+  "석탄 불의 뜨거운 기체가 보일러 속 연관(불 지나가는 관)을 지나며 둘레의 물을 끓여요. 영국 LMS '블랙 파이브' 기관차는 이 증기를 15.5bar(225psi)로 모읍니다.",
+  "레귤레이터를 열면 증기가 실린더로 가고, 피스톤 밸브가 앞쪽·뒤쪽에 번갈아 증기를 넣어 피스톤을 양쪽에서 밀어요(복동식). 피스톤 막대 → 크로스헤드 → 커넥팅로드 → 크랭크핀이 왕복 운동을 바퀴의 회전으로 바꿉니다.",
+  "반전: 다 쓴 증기는 블라스트관으로 굴뚝에 뿜어지는데, 이게 연기실 공기를 빨아내 불을 더 세게 만들어요. 그 소리가 '칙'.",
+  "양쪽 실린더가 90° 어긋나 있어 어느 위치에서도 출발할 수 있고, 바퀴 한 바퀴에 칙이 4번. 지름 1,829mm 바퀴로 시속 100km면 1초에 약 19번입니다. 이 영상은 1/13, 1/26 속도로 늦춘 것.",
+  "",
+  "HOW A STEAM LOCOMOTIVE WORKS",
+  "Fire gases boil water in a fire-tube boiler (15.5 bar on an LMS Black Five). The regulator sends steam to the cylinders, where a piston valve driven by Walschaerts gear admits it to each side of a double-acting piston. Rod, crosshead and crank turn the wheels. The exhaust blast up the chimney draws the fire: 4 chuffs per wheel turn, about 19 a second at 100 km/h.",
+  "",
+  "LMS 블랙 파이브 치수(동륜 1,829mm, 실린더 470x711mm)로 실제 비율에 맞춰 그렸지만 이해를 돕기 위해 단순화했습니다(밸브 랩·리드, 커넥팅로드 길이 등은 그림용 근사). Simplified visuals for education.",
+  "그림과 음악은 모두 코드로 만들었습니다."
+ ],
+ "facts": [
+  {
+   "claim": "LMS 블랙 파이브: 동륜 지름 1.829m(6ft), 바깥 실린더 2개 470x711mm, 보일러 225psi(1.55MPa) 과열, 대부분 발샤르트 밸브 장치, 기관차 73.3t·텐더 54.6t, 운행 중 최고 154km/h 기록",
+   "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_5_4-6-0",
+   "calc": null
   },
-  "thumb": {
-    "frame": 330,
-    "line1": "1초에 19번",
-    "line2": "칙칙 원리"
+  {
+   "claim": "225psi = 약 15.5bar",
+   "source": "계산",
+   "calc": "225*0.0689476"
   },
-  "title": "증기기관차, 100km/h면 1초에 19번 칙? | 원리 #34",
-  "description": [
-    "다음 원리: 소리는 어떻게 귀에 들릴까?",
-    "",
-    "석탄 불의 뜨거운 기체가 보일러 속 연관(불 지나가는 관)을 지나며 둘레의 물을 끓여요. 영국 LMS '블랙 파이브' 기관차는 이 증기를 15.5bar(225psi)로 모읍니다.",
-    "레귤레이터를 열면 증기가 실린더로 가고, 피스톤 밸브가 앞쪽·뒤쪽에 번갈아 증기를 넣어 피스톤을 양쪽에서 밀어요(복동식). 피스톤 막대 → 크로스헤드 → 커넥팅로드 → 크랭크핀이 왕복 운동을 바퀴의 회전으로 바꿉니다.",
-    "반전: 다 쓴 증기는 블라스트관으로 굴뚝에 뿜어지는데, 이게 연기실 공기를 빨아내 불을 더 세게 만들어요. 그 소리가 '칙'.",
-    "양쪽 실린더가 90° 어긋나 있어 어느 위치에서도 출발할 수 있고, 바퀴 한 바퀴에 칙이 4번. 지름 1,829mm 바퀴로 시속 100km면 1초에 약 19번입니다. 이 영상은 1/11, 1/22 속도로 늦춘 것.",
-    "",
-    "HOW A STEAM LOCOMOTIVE WORKS",
-    "Fire gases boil water in a fire-tube boiler (15.5 bar on an LMS Black Five). The regulator sends steam to the cylinders, where a piston valve driven by Walschaerts gear admits it to each side of a double-acting piston. Rod, crosshead and crank turn the wheels. The exhaust blast up the chimney draws the fire: 4 chuffs per wheel turn, about 19 a second at 100 km/h.",
-    "",
-    "LMS 블랙 파이브 치수(동륜 1,829mm, 실린더 470x711mm)로 실제 비율에 맞춰 그렸지만 이해를 돕기 위해 단순화했습니다(밸브 랩·리드, 커넥팅로드 길이 등은 그림용 근사). Simplified visuals for education.",
-    "그림과 음악은 모두 코드로 만들었습니다."
-  ],
-  "facts": [
-    {"claim": "LMS 블랙 파이브: 동륜 지름 1.829m(6ft), 바깥 실린더 2개 470x711mm, 보일러 225psi(1.55MPa) 과열, 대부분 발샤르트 밸브 장치, 기관차 73.3t·텐더 54.6t, 운행 중 최고 154km/h 기록", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_5_4-6-0", "calc": null},
-    {"claim": "225psi = 약 15.5bar", "source": "계산", "calc": "225*0.0689476"},
-    {"claim": "기관차 + 텐더 = 약 128톤", "source": "계산", "calc": "73.3+54.6"},
-    {"claim": "보통의 2기통 기관차는 바퀴 한 바퀴에 4번 배기(칙)한다", "source": "https://trains.com/?p=39527", "calc": null},
-    {"claim": "시속 100km, 동륜 지름 1.829m면 1초에 칙 약 19번(바퀴 1초에 4.84바퀴 x 4)", "source": "계산", "calc": "4*(100/3.6)/(3.14159265*1.829)"},
-    {"claim": "느린 화면 1/11 속도(바퀴 한 바퀴 = 104bpm 한 마디, 실제 시속 100km 기준)", "source": "계산", "calc": "(4*60/104)/(3.14159265*1.829/(100/3.6))"},
-    {"claim": "밸브 단면 1/22 속도(바퀴 한 바퀴 = 두 마디)", "source": "계산", "calc": "(8*60/104)/(3.14159265*1.829/(100/3.6))"},
-    {"claim": "실제 속도 화면은 한 마디에 바퀴 11바퀴로 그림 = 시속 약 99km(반복 재생 이음새를 맞추려고), 이때 칙은 1초에 약 19.1번", "source": "계산", "calc": "11*3.14159265*1.829/(4*60/104)*3.6"},
-    {"claim": "블라스트관은 실린더의 배기 증기를 굴뚝 밑에서 뿜어 불을 지나는 바람(드래프트)을 세게 한다. 증기를 많이 쓸수록 불이 세진다", "source": "https://en.wikipedia.org/wiki/Blastpipe", "calc": null},
-    {"claim": "발샤르트 장치: 크로스헤드가 유니언 링크로 결합 레버 아래를, 주동륜 크랭크핀의 리턴 크랭크(90° 어긋남)가 편심봉·링크·반경봉으로 결합 레버 위를 움직여 둘을 합친 움직임이 밸브를 움직인다. 안쪽 급기는 반경봉이 밸브 막대보다 위에 붙음", "source": "https://en.wikipedia.org/wiki/Walschaerts_valve_gear", "calc": null},
-    {"claim": "양쪽 크랭크를 90° 어긋나게(쿼터링) 하지 않으면 기관차가 출발하기 어렵다", "source": "https://dccwiki.com/Quartering", "calc": null},
-    {"claim": "연관 보일러: 화실의 뜨거운 기체가 물에 잠긴 관을 지나며 물을 끓인다", "source": "https://en.wikipedia.org/wiki/Fire-tube_boiler", "calc": null},
-    {"claim": "밸브 그림 가정: 밸브 행정 160mm, 랩 38mm, 리드 6mm(사점에서 밸브가 랩+리드만큼 열림)", "source": "계산", "calc": "80*2"}
-  ],
-  "tags": ["증기기관차", "기차", "작동원리", "기계", "howitworks"],
-  "pinned_comment": "덤: 기관사가 역전기 레버로 링크 속 반경봉 위치를 옮기면 증기 넣는 시간이 짧아져 증기를 아끼고, 반대편 끝까지 넘기면 기관차가 뒤로 갑니다. 여러분은 증기기관차 타 보신 적 있나요? 다음엔 뭘 뜯어볼까요? 👇",
-  "next": "소리는 어떻게 귀에 들릴까?",
-  "cut_sheet": [
-    {"segment": "real", "bars": "1 (0-1)", "camera": "앞 3/4(45°/14.5°) 전체, 보일러·실린더 절개, 바퀴 잔상(3장 겹침), 연기 줄기가 뒤로 누움(1초에 칙 19번)", "transition": "첫 프레임부터 움직임(제목 카드 없음)", "beat_accent": "박마다 굴뚝 → 실린더 → 주동륜 → 화실 순서로 별, 칙(hiss)+쿵(clunk)"},
-    {"segment": "boiler", "bars": "2 (1-3)", "camera": "옆(0°/14.5°) 보일러 절개, 화실에서 연관을 따라 연기실 쪽으로 박마다 한 걸음 돌리", "transition": "하드 컷(3/4 전체 → 옆 단면)", "beat_accent": "첫 마디 박마다 불꽃 확·석탄 '쿵', 둘째 마디 박마다 압력계 바늘 한 칸(→15.5bar)과 거품 늘어남"},
-    {"segment": "path", "bars": "1 (3-4)", "camera": "옆 단면, 돔에서 연기실·실린더 쪽으로 대각선 팬", "transition": "매치 컷(같은 절개 보일러, 돔으로)", "beat_accent": "첫 박 레귤레이터 '딸깍', 박마다 증기 머리 위치에 별, 빛나는 증기 길이 박마다 자람"},
-    {"segment": "valve", "bars": "3 (4-7)", "camera": "실린더 정면 단면(0°/0°), 박마다 1.2%씩 밀어 들어감 → 셋째 마디 연기실 단면 + 화실 확대경", "transition": "사운드 리드인(칙) 하드 컷, 셋째 마디는 하드 컷", "beat_accent": "짝수 박 배기 출구 회색 터짐(칙), 홀수 박 새로 열린 포트에 하늘색 별, 셋째 마디 칙마다 블라스트 기둥·굴뚝 터짐·확대경 불꽃 확"},
-    {"segment": "drive", "bars": "2 (7-9)", "camera": "옆(0°/14.5°), 실린더 → 크로스헤드 → 주동륜으로 힘을 따라 박마다 한 칸 팬, 둘째 마디는 밸브 장치를 따라 되돌아감", "transition": "하드 컷", "beat_accent": "박마다 부품 하나 빨갛게 강조 + 별·터짐(피스톤 막대 → 크로스헤드 → 커넥팅로드 → 크랭크핀 → 연결봉 → 편심봉 → 링크 → 결합 레버), 쿵/딸깍"},
-    {"segment": "two", "bars": "2 (9-11)", "camera": "위 3/4(45°/30°), 첫 박에 보일러·운전실을 들어 올려 양쪽 실린더 공개, 끝 2박에 내려놓음", "transition": "하드 컷 + 들어 올리는 '쿵'", "beat_accent": "칙마다 그쪽 실린더 별, 오른쪽/왼쪽 크랭크 다이얼 90°, 칙 카운터 4칸"},
-    {"segment": "loop", "bars": "1 (11-12)", "camera": "첫 장면과 같은 앞 3/4, 느리게(구독 판 뒤에서 차분히)", "transition": "끝 1박이 첫 장면(실제 속도)을 다시 재생, 이음새 없는 반복", "beat_accent": "박마다 굴뚝 별, 구독·좋아요 판 3박 딸깍"}
-  ],
-  "crosscheck": {
-    "facts": "대기(제미나이 wf-facts)",
-    "calc": "make_package 계산 확인"
+  {
+   "claim": "기관차 + 텐더 = 약 128톤",
+   "source": "계산",
+   "calc": "73.3+54.6"
+  },
+  {
+   "claim": "보통의 2기통 기관차는 바퀴 한 바퀴에 4번 배기(칙)한다",
+   "source": "https://trains.com/?p=39527",
+   "calc": null
+  },
+  {
+   "claim": "시속 100km, 동륜 지름 1.829m면 1초에 칙 약 19번(바퀴 1초에 4.84바퀴 x 4)",
+   "source": "계산",
+   "calc": "4*(100/3.6)/(3.14159265*1.829)"
+  },
+  {
+   "claim": "느린 화면 1/13 속도(바퀴 한 바퀴 = 89bpm 한 마디, 실제 시속 100km 기준)",
+   "source": "계산",
+   "calc": "(4*60/89)/(3.14159265*1.829/(100/3.6))"
+  },
+  {
+   "claim": "밸브 단면 1/26 속도(바퀴 한 바퀴 = 두 마디)",
+   "source": "계산",
+   "calc": "(8*60/89)/(3.14159265*1.829/(100/3.6))"
+  },
+  {
+   "claim": "실제 속도 화면은 한 마디에 바퀴 13바퀴로 그림 = 시속 약 99.7km(반복 재생 이음새를 맞추려고), 이때 칙은 1초에 약 19.3번",
+   "source": "계산",
+   "calc": "13*3.14159265*1.829/(4*60/89)*3.6"
+  },
+  {
+   "claim": "블라스트관은 실린더의 배기 증기를 굴뚝 밑에서 뿜어 불을 지나는 바람(드래프트)을 세게 한다. 증기를 많이 쓸수록 불이 세진다",
+   "source": "https://en.wikipedia.org/wiki/Blastpipe",
+   "calc": null
+  },
+  {
+   "claim": "발샤르트 장치: 크로스헤드가 유니언 링크로 결합 레버 아래를, 주동륜 크랭크핀의 리턴 크랭크(90° 어긋남)가 편심봉·링크·반경봉으로 결합 레버 위를 움직여 둘을 합친 움직임이 밸브를 움직인다. 안쪽 급기는 반경봉이 밸브 막대보다 위에 붙음",
+   "source": "https://en.wikipedia.org/wiki/Walschaerts_valve_gear",
+   "calc": null
+  },
+  {
+   "claim": "양쪽 크랭크를 90° 어긋나게(쿼터링) 하지 않으면 기관차가 출발하기 어렵다",
+   "source": "https://dccwiki.com/Quartering",
+   "calc": null
+  },
+  {
+   "claim": "연관 보일러: 화실의 뜨거운 기체가 물에 잠긴 관을 지나며 물을 끓인다",
+   "source": "https://en.wikipedia.org/wiki/Fire-tube_boiler",
+   "calc": null
+  },
+  {
+   "claim": "밸브 그림 가정: 밸브 행정 160mm, 랩 38mm, 리드 6mm(사점에서 밸브가 랩+리드만큼 열림)",
+   "source": "계산",
+   "calc": "80*2"
   }
+ ],
+ "tags": [
+  "증기기관차",
+  "기차",
+  "작동원리",
+  "기계",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: 기관사가 역전기 레버로 링크 속 반경봉 위치를 옮기면 증기 넣는 시간이 짧아져 증기를 아끼고, 반대편 끝까지 넘기면 기관차가 뒤로 갑니다. 여러분은 증기기관차 타 보신 적 있나요? 다음엔 뭘 뜯어볼까요? 👇",
+ "next": "소리는 어떻게 귀에 들릴까?",
+ "cut_sheet": [
+  {
+   "segment": "real",
+   "bars": "1 (0-1)",
+   "camera": "앞 3/4(45°/14.5°) 전체, 보일러·실린더 절개, 바퀴 잔상(3장 겹침), 연기 줄기가 뒤로 누움(1초에 칙 19번)",
+   "transition": "첫 프레임부터 움직임(제목 카드 없음)",
+   "beat_accent": "박마다 굴뚝 → 실린더 → 주동륜 → 화실 순서로 별, 칙(hiss)+쿵(clunk)"
+  },
+  {
+   "segment": "boiler",
+   "bars": "2 (1-3)",
+   "camera": "옆(0°/14.5°) 보일러 절개, 화실에서 연관을 따라 연기실 쪽으로 박마다 한 걸음 돌리",
+   "transition": "하드 컷(3/4 전체 → 옆 단면)",
+   "beat_accent": "첫 마디 박마다 불꽃 확·석탄 '쿵', 둘째 마디 박마다 압력계 바늘 한 칸(→15.5bar)과 거품 늘어남"
+  },
+  {
+   "segment": "path",
+   "bars": "1 (3-4)",
+   "camera": "옆 단면, 돔에서 연기실·실린더 쪽으로 대각선 팬",
+   "transition": "매치 컷(같은 절개 보일러, 돔으로)",
+   "beat_accent": "첫 박 레귤레이터 '딸깍', 박마다 증기 머리 위치에 별, 빛나는 증기 길이 박마다 자람"
+  },
+  {
+   "segment": "valve",
+   "bars": "3 (4-7)",
+   "camera": "실린더 정면 단면(0°/0°), 박마다 1.2%씩 밀어 들어감 → 셋째 마디 연기실 단면 + 화실 확대경",
+   "transition": "사운드 리드인(칙) 하드 컷, 셋째 마디는 하드 컷",
+   "beat_accent": "짝수 박 배기 출구 회색 터짐(칙), 홀수 박 새로 열린 포트에 하늘색 별, 셋째 마디 칙마다 블라스트 기둥·굴뚝 터짐·확대경 불꽃 확"
+  },
+  {
+   "segment": "drive",
+   "bars": "2 (7-9)",
+   "camera": "옆(0°/14.5°), 실린더 → 크로스헤드 → 주동륜으로 힘을 따라 박마다 한 칸 팬, 둘째 마디는 밸브 장치를 따라 되돌아감",
+   "transition": "하드 컷",
+   "beat_accent": "박마다 부품 하나 빨갛게 강조 + 별·터짐(피스톤 막대 → 크로스헤드 → 커넥팅로드 → 크랭크핀 → 연결봉 → 편심봉 → 링크 → 결합 레버), 쿵/딸깍"
+  },
+  {
+   "segment": "two",
+   "bars": "2 (9-11)",
+   "camera": "위 3/4(45°/30°), 첫 박에 보일러·운전실을 들어 올려 양쪽 실린더 공개, 끝 2박에 내려놓음",
+   "transition": "하드 컷 + 들어 올리는 '쿵'",
+   "beat_accent": "칙마다 그쪽 실린더 별, 오른쪽/왼쪽 크랭크 다이얼 90°, 칙 카운터 4칸"
+  },
+  {
+   "segment": "loop",
+   "bars": "1 (11-12)",
+   "camera": "첫 장면과 같은 앞 3/4, 느리게(구독 판 뒤에서 차분히)",
+   "transition": "끝 1박이 첫 장면(실제 속도)을 다시 재생, 이음새 없는 반복",
+   "beat_accent": "박마다 굴뚝 별, 구독·좋아요 판 3박 딸깍"
+  }
+ ],
+ "crosscheck": {
+  "facts": "대기(제미나이 wf-facts)",
+  "calc": "make_package 계산 확인"
+ }
 }
