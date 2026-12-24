@@ -16,7 +16,7 @@ const sf = path.join(__dirname, 'state.json'), me = () => fs.readFileSync(path.j
 const outside = p => { const r = path.resolve(p); if (r === ROOT || r.startsWith(ROOT + path.sep)) die('평문은 저장소 밖에 두세요'); return r; };
 function save(msg, change) {
   for (let i = 0; i < 4; i++) {
-    git('fetch', '-q', 'origin', BR); git('reset', '-q', '--hard', 'origin/' + BR);
+    git('fetch', '-q', 'origin', BR); git('reset', '-q', '--hard', 'FETCH_HEAD');
     const s = JSON.parse(fs.readFileSync(sf, 'utf8')); s.beat = new Date().toISOString(); change(s);
     fs.writeFileSync(sf, JSON.stringify(s, null, 1) + '\n'); git('add', 'handoff'); git('commit', '-qm', msg + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>');
     try { git('push', '-q', 'origin', 'HEAD:' + BR); return console.log('올림'); } catch { /* 그 사이 바뀜: 다시 */ }
@@ -34,7 +34,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
   else if (cmd === 'beat') save('handoff: beat', () => {});
   else if (cmd === 'taken') save('handoff: Claude가 가져감', s => { if (!s.jobs[a]) die('없는 이름'); s.jobs[a].status = 'taken'; });
   else if (cmd === 'go') { dispatch({ force: 'true', max: a || '3' }); console.log('넘겼음'); }
-  else if (cmd === 'status') { git('fetch', '-q', 'origin', BR); console.log(git('show', `origin/${BR}:handoff/state.json`)); }
+  else if (cmd === 'status') { git('fetch', '-q', 'origin', BR); console.log(git('show', 'FETCH_HEAD:handoff/state.json')); }
   else if (cmd === 'pull') {
     const dir = outside(a), mine = L.run('age-keygen', []).toString().match(/AGE-SECRET-KEY-1[A-Z0-9]+/)[0], to = L.recipientOf(mine);
     dispatch({ reply_to: to }); let r;
