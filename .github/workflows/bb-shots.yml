@@ -1,0 +1,38 @@
+name: bb-shots
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { p: [0,1,2] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q 'bpy==4.5.*' numpy pillow --extra-index-url https://download.blender.org/pypi/ 2>&1 | tail -2
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq age libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 fonts-nanum fonts-nanum-extra > /dev/null
+      - env: { SEED: "${{ secrets.GROQ_API_KEY }}" }
+        run: mkdir -p "$RUNNER_TEMP/w" && node -e "const L=require('./lib.js'),fs=require('fs');fs.writeFileSync(process.env.RUNNER_TEMP+'/w/in.tgz',L.run('age',['-d','-i','-','in.age'],L.deriveIdentity(process.env.SEED)+'\n'))" && tar xzf "$RUNNER_TEMP/w/in.tgz" -C "$RUNNER_TEMP/w"
+      - run: cd "$RUNNER_TEMP/w" && mkdir -p out && (PART=${{ matrix.p }} timeout 3000 bash run.sh > out/log.txt 2>&1; echo "exit $?")
+      - if: always()
+        run: tar czf - -C "$RUNNER_TEMP/w" out | age -r "$(cat reply.txt)" > out.age && ls -la out.age
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out${{ matrix.p }}", path: out.age, retention-days: 1, compression-level: 0 }
+  push:
+    needs: t
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/download-artifact@v4
+        with: { path: got }
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          mv got "$RUNNER_TEMP/got"
+          if git fetch -q origin alley-hsim-out; then git checkout -q -f -B alley-hsim-out FETCH_HEAD; else git checkout -q --orphan alley-hsim-out; git rm -rfq --cached . ; git clean -fdxq; fi
+          rm -f out*.age; for d in "$RUNNER_TEMP"/got/out*; do cp "$d/out.age" "$(basename "$d").age"; done
+          echo "$GITHUB_RUN_ID" > run.txt; git add -A; git commit -qm "locked output"; git push -q origin alley-hsim-out; ls -la
