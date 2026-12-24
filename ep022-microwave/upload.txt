@@ -17,7 +17,7 @@ A magnetron makes 2.45 GHz waves; a waveguide feeds them into the metal box. The
 출처
 • 가정용 전자레인지는 2,450MHz(2.45GHz)로 동작 → 전기장이 1초에 24.5억 번 왕복: https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html
 • 2.45GHz의 파장 약 12.2cm (빛의 속도 ÷ 주파수): https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
-• 느린 화면: 한 주기(1/2.45GHz = 0.41ns)를 2박(1.154초)으로 → 약 1/28억 속도: (2×60/104)/(1/2.45e9)
+• 느린 화면: 한 주기(1/2.45GHz = 0.41ns)를 2박(1.667초)으로 → 약 1/41억 속도: (2×60/72)/(1/2.45e9)
 • 전자레인지 가열의 주된 원리는 유전 가열: 물 분자의 쌍극자가 전기장 따라 방향을 바꾸는 데 에너지가 쓰임: https://hyperphysics.gsu.edu/hbase/Waves/mwoven.html
 • 물의 흡수(ε2) 최대는 약 20GHz 근처. 2.45GHz는 공명이 아니라 음식 전체에서 흡수되도록 고른 낮은 주파수: https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
 • 정지파의 배(antinode)·마디(node) 때문에 어떤 곳은 타고 어떤 곳은 차가움, 회전 접시가 음식을 뜨거운 곳 안팎으로 옮김: https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
@@ -29,6 +29,6 @@ A magnetron makes 2.45 GHz waves; a waveguide feeds them into the metal box. The
 • USDA: 전파는 음식 속 1~1.5인치(약 2.5~3.8cm)까지 들어가고, 두꺼운 음식의 가운데는 바깥 열의 전도로 익음. 저어 주고 최소 3분 기다리기: https://www.fsis.usda.gov/es/node/3532
 • 전자레인지 조리실 크기 조사: 28~35 x 27~33 x 17~21cm. 그림은 29 x 29.5 x 19cm(약 16L): https://edisciplinas.usp.br/pluginfile.php/4638836/mod_resource/content/1/Michael_Vollmer_2004_Phys._Educ._39_006.pdf
 • 도파관 WR-340 안쪽 86.36 x 43.18mm, 2.45GHz에서 관 속 파장 약 17.3cm: https://everythingrf.com/tech-resources/waveguides-sizes/wr340
-• 회전 접시: 영상 27.7초 동안 2바퀴(약 4.3rpm)로 그림: 2/(12×4×60/104)×60
+• 회전 접시: 영상 40초 동안 3바퀴(약 4.5rpm)로 그림: 3/(12×4×60/72)×60
 
 #전자레인지 #작동원리 #과학 #픽셀아트 #howitworks

@@ -19,7 +19,7 @@ Pressing seals the bottom ball valve and opens the stem valve, so the chamber pu
 • 시판 로션 펌프 도면: 구슬 지름 4.0mm, 딥튜브 바깥 5.3mm(두께 0.7mm): https://cdn.shopify.com/s/files/1/0010/1502/1627/files/Stock_White_Lotion_Pump_for_Aluminum_Bottles_Technical_Drawing.pdf
 • 그림의 펌프: 피스톤 지름 12mm, 행정 16mm → 한 번 약 1.8mL(28-410 표준 펌프의 1.8~2mL급): 3.1416×6^2×16/1000
 • 250mL 한 통 ÷ 1.81mL ≈ 138번: 250/1.81
-• 실제 누름 약 0.5초를 4박(2.5초)으로 보여 줌 → 1/5 속도: (4×60/96)/0.5
+• 실제 누름 약 0.5초를 4박(72bpm, 3.33초)으로 보여 줌 → 1/7 속도: (4×60/72)/0.5
 • 그림의 병 안지름 49mm, 몸통 약 125mm → 약 236mL: 3.1416×24.5^2×125/1000
 
 #비누펌프 #작동원리 #체크밸브 #픽셀아트 #howitworks

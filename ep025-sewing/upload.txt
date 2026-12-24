@@ -20,9 +20,9 @@ The needle carries the top thread down; as it rises a loop forms. The rotary hoo
 • Singer Heavy Duty 4423은 최고 1,100땀/분(가정용 범위 약 850~1,100): https://www.singer.com/heavy-duty-4423-sewing-machine
 • 850땀/분 = 1초에 약 14땀: 850/60
 • 한 땀에 0.0706초: 60/850
-• 느린 화면 1/26 속도(한 땀 = 4박, 132bpm): (4×60/132)/(60/850)
-• 고리 근접 1/52 속도(한 땀 = 8박): (8×60/132)/(60/850)
-• 실제 속도 화면은 한 마디에 26땀 = 약 858땀/분(반복 이음새용): 26/(4×60/132)×60
+• 느린 화면 1/37 속도(한 땀 = 4박, 92bpm): (4×60/92)/(60/850)
+• 고리 근접 1/74 속도(한 땀 = 8박): (8×60/92)/(60/850)
+• 실제 속도 화면은 한 마디에 37땀 = 약 851땀/분(반복 이음새용): 37/(4×60/92)×60
 • 본봉: 바늘이 윗실을 천 아래로 내리고, 고리(북)가 그 실을 잡고, 실채기가 당겨 윗실과 밑실이 천 한가운데서 엇걸림: https://en.wikipedia.org/wiki/Lockstitch
 • 회전 고리는 바늘 한 번 오르내릴 때 2바퀴 돌고 그중 한 번만 실 고리를 잡음: https://www.firgelliauto.com/blogs/mechanisms/sewing-machine-rotary-hook
 • 850땀/분이면 고리는 1분에 1,700바퀴: 2×850

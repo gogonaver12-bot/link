@@ -20,7 +20,7 @@ Pulling the joint drops the pressure in the synovial fluid until the surfaces sn
 • 틈은 약 2배로 벌어진다: 계산(Kawchuk 2015 수치)
 • 실시간 MRI 1장 약 0.31초(초당 3.2장), 소리 난 뒤에도 공동이 남아 있음: https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549
 • 공동이 생기는 현상 전체 시간 약 10ms(0.01초): https://pmc.ncbi.nlm.nih.gov/articles/PMC5876406/
-• 느린 화면 1/240 속도 (10ms를 4박, 100bpm): (60/100×4)/0.01
+• 느린 화면 1/308 속도 (10ms를 4박, 78bpm): (60/78×4)/0.01
 • 2018년 수학 모델은 공동의 부분 붕괴가 소리를 낸다고 봄(논쟁 중): https://pmc.ncbi.nlm.nih.gov/articles/PMC5876406/
 • 꺾은 뒤 약 20분은 다시 꺾이지 않음(기체가 윤활액에 다시 녹는 동안): https://en.wikipedia.org/wiki/Joint_cracking
 • Unger: 왼손만 50년 동안 하루 2번 이상, 적어도 36,500번 꺾음 → 양손 모두 관절염 없음: https://www.bioestadistica.uma.es/baron/apuntes/clase/articulos/knucle-cracking.pdf
