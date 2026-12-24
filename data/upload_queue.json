@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:46:15+00:00",
+ "updated": "2026-12-24T20:46:18+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -2634,8 +2634,10 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
+   "status": "failed",
+   "added": "2026-12-23T02:53:41+00:00",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe",
+   "channel": "beatscience"
   },
   {
    "id": "bsci-whatif19-en",
