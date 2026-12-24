@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:50:43+00:00",
+ "updated": "2026-12-24T14:51:30+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -2159,7 +2159,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep043-washer",
@@ -2181,7 +2181,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep044-heli",
@@ -2202,7 +2202,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep045-vacuum",
@@ -2224,7 +2224,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep046-dryer",
@@ -2246,7 +2246,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep047-inkjet",
@@ -2268,7 +2268,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep048-wiper",
@@ -2290,7 +2290,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep049-piano",
@@ -2312,7 +2312,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep050-excavator",
@@ -2334,7 +2334,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep051-muscle",
@@ -2356,7 +2356,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep052-toothbrush",
@@ -2378,7 +2378,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep053-starter",
@@ -2400,7 +2400,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep054-rocket",
@@ -2422,7 +2422,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:09+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep055-wind",
@@ -2444,7 +2444,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:09+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ep056-voice",
@@ -2466,7 +2466,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:09+00:00"
+   "added": "2026-12-24T14:50:10+00:00"
   },
   {
    "id": "dp-ja-ep002-watch",
@@ -2702,8 +2702,10 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
+   "status": "failed",
+   "added": "2026-12-23T02:53:41+00:00",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit",
+   "channel": "beatscience"
   },
   {
    "id": "bsci-whatif14-en",
