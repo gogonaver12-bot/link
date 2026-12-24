@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        ep: ["ep007-bulb", "ep024-soap-pump", "ep036-elevator", "ep040-bike"]
+        ep: ["ep047-inkjet", "ep048-wiper", "ep050-excavator", "ep051-muscle"]
     steps:
       - uses: actions/checkout@v4
       - name: deps
@@ -23,9 +23,14 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, subprocess, sys
-          ep = "${{ matrix.ep }}"; p = json.load(open('dot-principle/factory/retime_plan.json'))[ep]
-          base = 'dot-principle/beats/s-' + ep.split('-', 1)[1] + '/beat'
-          subprocess.run([sys.executable, 'music_make.py', base, '--bpm', str(p['new']), '--bars', str(p['bars']), '--style', p['style'], '--seed', str(p['seed'])], check=True)
+          import zlib
+          ep = "${{ matrix.ep }}"; rp = json.load(open('dot-principle/factory/retime_plan.json'))
+          if ep in rp:
+              p = rp[ep]; base = 'dot-principle/beats/s-' + ep.split('-', 1)[1] + '/beat'; bpm = p['new']; seed = p['seed']
+          else:
+              p = {x['epdir']: x for x in json.load(open('dot-principle/factory/plan56.json'))}[ep]
+              base = 'dot-principle/beats/' + p['beat'] + '/beat'; bpm = int(p['bpm']); seed = zlib.crc32(p['id'].encode()) % 1000 + 100
+          subprocess.run([sys.executable, 'music_make.py', base, '--bpm', str(bpm), '--bars', str(p['bars']), '--style', p['style'], '--seed', str(seed)], check=True)
           PY
       - name: render
         run: |

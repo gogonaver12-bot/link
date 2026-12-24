@@ -74,9 +74,15 @@ CAPS = {
     'fr12': [(0, '세탁기는', '짜지 않는다', 'It doesn\'t wring'), (2, '물을', '던져 버린다', 'it throws the water away')],
     'fr13': [],
 }
+# 장면(shot) 이름: 장마다 한 장면(2마디, 약 5.5초). 같은 장 안의 두 마디는 id 끝 숫자만 달라 한 장면으로 이어짐.
+# 첫 마디(실제 속도)와 ① 장은 카메라가 끊김 없이 구멍까지 밀고 들어가는 한 장면이라 cont=True(3마디 8.2초).
+SHOT_ID = {'fr0': 'real', 'fr1': 'hole1', 'fr2': 'hole2', 'fr3': 'force1', 'fr4': 'force2', 'fr5': 'motor1', 'fr6': 'motor2',
+           'fr7': 'mass1', 'fr8': 'mass2', 'fr9': 'pump1', 'fr10': 'pump2', 'fr11': 'end1', 'fr12': 'end2', 'fr13': 'end3'}
+GLIDE_S = 0.0     # 코어의 확대 넘어가기 대신 이 편은 카메라가 절개면을 따라 0.85초 연속 확대/이동(2h: 컷 없는 한 줄 카메라)
 SEGMENTS = []
 for (sid, r, ch) in PLAN:
-    d = dict(id=sid, bars=1, slow=SLOW(r), caps=CAPS[sid], sub=CH[ch]['sub'])
+    d = dict(id=SHOT_ID[sid], key=sid, bars=1, slow=SLOW(r), caps=CAPS[sid], sub=CH[ch]['sub'])
+    if sid == 'fr1': d['cont'] = True
     d['label'] = '실제 속도' if r == 1 else f'{r:,}배 느리게'
     if r <= 8 and r > 1: d['no_snap'] = True       # 빠른 단계는 흐림으로 보여 주고 박 강세는 별·계기판으로
     SEGMENTS.append(d)
@@ -93,7 +99,7 @@ def _sfx(r, ch):
         return ev
     if r == 8: return [(0.0, 'tick', 0.5), (0.5, 'whoosh', 0.35)]
     return [(0.0, 'tick', 0.42), (0.5, 'hiss', 0.22 if r == 2 else 0.16)]
-SFX = {sid: _sfx(r, ch) for (sid, r, ch) in PLAN}
+SFX = {SHOT_ID[sid]: _sfx(r, ch) for (sid, r, ch) in PLAN}
 
 # ---------------- 재료 ----------------
 M = dict(MATS)
@@ -419,14 +425,14 @@ def ring_pt(a_deg, rr, z=ZC):
 HOLE_A = -38.0
 FC = (0.0, YC + 0.15, ZC)
 KEY = {
-    'A0': (FC, 135, 292, 34.0), 'A0b': (FC, 135, 292, 36.0),
+    'A0': (FC, 135, 320, 31.0), 'A0b': (FC, 135, 328, 33.0),
     'A1': (ring_pt(HOLE_A, 2.6), 135, 288, 260.0), 'A1b': (ring_pt(HOLE_A, 2.6), 130, 286, 230.0),
     'A2': (ring_pt(-50, 2.05), 135, 286, 88.0), 'A2b': (ring_pt(-50, 2.05), 140, 282, 80.0),
     'A3': ((0.55, YC - 0.1, ZC), 135, 286, 72.0), 'A3b': ((0.55, YC - 0.1, ZC), 135, 286, 64.0),
-    'A4': ((0.0, 4.25, ZC), 135, 290, 27.5), 'A4b': ((0.0, 4.25, ZC), 135, 290, 29.0),
+    'A4': ((0.0, 4.25, ZC), 135, 319, 24.0), 'A4b': ((0.0, 4.25, ZC), 135, 325, 25.5),
     'A5': ((1.0, 1.55, ZC), 135, 300, 50.0), 'A5h': ((1.0, 1.55, ZC), 135, 300, 54.0),
-    'A5b': ((0.0, 4.3, ZC), 135, 292, 29.0),
-    'F0': (FC, 135, 292, 31.0),
+    'A5b': ((0.0, 4.3, ZC), 135, 325, 25.5),
+    'F0': (FC, 135, 320, 29.0),
 }
 def zoom_cam(shot, A, B, e):
     """A→B 확대: B의 초점이 화면에서 곧게 움직이고 배율은 기하 보간."""
@@ -575,6 +581,25 @@ def drops(fr, cam, s, wx, wy, ppu, blur, region=None):
                 img[yy[d2 <= rad ** 2], xx[d2 <= rad ** 2]] = hx('0099db')
                 hl = d2 <= (rad * 0.45) ** 2
                 img[(yy[hl] - max(1, rad // 3)).clip(0, H - 1), (xx[hl] - max(1, rad // 3)).clip(0, W - 1)] = hx('e8f6ff')
+def hole_wall(img, cam, th, wx, wy, ppu):
+    """확대했을 때 드럼 벽(절개면)을 구멍 틈이 보이게 다시 그림: 벽 조각 사이 빈칸 = 지름 5mm 구멍.
+    실제 벽 두께 약 1mm는 화면에서 3px도 안 돼서 선 굵기만 약 2.6mm로 키움(구멍 간격·지름은 그대로)."""
+    H, W = img.shape[:2]
+    wpx = max(2, int(round(0.026 * ppu)))
+    dh = HOLE_R / RD
+    for k in range(NH):
+        a0 = k * PITCH + th + dh; a1 = (k + 1) * PITCH + th - dh
+        aa = np.linspace(a0, a1, 4)
+        P = np.stack([wx + RD * np.cos(aa), YC + wy + RD * np.sin(aa), np.full(4, ZC)], 1)
+        S = proj(cam, P)
+        if not ((S[:, 0] > -10) & (S[:, 0] < W + 10) & (S[:, 1] > -10) & (S[:, 1] < H + 10)).any(): continue
+        for i in range(3):
+            (x0, y0), (x1, y1) = S[i], S[i + 1]
+            for o in (-1, wpx):
+                line2(img, x0, y0 + o, x1, y1 + o, INKC); line2(img, x0 + o, y0, x1 + o, y1, INKC)
+            for o in range(wpx):
+                cc = hx('ffffff') if o == 0 else (hx('5a6988') if o < wpx - 1 else hx('3a4466'))
+                line2(img, x0, y0 + o, x1, y1 + o, cc); line2(img, x0 + o, y0, x1 + o, y1, cc)
 def cloth_water(fr, cam, s, th, wx, wy, ppu):
     """빨래 속 물: 드럼과 같이 돌며 바깥(구멍 쪽)으로 밀려남."""
     img = fr.col; H, W = img.shape[:2]
@@ -647,7 +672,7 @@ def hud(img, cx, sid, t):
 # ---------------- 그리기 ----------------
 def P2(cam, p): return proj(cam, p)[0]
 def draw3(cx):
-    sid = cx.seg['id']; info = INFO[sid]; r = info['r']; ch = info['ch']
+    sid = cx.seg['key']; info = INFO[sid]; r = info['r']; ch = info['ch']
     t = cx.t; s = cx.mt; th = 2 * math.pi * s; u = cx.u
     shot = 'A'
     revpf = 1.0 / (30 * REAL_PERIOD * r)
@@ -682,6 +707,7 @@ def draw3(cx):
             line3(fr, coil[i], coil[i + 1], hx('e4e9f2') if math.cos(ang[i]) > 0 else hx('5a6988'))
     bs = cx.beat_since; kb = bs / 0.22
     C0 = P2(cam, (wx, YC + wy, ZC))
+    if ch in (1, 2) and ppu > 110 and not blur: hole_wall(img, cam, th, wx, wy, ppu)
     if ch in (1, 2) and ppu > 60: drops(fr, cam, s, wx, wy, ppu, blur)
     if ch in (1, 2): cloth_water(fr, cam, s, th, wx, wy, ppu)
     if blur and ppu < 60:   # 빠르게 도는 표시: 드럼 둘레 흰 호

@@ -516,7 +516,7 @@ def draw3(cx):
     bg = background(cx.t)
     fr = render(ms, cam, M, bg=bg)
     img = fr.col
-    coils(fr, glow * flick)
+    if sid != 'fan': coils(fr, glow * flick)      # 팬 장(뒤에서 정면)은 열선이 끝에서 보여 점 기둥처럼 번져서 뺌
     air(fr, cx, glow, cv)
     proj = lambda P: cam.proj(np.asarray(P, float))[0]
     big = (240 / cam.ortho)
@@ -592,7 +592,7 @@ def draw3(cx):
         elif b >= 6.2: callout(img, '다시 붙음', *proj((BM_X0 + 1.78, BM_Y + 0.02, BM_Z)), 150, 350)
         # 온도계(살아 있는 계기)
         gx, gy0, gy1 = 236, 232, 336
-        rect(img, gx - 9, gy0 - 14, gx + 25, gy1 + 22, INKC); rect(img, gx - 8, gy0 - 13, gx + 24, gy1 + 21, (24, 20, 37))
+        rect(img, gx - 9, gy0 - 14, gx + 25, gy1 + 30, INKC); rect(img, gx - 8, gy0 - 13, gx + 24, gy1 + 29, (24, 20, 37))
         rect(img, gx - 2, gy0, gx + 5, gy1, (58, 68, 102))
         k = np.clip((temp - 60) / 50, 0, 1); yt = int(gy1 - k * (gy1 - gy0))
         col = (228, 59, 68) if temp > 95 else (247, 118, 34)
@@ -600,7 +600,7 @@ def draw3(cx):
         y100 = int(gy1 - (100 - 60) / 50 * (gy1 - gy0)); rect(img, gx - 5, y100, gx + 9, y100 + 1, YL)
         ntext(img, '100', gx + 7, y100 - 6, YL, False, shadow=False)
         circle2(img, gx + 1.5, gy1 + 6, 5, col, 4)
-        ntext(img, f'{int(round(temp))}°C', gx + 8, gy1 + 8, WH, False, center=True)
+        ntext(img, f'{int(round(temp))}°C', gx + 2, gy1 + 13, WH, False, center=True)
         if 4 <= b < 4.6: chip_box(img, '딸깍!', 120, 214, YL, INKC)
         if 6 <= b < 6.6: chip_box(img, '딸깍!', 120, 214, YL, INKC)
         if not (4 <= b < 6) and b < 4: pass
@@ -610,7 +610,10 @@ def draw3(cx):
         line2(img, q[0], q[1], p[0], p[1], (192, 203, 220)); rect(img, p[0] - 2, p[1] - 2, p[0] + 3, p[1] + 3, RD)
         if b < 4: callout(img, '2.5cm 앞에서 잼', p[0], p[1], 120, 218)
         lo, hi = 45, 86; v = lo + (hi - lo) * (0.5 + 0.5 * math.sin(cx.t * 2.2))
-        chip_box(img, f'{int(v)}°C', 214, 300, OR, WH)
+        # 온도 칩은 재는 점 바로 옆에 붙어 다님(카메라가 빠져도 떨어져 보이지 않게)
+        tx = int(min(262 - tw(f'{int(v)}°C', False) - 6, max(8, p[0] + 6))); ty = int(min(372, max(214, p[1] + 6)))
+        line2(img, p[0], p[1], tx, ty + 6, (192, 203, 220))
+        chip_box(img, f'{int(v)}°C', tx, ty, OR, WH)
     # 아래 덤 칩(겪어 본 문제와 잇는 사실)
     if sid in PAIN and b >= 1:
         chip_box(img, PAIN[sid], 135, 386, (60, 18, 24), (255, 200, 200), center=True)

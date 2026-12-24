@@ -215,7 +215,7 @@ def room():
     ms.append(box(3000, 70, 30, 'trim', oid=902).xf(T(-300, 35, -1185)))
     # 바닥 그림자
     sh = cyl(1.0, 0.4, 28, 'wood', outline=False, oid=899, pattern=lambda Pw: np.full(len(Pw), -2))
-    ms.append(sh.xf(chain(T(-330, 0.5, 0), Sc(360, 1, 70))))
+    ms.append(sh.xf(chain(T(-300, 0.5, 0), Sc(560, 1, 55))))      # 몸통 바로 아래 바닥 그림자(몸통 x≈-840 ~ 헤드 x≈250)
     return ms
 
 # ---------- 몸통(국소에서 만들고 BW로 세상에) ----------
@@ -357,7 +357,11 @@ def cam_zoom(a, b, k):
     e = ease(k); TA, TB = np.asarray(a[1], float), np.asarray(b[1], float)
     pa, pb = 240.0 / a[2], 240.0 / b[2]; pp = math.exp(math.log(pa) * (1 - e) + math.log(pb) * e)
     tg = TB - (TB - TA) * (1 - e) * pa / pp
-    d = np.asarray(b[0], float) - TB
+    da = np.asarray(a[0], float) - TA; db = np.asarray(b[0], float) - TB
+    L = np.linalg.norm(db); ua, ub = da / np.linalg.norm(da), db / L
+    om = math.acos(max(-1.0, min(1.0, float(ua @ ub))))
+    if om < 1e-4: d = db                              # 같은 방향
+    else: d = (math.sin((1 - e) * om) * ua + math.sin(e * om) * ub) / math.sin(om) * L   # 방향도 부드럽게 돌기(궤도 이동)
     return MCam(tg + d, tg, 240.0 / pp)
 def P2(cam, p):
     s, _ = cam.proj(np.asarray(p, float)); return float(s[0]), float(s[1])
@@ -365,7 +369,7 @@ def P2(cam, p):
 E30, E14 = 30.0, 14.4775
 VAC_C = (L2W((0, 400, 0)) + J) / 2
 SHOT = {
-    'room':  pshot((-332, 330, -30), 0, E30, 0.235, yc=300),
+    'room':  pshot((-294.7, 317.9, 3.75), -45, E30, 0.29, yc=300),   # 어깨 너머 45° 비스듬히(긴 막대가 화면 폭을 꽉 채우게)
     'motor': pshot(L2W((-6, 300, 0)), 0, E30, 1.55, yc=292),
     'motor2': pshot(L2W((-6, 306, 0)), 0, E30, 1.68, yc=292),
     'press0': pshot(L2W((0, 250, 0)), 0, E14, 1.05, yc=292),
@@ -589,7 +593,7 @@ AIR_PATH = [MOUTH + (0, 10, 0), J, INLET, L2W((44, 60, 0)), L2W((15, 160, 0)), L
 # ---------- a1 / f: 일상(어깨 너머) 실제 속도 ----------
 def draw_real(cx, cam=None, seg_age=None):
     cam = cam or camof(SHOT['room'])
-    fr = rend(vac_meshes(cx), cam)
+    fr = rend(vac_meshes(cx) + arm(), cam)
     img = fr.col
     draw_dust(fr, cx, big=2)
     a = accent(cx)
@@ -632,7 +636,7 @@ def draw_a2(cx):
     kz = min(1.0, cx.u / (2 * cx.beat))                 # 첫 2박(1.33초) 동안 부드럽게 확대(박마다 끊지 않음)
     if kz < 1: cam = cam_zoom(SHOT['room'], SHOT['motor'], kz)
     else: cam = cam_zoom(SHOT['motor'], SHOT['motor2'], (cx.u - 2 * cx.beat) / (6 * cx.beat))
-    fr = rend(vac_meshes(cx, blur=False), cam)
+    fr = rend(vac_meshes(cx, blur=False) + (arm() if kz < 0.4 else []), cam)   # 팔은 확대 초반(아직 작을 때) 뺌: 모터를 가리지 않게
     img = fr.col
     draw_dust(fr, cx, big=2)
     hud(img, cx)

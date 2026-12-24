@@ -403,7 +403,7 @@ def hud(img, cx, sid, loop=False):
     val_new = RPM_MAIN / r; val_old = RPM_MAIN / prev
     v = val_old + (val_new - val_old) * (1 - (1 - k) ** 3)
     s = f'{v:.1f}rpm' if v < 10 else f'{v:.0f}rpm'
-    roll = int(6 * (1 - k)) if (k < 1 and prev != r) else 0
+    roll = int(3 * (1 - k)) if (k < 1 and prev != r) else 0   # 상자(y 38~54) 안에서만 굴러감
     rect(img, 186, 37, 266, 55, INK); rect(img, 187, 38, 265, 54, hx('262b44'))
     ntext(img, s, 262, 40 + roll, hx('fee761') if roll else WHT, right=True, shadow=False)
     ntext(img, '로터', 190, 40, GREY, bold=False, shadow=False)
@@ -411,7 +411,7 @@ def hud(img, cx, sid, loop=False):
     if pop and sid != 'real':
         fac = prev // r if prev > r else 1
         txt = '실제 속도!' if r == 1 else f'{fac}배 빨리!'
-        w = int(tw_(txt)) + 8; bx = 47 - w // 2 + 2; by = 55
+        w = int(tw_(txt)) + 8; bx = 42 - w // 2; by = 38   # 막대 계기 위에 겹쳐 0.3초(자막 칸 침범 없음)
         rect(img, bx - 1, by - 1, bx + w + 1, by + 15, INK); rect(img, bx, by, bx + w, by + 14, RED)
         ntext(img, txt, bx + 4, by + 1, WHT, shadow=False)
 
@@ -461,6 +461,7 @@ SH = {
     'top': place(oshot((0, 0, 0), -45, 30.0, 9.5), (-1.9, 1.5, 0), 140, 300),       # 뒤오른쪽 위(꼬리)
 }
 
+CLIP_Y = 148   # 장 배너(원본 y 148~178) 위는 자막 자리
 # ---------- 장면 ----------
 def real_scene(cx, t_real, img_bg):
     """실제 속도: 앞으로 날아가는 R44(코 5° 숙임, 로터판 앞으로 기욺). 로터는 흐린 원판."""
@@ -546,6 +547,7 @@ def draw_mast(cx):
     bg = background(scroll_of(cx))
     fr = render(ms, cam, M, bg=bg)
     img = fr.col
+    img[:CLIP_Y] = bg[:CLIP_Y]   # 가까이 본 날개가 자막 칸(원본 y<148)으로 뻗지 않게: 배너 아래 창으로만 보임
     # 박 강세: 지금 미는 피치 링크 위 끝에 별
     ys = swash_y(th0)
     lead = horn_lead(); rs = math.hypot(HORN, HORN_R)
@@ -612,6 +614,7 @@ def draw_tilt(cx):
             line3(fr, pts[j], pts[j + 1], hcol, depth=False)
             line3(fr, pts[j] + np.array([0, -0.06, 0]), pts[j + 1] + np.array([0, -0.06, 0]), hcol, depth=False)
     img = fr.col
+    img[:CLIP_Y] = bg[:CLIP_Y]
     # 오른쪽(비틀림 최소)과 앞(가장 낮음) 표시
     S_r = proj(cam, (0, HUB_Y, R_MAIN)); S_f = proj(cam, (R_MAIN, HUB_Y - R_MAIN * math.sin(A), 0))
     if zoom_k > 0.6 and sid in ('tilt2', 'tilt3'):

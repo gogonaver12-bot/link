@@ -127,7 +127,7 @@ def finger(side, ang):
         F += [(vi(i, 0, j), vi(i, 0, j + 1), vi(i, 1, j + 1)), (vi(i, 0, j), vi(i, 1, j + 1), vi(i, 1, j))]
     return np.array(V), F
 
-_FING = {s: [finger(s, math.radians(30 * k + (0 if s > 0 else 30))) for k in range(6)] for s in (1, -1)}
+_FING = {s: [finger(s, math.radians(60 * k + (0 if s > 0 else 30))) for k in range(6)] for s in (1, -1)}
 def rotor(theta, clip=None, blur=False):
     """회전자(클로폴 + 계자 코일 + 팬 + 축 + 슬립링). theta: 축 둘레 회전각."""
     ms = []; R = Rx(theta)
@@ -493,7 +493,7 @@ def draw_coil(cx):
 def draw_stator(cx):
     """② 앞에서 본 세로 단면 위쪽 확대: 슬롯 구리 단면 속 전자가 박마다 이쪽저쪽, 아래로 발톱이 지나감. 그래프 1박 = 물결 1번."""
     th = theta_of(cx); p = ease(seg_p(cx))
-    cam = mkcam((lerp(-1.4, 1.0, p), 3.4, 0.0), 0, 30, 7.6 + 2.4 * p, sy=250)
+    cam = mkcam((lerp(-1.2, 0.8, p), lerp(3.0, 2.0, p), 0.0), 0, 30, lerp(9.5, 12.5, p), sy=250)
     ms = list(S('stfront', lambda: stator(CLIPZ) + housing(CLIPZ))) + rotor(th, clip=None)
     fr = render3(ms, cam); img = fr.col
     phi = PAIRS * (-th)
