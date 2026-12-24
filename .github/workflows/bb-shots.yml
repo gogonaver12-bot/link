@@ -1,7 +1,7 @@
 name: bb-shots
 on:
   workflow_dispatch:
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   run:
     if: github.repository_owner == 'gogonaver12-bot'
@@ -21,5 +21,6 @@ jobs:
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: node game-review/locked-run.js
-      - uses: actions/upload-artifact@v4
-        with: { name: locked-out, path: game-review/locked/out.age, retention-days: 3 }
+      - name: keep locked result on a side branch
+        run: |
+          mkdir -p /tmp/o && cp game-review/locked/out.age /tmp/o/ && cd /tmp/o && git init -q && git checkout -q -b fox-check-out && git add out.age && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "locked $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fox-check-out
