@@ -16,8 +16,12 @@
    "at": "2026-12-24T17:59:35.020Z"
   },
   "w-a3": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "done",
+   "ai": "geminiflash",
+   "reviewer": "gptoss",
+   "at": "2026-12-24T18:12:55.932Z"
   }
- }
+ },
+ "limit_until": "2026-12-24T19:13:32.000Z"
 }
