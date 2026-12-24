@@ -28,7 +28,7 @@ Sound shakes the eardrum; the hammer, anvil and stirrup pass it inward (the stir
 • Greenwood 공식: 바닥(x=1) 약 20,700Hz: 165.4×(10^(2.1×1)-0.88)
 • 1kHz 자리: 꼭대기부터 약 40%(바닥부터 약 60%): __import__('math').log10(1000/165.4+0.88)/2.1
 • 사람이 듣는 범위 약 20Hz~20kHz: https://hyperphysics.gsu.edu/hbase/Sound/earsens.html
-• 느린 화면: 160Hz 한 번 떨림(6.25ms)을 1박(96bpm, 0.625초)으로 → 1/100 속도: 0.625×160
-• 실제 속도 구간: 노크 한 번 = 1박 0.625초(96bpm), 소리는 그 사이 귀길·고막·달팽이관을 1ms 안에 지남: 60/96
+• 느린 화면: 160Hz 한 번 떨림(6.25ms)을 1박(72bpm, 0.833초)으로 → 약 1/133 속도: (60/72)×160
+• 실제 속도 구간: 노크 한 번 = 1박 0.833초(72bpm), 소리는 그 사이 귀길·고막·달팽이관을 1ms 안에 지남: 60/72
 
 #귀 #청각 #달팽이관 #작동원리 #픽셀아트

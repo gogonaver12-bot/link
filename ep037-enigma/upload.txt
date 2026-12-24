@@ -10,7 +10,7 @@
 HOW THE ENIGMA WORKED
 Each key is a switch: battery, plugboard, entry wheel, three rotors, reflector, back through the rotors and plugboard to a lamp. The right rotor steps before every keystroke, so the same letter encrypts differently each time. The reflector makes the machine self-reciprocal, but also means no letter ever encrypts to itself, a flaw the Bletchley Park bombes exploited. Army 3-rotor Enigma with 10 plug leads: about 1.59 x 10^20 settings.
 
-기술의 역사를 설명하는 교육용 그림입니다. 화면의 글자(A를 네 번 → EGVY)는 실제 회전자 I·II·III, 반사판 B 배선으로 계산한 예시 설정(시작 AAA, 링 A, 플러그 AQ BJ CE DT FL GN HU IY KM OR)이며, 회전자 두께·키 간격은 사진 비율로 맞춘 근삿값, 실제 속도의 키 간격 0.5초는 가정입니다. 덮개를 열고 안쪽 덮개를 뺀 모습으로 그렸습니다. Simplified visuals for education.
+기술의 역사를 설명하는 교육용 그림입니다. 화면의 글자(A를 네 번 → EGVY)는 실제 회전자 I·II·III, 반사판 B 배선으로 계산한 예시 설정(시작 AAA, 링 A, 플러그 AQ BJ CE DT FL GN HU IY KM OR)이며, 회전자 두께·키 간격은 사진 비율로 맞춘 근삿값, 실제 속도의 키 간격 약 0.66초는 가정입니다. 덮개를 열고 안쪽 덮개를 뺀 모습으로 그렸습니다. Simplified visuals for education.
 그림과 음악은 모두 코드로 만들었습니다.
 
 출처
@@ -27,8 +27,8 @@ Each key is a switch: battery, plugboard, entry wheel, three rotors, reflector, 
 • 전체 설정 수를 '해'(10^20) 단위로: 약 1해 5,896경: 158962555217826360000/10^20
 • 튜링이 봄베를 만듦, 독일어 '날씨' 같은 단어를 짐작해 설정을 찾음, 글자가 자기 자신으로 암호화되지 않아 경우를 줄임: https://www.mub.eps.manchester.ac.uk/science-engineering/?p=1380
 • 봄베 첫 설계 1939년 튜링(웰치먼이 개량), 평문과 암호문 같은 자리 글자가 같으면 그 크립 자리는 불가능('crash'): https://en.wikipedia.org/wiki/Bombe
-• 화면 1박 길이(116bpm) = 실제 속도 구간의 키 한 번(가정한 실제 간격 0.5초와 거의 같음): 60/116
-• '키 8번' 구간: 1박 0.517초 / 가정 0.5초 = 실제와 거의 같은 속도: 60/116/0.5
-• 전류 길 구간은 순식간에 끝나는 흐름을 12박(6.2초)에 나눠 보여 줌: 12×60/116
+• 화면 1박 길이(91bpm) = 실제 속도 구간의 키 한 번(가정한 실제 간격 약 0.66초와 거의 같음): 60/91
+• '키 8번' 구간: 1박 0.659초 / 가정 0.66초 = 실제와 거의 같은 속도: 60/91/0.66
+• 전류 길 구간은 순식간에 끝나는 흐름을 12박(7.9초)에 나눠 보여 줌: 12×60/91
 
 #에니그마 #암호 #작동원리 #픽셀아트 #howitworks

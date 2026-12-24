@@ -12,7 +12,7 @@
 HOW BIKE GEARS WORK
 Gear ratio = chainring teeth ÷ sprocket teeth. 50/11 = 4.5 (about 9.6 m per pedal turn on a 700x25C wheel), 34/32 = 1.06 (about 2.2 m). The shift cable swings the rear derailleur's parallelogram so the jockey pulleys push the chain onto the next cog — only while you pedal. A sprung cage takes up the slack. Low gears: more turns, less force, same work.
 
-실제 비율 기준: 700×25C 바퀴, 컴팩트 50/34T 크랭크, 11-32T 11단 카세트, 1/2인치 체인. 이해를 돕기 위해 단순화한 그림입니다(체인스테이 410mm·크랭크 172.5mm·케이지 72mm·케이던스 64rpm은 예시, 앞변속기 생략, 체인이 올라타는 모습은 간단히 표현, 힘 비교는 마찰을 뺀 이상적인 경우). Simplified visuals for education.
+실제 비율 기준: 700×25C 바퀴, 컴팩트 50/34T 크랭크, 11-32T 11단 카세트, 1/2인치 체인. 이해를 돕기 위해 단순화한 그림입니다(체인스테이 410mm·크랭크 172.5mm·케이지 72mm·케이던스 45rpm은 예시, 앞변속기 생략, 체인이 올라타는 모습은 간단히 표현, 힘 비교는 마찰을 뺀 이상적인 경우). Simplified visuals for education.
 그림과 음악은 모두 코드로 만들었습니다.
 
 출처
@@ -34,10 +34,10 @@ Gear ratio = chainring teeth ÷ sprocket teeth. 50/11 = 4.5 (about 9.6 m per ped
 • 위 풀리는 체인을 스프로킷으로 안내(가이드), 아래 풀리는 아래쪽 체인에 장력(텐션): https://www.parktool.com/en-us/blog/repair-help/how-a-rear-derailleur-works
 • 케이지는 스프링이 들어 있어 돌면서 체인 남는 길이를 감는다: https://en.wikipedia.org/wiki/Derailleur
 • 디레일러는 체인이 움직이고 있어야 다른 톱니로 바꿀 수 있다: https://en.wikipedia.org/wiki/Derailleur
-• 실제 속도 구간 케이던스(rpm): 크랭크 1바퀴 = 128bpm 2박(예시): 60/(2×60/128)
-• 케이던스 64rpm, 50×11일 때 속도(km/h): 64×50/11×2.105×60/1000
-• 1/2 속도 (크랭크 1바퀴 = 4박 vs 실제 2박): (4×60/128)/(2×60/128)
-• 1/4 속도 (크랭크 1바퀴 = 8박 vs 실제 2박): (8×60/128)/(2×60/128)
+• 실제 속도 구간 케이던스(rpm): 크랭크 1바퀴 = 90bpm 2박(예시): 60/(2×60/90)
+• 케이던스 45rpm, 50×11일 때 속도(km/h): 45×50/11×2.105×60/1000
+• 1/2 속도 (크랭크 1바퀴 = 4박 vs 실제 2박, 90bpm): (4×60/90)/(2×60/90)
+• 1/4 속도 (크랭크 1바퀴 = 8박 vs 실제 2박, 90bpm): (8×60/90)/(2×60/90)
 • 50T 체인링 피치원 지름(mm) = 12.7 / sin(3.6°), sin(3.6°) = 0.062791: 12.7/0.062791
 • 11T 톱니 피치원 지름(mm) = 12.7 / sin(16.36°), sin(16.36°) = 0.281733: 12.7/0.281733
 • 700×25C 바깥 반지름(mm): 2105/(2×3.14159)

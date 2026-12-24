@@ -22,7 +22,7 @@ A MEMS accelerometer senses the sudden deceleration and the airbag control unit 
 • 가속도 센서가 신호를 보내면 제어기가 충돌 세기에 따라 전개를 결정: https://cecas.clemson.edu/cvel/auto/systems/airbag_deployment.html
 • 가스가 나일론 백을 채움, 가장자리 작은 구멍으로 가스가 빠짐: https://www.scienceabc.com/innovation/airbags-deploy-fast-car-accident-threshold-working-mechanism-accelerometer-acu-sensor.html
 • 프리텐셔너는 충돌 때 센서 신호로 띠를 순식간에 당겨 느슨함을 없앰: https://en.wikipedia.org/wiki/Seat_belt
-• 느린 화면 1/59 속도(1박 0.441초에 실제 7.5ms): (60/136)/0.0075
+• 느린 화면 1/83 속도(1박 0.625초에 실제 7.5ms): (60/96)/0.0075
 • 그림 타임라인: 15ms 점화 + 30ms 부풂 = 45ms 완전히 부풂(1/20초 = 50ms보다 빠름): 15+30
 • 그림의 백 두께: 60L 타원체, 지름 680mm 가정 → 두께 약 248mm: 2×0.06/(4/3×3.14159×0.34^2)×1000
 • 시간 5배 → 평균 힘 1/5(충격량이 같을 때, 10ms vs 50ms 예시): 50/10

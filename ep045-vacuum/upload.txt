@@ -1,0 +1,39 @@
+청소기 날개는 1초에 2,083바퀴? | 원리 #45
+
+청소기 모터 날개는 1분에 125,000바퀴, 1초에 약 2,083바퀴 돕니다(1바퀴 0.00048초).
+
+[무엇이 돌리나] 모터가 작은 날개(임펠러)를 돌려 공기를 뒤쪽(배기구)으로 힘껏 밀어냅니다. 영상은 8,192배 느리게 시작해 장마다 2배씩 빨라지고(4,096 → 2,048 → 1,024 → 512배) 마지막에 실제 속도로 돌아옵니다.
+[왜 빨려 들까] 날개 뒤쪽은 공기가 빠져나가 바깥보다 기압이 낮아집니다. 반전: 청소기가 '빠는' 게 아니라, 바깥 공기(약 1013hPa)가 더 세게 눌러 먼지째 밀고 들어오는 겁니다. 빨대로 음료를 마실 때와 같은 원리예요.
+[먼지는 어디로] 먼지통 안에서 공기가 빙글빙글 돌면 무거운 먼지는 곡선을 못 따라가 벽으로 튕겨 나가고, 벽을 타고 아래로 떨어집니다. 그래서 먼지통은 아래부터 찹니다.
+[고운 먼지는] 위쪽의 작은 원뿔 회오리 14개가 공기를 한 번 더, 더 작은 원으로 돌립니다. 작은 원일수록 바깥으로 미는 힘이 커서 고운 먼지도 떨어집니다(제조사 발표 최대 79,000G).
+[마지막 관문] 남은 공기는 모터 뒤 필터를 지나 0.3마이크로미터 알갱이의 99.97%까지 걸러진 뒤 밖으로 나갑니다(제조사 발표).
+
+용어 풀기: rpm = 1분에 도는 바퀴 수 · hPa(헥토파스칼) = 기압 단위 · G = 지구 중력의 몇 배인지 · 사이클론 = 회오리로 먼지를 떼어 내는 장치
+알아 둘 것: 숫자는 무선 막대 청소기 한 기종(다이슨 V15 Detect) 공개 사양 기준이고, 기종마다 다릅니다. 그림 치수(먼지통 지름 112mm, 원뿔 고리 반지름 38mm, 날개 11장·지름 44mm, 몸통 기울기 40°)는 높이 1,260mm·폭 250mm·먼지통 0.77L에 맞춘 가정입니다. 날개 회전과 rpm 계기는 실제 비율, 공기·먼지 알갱이 속도는 방향을 보여 주는 연출입니다.
+
+HOW A CYCLONE VACUUM WORKS
+The motor spins a small fan at up to 125,000 rpm (about 2,083 turns a second). It throws air out of the back, so the pressure behind the fan drops below the outside air (about 1013 hPa) and the outside air pushes in, carrying dust. In the bin the air spins: heavy dust can't follow the curve, hits the wall and drops. 14 smaller cyclones spin the air in tighter circles for finer dust (up to 79,000 g, maker's figure), and a filter catches 99.97% of 0.3 µm particles (maker's figure).
+
+코드로 만든 설명용 그림입니다(그림·음악 모두 코드). 출처 확인일 2026-12-23.
+다음 원리: 드라이기는 어떻게 뜨거운 바람을 낼까?
+
+출처
+• 무선 청소기(다이슨 V15 Detect) 모터 최대 125,000rpm, 사이클론 14개, 먼지통 0.77L, 높이 1,260mm·폭 250mm: https://www.dyson.co.uk/vacuum-cleaners/cordless/v15/detect-yellow-iron
+• 다이슨 모터 125,000RPM, 사이클론 힘 79,000G, 0.3마이크로미터 99.97% 포집, 원심력으로 먼지를 분리: https://www.dyson.com/discover/innovation/behind-the-invention/only-a-dyson-works-like-a-dyson
+• 날개가 공기를 배기구로 밀면 날개 뒤 기압이 바깥보다 낮아지고 바깥 공기가 흡입구로 밀고 들어옴(빨대와 같은 원리): https://home.howstuffworks.com/vacuum-cleaner.htm
+• 사이클론: 빠르게 도는 공기에서 무거운 입자가 벽으로 밀려 부딪힌 뒤 아래로 떨어짐, 작은 지름 사이클론 여러 개가 더 큰 원심력: https://electronics.howstuffworks.com/everyday-tech/cyclonic-separation.htm
+• 표준 대기압 1013.25hPa: https://en.wikipedia.org/wiki/Atmospheric_pressure
+• F1 엔진 회전수 상한 15,000rpm: https://en.wikipedia.org/wiki/Formula_One_engines
+• 1초에 도는 바퀴 수 = 125,000 ÷ 60 ≈ 2,083: 125000/60
+• 1바퀴 걸리는 시간 ≈ 0.48ms: 60/125000×1000
+• 8,192배 느리게: 화면 속 날개 15.3rpm: 125000/8192
+• 4,096배 느리게: 화면 속 30.5rpm: 125000/4096
+• 2,048배 느리게: 화면 속 61.0rpm: 125000/2048
+• 1,024배 느리게: 화면 속 122rpm: 125000/1024
+• 512배 느리게: 화면 속 244rpm: 125000/512
+• 8,192배 장에서 날개는 1박(0.667초, 90bpm)에 약 0.17바퀴: (60/90)×(125000/60)/8192
+• 모터 윙 소리 높이: 2배 빨라질 때마다 +6반음(주파수 ×1.41), 실제 속도 1568Hz: 196×2^(36/12)
+• 청소기 모터 125,000rpm은 F1 엔진 상한 15,000rpm의 약 8.3배: 125000/15000
+• 같은 속도라면 원 반지름이 절반일 때 미는 힘(구심가속도 v²/r)은 2배: (1/0.5)
+
+#청소기 #사이클론 #작동원리 #픽셀아트 #원리

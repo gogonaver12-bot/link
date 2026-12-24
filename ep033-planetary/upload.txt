@@ -1,4 +1,4 @@
-자동변속기는 어떻게 혼자 기어를 바꿀까? 1단 3.2배 | 원리 #33
+자동변속기는 어떻게 혼자 기어를 바꿀까? | 원리 #33
 
 다음 원리: 증기기관차는 어떻게 바퀴를 굴릴까?
 
@@ -27,6 +27,6 @@ A planetary set: sun, planets on a carrier, ring. Hold one member, drive another
 • 토크 컨버터: 임펠러가 기름을 밀어 터빈을 돌리고 스테이터가 기름 방향을 돌림. 정지 시 토크 1.8~2.5배: https://en.wikipedia.org/wiki/Torque_converter
 • ZF 8단 자동변속기: 유성기어 4세트, 시프트 요소 5개: https://press.zf.com/press/en/releases/release_9857.html
 • ZF 8HP 잠김 조합: 1단 ABC, 2단 ABE, 3단 BCE, 4단 BDE, 5단 BCD, 6단 CDE, 7단 ACD, 8단 ADE (기어마다 3개 잠김): https://en.wikipedia.org/wiki/ZF_8HP_transmission
-• 느린 화면 1/83 속도 (태양 0.8바퀴 = 4박, 120bpm, 입력 2,000rpm): (4×60/120)/(0.8×60/2000)
+• 느린 화면 1/119 속도 (태양 0.8바퀴 = 4박, 84bpm, 입력 2,000rpm): (4×60/84)/(0.8×60/2000)
 
 #자동변속기 #유성기어 #작동원리 #픽셀아트 #howitworks

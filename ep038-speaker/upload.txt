@@ -25,8 +25,8 @@ An amplifier sends the music as AC current through a voice coil sitting in a mag
 • 다이내믹 스피커는 다이내믹 마이크와 같은 기본 구조, 마이크의 반대로 작동: https://en.wikipedia.org/wiki/Loudspeaker
 • 다이내믹(무빙 코일) 마이크는 진동판 뒤에 코일, 둘레에 자석 — 스피커처럼 만들어짐: https://www.neumann.com/fr-be/what-is-a-dynamic-microphone/
 • 스파이더는 콘·코일을 아래 프레임에 이어 되돌리는 힘의 대부분을 줌, 서라운드는 고무나 폼: https://en.wikipedia.org/wiki/Loudspeaker
-• 이 노래 킥 바닥음 약 54Hz (beat.wav FFT 측정, 킥 뒤 30~150ms 창): 측정: beats/f-speaker/beat.wav
-• 느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(124bpm, 0.4839초)으로 → 약 1/26 속도: 0.4839×54
+• 이 노래 킥 저음 약 54~58Hz (킥 음색 150·e^(-30t)+45Hz 사인을 FFT, 킥 뒤 30~150ms 창 최대 약 57Hz, 곡 빠르기와 무관): 측정: beats/s-speaker/beat.wav 킥 음색(chip.kick)
+• 느린 화면: 54Hz 한 번 떨림(18.5ms)을 1박(91bpm, 0.6593초)으로 → 약 1/36 속도: (60/91)×54
 • 54Hz 소리 물결 하나 길이(파장) ≈ 343/54 ≈ 6.4m (20°C 공기, 소리 343m/s): 343/54
 • 자석(페라이트 링 100×50×15mm)·통(200×330×240mm) 크기는 흔한 값으로 그린 가정(자막에 쓰지 않음): 가정
 

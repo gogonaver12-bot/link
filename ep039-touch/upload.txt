@@ -23,9 +23,9 @@ Under the cover glass is a grid of transparent ITO rows and columns. The control
 • 커버 유리(Gorilla Glass 7i) 표준 두께 0.50~0.70mm → 그림은 0.55mm: https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/Corning_Gorilla_Glass_7i_PI%20Sheet.pdf
 • 터치 센서 전극 간격 약 5mm(이상적 간격, 다이아몬드 무늬 4~10mm): https://onlinedocs.microchip.com/oxy/GUID-A8A0085D-58D1-4E41-A07D-B93BFDE11AFE-en-US-4/GUID-69FF5E85-92B6-41AD-B363-1058F826A57D.html
 • 감압식은 두 막이 공기 틈(미세 점)으로 떨어져 있다가 누르면 붙음, 장갑 낀 손으로도 됨: https://en.wikipedia.org/wiki/Resistive_touchscreen
-• 느린 화면 1/800 속도(그림 격자 한 번 훑기 6박, 108bpm, 실제 1/240초): 6×(60/108)×240
+• 느린 화면 1/939 속도(그림 격자 한 번 훑기 6박, 92bpm, 실제 1/240초): 6×(60/92)×240
 • 240Hz면 한 번 검사에 걸리는 시간(ms): 1000/240
-• 실제 속도 구간 탭 빠르기: 1박에 한 번 = 1초에 1.8번: 108/60
+• 실제 속도 구간 탭 빠르기: 1박에 한 번 = 1초에 약 1.5번: 92/60
 • 손가락 끝 폭 약 14mm(그림 가정, 반지름 7mm): 2×7
 • 장갑 두께 1.5mm(가정) → 손가락이 유리에서 떨어진 거리는 유리 위 1.5mm, 유리 밑 전극까지 0.55+1.5: 0.55+1.5
 

@@ -1,0 +1,38 @@
+세탁기는 어떻게 1분에 1400번 돌까? | 원리 #43
+
+세탁기 드럼은 탈수 때 1분에 1,400번, 1초에 약 23바퀴 돕니다. 이때 빨래가 받는 힘은 중력의 약 550배예요.
+
+[어떻게 물이 빠지나] 드럼이 돌면 벽이 옷을 계속 안쪽으로 당겨 원을 그리게 만듭니다. 옷은 벽에 막혀 못 나가지만, 물은 지름 몇 mm의 구멍으로 빠져나가 그 순간 방향(접선)으로 곧게 날아가 바깥 통 벽에 부딪힙니다.
+[얼마나 센가] 드럼 지름 500mm, 1,400rpm이면 벽 속도는 시속 약 132km, 가속도는 중력의 약 548배(계산).
+[누가 돌리나] 요즘 드럼세탁기는 벨트 없이 모터가 축에 바로 붙은 다이렉트 드라이브가 많습니다. 드럼 뒤 세 갈래 받침(스파이더) → 축 → 베어링 → 자석 회전자, 그 안에 코일(고정자).
+[반전] 세탁기 속엔 약 25kg짜리 콘크리트 덩어리가 들어 있어요. 통이 무거워야 덜 흔들리고, 위 스프링에 매달고 아래 마찰 댐퍼가 떨림을 삼켜서 세탁기가 걸어 다니지 않습니다.
+[물은 어디로] 통 바닥에 모인 물은 배수 펌프가 호스로 내보냅니다. 빨리 돌수록(가속도가 클수록) 옷에 남는 물이 줄어 건조가 빨라집니다.
+
+용어 풀기: rpm = 1분에 도는 바퀴 수. 다이렉트 드라이브 = 벨트·도르래 없이 모터가 드럼 축을 바로 돌림. 댐퍼 = 마찰로 흔들림을 줄이는 통.
+알아 둘 것: 최고 탈수 속도는 제품마다 다릅니다(보통 1,000~1,400rpm). 화면의 통 흔들림은 잘 보이게 키웠고, 구멍 지름 5mm·바깥 통과의 틈 25mm·모터 크기는 그림을 위한 가정입니다. 느린 화면 배율은 노래 박자(88bpm)에 맞춰 계산했습니다.
+
+HOW A WASHER SPINS WATER OUT
+At 1,400 rpm a 500 mm drum turns about 23 times a second; the wall moves at about 132 km/h and presses the clothes with about 550 g. Clothes can't pass the wall, but water escapes through the holes and flies off in a straight line into the outer tub, then the drain pump sends it out. Many modern washers use a direct-drive motor on the drum shaft, and a heavy concrete counterweight (about 25 kg) plus springs and friction dampers keep the machine from walking.
+
+출처 확인: 2026-12-23. 코드로 만든 설명용 그림입니다(그림과 음악 모두 코드로 만듦). Simplified visuals for education.
+다음 원리: 헬리콥터는 어떻게 앞으로 갈까?
+
+출처
+• 8kg 드럼세탁기 예: 드럼 지름 50cm, 드럼 용량 70L, 최고 탈수 1,400rpm, 본체 596x845x625mm: https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html
+• 가정용 드럼세탁기 탈수는 보통 1,000~1,400rpm, 약 25kg 콘크리트 블록으로 진동을 줄임, 최신 제품은 BLDC 모터를 드럼에 바로 연결(다이렉트 드라이브), 가속도가 클수록 남는 물이 줄어듦: https://en.wikipedia.org/wiki/Washing_machine
+• 다이렉트 드라이브 세탁기 예(본체 600x850x565mm, 최고 1,400rpm): https://www.lg.com/uk/laundry/washing-machines/f4y511gbln1
+• 드럼은 스테인리스, 스파이더 암·축·베어링이 드럼을 통에 연결, 무게추는 수십 kg: https://how.washerhouse.com/en/washing-machine-drum-works/
+• 구멍으로 물이 안쪽 통을 빠져나가고 바깥 통이 물을 가둠, 마찰로 진동을 흡수하는 댐핑 장치: https://home.howstuffworks.com/washer2.htm
+• 1,400rpm = 1초에 약 23바퀴: 1400/60
+• 실제 한 바퀴 시간(ms): 60/1400×1000
+• 드럼 벽(반지름 0.25m)의 가속도 = 중력의 약 548배: (2×3.14159×1400/60)^2×0.25/9.81
+• 드럼 벽 속도 시속 약 132km: 2×3.14159×1400/60×0.25×3.6
+• 드럼 깊이(70L, 지름 50cm) 약 357mm: 0.070/(3.14159×0.25^2)×1000
+• 가장 느린 화면 1/1024: 한 바퀴에 약 43.9초(한 마디 2.73초 동안 약 22도): 60/1400×1024
+• 한 마디 길이(88bpm, 4박) 초: 240/88
+• 1/16 속도면 한 바퀴 0.686초 ≈ 1박(0.682초): 60/1400×16
+• 화면 속 회전수: 1/1024에서 1.37rpm, 마디마다 2배 → 10번이면 실제 1,400rpm: 1400/1024×2^10
+• 물방울이 구멍에서 바깥 통(안 반지름 275mm 가정)까지 곧게 나는 거리 약 115mm: (0.275^2-0.25^2)^0.5×1000
+• 그림 속 콘크리트 무게추(폭 380mm, 통 위 굽은 바닥, 깊이 300mm, 2,400kg/m3) 약 24.6kg: (3.8×3.5-(1.9×(2.83^2-1.9^2)^0.5+2.83^2×0.7363))×0.01×0.3×2400
+
+#세탁기 #탈수 #원심력 #작동원리 #픽셀아트
