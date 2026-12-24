@@ -101,7 +101,10 @@ async function main() {
       const prev = out.answers.filter(a => a.text).map(a => `\n\n[앞 역할 결정: ${ROLES[a.role].name}]\n${a.text}`).join('');
       const prompt = `${read('_common.md')}\n${read(r + '.md')}${ctx}${prev}\n\n[할 일]\n${job.task}`;
       const chain = ROLES[r].ai.filter(a => !(job.skip || []).includes(a));
-      out.answers.push({ role: r, ...await askChain(chain, prompt, used, ++no, askOne, 30000, dead) });
+      const held = r !== 'review' && want.includes('review') ? [ROLES.review.ai[0]] : [];   // 검수 담당은 비워 둠
+      const a = await askChain(chain, prompt, new Set([...used, ...held]), ++no, askOne, 30000, dead);
+      if (a.ai) used.add(a.ai);
+      out.answers.push({ role: r, ...a });
     }
   }
   const locked = L.lock(JSON.stringify(out), job.reply_to);

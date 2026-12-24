@@ -1,11 +1,12 @@
 {
-  "_설명": "역할마다 맡는 AI 순서. 앞의 AI가 막히면(한도·오류·키 없음) 다음 AI가 같은 일을 이어받는다. 한 번 실행에서 이미 다른 역할을 맡은 AI는 뒤로 미룬다.",
-  "order": ["planning", "modeling", "animator", "motion", "effects"],
+  "_설명": "역할마다 맡는 AI 순서. 앞의 AI가 막히면(한도·오류·키 없음) 다음 AI가 같은 일을 이어받는다. 한 번 실행에서 이미 다른 역할을 맡은 AI는 뒤로 미룬다. 검수를 같이 부르면 검수 첫 담당은 만드는 역할에 마지막으로만 쓴다(자기 것을 자기가 검수하지 않게).",
+  "order": ["planning", "modeling", "animator", "motion", "effects", "review"],
   "roles": {
-    "planning": { "name": "기획", "ai": ["gemini", "nvidia", "gptoss", "geminiflash", "qwen", "chatgpt"] },
-    "modeling": { "name": "모델링", "ai": ["chatgpt", "gptoss", "nvidia", "qwen", "geminiflash", "gemini"] },
-    "animator": { "name": "애니메이터", "ai": ["nvidia", "qwen", "geminiflash", "gptoss", "gemini", "chatgpt"] },
-    "motion": { "name": "모션", "ai": ["qwen", "gptoss", "nvidia", "geminiflash", "gemini", "chatgpt"] },
-    "effects": { "name": "이펙트", "ai": ["geminiflash", "gptoss", "qwen", "nvidia", "gemini", "chatgpt"] }
+    "planning": {"name": "기획", "ai": ["gemini", "nvidia", "geminiflash", "qwen", "chatgpt", "gptoss"]},
+    "modeling": {"name": "모델링", "ai": ["chatgpt", "nvidia", "qwen", "geminiflash", "gemini", "gptoss"]},
+    "animator": {"name": "애니메이터", "ai": ["nvidia", "qwen", "geminiflash", "gemini", "chatgpt", "gptoss"]},
+    "motion": {"name": "모션", "ai": ["qwen", "nvidia", "geminiflash", "gemini", "chatgpt", "gptoss"]},
+    "effects": {"name": "이펙트", "ai": ["geminiflash", "qwen", "nvidia", "gemini", "chatgpt", "gptoss"]},
+    "review": {"name": "검수", "ai": ["gptoss", "nvidia", "qwen", "geminiflash", "gemini", "chatgpt"]}
   }
 }

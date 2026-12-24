@@ -10,6 +10,7 @@
 | 애니메이터 `animator` | NVIDIA | 뼈대, 자세, 키프레임 |
 | 모션 `motion` | Qwen (Groq) | 동작 연결, 이동, 카메라 |
 | 이펙트 `effects` | 제미나이 Flash | 타격, 스킬, 빛 |
+| 검수 `review` | gpt-oss (Groq) | 앞 역할 결과 확인, 합격·불합격 (직접 고치지 않음) |
 
 먼저 맡는 AI가 막히면(한도, 키 오류) `roles.json`의 다음 AI가 같은 일을 이어받는다. 뒤 역할은 앞 역할의 결정을 받아서 일한다.
 지시문은 `roles/*.md`, 모든 역할 공통 규칙은 `roles/_common.md`.
