@@ -1,0 +1,28 @@
+name: intel-collect
+# AI 영상(유튜브)·AI 뉴스 수집. intel-collect 브랜치에 푸시할 때만 돈다(main 일정 없음).
+# 결과는 intel-data 브랜치 intel/<날짜>/ 에 저장. 키는 헤더로만 쓰고 출력하지 않는다.
+# 유튜브 할당은 업로드와 같은 프로젝트일 수 있어 한 번에 2,500 단위까지만 쓴다.
+on:
+  push:
+    branches: [intel-collect]
+permissions: { contents: write }
+concurrency: { group: intel-collect, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: collect
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 tools/intel/collect.py --out /tmp/intel --budget 2500
+      - name: save to intel-data branch
+        run: |
+          D=intel/$(date -u +%F_%H%M)
+          git config user.name "intel-collect"
+          git config user.email "intel-collect@users.noreply.github.com"
+          if git fetch -q origin intel-data; then git checkout -q -B intel-data origin/intel-data; else git checkout -q --orphan intel-data && git rm -rqf . ; fi
+          mkdir -p "$D" && cp /tmp/intel/* "$D"/
+          git add intel && git commit -qm "intel: $D" && git push -q origin intel-data
