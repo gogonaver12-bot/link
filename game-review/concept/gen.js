@@ -23,7 +23,7 @@ async function gemini(p, id) {
 }
 async function nvidia(p, id, model = 'black-forest-labs/flux.1-dev') {
   const key = k('NVIDIA_API_KEY'); if (!key) return 'nokey';
-  const body = model.includes('klein') ? { prompt: p, width: 1344, height: 768, seed: Math.floor(Math.random() * 1e6), steps: 4, cfg_scale: 1 } : model.includes('flux') ? { prompt: p, mode: 'base', cfg_scale: 3.5, width: 1344, height: 768, seed: Math.floor(Math.random() * 1e6), steps: model.includes('schnell') ? 4 : 40 } : { prompt: p, cfg_scale: 5, aspect_ratio: '16:9', seed: 0, steps: 40 };
+  const body = model.includes('klein') ? { prompt: p, width: 1344, height: 768, steps: 4, cfg_scale: 1 } : model.includes('flux') ? { prompt: p, mode: 'base', cfg_scale: 3.5, width: 1344, height: 768, seed: Math.floor(Math.random() * 1e6), steps: model.includes('schnell') ? 4 : 40 } : { prompt: p, cfg_scale: 5, aspect_ratio: '16:9', seed: 0, steps: 40 };
   const r = await fetch(`https://ai.api.nvidia.com/v1/genai/${model}`, { method: 'POST', headers: { Authorization: 'Bearer ' + key, Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const t = await r.text(); let j = {}; try { j = JSON.parse(t); } catch (e) { }
   const b = (j.artifacts && j.artifacts[0] && j.artifacts[0].base64) || j.image;
@@ -54,7 +54,7 @@ async function pollinations(p, id) {
   const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
   // 1) 제미나이 이미지 시험 (첫 그림 1장으로)
   const g = await gemini(prompts[0].p, prompts[0].id); L('GEMINI_IMAGE_RESULT ' + g);
-  const NV = ['black-forest-labs/flux.2-klein-4b','black-forest-labs/flux.2-klein-9b','black-forest-labs/flux.2-dev','black-forest-labs/flux.1-kontext-dev','black-forest-labs/flux.1-schnell','black-forest-labs/flux.2-klein-4b','stabilityai/stable-diffusion-3.5-large','stabilityai/stable-diffusion-3-medium','qwen/qwen-image','stabilityai/sdxl-turbo'];
+  const NV = ['black-forest-labs/flux.2-klein-4b','black-forest-labs/flux.2-dev','black-forest-labs/flux.1-kontext-dev','black-forest-labs/flux.1-schnell','black-forest-labs/flux.2-klein-4b','stabilityai/stable-diffusion-3.5-large','stabilityai/stable-diffusion-3-medium','qwen/qwen-image','stabilityai/sdxl-turbo'];
   let nvModel = null;
   for (const m of NV) { const r = await nvidia(prompts[0].p, prompts[0].id + '_probe', m).catch(e => (L('nv err ' + e.message), 'fail')); L('NV_PROBE ' + m + ' ' + r); if (r === 'ok') { nvModel = m; break; } }
   const nvFn = async (p, id) => nvModel ? nvidia(p, id, nvModel) : 'fail';
