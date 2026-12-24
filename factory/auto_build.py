@@ -10,6 +10,7 @@ S = json.load(open('scripts.json')); EPS = {e['id']: e for e in S['episodes']}
 GROWTH = os.environ.get('GROWTH_DIR', os.path.join(HERE, 'growth'))
 MEDIA_HAVE = set(filter(None, os.environ.get('MEDIA_HAVE', '').split()))
 REPORT = []
+OUT = os.environ.get('BS_OUT', 'out'); MEDIA = os.environ.get('BS_MEDIA', 'media')   # 이 컴퓨터 시험 땐 다른 폴더로
 
 def ask_ai(prompt):
     """역할 facts: Groq 먼저, 안 되면 제미나이(한 AI만 답, 겹치지 않게)."""
@@ -45,8 +46,13 @@ def fact_gate(e):
     except Exception: return False, f'{who} 답을 못 읽음 → 보류'
     return (not issues), f'{who}: 지적 {len(issues)}개' + ('' if not issues else ' → ' + '; '.join(i.get('problem', '')[:80] for i in issues[:3]))
 
+def have_voice(e):
+    d = os.path.join('voice', e['id']); n = len(e['lines'])
+    return all(os.path.exists(os.path.join(d, k + '.mp3')) for k in [f'{i:02d}' for i in range(n)] + ['share', 'ask'])
+
 async def tts(e):
-    import edge_tts
+    try: import edge_tts
+    except ImportError: return   # 이 컴퓨터엔 edge-tts가 없음 → 이미 만든 목소리만 씀
     d = os.path.join('voice', e['id']); os.makedirs(d, exist_ok=True)
     items = [(f'{k:02d}', l['say']) for k, l in enumerate(e['lines'])] + [('share', e['share']), ('ask', e['ask'])]
     for k, t in items:
@@ -60,7 +66,8 @@ def build(eid):
     e = EPS[eid]; ok, why = fact_gate(e)
     if not ok: REPORT.append((eid, '사실 관문 불합격', why)); return
     asyncio.run(tts(e))
-    out = os.path.join('out', eid, 'video.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not have_voice(e): REPORT.append((eid, '목소리 없음', 'edge-tts를 못 써서 목소리 파일이 없음')); return
+    out = os.path.join(OUT, eid, 'video.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
     r = subprocess.run([sys.executable, 'bs_core.py', eid, out])
     if r.returncode or not os.path.exists(out): REPORT.append((eid, '렌더 실패', '')); return
     q = subprocess.run([sys.executable, os.path.join(GROWTH, 'check_growth.py'), out, '--channel', 'bodyscience'], capture_output=True, text=True).stdout
@@ -68,9 +75,10 @@ def build(eid):
     except Exception: qa = {}
     if not (qa.get('qa_all') and qa.get('pass_all')):   # 컷·소리·형식(qa_*) + 첫 소리·첫 움직임·정지·루프·음량·길이(pass_*) 모두
         REPORT.append((eid, '검수 불합격', ', '.join(k for k, v in qa.items() if k.startswith(('qa_', 'pass_')) and v is False))); return
-    subprocess.run([sys.executable, 'make_meta.py'], capture_output=True)
-    m = os.path.join('media', eid); os.makedirs(m, exist_ok=True)
-    for f in ('video.mp4', 'upload.txt', 'upload_settings.json'): shutil.copy(os.path.join('out', eid, f), m)
+    subprocess.run([sys.executable, 'make_meta.py'], capture_output=True)   # out/<id>/upload.txt·upload_settings.json
+    m = os.path.join(MEDIA, eid); os.makedirs(m, exist_ok=True)
+    shutil.copy(out, os.path.join(m, 'video.mp4'))
+    for f in ('upload.txt', 'upload_settings.json'): shutil.copy(os.path.join('out', eid, f), m)
     REPORT.append((eid, '통과 → 대기열', why))
 
 if __name__ == '__main__':

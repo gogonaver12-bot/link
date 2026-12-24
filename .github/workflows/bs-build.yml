@@ -1,4 +1,5 @@
 name: bs-build
+# 12-24 꺼 둠(민님 '옮겨줘'): GitHub 이용 규칙상 렌더는 Claude 작업 컴퓨터에서 factory/run_local.sh 로. 되돌리려면 Actions에서 다시 켜기.
 # 몸 상식 과학 자동 공장: PC 없이 돈다. 사실 관문 → 목소리(edge-tts) → 렌더 → 검수 → 통과한 편만 bodyscience-media(링크 앱 대기열). 업로드는 안 함(편마다 민님 확인).
 # 공개 저장소라 Actions 시간은 무료·무제한(표준 러너). 편당 약 4~6분.
 on:
