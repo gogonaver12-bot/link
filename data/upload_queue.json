@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:43:12+00:00",
+ "updated": "2026-12-24T04:58:49+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1204,6 +1204,31 @@
    "added": "2026-12-24T03:43:12+00:00"
   },
   {
+   "id": "body-bs08_leg_asleep",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs08_leg_asleep/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs08_leg_asleep/video.mp4",
+   "thumb_url": "",
+   "title": "다리가 저릴 때 찌릿한 진짜 이유 #쇼츠",
+   "description": "다리가 눌리면 신경과 신경에 피를 대는 혈관이 함께 눌려 감각이 사라져요. 압박이 풀리면 깨어난 신경이 예민해져 찌릿한 신호를 마구 보내요.\n\n저린 다리 펼 때 그 찌릿함, 사실 신경이 깨어나는 신호예요. 다리를 오래 꼬거나 쪼그려 앉으면 몸무게가 신경을 꾹 눌러요. 신경에 피를 대는 혈관도 눌려서 신경에 피가 잘 안 가요. 산소와 영양이 모자란 신경은 에너지가 떨어져 신호를 멈춰요. 그래서 감각이 사라져요. 일어나서 압박이 풀리면 피와 산소가 한꺼번에 돌아오고 깨어난 신경이 너무 예민해져서 건드리지 않아도 신호를 마구 쏴요. 특히 촉감을 맡는 굵은 신경이 그래요. 뇌는 이 신호를 찌릿함으로 느껴요. 신경이 진정되면 보통 몇 분 안에 사라져요.\n\n출처\n• 일시적 저림은 자세가 신경을 누르거나 혈류를 제한해 생김(호스가 꺾인 것처럼); 다리를 펴면 정상으로 돌아오며 치료 불필요: https://my.clevelandclinic.org/health/symptoms/24932-paresthesia\n• 한 자세로 오래 있으면 신경이 눌리고 혈류가 막혀 감각이 없어짐; 움직이면 피가 돌아오고 신경 신호가 한꺼번에 발화해 찌릿함; 보통 몇 분 안에 서서히 사라짐(Cleveland Clinic 신경근육 전문의 Kerry Levin): https://health.clevelandclinic.org/worry-pins-needles\n• 핵심은 신경 압박; 눌리면 세포가 산소·포도당을 못 받아 ATP가 줄고 나트륨 펌프가 약해져 신호를 멈춤(감각 없음); 압박이 풀리면 이온 변화로 세포가 더 흥분하기 쉬워져 자극 없이 비정상 발화 → 찌릿함; 주로 가벼운 압력을 느끼는 굵은 유수 축삭; 건강한 신경은 곧 문턱을 올려 멈춤(MD Anderson Andrew Shepherd): https://www.the-scientist.com/what-causes-the-pins-and-needles-sensation-73518\n• Bostock 외 1991(J Physiol): 허혈 중·후 신경 흥분성 증가가 허혈 후 저림과 밀접; 한 피험자에서 커프 아래 눌렸던 신경이 저림의 출처, 커프를 풀 때 강한 저림: https://epub.ub.uni-muenchen.de/5500/1/Grafe_Peter_5500.pdf\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#다리저림 #인체상식 #과학",
+   "tags": [
+    "다리 저림",
+    "저림",
+    "신경",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "혈관",
+    "생물"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-24T04:58:49+00:00"
+  },
+  {
    "id": "body-bs09_taller_morning",
    "source": "body",
    "lang": "ko",
@@ -1302,6 +1327,56 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-24T03:43:12+00:00"
+  },
+  {
+   "id": "body-bs13_head_rush",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs13_head_rush/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs13_head_rush/video.mp4",
+   "thumb_url": "",
+   "title": "벌떡 일어나면 핑 도는 진짜 이유 #쇼츠",
+   "description": "일어서는 순간 피 300~800mL가 다리로 쏠려 혈압이 잠깐 떨어져요. 압력 센서가 심장과 혈관을 조절해 보통 30초 안에 돌아와요. 자주 그렇거나 쓰러진 적 있으면 병원에서 확인하세요.\n\n벌떡 일어나면 눈앞이 핑 돌 때 있죠? 그 순간 피 300에서 800mL가 중력 때문에 다리 쪽으로 쏠려요. 작은 우유팩 최대 네 개 분량이죠. 심장으로 돌아오는 피가 줄면 혈압이 뚝, 뇌로 가는 피도 잠깐 모자라요. 이때 목과 가슴 혈관의 압력 센서가 혈관이 덜 늘어난 걸 눈치채고 심장을 빨리 뛰게 하고 혈관을 조여요. 보통 혈압은 약 10초에 바닥을 찍고 30초 안에 돌아와요. 건강한 10대도 흔히 겪지만 자주 그렇거나 쓰러진 적 있으면 병원에서 확인하세요. 핑 도는 건 몸이 혈압을 따라잡는 몇 초의 틈이에요.\n\n출처\n• 누운 자세에서 일어서면 약 300~800mL의 피가 다리에 고임; 교감신경이 혈관을 조이고 미주신경 긴장이 줄어듦; 증상은 어지럼·현기증·실신: https://www.ncbi.nlm.nih.gov/books/NBK448192/\n• 건강한 사람이 일어서면 약 500~700mL가 횡격막 아래로 이동, 혈압은 약 10초에 가장 낮고 보통 30초 안에 회복; 부교감 억제로 심박이 빨라지고 교감성 혈관수축은 약 10초 늦게 옴; 건강한 청소년의 약 절반이 경미하거나 뚜렷한 초기 기립성 저혈압을 보임(이 연구 대조군에선 뚜렷한 경우 13%), 짧은 '핑' 어지럼은 대개 저절로 풀림: https://pmc.ncbi.nlm.nih.gov/articles/PMC7517422\n• 초기 기립성 저혈압: 일어선 뒤 15초 안에 일시적으로 혈압이 떨어지며 뇌 혈류 부족 증상(어지럼)이 생김; 젊은 사람·노인 모두에서 일어설 때 흔한 유발 요인: https://pubmed.ncbi.nlm.nih.gov/17199559/\n• 압력 센서(압수용체)는 목의 경동맥과 대동맥궁에 있음; 빨리 일어서면 혈관벽이 덜 늘어난 걸 감지하고 뇌가 혈관을 조이게 함; 심장 박동 몇 번 사이의 빠른 반사: https://my.clevelandclinic.org/health/body/24556-baroreceptor-reflex\n• 일어설 때 자주 어지러우면 의료진에게 연락, 쓰러짐·넘어짐 등은 즉시 진료: https://my.clevelandclinic.org/health/diseases/9385-orthostatic-hypotension\n• 계산: 작은 우유팩 200mL × 4 = 800mL(범위 최대값): https://www.ncbi.nlm.nih.gov/books/NBK448192/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#어지러움 #인체상식 #과학",
+   "tags": [
+    "기립성 어지럼",
+    "어지러움",
+    "혈압",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "심장",
+    "혈관"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-24T04:58:49+00:00"
+  },
+  {
+   "id": "body-bs14_brain_freeze",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs14_brain_freeze/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs14_brain_freeze/video.mp4",
+   "thumb_url": "",
+   "title": "아이스크림 먹고 머리가 띵한 진짜 이유 #쇼츠",
+   "description": "정식 이름은 한랭 자극 두통. 입천장의 혈관이 조였다 넓어지는 신호를 뇌가 머리에서 온 것으로 착각한다는 설이 유력해요. 보통 1~2분이면 사라져요.\n\n입이 차가운데, 왜 이마가 아플까요? 정식 이름은 한랭 자극 두통이에요. 차가운 게 입천장이나 목 뒤에 닿으면 그곳 작은 혈관이 확 조였다가 다시 빠르게 넓어진다는 설이 유력해요. 이 신호가 삼차신경을 타고 뇌로 가는데 뇌는 이걸 머리에서 온 신호로 착각해요. 이걸 연관통이라고 해요. 2012년 하버드 연구진의 작은 실험에선 어른 13명이 빨대로 얼음물을 마시자 뇌 앞쪽 동맥이 갑자기 넓어졌고 다시 좁아지자 통증이 사라졌대요. 보통 1~2분이면 사라지는 무해한 두통이고요. 이마가 띵한 건, 입천장 신호를 뇌가 헷갈린 거예요.\n\n출처\n• ICHD-3: 이전 이름 '아이스크림 두통·브레인프리즈'. 차가운 물질이 입천장·인두 뒤벽을 지날 때 생기는 짧은 이마·관자놀이 통증, 자극을 없애면 10분 안에 사라짐, 일반인에게 흔하고 편두통 있는 사람에게 더 흔함: https://ichd-3.org/other-primary-headache-disorders/4-5-cold-stimulus-headache/4-5-2-headache-attributed-to-ingestion-or-inhalation-of-a-cold-stimulus/\n• 유력 이론: 입천장·목 뒤의 작은 혈관이 조였다가 빠르게 다시 넓어지고, 신호가 삼차신경으로 가며 뇌가 머리에서 온 감각으로 읽음(원인은 아직 논쟁); 보통 2분 안에 끝나고 무해: https://www.harvardhealth.org/pain/what-happens-during-a-brain-freeze-and-is-it-harmful\n• 입천장 감각신경·삼차신경 가설, 연관통으로 이마·관자놀이에서 느낌; 약 10~20초에 정점, 대개 1~2분이면 사라짐: https://www.uclahealth.org/news/article/physiology-ice-cream-headache\n• 2012년 하버드 의대 Serrador 등 학회 초록(Experimental Biology 2012): 건강한 성인 13명이 빨대로 얼음물을 입천장에 대고 마시자 전대뇌동맥이 빠르게 넓어지고, 동맥이 다시 좁아지면 두통이 사라짐(소규모·학회 발표라 '작은 실험'으로 표기, 뇌 보호 해석은 넣지 않음): https://sciencedaily.com/releases/2012/04/120422231742.htm\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#아이스크림 #인체상식 #과학",
+   "tags": [
+    "머리 띵",
+    "아이스크림 두통",
+    "연관통",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "삼차신경",
+    "뇌"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-24T04:58:49+00:00"
   },
   {
    "id": "body-bs15_nail_growth",
@@ -1427,6 +1502,31 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-24T03:43:12+00:00"
+  },
+  {
+   "id": "body-bs20_cold_pee",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs20_cold_pee/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/video.mp4",
+   "thumb_url": "",
+   "title": "추우면 오줌이 마려운 진짜 이유 #쇼츠",
+   "description": "추우면 손발 혈관이 조여 피가 몸 가운데로 몰리고, 몸은 물이 남는다고 판단해 소변을 더 내보내요. 이를 한랭 이뇨라고 해요.\n\n추우면 화장실이 급해지는 현상, 이름까지 있어요. 바로 '한랭 이뇨'예요. 몸이 차가워지면 열을 지키려고 손발과 피부의 혈관을 꽉 조여요. 그러면 그쪽 피가 몸 한가운데로 몰리죠. 심장 근처에 피가 많아지면 심장과 큰 혈관의 센서가 알아채요. 몸은 물이 남는다고 판단하고 소변을 붙잡아 두는 호르몬이 줄어들어요. 콩팥은 물을 덜 붙잡고 더 내보내요. 방광이 금방 차서 화장실이 급해지는 거예요. 다만 어떤 호르몬이 주역인지는 실험마다 결과가 달라 아직 연구 중이에요. 추울 때 오줌은 열을 지키려 피를 안쪽에 모은 결과예요.\n\n출처\n• 추위 초기에 말초 혈관이 수축해 중심 혈액량이 늘고, 경동맥·심장 압력수용체가 자극돼 ANP·바소프레신(AVP) 변화, AVP 분비 억제가 제안된 경로; 추위는 혈중 AVP를 낮춤(미 해군 항공우주의학연구소 1989 보고서): https://apps.dtic.mil/sti/pdfs/ADA218098.pdf\n• 추위에 교감신경성 혈관 수축이 손발로 가는 피를 줄이고 피를 몸통·심부 쪽으로 옮겨 열 손실을 줄인다(Cheung 2015, Temperature): https://pmc.ncbi.nlm.nih.gov/articles/PMC4843861\n• 쥐 실험: 바소프레신을 일정하게 유지해도 추위 이뇨가 일어나 바소프레신 억제 외 다른 기전도 작동(1993): https://pubmed.ncbi.nlm.nih.gov/8457004/\n• 사람 물 잠김 실험: 차가운 물에서 이뇨는 AVP 선택적 억제 때문이 아니었고 ANP·유로딜라틴이 늘어 — 호르몬 주역은 연구마다 다름: https://pubmed.ncbi.nlm.nih.gov/7836219/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#한랭이뇨 #인체상식 #과학",
+   "tags": [
+    "한랭 이뇨",
+    "추울 때 소변",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "콩팥",
+    "혈관",
+    "체온"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-24T04:58:49+00:00"
   },
   {
    "id": "dp-ep001-heart",
