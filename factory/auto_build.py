@@ -2,7 +2,7 @@
 python3 auto_build.py [id,id,...|new]   (new = media 가지에 아직 없는 편)
 - 사실 관문: scripts.json 편에 "fact_ok": true(출처 대조 + 다른 AI 교차 점검을 Claude가 확인)면 통과.
   없으면 GROQ_API_KEY → GEMINI_API_KEY 순서로 AI 사실 점검, 지적이 하나라도 있으면 불합격(대기열에 안 넣음).
-- 검수: growth/check_growth.py 의 qa_all 이 true 여야 통과.
+- 검수: growth/check_growth.py 의 qa_all 과 pass_all 이 둘 다 true 여야 통과.
 - 업로드는 안 함. 통과한 편은 media/<id>/(video.mp4, upload.txt, upload_settings.json) → 작업이 bodyscience-media 가지에 올림 → 링크 앱 대기열."""
 import json, os, sys, subprocess, asyncio, urllib.request, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
@@ -66,7 +66,8 @@ def build(eid):
     q = subprocess.run([sys.executable, os.path.join(GROWTH, 'check_growth.py'), out, '--channel', 'bodyscience'], capture_output=True, text=True).stdout
     try: qa = json.loads(q[q.find('{'):q.rfind('}') + 1])
     except Exception: qa = {}
-    if not qa.get('qa_all'): REPORT.append((eid, '검수 불합격', ', '.join(k for k, v in qa.items() if k.startswith('qa_') and v is False))); return
+    if not (qa.get('qa_all') and qa.get('pass_all')):   # 컷·소리·형식(qa_*) + 첫 소리·첫 움직임·정지·루프·음량·길이(pass_*) 모두
+        REPORT.append((eid, '검수 불합격', ', '.join(k for k, v in qa.items() if k.startswith(('qa_', 'pass_')) and v is False))); return
     subprocess.run([sys.executable, 'make_meta.py'], capture_output=True)
     m = os.path.join('media', eid); os.makedirs(m, exist_ok=True)
     for f in ('video.mp4', 'upload.txt', 'upload_settings.json'): shutil.copy(os.path.join('out', eid, f), m)

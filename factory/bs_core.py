@@ -94,6 +94,10 @@ def mix(epid, wav_out, voice=None):
     sw = np.convolve(sw, np.ones(12, np.float32) / 12, 'same') * 0.05          # 부드러운 휙
     for a, b in spans[1:]:
         i = max(0, int((a - 0.08) * SR)); j = min(len(m), i + L); m[i:j] += sw[:j - i]
+    L2 = int(0.22 * SR); t2 = np.arange(L2) / SR                                  # 훅 효과음(0초부터): 낮은 툭 + 휙
+    hit = (np.sin(2 * np.pi * (95 - 40 * t2 / 0.22) * t2) * np.exp(-t2 / 0.06) * 0.22).astype(np.float32)
+    hit[:L] += sw[:min(L, L2)] * 2.2
+    m[:L2] += hit[:min(L2, len(m))]
     # 말할 때 음악 줄이기
     a = (np.abs(v) > 0.01).astype(np.float64); w = int(0.25 * SR); cs = np.concatenate([[0], np.cumsum(a)])
     lo = np.clip(np.arange(len(a)) - w // 2, 0, len(a)); hi = np.clip(np.arange(len(a)) - w // 2 + w, 0, len(a))
@@ -156,7 +160,7 @@ def shot_at(T):
     b = (starts[k + 1] - 0.06) if k + 1 < len(starts) else total
     return k, a, b
 
-def frame(fi):
+def _frame(fi):
     T = fi / FPS; keys, spans, total = TL
     k, a, b = shot_at(T); n = len(SPEC['lines'])
     ctx = Ctx(T=T, t=T - a, dur=b - a, u=(T - a) / max(1e-6, b - a), k=k, rng=np.random.default_rng(k * 7 + 3), W=CW, H=CH)
@@ -173,7 +177,7 @@ def frame(fi):
         a_ = (T - (total - LOOP_FADE)) / LOOP_FADE; cvw = cvw * (1 - a_) + c0.cv * 0.55 * a_
     win = Image.fromarray((np.clip(cvw, 0, 1) * 255).astype(np.uint8)).resize((W, WIN_Y1 - WIN_Y0), Image.LANCZOS)
     if T < 0.7:   # 첫 프레임부터 움직임: 살짝 당겨지는 줌 펀치
-        z = 1.0 + 0.07 * (1 - (T / 0.7)) ** 2; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
+        z = 1.0 + 0.12 * (1 - (T / 0.7)) ** 2; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
         win = win.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - (WIN_Y1 - WIN_Y0)) // 2, (w2 - W) // 2 + W, (h2 - (WIN_Y1 - WIN_Y0)) // 2 + (WIN_Y1 - WIN_Y0)))
     zl = 1.0
     if k < len(SPEC['lines']) and (b - a) > 3.0 and (T - a) > (b - a) / 2: zl = 1.32 if k == 0 else 1.18   # 3초 넘는 줄: 가운데서 당겨 찍은 컷(한 화면 3.5초 이하)
@@ -219,6 +223,16 @@ def frame(fi):
         dl.text(WM_XY, wt, font=WM_FONT, fill=(255, 255, 255, int(255 * WM_ALPHA)))
         img = Image.alpha_composite(img.convert('RGBA'), lay).convert('RGB')
     return np.asarray(img)
+
+LOOP_WHOLE = 0.5      # 끝 0.5초 동안 화면 전체가 첫 장면(훅)으로 넘어감
+_F0 = {}
+def frame(fi):
+    img = _frame(fi); T = fi / FPS; total = TL[2]
+    if T > total - LOOP_WHOLE:
+        if 'f0' not in _F0: _F0['f0'] = _frame(0).astype(np.float32)
+        u = (T - (total - LOOP_WHOLE)) / LOOP_WHOLE; e = u * u * (3 - 2 * u)
+        img = (img.astype(np.float32) * (1 - e) + _F0['f0'] * e).clip(0, 255).astype(np.uint8)
+    return img
 
 def draw_cta(img, u):
     """끝(공유·질문) 동안: 그림 창 아래쪽에 빨간 '구독' + 흰 '좋아요' 버튼이 튀어나오고 손가락이 톡 누름."""

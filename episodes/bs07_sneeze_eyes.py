@@ -33,7 +33,7 @@ def eyeball_pop_myth(c):
     cam = cam_move(cv, u, 1.0, 1.12, cy=(20, 40), t=t, sh=2.0)
     P, S = cam.p, cam.s
     x, y = P(0, 150); r = S(112)
-    hit = 0.18; e = sneeze_env(u, hit, 0.05, 0.5)
+    hit = 0.03; e = sneeze_env(u, hit, 0.05, 0.5)   # 첫 프레임 직후 바로 '에취!' → 첫 움직임 0.2초 안
     puff(cv, x + r * 0.1, y + r * 0.3, 0.8, 0.45, clamp((u - hit) * 1.6), seed=3, dist=S(230), size=S(22), a=0.6, col='#cfeeff')
     buddy(cv, x, y, r * (1 + 0.06 * e), '#8fd4ff', mouth=0.55 * e + 0.1, eyes='none', squash=1 - 0.08 * e)
     # 장난감처럼 '뿅' 튀어나오는 눈알(상상 속 장면)
