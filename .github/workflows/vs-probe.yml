@@ -1,0 +1,22 @@
+name: vs-probe
+on:
+  push:
+    branches: [video-studio]
+    paths: ["probe/**"]
+permissions: { contents: read }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: nproc; free -g | head -2; python3 --version
+      - name: blender official build
+        run: |
+          curl -sL https://download.blender.org/release/Blender4.5/ | grep -o 'blender-4.5[0-9.]*-linux-x64.tar.xz' | sort -uV | tail -3
+          V=$(curl -sL https://download.blender.org/release/Blender4.5/ | grep -o 'blender-4.5[0-9.]*-linux-x64.tar.xz' | sort -uV | tail -1)
+          time curl -sL "https://download.blender.org/release/Blender4.5/$V" -o /tmp/b.tar.xz && mkdir -p /tmp/bl && time tar -xf /tmp/b.tar.xz -C /tmp/bl --strip-components 1
+          sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 libice6 libegl1 >/dev/null
+          /tmp/bl/blender -b --version | head -2
+          time /tmp/bl/blender -b -P probe/t.py 2>&1 | tail -15
