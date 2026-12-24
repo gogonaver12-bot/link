@@ -1,7 +1,11 @@
 {
- "beat": "2026-12-24T17:54:26.005Z",
+ "beat": "2026-12-24T17:54:28.634Z",
  "jobs": {
   "w-a1": {
+   "tries": 0,
+   "status": "todo"
+  },
+  "w-a2": {
    "tries": 0,
    "status": "todo"
   }
