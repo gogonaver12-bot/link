@@ -5,7 +5,7 @@ jobs:
   t:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { p: [0,1,2,3,4] } }
+    strategy: { fail-fast: false, matrix: { p: [0,1,2,3,4,5,6,7,8] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,4 +35,4 @@ jobs:
           mv got "$RUNNER_TEMP/got"
           if git fetch -q origin alley-scene-out; then git checkout -q -f -B alley-scene-out FETCH_HEAD; else git checkout -q --orphan alley-scene-out; git rm -rfq --cached . ; git clean -fdxq; fi
           rm -f out*.age; for d in "$RUNNER_TEMP"/got/out*; do cp "$d/out.age" "$(basename "$d").age"; done
-          echo "$GITHUB_RUN_ID" > run.txt; git add out*.age run.txt; git commit -qm "locked output"; git push -q origin alley-scene-out; ls -la
+          echo "$GITHUB_RUN_ID" > run.txt; git add -A; git commit -qm "locked output"; git push -q origin alley-scene-out; ls -la
