@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:52:12+00:00",
+ "updated": "2026-12-24T14:52:34+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1744,28 +1744,6 @@
    "added": "2026-12-23T02:53:35+00:00"
   },
   {
-   "id": "dp-ep026-jet",
-   "source": "dot",
-   "lang": "ko",
-   "branch": "dot-principle-media",
-   "path": "ep026-jet/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep026-jet/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep026-jet/thumb.png",
-   "title": "제트엔진 팬은 1초에 65바퀴? 힘 대부분은 바람 | 원리 #22",
-   "description": "다음 원리: 사진은 빛을 어떻게 붙잡을까?\n\n여객기 제트엔진(고바이패스 터보팬)을 반으로 잘라 봤어요. 기준은 A320neo에 달리는 CFM LEAP-1A: 팬 지름 1.98m, 팬 날개 18장, 길이 약 3.3m.\n① 흡입: 앞의 큰 팬이 공기를 빨아들여요. 팬은 최대 3,894rpm, 1초에 약 65바퀴. 이 영상은 1/162~1/649 속도로 늦췄어요.\n② 압축: 팬 뒤에서 공기가 갈라져요. 12덩이 중 11덩이(바이패스비 11:1)는 엔진 바깥 통로로 가고, 1덩이만 엔진 속으로 들어가 저압 압축기 3단 + 고압 압축기 10단을 지나며 처음보다 약 40배로 눌립니다.\n③ 연소: 눌린 공기에 연료 노즐 19개가 연료를 뿌려 계속 태워요.\n④ 배기: 뜨거운 가스가 고압 터빈 2단과 저압 터빈 7단을 돌리고 노즐로 빠져나가요. 고압 터빈은 바깥 축으로 고압 압축기를(약 19,391rpm, 팬의 약 5배), 저압 터빈은 그 속을 지나는 안쪽 축으로 팬을 돌립니다.\n반전: 비행기를 미는 힘의 최대 80%는 불이 아니라 팬이 뒤로 밀어낸 바깥 바람이에요. 불의 힘은 대부분 팬을 돌리는 데 쓰여요. 팬 날개 끝은 초속 약 404m로, 소리(약 340m/s)보다 빠릅니다.\n흡입·압축·연소·배기, 피스톤 엔진과 같은 4박자지만 제트엔진은 멈추지 않고 동시에 계속 돌아가요.\n\nHOW A TURBOFAN JET ENGINE WORKS\nSuck, squeeze, bang, blow. The big fan swallows air; 11 parts go around the core (bypass ratio 11:1), 1 part is squeezed about 40x by 13 compressor rows, burned with fuel from 19 nozzles, and spins 2 + 7 turbine stages on two concentric shafts. Up to 80% of the thrust is the cool bypass air pushed by the fan.\n\nCFM LEAP-1A 공개 치수로 실제 비율에 맞춰 그렸지만, 날개 수·모양은 이해를 돕기 위해 단순화했습니다. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• CFM LEAP-1A: 팬 지름 78인치(198cm), 바이패스비 11:1, 전체 압력비 40:1, 저압 압축기 3단·고압 압축기 10단, 고압 터빈 2단·저압 터빈 7단, 길이 3.328m, 최대 회전 저압축 3,894rpm·고압축 19,391rpm: https://en.wikipedia.org/wiki/CFM_LEAP\n• LEAP-1A 팬 지름 78인치, 3D 직조 복합재 팬 날개: https://www.safran-group.com/products-services/leap-1a-new-generation-engine-single-aisle-commercial-jets\n• LEAP 팬 날개는 탄소섬유 복합재 18장: https://compositesworld.com/articles/3-d-preformed-composites-the-leap-into-leap\n• LEAP에는 3D 프린팅 연료 노즐 19개가 들어간다: https://www.ge.com/news/reports/jet-engines-with-3d-printed-parts-power-next-gen\n• 바이패스 공기가 전체 추력의 최대 80%를 만든다: https://www.flyingmag.com/how-it-works-turbofan-engine\n• 터보팬: 일부 공기는 팬을 지나 엔진 바깥으로 돌아가고(바이패스), 코어 공기는 압축기 → 연소실 → 터빈 → 노즐. 팬 축은 코어 축 속을 지난다(두 축): https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/\n• 3,894rpm이면 1초에 약 65바퀴: 3894/60\n• 바이패스비 11:1이면 12덩이 중 11덩이(약 92%)가 바깥으로: 11/12×100\n• 팬 날개 끝 속도: 지름 1.98m × π × 1초에 64.9바퀴 ≈ 404m/s: 3.14159×1.98×3894/60\n• 소리 속도(15°C 해수면) 약 340m/s: 331.3×(1+15/273.15)^0.5\n• 고압축은 팬(저압축)의 약 5배 빠르기: 19391/3894\n• 느린 화면 1/162 속도(팬 한 바퀴 = 96bpm 한 마디): (4×60/96)/(60/3894)\n• 흡입·배기 화면 1/324 속도(팬 한 바퀴 = 두 마디): (8×60/96)/(60/3894)\n• 압축·연소 화면 1/649 속도(팬 한 바퀴 = 네 마디): (16×60/96)/(60/3894)\n• 압력 계기는 압축기 8박 동안 40배까지 같은 비율로(박마다 40^(1/8) ≈ 1.59배): 40^(1/8)\n\n#제트엔진 #터보팬 #비행기 #작동원리 #howitworks",
-   "tags": [
-    "제트엔진",
-    "터보팬",
-    "비행기",
-    "작동원리",
-    "howitworks"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
    "id": "dp-ep028-fridge",
    "source": "dot",
    "lang": "ko",
@@ -2093,7 +2071,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep043-washer",
@@ -2115,7 +2093,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep044-heli",
@@ -2136,7 +2114,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep045-vacuum",
@@ -2158,7 +2136,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep046-dryer",
@@ -2180,7 +2158,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep047-inkjet",
@@ -2202,7 +2180,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep048-wiper",
@@ -2224,7 +2202,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep049-piano",
@@ -2246,7 +2224,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep050-excavator",
@@ -2268,7 +2246,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep051-muscle",
@@ -2290,7 +2268,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep052-toothbrush",
@@ -2312,7 +2290,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep053-starter",
@@ -2334,7 +2312,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep054-rocket",
@@ -2356,7 +2334,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep055-wind",
@@ -2378,7 +2356,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ep056-voice",
@@ -2400,7 +2378,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:50:44+00:00"
+   "added": "2026-12-24T14:51:24+00:00"
   },
   {
    "id": "dp-ja-ep002-watch",
@@ -5827,6 +5805,34 @@
    "youtube_id": "28Ub4mTsQ1E",
    "locked_private": false,
    "youtube_url": "https://youtube.com/shorts/28Ub4mTsQ1E"
+  },
+  {
+   "id": "dp-ep026-jet",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep026-jet/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep026-jet/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep026-jet/thumb.png",
+   "title": "제트엔진 팬은 1초에 65바퀴? 힘 대부분은 바람 | 원리 #22",
+   "description": "다음 원리: 사진은 빛을 어떻게 붙잡을까?\n\n여객기 제트엔진(고바이패스 터보팬)을 반으로 잘라 봤어요. 기준은 A320neo에 달리는 CFM LEAP-1A: 팬 지름 1.98m, 팬 날개 18장, 길이 약 3.3m.\n① 흡입: 앞의 큰 팬이 공기를 빨아들여요. 팬은 최대 3,894rpm, 1초에 약 65바퀴. 이 영상은 1/162~1/649 속도로 늦췄어요.\n② 압축: 팬 뒤에서 공기가 갈라져요. 12덩이 중 11덩이(바이패스비 11:1)는 엔진 바깥 통로로 가고, 1덩이만 엔진 속으로 들어가 저압 압축기 3단 + 고압 압축기 10단을 지나며 처음보다 약 40배로 눌립니다.\n③ 연소: 눌린 공기에 연료 노즐 19개가 연료를 뿌려 계속 태워요.\n④ 배기: 뜨거운 가스가 고압 터빈 2단과 저압 터빈 7단을 돌리고 노즐로 빠져나가요. 고압 터빈은 바깥 축으로 고압 압축기를(약 19,391rpm, 팬의 약 5배), 저압 터빈은 그 속을 지나는 안쪽 축으로 팬을 돌립니다.\n반전: 비행기를 미는 힘의 최대 80%는 불이 아니라 팬이 뒤로 밀어낸 바깥 바람이에요. 불의 힘은 대부분 팬을 돌리는 데 쓰여요. 팬 날개 끝은 초속 약 404m로, 소리(약 340m/s)보다 빠릅니다.\n흡입·압축·연소·배기, 피스톤 엔진과 같은 4박자지만 제트엔진은 멈추지 않고 동시에 계속 돌아가요.\n\nHOW A TURBOFAN JET ENGINE WORKS\nSuck, squeeze, bang, blow. The big fan swallows air; 11 parts go around the core (bypass ratio 11:1), 1 part is squeezed about 40x by 13 compressor rows, burned with fuel from 19 nozzles, and spins 2 + 7 turbine stages on two concentric shafts. Up to 80% of the thrust is the cool bypass air pushed by the fan.\n\nCFM LEAP-1A 공개 치수로 실제 비율에 맞춰 그렸지만, 날개 수·모양은 이해를 돕기 위해 단순화했습니다. Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• CFM LEAP-1A: 팬 지름 78인치(198cm), 바이패스비 11:1, 전체 압력비 40:1, 저압 압축기 3단·고압 압축기 10단, 고압 터빈 2단·저압 터빈 7단, 길이 3.328m, 최대 회전 저압축 3,894rpm·고압축 19,391rpm: https://en.wikipedia.org/wiki/CFM_LEAP\n• LEAP-1A 팬 지름 78인치, 3D 직조 복합재 팬 날개: https://www.safran-group.com/products-services/leap-1a-new-generation-engine-single-aisle-commercial-jets\n• LEAP 팬 날개는 탄소섬유 복합재 18장: https://compositesworld.com/articles/3-d-preformed-composites-the-leap-into-leap\n• LEAP에는 3D 프린팅 연료 노즐 19개가 들어간다: https://www.ge.com/news/reports/jet-engines-with-3d-printed-parts-power-next-gen\n• 바이패스 공기가 전체 추력의 최대 80%를 만든다: https://www.flyingmag.com/how-it-works-turbofan-engine\n• 터보팬: 일부 공기는 팬을 지나 엔진 바깥으로 돌아가고(바이패스), 코어 공기는 압축기 → 연소실 → 터빈 → 노즐. 팬 축은 코어 축 속을 지난다(두 축): https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/\n• 3,894rpm이면 1초에 약 65바퀴: 3894/60\n• 바이패스비 11:1이면 12덩이 중 11덩이(약 92%)가 바깥으로: 11/12×100\n• 팬 날개 끝 속도: 지름 1.98m × π × 1초에 64.9바퀴 ≈ 404m/s: 3.14159×1.98×3894/60\n• 소리 속도(15°C 해수면) 약 340m/s: 331.3×(1+15/273.15)^0.5\n• 고압축은 팬(저압축)의 약 5배 빠르기: 19391/3894\n• 느린 화면 1/162 속도(팬 한 바퀴 = 96bpm 한 마디): (4×60/96)/(60/3894)\n• 흡입·배기 화면 1/324 속도(팬 한 바퀴 = 두 마디): (8×60/96)/(60/3894)\n• 압축·연소 화면 1/649 속도(팬 한 바퀴 = 네 마디): (16×60/96)/(60/3894)\n• 압력 계기는 압축기 8박 동안 40배까지 같은 비율로(박마다 40^(1/8) ≈ 1.59배): 40^(1/8)\n\n#제트엔진 #터보팬 #비행기 #작동원리 #howitworks",
+   "tags": [
+    "제트엔진",
+    "터보팬",
+    "비행기",
+    "작동원리",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:35+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-24T14:52:34+00:00",
+   "method": "google",
+   "youtube_id": "DAEPbcm0WKY",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/DAEPbcm0WKY"
   },
   {
    "id": "dp-ep027-pen",
