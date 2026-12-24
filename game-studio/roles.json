@@ -1,0 +1,11 @@
+{
+  "_설명": "역할마다 맡는 AI 순서. 앞의 AI가 막히면(한도·오류·키 없음) 다음 AI가 같은 일을 이어받는다. 한 번 실행에서 이미 다른 역할을 맡은 AI는 뒤로 미룬다.",
+  "order": ["planning", "modeling", "animator", "motion", "effects"],
+  "roles": {
+    "planning": { "name": "기획", "ai": ["gemini", "nvidia", "gptoss", "geminiflash", "qwen", "chatgpt"] },
+    "modeling": { "name": "모델링", "ai": ["chatgpt", "gptoss", "nvidia", "qwen", "geminiflash", "gemini"] },
+    "animator": { "name": "애니메이터", "ai": ["nvidia", "qwen", "geminiflash", "gptoss", "gemini", "chatgpt"] },
+    "motion": { "name": "모션", "ai": ["qwen", "gptoss", "nvidia", "geminiflash", "gemini", "chatgpt"] },
+    "effects": { "name": "이펙트", "ai": ["geminiflash", "gptoss", "qwen", "nvidia", "gemini", "chatgpt"] }
+  }
+}

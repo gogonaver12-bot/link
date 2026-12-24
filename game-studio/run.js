@@ -1,0 +1,107 @@
+// Actions 안에서만 도는 부분: 잠긴 할 일을 풀고 → 역할별 AI에게 맡기고 → 답을 다시 잠가서 내보낸다.
+// 저장소와 로그가 공개라서, 화면에 찍는 것은 순번·AI 이름·성공 여부·잠긴 글뿐이다. 내용·역할·오류 본문·키는 찍지 않는다.
+const fs = require('fs'), os = require('os'), path = require('path');
+const L = require('./lib');
+const { roles: ROLES, order: ORDER } = require('./roles.json');
+const E = process.env, K = (...n) => [...new Set(n.map(x => (E[x] || '').trim()).filter(Boolean))];
+const TIMEOUT = 150000;
+
+const BAD = /embed|guard|safety|reward|retriev|parse|translate|vision|-vl|image|tts|audio|live|whisper/i;
+const AI = {
+  gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-pro-latest'], auto: /^gemini-[\d.]+-pro(-preview)?$/ },
+  geminiflash: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-flash-latest'], auto: /^gemini-[\d.]+-flash(-preview)?$/ },
+  gptoss: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'] },
+  qwen: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: [], auto: /^(qwen\/|moonshotai\/kimi)/ },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: [], auto: /^(nvidia\/.*nemotron.*(super|ultra)|deepseek-ai\/deepseek-v|qwen\/qwen3|openai\/gpt-oss-120b|meta\/llama-3\.3-70b)/ },
+  chatgpt: { base: 'https://api.openai.com/v1', keys: K('OPENAI_API_KEY', 'CHATGPT_API_KEY', 'GPT_API_KEY'), pref: ['gpt-5', 'gpt-4.1', 'gpt-4o'], auto: /^gpt-\d+(\.\d+)?$/ },
+};
+const newest = (a, b) => b.localeCompare(a, 'en', { numeric: true });
+const say = s => console.log(s);
+
+async function http(url, key, body) {
+  const r = await fetch(url, { method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(body ? TIMEOUT : 20000),
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: body && JSON.stringify(body) });
+  if (!r.ok) { await r.body?.cancel(); return { status: r.status }; }   // 오류 본문은 읽지도 찍지도 않음
+  return { status: 200, json: await r.json() };
+}
+
+// 돌려주는 값: { text, model } 또는 { why }  (why = nokey / HTTP 번호 / timeout / empty)
+async function askOne(name, prompt) {
+  const c = AI[name]; let why = 'nokey';
+  for (const key of c.keys) {
+    let ids = [];
+    try {
+      const m = await http(c.base + '/models', key);
+      if (m.status === 401 || m.status === 403) { why = m.status; continue; }
+      ids = (m.json?.data || []).map(x => String(x.id).replace(/^models\//, ''));
+    } catch { /* 목록 없이 시도 */ }
+    const auto = c.auto ? ids.filter(x => c.auto.test(x) && !BAD.test(x)).sort(newest) : [];
+    const models = [...new Set([...c.pref.filter(x => !ids.length || ids.includes(x)), ...auto])].slice(0, 4);
+    if (!models.length) why = 'nomodel';
+    for (const model of models) {
+      try {
+        const r = await http(c.base + '/chat/completions', key, { model, messages: [{ role: 'user', content: prompt }] });
+        if (r.status !== 200) { why = r.status; continue; }
+        const text = (r.json.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (text) return { text, model };
+        why = 'empty';
+      } catch { why = 'timeout'; }
+    }
+  }
+  return { why };
+}
+
+// 맡은 AI가 막히면 다음 AI로. 이번 실행에서 이미 일한 AI는 뒤로 미룬다(역할이 한 AI에 몰리지 않게).
+async function askChain(chain, prompt, used, no, ask = askOne, wait = 30000) {
+  const order = [...chain.filter(a => !used.has(a)), ...chain.filter(a => used.has(a))], tried = [];
+  for (let round = 0; round < 2; round++) {
+    const list = round ? order.filter(a => tried.some(t => t.ai === a && [429, 503, 'timeout'].includes(t.why))) : order;
+    if (round && list.length) await new Promise(z => setTimeout(z, wait));
+    for (const ai of list) {
+      const r = await ask(ai, prompt);
+      if (r.text) { say(`${no}번: ${ai} (${r.model}) 응답`); used.add(ai); return { ...r, ai, tried }; }
+      say(`${no}번: ${ai} 안 됨 (${r.why}) → 다음 AI`); tried.push({ ai, why: r.why });
+    }
+  }
+  return { tried };
+}
+
+function openJob(id) {
+  const ev = JSON.parse(fs.readFileSync(E.GITHUB_EVENT_PATH, 'utf8'));  // 입력을 env로 받으면 로그에 찍히므로 여기서 읽음
+  const raw = (ev.inputs?.job || '').trim();
+  if (!raw) return null;
+  const f = path.join(os.tmpdir(), 'job.age'); fs.writeFileSync(f, Buffer.from(raw, 'base64'));
+  return JSON.parse(L.unlockFile(f, id));
+}
+const readPlan = (n, id) => { if (!L.RE_NAME.test(n)) throw new Error('BAD_PLAN_NAME'); return L.unlockFile(path.join(__dirname, 'locked', n + '.age'), id); };
+const read = f => fs.readFileSync(path.join(__dirname, 'roles', f), 'utf8');
+
+async function main() {
+  const id = L.deriveIdentity(E.LOCK_SEED), me = L.recipientOf(id);
+  say('RECIPIENT ' + me);                                   // 공개해도 되는 '잠그기 전용' 열쇠
+  const pub = path.join(__dirname, 'recipient.txt');
+  if (fs.existsSync(pub) && fs.readFileSync(pub, 'utf8').trim() !== me) say('::warning::잠금 열쇠가 바뀜: 기획을 원본에서 다시 잠가야 함 (README 참고)');
+  const job = openJob(id);
+  if (!job) return;
+  if (!L.RE_RECIPIENT.test(job.reply_to)) throw new Error('BAD_REPLY_TO');
+  const plans = {}; for (const n of job.plans || []) plans[n] = readPlan(n, id);
+  const out = { id: job.id, answers: [] };
+  if (job.kind === 'export') out.plans = plans;             // 새 열쇠로 다시 잠가 내보내기
+  else {
+    const want = ORDER.filter(r => job.roles.includes(r)); if (!want.length) throw new Error('NO_ROLE');
+    const used = new Set(), ctx = Object.values(plans).map(t => '\n\n[기획 자료]\n' + t).join('');
+    let no = 0;
+    for (const r of want) {
+      const prev = out.answers.filter(a => a.text).map(a => `\n\n[앞 역할 결정: ${ROLES[a.role].name}]\n${a.text}`).join('');
+      const prompt = `${read('_common.md')}\n${read(r + '.md')}${ctx}${prev}\n\n[할 일]\n${job.task}`;
+      const chain = ROLES[r].ai.filter(a => !(job.skip || []).includes(a));
+      out.answers.push({ role: r, ...await askChain(chain, prompt, used, ++no) });
+    }
+  }
+  const locked = L.lock(JSON.stringify(out), job.reply_to);
+  if (!L.isLocked(locked)) throw new Error('NOT_LOCKED');   // 잠기지 않은 글은 절대 내보내지 않음
+  say(locked.trim());
+  if (out.answers.some(a => !a.text)) process.exitCode = 1;
+}
+module.exports = { askChain, AI, askOne };
+if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });

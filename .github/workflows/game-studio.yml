@@ -1,0 +1,31 @@
+name: game-studio
+run-name: game-studio ${{ inputs.id }}
+# 게임 전용. 잠긴 할 일만 받아 역할별 AI에게 맡기고, 답도 잠가서 로그에 남긴다. 사용법: game-studio/README.md
+on:
+  push: { branches: [game-studio] }   # 시험용(곧 지움)
+  workflow_dispatch:
+    inputs:
+      id: { description: "요청 번호 (box.js가 넣음, 비워도 됨)", default: "" }
+      job: { description: "잠긴 할 일 (box.js가 넣음, 비우면 잠금 열쇠 확인만)", default: "" }
+permissions: { contents: read }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: install age
+        run: (sudo apt-get install -y -qq age || (sudo apt-get update -qq && sudo apt-get install -y -qq age)) >/dev/null 2>&1; age --version
+      - name: run
+        env:
+          LOCK_SEED: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
+        run: node game-studio/run.js
