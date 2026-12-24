@@ -17,3 +17,13 @@
 - 켜면: 걷기 속도 램프(발 미끄럼 없음)·멈출 때 쏠림·숨쉬기·시선·2~6초 불규칙 깜빡임. 반응은 cast에 `"react": ["surprise", 0.45]`(surprise laugh sad nod no flinch cheer think, 장면 진행 비율).
 - 장면은 약 4.5~5초로 묶고(같은 장면 안 `cam2` 하드컷 대신 `eye2` 카메라 이동), 장면 사이 0.8초 부드럽게.
 - 렌더 뒤 `python3 tools/animator/stillcheck.py <영상> --profile roblox` 통과(정지 그림·줌팬만 한 장면·빠른 전환 잡음). 규칙 전체: `tools/animator/SKILL.md`.
+
+## 작업 컴퓨터에서 만들기 (12-24부터, GitHub Actions 렌더는 꺼 둠)
+GitHub 이용 규칙(저장소 프로그램 제작과 무관한 작업 금지) 때문에 shorts-factory 워크플로는 꺼 두었다(다시 켜기: Actions에서 Enable).
+```
+python factory/local_make.py episodes/X.json [--publish ../media]   # 목소리→다듬기→렌더→합치기→끝 화면→검사, 결과 out/X.*
+```
+- 렌더 캐시: ~/.cache/blocksull-clips (장면·렌더 코드가 같으면 다시 안 그림). 4코어에서 한 편 약 1시간.
+- 목소리(edge-tts)·받아쓰기 검사(faster-whisper)는 접속이 되는 컴퓨터에서만 된다. 안 되면 voice/<태그>/*.wav 를 넣고 돌린다.
+- 자막 글꼴은 Noto Sans CJK가 있어야 기존 판과 같다(없으면 BlackHanSans로 나옴).
+- --publish 는 대기열에 이미 있는 편은 덮지 않는다.
