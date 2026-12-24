@@ -1,36 +1,25 @@
 name: bb-shots
 on:
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   run:
-    if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: play and screenshot
-        working-directory: game-review
-        run: npm i --no-save --silent playwright-core@1.49.1 && node bb-shots.js
-      - name: art review
-        if: always()
-        working-directory: game-review
+      - name: tools
+        run: (sudo apt-get update -qq; sudo apt-get install -y -qq age fonts-noto-cjk) >/dev/null 2>&1; age --version; cd game-review && npm i --no-save --silent playwright-core@1.49.1
+      - name: play
         env:
+          LOCK_SEED: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
-        run: node bb-review.js || true
-      - name: show review
-        if: always()
-        run: cat game-review/out-bb/page-errors.txt game-review/out-bb/gemini-art-review.md 2>/dev/null; true
-      - name: keep shots on a side branch
-        if: always()
-        run: |
-          cd game-review/out-bb && git init -q && git checkout -q -b bb-shots-out && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "shots $GITHUB_RUN_ID" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bb-shots-out
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: node game-review/locked-run.js
       - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: bb-shots
-          path: game-review/out-bb/
-          retention-days: 3
+        with: { name: locked-out, path: game-review/locked/out.age, retention-days: 3 }
