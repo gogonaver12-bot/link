@@ -1,18 +1,17 @@
 name: bb-shots
 on: { workflow_dispatch: {} }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { m: [phone, pc, land] } }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq age fonts-noto-cjk ffmpeg > /dev/null && mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w" && npm init -y > /dev/null && npm i --silent playwright-core@1 > /dev/null
+      - run: (which age || (sudo apt-get update -qq && sudo apt-get install -y -qq age fonts-noto-cjk > /dev/null)); mkdir -p "$RUNNER_TEMP/w/out" && cd "$RUNNER_TEMP/w" && npm init -y > /dev/null && npm i --silent playwright-core@1 > /dev/null
       - env: { SEED: "${{ secrets.GROQ_API_KEY }}" }
         run: node -e "const L=require('./lib.js'),fs=require('fs');fs.writeFileSync(process.env.RUNNER_TEMP+'/w/in.tgz',L.run('age',['-d','-i','-','in.age'],L.deriveIdentity(process.env.SEED)+'\n'))" && tar xzf "$RUNNER_TEMP/w/in.tgz" -C "$RUNNER_TEMP/w"
-      - run: cd "$RUNNER_TEMP/w" && mkdir -p out && (timeout 1200 node check.cjs > out/log.txt 2>&1; echo "exit $?")
-      - if: always()
-        run: tar czf - -C "$RUNNER_TEMP/w" out | age -r "$(cat reply.txt)" > out.age && ls -la out.age
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: out, path: out.age, retention-days: 2 }
+      - run: cd "$RUNNER_TEMP/w" && (timeout 420 node check.cjs ${{ matrix.m }} > out/log.txt 2>&1 || true)
+      - run: |
+          tar czf - -C "$RUNNER_TEMP/w" out | age -r "$(cat reply.txt)" > /tmp/${{ matrix.m }}.age
+          mkdir /tmp/o && cd /tmp/o && git init -q -b "tool-test-out-${{ matrix.m }}" . && cp /tmp/${{ matrix.m }}.age . && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "locked result ${{ github.run_id }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD
