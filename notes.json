@@ -1,0 +1,23 @@
+[
+ {
+  "tool": "ltx",
+  "space": "Lightricks/LTX-2-3",
+  "prompt": "the cute glossy stomach character happily bounces and wiggles, blinks and smiles, sparkles float around, gentle slow camera push-in, smooth 3D animation, clean, no text",
+  "error": "AppError('You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens')",
+  "gen_s": 0.2
+ },
+ {
+  "tool": "ltx",
+  "space": "Lightricks/LTX-2-3",
+  "prompt": "the cute eyeball character blinks twice and waves its little arms, floats up and down softly, twinkling stars, smooth 3D animation, clean, no text",
+  "error": "AppError('You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens')",
+  "gen_s": 0.2
+ },
+ {
+  "tool": "ltx",
+  "space": "Lightricks/LTX-2-3",
+  "prompt": "the cute bone character dances and cheers with raised arms, glowing light pulses behind it, gentle camera orbit, smooth 3D animation, clean, no text",
+  "error": "AppError('You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens')",
+  "gen_s": 0.2
+ }
+]
