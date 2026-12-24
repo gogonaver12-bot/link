@@ -1,0 +1,81 @@
+{
+ "loudness_lufs": -15.6,
+ "true_peak_db": -1.6,
+ "frames": 1136,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": false,
+ "calcs": [
+  {
+   "claim": "모터(전기자) 속도 = 46rpm × 78 = 3,588rpm",
+   "calc": "46*78",
+   "value": 3588
+  },
+  {
+   "claim": "1초에 약 60바퀴(59.8)",
+   "calc": "46*78/60",
+   "value": 59.8
+  },
+  {
+   "claim": "실제 속도에서 모터 1바퀴 약 17ms",
+   "calc": "60/(46*78)*1000",
+   "value": 16.722
+  },
+  {
+   "claim": "와이퍼 1왕복(크랭크 1바퀴) 약 1.3초",
+   "calc": "60/46",
+   "value": 1.304
+  },
+  {
+   "claim": "32배 느리게 = 모터 112.1rpm",
+   "calc": "46*78/32",
+   "value": 112.125
+  },
+  {
+   "claim": "16배 느리게 = 224.3rpm",
+   "calc": "46*78/16",
+   "value": 224.25
+  },
+  {
+   "claim": "8배 느리게 = 448.5rpm",
+   "calc": "46*78/8",
+   "value": 448.5
+  },
+  {
+   "claim": "4배 느리게 = 897rpm",
+   "calc": "46*78/4",
+   "value": 897.0
+  },
+  {
+   "claim": "2배 느리게 = 1,794rpm(장마다 2배씩 빨라짐: 32→16→8→4→2→1)",
+   "calc": "46*78/2",
+   "value": 1794.0
+  },
+  {
+   "claim": "웜휠(지름 7.1cm, 이 78개) 이 간격 약 2.9mm = 웜 나사 간격(나사 1바퀴 = 톱니 1칸)",
+   "calc": "2*3.14159*35.5/78",
+   "value": 2.86
+  },
+  {
+   "claim": "영상 길이 12마디(76bpm) = 약 37.9초, 장 하나 2마디 = 약 6.3초",
+   "calc": "12*4*60/76",
+   "value": 37.895
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.48,
+  "kick_offset_ms": -17.3,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": false,
+  "shot_mean_s": 5.41,
+  "shot_min_s": 3.16,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": false
+ }
+}
