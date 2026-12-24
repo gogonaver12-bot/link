@@ -170,7 +170,7 @@ export function createView(renderer, scene, camera, hooks = {}) {
     let trailOn = false;
     if (P.act) { const m = HERO_META[P.act.name]; if (m && m.hit && P.act.t >= m.hit[0] - 0.05 && P.act.t <= m.hit[1] + 0.05) trailOn = true; }
     fx.trail(base, tip, trailOn, dt, W.mods.frost > 0 ? COL.frost : W.mods.bladeGlow > 0 ? TRAIL_HOT : TRAIL_BASE);
-    heroLight.position.set(P.x, 1.6, P.z); heroLight.intensity = 0.9 + (trailOn ? 1.6 : 0) + W.mods.bladeGlow;
+    heroLight.position.set(P.x + 0.6, 3.4, P.z + 0.6); heroLight.intensity = 0.9 + (trailOn ? 1.6 : 0) + W.mods.bladeGlow;
     // 피격·막기 번쩍임
     if (heroFlash > 0) { heroFlash -= dt; setHeroMat(heroFlash > 0 ? heroFlashMat : null); }
     // 회피 잔상 입자
@@ -337,7 +337,7 @@ export function createView(renderer, scene, camera, hooks = {}) {
     if (V.room) V.room.update(dt, time);
     cam.yaw = (45 + Math.sin(time * 0.12) * 22) * Math.PI / 180;
     const d = cam.dist, pt = cam.pitch; cam.dist = 9.5; cam.pitch = 38 * Math.PI / 180; const ax = cam.axes(); const wide = camera.aspect > 1 ? 1 : 0; const sx = 2.4 * wide, sy = wide ? 0.6 : -1.2; cam.update(dt, hero.root.position.x + ax.rx * sx + ax.fx * sy, hero.root.position.z + ax.rz * sx + ax.fz * sy, 0, 0, camera.aspect); cam.dist = d; cam.pitch = pt;
-    heroLight.position.set(hero.root.position.x, 1.6, hero.root.position.z);
+    heroLight.position.set(hero.root.position.x + 0.6, 3.4, hero.root.position.z + 0.6);
     moon.target.position.copy(hero.root.position); moon.position.copy(hero.root.position).addScaledVector(sunDir, 30);
     if (Math.random() < dt * 20) fx.burst(tv.set(hero.root.position.x + (Math.random() - 0.5) * 8, 0.1, hero.root.position.z + (Math.random() - 0.5) * 8), 1, COL.ember, 0.5, 0.3, 3, { up: 3, drag: 0.3 });
     fx.update(dt, camera);
