@@ -2,7 +2,6 @@ name: game-studio
 run-name: game-studio ${{ inputs.id }}
 # 게임 전용. 잠긴 할 일만 받아 역할별 AI에게 맡기고, 답도 잠가서 로그에 남긴다. 사용법: game-studio/README.md
 on:
-  push: { branches: [game-studio] }   # 시험용(곧 지움)
   workflow_dispatch:
     inputs:
       id: { description: "요청 번호 (box.js가 넣음, 비워도 됨)", default: "" }
