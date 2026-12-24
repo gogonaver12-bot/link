@@ -29,7 +29,7 @@ def find_path(res):
     return None
 for tag, space in SPACES:
     try:
-        c = Client(space, verbose=False, hf_token=os.environ.get('HF_TOKEN') or None)
+        c = Client(space, verbose=False, **({'token': os.environ['HF_TOKEN']} if os.environ.get('HF_TOKEN') else {}))
         eps = c.view_api(return_format='dict', print_info=False).get('named_endpoints', {})
         print(space, 'endpoints:', list(eps))
         name = next((e for e in eps if 'generate' in e), None) or next((e for e in eps if 'video' in e), None) or list(eps)[0]
