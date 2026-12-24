@@ -6,6 +6,8 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
   const now = Date.now(), iso = m => new Date(now - m * 60000).toISOString();
   assert(R.claudeAlive({ beat: iso(10) }, 0, now)); assert(R.claudeAlive({ beat: iso(500) }, now / 1000 - 600, now)); // 둘 중 하나만 최근이어도 살아 있음
   assert(!R.claudeAlive({ beat: iso(91) }, now / 1000 - 6000, now)); assert(!R.claudeAlive({}, '', now));
+  const st = { beat: iso(0) }; R.setLimit(st, iso(-60), now); assert(!R.claudeAlive(st, now / 1000, now)); assert(R.claudeAlive(st, now / 1000, now + 61 * 60000 - 60000 + 1000)); // 한도 표시가 있으면 맡고, 풀리면 멈춤
+  R.setLimit(st, 'off'); assert(R.claudeAlive(st, 0, now)); for (const b of ['내일', iso(5), iso(-20 * 1440), '1']) assert.throws(() => R.setLimit({}, b, now), /BAD_LIMIT_TIME/);
   assert.deepEqual(R.ready({ jobs: { a: { status: 'done' }, b: { status: 'failed', tries: 3 }, c: { status: 'failed', tries: 1 }, d: { status: 'taken' } } }, ['a', 'b', 'c', 'd', 'e']), ['c', 'e']);
   assert.deepEqual(R.parseFiles(ans('1') + '\n===FILE ../b===\nx\n===END===', ['a.js']), { 'a.js': '1\n' });
   // 첫 답 실패 → 시험 결과를 받아 고침 → 다른 AI가 검수

@@ -7,6 +7,7 @@ on:
     inputs:
       force: { description: "지금 바로 넘기기 (true)", default: "false" }
       max: { description: "한 번에 할 일 개수", default: "3" }
+      limit_until: { description: "사용량 90% 넘음: 풀리는 시각(ISO) 또는 off", default: "" }
       reply_to: { description: "결과 받기용 공개 열쇠 (claude.js가 넣음)", default: "" }
   push: { branches: [handoff], paths: [handoff/register] }
 permissions: { contents: write }

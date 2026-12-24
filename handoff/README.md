@@ -8,6 +8,12 @@ Claude가 한도로 멈추면 다른 AI가 하던 일을 이어받는다. Claude
 - 할 일에는 자동 시험이 꼭 있어야 한다. 시험으로 못 재는 일(그림, 손맛, 기획 결정)은 넣지 않는다.
 - 예약은 main의 `handoff.yml`이 맡고, 데이터는 이 가지(handoff)에만 있다.
 
+## 사용량 90%를 넘으면 (Claude가 할 일은 이 한 줄, 폴더도 필요 없음)
+```
+gh api -X POST repos/gogonaver12-bot/link/actions/workflows/handoff.yml/dispatches -f ref=main -f 'inputs[limit_until]=<한도가 풀리는 시각, 예 2026-12-25T03:50:00+09:00>'
+```
+바로 시작하고, 그 시각까지 매시간 남은 할 일을 다른 AI가 맡는다. 시각이 지나면 저절로 풀린다. 먼저 풀려면 `off`. 돌아오면 `pull`로 결과를 받는다.
+
 Claude 세션이 쓰는 법: 이 가지만 받은 **전용 폴더**에서 (`git clone --depth 1 -b handoff …`, 저장 때 폴더를 최신으로 되돌림)
 ```
 node handoff/claude.js add <할일.json> <이름>    # 멈추기 전에 다음 할 일을 넣어 둔다

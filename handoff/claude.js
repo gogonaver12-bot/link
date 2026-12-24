@@ -4,6 +4,7 @@
 //   node handoff/claude.js context <인계글.md>          공통 규칙·현재 상태를 잠가 바꾸고 푸시
 //   node handoff/claude.js beat                        "Claude 살아 있음" 표시
 //   node handoff/claude.js go [개수]                    한도가 다 됐을 때 지금 바로 넘기기
+//   node handoff/claude.js limit <풀리는 시각|off>       사용량 90% 넘음: 그 시각까지 매시간 다른 AI가 맡음
 //   node handoff/claude.js status                      상태 보기
 //   node handoff/claude.js pull <밖의 폴더>             다른 AI가 한 결과 받기 (원본은 안 건드림)
 //   node handoff/claude.js taken <이름>                 Claude가 직접 할 일은 대기열에서 뺌
@@ -34,6 +35,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
   else if (cmd === 'beat') save('handoff: beat', () => {});
   else if (cmd === 'taken') save('handoff: Claude가 가져감', s => { if (!s.jobs[a]) die('없는 이름'); s.jobs[a].status = 'taken'; });
   else if (cmd === 'go') { dispatch({ force: 'true', max: a || '3' }); console.log('넘겼음'); }
+  else if (cmd === 'limit') { if (!a) die('limit 2026-12-25T03:50:00+09:00 또는 off'); dispatch({ limit_until: a }); console.log('표시했음'); }
   else if (cmd === 'status') { git('fetch', '-q', 'origin', BR); console.log(git('show', 'FETCH_HEAD:handoff/state.json')); }
   else if (cmd === 'pull') {
     const dir = outside(a), mine = L.run('age-keygen', []).toString().match(/AGE-SECRET-KEY-1[A-Z0-9]+/)[0], to = L.recipientOf(mine);

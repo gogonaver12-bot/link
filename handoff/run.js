@@ -14,7 +14,16 @@ const CHAIN = {
   review: ['gptoss', 'qwen', 'nvidia', 'geminiflash', 'gemini'],
 };
 
+// 사용량 90%를 넘기면 limit_until까지는 Claude가 아직 움직여도 다른 AI가 맡는다.
+const RE_ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/;
+function setLimit(state, v, now = Date.now()) {
+  if (v === 'off') { delete state.limit_until; return; }
+  const t = RE_ISO.test(v) ? Date.parse(v) : NaN;
+  if (!(t > now && t < now + 8 * 864e5)) throw new Error('BAD_LIMIT_TIME');
+  state.limit_until = new Date(t).toISOString();
+}
 function claudeAlive(state, gitBeat, now = Date.now()) {
+  if (Date.parse(state.limit_until || 0) > now) return false;
   const last = Math.max(Date.parse(state.beat || 0) || 0, (Number(gitBeat) || 0) * 1000);
   return now - last < SILENT_MIN * 60000;
 }
@@ -85,9 +94,10 @@ async function main() {
     const s = L.lock(JSON.stringify(out), input.reply_to); if (!L.isLocked(s)) throw new Error('NOT_LOCKED');
     return say(s.trim());
   }
+  if (input.limit_until) { setLimit(state, input.limit_until); fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); say('한도 표시: ' + (state.limit_until || '풀림')); if (!state.limit_until) return; }
   const force = String(input.force) === 'true';
   if (!force && claudeAlive(state, E.GIT_BEAT)) return say('Claude가 일하는 중이라 아무것도 안 함');
-  say(force ? 'Claude가 직접 넘김' : 'Claude가 조용해서 이어받음');
+  say(force ? 'Claude가 직접 넘김' : state.limit_until && Date.parse(state.limit_until) > Date.now() ? '한도 표시가 있어 이어받음' : 'Claude가 조용해서 이어받음');
   const context = fs.existsSync(path.join(D, 'context.age')) ? L.unlockFile(path.join(D, 'context.age'), id) : '';
   const t0 = Date.now(); let n = 0;
   for (const q of ready(state, names('queue'))) {
@@ -103,5 +113,5 @@ async function main() {
   }
   if (!n) say('남은 할 일 없음');
 }
-module.exports = { claudeAlive, ready, parseFiles, doJob, check, BANNED };
+module.exports = { claudeAlive, setLimit, ready, parseFiles, doJob, check, BANNED };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });
