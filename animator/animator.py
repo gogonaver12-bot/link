@@ -284,14 +284,14 @@ def react(kind, t, t0, strength=1.0):
     lift(몸 위로), squash(세로 배율-1), lean(뒤로+/앞으로-), head_pitch, head_yaw, arms(팔 들기 0..1), shake(떨림), face(표정 이름)
     kind: surprise(움찔→펄쩍→출렁 멈춤), laugh(어깨 들썩, 점점 잦아듦), sad(축 처짐), nod, no(도리도리), flinch(움찔 뒤로), cheer(만세), think(고개 갸웃), look(둘러보기), point(가리키기)"""
     u = t - t0; z = dict(lift=0.0, squash=0.0, lean=0.0, head_pitch=0.0, head_yaw=0.0, arms=0.0, shake=0.0, face=None)
-    if u < -0.15: return z
+    if u < -0.25: return z
     S = strength
     if kind == 'surprise':
-        antic = ease_smooth(ramp(u, -0.15, 0.0)) * (1 - ease_smooth(ramp(u, 0.0, 0.07)))   # 0.15초 움츠림
+        antic = ease_smooth(ramp(u, -0.22, 0.0)) * (1 - ease_smooth(ramp(u, 0.0, 0.07)))   # 0.22초 움츠림(초당 10장으로 봐도 2장 이상 보이게)
         pop = spring_step(u, 2.4, 0.38)
         z.update(lift=S * (0.35 * pop * math.exp(-max(0, u) * 1.4) - 0.18 * antic), squash=S * (-0.2 * antic + 0.12 * settle(u, 0, 1, 3.2, 0.35)),
                  lean=S * 0.18 * pop * math.exp(-max(0, u) * 0.9), head_pitch=-S * 0.25 * pop * math.exp(-max(0, u) * 0.8) + S * 0.12 * antic,
-                 arms=S * (0.75 * ease_out_back(ramp(u, 0.03, 0.42), 1.4) * math.exp(-max(0, u - 0.9) * 1.0) - 0.25 * antic),   # 팔도 먼저 살짝 내렸다가 0.4초에 걸쳐 올림(1프레임에 확 올라가 보이지 않게)
+                 arms=S * (0.75 * ease_out_back(ramp(u, 0.03, 0.42), 1.4) * (1 - ease_inout(ramp(u, 1.0, 1.8))) - 0.25 * antic),   # 팔도 먼저 살짝 내렸다가 0.4초에 걸쳐 올림(1프레임에 확 올라가 보이지 않게)
                  shake=S * 0.03 * ramp(u, 0.25, 0.4) * math.exp(-max(0, u - 0.4) * 2.5), face='shock' if u > 0 else None)
     elif kind == 'laugh':
         env = ramp(u, 0, 0.15) * math.exp(-max(0, u) * 0.55)
@@ -315,7 +315,8 @@ def react(kind, t, t0, strength=1.0):
         z.update(head_yaw=S * 0.45 * k + S * 0.06 * settle(u, 0.45, 1, 2.5, 0.4), head_pitch=-S * 0.08 * k, lean=S * 0.04 * k)
     elif kind == 'point':  # 한쪽 팔로 가리키기(예비 동작 → 0.35초 뻗기 → 살짝 출렁)
         a_ = ease_smooth(ramp(u, -0.12, 0.0)) * (1 - ease_smooth(ramp(u, 0.0, 0.1)))
-        z.update(arms=S * (0.55 * ease_out_back(ramp(u, 0.02, 0.37), 1.3) - 0.15 * a_), head_pitch=-S * 0.12 * ease_out(ramp(u, 0, 0.3)), lean=S * 0.05 * ease_out(ramp(u, 0, 0.4)))
+        down = 1 - ease_inout(ramp(u, 1.3, 1.9))   # 1.3초 가리킨 뒤 0.6초에 걸쳐 팔을 내림
+        z.update(arms=S * (0.55 * ease_out_back(ramp(u, 0.02, 0.37), 1.3) * down - 0.15 * a_), head_pitch=-S * 0.12 * ease_out(ramp(u, 0, 0.3)) * down, lean=S * 0.05 * ease_out(ramp(u, 0, 0.4)) * down)
     elif kind == 'think':
         k = ease_inout(ramp(u, 0, 0.6))
         z.update(head_yaw=S * 0.18 * k, head_pitch=S * 0.12 * k + 0.02 * math.sin(u * 2), arms=0.3 * k)
