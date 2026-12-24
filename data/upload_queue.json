@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:45:41+00:00",
+ "updated": "2026-12-24T20:46:15+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1103,31 +1103,6 @@
     "몸 상식",
     "과학 상식",
     "우주"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T03:43:12+00:00"
-  },
-  {
-   "id": "body-bs10_bruise_colors",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs10_bruise_colors/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs10_bruise_colors/video.mp4",
-   "thumb_url": "",
-   "title": "멍 색깔이 변하는 진짜 이유 #쇼츠",
-   "description": "멍의 보라→초록→노랑 변화는 고인 피의 헤모글로빈이 빌리베르딘, 빌리루빈으로 차례로 분해되는 과정이에요. 색만으로 날짜를 맞히긴 어려워요.\n\n멍이 초록색으로 변하면 걱정되셨죠? 그 색은 몸이 피를 치우는 순서예요. 부딪히면 피부 속 혈관이 터지고 새어 나온 피가 고여 붉은 멍이 돼요. 헤모글로빈이 산소를 잃으면 검푸른 보라색이 되고 청소부 면역세포가 몰려와 효소로 헤모글로빈을 부숴요. 이때 생기는 초록 색소가 빌리베르딘, 이게 바뀐 노란 색소가 빌리루빈이에요. 쥐 실험에선 이 효소가 1에서 3일째 최고였어요. 끝엔 철 성분이 갈색으로 남기도 해요. 보통 2주쯤이면 사라져요. 다만 색만 보고 며칠 됐는지 맞히긴 어려워요. 멍 색 변화는 고인 피를 차례로 분해하는 과정이에요.\n\n출처\n• 멍: 터진 모세혈관에서 나온 피가 고여 붉게 보이고, 혈관 밖 헤모글로빈이 산소를 잃어 검푸르게; 면역세포 효소가 헤모글로빈을 초록 색소 빌리베르딘으로, 다시 노란 빌리루빈으로 바꿈; 마지막엔 철 성분이 남아 갈색; 크기·깊이·지방·피부색 등 여러 요인이 색에 영향: https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383\n• Langlois 외 2015: 헴 산화효소가 헤모글로빈 분해 첫 효소로 빌리베르딘을 만들고 빌리루빈으로 환원, 노란색 원인; 쥐 멍 모델에서 HO-1이 6시간부터 오르고 1~3일째 최고, 주로 대식세포가 발현; 노란색이 늦게 나오는 건 대식세포가 모일 시간이 필요해서일 수 있음: https://pubmed.ncbi.nlm.nih.gov/25772118/\n• Langlois 2007 리뷰: 눈으로 본 색으로 멍 나이를 추정하는 데는 한계가 크고 근거가 부족; 노란색은 최근 멍이 아님을 시사하는 정도: https://link.springer.com/article/10.1007/s12024-007-9019-3\n• 멍은 분홍·빨강 → 짙은 파랑·보라 → 보라 → 초록 → 짙은 노랑 → 옅은 노랑으로 사라지며 보통 2주면 완전히 나음: https://medlineplus.gov/ency/presentations/100207_3.htm\n• 혈관이 깨져 피가 조직에 고여 멍; 처음엔 빨강·보라, 나으며 갈색·초록·노랑; 대부분 2주 안에 사라짐: https://my.clevelandclinic.org/health/diseases/15235-bruises\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#멍 #인체상식 #과학",
-   "tags": [
-    "멍",
-    "멍 색깔",
-    "빌리루빈",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "피",
-    "면역"
    ],
    "made_for_kids": false,
    "privacy": "public",
@@ -5432,6 +5407,37 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "body-bs10_bruise_colors",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs10_bruise_colors/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs10_bruise_colors/video.mp4",
+   "thumb_url": "",
+   "title": "멍 색깔이 변하는 진짜 이유 #쇼츠",
+   "description": "멍의 보라→초록→노랑 변화는 고인 피의 헤모글로빈이 빌리베르딘, 빌리루빈으로 차례로 분해되는 과정이에요. 색만으로 날짜를 맞히긴 어려워요.\n\n멍이 초록색으로 변하면 걱정되셨죠? 그 색은 몸이 피를 치우는 순서예요. 부딪히면 피부 속 혈관이 터지고 새어 나온 피가 고여 붉은 멍이 돼요. 헤모글로빈이 산소를 잃으면 검푸른 보라색이 되고 청소부 면역세포가 몰려와 효소로 헤모글로빈을 부숴요. 이때 생기는 초록 색소가 빌리베르딘, 이게 바뀐 노란 색소가 빌리루빈이에요. 쥐 실험에선 이 효소가 1에서 3일째 최고였어요. 끝엔 철 성분이 갈색으로 남기도 해요. 보통 2주쯤이면 사라져요. 다만 색만 보고 며칠 됐는지 맞히긴 어려워요. 멍 색 변화는 고인 피를 차례로 분해하는 과정이에요.\n\n출처\n• 멍: 터진 모세혈관에서 나온 피가 고여 붉게 보이고, 혈관 밖 헤모글로빈이 산소를 잃어 검푸르게; 면역세포 효소가 헤모글로빈을 초록 색소 빌리베르딘으로, 다시 노란 빌리루빈으로 바꿈; 마지막엔 철 성분이 남아 갈색; 크기·깊이·지방·피부색 등 여러 요인이 색에 영향: https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383\n• Langlois 외 2015: 헴 산화효소가 헤모글로빈 분해 첫 효소로 빌리베르딘을 만들고 빌리루빈으로 환원, 노란색 원인; 쥐 멍 모델에서 HO-1이 6시간부터 오르고 1~3일째 최고, 주로 대식세포가 발현; 노란색이 늦게 나오는 건 대식세포가 모일 시간이 필요해서일 수 있음: https://pubmed.ncbi.nlm.nih.gov/25772118/\n• Langlois 2007 리뷰: 눈으로 본 색으로 멍 나이를 추정하는 데는 한계가 크고 근거가 부족; 노란색은 최근 멍이 아님을 시사하는 정도: https://link.springer.com/article/10.1007/s12024-007-9019-3\n• 멍은 분홍·빨강 → 짙은 파랑·보라 → 보라 → 초록 → 짙은 노랑 → 옅은 노랑으로 사라지며 보통 2주면 완전히 나음: https://medlineplus.gov/ency/presentations/100207_3.htm\n• 혈관이 깨져 피가 조직에 고여 멍; 처음엔 빨강·보라, 나으며 갈색·초록·노랑; 대부분 2주 안에 사라짐: https://my.clevelandclinic.org/health/diseases/15235-bruises\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#멍 #인체상식 #과학",
+   "tags": [
+    "멍",
+    "멍 색깔",
+    "빌리루빈",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "피",
+    "면역"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T03:43:12+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-24T20:46:15+00:00",
+   "method": "google",
+   "youtube_id": "V01JUFRh6W8",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/V01JUFRh6W8"
   },
   {
    "id": "body-bs11_bone_renewal",
