@@ -1,0 +1,81 @@
+{
+ "loudness_lufs": -14.1,
+ "true_peak_db": -1.1,
+ "frames": 1136,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "근육 1cm 안의 칸(2.3µm) 수 약 4,300개",
+   "calc": "10000/2.3",
+   "value": 4347.826
+  },
+  {
+   "claim": "굵은 실 하나의 머리 수 약 600개(마이오신 300분자 × 머리 2개)",
+   "calc": "300*2",
+   "value": 600
+  },
+  {
+   "claim": "계수기: 굵은 실 1개가 1초에 약 420번 당김(머리 600개 × 0.70번/초)",
+   "calc": "600*0.70",
+   "value": 420.0
+  },
+  {
+   "claim": "칼슘 농도 약 100배로 오름",
+   "calc": "1e-5/1e-7",
+   "value": 100.0
+  },
+  {
+   "claim": "10nm는 머리카락(약 0.1mm)의 1만분의 1",
+   "calc": "0.1e-3/10e-9",
+   "value": 10000.0
+  },
+  {
+   "claim": "32배 느린 장(2마디) 안의 실제 시간 약 0.2초",
+   "calc": "2*4*60/76/32",
+   "value": 0.197
+  },
+  {
+   "claim": "장마다 2배씩 빨라짐: 32→16→8→4→2→1배, 한 장(2마디) = 약 6.3초",
+   "calc": "2*4*60/76",
+   "value": 6.316
+  },
+  {
+   "claim": "32배 장 동안 계수기 증가 약 83번(실제 0.2초 × 420번/초)",
+   "calc": "420*2*4*60/76/32",
+   "value": 82.895
+  },
+  {
+   "claim": "실제 속도 1마디(3.16초) 동안 계수기 증가 약 1,326번",
+   "calc": "420*4*60/76",
+   "value": 1326.316
+  },
+  {
+   "claim": "그림 예시: 칸 2.3→2.0µm = 약 13% 짧아짐",
+   "calc": "(2.3-2.0)/2.3*100",
+   "value": 13.043
+  },
+  {
+   "claim": "영상 길이 12마디(76bpm) = 약 37.9초",
+   "calc": "12*4*60/76",
+   "value": 37.895
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.58,
+  "kick_offset_ms": null,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.41,
+  "shot_min_s": 3.16,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}

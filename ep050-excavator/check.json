@@ -1,0 +1,106 @@
+{
+ "loudness_lufs": -14.2,
+ "true_peak_db": -2.5,
+ "frames": 1080,
+ "longest_still_frames": 0,
+ "pass_motion": true,
+ "pass_loudness": true,
+ "calcs": [
+  {
+   "claim": "37.3MPa = 1cm²에 약 380kg",
+   "calc": "37.3e6/9.80665/1e4",
+   "value": 380.354
+  },
+  {
+   "claim": "붐 실린더 피스톤 넓이(안지름 120mm) 약 113cm²",
+   "calc": "3.14159265*6**2",
+   "value": 113.097
+  },
+  {
+   "claim": "붐 실린더 하나 최대 힘 약 43톤",
+   "calc": "37.3e6*3.14159265*0.06**2/9.80665/1000",
+   "value": 43.017
+  },
+  {
+   "claim": "붐 실린더 두 개 합치면 약 86톤",
+   "calc": "2*37.3e6*3.14159265*0.06**2/9.80665/1000",
+   "value": 86.034
+  },
+  {
+   "claim": "버킷 실린더(안지름 115mm) 최대 힘 약 40톤",
+   "calc": "37.3e6*3.14159265*0.0575**2/9.80665/1000",
+   "value": 39.507
+  },
+  {
+   "claim": "버킷 끝 굴착력 149kN = 약 15톤",
+   "calc": "149e3/9.80665/1000",
+   "value": 15.194
+  },
+  {
+   "claim": "펌프 439L/분 = 1초에 약 7.3L",
+   "calc": "439/60",
+   "value": 7.317
+  },
+  {
+   "claim": "실제 속도에서 펌프 한 바퀴 30ms",
+   "calc": "60/2000*1000",
+   "value": 30.0
+  },
+  {
+   "claim": "피스톤 9개 맥동 = 1초에 300번(펌프 윙 소리 높이)",
+   "calc": "9*2000/60",
+   "value": 300.0
+  },
+  {
+   "claim": "32배 느리게 = 62.5rpm",
+   "calc": "2000/32",
+   "value": 62.5
+  },
+  {
+   "claim": "16배 느리게 = 125rpm",
+   "calc": "2000/16",
+   "value": 125.0
+  },
+  {
+   "claim": "8배 느리게 = 250rpm",
+   "calc": "2000/8",
+   "value": 250.0
+  },
+  {
+   "claim": "4배 느리게 = 500rpm",
+   "calc": "2000/4",
+   "value": 500.0
+  },
+  {
+   "claim": "2배 느리게 = 1,000rpm(장마다 2배씩 빨라짐: 32→16→8→4→2→1)",
+   "calc": "2000/2",
+   "value": 1000.0
+  },
+  {
+   "claim": "펌프 흐름 전부를 붐 실린더 두 개에 나눠 보내면 늘어나는 속도 약 0.32m/s(그림의 붐 움직임 기준)",
+   "calc": "439/1000/60/2/(3.14159265*0.06**2)",
+   "value": 0.323
+  },
+  {
+   "claim": "영상 길이 12마디(80bpm) = 36초, 장 하나 2마디 = 6초",
+   "calc": "12*4*60/80",
+   "value": 36.0
+  }
+ ],
+ "needs_cross_ai_review": true,
+ "factory": {
+  "accent_ratio": 3.39,
+  "kick_offset_ms": -9.3,
+  "pass_accent": true,
+  "pass_kick": true,
+  "pass_motion": true,
+  "pass_loudness": true,
+  "shot_mean_s": 5.14,
+  "shot_min_s": 3.0,
+  "hard_cuts": 0,
+  "pass_pace": true,
+  "cut_times": [],
+  "pass_cuts": true,
+  "pass_all": true
+ }
+}
