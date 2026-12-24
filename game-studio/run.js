@@ -6,13 +6,13 @@ const { roles: ROLES, order: ORDER } = require('./roles.json');
 const E = process.env, K = (...n) => [...new Set(n.map(x => (E[x] || '').trim()).filter(Boolean))];
 const TIMEOUT = 100000, MAX_TRY = 12;
 
-const BAD = /embed|guard|safety|reward|retriev|parse|translate|vision|-vl|image|tts|audio|live|whisper/i;
+const BAD = /embed|guard|safety|reward|retriev|parse|translate|vision|image|tts|audio|live|whisper/i;
 const AI = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-pro-latest'], auto: /^gemini-[\d.]+-pro(-preview)?$/ },
   geminiflash: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-flash-latest'], auto: /^gemini-[\d.]+-flash(-preview)?$/ },
   gptoss: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'] },
   qwen: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: [], auto: /^(qwen\/|moonshotai\/kimi)/ },
-  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: [], auto: /^(nvidia\/.*nemotron.*(super|ultra)|deepseek-ai\/deepseek-v|qwen\/qwen3|openai\/gpt-oss-120b|meta\/llama-3\.3-70b)/ },
+  nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: [], auto: [/^nvidia\/.*nemotron.*(super|ultra)/, /^(deepseek-ai\/deepseek-v|moonshotai\/kimi|z-ai\/glm|minimaxai\/|mistralai\/mistral-(large|medium)|openai\/gpt-oss-120b)/, /^(qwen\/qwen3|nvidia\/.*nemotron|meta\/llama)/] },
   chatgpt: { base: 'https://api.openai.com/v1', keys: K('OPENAI_API_KEY', 'CHATGPT_API_KEY', 'GPT_API_KEY'), pref: ['gpt-5', 'gpt-4.1', 'gpt-4o'], auto: /^gpt-\d+(\.\d+)?$/ },
 };
 const newest = (a, b) => b.localeCompare(a, 'en', { numeric: true });
@@ -36,7 +36,7 @@ async function askOne(name, prompt, log = () => {}) {
       if (m.status === 401 || m.status === 403) { set(m.status); continue; }
       ids = (m.json?.data || []).map(x => String(x.id).replace(/^models\//, ''));
     } catch { /* 목록 없이 시도 */ }
-    const auto = c.auto ? ids.filter(x => c.auto.test(x) && !BAD.test(x)).sort(newest) : [];
+    const auto = [c.auto || []].flat().flatMap(re => ids.filter(x => re.test(x) && !BAD.test(x)).sort(newest));
     const models = [...new Set([...c.pref.filter(x => !ids.length || ids.includes(x)), ...auto])].slice(0, MAX_TRY);
     if (!models.length) set('nomodel');
     for (const model of models) {
