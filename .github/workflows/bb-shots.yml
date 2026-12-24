@@ -35,4 +35,4 @@ jobs:
           mv got "$RUNNER_TEMP/got"
           if git fetch -q origin alley-bake-out; then git checkout -q -f -B alley-bake-out FETCH_HEAD; else git checkout -q --orphan alley-bake-out; git rm -rfq --cached . ; git clean -fdxq; fi
           rm -f out*.age; for d in "$RUNNER_TEMP"/got/out*; do cp "$d/out.age" "$(basename "$d").age"; done
-          echo "$GITHUB_RUN_ID" > run.txt; git add out*.age run.txt; git commit -qm "locked output"; git push -q origin alley-bake-out; ls -la
+          echo "$GITHUB_RUN_ID" > run.txt; git add -A; git commit -qm "locked output"; git push -q origin alley-bake-out; ls -la
