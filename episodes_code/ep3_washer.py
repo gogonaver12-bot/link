@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '다음 원리: 헬리콥터는 어떻게 앞으로 갈까?'
 
 # ---------------- 실제 수치와 노래 박자 ----------------

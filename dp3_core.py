@@ -236,12 +236,12 @@ class Episode3(Episode):
         if SHORTS and i == 0 and caps:
             cp = caps[-1]; age = u - cp[0] * self.beat if not loop else 1.0
             pop = SC * (2 if age < 0.05 else 1 if age < 0.12 else 0)
-            items.append((self.speed_label(s), TX, 236, (255, 176, 64), (24, 10, 0), SPD, 1, True))
+            if not getattr(self.m, 'HIDE_CORE_SPEED', False): items.append((self.speed_label(s), TX, 236, (255, 176, 64), (24, 10, 0), SPD, 1, True))
             items.append((cp[1], TX, 300 - pop, (255, 255, 255), (6, 8, 16), pfit(cp[1], 290, True), 2, True))
             items.append((cp[2], TX, 420 - pop, (255, 216, 74), (40, 16, 0), pfit(cp[2], 290, True), 2, True))
             items.append((cp[3], TX, 546, (190, 198, 226), (6, 8, 16), (11, False), 1, True))
         else:
-            items.append((self.speed_label(s), TX, 236, (255, 176, 64), (24, 10, 0), SPD, 1, True))
+            if not getattr(self.m, 'HIDE_CORE_SPEED', False): items.append((self.speed_label(s), TX, 236, (255, 176, 64), (24, 10, 0), SPD, 1, True))
             if s.get('sub'): items.append((s["sub"], TX, 282, (160, 168, 200), (8, 10, 20), (11, False), 1, True))
             if caps:
                 cp = caps[-1]; age = u - cp[0] * self.beat
@@ -251,6 +251,14 @@ class Episode3(Episode):
                 items.append((cp[3], TX, 510, (190, 198, 226), (6, 8, 16), (11, False), 1, True))
         if cta: items += cta_text(sy, *cta, nxt=getattr(self.m, 'NEXT_TEXT', None))
         fill, m = ptextlayer(items)
+        if getattr(self.m, 'TEXT_PLATE', False):   # 제목 뒤 그림이 비치면 글자 둘레를 어둡게 받쳐 읽히게
+            hb = TEXT_BOTTOM + 40; mm = m[:hb].copy(); r = 14
+            for ax in (0, 1):
+                acc = mm.copy()
+                for k in range(1, r + 1, 2):
+                    acc |= np.roll(mm, k, ax) | np.roll(mm, -k, ax)
+                mm = acc
+            img[:hb][mm] *= 0.22
         img[m] = fill[m]
         # 단계 이름표(원본 좌표 tag_xy → 3배)
         for (b0, b1, tg, col) in s.get('tags', []):

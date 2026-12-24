@@ -495,6 +495,23 @@ def sprite(img, rows, x, y, sc=2, flip=False, sy=1.0):
                 if Y1 > Y0 and X1 > X0: img[Y0:Y1, X0:X1] = c_
 
 RAYC = hx('fee761'); RAYN = hx('2ce8f5')
+_T = [0.0]
+def pulses(img, cam, P, n=3, speed=0.8, col=None):
+    """빛 알갱이: 광선 경로 위를 실제로 흘러가는 점(빛이 들어오는 방향 표시, 멈춤 없는 움직임)."""
+    col = hx('fff6c8') if col is None else col
+    P = [np.asarray(p, float) for p in P]
+    L = [float(np.linalg.norm(P[i + 1] - P[i])) for i in range(len(P) - 1)]; tot = sum(L)
+    if tot <= 0: return
+    for j in range(n):
+        d = ((_T[0] * speed + j / n) % 1.0) * tot
+        for i, l in enumerate(L):
+            if d <= l or i == len(L) - 1:
+                q = P[i] + (P[i + 1] - P[i]) * (min(d, l) / max(l, 1e-9))
+                x, y = P2(cam, (q[0], q[1], 0)); x, y = int(round(x)), int(round(y))
+                if 1 <= x < img.shape[1] - 2 and 1 <= y < img.shape[0] - 2: img[y - 1:y + 2, x - 1:x + 2] = col
+                break
+            d -= l
+
 def draw_rays(img, cam, k, src, col=None, frac=1.0, show_focus=True, dotted_after=False, hs=(1.45, 0.75, -0.75, -1.45), start_xy=None):
     """광선 그리기(화면에 단면 z=0 위). frac: 앞에서부터 얼마나 그릴지(빛이 들어오는 애니메이션)."""
     col = RAYC if col is None else col
@@ -511,6 +528,7 @@ def draw_rays(img, cam, k, src, col=None, frac=1.0, show_focus=True, dotted_afte
             acc += seg
             x0, y0 = P2(cam, (a[0], a[1], 0)); x1, y1 = P2(cam, (b[0], b[1], 0))
             line2(img, x0 + 1, y0 + 1, x1 + 1, y1 + 1, INK); line2(img, x0, y0, x1, y1, col)
+        if frac >= 0.999: pulses(img, cam, P)
         if frac >= 0.999 and show_focus and foc[0] < ret[0] - 0.25:
             behind = True
             x0, y0 = P2(cam, (ret[0], ret[1], 0)); x1, y1 = P2(cam, (foc[0], foc[1], 0))
@@ -658,6 +676,7 @@ def draw_cornea(cx):
                 x0, y0 = P2(cam, (a_[0], a_[1], 0)); x1, y1 = P2(cam, (b_[0], b_[1], 0))
                 if i < 2: line2(img, x0 + 1, y0 + 1, x1 + 1, y1 + 1, INK); line2(img, x0, y0, x1, y1, RAYC)
                 else: line2(img, x0, y0, x1, y1, hx('2ce8f5'), dash=2)
+            if fb >= 1: pulses(img, cam, seq[:3])
         if fb >= 1:
             fx, fy = P2(cam, (f[0], 0.0, 0)); star(img, fx, fy, 0.4 if bi == 1 else 0.2, col=hx('2ce8f5'), r1=6)
             ptext(img, '각막만이면 여기', fx + 34, fy + 14, hx('2ce8f5'), box=True, center=True)
@@ -929,4 +948,5 @@ DRAW = {'real': draw_real, 'parts': draw_parts, 'cornea': draw_cornea, 'focus': 
         'blind': draw_blind, 'camera': draw_camera, 'end': draw_end}
 
 def draw3(cx):
+    _T[0] = cx.t
     return DRAW[cx.seg['id']](cx)

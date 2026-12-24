@@ -18,6 +18,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '다음 원리: 와이퍼는 어떻게 좌우로 움직일까?'
 SCENE_Y = 120
 CYCLE_BEATS = 8

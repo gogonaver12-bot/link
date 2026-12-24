@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 120
 WATERMARK = True
+TEXT_PLATE = True
 LOOP_MODE = 'cycle'
 NEXT_TEXT = '다음 원리: 청소기는 어떻게 먼지를 빨아들일까?'
 

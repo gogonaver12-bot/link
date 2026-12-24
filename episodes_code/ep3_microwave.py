@@ -781,7 +781,7 @@ def draw_stand(cx):
             img[ys[m2], xs[m2]] = hx('e4a672')
     # 정지파: 마디(움직이지 않는 점) 사이에서 박마다 위아래 뒤집힘
     k = math.floor(nb + 1e-9); f = nb - k
-    amp_t = math.cos(math.pi * (k + eo(f / 0.35, 2.0)))
+    amp_t = math.cos(math.pi * nb)   # 박에서 최대, 사이엔 쉬지 않고 진동(실제 정지파)
     base = 14.0; A = 3.4
     P = []; Pe1 = []; Pe2 = []
     for xv in np.linspace(XS0 - HW / 2, XS0 + 3.5 * HW, 120):
@@ -907,7 +907,7 @@ def draw_door(cx):
     nb = cx.u / cx.beat; k = math.floor(nb + 1e-9); f = nb - k
     zm = 16.0
     # 정지파: 그물(금속)이 마디 → 바깥(오른쪽)은 0
-    amp_t = math.cos(math.pi * (k + eo(f / 0.35, 2.0)))
+    amp_t = math.cos(math.pi * nb)   # 박에서 최대, 사이엔 쉬지 않고 진동(실제 정지파)
     base = 14.0; A = 4.0
     P = []
     for zv in np.linspace(-6.0, zm, 140):

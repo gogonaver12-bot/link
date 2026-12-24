@@ -16,6 +16,8 @@ import dp3_core, dp_core, chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
+HIDE_CORE_SPEED = True   # 위 계기판 칩이 속도 글을 대신함(겹침 방지)
 NEXT_TEXT = '다음 원리: 풍력발전기는 어떻게 전기를 만들까?'
 SCENE_Y = 120
 BEAT_FLASH = 1.5      # 박 번쩍임(코어 기본 1.0): 넘어가는 장면이 많아 박 강세를 조금 더 또렷하게

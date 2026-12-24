@@ -16,6 +16,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '다음 원리: 다음 원리: 전동칫솔은 1분에 몇 번 떨릴까?'
 SCENE_Y = 120
 CYCLE_BEATS = 1

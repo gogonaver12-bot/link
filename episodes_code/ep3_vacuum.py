@@ -17,6 +17,7 @@ ENGINE3 = True
 SCENE_Y = 120
 LOOP_MODE = 'cycle'
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '다음 원리: 드라이기는 어떻게 뜨거운 바람을 낼까?'
 
 BPM = 90

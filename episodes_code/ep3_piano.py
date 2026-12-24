@@ -17,6 +17,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '다음 원리: 굴착기는 어떻게 바위를 들까?'
 SCENE_Y = 120
 CYCLE_BEATS = 4                    # 한 사이클 = 1마디(첫 장면 1마디가 그대로 반복돼 끝이 이어짐)

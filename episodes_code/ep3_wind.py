@@ -15,6 +15,8 @@ import dp3_core, dp_core, chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
+HIDE_CORE_SPEED = True   # 위 계기판 칩이 속도 글을 대신함(겹침 방지)
 NEXT_TEXT = '다음 원리: 목소리는 몸 어디서 어떻게 날까?'
 SCENE_Y = 120
 LOOP_MODE = 'cycle'

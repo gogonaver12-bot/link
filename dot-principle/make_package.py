@@ -35,7 +35,7 @@ tmp = video + '.tmp.mp4'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video, '-c:v', 'copy', '-af', f'volume={-14 - L:.2f}dB,alimiter=limit=0.82:level=false', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], check=True)
 os.replace(tmp, video); L, TP = lufs(video)
 lim = 0.82
-for _ in range(3):   # 꼭짓점이 -1dB를 넘으면 리미터를 낮춰 다시
+for _ in range(6):   # 꼭짓점이 -1dB를 넘으면 리미터를 낮춰 다시
     if TP < -1: break
     lim *= 0.85
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', video, '-c:v', 'copy', '-af', f'volume={-14 - L:.2f}dB,alimiter=limit={lim:.3f}:level=false', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], check=True)

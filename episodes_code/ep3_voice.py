@@ -17,6 +17,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '매일 원리 하나씩!'
 SCENE_Y = 120
 CYCLE_BEATS = 1

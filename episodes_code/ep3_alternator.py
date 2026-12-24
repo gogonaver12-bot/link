@@ -14,6 +14,8 @@ import dp3_core, dp_core, chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
+HIDE_CORE_SPEED = True   # 위 계기판 칩이 속도 글을 대신함(겹침 방지)
 NEXT_TEXT = '다음 원리: 세탁기는 어떻게 1분에 1400번 돌까?'
 SCENE_Y = 120
 
@@ -626,7 +628,7 @@ def overlay(img, cx, s, i, u, loop):
     beat = cx.beat; age = u
     # 가운데 속도 칩(코어의 속도 글 위에 덮어 그림)
     chip_t = s['label']; pop = (0 < i < len(SEGMENTS) - 1) and age < 0.3 and not loop
-    if pop: chip_t = '2배 빨리!'
+    if pop: chip_t = '2배 빨리!' if i > 1 else s['label'] + '!'   # 실제 속도 → 첫 느린 장은 '느리게'
     if SEGMENTS[i]['id'] == 'end' and age < 0.3: chip_t = '실제 속도!'
     w = tl(chip_t); cxg = 515 / 3; y0, y1 = 76, 92
     grow = 2 if (age < 0.3 and i > 0) else 0

@@ -16,6 +16,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 LOOP_MODE = 'rewind'          # 첫 구간은 바위를 들어 올리는 이야기 → 끝 1박은 되감기로 첫 장면에 이어짐
 NEXT_TEXT = '다음 원리: 근육은 어떻게 힘을 낼까?'
 SCENE_Y = 120

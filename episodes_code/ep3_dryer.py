@@ -13,6 +13,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 NEXT_TEXT = '다음 원리: 프린터는 어떻게 글자를 찍을까?'
 SCENE_Y = 120
 CYCLE_BEATS = 8

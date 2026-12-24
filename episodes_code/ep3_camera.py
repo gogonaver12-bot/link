@@ -608,6 +608,13 @@ def draw_sensor(cx):
                 xs_, ys_ = P2(cam, (x, y, z + 2.9))
                 img[int(ys_) - 2:int(ys_) + 2, int(xs_) - 2:int(xs_) + 2] = INK
                 img[int(ys_) - 1:int(ys_) + 1, int(xs_) - 1:int(xs_) + 1] = hx('2ce8f5')
+            if f >= 0.62:
+                # 다음 박 광자가 미리 내려오는 중(빛은 끊기지 않고 계속 들어옴)
+                y = 30.0 - 13.0 * ((f - 0.62) / 0.38)
+                xs_, ys_ = P2(cam, (x, y, z))
+                if 2 <= ys_ < img.shape[0] - 2 and 2 <= xs_ < img.shape[1] - 2:
+                    c2 = FCOL[photon_color(i, j, b + 1)]
+                    img[int(ys_) - 1:int(ys_) + 1, int(xs_) - 1:int(xs_) + 1] = c2
     if a > 0.1:
         x0, y0 = P2(cam, (0, 3.2, 0)); star(img, x0, y0 - 2, 2 + 5 * a)
     sid = cx.seg['id']

@@ -17,6 +17,7 @@ import dp_core as _dpc, chip as _chip
 
 ENGINE3 = True
 WATERMARK = True
+TEXT_PLATE = True
 LOOP_MODE = 'cycle'
 SCENE_Y = 120
 NEXT_TEXT = '다음 원리: 다음 원리: 피아노 건반을 누르면 속에서 무슨 일이?'

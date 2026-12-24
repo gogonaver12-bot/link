@@ -13,6 +13,7 @@ from lab3d import *
 from PIL import Image, ImageDraw, ImageFont
 
 ENGINE3 = True
+BEAT_FLASH = 1.8   # 기어는 일정하게 돌아 박 강세가 약함 → 박마다 번쩍임 강하게
 SCENE_Y = 120
 REAL_PERIOD = 60 / 3000          # 3,000rpm 입력축 1바퀴 = 0.02초
 CYCLE_BEATS = 2                  # slow=1이면 1바퀴 = 2박
