@@ -19,7 +19,7 @@ jobs:
           TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
-        run: node game-review/concept/gen.js
+        run: PROBE=1 node game-review/concept/gen.js
       - name: keep images on a side branch
         if: always()
         run: |
