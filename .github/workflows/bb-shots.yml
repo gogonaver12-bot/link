@@ -1,0 +1,14 @@
+name: bb-shots
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq blender > /dev/null && blender --version
+      - run: blender -b --factory-startup -noaudio --python box.py
+      - run: ls -la out && python3 -c "import struct;d=open('out/box.glb','rb').read();print(d[:4],struct.unpack('<I',d[8:12])[0]==len(d))"
+      - uses: actions/upload-artifact@v4
+        with: { name: out, path: out, retention-days: 3 }
