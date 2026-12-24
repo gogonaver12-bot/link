@@ -1,0 +1,47 @@
+name: handoff
+run-name: handoff ${{ inputs.reply_to && format('pull {0}', inputs.reply_to) || github.event_name }}
+# Claude가 90분 넘게 조용하면 잠긴 할 일을 다른 AI가 이어받는다. 사용법: handoff/README.md (handoff 가지)
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+    inputs:
+      force: { description: "지금 바로 넘기기 (true)", default: "false" }
+      max: { description: "한 번에 할 일 개수", default: "3" }
+      reply_to: { description: "결과 받기용 공개 열쇠 (claude.js가 넣음)", default: "" }
+  push: { branches: [handoff], paths: [handoff/register] }
+permissions: { contents: write }
+concurrency: { group: handoff, cancel-in-progress: false }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: handoff, persist-credentials: false }
+      - name: 마지막 Claude 작업 시각
+        run: |
+          git init -q --bare /tmp/b
+          git -C /tmp/b fetch -q --depth 1 --filter=tree:0 "https://github.com/${GITHUB_REPOSITORY}.git" '+refs/heads/*:refs/heads/*' || true
+          t=$(git -C /tmp/b for-each-ref --sort=-committerdate --format='%(authorname)|%(committerdate:unix)' refs/heads | grep '^Claude|' | head -1 | cut -d'|' -f2)
+          echo "GIT_BEAT=${t:-0}" >> "$GITHUB_ENV"
+      - run: (sudo apt-get install -y -qq age || (sudo apt-get update -qq && sudo apt-get install -y -qq age)) >/dev/null 2>&1; age --version; docker pull -q node:22-alpine
+      - name: 이어받기
+        env:
+          LOCK_SEED: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
+        run: node handoff/run.js
+      - name: 잠긴 결과 저장
+        if: always() && !inputs.reply_to
+        env: { T: "${{ github.token }}" }
+        run: |
+          for f in handoff/out/*.age handoff/queue/*.age; do [ -f "$f" ] || continue; head -1 "$f" | grep -q '^-----BEGIN AGE ENCRYPTED FILE-----$' || { echo "::error::안 잠긴 파일"; exit 1; }; done
+          git add handoff/out handoff/state.json; git diff --cached --quiet && exit 0
+          git -c user.name=handoff-bot -c user.email=actions@users.noreply.github.com commit -qm "handoff: 이어받은 결과"
+          for i in 1 2 3; do git push -q "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" HEAD:handoff && exit 0; git pull -q --rebase "https://github.com/${GITHUB_REPOSITORY}.git" handoff; done; exit 1

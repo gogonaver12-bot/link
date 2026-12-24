@@ -1,0 +1,19 @@
+# handoff
+Claude가 한도로 멈추면 다른 AI가 하던 일을 이어받는다. Claude가 꺼져 있어도 GitHub에서 혼자 돈다.
+
+- 매시간 확인: `state.json`의 beat와 이 저장소의 마지막 Claude 커밋이 둘 다 90분 넘게 조용하면 시작한다.
+- 할 일마다: 만드는 AI → 자동 시험(인터넷·키 없는 상자) → **만들지 않은** AI가 검수. 떨어지면 최대 4번 고친다. 막힌 AI는 다음 AI로 넘어간다(순서는 `run.js`의 `CHAIN`).
+- 결과는 `out/<이름>.v<판>.age`에 새로 남고 원본은 아무것도 안 바뀐다. 게임에 넣는 건 Claude가 돌아와 확인한 뒤.
+- 공개 저장소라 할 일·인계 글·결과는 모두 잠긴 채로만 올라간다(잠금은 `game-studio/lib.js`, 푸는 열쇠는 Actions 안에만). 이름에도 내용을 적지 않는다.
+- 할 일에는 자동 시험이 꼭 있어야 한다. 시험으로 못 재는 일(그림, 손맛, 기획 결정)은 넣지 않는다.
+- 예약은 main의 `handoff.yml`이 맡고, 데이터는 이 가지(handoff)에만 있다.
+
+Claude 세션이 쓰는 법: 이 가지만 받은 **전용 폴더**에서 (`git clone --depth 1 -b handoff …`, 저장 때 폴더를 최신으로 되돌림)
+```
+node handoff/claude.js add <할일.json> <이름>    # 멈추기 전에 다음 할 일을 넣어 둔다
+node handoff/claude.js context <인계글.md>       # 결정이 바뀌면 갱신
+node handoff/claude.js go                        # 한도가 거의 찼을 때 바로 넘기기
+node handoff/claude.js status / pull <밖의 폴더> / taken <이름> / beat
+node handoff/test/selftest.js
+```
+할 일 칸: title, role(code|text), task, outputs[], check, check_files{}, files{}(참고 원본, 선택). 시험은 마지막 줄에 `CHECK_OK`를 찍어야 통과.

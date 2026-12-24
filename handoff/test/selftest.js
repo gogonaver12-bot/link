@@ -1,0 +1,26 @@
+// node handoff/test/selftest.js  (age 필요, 인터넷·키·도커 불필요)
+const assert = require('assert'); process.env.HANDOFF_NO_DOCKER = '1';
+const R = require('../run'), job = { title: 't', task: 'x', role: 'code', outputs: ['a.js'], check: 'c.js', check_files: { 'c.js': "if(require('./a.js')!==3){console.log('3이 아님');process.exit(1)}console.log('CHECK_OK')" } };
+const ans = v => `===FILE a.js===\n${v}\n===END===`;
+(async () => {
+  const now = Date.now(), iso = m => new Date(now - m * 60000).toISOString();
+  assert(R.claudeAlive({ beat: iso(10) }, 0, now)); assert(R.claudeAlive({ beat: iso(500) }, now / 1000 - 600, now)); // 둘 중 하나만 최근이어도 살아 있음
+  assert(!R.claudeAlive({ beat: iso(91) }, now / 1000 - 6000, now)); assert(!R.claudeAlive({}, '', now));
+  assert.deepEqual(R.ready({ jobs: { a: { status: 'done' }, b: { status: 'failed', tries: 3 }, c: { status: 'failed', tries: 1 }, d: { status: 'taken' } } }, ['a', 'b', 'c', 'd', 'e']), ['c', 'e']);
+  assert.deepEqual(R.parseFiles(ans('1') + '\n===FILE ../b===\nx\n===END===', ['a.js']), { 'a.js': '1\n' });
+  // 첫 답 실패 → 시험 결과를 받아 고침 → 다른 AI가 검수
+  const seen = []; const fake = list => async (chain, p) => { const x = list.shift(); seen.push([chain[0], p]); return x && { ai: x[0] || chain[0], model: 'm', text: x[1], tried: [] } || { tried: [] }; };
+  let r = await R.doJob(job, 'ctx', 1, fake([['', ans('module.exports=2')], ['', ans('module.exports=3')], ['', '합격\n좋음']]));
+  assert.equal(r.status, 'done'); assert(seen[1][1].includes('3이 아님')); assert.notEqual(r.ai, r.reviewer); assert.equal(r.round, 2);
+  // 검수 불합격이면 고치게 함, 끝까지 안 되면 failed / 모두 막히면 blocked / 검수할 AI가 없으면 unreviewed
+  r = await R.doJob(job, '', 1, fake([['', ans('module.exports=3')], ['', '불합격\n이유'], ['', ans('module.exports=3')], ['', '합격']])); assert.equal(r.status, 'done');
+  r = await R.doJob(job, '', 1, fake(Array(8).fill(0).map(() => ['', ans('module.exports=9')]))); assert.equal(r.status, 'failed');
+  assert.equal((await R.doJob(job, '', 1, fake([]))).status, 'blocked');
+  assert.equal((await R.doJob(job, '', 1, fake([['', ans('module.exports=3')]]))).status, 'unreviewed');
+  // 두 번 실패한 AI는 빠지고 다음 AI가 이어받음
+  seen.length = 0; await R.doJob(job, '', 1, fake([['chatgpt', ans('1')], ['chatgpt', ans('1')], ['', ans('module.exports=3')], ['', '합격']])); assert.notEqual(seen[2][0], 'chatgpt');
+  // 시험을 속이거나 밖으로 나가려는 코드는 거부
+  for (const bad of ["process.exit(0)", "require('fs')", "require('child_process')", "eval('1')", 'process.env.X']) assert(R.BANNED.test(bad), bad);
+  assert(!R.check(job, { 'a.js': "console.log('CHECK_OK');module.exports=1" }).ok);
+  console.log('모두 통과');
+})().catch(e => { console.error(e); process.exit(1); });

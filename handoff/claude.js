@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+// Claude 세션이 쓰는 도구 (age, gh, git 필요). handoff 가지를 받은 폴더에서 실행. 평문은 저장소 밖에만 둔다.
+//   node handoff/claude.js add <할일.json> <영어-이름>   할 일을 잠가 대기열에 넣고 푸시
+//   node handoff/claude.js context <인계글.md>          공통 규칙·현재 상태를 잠가 바꾸고 푸시
+//   node handoff/claude.js beat                        "Claude 살아 있음" 표시
+//   node handoff/claude.js go [개수]                    한도가 다 됐을 때 지금 바로 넘기기
+//   node handoff/claude.js status                      상태 보기
+//   node handoff/claude.js pull <밖의 폴더>             다른 AI가 한 결과 받기 (원본은 안 건드림)
+//   node handoff/claude.js taken <이름>                 Claude가 직접 할 일은 대기열에서 뺌
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const L = require('../game-studio/lib');
+const REPO = 'gogonaver12-bot/link', BR = 'handoff', WF = 'handoff.yml', ROOT = fs.realpathSync(path.join(__dirname, '..'));
+const [cmd, a, b] = process.argv.slice(2), die = m => { console.error(m); process.exit(1); };
+const git = (...x) => execFileSync('git', ['-C', ROOT, ...x], { encoding: 'utf8' }), gh = (...x) => execFileSync('gh', ['api', ...x], { encoding: 'utf8', maxBuffer: 1 << 28 });
+const sf = path.join(__dirname, 'state.json'), me = () => fs.readFileSync(path.join(ROOT, 'game-studio/recipient.txt'), 'utf8').trim();
+const outside = p => { const r = path.resolve(p); if (r === ROOT || r.startsWith(ROOT + path.sep)) die('평문은 저장소 밖에 두세요'); return r; };
+function save(msg, change) {
+  for (let i = 0; i < 4; i++) {
+    git('fetch', '-q', 'origin', BR); git('reset', '-q', '--hard', 'origin/' + BR);
+    const s = JSON.parse(fs.readFileSync(sf, 'utf8')); s.beat = new Date().toISOString(); change(s);
+    fs.writeFileSync(sf, JSON.stringify(s, null, 1) + '\n'); git('add', 'handoff'); git('commit', '-qm', msg + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>');
+    try { git('push', '-q', 'origin', 'HEAD:' + BR); return console.log('올림'); } catch { /* 그 사이 바뀜: 다시 */ }
+  }
+  die('푸시 실패');
+}
+const dispatch = i => gh('-X', 'POST', `repos/${REPO}/actions/workflows/${WF}/dispatches`, '-f', 'ref=' + BR, ...Object.entries(i).flatMap(([k, v]) => ['-f', `inputs[${k}]=${v}`]));
+const sleep = s => new Promise(z => setTimeout(z, s * 1000));
+(async () => {
+  if (cmd === 'add') {
+    const j = JSON.parse(fs.readFileSync(outside(a), 'utf8'));
+    if (!L.RE_NAME.test(b || '') || !j.title || !j.task || !j.outputs?.length || !j.check || !j.check_files?.[j.check]) die('할 일에 title, task, outputs, check, check_files 가 필요하고 이름은 영어 소문자');
+    save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); s.jobs[b] = { tries: 0, status: 'todo' }; });
+  } else if (cmd === 'context') save('handoff: 인계 글 갱신', () => fs.writeFileSync(path.join(__dirname, 'context.age'), L.lock(fs.readFileSync(outside(a)), me())));
+  else if (cmd === 'beat') save('handoff: beat', () => {});
+  else if (cmd === 'taken') save('handoff: Claude가 가져감', s => { if (!s.jobs[a]) die('없는 이름'); s.jobs[a].status = 'taken'; });
+  else if (cmd === 'go') { dispatch({ force: 'true', max: a || '3' }); console.log('넘겼음'); }
+  else if (cmd === 'status') { git('fetch', '-q', 'origin', BR); console.log(git('show', `origin/${BR}:handoff/state.json`)); }
+  else if (cmd === 'pull') {
+    const dir = outside(a), mine = L.run('age-keygen', []).toString().match(/AGE-SECRET-KEY-1[A-Z0-9]+/)[0], to = L.recipientOf(mine);
+    dispatch({ reply_to: to }); let r;
+    for (let i = 0; i < 60; i++) { await sleep(5); r = JSON.parse(gh(`repos/${REPO}/actions/workflows/${WF}/runs?event=workflow_dispatch&per_page=10`)).workflow_runs.find(x => x.display_title.includes(to.slice(-8))); if (r?.status === 'completed') break; }
+    if (r?.status !== 'completed') die('시간 안에 안 끝남');
+    const jid = JSON.parse(gh(`repos/${REPO}/actions/runs/${r.id}/jobs`)).jobs[0].id, log = gh(`repos/${REPO}/actions/jobs/${jid}/logs`).split(/\r?\n/).map(l => l.replace(/^\S+Z /, ''));
+    const x = log.indexOf(L.HEAD), y = log.indexOf(L.TAIL); if (x < 0 || y < 0) die('답이 없음: 실행 ' + r.id);
+    fs.mkdirSync(dir, { recursive: true }); const f = path.join(dir, 'reply.age'); fs.writeFileSync(f, log.slice(x, y + 1).join('\n') + '\n');
+    for (const [n, o] of Object.entries(JSON.parse(L.unlockFile(f, mine)))) {
+      const d = path.join(dir, n); fs.mkdirSync(d, { recursive: true }); const { files = {}, ...meta } = o;
+      for (const [k, c] of Object.entries(files)) fs.writeFileSync(path.join(d, path.basename(k)), c);
+      fs.writeFileSync(path.join(d, '_result.json'), JSON.stringify(meta, null, 1)); console.log(n, meta.status, meta.ai, '→ 검수', meta.reviewer);
+    }
+    fs.unlinkSync(f);
+  } else die('add / context / beat / go / status / pull / taken');
+})().catch(e => die('실패: ' + (e.message || '').split('\n')[0].slice(0, 200)));
