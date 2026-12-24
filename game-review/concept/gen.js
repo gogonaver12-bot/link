@@ -54,7 +54,11 @@ async function pollinations(p, id) {
   const only = process.env.ONLY ? process.env.ONLY.split(',') : null;
   // 1) 제미나이 이미지 시험 (첫 그림 1장으로)
   const g = await gemini(prompts[0].p, prompts[0].id); L('GEMINI_IMAGE_RESULT ' + g);
-  const chain = g === 'ok' ? [gemini, nvidia, together, hf, pollinations] : [nvidia, together, hf, pollinations];
+  const NV = ['black-forest-labs/flux.2-dev','black-forest-labs/flux.1-kontext-dev','black-forest-labs/flux.1-schnell','black-forest-labs/flux.2-klein-4b','stabilityai/stable-diffusion-3.5-large','stabilityai/stable-diffusion-3-medium','qwen/qwen-image','stabilityai/sdxl-turbo'];
+  let nvModel = null;
+  for (const m of NV) { const r = await nvidia(prompts[0].p, prompts[0].id + '_probe', m).catch(e => (L('nv err ' + e.message), 'fail')); L('NV_PROBE ' + m + ' ' + r); if (r === 'ok') { nvModel = m; break; } }
+  const nvFn = async (p, id) => nvModel ? nvidia(p, id, nvModel) : 'fail';
+  const chain = g === 'ok' ? [gemini, nvFn, together, hf] : [nvFn, together, hf];
   for (const pr of prompts) {
     if (only && !only.includes(pr.id)) continue;
     if (g === 'ok' && pr === prompts[0]) continue;
