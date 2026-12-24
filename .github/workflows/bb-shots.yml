@@ -5,7 +5,7 @@ jobs:
   t:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
-    strategy: { fail-fast: false, matrix: { m: [phone, pc, land] } }
+    strategy: { fail-fast: false, matrix: { m: [phone, pc, bosspc] } }
     steps:
       - uses: actions/checkout@v4
       - run: (which age || (sudo apt-get update -qq && sudo apt-get install -y -qq age fonts-noto-cjk > /dev/null)); mkdir -p "$RUNNER_TEMP/w/out" && cd "$RUNNER_TEMP/w" && npm init -y > /dev/null && npm i --silent playwright-core@1 > /dev/null
