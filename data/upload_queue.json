@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:50:15+00:00",
+ "updated": "2026-12-24T14:50:19+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1890,28 +1890,6 @@
    "added": "2026-12-23T02:53:35+00:00"
   },
   {
-   "id": "dp-ep023-zipper",
-   "source": "dot",
-   "lang": "ko",
-   "branch": "dot-principle-media",
-   "path": "ep023-zipper/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep023-zipper/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep023-zipper/thumb.png",
-   "title": "지퍼는 어떻게 맞물릴까? 혹이 홈에 쏙 | 원리 #19",
-   "description": "다음 원리: 펌프 한 번에 비누가 나오는 원리\n\n지퍼 이빨은 그냥 붙어 있는 게 아닙니다. 이빨마다 위쪽에 볼록한 혹, 아래쪽에 오목한 홈이 있어요.\n양쪽 테이프의 이빨은 서로 엇갈려 있고, 슬라이더 속 Y자 통로가 두 줄을 비스듬히 모아 줍니다.\n비스듬히 벌어진 틈으로 혹이 반대쪽 '윗 이빨'의 홈에 쏙 들어가고, 줄이 곧게 펴지면 꽉 물려 옆으로 당겨도 안 빠집니다.\n슬라이더를 내리면 가운데 쐐기(다이아몬드)가 이빨 사이를 파고들어 하나씩 쪼갭니다. 위 멈춤쇠 2개, 아래 멈춤쇠 1개가 슬라이더가 빠지지 않게 막아요.\n지퍼가 벌어지는 가장 흔한 원인은 닳거나 벌어진 슬라이더 — 이빨을 충분히 눌러 주지 못해서예요.\n기디언 선드백이 1917년 특허(미국 1,219,881)로 낸 이 모양이 지금도 그대로 쓰입니다.\n\nHOW A ZIPPER WORKS\nEvery tooth has a bump on top and a hollow underneath. The slider's Y-channel brings the two staggered rows together at an angle so each bump nests into the hollow of the tooth above; straightened, they lock. Pulling down, the wedge pries them apart.\n\n이해를 돕기 위해 단순화한 그림입니다(#5 금속 지퍼, 이빨 간격 3mm·당기는 속도 1초에 25cm는 그림 가정). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 선드백의 'Separable fastener' 미국 특허 1,219,881, 1917년 3월 20일 등록: https://en.wikipedia.org/wiki/Zipper\n• 이빨마다 돌기(혹)와 오목한 홈이 있어 혹이 옆 이빨 홈에 들어가 물림, 슬라이더의 Y자 통로가 이빨을 맞물리거나 떼어 냄: https://en.wikipedia.org/wiki/Zipper\n• 위 멈춤쇠 2개는 슬라이더가 빠지는 것을, 아래 멈춤쇠 1개는 두 쪽이 더 갈라지는 것을 막음: https://en.wikipedia.org/wiki/Zipper\n• 닳거나 휜 슬라이더가 이빨을 충분히 누르지 못하는 것이 안 닫히는 가장 흔한 원인: https://en.wikipedia.org/wiki/Zipper\n• #5 지퍼는 맞물린 체인 폭 5.5~7.0mm 등급(JIS Medium) → 그림은 6.0mm: https://ykkamericas.com/wp-content/uploads/2021/10/FasteningCatalogue_update20220120.pdf\n• YKK는 1년에 지퍼 약 70억 개를 만든다: https://www.smithsonianmag.com/smart-news/one-japanese-company-makes-half-worlds-zippers-180956482/\n• YKK는 1초에 지퍼 약 222개(1년 70억 개 ÷ 1년의 초): 7e9/(365×24×3600)\n• 1초에 25cm로 당기면(가정) 1.5mm마다 한 번 물림 = 한 번에 0.006초: 1.5/250\n• 1초에 25cm면 이빨 약 167번 물림: 250/1.5\n• 느린 화면 1/128 속도(물림 4번 = 4박, 78bpm): (4×60/78)/(4×1.5/250)\n• 그림 지퍼 45mm에 이빨 30개(한 줄 3mm 간격 × 2줄): 2×45/3\n\n#지퍼 #작동원리 #원리 #픽셀아트 #howitworks",
-   "tags": [
-    "지퍼",
-    "작동원리",
-    "원리",
-    "픽셀아트",
-    "howitworks"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
    "id": "dp-ep024-soap-pump",
    "source": "dot",
    "lang": "ko",
@@ -2327,7 +2305,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep043-washer",
@@ -2349,7 +2327,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep044-heli",
@@ -2370,7 +2348,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep045-vacuum",
@@ -2392,7 +2370,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep046-dryer",
@@ -2414,7 +2392,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep047-inkjet",
@@ -2436,7 +2414,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep048-wiper",
@@ -2458,7 +2436,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep049-piano",
@@ -2480,7 +2458,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep050-excavator",
@@ -2502,7 +2480,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep051-muscle",
@@ -2524,7 +2502,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep052-toothbrush",
@@ -2546,7 +2524,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep053-starter",
@@ -2568,7 +2546,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep054-rocket",
@@ -2590,7 +2568,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep055-wind",
@@ -2612,7 +2590,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ep056-voice",
@@ -2634,7 +2612,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:05+00:00"
+   "added": "2026-12-24T14:49:04+00:00"
   },
   {
    "id": "dp-ja-ep002-watch",
@@ -5818,6 +5796,34 @@
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
    }
+  },
+  {
+   "id": "dp-ep023-zipper",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep023-zipper/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep023-zipper/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep023-zipper/thumb.png",
+   "title": "지퍼는 어떻게 맞물릴까? 혹이 홈에 쏙 | 원리 #19",
+   "description": "다음 원리: 펌프 한 번에 비누가 나오는 원리\n\n지퍼 이빨은 그냥 붙어 있는 게 아닙니다. 이빨마다 위쪽에 볼록한 혹, 아래쪽에 오목한 홈이 있어요.\n양쪽 테이프의 이빨은 서로 엇갈려 있고, 슬라이더 속 Y자 통로가 두 줄을 비스듬히 모아 줍니다.\n비스듬히 벌어진 틈으로 혹이 반대쪽 '윗 이빨'의 홈에 쏙 들어가고, 줄이 곧게 펴지면 꽉 물려 옆으로 당겨도 안 빠집니다.\n슬라이더를 내리면 가운데 쐐기(다이아몬드)가 이빨 사이를 파고들어 하나씩 쪼갭니다. 위 멈춤쇠 2개, 아래 멈춤쇠 1개가 슬라이더가 빠지지 않게 막아요.\n지퍼가 벌어지는 가장 흔한 원인은 닳거나 벌어진 슬라이더 — 이빨을 충분히 눌러 주지 못해서예요.\n기디언 선드백이 1917년 특허(미국 1,219,881)로 낸 이 모양이 지금도 그대로 쓰입니다.\n\nHOW A ZIPPER WORKS\nEvery tooth has a bump on top and a hollow underneath. The slider's Y-channel brings the two staggered rows together at an angle so each bump nests into the hollow of the tooth above; straightened, they lock. Pulling down, the wedge pries them apart.\n\n이해를 돕기 위해 단순화한 그림입니다(#5 금속 지퍼, 이빨 간격 3mm·당기는 속도 1초에 25cm는 그림 가정). Simplified visuals for education.\n그림과 음악은 모두 코드로 만들었습니다.\n\n출처\n• 선드백의 'Separable fastener' 미국 특허 1,219,881, 1917년 3월 20일 등록: https://en.wikipedia.org/wiki/Zipper\n• 이빨마다 돌기(혹)와 오목한 홈이 있어 혹이 옆 이빨 홈에 들어가 물림, 슬라이더의 Y자 통로가 이빨을 맞물리거나 떼어 냄: https://en.wikipedia.org/wiki/Zipper\n• 위 멈춤쇠 2개는 슬라이더가 빠지는 것을, 아래 멈춤쇠 1개는 두 쪽이 더 갈라지는 것을 막음: https://en.wikipedia.org/wiki/Zipper\n• 닳거나 휜 슬라이더가 이빨을 충분히 누르지 못하는 것이 안 닫히는 가장 흔한 원인: https://en.wikipedia.org/wiki/Zipper\n• #5 지퍼는 맞물린 체인 폭 5.5~7.0mm 등급(JIS Medium) → 그림은 6.0mm: https://ykkamericas.com/wp-content/uploads/2021/10/FasteningCatalogue_update20220120.pdf\n• YKK는 1년에 지퍼 약 70억 개를 만든다: https://www.smithsonianmag.com/smart-news/one-japanese-company-makes-half-worlds-zippers-180956482/\n• YKK는 1초에 지퍼 약 222개(1년 70억 개 ÷ 1년의 초): 7e9/(365×24×3600)\n• 1초에 25cm로 당기면(가정) 1.5mm마다 한 번 물림 = 한 번에 0.006초: 1.5/250\n• 1초에 25cm면 이빨 약 167번 물림: 250/1.5\n• 느린 화면 1/128 속도(물림 4번 = 4박, 78bpm): (4×60/78)/(4×1.5/250)\n• 그림 지퍼 45mm에 이빨 30개(한 줄 3mm 간격 × 2줄): 2×45/3\n\n#지퍼 #작동원리 #원리 #픽셀아트 #howitworks",
+   "tags": [
+    "지퍼",
+    "작동원리",
+    "원리",
+    "픽셀아트",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:35+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-24T14:50:19+00:00",
+   "method": "google",
+   "youtube_id": "28Ub4mTsQ1E",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/28Ub4mTsQ1E"
   },
   {
    "id": "bsci-whatif01-en",
