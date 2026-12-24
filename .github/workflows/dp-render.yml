@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        ep: ["ep047-inkjet", "ep048-wiper", "ep050-excavator", "ep051-muscle"]
+        ep: ["ep047-inkjet", "ep048-wiper"]
     steps:
       - uses: actions/checkout@v4
       - name: deps
