@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:50:19+00:00",
+ "updated": "2026-12-24T14:50:21+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1181,31 +1181,6 @@
    "channel": "bodyscience"
   },
   {
-   "id": "body-bs07_sneeze_eyes",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs07_sneeze_eyes/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs07_sneeze_eyes/video.mp4",
-   "thumb_url": "",
-   "title": "재채기할 때 눈이 감기는 진짜 이유 #쇼츠",
-   "description": "재채기할 때 눈 뜨면 눈알이 튀어나온다는 건 근거 없는 속설이에요. 눈이 감기는 건 재채기 반사가 눈꺼풀 근육까지 움직이기 때문이에요.\n\n재채기할 때 눈 뜨면 눈알이 튀어나온다고요? 결론부터, 근거 없는 속설이에요. 그런데 눈은 왜 저절로 감길까요? 코 속에 먼지나 꽃가루가 닿으면 삼차신경이 뇌의 재채기 중추로 신호를 보내요. 그러면 숨을 크게 들이마시고 목을 잠깐 닫아 압력을 모았다가 한 번에 확 터뜨려요. 침방울이 최대 4만 개나 튀어 나가죠. 이 반사가 눈꺼풀 근육도 움직여서 눈이 저절로 질끈 감기는 거예요. 이유는 아직 확실하지 않지만 자극물로부터 눈을 지킨다는 설이 유력해요. 눈 뜨고 재채기하는 것도 가능해요. 감기는 건 반사일 뿐, 눈알은 안 튀어나와요.\n\n출처\n• 재채기할 때 눈이 감기는 건 자동 반사; 눈을 뜬 채 재채기하는 것도 가능하고 눈알이 튀어나오지 않음; 재채기 한 번에 침방울 최대 약 4만 개: https://my.clevelandclinic.org/health/body/sneezing\n• 눈알이 튀어나온다는 건 근거 없는 속설(Texas A&M 알레르기 전문의 David Huston); 재채기 반사가 눈꺼풀 근육도 움직이며, 자극물이 눈에 들어가지 않게 하는 보호 역할일 '가능성이 높다'; 눈 뜨고 재채기 가능: https://www.livescience.com/32108-why-do-my-eyes-close-when-i-sneeze.html\n• 재채기 반사는 주로 삼차신경 감각섬유로 시작해 연수(숨뇌)의 재채기 유발 영역으로 전달; 들숨→압축(입천장이 비인두를 막음)→성문이 열리며 폭발적 날숨의 단계; 한 번에 침방울 최대 4만 개: https://pmc.ncbi.nlm.nih.gov/articles/PMC12098519\n• 과학자들은 재채기 때 눈이 감기는 게 세균이 눈에 닿을 가능성을 줄이기 위한 것이라 봄; 눈알 튀어나옴은 속설(Purdue 대학 Meg Sorg, The Conversation 재게재): https://www.yahoo.com/news/articles/why-sneeze-why-eyes-close-145844081.html\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#재채기 #인체상식 #과학",
-   "tags": [
-    "재채기",
-    "눈",
-    "반사",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "속설",
-    "신경"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T03:43:12+00:00"
-  },
-  {
    "id": "body-bs08_leg_asleep",
    "source": "body",
    "lang": "ko",
@@ -2305,7 +2280,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep043-washer",
@@ -2327,7 +2302,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep044-heli",
@@ -2348,7 +2323,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep045-vacuum",
@@ -2370,7 +2345,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep046-dryer",
@@ -2392,7 +2367,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep047-inkjet",
@@ -2414,7 +2389,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep048-wiper",
@@ -2436,7 +2411,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep049-piano",
@@ -2458,7 +2433,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:10+00:00"
   },
   {
    "id": "dp-ep050-excavator",
@@ -2480,7 +2455,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ep051-muscle",
@@ -2502,7 +2477,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ep052-toothbrush",
@@ -2524,7 +2499,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ep053-starter",
@@ -2546,7 +2521,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ep054-rocket",
@@ -2568,7 +2543,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ep055-wind",
@@ -2590,7 +2565,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ep056-voice",
@@ -2612,7 +2587,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:04+00:00"
+   "added": "2026-12-24T14:49:11+00:00"
   },
   {
    "id": "dp-ja-ep002-watch",
@@ -5545,6 +5520,37 @@
     "at": "2026-12-24T03:43:49+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "body-bs07_sneeze_eyes",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs07_sneeze_eyes/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs07_sneeze_eyes/video.mp4",
+   "thumb_url": "",
+   "title": "재채기할 때 눈이 감기는 진짜 이유 #쇼츠",
+   "description": "재채기할 때 눈 뜨면 눈알이 튀어나온다는 건 근거 없는 속설이에요. 눈이 감기는 건 재채기 반사가 눈꺼풀 근육까지 움직이기 때문이에요.\n\n재채기할 때 눈 뜨면 눈알이 튀어나온다고요? 결론부터, 근거 없는 속설이에요. 그런데 눈은 왜 저절로 감길까요? 코 속에 먼지나 꽃가루가 닿으면 삼차신경이 뇌의 재채기 중추로 신호를 보내요. 그러면 숨을 크게 들이마시고 목을 잠깐 닫아 압력을 모았다가 한 번에 확 터뜨려요. 침방울이 최대 4만 개나 튀어 나가죠. 이 반사가 눈꺼풀 근육도 움직여서 눈이 저절로 질끈 감기는 거예요. 이유는 아직 확실하지 않지만 자극물로부터 눈을 지킨다는 설이 유력해요. 눈 뜨고 재채기하는 것도 가능해요. 감기는 건 반사일 뿐, 눈알은 안 튀어나와요.\n\n출처\n• 재채기할 때 눈이 감기는 건 자동 반사; 눈을 뜬 채 재채기하는 것도 가능하고 눈알이 튀어나오지 않음; 재채기 한 번에 침방울 최대 약 4만 개: https://my.clevelandclinic.org/health/body/sneezing\n• 눈알이 튀어나온다는 건 근거 없는 속설(Texas A&M 알레르기 전문의 David Huston); 재채기 반사가 눈꺼풀 근육도 움직이며, 자극물이 눈에 들어가지 않게 하는 보호 역할일 '가능성이 높다'; 눈 뜨고 재채기 가능: https://www.livescience.com/32108-why-do-my-eyes-close-when-i-sneeze.html\n• 재채기 반사는 주로 삼차신경 감각섬유로 시작해 연수(숨뇌)의 재채기 유발 영역으로 전달; 들숨→압축(입천장이 비인두를 막음)→성문이 열리며 폭발적 날숨의 단계; 한 번에 침방울 최대 4만 개: https://pmc.ncbi.nlm.nih.gov/articles/PMC12098519\n• 과학자들은 재채기 때 눈이 감기는 게 세균이 눈에 닿을 가능성을 줄이기 위한 것이라 봄; 눈알 튀어나옴은 속설(Purdue 대학 Meg Sorg, The Conversation 재게재): https://www.yahoo.com/news/articles/why-sneeze-why-eyes-close-145844081.html\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#재채기 #인체상식 #과학",
+   "tags": [
+    "재채기",
+    "눈",
+    "반사",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "속설",
+    "신경"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T03:43:12+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-24T14:50:21+00:00",
+   "method": "google",
+   "youtube_id": "auksboRCUD0",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/auksboRCUD0"
   },
   {
    "id": "dp-ep003-keyboard",
