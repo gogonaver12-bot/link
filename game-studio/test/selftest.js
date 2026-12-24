@@ -24,12 +24,16 @@ const S = 'TESTSEED-'.repeat(6), SECRET = '평문표시-ZEBRA-7391', dir = fs.mk
   assert(!(await askChain(['a'], 'x', new Set(), 1, async () => ({ why: 401 }), 0)).text);
   // 실제 run.js를 돌려도 화면에 평문·열쇠가 없음 (AI 키가 없으니 전부 실패하는 경우)
   const mine = L.deriveIdentity(S + 'reply');
-  const job = j => { const e = path.join(dir, 'ev.json'); fs.writeFileSync(e, JSON.stringify({ inputs: { job: j } })); return spawnSync('node', [path.join(__dirname, '../run.js')], { env: { PATH: process.env.PATH, LOCK_SEED: S, GITHUB_EVENT_PATH: e } }); };
+  const job = j => { const e = path.join(dir, 'ev.json'); fs.writeFileSync(e, JSON.stringify({ inputs: { job: j } })); return spawnSync('node', [path.join(__dirname, '../run.js')], { env: { PATH: process.env.PATH, LOCK_SEED: S, SELFTEST: '1', GITHUB_EVENT_PATH: e } }); };
   const b64 = o => Buffer.from(L.lock(JSON.stringify(o), me)).toString('base64');
   for (const [o, code] of [[b64({ id: 'j1', kind: 'ask', roles: ['motion'], task: SECRET, reply_to: L.recipientOf(mine) }), 1], [b64({ id: 'j1', kind: 'ask', roles: ['motion'], task: SECRET, reply_to: SECRET }), 1], [b64({ id: 'j1', kind: 'ask', roles: ['motion'], plans: ['../' + SECRET], task: SECRET, reply_to: L.recipientOf(mine) }), 1], ['쓰레기', 1], ['', 0]]) {
     const p = job(o), all = p.stdout.toString() + p.stderr; assert.equal(p.status, code, all);
     for (const bad of ['ZEBRA', '평문표시', S, id, 'motion', '모션']) assert(!all.includes(bad), '새어 나감');
   }
+  // 민님용 해제 묶음: 화면에는 잠긴 글만, 열쇠 파일로 열리고 다른 열쇠로는 안 열림
+  const { build, openJwe } = require('../kit'), k = build({ 'a.md': SECRET }), k2 = build({ 'a.md': 'x' });
+  assert(!k.html.includes('ZEBRA') && !k.html.includes(k.txt.match(/KEY=(\S+)/)[1])); assert.equal(await openJwe(k.data['a.md'], k.txt), SECRET);
+  await assert.rejects(openJwe(k.data['a.md'], k2.txt));
   // 저장소의 locked/ 에는 잠긴 파일만
   for (const x of fs.readdirSync(path.join(__dirname, '../locked'))) if (x !== '.gitignore') assert(L.isLocked(fs.readFileSync(path.join(__dirname, '../locked', x), 'utf8')), x);
   fs.rmSync(dir, { recursive: true }); console.log('모두 통과');

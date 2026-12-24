@@ -4,7 +4,7 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const L = require('./lib');
 const { roles: ROLES, order: ORDER } = require('./roles.json');
 const E = process.env, K = (...n) => [...new Set(n.map(x => (E[x] || '').trim()).filter(Boolean))];
-const TIMEOUT = 150000;
+const TIMEOUT = 100000, MAX_TRY = 12;
 
 const BAD = /embed|guard|safety|reward|retriev|parse|translate|vision|-vl|image|tts|audio|live|whisper/i;
 const AI = {
@@ -26,33 +26,35 @@ async function http(url, key, body) {
 }
 
 // 돌려주는 값: { text, model } 또는 { why }  (why = nokey / HTTP 번호 / timeout / empty)
-async function askOne(name, prompt) {
-  const c = AI[name]; let why = 'nokey';
+async function askOne(name, prompt, log = () => {}) {
+  const c = AI[name]; let why = 'nokey', slow = 0;
+  const set = w => { if (![429, 503, 'timeout'].includes(why)) why = w; };   // 한도 표시는 남겨서 나중에 다시 시도
   for (const key of c.keys) {
     let ids = [];
     try {
       const m = await http(c.base + '/models', key);
-      if (m.status === 401 || m.status === 403) { why = m.status; continue; }
+      if (m.status === 401 || m.status === 403) { set(m.status); continue; }
       ids = (m.json?.data || []).map(x => String(x.id).replace(/^models\//, ''));
     } catch { /* 목록 없이 시도 */ }
     const auto = c.auto ? ids.filter(x => c.auto.test(x) && !BAD.test(x)).sort(newest) : [];
-    const models = [...new Set([...c.pref.filter(x => !ids.length || ids.includes(x)), ...auto])].slice(0, 4);
-    if (!models.length) why = 'nomodel';
+    const models = [...new Set([...c.pref.filter(x => !ids.length || ids.includes(x)), ...auto])].slice(0, MAX_TRY);
+    if (!models.length) set('nomodel');
     for (const model of models) {
       try {
         const r = await http(c.base + '/chat/completions', key, { model, messages: [{ role: 'user', content: prompt }] });
-        if (r.status !== 200) { why = r.status; continue; }
+        if (r.status !== 200) { log(model, r.status); set(r.status); if (r.status === 401 || r.status === 402) break; continue; }
         const text = (r.json.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (text) return { text, model };
-        why = 'empty';
-      } catch { why = 'timeout'; }
+        log(model, 'empty'); set('empty');
+      } catch { log(model, 'timeout'); set('timeout'); if (++slow > 1) return { why }; }
     }
   }
   return { why };
 }
 
 // 맡은 AI가 막히면 다음 AI로. 이번 실행에서 이미 일한 AI는 뒤로 미룬다(역할이 한 AI에 몰리지 않게).
-async function askChain(chain, prompt, used, no, ask = askOne, wait = 30000) {
+async function askChain(chain, prompt, used, no, ask = askOne, wait = 30000, dead = new Set()) {
+  chain = chain.filter(a => !dead.has(a));
   const order = [...chain.filter(a => !used.has(a)), ...chain.filter(a => used.has(a))], tried = [];
   for (let round = 0; round < 2; round++) {
     const list = round ? order.filter(a => tried.some(t => t.ai === a && [429, 503, 'timeout'].includes(t.why))) : order;
@@ -60,7 +62,7 @@ async function askChain(chain, prompt, used, no, ask = askOne, wait = 30000) {
     for (const ai of list) {
       const r = await ask(ai, prompt);
       if (r.text) { say(`${no}번: ${ai} (${r.model}) 응답`); used.add(ai); return { ...r, ai, tried }; }
-      say(`${no}번: ${ai} 안 됨 (${r.why}) → 다음 AI`); tried.push({ ai, why: r.why });
+      say(`${no}번: ${ai} 안 됨 (${r.why}) → 다음 AI`); tried.push({ ai, why: r.why }); if (![429, 503, 'timeout'].includes(r.why)) dead.add(ai);
     }
   }
   return { tried };
@@ -82,20 +84,24 @@ async function main() {
   const pub = path.join(__dirname, 'recipient.txt');
   if (fs.existsSync(pub) && fs.readFileSync(pub, 'utf8').trim() !== me) say('::warning::잠금 열쇠가 바뀜: 기획을 원본에서 다시 잠가야 함 (README 참고)');
   const job = openJob(id);
-  if (!job) return;
+  if (!job) {                                               // 할 일 없이 누르면 점검: 어떤 AI가 지금 답하는지만 봄
+    if (E.SELFTEST) return;
+    await Promise.all(Object.keys(AI).map(async a => { const tr = [], r = await askOne(a, '1+1은? 숫자만 답해.', (m, w) => tr.push(`${m} ${w}`)); say(`점검 ${a}: ${r.text ? '됨 ' + r.model : '안 됨 ' + r.why}${tr.length ? '  (막힌 모델: ' + tr.join(', ') + ')' : ''}`); }));
+    return;
+  }
   if (!L.RE_RECIPIENT.test(job.reply_to)) throw new Error('BAD_REPLY_TO');
   const plans = {}; for (const n of job.plans || []) plans[n] = readPlan(n, id);
   const out = { id: job.id, answers: [] };
   if (job.kind === 'export') out.plans = plans;             // 새 열쇠로 다시 잠가 내보내기
   else {
     const want = ORDER.filter(r => job.roles.includes(r)); if (!want.length) throw new Error('NO_ROLE');
-    const used = new Set(), ctx = Object.values(plans).map(t => '\n\n[기획 자료]\n' + t).join('');
+    const used = new Set(), dead = new Set(), ctx = Object.values(plans).map(t => '\n\n[기획 자료]\n' + t).join('');
     let no = 0;
     for (const r of want) {
       const prev = out.answers.filter(a => a.text).map(a => `\n\n[앞 역할 결정: ${ROLES[a.role].name}]\n${a.text}`).join('');
       const prompt = `${read('_common.md')}\n${read(r + '.md')}${ctx}${prev}\n\n[할 일]\n${job.task}`;
       const chain = ROLES[r].ai.filter(a => !(job.skip || []).includes(a));
-      out.answers.push({ role: r, ...await askChain(chain, prompt, used, ++no) });
+      out.answers.push({ role: r, ...await askChain(chain, prompt, used, ++no, askOne, 30000, dead) });
     }
   }
   const locked = L.lock(JSON.stringify(out), job.reply_to);
