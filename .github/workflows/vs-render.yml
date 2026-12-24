@@ -2,10 +2,10 @@ name: vs-render
 # 블렌더(무료) 렌더 공장. render/request.json 을 바꿔 푸시하면 돈다. 결과는 video-studio-out-<tag> 가지. 업로드 안 함.
 on:
   push:
-    branches: [video-studio]
+    branches: ['video-studio', 'video-studio-e[0-9]']
     paths: ["render/request.json"]
 permissions: { contents: write }
-concurrency: { group: vs-render, cancel-in-progress: true }
+concurrency: { group: "vs-render-${{ github.ref }}", cancel-in-progress: true }
 jobs:
   plan:
     if: github.repository_owner == 'gogonaver12-bot'
