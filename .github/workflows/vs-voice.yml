@@ -1,0 +1,22 @@
+name: vs-voice
+# 대본 줄마다 무료 목소리(edge-tts) → video-studio-voice 가지. 업로드 안 함.
+on:
+  push:
+    branches: [video-studio]
+    paths: ["voice/**"]
+permissions: { contents: write }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q edge-tts && python voice/tts.py
+      - run: |
+          cd out && git init -q && git checkout -q -b video-studio-voice
+          git config user.name video-studio && git config user.email video-studio@users.noreply.github.com
+          git add -A && git commit -qm "voice ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" video-studio-voice
