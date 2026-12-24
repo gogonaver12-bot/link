@@ -6,8 +6,8 @@
 전압 코일은 가는 선을 아주 많이 감아 전기선 두 가닥 사이에 걸리고, 전류 코일은 굵은 선을 몇 번만 감아 집으로 가는 전류가 그대로 지나갑니다.
 전압 코일의 자기장은 전류 코일보다 90° 늦게 뛰어서, 자기장이 옆으로 움직이는 것처럼 됩니다. 이 자기장이 원판에 맴돌이 전류(와전류)를 만들고, 원판을 미는 힘은 전압 × 전류(× 역률), 곧 쓰는 전력에 비례해요.
 반전: 미는 힘만 있으면 원판은 계속 빨라집니다. 앞쪽 영구자석(브레이크 자석)이 빠를수록 세게 제동해서, 원판 속도가 전력에 비례하게 맞춰져요. 축의 웜 톱니가 바퀴 수를 숫자판에 셉니다.
-계기정수 600 rev/kWh 계량기라면 600바퀴 = 1kWh. 2.5kW를 쓰면 2.4초에 한 바퀴(첫 장면은 실제 속도).
-시험 공식: P[kW] = 3600 × n / (t × K)  (n 바퀴, t 초, K rev/kWh). 예: 24초에 10바퀴, K=600이면 2.5kW.
+계기정수 600 rev/kWh 계량기라면 600바퀴 = 1kWh. 2kW를 쓰면 3초에 한 바퀴(첫 장면은 실제 속도).
+시험 공식: P[kW] = 3600 × n / (t × K)  (n 바퀴, t 초, K rev/kWh). 예: 30초에 10바퀴, K=600이면 2kW.
 전자식(스마트) 계량기는 원판 대신 션트(아주 작은 저항)로 전류를, 분압 저항으로 전압을 재고, 계량 칩이 1초에 수천 번 v × i를 곱해 더합니다. 1Wh가 쌓일 때마다 LED가 한 번 깜빡여요(1000 imp/kWh).
 
 HOW AN ELECTRICITY METER WORKS
@@ -22,13 +22,13 @@ Induction meter: the voltage coil's flux lags the current coil's flux by 90°, s
 • 전압 코일은 가는 선을 많이 감아 전원에 병렬(자속이 전압보다 약 90° 늦음), 전류 코일은 부하와 직렬, 브레이크 자석의 제동 토크는 속도에 비례: https://electrical-engineering-portal.com/overview-of-single-phase-induction-type-energy-meter
 • 원판 지름 약 100~150mm, 두께 0.5~1mm(그림은 지름 100mm·두께 1mm): https://industrialmonitordirect.com/blogs/knowledgebase/electromechanical-kwh-meter-induction-disk-principle-3-phase-design
 • 원판 테두리 100칸 눈금 + 검은 표시(한 바퀴 시간을 재서 전력 계산): https://jidanni.org/geo/taipower/meter.html
-• 600 rev/kWh에서 2.5kW면 한 바퀴 2.4초(첫 장면 실제 속도 = 100bpm 한 마디): 3600/(600×2.5)
-• 교류 60Hz 한 주기(1/60초)를 한 마디(2.4초)로 → 1/144 속도: (4×60/100)/(1/60)
-• 시험 공식 P[kW] = 3600n/(tK): 24초에 10바퀴, K=600이면 2.5kW: 3600×10/(24×600)
+• 600 rev/kWh에서 2kW면 한 바퀴 3초(첫 장면 실제 속도 ≈ 78bpm 한 마디 3.08초, 2.6% 차이): 3600/(600×2)
+• 교류 60Hz 한 주기(1/60초)를 한 마디(3.08초)로 → 약 1/185 속도: (4×60/78)/(1/60)
+• 시험 공식 P[kW] = 3600n/(tK): 30초에 10바퀴, K=600이면 2kW: 3600×10/(30×600)
 • 전자식: 션트 저항(보통 250~500µΩ)으로 전류, 분압(240V를 400:1~600:1)으로 전압, 칩이 전압·전류 샘플을 곱해 쌓아 에너지 계산: https://www.analog.com/en/resources/technical-articles/electricity-metering-with-lowcost-microcontrollers.html
 • 계량 칩 예: 1초에 3,906번 전력을 쌓음(TI MSP430 설계) → 자막 '약 4,000번': https://www.ti.com/document-viewer/lit/html/SLAA494B/GUID-2AEFDC29-A96C-42C6-9B23-F55EE6E8B789
 • 전자식 계량기 LED는 보통 1000 imp/kWh: 한 번 깜빡 = 1Wh = 3600J: https://ssb22.user.srcf.net/elec/imp.html
-• 1000 imp/kWh에서 6kW면 0.6초(한 박)에 한 번 깜빡: 3600/(1000×6)
-• 6kW x 0.6초 = 3600J = 1Wh: 6000×0.6
+• 1000 imp/kWh에서 4.8kW면 0.75초(≈ 한 박 0.77초)에 한 번 깜빡: 3600/(1000×4.8)
+• 4.8kW x 0.75초 = 3600J = 1Wh: 4800×0.75
 
 #전기계량기 #전기기능사 #작동원리 #픽셀아트 #howitworks

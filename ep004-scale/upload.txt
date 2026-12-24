@@ -28,6 +28,6 @@ Needle scale: four levers cut the load about 12:1 onto one spring; its stretch i
 • 60kg을 4개가 나누면 귀퉁이당 15kg, 저항 변화 약 0.6옴(1,000옴 중 0.06%; 하프브리지 1mV/V = 저항 0.2% 변화 기준): 1000×2×1.0e-3×15/50
 • 브리지 출력: 60kg / 전체 200kg x 1.0mV/V x 3.3V(가정) = 약 1mV: 60/200×1.0×3.3
 • HX711: 24비트 ADC, 이득 128, 1초에 10번 또는 80번, 체중계용: https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf
-• 느린 화면 1/5 속도(올라서서 자리 잡는 데 실제 약 0.5초로 가정, 화면은 한 마디 = 90bpm 4박): (4×60/90)/0.5
+• 느린 화면 약 1/7 속도(올라서서 자리 잡는 데 실제 약 0.5초로 가정, 화면은 한 마디 = 72bpm 4박): (4×60/72)/0.5
 
 #체중계 #로드셀 #작동원리 #픽셀아트 #howitworks

@@ -23,4 +23,4 @@ AC in the primary makes alternating flux in a laminated iron core; the changing 
 • 이상 변압기: Vs/Vp = Ns/Np, 변하는 자속이 2차 전압을 유도(직류는 정상 상태에서 유도 없음): https://en.wikipedia.org/wiki/Transformer
 • 철심을 얇은 절연 강판으로 쌓아 와전류 손실을 줄임: https://en.wikipedia.org/wiki/Transformer
 
-#변압기 #주상변압기 #변압기원리 #작동원리 #픽셀아트
+#변압기 #주상변압기 #변압기원리 #전자기유도 #권수비 #전기기능사 #전기기사 #220V #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks

@@ -22,7 +22,7 @@ Pedal up: the diaphragm spring clamps the 240 mm disc between flywheel and press
 • 지름 240mm 클러치 키트(예: BMW 3시리즈용): https://spareto.com/products/sachs-clutch-kit/2290-601-094
 • 누르는 힘 약 660kg: 전달 토크 T = μ·F·r·면 수에서, 엔진 300Nm × 여유 1.3, 유기 마찰재 μ 0.3(0.27~0.32, Schaeffler), 평균 반지름 0.1m(마찰재 160~240mm), 양면 2로 가정: 300×1.3/(0.3×0.1×2)/9.81
 • 2,000rpm이면 플라이휠은 1초에 약 33바퀴: 2000/60
-• 느린 화면 1/65 속도(플라이휠 한 바퀴 = 124bpm 한 마디): (4×60/124)/(60/2000)
+• 느린 화면 1/87 속도(플라이휠 한 바퀴 = 92bpm 한 마디): (4×60/92)/(60/2000)
 • 틈 합 2mm(디스크가 가운데 떠서 양쪽 약 1mm씩): 계산(압력판 들림 2mm, Schaeffler)
 
 #클러치 #자동차 #작동원리 #픽셀아트 #howitworks

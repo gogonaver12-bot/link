@@ -18,8 +18,8 @@ Magnets + coils on a laminated core. The commutator and brushes flip the coil cu
 • Mabuchi FA-130RA-18100: 3V 무부하 약 12,300rpm (금속 브러시 모터): https://forums.parallax.com/uploads/attachments/53807/56129.pdf
 • 12,300rpm = 1초에 약 205바퀴: 12300/60
 • 3극 회전자 + 브러시 2개 = 한 바퀴에 전류 전환 6번 → 1초에 약 1,230번: 계산(정류자 3조각, 브러시 2개가 60°마다 틈을 지남)
-• 느린 화면 약 1/527 속도 (한 바퀴 6박, 140bpm): (6×60/140)/(60/12300)
-• 원리 모형 화면 약 1/176 속도 (한 바퀴 2박, 140bpm): (2×60/140)/(60/12300)
+• 느린 화면 약 1/769 속도 (한 바퀴 6박, 96bpm): (6×60/96)/(60/12300)
+• 원리 모형 화면 약 1/256 속도 (한 바퀴 2박, 96bpm): (2×60/96)/(60/12300)
 • 작은 브러시 DC 모터는 대부분 3극 이상, 2극은 맞붙은 자리에서 토크 0(죽은 점)이라 출발 못 할 수 있음, 철심은 얇은 판을 쌓은 적층 코어: https://www.precisionmicrodrives.com/a-short-illustrated-primer-on-brushed-dc-motors
 • 정류자는 회전 스위치: 2극 모터에서는 반 바퀴마다 코일 전류 방향을 뒤집어 토크 방향을 유지: https://en.wikipedia.org/wiki/Commutator_(electric)
 • BLDC는 브러시 대신 홀 센서 등으로 회전자 위치를 읽고 전자 회로가 코일 전류를 전환(6스텝): https://en.wikipedia.org/wiki/Brushless_DC_electric_motor

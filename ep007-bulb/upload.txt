@@ -27,7 +27,7 @@ Current through the tungsten filament makes its atoms shake: heat. At about 2,78
 • 흰빛 LED: 파란 빛으로 형광체를 비춰 다른 색을 내게 해 흰빛을 만듦(노란빛을 띠는 형광체): https://www.energystar.gov/products/light_bulbs/learn-about-led-lighting
 • 가정용 LED 전구는 백열전구보다 전기를 최소 75% 덜 씀: https://www.energy.gov/energysaver/led-lighting
 • 같은 800lm: 60W 백열전구 → 75% 덜 쓰면 15W 이하: 60×(1-0.75)
-• 60Hz 교류 한 주기(1/60초)를 2박(1.4286초)으로 → 약 1/86 속도: (2×60/84)/(1/60)
+• 60Hz 교류 한 주기(1/60초)를 2박(72bpm, 1.6667초)으로 → 1/100 속도: (2×60/72)/(1/60)
 • A60(A19) 전구 지름 약 60mm, E26 나사 베이스: https://en.wikipedia.org/wiki/Incandescent_light_bulb
 
 #전구 #LED #작동원리 #픽셀아트 #howitworks

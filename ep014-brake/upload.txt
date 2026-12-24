@@ -22,7 +22,7 @@ Pedal pressure travels through brake fluid to the caliper (Pascal's law), pads s
 • 디스크는 보통 주철, 두 면 사이에 날개(벤트)가 있거나 구멍이 뚫린 것도 있음: https://en.wikipedia.org/wiki/Disc_brake
 • 움직임 에너지가 열로 바뀌고, 쓰는 중 디스크가 빨갛게 달아오르는 일도 드물지 않음: https://en.wikipedia.org/wiki/Disc_brake
 • ABS는 1초에 15번까지 압력을 풀었다 잡을 수 있음, 바퀴 속도 센서로 바퀴마다 회전을 잼, 급제동 중에도 조향 가능: https://en.wikipedia.org/wiki/Anti-lock_braking_system
-• ABS 장면: 112BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/8 속도: 15/(112/60)
+• ABS 장면: 92BPM에서 1박 = 1번이면 실제(초당 15번)의 약 1/10 속도: 15/(92/60)
 • 첫 장면(실제 속도) 가정: 시속 60km에서 약 1.8초 만에 멈춤 = 약 0.95g 감속: (60/3.6)/1.8/9.81
 
-#브레이크 #자동차 #브레이크원리 #작동원리 #픽셀아트
+#브레이크 #자동차 #브레이크원리 #ABS #디스크브레이크 #파스칼의원리 #작동원리 #원리 #과학 #도트 #픽셀아트 #shorts #pixelart #howitworks

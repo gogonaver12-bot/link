@@ -19,7 +19,7 @@ Mechanical: metal leaf contacts close about halfway down; the click comes from a
 • 멤브레인은 흔히 3겹: 위·아래 전도성 회로 필름 사이에 스페이서. 고무 돔이 복귀 스프링 역할을 하며 위 필름을 누름: https://en.wikipedia.org/wiki/Keyboard_technology
 • 키 매트릭스: 가로·세로 선 격자, 교차점마다 스위치. 61키를 16가닥으로 구분 가능: https://en.wikipedia.org/wiki/Keyboard_matrix_circuit
 • 키보드 상태 검사·보고는 흔히 1초에 약 1,000번(1ms마다, USB 최대 1000Hz) 수준: https://deskthority.net/wiki/Polling_rate
-• 느린 화면 1/8 (한 타를 2박에, 128bpm): (60/128×2)/(60/(100×5))
-• 매트릭스 화면 스캔 1/234 (1ms 한 번 스캔을 반 박에, 128bpm): (60/128/2)/(1/1000)
+• 느린 화면 1/11 (한 타를 2박에, 92bpm): (60/92×2)/(60/(100×5))
+• 매트릭스 화면 스캔 1/326 (1ms 한 번 스캔을 반 박에, 92bpm): (60/92/2)/(1/1000)
 
-#키보드 #기계식키보드 #멤브레인 #작동원리 #픽셀아트
+#키보드 #기계식키보드 #멤브레인 #청축 #키보드원리 #키매트릭스 #작동원리 #원리 #도트 #픽셀아트 #8비트 #shorts #pixelart #howitworks
