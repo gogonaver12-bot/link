@@ -1,21 +1,21 @@
 """무료 AI 영상 시험(민님 허락 12-24 '시험 돌리기'): 허깅페이스 무료 GPU 공개 Space를 gradio_client로 호출 → out/<tool>_<n>.mp4 + notes.json"""
 import json, os, time, shutil
-from gradio_client import Client
+from gradio_client import Client, handle_file
+# 우리 장면 그림(코드 렌더)을 넣어 AI가 움직임만 부드럽게 만들게 함 → 그림 스타일은 그대로
 PROMPTS = [
-  ("stomach", "glossy 3D medical illustration, a cute translucent pink stomach character with big eyes on a dark navy background, soft rim light, slow camera push-in, gentle squishy motion, clean, no text"),
-  ("eye", "extreme close-up of a cartoon 3D eyeball character blinking, glossy, soft studio light, dark teal background, smooth motion, clean, no text"),
-  ("bone", "3D animation inside a bone, tiny glowing cells rebuilding white bone tissue, cinematic depth of field, warm and cool light, smooth slow camera move, clean, no text"),
+  ("stomach", "img/stomach.png", "the cute glossy stomach character happily bounces and wiggles, blinks and smiles, sparkles float around, gentle slow camera push-in, smooth 3D animation, clean, no text"),
+  ("eye", "img/eye.png", "the cute eyeball character blinks twice and waves its little arms, floats up and down softly, twinkling stars, smooth 3D animation, clean, no text"),
+  ("bone", "img/bone.png", "the cute bone character dances and cheers with raised arms, glowing light pulses behind it, gentle camera orbit, smooth 3D animation, clean, no text"),
 ]
-SPACES = [("ltx", "Lightricks/LTX-2-3"), ("wan", "zerogpu-aoti/wan2-2-fp8da-aoti")]
+SPACES = [("ltx", "Lightricks/LTX-2-3")]
 os.makedirs('out', exist_ok=True); notes = []
-def fill(params, prompt, tag):
+def fill(params, prompt, tag, img=None):
     kw = {}
     for p in params:
         name = p.get('parameter_name') or ''; n = name.lower(); d = p.get('parameter_default')
-        if 'neg' in n: kw[name] = "text, letters, watermark, blurry, distorted, low quality"
+        if n in ('input_image', 'image'): kw[name] = handle_file(img) if img else None
+        elif 'neg' in n: kw[name] = "text, letters, watermark, blurry, distorted, low quality"
         elif 'prompt' in n: kw[name] = prompt
-        elif n == 'height' and tag == 'ltx': kw[name] = 1536
-        elif n == 'width' and tag == 'ltx': kw[name] = 1024
         elif 'duration' in n or 'seconds' in n: kw[name] = 4
         elif p.get('parameter_has_default'): kw[name] = d
     return kw
@@ -36,10 +36,10 @@ for tag, space in SPACES:
         params = eps[name]['parameters']; print(name, json.dumps([(p.get('parameter_name'), p.get('parameter_default')) for p in params], ensure_ascii=False)[:1500])
     except Exception as ex:
         notes.append({'tool': tag, 'space': space, 'error': repr(ex)[:400]}); print('connect fail', space, ex); continue
-    for ptag, prompt in PROMPTS:
+    for ptag, img, prompt in PROMPTS:
         t0 = time.time()
         try:
-            res = c.predict(**fill(params, prompt, tag), api_name=name)
+            res = c.predict(**fill(params, prompt, tag, img), api_name=name)
             path = find_path(res); dst = f'out/{tag}_{ptag}.mp4'; shutil.copy(path, dst)
             notes.append({'tool': tag, 'space': space, 'prompt': prompt, 'file': dst, 'gen_s': round(time.time() - t0, 1)}); print('ok', dst)
         except Exception as ex:
