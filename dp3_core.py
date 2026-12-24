@@ -116,6 +116,31 @@ def _zoom(a, z, cy=0.5, cx=0.5):
     ys = np.clip((y0 + (np.arange(H) + 0.5) * h / H).astype(int), 0, H - 1)
     xs = np.clip((x0 + (np.arange(W) + 0.5) * w / W).astype(int), 0, W - 1)
     return a[ys][:, xs]
+BEAT_DROP = int(os.environ.get('DP_BEAT_DROP', '2'))   # 박 첫 프레임 장면이 내려앉는 칸 수(2면 박자 강세 더 또렷)
+DUST = os.environ.get('DP_DUST', '1') != '0'          # 양옆 여백에 천천히 떠다니는 도트 먼지(느린 곡에서 화면이 멈춰 보이지 않게)
+def margin_dust(img, t):
+    """장면 양옆 여백(최종 x<135, x>945)에 도트 먼지 40개가 천천히 위로 떠오름. 위치는 시간만으로 정해져 프레임마다 독립."""
+    H = img.shape[0]
+    for k in range(40):
+        side = k % 2; r = (k * 7919) % 1000 / 1000; r2 = (k * 104729) % 1000 / 1000
+        x = int(10 + r * 100) if side == 0 else int(FW - 122 + r * 100)
+        sp = 50 + 60 * r2                                   # 초당 위로 50~110px
+        y = int((H - (t * sp + r2 * H)) % H)
+        sz = 9 if k % 3 else 12
+        a = 0.45 + 0.35 * (0.5 + 0.5 * math.sin(t * (1.3 + r) + k))
+        col = np.array([255, 214, 140], float) if k % 4 == 0 else np.array([140, 170, 255], float)
+        y0, y1 = max(0, y), min(H, y + sz)
+        img[y0:y1, x:x + sz] = img[y0:y1, x:x + sz] * (1 - a) + col * a
+_WMA = {}
+def watermark_layer():
+    """아주 작고 흐린 '비트 머신' 워터마크(최종 해상도, 아래 왼쪽 x40 y1418, 16px, 불투명도 0.15). 비트 사이언스 공장과 같은 기본값."""
+    if 'a' not in _WMA:
+        f = ImageFont.truetype('/usr/share/fonts/opentype/unifont/unifont.otf', 16)
+        im = Image.new('RGBA', (FW, FH), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.text((41, 1419), '비트 머신', font=f, fill=(10, 6, 24, int(255 * 0.15 * 0.6)))
+        d.text((40, 1418), '비트 머신', font=f, fill=(255, 255, 255, int(255 * 0.15)))
+        a = np.asarray(im).astype(float); _WMA['a'] = (a[..., :3], a[..., 3:] / 255.0)
+    return _WMA['a']
 import re as _re0
 def new_shot(a, b):
     """구간 a→b가 다른 장면인가: id 끝 숫자만 다르거나 b에 cont=True면 같은 장면."""
@@ -180,6 +205,7 @@ class Episode3(Episode):
             nat_prev = self._scene(gl[0], fi, state)[0]
             nat = glide_mix(nat_prev, nat, gl[1])
         # 박 치는 순간 장면이 1칸 툭 내려앉았다 돌아옴(넘어가는 중엔 생략)
+        elif cx.beat_since < 1.5 / FPS and BEAT_DROP > 1: nat = np.vstack([nat[:2], nat[:-2]])
         elif cx.beat_since < 2.5 / FPS: nat = np.vstack([nat[:1], nat[:-1]])
         return self.compose(nat, cx, s, i, u, loop)
 
@@ -197,6 +223,7 @@ class Episode3(Episode):
         img = np.empty((FH, FW, 3), float); img[:] = PAD
         cta = self.cta_state(cx.t if not loop else self.dur)
         if cta: nat = cta_draw(nat.copy(), *cta)
+        if DUST: margin_dust(img, cx.t)
         img[sy:sy + NH * SC, SX:SX + NW * SC] = nat.repeat(SC, 0).repeat(SC, 1)
         # 위쪽 글자 자리 어둡게(계단식)
         top = TEXT_BOTTOM + 40
@@ -246,7 +273,11 @@ class Episode3(Episode):
                 its = [(kor, x0 + wdt / 2, y0 + 9, (255, 255, 255), (0, 0, 0), (11, True), 0, True)]
                 if en: its.append((en, x0 + wdt / 2, y0 + 48, (255, 255, 255), (0, 0, 0), (11, False), 0, True))
                 f2, m2 = ptextlayer(its); img[m2] = f2[m2]
-        if cx.fi > 0: img = img * (1 + 0.10 * math.exp(-cx.beat_since / 0.07)) + math.exp(-cx.beat_since / 0.07) * 14
+        if cx.fi > 0:
+            fg = float(getattr(self.m, 'BEAT_FLASH', 1.0)); ex = math.exp(-cx.beat_since / 0.07)   # 박 번쩍임(모듈에서 세기 조절)
+            img = img * (1 + 0.10 * fg * ex) + ex * 14 * fg
+        if getattr(self.m, 'WATERMARK', False):
+            wc, wa = watermark_layer(); img = img * (1 - wa) + wc * wa
         return np.clip(img, 0, 255).astype(np.uint8)
 
 def render(mod_name, song, out, frames=None, workers=4):

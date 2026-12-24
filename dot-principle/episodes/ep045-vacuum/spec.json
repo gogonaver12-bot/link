@@ -1,0 +1,184 @@
+{
+ "id": "ep045-vacuum",
+ "topic": "무선 청소기(사이클론)가 먼지를 빨아들이는 원리",
+ "group": "집 안 기계",
+ "series": "집 안 기계",
+ "episode_module": "ep3_vacuum",
+ "song": {
+  "bpm": 90.0,
+  "bars": 14,
+  "style": "electric",
+  "seed": 854,
+  "use_shared_beat": true,
+  "from": "beats/n-vacuum"
+ },
+ "thumb": {
+  "frame": 200,
+  "line1": "청소기 날개",
+  "line2": "1초에 2083바퀴"
+ },
+ "title": "청소기 날개는 1초에 2,083바퀴? | 원리 #45",
+ "description": [
+  "청소기 모터 날개는 1분에 125,000바퀴, 1초에 약 2,083바퀴 돕니다(1바퀴 0.00048초).",
+  "",
+  "[무엇이 돌리나] 모터가 작은 날개(임펠러)를 돌려 공기를 뒤쪽(배기구)으로 힘껏 밀어냅니다. 영상은 8,192배 느리게 시작해 장마다 2배씩 빨라지고(4,096 → 2,048 → 1,024 → 512배) 마지막에 실제 속도로 돌아옵니다.",
+  "[왜 빨려 들까] 날개 뒤쪽은 공기가 빠져나가 바깥보다 기압이 낮아집니다. 반전: 청소기가 '빠는' 게 아니라, 바깥 공기(약 1013hPa)가 더 세게 눌러 먼지째 밀고 들어오는 겁니다. 빨대로 음료를 마실 때와 같은 원리예요.",
+  "[먼지는 어디로] 먼지통 안에서 공기가 빙글빙글 돌면 무거운 먼지는 곡선을 못 따라가 벽으로 튕겨 나가고, 벽을 타고 아래로 떨어집니다. 그래서 먼지통은 아래부터 찹니다.",
+  "[고운 먼지는] 위쪽의 작은 원뿔 회오리 14개가 공기를 한 번 더, 더 작은 원으로 돌립니다. 작은 원일수록 바깥으로 미는 힘이 커서 고운 먼지도 떨어집니다(제조사 발표 최대 79,000G).",
+  "[마지막 관문] 남은 공기는 모터 뒤 필터를 지나 0.3마이크로미터 알갱이의 99.97%까지 걸러진 뒤 밖으로 나갑니다(제조사 발표).",
+  "",
+  "용어 풀기: rpm = 1분에 도는 바퀴 수 · hPa(헥토파스칼) = 기압 단위 · G = 지구 중력의 몇 배인지 · 사이클론 = 회오리로 먼지를 떼어 내는 장치",
+  "알아 둘 것: 숫자는 무선 막대 청소기 한 기종(다이슨 V15 Detect) 공개 사양 기준이고, 기종마다 다릅니다. 그림 치수(먼지통 지름 112mm, 원뿔 고리 반지름 38mm, 날개 11장·지름 44mm, 몸통 기울기 40°)는 높이 1,260mm·폭 250mm·먼지통 0.77L에 맞춘 가정입니다. 날개 회전과 rpm 계기는 실제 비율, 공기·먼지 알갱이 속도는 방향을 보여 주는 연출입니다.",
+  "",
+  "HOW A CYCLONE VACUUM WORKS",
+  "The motor spins a small fan at up to 125,000 rpm (about 2,083 turns a second). It throws air out of the back, so the pressure behind the fan drops below the outside air (about 1013 hPa) and the outside air pushes in, carrying dust. In the bin the air spins: heavy dust can't follow the curve, hits the wall and drops. 14 smaller cyclones spin the air in tighter circles for finer dust (up to 79,000 g, maker's figure), and a filter catches 99.97% of 0.3 µm particles (maker's figure).",
+  "",
+  "코드로 만든 설명용 그림입니다(그림·음악 모두 코드). 출처 확인일 2026-12-23.",
+  "다음 원리: 드라이기는 어떻게 뜨거운 바람을 낼까?"
+ ],
+ "facts": [
+  {
+   "claim": "무선 청소기(다이슨 V15 Detect) 모터 최대 125,000rpm, 사이클론 14개, 먼지통 0.77L, 높이 1,260mm",
+   "source": "https://www.dyson.co.uk/vacuum-cleaners/cordless/v15/detect-yellow-iron",
+   "calc": null
+  },
+  {
+   "claim": "다이슨 모터 125,000RPM, 사이클론 힘 79,000G, 0.3마이크로미터 알갱이 99.97% 포집(제조사 발표)",
+   "source": "https://www.dyson.com/discover/innovation/behind-the-invention/only-a-dyson-works-like-a-dyson",
+   "calc": null
+  },
+  {
+   "claim": "날개가 공기를 배기구로 밀면 날개 뒤 기압이 바깥보다 낮아지고 바깥 공기가 흡입구로 밀고 들어옴(빨대와 같은 원리)",
+   "source": "https://home.howstuffworks.com/vacuum-cleaner.htm",
+   "calc": null
+  },
+  {
+   "claim": "사이클론: 빠르게 도는 공기에서 무거운 입자가 벽으로 밀려 부딪힌 뒤 아래로 떨어짐, 작은 지름 사이클론 여러 개가 더 큰 원심력",
+   "source": "https://electronics.howstuffworks.com/everyday-tech/cyclonic-separation.htm",
+   "calc": null
+  },
+  {
+   "claim": "작은 지름 사이클론 여러 개(멀티 사이클론)가 일반 사이클론보다 큰 원심력을 냄, 무거운 입자는 벽에 부딪혀 미끄러져 떨어짐",
+   "source": "https://electronics.howstuffworks.com/everyday-tech/cyclonic-separation.htm",
+   "calc": null
+  },
+  {
+   "claim": "표준 대기압 1013.25hPa",
+   "source": "https://en.wikipedia.org/wiki/Atmospheric_pressure",
+   "calc": null
+  },
+  {
+   "claim": "F1 엔진 회전수 상한 15,000rpm",
+   "source": "https://en.wikipedia.org/wiki/Formula_One_engines",
+   "calc": null
+  },
+  {
+   "claim": "1초에 도는 바퀴 수 = 125,000 ÷ 60 ≈ 2,083",
+   "source": "계산",
+   "calc": "125000/60"
+  },
+  {
+   "claim": "1바퀴 걸리는 시간 ≈ 0.48ms",
+   "source": "계산",
+   "calc": "60/125000*1000"
+  },
+  {
+   "claim": "8,192배 느리게: 화면 속 날개 15.3rpm",
+   "source": "계산",
+   "calc": "125000/8192"
+  },
+  {
+   "claim": "4,096배 느리게: 화면 속 30.5rpm",
+   "source": "계산",
+   "calc": "125000/4096"
+  },
+  {
+   "claim": "2,048배 느리게: 화면 속 61.0rpm",
+   "source": "계산",
+   "calc": "125000/2048"
+  },
+  {
+   "claim": "1,024배 느리게: 화면 속 122rpm",
+   "source": "계산",
+   "calc": "125000/1024"
+  },
+  {
+   "claim": "512배 느리게: 화면 속 244rpm",
+   "source": "계산",
+   "calc": "125000/512"
+  },
+  {
+   "claim": "8,192배 장에서 날개는 1박(0.667초, 90bpm)에 약 0.17바퀴",
+   "source": "계산",
+   "calc": "(60/90)*(125000/60)/8192"
+  },
+  {
+   "claim": "모터 윙 소리 높이: 2배 빨라질 때마다 +6반음(주파수 ×1.41), 실제 속도 1568Hz",
+   "source": "계산",
+   "calc": "196*2**(36/12)"
+  },
+  {
+   "claim": "청소기 모터 125,000rpm은 F1 엔진 상한 15,000rpm의 약 8.3배",
+   "source": "계산",
+   "calc": "125000/15000"
+  },
+  {
+   "claim": "같은 속도라면 원 반지름이 절반일 때 미는 힘(구심가속도 v²/r)은 2배",
+   "source": "계산",
+   "calc": "(1/0.5)"
+  }
+ ],
+ "tags": [
+  "청소기",
+  "사이클론",
+  "작동원리",
+  "픽셀아트",
+  "원리"
+ ],
+ "pinned_comment": "덤: 청소기 모터 125,000rpm은 F1 엔진 회전수 상한(15,000rpm)의 약 8배예요. 여러분 집 청소기는 먼지통형인가요, 먼지봉투형인가요?",
+ "next": "다음 원리: 드라이기는 어떻게 뜨거운 바람을 낼까?",
+ "cut_sheet": [
+  {
+   "seg": "a1+a2 (한 장면)",
+   "bars": 3,
+   "camera": "거실 바닥, 어깨 너머 45° 비스듬히 30° 내려다보기(팔이 손잡이를 쥠, 몸통 절개). a2 첫 박부터 2박 동안 45° 궤도를 돌며 모터 쪽으로 6.6배 확대(로그 배율, 방향 구면 보간), 이후 계속 살짝 당김",
+   "transition": "첫 화면부터 움직이는 절개도, 끝 박 루프로 이어짐 / a1→a2는 컷 없이 연속 확대",
+   "accent": "a1: 박마다 바닥 먼지 '쏙'(별+빨려드는 선), rpm 0→125,000 카운트업 / a2: 박마다 주황 날개가 돌아 그 끝에 별 + 틱"
+  },
+  {
+   "seg": "b",
+   "bars": 2,
+   "camera": "옆 14.5° 절개, 모터에서 먼지통 입구 쪽으로 2마디 내내 천천히 이동하며 살짝 축소",
+   "transition": "코어 확대 글라이드(0.8초) + 쉬익 리드인",
+   "accent": "박마다 바깥 공기 화살표가 몸통 쪽으로 툭 밀림, 기압 막대 흔들림, 입구 별"
+  },
+  {
+   "seg": "c",
+   "bars": 2,
+   "camera": "먼지통 확대(1.2→1.42배 천천히 당김)",
+   "transition": "글라이드 + 딸깍 리드인",
+   "accent": "박마다 먼지 덩어리 하나가 벽에 '탁'(별) 부딪혀 미끄러져 내려감"
+  },
+  {
+   "seg": "d",
+   "bars": 2,
+   "camera": "원뿔 14개 확대(1.75→2.0)",
+   "transition": "글라이드",
+   "accent": "박마다 다른 원뿔 끝에서 고운 먼지가 톡(별), 8분음 틱"
+  },
+  {
+   "seg": "e",
+   "bars": 2,
+   "camera": "필터에서 출발해 3박 동안 몸통 전체로 4배 빠지기(로그 배율)",
+   "transition": "글라이드 + 쿵 리드인",
+   "accent": "박마다 노란 공기 꾸러미가 공기 길을 한 구간씩 전진(별)"
+  },
+  {
+   "seg": "f1+f2 (한 장면)",
+   "bars": 3,
+   "camera": "첫 장면과 같은 어깨 너머 45° 거실 구도(팔 포함), 실제 속도",
+   "transition": "글라이드로 돌아오고, 끝 마디는 구독 판 3박 후 첫 장면으로 루프",
+   "accent": "박마다 바닥 먼지 '쏙', 구독·좋아요 클릭 박"
+  }
+ ]
+}

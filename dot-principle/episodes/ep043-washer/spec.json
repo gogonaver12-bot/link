@@ -1,0 +1,199 @@
+{
+ "id": "ep043-washer",
+ "topic": "드럼세탁기 탈수(원심 탈수) 원리",
+ "group": "집 안 기계",
+ "series": "집 안 기계",
+ "episode_module": "ep3_washer",
+ "song": {
+  "bpm": 88.0,
+  "bars": 14,
+  "style": "drive",
+  "seed": 1043,
+  "use_shared_beat": true,
+  "from": "beats/n-washer"
+ },
+ "thumb": {
+  "frame": 200,
+  "line1": "세탁기 탈수",
+  "line2": "1초 23바퀴"
+ },
+ "title": "세탁기는 어떻게 1분에 1400번 돌까? | 원리 #43",
+ "description": [
+  "세탁기 드럼은 탈수 때 1분에 1,400번, 1초에 약 23바퀴 돕니다. 이때 빨래가 받는 힘은 중력의 약 550배예요.",
+  "",
+  "[어떻게 물이 빠지나] 드럼이 돌면 벽이 옷을 계속 안쪽으로 당겨 원을 그리게 만듭니다. 옷은 벽에 막혀 못 나가지만, 물은 지름 몇 mm의 구멍으로 빠져나가 그 순간 방향(접선)으로 곧게 날아가 바깥 통 벽에 부딪힙니다.",
+  "[얼마나 센가] 드럼 지름 500mm, 1,400rpm이면 벽 속도는 시속 약 132km, 가속도는 중력의 약 548배(계산).",
+  "[누가 돌리나] 요즘 드럼세탁기는 벨트 없이 모터가 축에 바로 붙은 다이렉트 드라이브가 많습니다. 드럼 뒤 세 갈래 받침(스파이더) → 축 → 베어링 → 자석 회전자, 그 안에 코일(고정자).",
+  "[반전] 세탁기 속엔 약 25kg짜리 콘크리트 덩어리가 들어 있어요. 통이 무거워야 덜 흔들리고, 위 스프링에 매달고 아래 마찰 댐퍼가 떨림을 삼켜서 세탁기가 걸어 다니지 않습니다.",
+  "[물은 어디로] 통 바닥에 모인 물은 배수 펌프가 호스로 내보냅니다. 빨리 돌수록(가속도가 클수록) 옷에 남는 물이 줄어 건조가 빨라집니다.",
+  "",
+  "용어 풀기: rpm = 1분에 도는 바퀴 수. 다이렉트 드라이브 = 벨트·도르래 없이 모터가 드럼 축을 바로 돌림. 댐퍼 = 마찰로 흔들림을 줄이는 통.",
+  "알아 둘 것: 최고 탈수 속도는 제품마다 다릅니다(보통 1,000~1,400rpm). 화면의 통 흔들림은 잘 보이게 키웠고, 구멍 지름 5mm·바깥 통과의 틈 25mm·모터 크기는 그림을 위한 가정입니다. 느린 화면 배율은 노래 박자(88bpm)에 맞춰 계산했습니다.",
+  "",
+  "HOW A WASHER SPINS WATER OUT",
+  "At 1,400 rpm a 500 mm drum turns about 23 times a second; the wall moves at about 132 km/h and presses the clothes with about 550 g. Clothes can't pass the wall, but water escapes through the holes and flies off in a straight line into the outer tub, then the drain pump sends it out. Many modern washers use a direct-drive motor on the drum shaft, and a heavy concrete counterweight (about 25 kg) plus springs and friction dampers keep the machine from walking.",
+  "",
+  "출처 확인: 2026-12-23. 코드로 만든 설명용 그림입니다(그림과 음악 모두 코드로 만듦). Simplified visuals for education.",
+  "다음 원리: 헬리콥터는 어떻게 앞으로 갈까?"
+ ],
+ "facts": [
+  {
+   "claim": "8kg 드럼세탁기 예: 드럼 지름 50cm, 드럼 용량 70L, 최고 탈수 1,400rpm, 본체 596x845x625mm",
+   "source": "https://www.panasonic.com/my/support/product-archives/consumer/home-appliances/washers-dryer/front-load-washer/na-148vg4.specs.html",
+   "calc": null
+  },
+  {
+   "claim": "가정용 드럼세탁기 탈수는 보통 1,000~1,400rpm, 약 25kg 콘크리트 블록으로 진동을 줄임, 최신 제품은 BLDC 모터를 드럼에 바로 연결(다이렉트 드라이브), 가속도가 클수록 남는 물이 줄어듦",
+   "source": "https://en.wikipedia.org/wiki/Washing_machine",
+   "calc": null
+  },
+  {
+   "claim": "다이렉트 드라이브 세탁기 예(본체 600x850x565mm, 최고 1,400rpm)",
+   "source": "https://www.lg.com/uk/laundry/washing-machines/f4y511gbln1",
+   "calc": null
+  },
+  {
+   "claim": "드럼은 스테인리스, 스파이더 암·축·베어링이 드럼을 통에 연결, 무게추는 수십 kg",
+   "source": "https://how.washerhouse.com/en/washing-machine-drum-works/",
+   "calc": null
+  },
+  {
+   "claim": "구멍으로 물이 안쪽 통을 빠져나가고 바깥 통이 물을 가둠, 마찰로 진동을 흡수하는 댐핑 장치",
+   "source": "https://home.howstuffworks.com/washer2.htm",
+   "calc": null
+  },
+  {
+   "claim": "1,400rpm = 1초에 약 23바퀴",
+   "source": "계산",
+   "calc": "1400/60"
+  },
+  {
+   "claim": "실제 한 바퀴 시간(ms)",
+   "source": "계산",
+   "calc": "60/1400*1000"
+  },
+  {
+   "claim": "드럼 벽(반지름 0.25m)의 가속도 = 중력의 약 548배",
+   "source": "계산",
+   "calc": "(2*3.14159*1400/60)**2*0.25/9.81"
+  },
+  {
+   "claim": "드럼 벽 속도 시속 약 132km",
+   "source": "계산",
+   "calc": "2*3.14159*1400/60*0.25*3.6"
+  },
+  {
+   "claim": "드럼 깊이(70L, 지름 50cm) 약 357mm",
+   "source": "계산",
+   "calc": "0.070/(3.14159*0.25**2)*1000"
+  },
+  {
+   "claim": "가장 느린 화면 1/1024: 한 바퀴에 약 43.9초(한 마디 2.73초 동안 약 22도)",
+   "source": "계산",
+   "calc": "60/1400*1024"
+  },
+  {
+   "claim": "한 마디 길이(88bpm, 4박) 초",
+   "source": "계산",
+   "calc": "240/88"
+  },
+  {
+   "claim": "1/16 속도면 한 바퀴 0.686초 ≈ 1박(0.682초)",
+   "source": "계산",
+   "calc": "60/1400*16"
+  },
+  {
+   "claim": "화면 속 회전수: 1/1024에서 1.37rpm, 마디마다 2배 → 10번이면 실제 1,400rpm",
+   "source": "계산",
+   "calc": "1400/1024*2**10"
+  },
+  {
+   "claim": "물방울이 구멍에서 바깥 통(안 반지름 275mm 가정)까지 곧게 나는 거리 약 115mm",
+   "source": "계산",
+   "calc": "(0.275**2-0.25**2)**0.5*1000"
+  },
+  {
+   "claim": "그림 속 콘크리트 무게추(폭 380mm, 통 위 굽은 바닥, 깊이 300mm, 2,400kg/m3) 약 24.6kg",
+   "source": "계산",
+   "calc": "(3.8*3.5-(1.9*(2.83**2-1.9**2)**0.5+2.83**2*0.7363))*0.01*0.3*2400"
+  }
+ ],
+ "tags": [
+  "세탁기",
+  "탈수",
+  "원심력",
+  "작동원리",
+  "픽셀아트"
+ ],
+ "pinned_comment": "덤: 세탁기 속 콘크리트 무게추는 약 25kg이라, 이사할 때 세탁기가 생각보다 무거운 이유 중 하나예요. 여러분 세탁기 최고 탈수 속도는 몇 rpm인가요?",
+ "next": "다음 원리: 헬리콥터는 어떻게 앞으로 갈까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "speed": "실제 속도 1,400rpm",
+   "camera": "앞쪽 절개(z=90mm 면) 전체, 아주 느린 밀어 넣기(배율 31→33)",
+   "transition": "첫 화면부터 도는 중. 다음 장과 한 장면(cont): 컷 없이 카메라가 구멍까지 밀고 들어감",
+   "accent": "박마다 빨래 위 별 3개 + 위 회전수 0→1,400 세기(1.7초)"
+  },
+  {
+   "seg": "hole1-hole2",
+   "bars": 2,
+   "speed": "1/1024 → 1/512",
+   "camera": "0.85초 확대(배율 36→260)로 드럼 오른쪽 아래 구멍 한 곳까지 연속 줌, 그 뒤 천천히 빠짐",
+   "transition": "같은 장면 안 0.85초 연속 줌(컷·코어 넘어가기 없음), 1박 '확 느리게!' 칩, 확대 땐 벽을 구멍 틈이 보이게 다시 그림",
+   "accent": "박마다 드럼이 '탁' 한 칸 돌고 구멍에 별 + 물방울 째깍"
+  },
+  {
+   "seg": "force1-force2",
+   "bars": 2,
+   "speed": "1/256 → 1/128",
+   "camera": "구멍에서 0.85초 빠지며 빨래·날개가 보이는 1/4 드럼(배율 88)",
+   "transition": "연속 줌, 마디 첫 박 '2배 빨리!' 칩",
+   "accent": "박마다 주황 힘 화살표가 빨래를 툭, 548 G 칩"
+  },
+  {
+   "seg": "motor1-motor2",
+   "bars": 2,
+   "speed": "1/64 → 1/32",
+   "camera": "드럼 가운데로 이동(배율 72): 뒤판 오른쪽 반을 더 잘라 받침·축·자석 회전자·코일이 보임",
+   "transition": "연속 이동",
+   "accent": "박마다 자석에 별 + 회전 화살표, 모터 웅 소리"
+  },
+  {
+   "seg": "mass1-mass2",
+   "bars": 2,
+   "speed": "1/16 → 1/8",
+   "camera": "전체 세탁기로 빠짐(배율 24→25.5): 스프링·콘크리트·댐퍼가 모두 안전 영역 안",
+   "transition": "연속 줌, 7마디 첫 박 '반전!'",
+   "accent": "1/16은 한 바퀴 = 1박이라 통이 박마다 한 번 흔들림, 콘크리트에 주황 별 + 쿵"
+  },
+  {
+   "seg": "pump1-pump2",
+   "bars": 2,
+   "speed": "1/4 → 1/2",
+   "camera": "아래 배수 펌프로 내려감(배율 50) → 한 마디 동안 전체로 천천히 빠짐",
+   "transition": "연속 이동",
+   "accent": "물 흐름 화살표, 박마다 펌프 별, 회전 째깍 소리가 점점 빨라짐(회전수 = 소리 빠르기)"
+  },
+  {
+   "seg": "end1-end3",
+   "bars": 3,
+   "speed": "실제 속도",
+   "camera": "첫 화면 구도로 돌아와 머무름(배율 29→31)",
+   "transition": "끝 박 루프(첫 장면 같은 위상)",
+   "accent": "박마다 빨래 별, 마지막 마디 앞 3박 구독 판 + 주황 '구독 + 댓글' 알약"
+  }
+ ],
+ "shots": {
+  "note": "장 = 한 장면(2마디 5.45초). 첫 마디+①장은 이어진 한 장면(8.18초), 끝 3마디 8.18초. 장 사이는 코어 넘어가기 대신 카메라 0.85초 연속 확대/이동(GLIDE_S=0)",
+  "lengths_s": [
+   8.18,
+   5.45,
+   5.45,
+   5.45,
+   5.45,
+   8.18
+  ]
+ }
+}

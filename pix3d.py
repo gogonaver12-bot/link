@@ -254,6 +254,8 @@ def render(meshes, cam, mats, bg=None, light=LIGHT, outline_all=True):
                 pix_l.append((py[ii] * W + px[ii]).astype(np.int64)); z_l.append(zz[ii])
                 f_l.append(s[ii[0]])
                 w_l.append(np.stack([l1[ii] / za[s][ii[0]], l2[ii] / zb[s][ii[0]], l3[ii] / zc[s][ii[0]]], 1) * zz[ii][:, None])
+    if not pix_l:   # 화면에 보이는 면이 하나도 없을 때(카메라가 빈 곳을 지날 때): 빈 조각으로 계속
+        pix_l = [np.zeros(0, np.int64)]; z_l = [np.zeros(0)]; f_l = [np.zeros(0, np.int64)]; w_l = [np.zeros((0, 3))]
     pix = np.concatenate(pix_l); zf = np.concatenate(z_l); ff = np.concatenate(f_l); wf = np.concatenate(w_l)
     # 잘라내기(clip): 조각의 월드 좌표
     Pw = wf[:, 0:1] * A[ff] + wf[:, 1:2] * B[ff] + wf[:, 2:3] * C[ff]

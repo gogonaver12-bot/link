@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 ENGINE3 = True
 SCENE_Y = 90           # 장면을 위로: 보이는 원본 y 160~450(최종 570~1440)
 REAL_PERIOD = 60 / 72  # 실제로 한 번 누르고 떼는 데 약 0.8초(1박에 한 번, 비트 싱크 유지). 느린 화면은 누름만 4박(3.33초) → 1/7
+BEAT_FLASH = 1.8   # 부드러운 움직임이라 박 번쩍임을 조금 세게(박자 강세 검사 2.5 이상)
 CYCLE_BEATS = 4
 BPM = 72               # beats/s-soap-pump
 BEAT = 60 / BPM

@@ -1,0 +1,199 @@
+{
+ "id": "ep046-dryer",
+ "topic": "헤어드라이기 원리(모터·팬·니크롬 열선·바이메탈)",
+ "group": "집 안 기계",
+ "series": "집 안 기계",
+ "episode_module": "ep3_dryer",
+ "song": {
+  "bpm": 84.0,
+  "bars": 13,
+  "style": "bright",
+  "seed": 798,
+  "use_shared_beat": true,
+  "from": "beats/n-dryer"
+ },
+ "thumb": {
+  "frame": 470,
+  "line1": "드라이기 속",
+  "line2": "1초에 333바퀴"
+ },
+ "title": "드라이기는 1초에 333바퀴 돈다? | 원리 #46",
+ "description": [
+  "드라이기 팬은 1초에 약 333바퀴(20,000rpm) 돕니다. 그걸 1024배 느리게 열어 봤어요.",
+  "",
+  "[무엇이 돌리나]",
+  "통 뒤쪽 작은 직류 모터(지름 약 28mm)가 12~17V에서 약 20,000rpm으로 돕니다. 코일에 전기가 흐르면 자석을 밀어내며 회전해요.",
+  "[바람은 어디서]",
+  "모터 축 끝 팬이 뒤 흡입구로 공기를 빨아 앞으로 밉니다. 측정된 드라이어 바람양은 1초에 약 17L(우유 1L 팩 17개 분량).",
+  "[무엇이 데우나]",
+  "바람이 운모판에 감긴 니크롬 열선을 지나며 데워집니다. 니크롬은 구리보다 전기가 약 67배 안 통해서 전류가 흐르면 뜨거워져요.",
+  "[반전]",
+  "분해해 본 드라이기(iFixit)에서는 모터 전기도 열선이 나눠 줍니다. 열선(저항) 하나가 전압을 낮추는 일과 데우는 일을 같이 하고, 다이오드 브리지가 교류를 직류로 바꿔 모터에 보내요.",
+  "[왜 안 탈까]",
+  "흡입구가 먼지로 막히면 바람이 줄어 열선이 과열됩니다(HowStuffWorks). 그러면 바이메탈(두 금속을 붙인 띠)이 휘어 접점을 떼고, 식으면 다시 붙어요. iFixit이 분해한 모델은 약 100°C에서 열립니다.",
+  "[얼마나 뜨겁나]",
+  "1976년 미국 NBS 시험에서 드라이기·스타일러 7종의 출구 2.5cm 앞 바람은 45~86°C였습니다. 두피는 약 60°C 넘으면 화상을 입을 수 있어요.",
+  "",
+  "용어 풀기: rpm = 1분에 도는 바퀴 수. 니크롬 = 니켈+크롬 합금. 바이메탈 = 늘어나는 정도가 다른 금속 두 장을 붙여 열 받으면 휘는 띠.",
+  "알아 둘 것: 드라이기마다 모터 속도·와트·차단 온도는 다릅니다. 그림의 크기(통 지름 72mm, 손잡이 10.5cm, 날개 7장)는 보통 드라이기를 가정했어요. 느린 배율은 20,000rpm 기준 계산입니다.",
+  "",
+  "HOW A HAIR DRYER WORKS",
+  "A small DC motor (about 20,000 rpm at 12-17 V) spins a fan that pulls air in at the back and pushes it over a nichrome coil wound on mica. Part of the heating coil often drops the voltage for the motor and a diode bridge turns AC into DC. A bimetal switch opens if the air is blocked and things overheat.",
+  "",
+  "출처 확인 2026-12-23. 코드로 만든 설명용 그림입니다(단순화). 그림과 음악은 모두 코드로 만들었습니다.",
+  "다음 원리: 프린터는 어떻게 글자를 찍을까?"
+ ],
+ "facts": [
+  {
+   "claim": "분해 모델(Philips SalonDry Compact, 모터 RS-365S)은 12~17V 직류에서 약 20,000rpm, 다이오드 브리지로 직류를 받음, 다른 모델은 저항 R3가 모터 전압을 나누는 일과 열선 일을 같이 함, 열선은 운모 받침에 감김",
+   "source": "https://www.ifixit.com/Guide/2-+Hair+dryer+-+How+does+it+work-/169680",
+   "calc": null
+  },
+  {
+   "claim": "온도 안전 스위치는 약 100°C 넘어야 열림, 모터 축에 머리카락·먼지가 쌓이면 모터가 멈출 수 있음",
+   "source": "https://www.ifixit.com/Guide/3+-+Hair+dryer+-+Common+failures/169685",
+   "calc": null
+  },
+  {
+   "claim": "RS-365 모터 크기 지름 약 28mm, 몸통 약 32mm",
+   "source": "https://makerbazar.in/products/rs-365-28x32mm-3-30v-dc-motor",
+   "calc": null
+  },
+  {
+   "claim": "총 모양 드라이어 바람양 16.7×10^-3 m³/s(약 17L/초), 출구 2.5cm 앞 바람 45~86°C(드라이기 4종 54~86°C + 스타일러 3종 45~75°C), 바람길을 막으면(출구 제한) 바람이 줄고 출구 온도가 오름(D1: 78°C→124°C)",
+   "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-1112.pdf",
+   "calc": null
+  },
+  {
+   "claim": "두피는 약 60°C(140°F) 넘으면 화상, 열선은 운모판에 감긴 니크롬, 바이메탈이 과열 때 전기를 끊음, 흡입구가 보풀로 막히면 과열됨",
+   "source": "https://home.howstuffworks.com/hair-dryer.htm",
+   "calc": null
+  },
+  {
+   "claim": "니크롬 비저항 약 1.12μΩ·m, 드라이기에 쓰임",
+   "source": "https://en.wikipedia.org/wiki/Nichrome",
+   "calc": null
+  },
+  {
+   "claim": "구리 비저항 1.68×10^-8 Ω·m",
+   "source": "https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity",
+   "calc": null
+  },
+  {
+   "claim": "니크롬은 구리보다 약 67배 전기가 안 통함",
+   "source": "계산",
+   "calc": "1.12e-6/1.68e-8"
+  },
+  {
+   "claim": "20,000rpm = 1초에 약 333바퀴",
+   "source": "계산",
+   "calc": "20000/60"
+  },
+  {
+   "claim": "실제 속도에서 한 바퀴 3ms",
+   "source": "계산",
+   "calc": "60/20000*1000"
+  },
+  {
+   "claim": "1024배 느리게 = 19.5rpm(한 바퀴 약 3.07초)",
+   "source": "계산",
+   "calc": "20000/1024"
+  },
+  {
+   "claim": "256배 느리게 = 78.1rpm",
+   "source": "계산",
+   "calc": "20000/256"
+  },
+  {
+   "claim": "64배 느리게 = 312.5rpm",
+   "source": "계산",
+   "calc": "20000/64"
+  },
+  {
+   "claim": "16배 느리게 = 1,250rpm",
+   "source": "계산",
+   "calc": "20000/16"
+  },
+  {
+   "claim": "4배 느리게 = 5,000rpm(장마다 4배씩 빨라짐: 1024→256→64→16→4→1)",
+   "source": "계산",
+   "calc": "20000/4"
+  },
+  {
+   "claim": "17L/초 = 우유 1L 팩 약 17개",
+   "source": "계산",
+   "calc": "16.7e-3*1000"
+  },
+  {
+   "claim": "통 안(지름 68mm) 바람 속도 약 4.6m/s",
+   "source": "계산",
+   "calc": "16.7e-3/(3.14159*0.034**2)"
+  },
+  {
+   "claim": "영상 길이 13마디(84bpm) = 약 37.1초, 장 하나 2마디 = 약 5.7초",
+   "source": "계산",
+   "calc": "13*4*60/84"
+  }
+ ],
+ "tags": [
+  "드라이기",
+  "작동원리",
+  "픽셀아트",
+  "원리",
+  "howitworks"
+ ],
+ "pinned_comment": "덤: iFixit이 분해한 드라이기는 열선(저항) 하나가 모터 전압을 낮추는 일까지 같이 해요. 그래서 그 열선이 끊어지면 바람까지 멈출 수 있어요. 여러분 드라이기는 몇 W인가요?",
+ "next": "다음 원리: 프린터는 어떻게 글자를 찍을까?",
+ "cut_sheet": [
+  {
+   "seg": "real",
+   "bars": 1,
+   "camera": "드라이기 전체 3/4 절개(방위 -45°, 14.5°), 고정. 팬 흐린 원판·열선 빛·출구로 바람 줄",
+   "transition": "첫 화면부터 실제 속도로 움직임, 계기판 회전수가 0→20,000rpm 세어 올라감",
+   "accent": "박마다 출구 바람 고리가 퍼짐 + 휙 소리"
+  },
+  {
+   "seg": "motor",
+   "bars": 2,
+   "camera": "모터 단면 확대(지름 28mm 모터가 화면 약 60%), 8박 동안 천천히 밀고 들어감",
+   "transition": "확대 글라이드 + '1024배 느리게!' 칩 + 쿵(소리 먼저 낮아짐)",
+   "accent": "박마다 브러시·정류자 닿는 곳 노란 별 + 틱, 회전자가 박 직후 툭 돎"
+  },
+  {
+   "seg": "fan",
+   "bars": 2,
+   "camera": "뒤에서 정면(방위 -90°), 흡입구 뚜껑을 잘라 팬 날개 7장이 보임, 옆으로 천천히 끌기",
+   "transition": "확대 글라이드 + '4배 빨리!' + 윙 소리 6반음 위로",
+   "accent": "박마다 날개 끝 별 하나씩 차례로 + 휙/틱 번갈아"
+  },
+  {
+   "seg": "coil",
+   "bars": 2,
+   "camera": "열선 3/4 확대, 8박 동안 열선을 따라 앞으로 트럭",
+   "transition": "확대 글라이드 + '4배 빨리!'",
+   "accent": "박마다 열선 위 흰 별이 한 칸씩 앞으로, 4박째 반전: 열선→브리지→모터 전류 알갱이 + 지직"
+  },
+  {
+   "seg": "safe",
+   "bars": 2,
+   "camera": "중간 샷(덮개가 흡입구를 덮음) → 2박부터 1.6박 동안 바이메탈 확대로 부드럽게 끌어당김",
+   "transition": "확대 글라이드 + '4배 빨리!'",
+   "accent": "박마다 바이메탈 끝 별 + 틱, 4박 딸깍(접점 떨어짐, 열선 꺼짐), 6박 딸깍(다시 붙음), 옆 온도계 78→100→80°C"
+  },
+  {
+   "seg": "nozzle",
+   "bars": 2,
+   "camera": "출구 확대(2.5cm 앞 온도 막대) → 4박부터 전체 샷으로 부드럽게 빠짐",
+   "transition": "확대 글라이드 + '4배 빨리!'",
+   "accent": "박마다 출구 바람 고리 + 별 + 휙"
+  },
+  {
+   "seg": "end",
+   "bars": 2,
+   "camera": "첫 장면과 같은 전체 샷, 실제 속도",
+   "transition": "글라이드 + '실제 속도!' 칩(윙 소리 최고), 마지막 마디 앞 3박 구독 판, 끝 1박은 첫 장면으로 이어짐",
+   "accent": "박마다 바람 고리, 구독 판 박마다 딸깍"
+  }
+ ],
+ "sources_checked": "2026-12-23"
+}

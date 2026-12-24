@@ -17,6 +17,7 @@ SCENE_Y = 120
 LOOP_MODE = 'cycle'
 BPM = 90                                  # beats/s-bike
 BEAT = 60 / BPM
+BEAT_FLASH = 1.8   # 부드러운 움직임이라 박 번쩍임을 조금 세게(박자 강세 검사 2.5 이상)
 CYCLE_BEATS = 2
 REAL_PERIOD = CYCLE_BEATS * BEAT          # 1.333초 = 45rpm(예시 케이던스, 페달 한 발 = 1박)
 CADENCE = round(60 / REAL_PERIOD)
