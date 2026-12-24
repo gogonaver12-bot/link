@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T14:50:36+00:00",
+ "updated": "2026-12-24T14:50:40+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -2184,7 +2184,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep043-washer",
@@ -2206,7 +2206,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep044-heli",
@@ -2227,7 +2227,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep045-vacuum",
@@ -2249,7 +2249,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep046-dryer",
@@ -2271,7 +2271,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep047-inkjet",
@@ -2293,7 +2293,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep048-wiper",
@@ -2315,7 +2315,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep049-piano",
@@ -2337,7 +2337,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep050-excavator",
@@ -2359,7 +2359,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep051-muscle",
@@ -2381,7 +2381,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep052-toothbrush",
@@ -2403,7 +2403,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep053-starter",
@@ -2425,7 +2425,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep054-rocket",
@@ -2447,7 +2447,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep055-wind",
@@ -2469,7 +2469,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ep056-voice",
@@ -2491,7 +2491,7 @@
    "made_for_kids": false,
    "privacy": "public",
    "status": "ready",
-   "added": "2026-12-24T14:49:08+00:00"
+   "added": "2026-12-24T14:49:12+00:00"
   },
   {
    "id": "dp-ja-ep002-watch",
@@ -2675,33 +2675,6 @@
    "added": "2026-12-23T02:53:41+00:00",
    "channel": "beatscience",
    "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
-  },
-  {
-   "id": "bsci-whatif11-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif11/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/thumb.png",
-   "title": "What if you rode a space elevator? 7.5 days up | What If #11",
-   "description": "A space elevator’s geostationary station is 22,236 miles up. At 124 mph, the ride takes about 7.5 days.\n\nYou pass airplane height in 3 minutes and reach space in 30 minutes.\nAt the ISS height you still weigh about 88%. The ISS floats only because it flies about 17,500 mph.\nAt geostationary height your orbit matches Earth’s spin, so you float. The catch: no cable strong enough exists yet.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #12: What if the Sun became a black hole?\n\nSubscribe so you never miss the next one.\n\nSources\n• Geostationary orbit altitude: 35,786 km (22,236 miles), from Kepler’s third law with one sidereal day\n• NASA: the ISS orbits about 400-420 km up at about 17,500 mph (28,000 km/h)\n• Apparent weight on an equatorial tether = gravity minus centrifugal term (GM/r² − ω²r), computed in code\n• Space elevator studies (e.g., ISEC, LiftPort): ~100,000 km (62,000 mi) tether; no material available today is strong and light enough\n\n#spaceelevator #geostationaryorbit #whatif #science #space",
-   "tags": [
-    "space elevator",
-    "geostationary orbit",
-    "carbon nanotubes",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
   },
   {
    "id": "bsci-whatif12-en",
@@ -6228,6 +6201,39 @@
     "at": "2026-12-23T19:12:46+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif11-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif11/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/thumb.png",
+   "title": "What if you rode a space elevator? 7.5 days up | What If #11",
+   "description": "A space elevator’s geostationary station is 22,236 miles up. At 124 mph, the ride takes about 7.5 days.\n\nYou pass airplane height in 3 minutes and reach space in 30 minutes.\nAt the ISS height you still weigh about 88%. The ISS floats only because it flies about 17,500 mph.\nAt geostationary height your orbit matches Earth’s spin, so you float. The catch: no cable strong enough exists yet.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #12: What if the Sun became a black hole?\n\nSubscribe so you never miss the next one.\n\nSources\n• Geostationary orbit altitude: 35,786 km (22,236 miles), from Kepler’s third law with one sidereal day\n• NASA: the ISS orbits about 400-420 km up at about 17,500 mph (28,000 km/h)\n• Apparent weight on an equatorial tether = gravity minus centrifugal term (GM/r² − ω²r), computed in code\n• Space elevator studies (e.g., ISEC, LiftPort): ~100,000 km (62,000 mi) tether; no material available today is strong and light enough\n\n#spaceelevator #geostationaryorbit #whatif #science #space",
+   "tags": [
+    "space elevator",
+    "geostationary orbit",
+    "carbon nanotubes",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-24T14:50:40+00:00",
+   "method": "google",
+   "youtube_id": "9CtabJNMNPU",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/9CtabJNMNPU"
   }
  ]
 }
