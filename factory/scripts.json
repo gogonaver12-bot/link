@@ -1784,7 +1784,8 @@
      "src": "https://www.ncbi.nlm.nih.gov/books/NBK448192/"
     }
    ],
-   "fact_ok": true
+   "fact_ok": true,
+   "alt_zoom": true
   },
   {
    "id": "bs14_brain_freeze",
@@ -1927,7 +1928,8 @@
      "src": "https://sciencedaily.com/releases/2012/04/120422231742.htm"
     }
    ],
-   "fact_ok": true
+   "fact_ok": true,
+   "alt_zoom": true
   },
   {
    "id": "bs15_nail_growth",

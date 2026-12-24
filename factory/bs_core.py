@@ -175,9 +175,12 @@ def frame(fi):
     if T < 0.7:   # 첫 프레임부터 움직임: 살짝 당겨지는 줌 펀치
         z = 1.0 + 0.07 * (1 - (T / 0.7)) ** 2; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
         win = win.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - (WIN_Y1 - WIN_Y0)) // 2, (w2 - W) // 2 + W, (h2 - (WIN_Y1 - WIN_Y0)) // 2 + (WIN_Y1 - WIN_Y0)))
-    if k < len(SPEC['lines']) and (b - a) > 3.0 and (T - a) > (b - a) / 2:   # 3초 넘는 줄: 가운데서 한 번 당겨 찍은 듯(한 화면 3.5초 이하)
-        z = 1.08; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
-        win = win.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, (h2 - (WIN_Y1 - WIN_Y0)) // 2, (w2 - W) // 2 + W, (h2 - (WIN_Y1 - WIN_Y0)) // 2 + (WIN_Y1 - WIN_Y0)))
+    zl = 1.0
+    if k < len(SPEC['lines']) and (b - a) > 3.0 and (T - a) > (b - a) / 2: zl = 1.32 if k == 0 else 1.18   # 3초 넘는 줄: 가운데서 당겨 찍은 컷(한 화면 3.5초 이하)
+    elif SPEC.get('alt_zoom') and 0 < k < len(SPEC['lines']) and k % 2 == 1: zl = 1.15   # 같은 장소가 이어지는 편: 줄마다 화면 크기를 바꿔 컷처럼
+    if zl > 1.0:
+        w2, h2 = int(W * zl), int((WIN_Y1 - WIN_Y0) * zl); ox = int((w2 - W) * 0.35)
+        win = win.resize((w2, h2), Image.BILINEAR).crop((ox, (h2 - (WIN_Y1 - WIN_Y0)) // 2, ox + W, (h2 - (WIN_Y1 - WIN_Y0)) // 2 + (WIN_Y1 - WIN_Y0)))
     if k == len(SPEC['lines']) + 1:   # 끝 질문 줄: 한 번 당겨 찍은 듯 확대(한 화면 3.5초 넘지 않게)
         z = 1.12; w2, h2 = int(W * z), int((WIN_Y1 - WIN_Y0) * z)
         win = win.resize((w2, h2), Image.BILINEAR).crop(((w2 - W) // 2, int((h2 - (WIN_Y1 - WIN_Y0)) * 0.25), (w2 - W) // 2 + W, int((h2 - (WIN_Y1 - WIN_Y0)) * 0.25) + (WIN_Y1 - WIN_Y0)))
