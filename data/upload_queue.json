@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:46:18+00:00",
+ "updated": "2026-12-25T03:22:20+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -2636,8 +2636,8 @@
    "privacy": "public",
    "status": "failed",
    "added": "2026-12-23T02:53:41+00:00",
-   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe",
-   "channel": "beatscience"
+   "channel": "beatscience",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
   },
   {
    "id": "bsci-whatif19-en",
@@ -2692,8 +2692,8 @@
    "privacy": "public",
    "status": "failed",
    "added": "2026-12-23T02:53:41+00:00",
-   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe",
-   "channel": "beatscience"
+   "channel": "beatscience",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
   },
   {
    "id": "bsci-whatif21-en",
@@ -5434,12 +5434,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-24T03:43:12+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-24T20:46:15+00:00",
-   "method": "google",
    "youtube_id": "V01JUFRh6W8",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/V01JUFRh6W8"
+   "youtube_url": "https://youtube.com/shorts/V01JUFRh6W8",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-24T20:46:15+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 38,
+    "is_short": true,
+    "at": "2026-12-25T03:23:12+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "body-bs11_bone_renewal",
@@ -5465,12 +5474,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-24T03:43:12+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-24T20:45:34+00:00",
-   "method": "google",
    "youtube_id": "cIHp56Ll4Jo",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/cIHp56Ll4Jo"
+   "youtube_url": "https://youtube.com/shorts/cIHp56Ll4Jo",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-24T20:45:34+00:00",
+   "stats": {
+    "views": 1126,
+    "likes": 2,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 37,
+    "is_short": true,
+    "at": "2026-12-25T03:23:12+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "dp-ep003-keyboard",
@@ -5966,12 +5984,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-24T14:51:59+00:00",
-   "channel": "beatmachine",
-   "uploaded_at": "2026-12-24T20:45:17+00:00",
-   "method": "google",
    "youtube_id": "LyWYVDt4vjo",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/LyWYVDt4vjo"
+   "youtube_url": "https://youtube.com/shorts/LyWYVDt4vjo",
+   "channel": "beatmachine",
+   "method": "google",
+   "uploaded_at": "2026-12-24T20:45:17+00:00",
+   "stats": {
+    "views": 1195,
+    "likes": 4,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 37,
+    "is_short": true,
+    "at": "2026-12-25T03:23:12+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif01-en",
@@ -6413,12 +6440,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-24T20:45:41+00:00",
-   "method": "google",
    "youtube_id": "RdaIvrbErIQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/RdaIvrbErIQ"
+   "youtube_url": "https://youtube.com/shorts/RdaIvrbErIQ",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-24T20:45:41+00:00",
+   "stats": {
+    "views": 702,
+    "likes": 3,
+    "comments": 1,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-25T03:23:12+00:00"
+   },
+   "locked_private": false
   }
  ]
 }
