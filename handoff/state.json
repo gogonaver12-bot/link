@@ -23,25 +23,25 @@
    "at": "2026-12-24T18:12:55.932Z"
   },
   "w-b1": {
-   "tries": 1,
-   "status": "failed",
-   "ai": "qwen",
-   "reviewer": null,
-   "at": "2026-12-25T18:49:17.361Z"
-  },
-  "w-b2": {
-   "tries": 1,
-   "status": "failed",
-   "ai": "qwen",
-   "reviewer": null,
-   "at": "2026-12-25T18:59:54.541Z"
-  },
-  "w-b3": {
-   "tries": 1,
+   "tries": 2,
    "status": "failed",
    "ai": "gptoss",
    "reviewer": null,
-   "at": "2026-12-25T19:07:50.111Z"
+   "at": "2026-12-25T23:22:47.850Z"
+  },
+  "w-b2": {
+   "tries": 2,
+   "status": "failed",
+   "ai": "geminiflash",
+   "reviewer": null,
+   "at": "2026-12-25T23:28:47.852Z"
+  },
+  "w-b3": {
+   "tries": 2,
+   "status": "done",
+   "ai": "geminiflash",
+   "reviewer": "qwen",
+   "at": "2026-12-25T23:33:32.136Z"
   }
  }
 }
