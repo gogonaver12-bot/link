@@ -42,7 +42,7 @@ const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math
   const md = [`# 이번 달 담을 20종목 (${lastDay.slice(0, 4)}-${lastDay.slice(4, 6)}-${lastDay.slice(6)} 장 마감 기준)`, '',
     '방식: 거래대금 상위 100개 중 "1년간 오른 정도(최근 1달 빼고)"와 "60일 동안 덜 흔들린 정도" 순위를 합쳐 상위 20개를 같은 금액으로. 한 달마다 다시 뽑음.', '',
     ...picks.map((x, j) => `${j + 1}. ${x.name} (${x.k}) · 1년 오른 정도 ${P(x.mom)} · 하루 흔들림 ${(x.vol * 100).toFixed(1)}%`), '',
-    '과거 가상 결과(상장폐지 포함, ETF 제외): 2015~2021 +28.1%(들고 있기 +27.0%), 2022~2026 +100.2%(들고 있기 +37.7%). 12년 중 7년만 들고 있기보다 나았음.',
+    '과거 가상 결과(상장폐지 포함, ETF 제외): 2015~2021 +25.1%(들고 있기 +27.4%), 2022~2026 +102.6%(들고 있기 +38.3%), 12-25 다시 계산. 12년 중 7년만 들고 있기보다 나았음.',
     '숫자는 과거 시뮬레이션이지 앞으로의 보장이 아님. 투자 결정은 본인 몫, 손실 가능.'].join('\n');
   const sinceMd = since ? `\n지난 목록(${since.from} 종가 → ${since.to} 종가, ${since.days}거래일, ${since.n}종목) 평균 ${(since.avg * 100).toFixed(1)}%, 같은 기간 코스피 ${since.kospi == null ? '?' : (since.kospi * 100).toFixed(1) + '%'} · 많이 오른 것 ${since.best.map(x => x.n + ' ' + (x.r * 100).toFixed(1) + '%').join(', ')} · 많이 내린 것 ${since.worst.map(x => x.n + ' ' + (x.r * 100).toFixed(1) + '%').join(', ')}` : '';
   fs.writeFileSync('out/picks.md', md + sinceMd); if (since) fs.writeFileSync('out/picks-since.json', JSON.stringify(since, null, 1));
