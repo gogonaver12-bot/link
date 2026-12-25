@@ -2,7 +2,7 @@ name: handoff
 run-name: handoff ${{ inputs.reply_to && format('pull {0}', inputs.reply_to) || github.event_name }}
 # Claude가 90분 넘게 조용하면 잠긴 할 일을 다른 AI가 이어받는다. 사용법: handoff/README.md (handoff 가지)
 on:
-  schedule: [{ cron: "23 * * * *" }]
+  schedule: [{ cron: "3,13,23,33,43,53 * * * *" }]
   workflow_dispatch:
     inputs:
       force: { description: "지금 바로 넘기기 (true)", default: "false" }
