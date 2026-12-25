@@ -28,13 +28,14 @@ const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math
   rank(top, 'mom', false); rank(top, 'vol', true);
   const picks = top.map(x => ({ ...x, score: x.r_mom + x.r_vol })).sort((a, b) => a.score - b.score).slice(0, 20);
   const P = v => (v * 100).toFixed(0) + '%';
+  const kospi = await daily('KOSPI').catch(() => []);
   // 지난번 목록이 그 뒤로 얼마나 움직였는지(같은 금액씩 담았다고 치고)
   let since = null;
   if (fs.existsSync('out/picks.json')) { const pv = JSON.parse(fs.readFileSync('out/picks.json'));
     const byName = new Map(rows.map(x => [x.name, x]));
     const rs = pv.names.map(n => { const x = byName.get(n); if (!x) return null; const a = x.r.find(y => y.d >= pv.day) ; const i = x.r.indexOf(a); return a ? { n, r: x.r.at(-1).c / x.r[i].c - 1 } : null; }).filter(Boolean);
-    if (rs.length) since = { from: pv.day, avg: rs.reduce((s, x) => s + x.r, 0) / rs.length, best: [...rs].sort((a, b) => b.r - a.r).slice(0, 3), worst: [...rs].sort((a, b) => a.r - b.r).slice(0, 2), n: rs.length }; }
-  const kospi = await daily('KOSPI').catch(() => []);
+    if (rs.length) since = { from: pv.day, avg: rs.reduce((s, x) => s + x.r, 0) / rs.length, best: [...rs].sort((a, b) => b.r - a.r).slice(0, 3), worst: [...rs].sort((a, b) => a.r - b.r).slice(0, 2), n: rs.length };
+    if (since) { const k0 = kospi.find(y => y.d >= pv.day), k1 = kospi.at(-1); const anyR = rows.find(x => x.r.length)?.r || []; const i0 = anyR.findIndex(y => y.d >= pv.day); since.to = anyR.at(-1)?.d; since.days = i0 >= 0 ? anyR.length - 1 - i0 : null; since.kospi = k0 && k1 ? k1.c / k0.c - 1 : null; } }
   const month = lastDay.slice(0, 6), prevF = 'out/picks.json';
   const prev = fs.existsSync(prevF) ? JSON.parse(fs.readFileSync(prevF)) : null;
   const names = picks.map(x => x.name);
@@ -43,7 +44,7 @@ const sd = a => { const m = a.reduce((s, x) => s + x, 0) / a.length; return Math
     ...picks.map((x, j) => `${j + 1}. ${x.name} (${x.k}) · 1년 오른 정도 ${P(x.mom)} · 하루 흔들림 ${(x.vol * 100).toFixed(1)}%`), '',
     '과거 가상 결과(상장폐지 포함, ETF 제외): 2015~2021 +28.1%(들고 있기 +27.0%), 2022~2026 +100.2%(들고 있기 +37.7%). 12년 중 7년만 들고 있기보다 나았음.',
     '숫자는 과거 시뮬레이션이지 앞으로의 보장이 아님. 투자 결정은 본인 몫, 손실 가능.'].join('\n');
-  const sinceMd = since ? `\n지난 목록(${since.from} 기준 ${since.n}종목) 그 뒤 평균 ${(since.avg * 100).toFixed(1)}% · 많이 오른 것 ${since.best.map(x => x.n + ' ' + (x.r * 100).toFixed(1) + '%').join(', ')} · 많이 내린 것 ${since.worst.map(x => x.n + ' ' + (x.r * 100).toFixed(1) + '%').join(', ')}` : '';
+  const sinceMd = since ? `\n지난 목록(${since.from} 종가 → ${since.to} 종가, ${since.days}거래일, ${since.n}종목) 평균 ${(since.avg * 100).toFixed(1)}%, 같은 기간 코스피 ${since.kospi == null ? '?' : (since.kospi * 100).toFixed(1) + '%'} · 많이 오른 것 ${since.best.map(x => x.n + ' ' + (x.r * 100).toFixed(1) + '%').join(', ')} · 많이 내린 것 ${since.worst.map(x => x.n + ' ' + (x.r * 100).toFixed(1) + '%').join(', ')}` : '';
   fs.writeFileSync('out/picks.md', md + sinceMd); if (since) fs.writeFileSync('out/picks-since.json', JSON.stringify(since, null, 1));
   let alert = '';
   if (!prev || prev.month !== month) {
