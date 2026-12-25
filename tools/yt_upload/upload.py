@@ -45,6 +45,15 @@ def shorts_title(it):
     return t if "#shorts" in t.lower() else (t + " #shorts")[:100]
 
 
+def clean_description(value):
+    """Match the app preview: YouTube disallows ASCII angle brackets and >5000 UTF-8 bytes."""
+    t = str(value or "").replace("->", "→").replace("<-", "←").replace("<", "‹").replace(">", "›")
+    raw = t.encode("utf-8")
+    if len(raw) <= 5000:
+        return t
+    return raw[:5000].decode("utf-8", "ignore").rstrip()
+
+
 def multipart(fields, files):
     b = uuid.uuid4().hex
     out = bytearray()
@@ -60,7 +69,7 @@ def multipart(fields, files):
 def via_uploadpost(it, ch, video, key):
     fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("platform[]", "youtube"),
               ("title", shorts_title(it)), ("youtube_title", shorts_title(it)),
-              ("description", it.get("description", "")), ("privacyStatus", it.get("privacy", "public")),
+              ("description", clean_description(it.get("description", ""))), ("privacyStatus", it.get("privacy", "public")),
               ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"))]
     fields += [("tags[]", t) for t in it.get("tags", [])]
     body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
@@ -102,7 +111,7 @@ def via_google(it, ch, video, refresh):
     if code != 200:
         raise RuntimeError(f"구글 로그인 갱신 실패 {code} — 채널을 다시 연결해 주세요")
     access = json.loads(r)["access_token"]
-    meta = {"snippet": {"title": shorts_title(it), "description": it.get("description", ""), "tags": it.get("tags", []),
+    meta = {"snippet": {"title": shorts_title(it), "description": clean_description(it.get("description", "")), "tags": it.get("tags", []),
                         "categoryId": ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
             "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     code, h, r = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",

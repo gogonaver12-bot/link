@@ -17,7 +17,8 @@ let REPO = guessRepo();
 let D = null;          // dashboard.json
 let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
-let UPQ = { items: [] }, UPCH = [];  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
+let UPQ = { items: [] }, UPCH = [];
+let REFRESH_ERRORS = [], HANDOFF = null, refreshSeq = 0, PC_READ_FAILED = false;  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
   ollama: "Ollama", openai: "ChatGPT", deepseek: "DeepSeek", xai: "Grok", qwen: "Qwen", moonshot: "Kimi", together: "Together",
@@ -84,13 +85,14 @@ const I = (n, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidde
 const GROUPS = [
   { id: "home", name: "홈", icon: "home", pages: [["home", "홈", "home"]] },
   { id: "video", name: "영상", icon: "film", pages: [["make", "영상 만들기", "film"], ["story", "드라마 만들기", "story"], ["upload", "영상 올리기", "upload"], ["videos", "영상 보기", "play"]] },
-  { id: "biz", name: "돈벌기", icon: "money", pages: [["biz", "사업 아이디어", "brief"], ["sales", "판매·주문", "cart"], ["pipes", "자동 작업", "flow"]] },
-  { id: "more", name: "더보기", icon: "grid", hub: true, pages: [["more", "더보기", "grid"], ["ai", "AI 연결", "cpu"], ["team", "AI 팀", "team"],
-    ["reports", "결과 보고서", "doc"], ["pc", "내 PC로 보내기", "pc"], ["services", "바로가기", "link"]] },
+  { id: "biz", name: "사업", icon: "money", pages: [["biz", "사업 아이디어", "brief"], ["sales", "판매·주문", "cart"]] },
+  { id: "work", name: "AI·작업", icon: "cpu", pages: [["handoff", "작업 인계", "flow"], ["ai", "AI 연결", "cpu"], ["team", "AI 팀", "team"], ["pipes", "자동 작업", "flow"], ["pc", "PC 작업", "pc"], ["reports", "결과 보고서", "doc"]] },
+  { id: "more", name: "더보기", icon: "grid", hub: true, pages: [["more", "더보기", "grid"], ["services", "바로가기", "link"]] },
 ];
 const MORE_DESC = { ai: "어떤 AI가 연결됐는지 · 비용", team: "일하는 AI 팀 점수", reports: "매일 쌓이는 결과물", pc: "집 PC에 일 시키기", services: "다른 앱·페이지 모음" };
 const PAGE = {}; GROUPS.forEach((g) => g.pages.forEach(([id, name, icon]) => { PAGE[id] = { id, name, icon, group: g }; }));
 const ALIAS = {};
+const groupLanding = g => { const last=store.get("last_"+g.id); return g.hub ? g.pages[0][0] : g.pages.some(([id])=>id===last) ? last : g.pages[0][0]; };
 const pageOf = (hash) => { const h = (hash || "#home").replace(/^#/, ""); if (h.startsWith("report=")) return PAGE.reports; return PAGE[ALIAS[h] || h] || PAGE.home; };
 
 /* ───────── 안전한 마크다운 렌더러 (HTML 전부 이스케이프 후 변환) ───────── */
@@ -130,36 +132,55 @@ function md(src) {
 }
 
 /* ───────── 데이터 ───────── */
-const APP_V = 30;  // mother/dashboard.py APP_VERSION 과 같게
+const APP_V = 31;  // mother/dashboard.py APP_VERSION 과 같게
 async function forceUpdate() {  // 옛 앱 화면이 남아 있을 때: 캐시·서비스워커 지우고 새로 받기
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { /* 무시 */ }
   try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* 무시 */ }
   location.replace(location.pathname + "?v=" + Date.now() + location.hash);
 }
 async function fetchText(path) {
-  const urls = [`../${path}?t=${Date.now()}`, `https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`];
+  const remote = `https://raw.githubusercontent.com/${REPO}/main/${path}?t=${Date.now()}`, local = `../${path}?t=${Date.now()}`;
+  const urls = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? [local,remote] : [remote,local];
   for (const u of urls) {
-    try { const r = await fetch(u, { cache: "no-store" }); if (r.ok) return await r.text(); } catch { /* 다음 주소 시도 */ }
+    try { const r = await fetch(u, { cache: "no-store", signal: AbortSignal.timeout?.(10000) }); if (r.ok) return await r.text(); } catch { /* 다음 주소 시도 */ }
   }
   throw new Error("불러오기 실패");
 }
+async function fetchHandoff() {
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/handoff/handoff/state.json?t=${Date.now()}`, {cache: "no-store", signal: AbortSignal.timeout?.(10000)});
+  if (!r.ok) throw new Error("인계 상태 불러오기 실패");
+  const j = await r.json();
+  if (!j || typeof j.jobs !== "object" || !j.jobs) throw new Error("인계 상태 형식 오류");
+  return j;
+}
 async function load(silent) {
-  try {
-    D = JSON.parse(await fetchText("data/dashboard.json"));
-    if (D.repo) REPO = D.repo;
-    try { SERVICES = JSON.parse(await fetchText("data/services.json")); } catch { /* 목록 없어도 앱은 동작 */ }
-    try { PCT = JSON.parse(await fetchText("jarvis/pc_tasks.json")); } catch { PCT = {}; }
-    try { UPQ = JSON.parse(await fetchText("data/upload_queue.json")); } catch { UPQ = { items: [] }; }
-    try { UPCH = JSON.parse(await fetchText("data/upload_channels.json")).channels || []; } catch { UPCH = []; }
-    $("#company").textContent = D.company || "LINK AI Company";
-    if (!silent) toast("최신 데이터로 갱신했어요");
-  } catch {
-    if (!D) D = { empty: true };
-    if (!silent) toast("데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요");
-  }
+  const seq = ++refreshSeq;
+  const read = async (path, valid) => {
+    const data = JSON.parse(await fetchText(path));
+    if (!valid(data)) throw new Error("데이터 형식 오류");
+    return data;
+  };
+  const jobs = [
+    ["대시보드", read("data/dashboard.json", x => x && Array.isArray(x.errors) && Array.isArray(x.providers)), x => { D = x; if (x.repo) REPO = x.repo; }],
+    ["서비스", read("data/services.json", Array.isArray), x => { SERVICES = x; }],
+    ["PC 작업", read("jarvis/pc_tasks.json", x => x && typeof x === "object"), x => { PCT = x; }],
+    ["영상 대기열", read("data/upload_queue.json", x => x && Array.isArray(x.items)), x => { UPQ = x; }],
+    ["채널 목록", read("data/upload_channels.json", x => x && Array.isArray(x.channels)), x => { UPCH = x.channels; }],
+    ["AI 인계", fetchHandoff(), x => { HANDOFF = x; }]
+  ];
+  const results = await Promise.allSettled(jobs.map(j => j[1]));
+  if (seq !== refreshSeq) return;
+  REFRESH_ERRORS = [];
+  results.forEach((r, i) => {
+    if (jobs[i][0] === "PC 작업") PC_READ_FAILED = r.status !== "fulfilled";
+    if (r.status === "fulfilled") jobs[i][2](r.value);
+    else if (jobs[i][0] !== "PC 작업") REFRESH_ERRORS.push(jobs[i][0]);
+  });
+  if (!D) D = {empty: true};
+  $("#company").textContent = D.company || "LINK AI Company";
+  if (!silent) toast(REFRESH_ERRORS.length ? "일부 갱신 실패 · 기존 데이터 유지" : "최신 데이터로 갱신했어요");
   render();
 }
-
 /* ───────── GitHub 실행 (PC 프로그램에서 열면 이 PC에서 바로 실행) ───────── */
 const token = () => store.get("gh_token");
 if (location.hash.startsWith("#pckey=")) { try { sessionStorage.setItem("pckey", location.hash.slice(7)); } catch { /* 저장 불가 */ } history.replaceState(null, "", "#home"); }
@@ -253,10 +274,11 @@ async function dispatch(command = "daily", goal = "", label = "") {
     return;
   }
   try {
+    const request_id = globalThis.crypto?.randomUUID?.() || `j-${Date.now()}-${Math.random().toString(36).slice(2,12)}`;
     await gh(`/repos/${REPO}/actions/workflows/mother.yml/dispatches`, { method: "POST",
-      body: JSON.stringify({ ref: "main", inputs: { command, goal } }) });
+      body: JSON.stringify({ ref: "main", inputs: { command, goal, request_id } }) });
     closeSheet();
-    store.set("last_run", JSON.stringify({ label: label || cmdName(command), cmd: command, ts: Date.now() }));
+    store.set("last_run", JSON.stringify({ label: label || cmdName(command), cmd: command, ts: Date.now(), request_id }));
     RUN = { status: "queued", label: label || cmdName(command), started: Date.now(), steps: [] }; render();
     toast(`${label || "명령"} 실행 시작 — 진행률은 위에서 실시간으로 보여요`);
     setTimeout(pollRun, 4000);
@@ -267,21 +289,23 @@ async function dispatch(command = "daily", goal = "", label = "") {
 let polling = 0, RUN = null, PIN = null;
 const EXPECT = [[/클로드 코드/, 900], [/주문/, 150], [/스토리|다음 화/, 600], [/영상|shorts/, 330], [/일일|daily/, 1200], [/테스트|토너먼트|test/, 240], [/사업 발굴|scout/, 420], [/파이프라인/, 300]];
 const STEPNAME = { "Set up job": "준비", "Run actions/checkout@v4": "코드 받기", "Run actions/setup-python@v5": "파이썬 준비",
-  "Run pip install -r requirements.txt": "도구 설치", "install ffmpeg (숏츠 영상 제작용)": "영상 도구 설치", run: "AI 작업 중", "save results": "결과 저장" };
+  "Run pip install -r requirements.txt": "도구 설치", "install ffmpeg (숏츠 영상 제작용)": "영상 도구 설치", run: "AI 작업 중", "save results": "결과 저장", "export dashboard": "앱 데이터 갱신" };
 function runCard() {
   if (!RUN) return "";
   const done = RUN.status === "completed", ok = RUN.conclusion === "success";
   const exp = (EXPECT.find(([re]) => re.test(RUN.label || "")) || [0, 300])[1];
   const sec = Math.max(0, ((RUN.ended || Date.now()) - RUN.started) / 1000);
-  const pct = done ? 100 : Math.min(95, Math.round(sec / exp * 100));
+  const pct = done && ok ? 100 : Math.min(95, Math.round(sec / exp * 100));
   const mmss = (s) => `${Math.floor(s / 60)}분 ${String(Math.floor(s % 60)).padStart(2, "0")}초`;
-  const steps = (RUN.steps || []).filter((s) => STEPNAME[s.name]);
+  const steps = (RUN.steps || []).filter((s) => STEPNAME[s.name] || s.conclusion === "failure");
+  const badStep = steps.find(st => st.conclusion === "failure");
   return `<div class="card run-card ${done ? (ok ? "ok" : "bad") : ""}"><div class="row" style="padding:0">
-    <span class="dot ${done ? (ok ? "" : "bad") : "warn"}"></span><div class="grow"><div class="t">${esc(RUN.label || "실행")} · ${done ? (ok ? "완료" : "실패") : RUN.status === "queued" ? "대기 중" : "진행 중"}</div>
-    <div class="m">${mmss(sec)} 경과${done ? "" : ` · 보통 ${Math.round(exp / 60)}분`}</div></div><b class="pct">${pct}%</b></div>
+    <span class="dot ${done ? (ok ? "" : "bad") : "warn"}"></span><div class="grow"><div class="t">${esc(RUN.label || "실행")} · ${done ? (ok ? "완료" : "실패") : RUN.status === "queued" ? "대기 중" : RUN.status === "unknown" ? "상태 확인 실패" : "진행 중"}</div>
+    <div class="m">${mmss(sec)} 경과${done ? "" : ` · 보통 ${Math.round(exp / 60)}분`}</div></div><b class="pct">${done && !ok ? "실패" : RUN.status === "unknown" ? "미확인" : pct+"%"}</b></div>
     <div class="bar run"><i style="width:${pct}%"></i></div>
-    ${steps.length ? `<div class="run-steps">${steps.map((s) => `<span class="${s.status === "completed" ? (s.conclusion === "success" || s.conclusion === "skipped" ? "on" : "bad") : s.status === "in_progress" ? "now" : ""}">${STEPNAME[s.name]}</span>`).join("")}</div>` : ""}
-    ${done ? `<button class="btn small ghost" style="margin-top:10px" data-go="${/영상/.test(RUN.label) ? "#videos" : "#home"}">${/영상/.test(RUN.label) ? "▶만든 영상 보기" : "결과 보기"}</button>` : ""}</div>`;
+    ${steps.length ? `<div class="run-steps">${steps.map((s) => `<span class="${s.status === "completed" ? (s.conclusion === "success" || s.conclusion === "skipped" ? "on" : "bad") : s.status === "in_progress" ? "now" : ""}">${esc(STEPNAME[s.name] || s.name)}</span>`).join("")}</div>` : ""}
+    ${done && !ok ? `<div class="note">실패 단계: ${esc(badStep ? STEPNAME[badStep.name] || badStep.name : "실행 기록에서 확인")} · 제작과 결과 저장은 별개예요.</div>${RUN.url ? `<a class="btn small ghost" href="${esc(RUN.url)}" target="_blank" rel="noopener">실행 로그 열기</a>` : ""}` : ""}
+    ${done && ok ? `<button class="btn small ghost" style="margin-top:10px" data-go="${/영상/.test(RUN.label) ? "#videos" : "#home"}">${/영상/.test(RUN.label) ? "만든 영상 보기" : "결과 보기"}</button>` : ""}</div>`;
 }
 function paintRun() { const el = $("#runbox"); if (el) el.innerHTML = runCard(); }
 setInterval(() => { if (RUN && RUN.status !== "completed") paintRun(); }, 1000);
@@ -290,16 +314,21 @@ async function pollRun() {
   const chip = $("#runchip");
   for (polling = 1; polling < 80; polling++) {
     try {
-      const j = await gh(`/repos/${REPO}/actions/workflows/mother.yml/runs?per_page=1`);
-      const run = j.workflow_runs[0];
-      if (!run) break;
+      const j = await gh(`/repos/${REPO}/actions/workflows/mother.yml/runs?per_page=15`);
       const last = JSON.parse(store.get("last_run") || "{}");
-      const mine = last.ts && Math.abs(new Date(run.created_at) - last.ts) < 180000;
-      if (run.status === "completed" && polling === 1 && Date.now() - new Date(run.updated_at) > 600000) break;  // 오래전에 끝난 실행은 표시 안 함
+      const pending = last.ts && Date.now() - last.ts < 7200000;
+      const matches = pending ? j.workflow_runs.filter(x => x.event === "workflow_dispatch" && (last.request_id ? x.display_title === "JARVIS " + last.request_id : new Date(x.created_at).getTime() >= last.ts - 10000 && new Date(x.created_at).getTime() <= last.ts + 180000)) : [];
+      const run = RUN?.runId ? j.workflow_runs.find(x => x.id === RUN.runId) : pending ? (matches.length === 1 ? matches[0] : null) : j.workflow_runs[0];
+      if (!run) {
+        if (!pending) break;
+        await new Promise(r=>setTimeout(r,15000)); continue;
+      }
+      const mine = pending && matches.length === 1 && matches[0].id === run.id;
+      if (!mine && run.status === "completed" && polling === 1 && Date.now() - new Date(run.updated_at) > 600000) break;  // 오래전에 끝난 실행은 표시 안 함
       let steps = [];
       try { steps = ((await gh(`/repos/${REPO}/actions/runs/${run.id}/jobs`)).jobs[0] || {}).steps || []; } catch { /* 단계 정보 없음 */ }
       RUN = { status: run.status, conclusion: run.conclusion, label: mine ? last.label : run.event === "schedule" ? "일일 자동운영" : "자동 실행",
-              started: new Date(run.run_started_at || run.created_at).getTime(), ended: run.status === "completed" ? new Date(run.updated_at).getTime() : 0, steps };
+              started: new Date(run.run_started_at || run.created_at).getTime(), ended: run.status === "completed" ? new Date(run.updated_at).getTime() : 0, steps, runId: run.id, url: run.html_url };
       paintRun();
       chip.hidden = false;
       if (run.status !== "completed") { chip.className = "runchip"; chip.textContent = run.status === "queued" ? "대기 중" : "실행 중…"; }
@@ -307,12 +336,18 @@ async function pollRun() {
         const ok = run.conclusion === "success";
         chip.className = "runchip " + (ok ? "ok" : "bad");
         chip.textContent = ok ? "완료" : "실패";
-        toast(ok ? "완료! 결과를 불러오는 중…" : "실행 실패 — 다음 세션에서 자동 수정돼요");
-        setTimeout(() => load(true), 60000);
-        setTimeout(() => { chip.hidden = true; RUN = null; paintRun(); }, 180000);
+        toast(ok ? "완료! 결과를 불러오는 중…" : "실행 실패 — 실패 단계와 기록을 확인해 주세요");
+        if (mine) store.set("last_run", "");
+        setTimeout(() => load(true), 1500);
+        const finishedId = run.id;
+        setTimeout(() => { if (RUN?.runId === finishedId) { chip.hidden = true; RUN = null; paintRun(); } }, 180000);
         break;
       }
-    } catch { break; }
+    } catch {
+      if (RUN) { RUN.status = "unknown"; paintRun(); }
+      chip.hidden = false; chip.className = "runchip bad"; chip.textContent = "상태 확인 실패";
+      break;
+    }
     await new Promise((r) => setTimeout(r, 15000));
   }
   polling = 0;
@@ -340,24 +375,26 @@ function ringSvg(pct, label) {
     <text class="cap" x="70" y="90" text-anchor="middle">오늘 AI 비용 ${Math.round(v * 100)}%</text></svg>`;
 }
 function viewHome() {
-  if (D.empty) return `<div class="skeleton"></div><div class="skeleton"></div>`;
+  if (D.empty) return `<h1 class="page">오늘 자비스</h1><div class="card alert"><b>대시보드를 불러오지 못했어요</b><p class="m">영상 대기열과 인계 상태는 독립적으로 조회할 수 있습니다.</p><div class="btns"><button class="btn" data-go="#upload">영상 대기열</button><button class="btn ghost" data-go="#handoff">AI 작업 인계</button></div></div>`;
   const b = D.budget, money = D.money, act = D.ideas.filter((i) => i.status === "active");
   const scored = D.team.filter((t) => t.avg != null);
   const teamAvg = scored.length ? (scored.reduce((a, t) => a + t.avg, 0) / scored.length).toFixed(1) : "–";
   const errs = D.errors.length, conn = D.providers.filter((p) => p.connected).length;
+  const failed = (UPQ.items || []).filter(it => it.status === "failed").length;
   const wait = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length;
   const now = new Date();
   const todo = [
-    wait ? `<div class="todo tap" data-go="#upload"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</div>` : "",
-    errs ? `<div class="todo tap" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>문제 ${errs}건 — 자동으로 고치는 중</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</div>` : "",
+    failed ? `<div class="todo tap" data-go="#upload"><span class="dot bad"></span><div class="grow"><b>영상 업로드 오류 ${failed}건</b><span>원인 확인 · 이미 만든 영상은 그대로</span></div>${I("chev", "chev")}</div>` : "",
+    wait > failed ? `<div class="todo tap" data-go="#upload"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait-failed}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</div>` : "",
+    errs ? `<div class="todo tap" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>작업 오류 ${errs}건 — 원인 확인</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</div>` : "",
     D.progress && D.progress.blocker ? `<div class="todo tap" ${{ google: 'data-open="google"', scout: 'data-open="scout"', log: 'data-open="log"' }[D.progress.action] || 'data-go="#biz"'}><span class="dot warn"></span><div class="grow"><b>막힌 곳이 있어요</b><span class="clamp1">${esc(D.progress.blocker)}</span></div>${I("chev", "chev")}</div>` : "",
   ].join("");
   const big = (attr, icon, t, m) => `<button class="bigbtn" ${attr}><span class="ico">${I(icon)}</span><b>${t}</b><span>${m}</span></button>`;
   return `<div id="runbox">${runCard()}</div>
   <h1 class="page">오늘 자비스</h1>
   <p class="sub">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })} · ${ago(D.updated)} 갱신</p>
-  <div class="card status-card"><span class="dot big ${errs ? "bad" : conn ? "" : "warn"}"></span>
-    <div class="grow"><b>${errs ? "문제가 있지만 자동으로 고치는 중이에요" : conn ? "모두 정상이에요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 · 오늘 AI 비용 ${usd(b.today)} / 하루 ${usd(b.daily)}</span></div></div>
+  <div class="card status-card"><span class="dot big ${errs || failed ? "bad" : REFRESH_ERRORS.length ? "warn" : conn ? "" : "warn"}"></span>
+    <div class="grow"><b>${errs || failed || REFRESH_ERRORS.length ? "확인이 필요한 작업이 있어요" : conn ? "현재 기록에 오류가 없어요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 · 오늘 AI 비용 ${usd(b.today)} / 하루 ${usd(b.daily)}</span></div></div>
   ${todo ? `<div class="section-title"><h2>지금 확인할 것</h2></div><div class="card todo-card">${todo}</div>` : ""}
   <div class="section-title"><h2>자주 쓰는 것</h2></div>
   <div class="bigs">
@@ -366,6 +403,8 @@ function viewHome() {
     ${big('data-go="#story"', "story", "드라마 만들기", "회차형 AI 드라마")}
     ${big('data-go="#upload"', "upload", "영상 올리기", wait ? `올릴 영상 ${wait}편` : "확인하고 올리기")}
     ${big('data-go="#videos"', "play", "영상 보기", "아직 안 올린 영상")}
+    ${big('data-go="#handoff"', "flow", "AI 작업 인계", "Claude 중단 시 이어받기")}
+    ${big('data-go="#pc"', "pc", "PC 영상공장", "렌더·원격 실행")}
     ${big('data-open="log"', "money", "매출 기록", "번 돈·쓴 돈 적기")}
   </div>
   <div class="section-title"><h2>숫자 한눈에</h2></div>
@@ -400,6 +439,23 @@ function viewHome() {
 }
 
 /* ───────── 화면: 더보기 (큰 타일 메뉴) ───────── */
+function viewHandoff() {
+  const j = HANDOFF;
+  const jobs = j ? Object.entries(j.jobs || {}) : [];
+  const stats = {done: 0, taken: 0, failed: 0, todo: 0, blocked: 0, unreviewed: 0};
+  jobs.forEach(([,v]) => { stats[v.status] = (stats[v.status] || 0) + 1; });
+  const label = {done:"검수 완료", taken:"인계 완료", failed:"실패", todo:"대기", blocked:"연결 차단", unreviewed:"검수 대기"};
+  return `<h1 class="page">AI 작업 인계</h1><p class="sub">Claude 한도와 별개로 기존 작업 인계 상태를 확인해요.</p>
+  ${j ? `<div class="kpis">
+    <div class="card kpi"><div class="lbl">검수 완료</div><div class="num">${stats.done}</div></div>
+    <div class="card kpi"><div class="lbl">실패·차단</div><div class="num neg">${stats.failed+stats.blocked}</div></div>
+    <div class="card kpi"><div class="lbl">대기·검수 전</div><div class="num">${stats.todo+stats.unreviewed}</div></div>
+    <div class="card kpi"><div class="lbl">Claude 마지막 인계 기록</div><div class="m">${esc(j.beat ? ago(j.beat) : "기록 없음")}</div></div>
+  </div><div class="card">${jobs.length ? jobs.map(([id,v])=>`<div class="row"><div class="grow"><div class="t">${esc(id)}</div><div class="m">${esc(v.ai || "담당 미정")} · ${v.tries || 0}회${v.reviewer ? " · 검수 "+esc(v.reviewer) : ""}</div></div><span class="pill ${v.status==="failed"||v.status==="blocked"?"bad":v.status==="done"?"ok":"candidate"}">${esc(label[v.status] || v.status)}</span></div>`).join("") : "<p>등록된 인계 작업이 없어요.</p>"}</div>` : '<div class="card alert"><b>인계 상태를 확인하지 못했어요</b><p class="m">작업이 없다는 의미가 아닙니다. 새로고침 후 다시 확인해 주세요.</p></div>'}
+  <div class="card"><b>영상 제작 이어서 진행</b><p class="m">승인된 원본 소스·대본과 음성이 준비된 작업은 기존 PC 렌더 환경에서 계속 제작할 수 있어요. 이 인계 목록은 영상 렌더 진행률이나 실제 Claude 잔여량이 아닙니다.</p><div class="btns"><button class="btn" data-go="#pc">PC 영상공장</button><button class="btn ghost" data-go="#make">영상 제작</button></div><p class="note">AI 없이 준비된 몸 상식 과학 편을 처리하는 <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-body-20261226/factory/OFFLINE.md" target="_blank" rel="noopener">오프라인 제작 가이드</a>도 확인할 수 있어요.</p></div>
+  <div class="btns"><button class="btn ghost" data-reload="1">상태 새로고침</button><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/actions/workflows/handoff.yml">인계 실행 로그</a></div>
+  <p class="note">앱에서는 인계 작업 이름·상태만 조회해요. 암호화된 원문이나 키를 공개하지 않습니다.</p>`;
+}
 function viewMoreHub() {
   const tiles = GROUPS.find((g) => g.id === "more").pages.slice(1);
   const tile = (attr, icon, t, m) => `<a class="tile" ${attr}><span class="ico">${I(icon)}</span><b>${t}</b><span>${m}</span></a>`;
@@ -521,12 +577,12 @@ function viewMake() {
   const S = D.studio || {}, av = S.ai_video || {}, L = S.last;
   const chip = (ok, on, off, open) => `<span class="pill ${ok ? "ok" : "candidate"} ${!ok && open ? "tap" : ""}" ${!ok && open ? `data-open="${open}"` : ""}>${ok ? "✓ " + on : "✗ " + off}</span>`;
   const li = L ? (D.commands || []).findIndex((c) => c.ts === L.ts) : -1;
-  return `<div id="runbox">${runCard()}</div><h1 class="page">영상 만들기</h1><p class="sub">${esc(S.channel || "")} · 매일 아침 ${S.per_day || 1}개는 알아서 만들어져요</p>
+  return `<div id="runbox">${runCard()}</div><h1 class="page">영상 만들기</h1><p class="sub">${esc(S.channel || "")} · 설정된 목표: 하루 ${S.per_day || 1}개 · 실제 결과는 아래 기록에서 확인</p>
   <div class="section-title"><h2>1. 정보 쇼츠 만들기</h2></div>
   <div class="card"><div class="field" style="margin-top:0"><label>주제 (비우면 AI가 인기 영상 분석해서 골라요)</label>
     <input id="vTopic" maxlength="120" placeholder="예: AI한테 내 하루 일정 짜달라 했더니"></div>
     <div class="btns"><button class="btn ghost" id="vTest">비공개로 시험</button><button class="btn" id="vMake">만들기</button></div>
-    <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·음악·자막 → 업로드 · 약 5분 · 끝나면 ‘영상 보기’에 떠요</div></div>
+    <div class="m" style="margin-top:8px">대본 → 훅 채점 → 표지 문구 → 영상·자막 → 업로드 시도 · 실행 결과는 단계별로 확인하세요.</div></div>
   <div class="section-title"><h2>2. 다큐 영상 만들기</h2></div>
   <div class="card"><div class="t">시네마틱 다큐 (얼굴 없는 채널)</div>
     <div class="m">주제 한 줄 → AI 대본·한국어 음성 → 카메라가 카드 보드를 훑는 영상 + 효과음·자막 · 사진·유료 API 없음 · 약 5~10분 · 끝나면 ‘영상 보기’에 떠요(업로드는 안 함)</div>
@@ -688,17 +744,15 @@ document.addEventListener("change", (e) => { if (e.target.dataset && e.target.da
 
 /* ───────── 화면: 영상 올리기 ───────── */
 function viewUpload() {
-  if (D.empty) return `<div class="skeleton"></div>`;
   return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${upQueueBlock()}`;
 }
 /* ───────── 화면: 영상 확인 ───────── */
-function viewVideos() {  // 아직 안 올린 영상만 (올라간 영상은 화면에서만 숨김 · 파일·유튜브는 그대로)
-  if (D.empty) return `<div class="skeleton"></div>`;
+function viewVideos() {  // 대기열은 대시보드와 별도로 조회
   const norm = (t) => String(t || "").replace(/\s+/g, "").toLowerCase();
   const upped = new Set([...(D.videos || []).map((v) => norm(v.title)), ...(UPQ.items || []).filter((i) => i.status === "uploaded").map((i) => norm(i.title_edit || i.title))]);
   const wait = (UPQ.items || []).filter((i) => i.status !== "uploaded");
   const pv = (D.previews || []).filter((p) => !upped.has(norm(p.title)));
-  const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 다시 올리기" };
+  const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 원인 확인" };
   return `<h1 class="page">영상 보기</h1><p class="sub">아직 안 올린 영상만 보여요 · 누르면 바로 재생</p>
   ${wait.length ? `<div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><a href="#upload">올리기 화면으로</a></div>
     ${folders(wait, (it) => `<a class="vcard tap" role="button" data-upq="${esc(it.id)}">
@@ -716,6 +770,24 @@ function viewVideos() {  // 아직 안 올린 영상만 (올라간 영상은 화
 
 /* ───────── 영상 올리기 대기열: 영상마다 민님이 '올리기'를 눌러야만 올라감 ───────── */
 const UPST = { ready: ["올릴 차례", "warn"], uploading: ["올리는 중", "warn"], uploaded: ["올림", ""], failed: ["실패", "bad"] };
+function cleanUploadDesc(value) {
+  const input = String(value || "");
+  const normalized = input.replace(/->/g, "→").replace(/<-/g, "←").replace(/</g, "‹").replace(/>/g, "›");
+  const enc = new TextEncoder();
+  if (enc.encode(normalized).length <= 5000) return normalized;
+  let out = "", bytes = 0;
+  for (const c of normalized) { const n=enc.encode(c).length; if (bytes+n>5000) break; out+=c; bytes+=n; }
+  return out.trimEnd();
+}
+function upIssue(it) {
+  const err = String(it.error || "");
+  if (/uploadLimit|exceeded the number of videos|업로드 한도/i.test(err)) return ["채널 업로드 한도", "채널 한도가 풀린 뒤 다시 올려 주세요."];
+  if (/invalid.*description|invalidDe|설명란/i.test(err) || cleanUploadDesc(it.description) !== String(it.description || "")) return ["설명란 형식", "업로드 전 교정된 설명을 확인하세요."];
+  if (/연결 키|로그인 갱신|unauthorized|invalid_grant/i.test(err)) return ["채널 연결", "채널 연결 상태를 확인하세요."];
+  if (/영상 파일|download/i.test(err)) return ["영상 파일", "원본 파일 접근 상태를 확인하세요."];
+  return ["실행 실패", "기록을 열어 원인을 확인하세요."];
+}
+
 const upItem = (id) => (UPQ.items || []).find((i) => i.id === id);
 const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperCase()];
 const upLinked = (key) => SECRETS ? upSecretFor(key).some((n) => SECRETS[n]) : null;  // null = 확인 못 함(토큰 권한)
@@ -768,13 +840,20 @@ function upQueueBlock() {
       ${it.thumb_url ? `<img src="${esc(it.thumb_url)}" alt="" loading="lazy" style="width:54px;height:96px;object-fit:cover;border-radius:8px">` : ""}
       <div class="grow"><div class="t clamp2">${esc(it.title_edit || it.title)}</div>
       <div class="m"><span class="dot ${dot}"></span>${lb} · ${esc(seriesName(it.source))}</div>
-      ${it.status === "failed" && it.error ? `<div class="m" style="color:var(--bad,#d33)">${esc(it.error)}</div>` : ""}
+      ${it.status === "failed" ? `<div class="m" style="color:var(--bad,#d33)"><b>${esc(upIssue(it)[0])}</b> · ${esc(upIssue(it)[1])}</div>${it.error ? `<details><summary class="m">실패 기록</summary><div class="m wrap">${esc(it.error)}</div></details>` : ""}` : cleanUploadDesc(it.description) !== String(it.description || "") ? '<span class="pill candidate">설명란 교정 필요</span>' : ""}
       ${it.status === "failed" && /연결 키/.test(it.error || "") ? `<button class="btn small" style="margin-top:6px" data-ytc="${esc(it.channel || chOf(it))}">폰으로 채널 연결</button>` : ""}
       ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
       ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
-  return `<div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><button data-upbuild="1">새로고침</button></div>
-    ${wait.length ? folders(wait, card, "up") : `<div class="card"><div class="m">올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요.</div></div>`}
+  const fail = wait.filter(i=>i.status==="failed"), ready=wait.filter(i=>i.status==="ready"), running=wait.filter(i=>i.status==="uploading");
+  const other=wait.filter(i=>!["failed","ready","uploading"].includes(i.status));
+  return `<div class="kpis"><div class="card kpi"><div class="lbl">업로드 대기</div><div class="num">${ready.length}</div></div><div class="card kpi"><div class="lbl">실패</div><div class="num neg">${fail.length}</div></div><div class="card kpi"><div class="lbl">올리는 중</div><div class="num">${running.length}</div></div><div class="card kpi"><div class="lbl">업로드 기록</div><div class="num">${done.length}</div></div></div>
+  <div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><button data-upbuild="1">대기열 갱신</button></div>
+  ${fail.length ? `<div class="section-title"><h2>먼저 확인할 실패 ${fail.length}편</h2></div><div class="chips failure-summary">${Object.entries(fail.reduce((a,i)=>{ const k=upIssue(i)[0];a[k]=(a[k]||0)+1;return a;},{})).map(([k,v])=>`<span class="pill bad">${esc(k)} ${v}편</span>`).join("")}</div>${folders(fail,card,"up-fail")}` : ""}
+  ${ready.length ? `<div class="section-title"><h2>제작 완료 · 업로드 대기 ${ready.length}편</h2></div>${folders(ready,card,"up-ready")}` : ""}
+  ${running.length ? `<div class="section-title"><h2>전송 중 ${running.length}편</h2></div>${folders(running,card,"up-running")}` : ""}
+  ${other.length ? folders(other,card,"up-other") : ""}
+  ${!wait.length ? `<div class="card"><div class="m">${REFRESH_ERRORS.includes("영상 대기열") ? "대기열을 확인하지 못했어요." : "올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요."}</div></div>` : ""}
     <p class="sub"><a href="#" data-uphelp="1">채널 연결하는 법</a></p>`;
 }
 function upSheet(id) {
@@ -785,7 +864,9 @@ function upSheet(id) {
   return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
   <div class="field"><label>제목</label><input id="upTitle" maxlength="100" value="${esc(it.title_edit || it.title)}"></div>
-  <div class="field"><label>설명</label><div class="card md" style="max-height:160px;overflow:auto;white-space:pre-wrap">${esc(it.description || "(없음)")}</div></div>
+  <div class="field"><label>설명 · ${new TextEncoder().encode(cleanUploadDesc(it.description)).length} / 5000바이트</label>
+    ${cleanUploadDesc(it.description) !== String(it.description || "") ? '<p class="note">유튜브 제한에 맞게 금지 기호를 바꾸고 길이를 줄였어요. 아래 설명으로 업로드됩니다.</p>' : ""}
+    <div class="card md" style="max-height:160px;overflow:auto;white-space:pre-wrap">${esc(cleanUploadDesc(it.description) || "(없음)")}</div></div>
   <div class="field"><label>태그</label><div class="m">${(it.tags || []).map((t) => "#" + esc(t)).join(" ") || "(없음)"}</div></div>
   <div class="field"><label>설정</label><div class="m">공개 · 아동용 아님 · AI 제작 표시 켬</div></div>
   <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">채널 목록이 없어요</span>'}</div></div>
@@ -912,7 +993,7 @@ async function upGo(id) {
 }
 async function upShare(id) {
   const it = upItem(id), b = $("#upShare"); if (!it) return;
-  const text = `${it.title_edit || it.title}\n\n${it.description || ""}`;
+  const text = `${it.title_edit || it.title}\n\n${cleanUploadDesc(it.description)}`;
   try { await navigator.clipboard.writeText(text); } catch { /* 복사 불가 */ }
   if (UPSHARE && UPSHARE.id === id) {
     if (navigator.canShare && navigator.canShare({ files: [UPSHARE.file] })) {
@@ -977,11 +1058,11 @@ function viewPipes() {
 }
 
 /* ───────── 화면: 도구 (PC 원격 · 모든 서비스) ───────── */
-const backMore = `<a class="back" href="#more">${I("chev", "flip")} 더보기</a>`;
+const backMore = `<a class="back" href="#handoff">${I("chev", "flip")} AI·작업</a>`;
 const item = (attr, ico, t, m, tail = I("chev", "chev")) => `<div class="row tap" ${attr}><div class="score ic">${I(ico)}</div>
   <div class="grow"><div class="t">${t}</div><div class="m">${m}</div></div>${tail}</div>`;
 function viewPc() {
-  return `${backMore}<h1 class="page">내 PC로 보내기</h1><p class="sub">${PC() ? "이 PC에서 바로 실행돼요" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : "없음"}`}</p>
+  return `${backMore}<h1 class="page">내 PC로 보내기</h1><p class="sub">${PC() ? "이 PC에서 바로 실행돼요" : `폰 → PC 원격 · PC 마지막 응답 ${PCT.seen ? ago(PCT.seen) : PC_READ_FAILED ? "확인 불가" : "기록 없음"}`}</p>
   <div class="cols"><div class="col"><div class="card">
     ${item('data-pc="render" data-label="PC 영상공장 렌더"', "fac", "영상공장 대기열 렌더", "앱에서 넣은 공포·뉴스·다큐를 PC에서 만들기")}
     ${item('data-pc="insta" data-label="인스타 저장소 확인"', "inbox", "인스타 저장소 확인", "PC의 로그인된 브라우저로 저장 컬렉션 읽고 도구 판정")}
@@ -999,7 +1080,7 @@ function viewPc() {
   </div></div>`;
 }
 function viewServices() {
-  return `${backMore}<h1 class="page">바로가기</h1><p class="sub">자비스와 연결된 도구 · 설정 · 바로가기</p>
+  return `<a class="back" href="#more">${I("chev","flip")} 더보기</a><h1 class="page">바로가기</h1><p class="sub">자비스와 연결된 도구 · 설정 · 바로가기</p>
   <div class="cols"><div class="col"><div class="card">
     ${item('data-open="hubsearch"', "search", "통합 검색", "회사 스킬·프롬프트·에이전트 + skills.sh + 깃허브 + 웹을 한 번에")}
     ${item('data-open="keys"', "key", "키 도우미", "API 키 이름 복사 · 발급 링크 · 폰에서 바로 넣기")}
@@ -1227,7 +1308,7 @@ function paintChrome(pg) {
   $("#sideNav").innerHTML = GROUPS.map((g) => `<div class="nav-g">${g.pages.length > 1 ? `<div class="nav-h">${g.name}</div>` : ""}
     ${g.pages.filter(([id]) => id !== "more").map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === pg.group.id));
-  document.querySelectorAll(".tabs a").forEach((a) => { const g = GROUPS.find((x) => x.id === a.dataset.tab); if (g && pg.group.id !== g.id) a.href = "#" + (g.hub ? g.pages[0][0] : store.get("last_" + g.id) || g.pages[0][0]); });
+  document.querySelectorAll(".tabs a").forEach((a) => { const g = GROUPS.find((x) => x.id === a.dataset.tab); if (g && pg.group.id !== g.id) a.href = "#" + groupLanding(g); });
   store.set("last_" + pg.group.id, pg.id);
   const sub = pg.group.pages.length > 1 && !pg.group.hub ? `<div class="subnav-in">${pg.group.pages.map(([id, name]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${name}</a>`).join("")}</div>` : "";
   $("#subnav").innerHTML = sub; $("#subnav").hidden = !sub;
@@ -1291,10 +1372,11 @@ function render() {
   const quick = { "#cmd": commandSheet, "#google": googleSheet, "#keys": keysSheet };  // 홈 화면 아이콘 바로가기
   if (quick[hash]) { history.replaceState(null, "", "#home"); paintChrome(PAGE.home); $("#view").innerHTML = `<div class="view-enter">${viewHome()}</div>`; return openSheet(quick[hash]()); }
   const v = { upload: viewUpload, more: viewMoreHub, home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
-    biz: viewBiz, team: viewTeam, ai: viewAI, reports: viewReports }[pg.id] || viewHome;
+    biz: viewBiz, team: viewTeam, ai: viewAI, reports: viewReports, handoff: viewHandoff }[pg.id] || viewHome;
   const stale = D.app_version && D.app_version > APP_V
     ? `<button class="card tap update-card" id="appUpdate"><b id="appUpdate2">새 버전이 있어요</b><span class="m" style="display:block" id="appUpdate3">눌러서 최신 화면 받기 (키 등록 상태·새 기능 반영)</span></button>` : "";
-  $("#view").innerHTML = unemoji(`<div class="view-enter page-${pg.id}">${stale}${v()}</div>`);
+  const warning = REFRESH_ERRORS.length ? `<div class="card alert sync-alert"><b>일부 데이터 갱신 실패</b><p class="m">${esc(REFRESH_ERRORS.join(" · "))} · 마지막 정상 데이터를 유지하며 없는 데이터는 확인 불가로 표시합니다.</p><button class="btn small ghost" data-reload="1">다시 불러오기</button></div>` : "";
+  $("#view").innerHTML = unemoji(`<div class="view-enter page-${pg.id}">${stale}${warning}${v()}</div>`);
 }
 const KMC = {};
 async function kmongSheet(src = "kmong", head = "크몽 판매 글") {
@@ -1467,7 +1549,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") return closeSheet();
   if (!typing && $("#sheet").hidden && !e.ctrlKey && !e.metaKey && !e.altKey) {
     if (e.key === "/") { e.preventDefault(); return openPalette(); }
-    const n = +e.key; if (n >= 1 && n <= GROUPS.length) { const g = GROUPS[n - 1]; location.hash = "#" + (store.get("last_" + g.id) || g.pages[0][0]); }
+    const n = +e.key; if (n >= 1 && n <= GROUPS.length) { const g = GROUPS[n - 1]; location.hash = "#" + groupLanding(g); }
   }
 });
 document.addEventListener("input", (e) => { if (e.target.id === "palQ") { PAL.q = e.target.value; PAL.i = 0; paintPalette(); } });
@@ -1475,7 +1557,7 @@ $("#fab").onclick = () => openSheet(commandSheet());
 $("#cmdTop").onclick = () => openSheet(commandSheet());
 $("#searchBtn").onclick = () => openPalette();
 $("#settingsBtn").onclick = () => openSheet(settingsSheet());
-$("#refreshBtn").onclick = () => load();
+$("#refreshBtn").onclick = () => { load(); if(token()) pollRun(); };
 window.addEventListener("hashchange", () => { closeSheet(); closePalette(); window.scrollTo(0, 0); $("#view").scrollTop = 0; render(); });
 
 function applyTheme() {

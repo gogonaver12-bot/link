@@ -6,6 +6,8 @@ where python >nul 2>nul || (echo 파이썬이 없어요: https://www.python.org/
 if not exist .venv (python -m venv .venv)
 call .venv\Scripts\activate.bat
 python -m pip install -q -r requirements.txt
-git pull -q --rebase --autostash origin main 2>nul
+if errorlevel 1 echo [주의] 의존성 설치 실패 - 기존 환경으로 실행합니다.
+git pull --ff-only origin main
+if errorlevel 1 echo [주의] 앱 업데이트 실패 - 로컬 파일을 보존하고 기존 버전으로 실행합니다.
 python -m mother app
 pause

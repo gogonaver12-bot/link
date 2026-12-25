@@ -1,4 +1,5 @@
 name: mother-agent
+run-name: ${{ inputs.request_id && format('JARVIS {0}', inputs.request_id) || 'mother-agent' }}
 on:
   schedule:
     - cron: "43 21 * * *"      # 매일 06:43 KST 자동 운영
@@ -9,6 +10,9 @@ on:
         default: "daily"
       goal:
         description: "run 명령일 때 목표 (비우면 command만 실행)"
+        default: ""
+      request_id:
+        description: "앱 실행 추적 ID (선택)"
         default: ""
   push:
     paths: ["jarvis/jobs.json"]  # 작업큐에 추가하면 자동 처리
@@ -95,8 +99,12 @@ jobs:
           else python -c 'import os, shlex; from mother.__main__ import safe_main; safe_main(shlex.split(os.environ.get("CMD") or "daily"))'
           fi 2>&1 | tee out.txt | tee -a "$GITHUB_STEP_SUMMARY" || STATUS=$?
           python -m mother record "$STATUS" out.txt "${GOAL:-${CMD:-$EVENT}}" || true   # 앱에 명령 결과 표시
-          python -m mother export || true   # 휴대폰 앱 데이터 갱신
           exit $STATUS
+      - name: export dashboard
+        if: always()
+        run: |
+          python -m mother export
+          python -c 'import json; from pathlib import Path; d=json.loads(Path("data/dashboard.json").read_text(encoding="utf-8")); assert isinstance(d.get("errors"),list) and isinstance(d.get("providers"), list)'
       - name: save results
         if: always()   # 실패해도 에러 기록(data/errors.jsonl)은 저장
         run: |
@@ -105,5 +113,7 @@ jobs:
           git add -A -- $(ls -d data reports agents skills workspace pipelines shorts_factory stories app/previews .claude jarvis 2>/dev/null) || true
           git diff --cached --quiet || git commit -qm "mother: auto update $(date -u +%F)"
           for i in 1 2 3; do   # 다른 실행과 겹치면: 기록은 합치고(jsonl) 나머지는 이번 결과 우선
-            git pull --rebase -X theirs -q origin main && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }
+            git pull --rebase -X theirs -q origin main && git push -q && exit 0 || { git rebase --abort 2>/dev/null || true; sleep 5; }
           done
+          echo "::error::결과 저장 실패: 최신 main과 동기화 후 다시 시도해야 합니다"
+          exit 1

@@ -26,7 +26,7 @@ JOBS = {}
 PC_ACTIONS = {  # 앱 'PC 전용' 버튼 → 실제 명령 (mother 밖의 것은 여기서만 허용)
     "render": [sys.executable, str(ROOT / "tools" / "local_runner" / "run_local_jobs.py")],
     "insta": [sys.executable, "-m", "mother", "bisa", "인스타 저장소 확인"],
-    "update": ["git", "-C", str(ROOT), "pull", "-q", "--rebase", "--autostash", "origin", "main"],
+    "update": ["git", "-C", str(ROOT), "pull", "--ff-only", "origin", "main"],
 }
 
 
@@ -76,15 +76,22 @@ def command_args(text):
 def execute(args, label, jid):
     """실행 → (성공?, 출력). 폰 앱과 같은 '최근 명령 결과'에도 남김."""
     load_env()  # 방금 넣은 키도 바로 반영
-    r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=3600)
+    r = subprocess.run(args, cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace", timeout=3600, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     out = (r.stdout or "") + (("\n" + r.stderr[-1500:]) if r.returncode else "")
+    out = re.sub(r"(https?://)[^/\s@]+@", r"\1***@", out)
     tmp = ROOT / "data" / "cache" / f"pc-{jid}.txt"
     tmp.parent.mkdir(parents=True, exist_ok=True)
     tmp.write_text(out, encoding="utf-8")
-    subprocess.run([sys.executable, "-m", "mother", "record", str(r.returncode), str(tmp), label], cwd=ROOT, capture_output=True)
-    subprocess.run([sys.executable, "-m", "mother", "export"], cwd=ROOT, capture_output=True)
-    tmp.unlink(missing_ok=True)
-    return r.returncode == 0, out
+    try:
+        rec = subprocess.run([sys.executable, "-m", "mother", "record", str(r.returncode), str(tmp), label], cwd=ROOT, capture_output=True)
+        exp = subprocess.run([sys.executable, "-m", "mother", "export"], cwd=ROOT, capture_output=True)
+    finally:
+        tmp.unlink(missing_ok=True)
+    if rec.returncode:
+        out += f"\n최근 명령 기록 실패 (코드 {rec.returncode})"
+    if exp.returncode:
+        out += f"\n앱 데이터 갱신 실패 (코드 {exp.returncode}) — 영상 제작 자체와는 별개입니다."
+    return r.returncode == 0 and rec.returncode == 0 and exp.returncode == 0, out
 
 
 def _run(jid, args):
@@ -136,12 +143,56 @@ def add_task(action, command=""):
 
 
 def _git(*a):
-    return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)
+    return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, encoding="utf-8", errors="replace")
+
+
+def _git_ok(*args):
+    result = _git(*args)
+    if result.returncode:
+        raise RuntimeError(f"Git {args[0]} 실패 (코드 {result.returncode}) — PC 상태 확인 필요")
+    return result.stdout.strip()
+
+
+def _result_marker():
+    p = Path(_git_ok("rev-parse", "--git-path", "jarvis-pc-pending-result.json"))
+    return p if p.is_absolute() else ROOT / p
+
+
+def _retry_saved_result(marker):
+    if not marker.exists():
+        return
+    saved = json.loads(marker.read_text(encoding="utf-8"))
+    if _git_ok("rev-parse", "HEAD") != saved["head"]:
+        raise RuntimeError("미전송 결과 이후 로컬 커밋이 변경됨 — 원래 작업을 다시 실행하지 않고 보류")
+    for _ in range(3):
+        if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
+            marker.unlink()
+            return
+        # Only this known local result commit may be rebased. Never force push.
+        if _git_ok("log", "-1", "--format=%s") != saved["subject"]:
+            break
+        if _git_ok("status", "--porcelain", "--untracked-files=no"):
+            break
+        if _git("pull", "-q", "--rebase", "origin", "main").returncode:
+            break
+        if _git_ok("log", "-1", "--format=%s") != saved["subject"]:
+            # The identical commit may have been delivered in the meantime.
+            if _git("merge-base", "--is-ancestor", saved["head"], "origin/main").returncode == 0:
+                marker.unlink()
+                return
+            break
+        saved["head"] = _git_ok("rev-parse", "HEAD")
+        marker.write_text(json.dumps(saved), encoding="utf-8")
+    raise RuntimeError("결과 전송 실패 — 로컬 결과를 보존했고 다음 확인 때 전송만 재시도합니다")
 
 
 def poll_once():
-    """(PC) 최신 대기열을 받아 남은 일을 실행하고 결과를 올림. 처리한 개수를 돌려줌."""
-    _git("pull", "-q", "--rebase", "--autostash", "origin", "main")
+    """Fetch latest tasks; retry saved result transmission without rerendering."""
+    marker = _result_marker()
+    _retry_saved_result(marker)
+    _git_ok("pull", "-q", "--ff-only", "origin", "main")
+    if int(_git_ok("rev-list", "--count", "origin/main..HEAD") or "0"):
+        raise RuntimeError("PC에 미전송 로컬 커밋이 있음 — 자동 전송하지 않고 보류")
     d = _load()
     todo = [t for t in d["tasks"] if t["status"] == "pending"]
     if not todo:
@@ -156,12 +207,11 @@ def poll_once():
         t.update(status="done" if ok else "failed", result=out[-1500:], done=datetime.now().isoformat(timespec="seconds"))
         d["seen"] = t["done"]
         _save(d)
-    _git("add", "--", *[x for x in ("jarvis", "data", "reports", "app/previews") if (ROOT / x).exists()])
-    _git("commit", "-qm", f"pc: 폰에서 보낸 일 {len(todo)}개 처리")
-    for _ in range(3):
-        if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
-            break
-        _git("pull", "-q", "--rebase", "--autostash", "origin", "main")
+    _git_ok("add", "--", *[x for x in ("jarvis", "data", "reports", "app/previews") if (ROOT / x).exists()])
+    subject = "pc: 폰 작업 " + ",".join(t["id"] for t in todo)
+    _git_ok("commit", "-qm", subject)
+    marker.write_text(json.dumps({"head": _git_ok("rev-parse", "HEAD"), "subject": subject}), encoding="utf-8")
+    _retry_saved_result(marker)
     return len(todo)
 
 

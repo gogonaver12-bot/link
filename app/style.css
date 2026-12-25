@@ -198,7 +198,7 @@ button.pill { cursor: pointer; font-size: 12px; padding: 5px 10px; }
 .list-grid { display: grid; gap: 10px; }
 
 /* 폰: 아래 탭 */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr);
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
   padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 .tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--faint); font-size: 11px; padding: 5px 0; border-radius: 8px; }
 .tabs a svg { width: 22px; height: 22px; }
@@ -502,3 +502,15 @@ h1.page { font-size: 26px; }
 .folder-in > .up-card, .folder-in > .vgrid { margin-top: 10px; }
 .up-card { margin-top: 10px; }
 .up-card + .up-card { margin-top: 10px; }
+
+/* Mobile workflow-focused navigation */
+.tabs { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.tabs a { min-width:0; min-height:44px; }
+.tabs a span { font-size:11px; }
+.sync-alert p { margin:6px 0 10px; }
+.up-card details { margin-top:5px; }
+.up-card summary { cursor:pointer; }
+@media(max-width:380px){ .tabs a span { font-size:10px; } .tabs a svg {width:21px;height:21px} }
+
+.failure-summary { margin: 0 0 10px; gap:6px; }
+.page-handoff .kpi .m { overflow-wrap:anywhere; }
