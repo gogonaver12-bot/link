@@ -1,0 +1,113 @@
+{
+ "day": "20261224",
+ "res": {
+  "value": {
+   "count": 23,
+   "top": [
+    "솔브레인홀딩스",
+    "SK스퀘어",
+    "F&F",
+    "메가스터디교육",
+    "효성",
+    "대한조선",
+    "대웅",
+    "SOOP",
+    "기아",
+    "쿠쿠홀딩스"
+   ],
+   "overlapWithPicks": []
+  },
+  "growth": {
+   "count": 87,
+   "top": [
+    "한화비전",
+    "RFHIC",
+    "선익시스템",
+    "디아이",
+    "HD현대에너지솔루션",
+    "티엘비",
+    "원익IPS",
+    "고영",
+    "한화오션",
+    "티에프이"
+   ],
+   "overlapWithPicks": [
+    "셀트리온",
+    "한국콜마",
+    "SK이터닉스"
+   ]
+  },
+  "dividend": {
+   "count": 30,
+   "top": [
+    "서울보증보험",
+    "SOOP",
+    "메가스터디교육",
+    "한국기업평가",
+    "강원랜드",
+    "오리온홀딩스",
+    "제일기획",
+    "기아",
+    "미스토홀딩스",
+    "SNT홀딩스"
+   ],
+   "overlapWithPicks": [
+    "KT&G",
+    "KT"
+   ]
+  },
+  "trend": {
+   "count": 18,
+   "top": [
+    "엑시콘",
+    "안랩",
+    "삼성E&A",
+    "지니언스",
+    "코스맥스",
+    "가비아",
+    "케이아이엔엑스",
+    "한미사이언스",
+    "슈프리마",
+    "글로벌텍스프리"
+   ],
+   "overlapWithPicks": [
+    "HMM",
+    "삼성E&A",
+    "코스맥스"
+   ]
+  },
+  "calm": {
+   "count": 2,
+   "top": [
+    "강원랜드",
+    "오뚜기"
+   ],
+   "overlapWithPicks": []
+  }
+ },
+ "check": {
+  "n": 452,
+  "perMismatch": [],
+  "missing": {
+   "per": 95,
+   "pbr": 3,
+   "roe": 3,
+   "debt": 3,
+   "divYield": 146,
+   "revGrowth": 5,
+   "opGrowth": 88,
+   "opMargin": 4,
+   "mom": 5,
+   "vol": 5,
+   "nearHi": 5,
+   "frgn20": 0,
+   "mcapEok": 0,
+   "tvEok": 0,
+   "foreignRate": 0
+  },
+  "lastDays": {
+   "20261224": 452
+  },
+  "perOkRate": 1
+ }
+}
