@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:57:26+00:00",
+ "updated": "2026-12-25T19:27:11+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -1208,8 +1208,8 @@
    "privacy": "public",
    "status": "failed",
    "added": "2026-12-24T03:43:12+00:00",
-   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe",
-   "channel": "bodyscience"
+   "channel": "bodyscience",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
   },
   {
    "id": "body-bs16_cry_runny_nose",
