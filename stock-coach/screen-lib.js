@@ -36,10 +36,10 @@ function parseRule(text) {
 // 미리 정한 조건 묶음(이름, 쉬운 설명, 조건, 정렬)
 const PRESETS = [
   { id: 'value', name: '싸고 튼튼한 회사', desc: 'PER 12배 미만, PBR 1.5배 미만, ROE 10% 이상, 부채비율 100% 미만', rule: 'per>0, per<12, pbr<1.5, roe>=10, debt<100', sort: ['per', 1] },
-  { id: 'growth', name: '실적이 크게 는 회사', desc: '최근 결산 매출 10%↑, 영업이익 20%↑, 영업이익률 5% 이상', rule: 'revGrowth>=0.10, opGrowth>=0.20, opMargin>=5', sort: ['opGrowth', -1] },
+  { id: 'growth', name: '실적이 크게 는 회사', desc: '최근 결산 매출 10%↑, 영업이익 20%↑, 영업이익률 5% 이상', rule: 'revGrowth>=0.10, opGrowth>=0.20, opMargin>=5', sort: ['revGrowth', -1] },
   { id: 'dividend', name: '배당 많이 주는 회사', desc: '배당수익률 4% 이상, 부채비율 150% 미만, ROE 5% 이상', rule: 'divYield>=4, debt<150, roe>=5', sort: ['divYield', -1] },
   { id: 'trend', name: '오르는 흐름 + 외국인 매수', desc: '1년 오른 정도 플러스, 52주 고점의 90% 이상, 20일 외국인 순매수', rule: 'mom>0, nearHi>=0.9, frgn20>0', sort: ['mom', -1] },
-  { id: 'calm', name: '덜 흔들리는 큰 회사', desc: '시총 1조 이상, 하루 흔들림 1.5% 미만, 부채비율 150% 미만', rule: 'mcapEok>=10000, vol<0.015, debt<150', sort: ['vol', 1] },
+  { id: 'calm', name: '덜 흔들리는 큰 회사', desc: '시총 1조 이상, 하루 흔들림 2% 미만, 부채비율 150% 미만', rule: 'mcapEok>=10000, vol<0.02, debt<150', sort: ['vol', 1] },
 ];
 function screen(list, rule, sort, limit = 20) {
   const f = typeof rule === 'function' ? rule : parseRule(rule);
