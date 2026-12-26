@@ -1,0 +1,22 @@
+name: wallet-test
+on:
+  push:
+    branches: [claude-budget-test]
+permissions: { contents: write }
+jobs:
+  t:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt pytest && pip show anthropic | head -2
+      - name: tests
+        run: timeout 420 python -m pytest -q --durations=3 || true
+      - name: real ledger race
+        env:
+          LINK_BUDGET_TOKEN: ${{ github.token }}
+          PYTHONPATH: "."
+        run: python wallet_race.py
