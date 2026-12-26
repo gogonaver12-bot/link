@@ -49,7 +49,7 @@ jobs:
           pip install -q -r .claude/skills/cinematic-film/requirements.txt
       - name: run
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY || secrets.CLAUDE_API }}   # 다른 이름으로 저장해도 인식
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY || secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API }}   # 다른 이름으로 저장해도 인식
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API || secrets.GOOGLE_AI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
@@ -79,6 +79,7 @@ jobs:
           HF_API_KEY_SECRET: ${{ secrets.HF_API_KEY_SECRET }}
           GH_SEARCH_TOKEN: ${{ secrets.GH_SEARCH_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+          LINK_BUDGET_TOKEN: ${{ github.token }}   # 클로드 한 달 한도 장부(claude-budget 가지)용
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
           GOOGLE_OAUTH_REFRESH_TOKEN: ${{ secrets.GOOGLE_OAUTH_REFRESH_TOKEN }}

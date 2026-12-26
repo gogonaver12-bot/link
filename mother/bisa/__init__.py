@@ -126,7 +126,7 @@ class Ctx:
             return None
         try:
             r = llm.ask_json("worker", system, prompt, schema, agent=agent)
-            self.used.append("json:" + ("claude" if llm.has_claude() else "free-ai"))
+            self.used.append("json:" + ("claude" if llm.use_claude(agent) else "free-ai"))
             return r
         except llm.BudgetExceeded as e:
             self.notes.append(f"예산 한도 → 오프라인 방식 ({e})")

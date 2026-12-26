@@ -18,6 +18,10 @@
 - API 키가 필요하면 `mother/keys.py`(`keys.get("엔비디아")`)로 찾는다. Actions는 `toJSON(secrets)`로 링크 메인 Secrets 전부를 연다(새 키도 자동). 키 값은 출력·저장 금지, 기록엔 이름만(`data/keys_status.json`).
 - 다른 AI에게 코드·게임·자동화를 맡길 땐 `python -m mother code "할 일"` (계획·만들기·검사 서로 다른 AI, 한도 걸리면 다음 AI, 작업 방식은 `skills/claude-code-mindset.md`). Actions: `ai-agent.yml` 또는 `jarvis/agent_tasks/*.txt` 푸시. 앱: 명령 시트의 "클로드 코드처럼 만들기" 버튼.
 
+## 클로드 유료 키 (민님 지정 2026-12-26)
+- `CLAUDE_API_KEY`는 무거운 작업(`config.yaml`의 `claude.heavy`)만, 한 달 만 원 안에서만 쓴다. 가벼운 작업은 무료 키. Claude 호출은 반드시 `mother/llm.py`의 `call`·`ask_json`으로(`mother/wallet.py`가 부르기 전에 한도를 막음). 다른 곳에서 직접 부르지 않는다.
+- 장부는 `claude-budget` 가지 `ledger.json`. 지우거나 되돌리지 않는다(없으면 클로드를 아예 안 부름).
+
 ## 구조
 - `mother/` 마더 에이전트(CEO·팀·사업·AI 17종 라우터) · `agents/*.yaml` 팀 · `config.yaml` 설정
 - `shorts_factory/` 숏츠 자동 제작 · `jarvis/jobs.json` 작업큐 · `data/` 장부·평가·에러 · `reports/` 결과

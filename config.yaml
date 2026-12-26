@@ -9,14 +9,29 @@ effort:                    # low < medium < high  (낮을수록 토큰 절약)
   mother: medium
   worker: low
 
+# ── 클로드 유료 키는 여기 적은 무거운 작업만, 한 달 한도 안에서만 (민님 지정 2026-12-26) ──
+# 나머지는 전부 무료 AI. 한도에 닿거나 클로드가 안 되면 같은 일을 무료 AI가 이어서 함 (mother/wallet.py)
+claude:
+  monthly_krw: 10000       # 한 달 한도(원). 매달 1일(한국 시간) 새로 시작
+  krw_per_usd: 1600        # 계산용 환율. 실제(2026-12-26 약 1,337원)보다 높게 잡아 환율이 20% 올라도 안 넘게
+  fees: 1.13               # 부가세 10% + 해외 결제 수수료를 넉넉히 더한 배수
+  heavy:                   # 한 작품·한 결과물을 통째로 짜는 일만 (담당 이름, * 가능)
+    - mother               # 목표 하나를 팀 전체 계획으로 나누고 마지막에 검수
+    - coder-planner        # 게임·프로그램 만들기의 전체 설계
+    - shorts_writer        # 숏츠 대본
+    - story_writer         # AI 드라마 한 화 대본
+    - order_*              # 고객에게 납품할 글 통째로 쓰기
+    - bisa_lecture         # 강의 자료 통째로 짜기
+    - judge                # AI 대결 채점 (직접 눌렀을 때만)
+
 budget:
-  daily_usd: 3.0           # 하루 API 비용 상한 (넘으면 자동 정지)
+  daily_usd: 3.0           # 하루 유료 API 비용 상한 (넘으면 유료 AI 정지, 무료 AI는 계속)
   max_tool_turns: 6        # 에이전트 1회당 도구 반복 상한
   max_page_chars: 6000     # 크롤링 페이지당 글자 상한
   handoff_chars: 2500      # 다음 에이전트에 넘기는 요약 길이
   web_search_max_uses: 3   # 1회당 웹검색 횟수 상한
 
-# USD / 1M tokens : [input, output, cache_read]
+# USD / 1M tokens : [input, output, cache_read] — 공식 가격표 2026-12-26 확인. 여기 없는 모델은 클로드로 안 부름
 pricing_per_mtok:
   claude-opus-5-5: [4.0, 20.0, 0.20]
   claude-sonnet-5-5: [2.0, 10.0, 0.10]
@@ -55,7 +70,7 @@ agent_review:
 # free: 무료 등급 있음 / model: 비우면 목록에서 자동 선택 / prefer: 자동 선택 우선 키워드
 # price: [입력, 출력] USD/1M — 비용 장부용 추정치. 실제 요금은 각 사이트에서 확인 후 수정
 providers:
-  anthropic:  {key: ANTHROPIC_API_KEY, note: "Claude (마더·검수 담당, 최후 보루)"}
+  anthropic:  {key: ANTHROPIC_API_KEY, note: "Claude (무거운 작업만, 한 달 한도 안에서)"}
   gemini:     {base: "https://generativelanguage.googleapis.com/v1beta/openai", key: GEMINI_API_KEY, free: true, prefer: [flash-lite, flash], note: "aistudio.google.com 무료 키"}
   groq:       {base: "https://api.groq.com/openai/v1", key: GROQ_API_KEY, free: true, prefer: [gpt-oss-120b, llama-3.3-70b], note: "console.groq.com 무료 키"}
   cerebras:   {base: "https://api.cerebras.ai/v1", key: CEREBRAS_API_KEY, free: true, prefer: [gpt-oss, llama], note: "cloud.cerebras.ai 무료 키"}
@@ -75,7 +90,7 @@ providers:
   perplexity: {base: "https://api.perplexity.ai", key: PERPLEXITY_API_KEY, model: sonar, tools: false, price: [1.0, 1.0], note: "검색 내장 AI (도구 없는 작업만)"}
 
 routing:
-  # 실무팀(worker) 시도 순서: 무료 → 저렴 → Claude. 키 없는 AI는 자동 건너뜀
+  # 시도 순서. 가벼운 작업은 이 중 free: true 인 무료 AI만 씀(유료는 콕 집어 고를 때만). 키 없는 AI는 자동 건너뜀
   worker_order: [gemini, groq, cerebras, nvidia, openrouter, mistral, ollama, deepseek, qwen, upstage, meta, openai, xai, moonshot, together, clova]
   models_per_provider: 2   # AI별로 모델 2개까지 시도 (한도 초과 시 같은 AI의 다른 모델로)
   min_model_score: 5.5     # 평균 점수 미만 모델은 자동 탈락

@@ -106,6 +106,8 @@ def load(raw=None):
             continue
         _write_env(k, v.strip())
         opened.append(k)
+    if os.getenv("CLAUDE_API_KEY", "").strip():  # 민님이 새로 넣은 키가 우선 (옛 ANTHROPIC_API_KEY 가 남아 있어도)
+        _write_env("ANTHROPIC_API_KEY", os.environ["CLAUDE_API_KEY"].strip())
     for c, al in ALIASES.items():  # 다른 이름으로만 저장된 키 → 표준 이름으로도 열기
         if not os.getenv(c, "").strip():
             for a in al:

@@ -50,6 +50,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           ROUNDS: ${{ inputs.rounds || '3' }}
+          LINK_BUDGET_TOKEN: ${{ github.token }}   # 클로드 한 달 한도 장부(claude-budget 가지)용
         run: |
           set -o pipefail
           python -c 'import os; from mother import coder; t=open("/tmp/task.txt",encoding="utf-8").read(); r=coder.run(t, rounds=int(os.environ.get("ROUNDS","3"))); print(r); raise SystemExit(0 if r["pass"] else 3)' 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

@@ -32,8 +32,8 @@ def U(i=1000, o=500, cr=0):
 def test_cost_and_budget(monkeypatch):
     assert llm.cost_usd("claude-opus-5-5", U(1_000_000, 0)) == pytest.approx(4.0)
     store.append_jsonl("usage.jsonl", {"ts": store.now().isoformat(), "usd": 99})
-    with pytest.raises(llm.BudgetExceeded):
-        llm.call("worker", "s", [{"role": "user", "content": "x"}])
+    with pytest.raises(llm.ClaudeBlocked, match="오늘"):
+        llm.call("worker", "s", [{"role": "user", "content": "x"}], agent="mother")
 
 
 def test_tools_schema_and_sandbox(monkeypatch):
@@ -59,7 +59,7 @@ def test_agent_tool_loop(monkeypatch):
         return types.SimpleNamespace(stop_reason="end_turn", content=[types.SimpleNamespace(type="text", text="완료")])
 
     monkeypatch.setattr(llm, "call", fake_call)
-    assert agents.run("content_creator", "쇼츠 대본") == "완료"
+    assert agents._run_claude(agents.load("content_creator"), "쇼츠 대본", "claude-opus-5-5") == "완료"
     assert (store.WORKSPACE / "x.md").read_text(encoding="utf-8") == "대본"
     assert calls[1][-1]["content"][0]["type"] == "tool_result"
 
@@ -115,11 +115,11 @@ def test_routing_free_first_and_failover(monkeypatch):
     monkeypatch.setattr(providers, "_alive", {"ollama": False})
     monkeypatch.setattr(providers, "pick_models", lambda p, n=1: [{"gemini": "g-flash", "groq": "llama"}.get(p, "claude-opus-5-5")])
     order = providers.candidates({"tier": "worker", "tools": ["save_file"]})
-    assert order[:2] == [("gemini", "g-flash"), ("groq", "llama")] and order[-1][0] == "anthropic"
-    # 웹검색 필요 + 구글키 없음 → Claude만
-    assert [p for p, _ in providers.candidates({"tier": "worker", "tools": ["web_search"]})] == ["anthropic"]
-    # 마더는 항상 Claude
-    assert providers.candidates({"tier": "mother"}) == [("anthropic", "claude-opus-5-5")]
+    free = [("gemini", "g-flash"), ("groq", "llama")]
+    assert order == free  # 가벼운 작업은 무료 AI만
+    assert providers.candidates({"name": "researcher", "tier": "worker", "tools": ["web_search"]}) == free
+    # 무거운 작업만 Claude 먼저, 뒤에는 무료 AI가 대기
+    assert providers.candidates({"name": "mother", "tier": "mother"}) == [("anthropic", "claude-opus-5-5")] + free
     # 저성과 모델 탈락
     for _ in range(3):
         providers.record_score("gemini:g-flash", 3)
@@ -439,7 +439,11 @@ def test_claude_out_of_credit_falls_back_to_free_ai(monkeypatch):
     monkeypatch.setattr(llm, "_client", C)
     monkeypatch.setattr(llm, "_claude_down", None)
     monkeypatch.setattr(providers, "json_complete", lambda *a, **k: {"ok": True})
-    assert llm.ask_json("mother", "s", "p", {"type": "object"}) == {"ok": True}
+    monkeypatch.setattr(llm.wallet, "reserve", lambda usd, agent: ("m", "id", usd))
+    freed = []
+    monkeypatch.setattr(llm.wallet, "settle", lambda t, usd: freed.append(usd))
+    assert llm.ask_json("mother", "s", "p", {"type": "object"}, agent="mother") == {"ok": True}
+    assert freed == [0]  # 안 받아 준 요청은 돈이 안 나감
     assert not llm.has_claude()  # 이번 실행 동안 Claude 건너뜀
     monkeypatch.setattr(llm, "_claude_down", None)
 

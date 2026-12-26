@@ -30,7 +30,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 오더 실행
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY || secrets.CLAUDE_API }}
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY || secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API }}
+          LINK_BUDGET_TOKEN: ${{ github.token }}   # 클로드 한 달 한도 장부(claude-budget 가지)용
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API || secrets.GOOGLE_AI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}

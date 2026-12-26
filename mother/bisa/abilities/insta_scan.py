@@ -56,7 +56,8 @@ def run(ctx):
            "--disallowedTools", "PowerShell,NotebookEdit"]
     try:
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", cwd=ctx.out, timeout=3600)
+                           errors="replace", cwd=ctx.out, timeout=3600,
+                           env={k: v for k, v in os.environ.items() if not k.startswith(("ANTHROPIC_", "CLAUDE_API"))})  # 구독 로그인만 사용(API 돈 안 나가게)
         text = (p.stdout or "").strip() or f"(답 없음) {(p.stderr or '')[-500:]}"
     except subprocess.TimeoutExpired:
         text = "1시간 안에 끝나지 않아 멈췄어요. 저장소에 새 게시물이 많으면 나눠서 다시 실행하세요."

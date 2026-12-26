@@ -57,7 +57,7 @@ Claude · Gemini · Groq · Cerebras · OpenRouter · Mistral · Ollama(내 PC) 
 - 하루 예산 상한(`config.yaml` → `budget.daily_usd`), 넘으면 자동 정지 · 비용 장부 `data/usage.jsonl`
 - 프롬프트 캐싱(반복 입력 ~90% 할인) · 크롤/검색 결과 디스크 캐시 · 팀 간 전달은 요약만
 - 실무팀은 낮은 effort, 키 없는 도구 자동 제외, 검색·크롤은 LLM 없이도 실행
-- 무료 AI 키 1개만 넣어도 실무팀 비용 대부분 0원 · Claude 실무팀을 더 아끼려면 `models.worker: claude-haiku-5-5`
+- 가벼운 작업은 전부 무료 AI. Claude(유료 키)는 `config.yaml`의 `claude.heavy`에 적은 무거운 작업만, 한 달 `claude.monthly_krw`원 안에서만 쓰고 넘으면 무료 AI가 이어받음 (장부: `claude-budget` 가지)
 
 ## 6. 수익 판정 규칙 (`config.yaml → business`)
 - 채점: 수요 25% · 경쟁 15% · 초기비용 15% · 수익속도 20% · 확장성 15% · 리스크 10% → 65점 이상만 실행

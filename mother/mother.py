@@ -45,7 +45,7 @@ def run(goal):
     lessons = (store.DATA / "lessons.md").read_text(encoding="utf-8")[-1500:] \
         if (store.DATA / "lessons.md").exists() else "없음"
     plan = llm.ask_json("mother", _ceo(),
-                        f"목표: {goal}\n\n현재 팀:\n{team_list()}\n\n과거 교훈:\n{lessons}", PLAN_SCHEMA)
+                        f"목표: {goal}\n\n현재 팀:\n{team_list()}\n\n과거 교훈:\n{lessons}", PLAN_SCHEMA, agent="mother")
 
     for na in plan["new_agents"]:  # 자동 채용
         n = re.sub(r"[^a-z0-9_]", "_", na["name"].lower())
@@ -68,7 +68,7 @@ def run(goal):
 
     body = "\n\n".join(f"### {n} — {t}\n{o}" for n, t, o in outputs)
     review = llm.ask_json("mother", _ceo() + " 지금은 검수자로서 각 팀 결과를 냉정하게 채점한다.",
-                          f"목표: {goal}\n\n결과:\n{body[:12000]}", REVIEW_SCHEMA)
+                          f"목표: {goal}\n\n결과:\n{body[:12000]}", REVIEW_SCHEMA, agent="mother")
     for s in review["scores"]:
         mid = agents.last_model.get(s["agent"])
         store.append_jsonl("scores.jsonl", {"ts": store.now().isoformat(timespec="seconds"), "model": mid, **s})

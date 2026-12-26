@@ -46,7 +46,7 @@ class Seat:
         if p in Seat.dead or p not in providers.cfgp():
             return False
         if p == "anthropic":
-            return (not self.needs_tools) and llm.has_claude()
+            return (not self.needs_tools) and llm.use_claude(f"coder-{self.role}")
         if self.needs_tools and not providers.cfgp()[p].get("tools", True):
             return False
         return providers.available(p)
@@ -83,6 +83,8 @@ class Seat:
                     sys_ = "\n".join(m["content"] for m in messages if m["role"] == "system")
                     rest = [{"role": m["role"], "content": m["content"]} for m in messages if m["role"] in ("user", "assistant")]
                     r = llm.call("worker", sys_, rest, agent=f"coder-{self.role}", model=self.m, max_tokens=max_tokens or 8000)
+                    if r.stop_reason == "refusal" or not llm.text_of(r):
+                        raise providers.ProviderError("거절됐거나 빈 답")
                     return {"role": "assistant", "content": llm.text_of(r)}
                 body = {"model": self.m, "messages": messages}
                 if tools:

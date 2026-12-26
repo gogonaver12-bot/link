@@ -1,7 +1,7 @@
 """모든 AI 통합 라우터 (jarvis-ai-hub 방식 계승).
 
 - 키만 넣으면 자동 연결: OpenAI 호환 방식이라 config.yaml 에 한 줄로 새 AI 추가
-- 무료 AI 우선 → 실패/한도 초과 시 다음 AI로 자동 전환 → 마지막은 Claude
+- 가벼운 작업은 무료 AI만(실패/한도 초과 시 다음 무료 AI). 무거운 작업(config claude.heavy)만 Claude 먼저 → 안 되면 무료 AI
 - 모델 이름을 몰라도 /models 목록에서 가벼운 대화 모델을 자동 선택(모델 단종 대비)
 - 평가 점수가 낮은 모델은 자동 탈락(라우팅 제외)
 """
@@ -10,7 +10,7 @@ import os
 
 import requests
 
-from . import keys, llm, store, tools
+from . import keys, llm, store, tools, wallet
 
 NOT_FOR_CHAT = ("whisper", "tts", "audio", "realtime", "guard", "safety", "embed", "moderation", "transcribe",
                 "image", "vision-only", "search-preview", "dall", "sora", "veo", "imagen", "rerank", "ocr",
@@ -37,7 +37,7 @@ def available(p):
     if not c:
         return False
     if p == "anthropic":
-        return True  # 최후 보루
+        return True
     if c.get("key"):
         return bool(_key(p))
     if p not in _alive:  # 키 없는 로컬(Ollama 등)은 실제 접속 확인
@@ -127,37 +127,31 @@ def record_score(model_id, score, note="", source="review"):
 
 # ───────────────────────── 라우팅 ─────────────────────────
 def candidates(spec):
-    """에이전트 명세 → 시도할 (provider, model) 순서. 마지막은 항상 Claude."""
+    """에이전트 명세 → 시도할 (provider, model) 순서. 무거운 담당(spec["name"])만 맨 앞에 Claude, 나머지는 무료 AI만."""
     want = spec.get("model", "auto")
-    has_google = bool(os.getenv("GOOGLE_API_KEY") and os.getenv("GOOGLE_CSE_ID"))
-    if spec.get("tier") == "mother":
-        order = ["anthropic"]
-    elif want != "auto":
+    if want.startswith("anthropic:"):
+        claude_model, want = want.split(":", 1)[1], "auto"
+    else:
+        claude_model = store.cfg()["models"]["mother" if spec.get("tier") == "mother" else "worker"]
+    if want != "auto":
         order = [want.split(":", 1)[0]]
     else:
         order = store.cfg()["routing"]["worker_order"]
     out = []
     for p in order:
-        if p == "anthropic" or not available(p):
-            continue
-        c = cfgp()[p]
+        c = cfgp().get(p) or {}
+        if p == "anthropic" or not available(p) or (want == "auto" and not c.get("free")):
+            continue  # 유료 AI는 콕 집어 고를 때만
         if spec.get("tools") and not c.get("tools", True):
             continue  # 도구 호출 미지원 AI
-        if "web_search" in spec.get("tools", []) and not has_google and llm.has_claude():
-            continue  # 웹검색이 필요한데 구글 키 없음 → Claude 웹검색 사용 (Claude 없으면 크롤링으로 대체)
         try:
             ms = [want.split(":", 1)[1]] if want.startswith(p + ":") else \
                 pick_models(p, store.cfg()["routing"].get("models_per_provider", 2))
         except ProviderError:
             continue
         out += [(p, m) for m in ms if not demoted(f"{p}:{m}")]
-    if not llm.has_claude():
-        return out
-    if want.startswith("anthropic:"):
-        last = want.split(":", 1)[1]
-    else:
-        last = store.cfg()["models"]["mother" if spec.get("tier") == "mother" else "worker"]
-    out.append(("anthropic", last))
+    if llm.use_claude(spec.get("name")) and "web_search" not in spec.get("tools", []):
+        out.insert(0, ("anthropic", claude_model))
     return out
 
 
@@ -178,8 +172,8 @@ def _log(p, model, agent, u):
 
 def run_openai(p, model, system, user, tool_names=(), agent="worker", max_turns=None, timeout=120):
     """OpenAI 호환 AI의 도구 루프."""
-    if store.spend_on() >= store.cfg()["budget"]["daily_usd"]:
-        raise llm.BudgetExceeded("오늘 예산 소진")
+    if not cfgp()[p].get("free") and store.spend_on() >= store.cfg()["budget"]["daily_usd"]:
+        raise llm.BudgetExceeded("오늘 예산 소진")  # 무료 AI는 돈이 안 드니 계속
     max_turns = max_turns or store.cfg()["budget"]["max_tool_turns"]
     tdefs = _openai_tools(list(tool_names), bool(os.getenv("GOOGLE_API_KEY") and os.getenv("GOOGLE_CSE_ID")))
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -207,8 +201,8 @@ def run_openai(p, model, system, user, tool_names=(), agent="worker", max_turns=
 
 
 def complete(prompt, system="간결하게 답하라.", agent="worker", spec=None):
-    """단발 질문을 가장 싼 사용 가능 AI에 → 실패 시 다음 AI. 반환: (text, 'provider:model')."""
-    spec = spec or {"tier": "worker", "tools": []}
+    """단발 질문: 무료 AI에(무거운 담당은 Claude 먼저) → 실패 시 다음 AI. 반환: (text, 'provider:model')."""
+    spec = {**(spec or {"tier": "worker", "tools": []}), "name": agent}
     key = "ask:" + json.dumps([prompt, system, spec.get("tier"), spec.get("model", "auto")], ensure_ascii=False)
     hit = tools._peek(key, 24)
     if hit:  # 같은 질문은 24시간 동안 캐시 답변 (토큰 0)
@@ -219,6 +213,8 @@ def complete(prompt, system="간결하게 답하라.", agent="worker", spec=None
             if p == "anthropic":
                 tier = "mother" if spec.get("tier") == "mother" else "worker"
                 r = llm.call(tier, system, [{"role": "user", "content": prompt}], agent=agent, model=m)
+                if r.stop_reason == "refusal" or not llm.text_of(r):
+                    raise ProviderError("거절됐거나 빈 답")
                 res = (llm.text_of(r), f"anthropic:{r.model}")
             else:
                 res = (run_openai(p, m, system, prompt, agent=agent, max_turns=1), f"{p}:{m}")
@@ -304,9 +300,8 @@ def check_all():
             if not (os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")):
                 continue
             try:
-                llm.client().messages.create(model=store.cfg()["models"]["worker"], max_tokens=16,
-                                             messages=[{"role": "user", "content": "OK"}])
-                out.append("✅ Claude: 정상")
+                llm.client().models.retrieve(store.cfg()["models"]["worker"])  # 돈 안 드는 확인(글은 안 시킴)
+                out.append(f"✅ Claude: 정상 · {wallet.status()}")
             except Exception as e:
                 out.append(f"Claude: {_why(getattr(e, 'status_code', 0), str(e))}")
             continue
@@ -364,21 +359,13 @@ ARENA_SCHEMA = {
 def arena(task):
     entries = []
     for p in cfgp():
-        if p == "anthropic" or not available(p):
+        if not cfgp()[p].get("free") or not available(p):  # 무료 AI끼리만
             continue
         try:
             m = pick_model(p)
             entries.append((f"{p}:{m}", run_openai(p, m, "간결하고 정확하게.", task, agent="arena", max_turns=1)))
         except Exception as e:
             entries.append((f"{p}:?", f"[실패] {e}"))
-    if llm.has_claude():
-        try:
-            r = llm.call("worker", "간결하고 정확하게.", [{"role": "user", "content": task}], agent="arena")
-            entries.append((f"anthropic:{r.model}", llm.text_of(r)))
-        except llm.BudgetExceeded:
-            raise
-        except Exception as e:
-            entries.append(("anthropic:?", f"[실패] {e}"))
     labels = [chr(65 + i) for i in range(len(entries))]  # 이름을 가려 공정 채점
     sheet = "\n\n".join(f"[{l}]\n{a[:3000]}" for l, (_, a) in zip(labels, entries))
     judged = llm.ask_json("mother", "너는 공정한 심사위원이다. 정확성·유용성·간결성으로 1~10점.",
