@@ -23,18 +23,18 @@
    "at": "2026-12-24T18:12:55.932Z"
   },
   "w-b1": {
-   "tries": 2,
+   "tries": 3,
    "status": "failed",
    "ai": "gptoss",
    "reviewer": null,
-   "at": "2026-12-25T23:22:47.850Z"
+   "at": "2026-12-26T03:23:00.994Z"
   },
   "w-b2": {
-   "tries": 2,
-   "status": "failed",
+   "tries": 3,
+   "status": "done",
    "ai": "geminiflash",
-   "reviewer": null,
-   "at": "2026-12-25T23:28:47.852Z"
+   "reviewer": "gptoss",
+   "at": "2026-12-26T03:24:37.259Z"
   },
   "w-b3": {
    "tries": 2,
