@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:27:37+00:00",
+ "updated": "2026-12-27T02:27:40+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -114,30 +114,6 @@
     "감동",
     "반전",
     "NPC",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story20_number4",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story20_number4.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story20_number4.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story20_number4.jpg",
-   "title": "숫자 4를 말하면 안 되는 서버｜로블록스 스토리",
-   "description": "이 서버에선 숫자 4를 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "이 서버는",
-    "공포",
-    "괴담",
     "shorts"
    ],
    "made_for_kids": false,
@@ -4765,6 +4741,36 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story20_number4",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story20_number4.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story20_number4.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story20_number4.jpg",
+   "title": "숫자 4를 말하면 안 되는 서버｜로블록스 스토리",
+   "description": "이 서버에선 숫자 4를 말하면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "이 서버는",
+    "공포",
+    "괴담",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-27T02:27:40+00:00",
+   "method": "google",
+   "youtube_id": "50pHXh6YQzw",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/50pHXh6YQzw"
   },
   {
    "id": "bs-story22_lv1_boss",
