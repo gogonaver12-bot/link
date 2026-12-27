@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:21:03+00:00",
+ "updated": "2026-12-27T02:26:35+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -2447,7 +2447,7 @@
    "status": "failed",
    "added": "2026-12-23T02:53:41+00:00",
    "channel": "beatscience",
-   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
+   "error": "영상 파일을 못 받음 (503)"
   },
   {
    "id": "bsci-whatif12-en",
