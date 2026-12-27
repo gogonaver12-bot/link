@@ -14,6 +14,8 @@ import os
 import re
 import sys
 import tempfile
+import time
+from http.client import HTTPException
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -38,6 +40,26 @@ def http(url, data=None, headers=None, method=None, timeout=600):
             return r.status, dict(r.headers), r.read()
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), e.read()
+
+
+SOURCE_RETRY_CODES = {408, 429, 500, 502, 503, 504}
+
+
+def download_source(url, attempts=3):
+    """Retry only the read-only MP4 GET, never OAuth or an upload submission."""
+    code, video = 0, b""
+    for attempt in range(attempts):
+        try:
+            code, _, video = http(url, timeout=90)
+        except (urllib.error.URLError, OSError, HTTPException):
+            code, video = 0, b""
+        if code == 200 and len(video) >= 10000:
+            return code, video
+        retryable = code in SOURCE_RETRY_CODES or code in (0, 200)
+        if not retryable or attempt + 1 == attempts:
+            break
+        time.sleep(2 ** (attempt + 1))
+    return code, b""
 
 
 def shorts_title(it):
@@ -146,7 +168,7 @@ def main():
     if not upkey and not refresh:
         it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
     else:
-        code, _, video = http(it["video_url"], timeout=300)
+        code, video = download_source(it["video_url"])
         if code != 200 or len(video) < 10000:
             it.update({"status": "failed", "error": f"영상 파일을 못 받음 ({code})", "channel": a.channel})
         else:

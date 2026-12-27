@@ -3,7 +3,7 @@
 
 사용: python tools/yt_upload/save_queue.py --from /tmp/q_after.json [--item <id>]
   --item 이 있으면 그 영상 한 줄은 이번 실행 결과로 바꾸고, 나머지는 최신 main 값을 지킨다.
-  새로 생긴 영상(새로고침으로 찾은 것)은 추가한다. 올림 > 실패 > 대기 순으로 더 진행된 상태를 지킨다.
+  새 영상은 추가하고, 다른 영상의 최신 결과는 유지한다. 검증된 업로드는 실패로 되돌리지 않는다.
 """
 import argparse
 import json
@@ -11,21 +11,56 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
-RANK = {"uploaded": 3, "failed": 2, "ready": 1}
+# Catalog fields are refreshed only by a catalog build, not by an upload worker.
+CATALOG = ("source", "lang", "branch", "path", "video_url", "thumb_url", "title", "description", "tags")
+
+
+def normalized(row):
+    row = dict(row)
+    if row.get("status") == "uploaded":
+        row.pop("error", None)
+    return row
+
+
+def merge_stats(row, candidate):
+    # Never attach statistics for another video or overwrite a newer observation.
+    stats = candidate.get("stats")
+    current = row.get("stats") or {}
+    if (row.get("status") == "uploaded" and row.get("youtube_id")
+            and row["youtube_id"] == candidate.get("youtube_id")
+            and isinstance(stats, dict) and stats.get("at")
+            and stats["at"] >= current.get("at", "")):
+        row["stats"] = stats
+        if candidate.get("reupload"):
+            row["reupload"] = True
+        else:
+            row.pop("reupload", None)
+    return row
 
 
 def merge(latest, after, item=""):
-    lat = {i["id"]: i for i in latest.get("items", [])}
-    out = []
+    lat = {i["id"]: normalized(i) for i in latest.get("items", [])}
     for a in after.get("items", []):
-        l = lat.pop(a["id"], None)
-        if a["id"] == item or l is None:
-            out.append(a)
-        elif RANK.get(l.get("status"), 0) > RANK.get(a.get("status"), 0) or (l.get("status") == "uploaded"):
-            out.append({**a, **{k: l[k] for k in l if k not in ("video_url", "thumb_url", "path", "branch")}})
+        l = lat.get(a["id"])
+        if l is None:
+            # Newly discovered items are allowed; no stale record exists.
+            lat[a["id"]] = normalized(a)
+            continue
+        if a["id"] == item and l.get("status") != "uploaded" and a.get("status") in ("uploaded", "failed"):
+            # Only the explicitly selected upload result may change a known status.
+            # Preserve independent fields from latest, but clear old result fields.
+            row = dict(l)
+            for k in ("error", "youtube_id", "youtube_url", "uploaded_at", "method", "locked_private", "note", "cross", "stats", "reupload"):
+                row.pop(k, None)
+            row.update({k: a[k] for k in ("status", "error", "channel", "youtube_id", "youtube_url",
+                                          "uploaded_at", "method", "locked_private", "note", "cross")
+                        if k in a})
         else:
-            out.append(a)
-    out += list(lat.values())  # 최신 main에만 있는 줄도 버리지 않음
+            row = dict(l)
+            if not item and l.get("status") != "uploaded":
+                row.update({k: a[k] for k in CATALOG if k in a})
+        lat[a["id"]] = merge_stats(normalized(row), a)
+    out = list(lat.values())
     out.sort(key=lambda i: (i.get("status") == "uploaded", i.get("source", ""), i["id"]))
     return {"updated": max(latest.get("updated", ""), after.get("updated", "")), "items": out}
 

@@ -129,14 +129,14 @@ def main():
             it.update({"made_for_kids": False, "privacy": "public",
                        "status": prev.get("status", "ready"), "added": prev.get("added") or datetime.now(timezone.utc).isoformat(timespec="seconds")})
             for k in ("youtube_id", "youtube_url", "channel", "method", "uploaded_at", "error", "locked_private", "title_edit", "stats", "reupload", "cross"):
-                if prev.get(k):
+                if prev.get(k) and not (k == "error" and it["status"] == "uploaded"):
                     it[k] = prev[k]
             if it["id"] in ALREADY and it["status"] == "ready":
                 it.update({"status": "uploaded", "youtube_id": ALREADY[it["id"]], "channel": "blocksull", "method": "windsor", "title": "1화 신입 관리자"})
             out.append(it)
     for i in old.get("items", []):  # 브랜치에서 사라졌어도 올린 기록은 남김
         if i["id"] not in seen and i.get("status") == "uploaded":
-            out.append(i)
+            out.append({k: v for k, v in i.items() if k != "error"})
     out.sort(key=lambda i: (i["status"] == "uploaded", i["source"], i["id"]))
     QUEUE.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": out},
                                 ensure_ascii=False, indent=1), encoding="utf-8")
