@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:27:40+00:00",
+ "updated": "2026-12-27T02:27:46+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -42,30 +42,6 @@
     "빈부",
     "반전",
     "감동",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story16_copy_skill",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story16_copy_skill.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story16_copy_skill.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story16_copy_skill.jpg",
-   "title": "능력 '복사'를 뽑은 아이｜로블록스 스토리",
-   "description": "능력 뽑기에서 복사를 뽑은 아이의 결말\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "능력",
-    "각성",
-    "반전",
     "shorts"
    ],
    "made_for_kids": false,
@@ -4702,6 +4678,36 @@
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
    }
+  },
+  {
+   "id": "bs-story16_copy_skill",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story16_copy_skill.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story16_copy_skill.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story16_copy_skill.jpg",
+   "title": "능력 '복사'를 뽑은 아이｜로블록스 스토리",
+   "description": "능력 뽑기에서 복사를 뽑은 아이의 결말\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "능력",
+    "각성",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-27T02:27:46+00:00",
+   "method": "google",
+   "youtube_id": "_DqSAoQePSE",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/_DqSAoQePSE"
   },
   {
    "id": "bs-story19_doppel",
