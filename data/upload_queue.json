@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:44:22+00:00",
+ "updated": "2026-12-27T02:50:44+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -4634,12 +4634,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:15+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-27T02:27:02+00:00",
-   "method": "google",
    "youtube_id": "I8Un8Ep23eQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/I8Un8Ep23eQ"
+   "youtube_url": "https://youtube.com/shorts/I8Un8Ep23eQ",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-27T02:27:02+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 39,
+    "is_short": true,
+    "at": "2026-12-27T02:51:43+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bs-story14_lie_shrink",
@@ -4702,12 +4711,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:15+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-27T02:27:46+00:00",
-   "method": "google",
    "youtube_id": "_DqSAoQePSE",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/_DqSAoQePSE"
+   "youtube_url": "https://youtube.com/shorts/_DqSAoQePSE",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-27T02:27:46+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 39,
+    "is_short": true,
+    "at": "2026-12-27T02:51:43+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bs-story19_doppel",
@@ -4771,12 +4789,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:15+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-27T02:27:40+00:00",
-   "method": "google",
    "youtube_id": "50pHXh6YQzw",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/50pHXh6YQzw"
+   "youtube_url": "https://youtube.com/shorts/50pHXh6YQzw",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-27T02:27:40+00:00",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 42,
+    "is_short": true,
+    "at": "2026-12-27T02:51:43+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bs-story22_lv1_boss",
@@ -4879,12 +4906,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:15+00:00",
-   "channel": "blocksull",
-   "uploaded_at": "2026-12-27T02:27:25+00:00",
-   "method": "google",
    "youtube_id": "MnyWGv7OcnY",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/MnyWGv7OcnY"
+   "youtube_url": "https://youtube.com/shorts/MnyWGv7OcnY",
+   "channel": "blocksull",
+   "method": "google",
+   "uploaded_at": "2026-12-27T02:27:25+00:00",
+   "stats": {
+    "views": 5,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 35,
+    "is_short": true,
+    "at": "2026-12-27T02:51:43+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bs-story29_last_two",
@@ -6425,13 +6461,22 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit",
-   "uploaded_at": "2026-12-27T02:26:50+00:00",
-   "method": "google",
    "youtube_id": "W0X0QqoFBOk",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/W0X0QqoFBOk"
+   "youtube_url": "https://youtube.com/shorts/W0X0QqoFBOk",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-27T02:26:50+00:00",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit",
+   "stats": {
+    "views": 88,
+    "likes": 2,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-27T02:51:43+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif18-en",
@@ -6501,12 +6546,21 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-27T02:27:37+00:00",
-   "method": "google",
    "youtube_id": "ExoDUYp63Nw",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/ExoDUYp63Nw"
+   "youtube_url": "https://youtube.com/shorts/ExoDUYp63Nw",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-27T02:27:37+00:00",
+   "stats": {
+    "views": 139,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-27T02:51:43+00:00"
+   },
+   "locked_private": false
   }
  ]
 }
