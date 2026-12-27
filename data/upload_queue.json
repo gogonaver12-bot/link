@@ -1,30 +1,6 @@
 {
- "updated": "2026-12-27T02:26:50+00:00",
+ "updated": "2026-12-27T02:27:02+00:00",
  "items": [
-  {
-   "id": "bs-story12_no_laugh",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story12_no_laugh.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story12_no_laugh.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story12_no_laugh.jpg",
-   "title": "웃으면 절대 안 되는 마을｜로블록스 스토리",
-   "description": "이 마을에선 절대 웃으면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "이 마을은",
-    "공포",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
   {
    "id": "bs-story13_invisible",
    "source": "blocksull",
@@ -4735,6 +4711,36 @@
    }
   },
   {
+   "id": "bs-story12_no_laugh",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story12_no_laugh.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story12_no_laugh.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story12_no_laugh.jpg",
+   "title": "웃으면 절대 안 되는 마을｜로블록스 스토리",
+   "description": "이 마을에선 절대 웃으면 안 된다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "이 마을은",
+    "공포",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-27T02:27:02+00:00",
+   "method": "google",
+   "youtube_id": "I8Un8Ep23eQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/I8Un8Ep23eQ"
+  },
+  {
    "id": "bs-story14_lie_shrink",
    "source": "blocksull",
    "branch": "blocksull-media",
@@ -6429,6 +6435,7 @@
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
    "channel": "beatscience",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit",
    "uploaded_at": "2026-12-27T02:26:50+00:00",
    "method": "google",
    "youtube_id": "W0X0QqoFBOk",
