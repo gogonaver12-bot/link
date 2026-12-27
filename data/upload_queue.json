@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:26:35+00:00",
+ "updated": "2026-12-27T02:26:50+00:00",
  "items": [
   {
    "id": "bs-story12_no_laugh",
@@ -2447,7 +2447,7 @@
    "status": "failed",
    "added": "2026-12-23T02:53:41+00:00",
    "channel": "beatscience",
-   "error": "영상 파일을 못 받음 (503)"
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
   },
   {
    "id": "bsci-whatif12-en",
@@ -2560,35 +2560,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
-   "id": "bsci-whatif16-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif16/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif16/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif16/thumb.png",
-   "title": "What if you lived on Venus? One day = 243 days | What If #16",
-   "description": "Venus spins once every 243 Earth days, but goes around the Sun in just 225. Its day outlasts its year.\n\nIt spins backward, so the Sun rises in the west. Sunrise to sunrise takes about 117 days.\nThe surface is about 867°F (464°C), hot enough to melt lead.\nThe air pressure is 92 times Earth’s, like 3,000 ft underwater. The longest-lasting lander, Venera 13, survived 127 minutes.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #17: What if Earth spun twice as fast?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Venus Fact Sheet: rotation 243.025 days (retrograde), orbit 224.701 days, solar day 116.75 days, surface 464 °C, pressure 92 bar\n• NASA Science (Venus facts): surface pressure is like being more than 3,000 ft (about 900 m) underwater; the Sun rises in the west\n• Los Alamos National Lab periodic table: lead melts at 327.46 °C (621.4 °F)\n• Guinness World Records / NASA NSSDC: Venera 13 (USSR, 1982) survived 127 minutes on the surface, the longest on Venus\n\n#venus #planetfacts #whatif #science #space",
-   "tags": [
-    "venus",
-    "planet facts",
-    "venera 13",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "failed",
-   "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit"
   },
   {
    "id": "bsci-whatif17-en",
@@ -6430,6 +6401,39 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif16-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif16/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif16/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif16/thumb.png",
+   "title": "What if you lived on Venus? One day = 243 days | What If #16",
+   "description": "Venus spins once every 243 Earth days, but goes around the Sun in just 225. Its day outlasts its year.\n\nIt spins backward, so the Sun rises in the west. Sunrise to sunrise takes about 117 days.\nThe surface is about 867°F (464°C), hot enough to melt lead.\nThe air pressure is 92 times Earth’s, like 3,000 ft underwater. The longest-lasting lander, Venera 13, survived 127 minutes.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #17: What if Earth spun twice as fast?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Venus Fact Sheet: rotation 243.025 days (retrograde), orbit 224.701 days, solar day 116.75 days, surface 464 °C, pressure 92 bar\n• NASA Science (Venus facts): surface pressure is like being more than 3,000 ft (about 900 m) underwater; the Sun rises in the west\n• Los Alamos National Lab periodic table: lead melts at 327.46 °C (621.4 °F)\n• Guinness World Records / NASA NSSDC: Venera 13 (USSR, 1982) survived 127 minutes on the surface, the longest on Venus\n\n#venus #planetfacts #whatif #science #space",
+   "tags": [
+    "venus",
+    "planet facts",
+    "venera 13",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-27T02:26:50+00:00",
+   "method": "google",
+   "youtube_id": "W0X0QqoFBOk",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/W0X0QqoFBOk"
   },
   {
    "id": "bsci-whatif18-en",
