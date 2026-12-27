@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:27:25+00:00",
+ "updated": "2026-12-27T02:27:37+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -2597,33 +2597,6 @@
    "added": "2026-12-23T02:53:41+00:00",
    "channel": "beatscience",
    "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The request metadata specifies an invalid video description.\",\n    \"errors\": [\n      {\n        \"message\": \"The request metadata specifies an invalid video description.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"invalidDe"
-  },
-  {
-   "id": "bsci-whatif21-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif21/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif21/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif21/thumb.png",
-   "title": "What if the Sun were a basketball? Earth: 84 ft",
-   "description": "Shrink the Sun to a basketball and Earth becomes a 2.2 mm pinhead about 84 feet away, almost a full NBA court.\n\nThe Moon would sit just 2.6 inches from Earth.\nJupiter is a 0.9-inch grape 438 feet out, and Neptune is half a mile away.\nThe nearest star, Proxima Centauri, would be a ping-pong ball 4,280 miles away, about New York to Rome.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #22: What if Earth lost its atmosphere?\n\nSubscribe so you never miss the next one.\n\nSources\n• IAU 2015 Resolution B3: nominal solar radius 695,700 km; size 7 (NBA) ball circumference 29.5 in (diameter 9.4 in); NBA court 94 ft long\n• NASA planetary fact sheets: Earth mean diameter 12,742 km, Jupiter mean diameter 139,820 km at 778.5 million km, Neptune at 4,515 million km; 1 AU = 149,597,871 km\n• Proxima Centauri: 4.2465 light-years, radius 0.154 solar; great-circle distances computed from city coordinates\n\n#solarsystemscale #sunbasketball #whatif #science #space",
-   "tags": [
-    "solar system scale",
-    "sun basketball",
-    "scale model",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
   },
   {
    "id": "bsci-whatif22-en",
@@ -6489,6 +6462,39 @@
     "at": "2026-12-25T03:23:12+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif21-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif21/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif21/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif21/thumb.png",
+   "title": "What if the Sun were a basketball? Earth: 84 ft",
+   "description": "Shrink the Sun to a basketball and Earth becomes a 2.2 mm pinhead about 84 feet away, almost a full NBA court.\n\nThe Moon would sit just 2.6 inches from Earth.\nJupiter is a 0.9-inch grape 438 feet out, and Neptune is half a mile away.\nThe nearest star, Proxima Centauri, would be a ping-pong ball 4,280 miles away, about New York to Rome.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #22: What if Earth lost its atmosphere?\n\nSubscribe so you never miss the next one.\n\nSources\n• IAU 2015 Resolution B3: nominal solar radius 695,700 km; size 7 (NBA) ball circumference 29.5 in (diameter 9.4 in); NBA court 94 ft long\n• NASA planetary fact sheets: Earth mean diameter 12,742 km, Jupiter mean diameter 139,820 km at 778.5 million km, Neptune at 4,515 million km; 1 AU = 149,597,871 km\n• Proxima Centauri: 4.2465 light-years, radius 0.154 solar; great-circle distances computed from city coordinates\n\n#solarsystemscale #sunbasketball #whatif #science #space",
+   "tags": [
+    "solar system scale",
+    "sun basketball",
+    "scale model",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-27T02:27:37+00:00",
+   "method": "google",
+   "youtube_id": "ExoDUYp63Nw",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/ExoDUYp63Nw"
   }
  ]
 }
