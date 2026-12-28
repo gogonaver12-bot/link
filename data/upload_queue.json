@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:31:01+00:00",
+ "updated": "2026-12-28T18:36:52+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1608,8 +1608,11 @@
    ],
    "made_for_kids": false,
    "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T14:51:59+00:00"
+   "status": "failed",
+   "added": "2026-12-24T14:51:59+00:00",
+   "attempted_at": "2026-12-28T18:36:51+00:00",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit",
+   "channel": "beatmachine"
   },
   {
    "id": "dp-ep050-excavator",
