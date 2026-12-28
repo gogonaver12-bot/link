@@ -17,6 +17,7 @@ let REPO = guessRepo();
 let D = null;          // dashboard.json
 let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
+let handoffFilter = "all", uploadFilter = "all", uploadChannel = "all";
 let UPQ = { items: [] }, UPCH = [], UPCHSTATUS = {};
 const UP_PENDING = new Map();
 let REFRESH_ERRORS = [], HANDOFF = null, refreshSeq = 0, PC_READ_FAILED = false;  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
@@ -136,7 +137,7 @@ function md(src) {
 const APP_V = 31;  // mother/dashboard.py APP_VERSION 과 같게
 async function forceUpdate() {  // 옛 앱 화면이 남아 있을 때: 캐시·서비스워커 지우고 새로 받기
   try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch { /* 무시 */ }
-  try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* 무시 */ }
+  try { for (const k of await caches.keys()) if(k.startsWith("jarvis-v")) await caches.delete(k); } catch { /* 무시 */ }
   location.replace(location.pathname + "?v=" + Date.now() + location.hash);
 }
 async function fetchText(path) {
@@ -156,6 +157,7 @@ async function fetchHandoff() {
 }
 async function load(silent) {
   const seq = ++refreshSeq;
+  const refresh=$("#refreshBtn"); refresh?.setAttribute("aria-busy","true");
   const read = async (path, valid) => {
     const data = JSON.parse(await fetchText(path));
     if (!valid(data)) throw new Error("데이터 형식 오류");
@@ -172,6 +174,7 @@ async function load(silent) {
   ];
   const results = await Promise.allSettled(jobs.map(j => j[1]));
   if (seq !== refreshSeq) return;
+  refresh?.removeAttribute("aria-busy");
   REFRESH_ERRORS = [];
   results.forEach((r, i) => {
     if (jobs[i][0] === "PC 작업") PC_READ_FAILED = r.status !== "fulfilled";
@@ -366,8 +369,9 @@ function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200);
 }
-function openSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").hidden = false; document.body.style.overflow = "hidden"; }
-function closeSheet() { $("#sheet").hidden = true; document.body.style.overflow = ""; }
+let sheetReturnFocus=null;
+function openSheet(html) { const sheet=$("#sheet"); if(sheet.hidden) sheetReturnFocus=document.activeElement; $("#sheetBody").innerHTML=html; sheet.hidden=false; document.body.style.overflow="hidden"; sheet.querySelector(".sheet-card").scrollTop=0; sheet.querySelector(".sheet-x").focus({preventScroll:true}); }
+function closeSheet() { const sheet=$("#sheet"); if(sheet.hidden) return; sheet.hidden=true; document.body.style.overflow=""; if(sheetReturnFocus?.isConnected)sheetReturnFocus.focus({preventScroll:true}); sheetReturnFocus=null; }
 const empty = (icon, title, text, btn) => `<div class="card empty"><div class="big">${I(icon || "inbox")}</div><b>${title}</b>${text}
   ${btn ? `<div style="margin-top:14px"><button class="btn small" ${btn.attr}>${btn.label}</button></div>` : ""}</div>`;
 
@@ -392,38 +396,41 @@ function viewHome() {
   const wait = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length;
   const now = new Date();
   const todo = [
-    failed ? `<div class="todo tap" data-go="#upload"><span class="dot bad"></span><div class="grow"><b>영상 업로드 오류 ${failed}건</b><span>원인 확인 · 이미 만든 영상은 그대로</span></div>${I("chev", "chev")}</div>` : "",
-    wait > failed ? `<div class="todo tap" data-go="#upload"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait-failed}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</div>` : "",
-    errs ? `<div class="todo tap" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>작업 오류 ${errs}건 — 원인 확인</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</div>` : "",
-    D.progress && D.progress.blocker ? `<div class="todo tap" ${{ google: 'data-open="google"', scout: 'data-open="scout"', log: 'data-open="log"' }[D.progress.action] || 'data-go="#biz"'}><span class="dot warn"></span><div class="grow"><b>막힌 곳이 있어요</b><span class="clamp1">${esc(D.progress.blocker)}</span></div>${I("chev", "chev")}</div>` : "",
+    failed ? `<button class="todo tap" type="button" data-go="#upload"><span class="dot bad"></span><div class="grow"><b>영상 업로드 오류 ${failed}건</b><span>원인 확인 · 이미 만든 영상은 그대로</span></div>${I("chev", "chev")}</button>` : "",
+    wait > failed ? `<button class="todo tap" type="button" data-go="#upload"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait-failed}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</button>` : "",
+    errs ? `<button class="todo tap" type="button" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>작업 오류 ${errs}건 — 원인 확인</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</button>` : "",
+    D.progress && D.progress.blocker ? `<button class="todo tap" type="button" ${{ google: 'data-open="google"', scout: 'data-open="scout"', log: 'data-open="log"' }[D.progress.action] || 'data-go="#biz"'}><span class="dot warn"></span><div class="grow"><b>막힌 곳이 있어요</b><span class="clamp1">${esc(D.progress.blocker)}</span></div>${I("chev", "chev")}</button>` : "",
   ].join("");
-  const big = (attr, icon, t, m) => `<button class="bigbtn" ${attr}><span class="ico">${I(icon)}</span><b>${t}</b><span>${m}</span></button>`;
-  return `<div id="runbox">${runCard()}</div>
-  <h1 class="page">오늘 자비스</h1>
-  <p class="sub">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })} · ${ago(D.updated)} 갱신</p>
-  <div class="card status-card"><span class="dot big ${errs || failed ? "bad" : REFRESH_ERRORS.length ? "warn" : conn ? "" : "warn"}"></span>
-    <div class="grow"><b>${errs || failed || REFRESH_ERRORS.length ? "확인이 필요한 작업이 있어요" : conn ? "현재 기록에 오류가 없어요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 · 오늘 AI 비용 ${usd(b.today)} / 하루 ${usd(b.daily)}</span></div></div>
-  ${todo ? `<div class="section-title"><h2>지금 확인할 것</h2></div><div class="card todo-card">${todo}</div>` : ""}
-  <div class="section-title"><h2>자주 쓰는 것</h2></div>
-  <div class="bigs">
-    ${big('data-open="cmd"', "bolt", "명령 내리기", "AI에게 할 일 맡기기")}
-    ${big('data-go="#make"', "film", "영상 만들기", "쇼츠·다큐·공포/뉴스")}
-    ${big('data-go="#story"', "story", "드라마 만들기", "회차형 AI 드라마")}
-    ${big('data-go="#upload"', "upload", "영상 올리기", wait ? `올릴 영상 ${wait}편` : "확인하고 올리기")}
-    ${big('data-go="#videos"', "play", "영상 보기", "아직 안 올린 영상")}
-    ${big('data-go="#handoff"', "flow", "AI 작업 인계", "Claude 중단 시 이어받기")}
-    ${big('data-go="#pc"', "pc", "PC 영상공장", "렌더·원격 실행")}
-    ${big('data-open="log"', "money", "매출 기록", "번 돈·쓴 돈 적기")}
+  const big = (attr, icon, t, m) => `<button class="bigbtn" ${attr}><span class="ico">${I(icon)}</span><span class="action-txt"><b>${t}</b><small>${m}</small></span>${I("chev", "action-arrow")}</button>`;
+  return `<div class="home-heading"><div><h1 class="page">오늘 자비스</h1><p class="sub">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })} · ${ago(D.updated)} 갱신</p></div><button class="btn ghost small home-refresh" data-reload="1">${I("refresh")} 갱신</button></div>
+  <div id="runbox">${runCard()}</div>
+  <div class="card status-card home-status"><span class="dot big ${errs || failed ? "bad" : REFRESH_ERRORS.length ? "warn" : conn ? "" : "warn"}"></span>
+    <div class="grow"><b>${errs || failed || REFRESH_ERRORS.length ? "확인이 필요한 작업이 있어요" : conn ? "현재 기록에 오류가 없어요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 기록 · 오늘 비용 ${usd(b.today)} / ${usd(b.daily)}</span></div>
+    <a class="status-link" href="#ai" aria-label="AI 연결 상세 보기">${I("chev")}</a></div>
+  <div class="kpis home-kpis">
+    <div class="card kpi"><div class="lbl">${I("money")} 총매출</div><div class="num">${usd(money.revenue)}</div></div>
+    <div class="card kpi"><div class="lbl">${I("trend")} 순이익</div><div class="num ${money.profit >= 0 ? "pos" : "neg"}">${usd(money.profit)}</div></div>
+    <a class="card kpi tap" href="#biz"><div class="lbl">${I("brief")} 진행 중인 사업</div><div class="num">${act.length}<small>/ ${D.ideas.length}개</small></div></a>
+    <a class="card kpi tap" href="#team"><div class="lbl">${I("team")} AI 팀 점수</div><div class="num">${teamAvg}<small>/ 10</small></div></a>
   </div>
-  <div class="section-title"><h2>숫자 한눈에</h2></div>
-  <div class="kpis">
-    <div class="card kpi"><div class="lbl">총매출</div><div class="num">${usd(money.revenue)}</div></div>
-    <div class="card kpi"><div class="lbl">순이익</div><div class="num ${money.profit >= 0 ? "pos" : "neg"}">${usd(money.profit)}</div></div>
-    <div class="card kpi tap" data-go="#biz"><div class="lbl">진행 중인 사업</div><div class="num">${act.length}<small>/ ${D.ideas.length}개</small></div></div>
-    <div class="card kpi tap" data-go="#team"><div class="lbl">AI 팀 점수</div><div class="num">${teamAvg}<small>/ 10</small></div></div>
+  <div class="home-layout">
+    <section class="home-priority"><div class="section-title"><h2>지금 확인할 것</h2></div>
+    ${todo ? `<div class="card todo-card">${todo}</div>` : `<div class="card priority-empty"><span class="ico">${I(REFRESH_ERRORS.length ? "alert" : "check")}</span><div class="grow"><b>${REFRESH_ERRORS.length ? "상태 확인 필요" : "현재 확인할 알림이 없어요"}</b><div class="m wrap">${REFRESH_ERRORS.length ? "일부 데이터 조회 실패 · 새로고침해 주세요." : "새로운 업로드 대기나 오류가 여기에 표시됩니다."}</div></div></div>`}</section>
+    <section class="home-actions"><div class="section-title"><h2>빠른 실행</h2><button data-palette="1">모든 명령 ${I("chev")}</button></div>
+      <div class="bigs">
+      ${big('data-open="cmd"', "bolt", "명령 내리기", "AI에게 할 일 맡기기")}
+      ${big('data-go="#make"', "film", "영상 만들기", "쇼츠·다큐·공포/뉴스")}
+      ${big('data-go="#story"', "story", "드라마 만들기", "회차형 AI 드라마")}
+      ${big('data-go="#upload"', "upload", "영상 올리기", wait ? `올릴 영상 ${wait}편` : "확인하고 올리기")}
+      ${big('data-go="#videos"', "play", "영상 보기", "아직 안 올린 영상")}
+      ${big('data-go="#handoff"', "flow", "AI 작업 인계", "Claude 중단 시 이어받기")}
+      ${big('data-go="#pc"', "pc", "PC 영상공장", "렌더·원격 실행")}
+      ${big('data-open="log"', "money", "매출 기록", "번 돈·쓴 돈 적기")}
+      </div>
+    </section>
+    <section class="home-reports"><div class="section-title"><h2>최근 결과 보고서</h2><a href="#reports">전체 보기 ${I("chev")}</a></div>
+    ${D.reports.length ? `<div class="card">${D.reports.slice(0, 3).map(reportRow).join("")}</div>` : empty("doc", "보고서가 아직 없어요", "하루 자동 운영을 실행하면 매일 쌓여요")}</section>
   </div>
-  <div class="section-title"><h2>최근 결과 보고서</h2><a href="#reports">전체 보기</a></div>
-  ${D.reports.length ? `<div class="card">${D.reports.slice(0, 3).map(reportRow).join("")}</div>` : empty("doc", "보고서가 아직 없어요", "하루 자동 운영을 실행하면 매일 쌓여요")}
   <details class="more-box"><summary>자세히 보기 <span>진행 단계 · 다른 실행 버튼 · 최근 활동 · 트렌드</span></summary>
   ${D.progress ? `<div class="card"><div class="t">진행 단계</div>
     <div class="steps">${D.progress.steps.map((st, k) => `<div class="step ${st.done ? "on" : ""}"><b>${st.done ? "✓" : k + 1}</b><span>${esc(st.name)}</span><small>${k === 4 ? usd(st.n) : st.n}</small></div>`).join("")}</div></div>` : ""}
@@ -514,15 +521,21 @@ function viewHandoff() {
   const stats = {done: 0, taken: 0, failed: 0, todo: 0, blocked: 0, unreviewed: 0};
   jobs.forEach(([,v]) => { stats[v.status] = (stats[v.status] || 0) + 1; });
   const label = {done:"검수 완료", taken:"인계 완료", failed:"실패", todo:"대기", blocked:"연결 차단", unreviewed:"검수 대기"};
-  return `<h1 class="page">AI 작업 인계</h1><p class="sub">Claude 한도와 별개로 기존 작업 인계 상태를 확인해요.</p>
-  ${j ? `<div class="kpis">
-    <div class="card kpi"><div class="lbl">검수 완료</div><div class="num">${stats.done}</div></div>
-    <div class="card kpi"><div class="lbl">실패·차단</div><div class="num neg">${stats.failed+stats.blocked}</div></div>
+  const order = {failed:0,blocked:1,unreviewed:2,todo:3,taken:4,done:5};
+  const visible = jobs.filter(([,v]) => handoffFilter === "all" || v.status === handoffFilter).sort((a,b)=>(order[a[1].status]??6)-(order[b[1].status]??6));
+  return `<h1 class="page">AI 작업 인계</h1><p class="sub">기존 Claude 작업 상태와 외부 AI 대기열을 따로 관리해요.</p>
+  <div class="card bridge-panel"><div class="bridge-intro"><span class="ico">${I("flow")}</span><div class="grow"><b>외부 AI 작업기</b><p class="m wrap">비공개 대기열에 작업 배정 · 각 AI에서 직접 수락</p></div></div>
+  <div class="bridge-agents">${Object.values(bridgeAgents).map(name=>`<span>${I("cpu")}${esc(name)}</span>`).join("")}</div>
+  <button class="btn" id="bridgeOpen">작업기 연결 · 배정 ${I("chev")}</button></div>
+  <div class="section-title"><h2>기존 인계 상태</h2><button data-reload="1">${I("refresh")} 새로고침</button></div>
+  ${j ? `<div class="kpis handoff-kpis">
+    <div class="card kpi"><div class="lbl">검수 완료</div><div class="num pos">${stats.done}</div></div>
+    <div class="card kpi"><div class="lbl">실패·차단</div><div class="num ${stats.failed+stats.blocked ? "neg" : ""}">${stats.failed+stats.blocked}</div></div>
     <div class="card kpi"><div class="lbl">대기·검수 전</div><div class="num">${stats.todo+stats.unreviewed}</div></div>
-    <div class="card kpi"><div class="lbl">Claude 마지막 인계 기록</div><div class="m">${esc(j.beat ? ago(j.beat) : "기록 없음")}</div></div>
-  </div><div class="card">${jobs.length ? jobs.map(([id,v])=>`<div class="row"><div class="grow"><div class="t">${esc(id)}</div><div class="m">${esc(v.ai || "담당 미정")} · ${v.tries || 0}회${v.reviewer ? " · 검수 "+esc(v.reviewer) : ""}</div></div><span class="pill ${v.status==="failed"||v.status==="blocked"?"bad":v.status==="done"?"ok":"candidate"}">${esc(label[v.status] || v.status)}</span></div>`).join("") : "<p>등록된 인계 작업이 없어요.</p>"}</div>` : '<div class="card alert"><b>인계 상태를 확인하지 못했어요</b><p class="m">작업이 없다는 의미가 아닙니다. 새로고침 후 다시 확인해 주세요.</p></div>'}
-  <div class="card"><b>외부 AI 작업기</b><p class="m">뮤즈·클로드·코덱스·코파일럿에 작업 배정 및 결과 회수 · 비공개 대기열</p><button class="btn" id="bridgeOpen">작업기 연결 · 배정</button></div>
-  <div class="card"><b>영상 제작 이어서 진행</b><p class="m">승인된 원본 소스·대본과 음성이 준비된 작업은 기존 PC 렌더 환경에서 계속 제작할 수 있어요. 이 인계 목록은 영상 렌더 진행률이나 실제 Claude 잔여량이 아닙니다.</p><div class="btns"><button class="btn" data-go="#pc">PC 영상공장</button><button class="btn ghost" data-go="#make">영상 제작</button></div><p class="note">AI 없이 준비된 몸 상식 과학 편을 처리하는 <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-body-20261226/factory/OFFLINE.md" target="_blank" rel="noopener">오프라인 제작 가이드</a> · <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-studio-20261226/tools/offline/OFFLINE.md" target="_blank" rel="noopener">입체 영상 재개 가이드</a>도 확인할 수 있어요.</p></div>
+    <div class="card kpi"><div class="lbl">인계 완료</div><div class="num">${stats.taken}</div></div>
+  </div><div class="filter-bar"><label>작업 상태 <select id="handoffFilter"><option value="all">전체 (${jobs.length})</option>${Object.entries(label).map(([key,name])=>`<option value="${key}" ${handoffFilter===key?"selected":""}>${name} (${stats[key]})</option>`).join("")}</select></label><span class="filter-count">${visible.length}건 · 마지막 인계 ${esc(j.beat ? ago(j.beat) : "기록 없음")}</span></div>
+  <div class="card task-list">${visible.length ? visible.map(([id,v])=>`<div class="row task-row"><span class="task-icon ${v.status === "failed" || v.status === "blocked" ? "issue" : ""}">${I(v.status === "done" ? "check" : v.status === "failed" || v.status === "blocked" ? "alert" : "doc")}</span><div class="grow"><div class="t wrap">${esc(id)}</div><div class="m wrap">${esc(v.ai || "담당 미정")} · ${v.tries || 0}회${v.reviewer ? " · 검수 "+esc(v.reviewer) : ""}</div></div><span class="pill ${v.status==="failed"||v.status==="blocked"?"bad":v.status==="done"?"ok":"candidate"}">${esc(label[v.status] || v.status)}</span></div>`).join("") : `<div class="empty"><b>${jobs.length ? "선택한 상태의 작업이 없어요" : "등록된 인계 작업이 없어요"}</b></div>`}</div>` : '<div class="card alert"><b>인계 상태를 확인하지 못했어요</b><p class="m wrap">작업이 없다는 의미가 아닙니다. 새로고침 후 다시 확인해 주세요.</p></div>'}
+  <div class="section-title"><h2>영상 제작 이어서 진행</h2></div><div class="card"><p class="m wrap">승인된 원본 소스·대본과 음성이 준비된 작업은 기존 PC 렌더 환경에서 계속 제작할 수 있어요. 위 인계 목록은 렌더 진행률이나 실제 Claude 잔여량이 아닙니다.</p><div class="btns"><button class="btn" data-go="#pc">PC 영상공장</button><button class="btn ghost" data-go="#make">영상 제작</button></div><p class="note">AI 없이 준비된 몸 상식 과학 편을 처리하는 <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-body-20261226/factory/OFFLINE.md" target="_blank" rel="noopener">오프라인 제작 가이드</a> · <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-studio-20261226/tools/offline/OFFLINE.md" target="_blank" rel="noopener">입체 영상 재개 가이드</a>도 확인할 수 있어요.</p></div>
   <div class="btns"><button class="btn ghost" data-reload="1">상태 새로고침</button><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/actions/workflows/handoff.yml">인계 실행 로그</a></div>
   <p class="note">앱에서는 인계 작업 이름·상태만 조회해요. 암호화된 원문이나 키를 공개하지 않습니다.</p>`;
 }
@@ -547,8 +560,8 @@ const cmdName = (c) => { const hit = CMDNAME.find(([re]) => re.test(c || "")); r
 const cmdRow = (c, i) => `<div class="row tap" data-cmdlog="${i}"><span class="dot ${c.ok ? "" : "bad"}"></span>
   <div class="grow"><div class="t">${esc(cmdName(c.cmd))} ${c.ok ? "" : "· 실패"}</div><div class="m">${esc((c.output || "").split("\n").filter(Boolean).slice(-1)[0] || "")}</div></div>
   <span class="m">${ago(c.ts)}</span></div>`;
-const reportRow = (r) => `<div class="row tap" data-go="#report=${encodeURIComponent(r.file)}"><div class="score ic">${I("doc")}</div>
-  <div class="grow"><div class="t">${esc(r.title)}</div><div class="m">${ago(r.date)} · ${esc(r.file.replace("reports/", ""))}</div></div></div>`;
+const reportRow = (r) => `<a class="row tap report-row" href="#report=${encodeURIComponent(r.file)}"><div class="score ic">${I("doc")}</div>
+  <div class="grow"><div class="t">${esc(r.title)}</div><div class="m">${ago(r.date)} · ${esc(r.file.replace("reports/", ""))}</div></div></a>`;
 
 /* ───────── 화면: 사업 ───────── */
 function viewBiz() {
@@ -823,11 +836,11 @@ function growthSnapshot() {
     const dates=measured.map(i=>i.stats.at).sort();
     const dateRange=dates.length?dates[0].slice(0,10)+" ~ "+dates[dates.length-1].slice(0,10):"측정 기록 없음";
     return '<div class="card"><b>'+esc(chName(key))+'</b><div class="m">올림 '+jobs.length+'편 · 측정 '+measured.length+'편</div>'+
-      '<div class="row"><span>조회 '+num(views)+'</span><span>좋아요 '+num(likes)+'</span><span>댓글 '+num(comments)+'</span></div>'+
+      '<div class="growth-metrics"><div><span>조회</span><b>'+ (measured.length?num(views):"–") +'</b></div><div><span>좋아요</span><b>'+ (measured.length?num(likes):"–") +'</b></div><div><span>댓글</span><b>'+ (measured.length?num(comments):"–") +'</b></div></div>'+
       '<div class="m">저장 조회 1,000회당 좋아요: '+(views?(likes*1000/views).toFixed(1):"미확인")+' · '+esc(dateRange)+'</div>'+
       '<p class="m">다음 실험 가설: '+esc(next)+'</p></div>';
   }).join("");
-  return '<div class="section-title"><h2>채널 성장 점검</h2></div>'+cards+'<p class="note">기존 저장 기록 기반이며 실시간 Studio 자료가 아닙니다. 영상별 측정 시점이 달라 채널 순위를 단정하지 않습니다. 신규 구독자·시청 지속률·시청 선택률은 Studio 확인 필요. 성장 지침은 skills/shorts-channel-growth.md.</p>';
+  return '<div class="section-title"><h2>채널 성장 점검</h2></div><div class="growth-grid">'+cards+'</div><p class="note">기존 저장 기록 기반이며 실시간 Studio 자료가 아닙니다. 영상별 측정 시점이 달라 채널 순위를 단정하지 않습니다. 신규 구독자·시청 지속률·시청 선택률은 Studio 확인 필요. 성장 지침은 skills/shorts-channel-growth.md.</p>';
 }
 
 function viewUpload() {
@@ -842,9 +855,9 @@ function viewVideos() {  // 대기열은 대시보드와 별도로 조회
   const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 원인 확인" };
   return `<h1 class="page">영상 보기</h1><p class="sub">아직 안 올린 영상만 보여요 · 누르면 바로 재생</p>
   ${wait.length ? `<div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><a href="#upload">올리기 화면으로</a></div>
-    ${folders(wait, (it) => `<a class="vcard tap" role="button" data-upq="${esc(it.id)}">
+    ${folders(wait, (it) => `<button class="vcard tap" type="button" data-upq="${esc(it.id)}">
       <div class="thumb">${it.thumb_url ? `<img loading="lazy" alt="" src="${esc(it.thumb_url)}">` : ""}<span class="badge">${UPST2[it.status] || "올릴 차례"}</span></div>
-      <div class="t clamp2">${esc(it.title_edit || it.title)}</div></a>`, "view", true)}` : ""}
+      <div class="t clamp2">${esc(it.title_edit || it.title)}</div></button>`, "view", true)}` : ""}
   ${pv.length ? `<div class="section-title"><h2>방금 만든 영상 ${pv.length}편</h2></div><div class="pv">${pv.map((p) => `
     <div class="pv-item"><div class="pv-wrap"><video src="previews/${encodeURIComponent(p.file)}" controls playsinline preload="metadata" data-pvfile="${esc(p.file)}"></video></div>
       <div class="t clamp2">${esc(p.title)}</div><div class="m">${esc(p.date)}</div>
@@ -932,15 +945,20 @@ function upQueueBlock() {
       ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
       ${it.status === "uploaded" ? "" : it.status === "uploading" ? `<button class="btn small ghost" style="margin-top:8px;width:100%" disabled>결과 대기 · 새로고침</button>` : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
-  const fail = wait.filter(i=>i.status==="failed"), ready=wait.filter(i=>i.status==="ready"), running=wait.filter(i=>i.status==="uploading");
-  const other=wait.filter(i=>!["failed","ready","uploading"].includes(i.status));
-  return `<div class="kpis"><div class="card kpi"><div class="lbl">업로드 대기</div><div class="num">${ready.length}</div></div><div class="card kpi"><div class="lbl">실패</div><div class="num neg">${fail.length}</div></div><div class="card kpi"><div class="lbl">올리는 중</div><div class="num">${running.length}</div></div><div class="card kpi"><div class="lbl">업로드 기록</div><div class="num">${done.length}</div></div></div>
-  <div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><button data-upbuild="1">대기열 갱신</button></div>
+  const failAll = wait.filter(i=>i.status==="failed"), readyAll=wait.filter(i=>i.status==="ready"), runningAll=wait.filter(i=>i.status==="uploading");
+  const channels = [...new Set(wait.map(chOf))];
+  if(uploadChannel!=="all" && !channels.includes(uploadChannel)) uploadChannel="all";
+  const visible = wait.filter(i=>(uploadFilter==="all" || i.status===uploadFilter || (uploadFilter==="other" && !["failed","ready","uploading"].includes(i.status))) && (uploadChannel==="all" || chOf(i)===uploadChannel));
+  const fail = visible.filter(i=>i.status==="failed"), ready=visible.filter(i=>i.status==="ready"), running=visible.filter(i=>i.status==="uploading");
+  const other=visible.filter(i=>!["failed","ready","uploading"].includes(i.status));
+  return `<div class="kpis"><div class="card kpi"><div class="lbl">업로드 대기</div><div class="num">${readyAll.length}</div></div><div class="card kpi"><div class="lbl">실패</div><div class="num ${failAll.length ? "neg" : ""}">${failAll.length}</div></div><div class="card kpi"><div class="lbl">올리는 중</div><div class="num">${runningAll.length}</div></div><div class="card kpi"><div class="lbl">업로드 기록</div><div class="num">${done.length}</div></div></div>
+  <div class="section-title"><h2>올릴 영상 ${wait.length}편</h2><button data-upbuild="1">${I("refresh")} 대기열 갱신</button></div>
+  <div class="filter-bar"><label>상태 <select id="uploadFilter">${[["all","전체"],["failed","실패"],["ready","제작 완료"],["uploading","전송 중"],["other","기타"]].map(([key,name])=>`<option value="${key}" ${uploadFilter===key?"selected":""}>${name}</option>`).join("")}</select></label><label>채널 <select id="uploadChannel"><option value="all">모든 채널</option>${channels.map(key=>`<option value="${esc(key)}" ${uploadChannel===key?"selected":""}>${esc(chName(key))}</option>`).join("")}</select></label><span class="filter-count">${visible.length} / ${wait.length}편 표시</span></div>
   ${fail.length ? `<div class="section-title"><h2>먼저 확인할 실패 ${fail.length}편</h2></div><div class="chips failure-summary">${Object.entries(fail.reduce((a,i)=>{ const k=upIssue(i)[0];a[k]=(a[k]||0)+1;return a;},{})).map(([k,v])=>`<span class="pill bad">${esc(k)} ${v}편</span>`).join("")}</div>${folders(fail,card,"up-fail")}` : ""}
   ${ready.length ? `<div class="section-title"><h2>제작 완료 · 업로드 대기 ${ready.length}편</h2></div>${folders(ready,card,"up-ready")}` : ""}
   ${running.length ? `<div class="section-title"><h2>전송 중 ${running.length}편</h2></div>${folders(running,card,"up-running")}` : ""}
   ${other.length ? folders(other,card,"up-other") : ""}
-  ${!wait.length ? `<div class="card"><div class="m">${REFRESH_ERRORS.includes("영상 대기열") ? "대기열을 확인하지 못했어요." : "올릴 영상이 없어요. 새 영상이 만들어지면 여기 떠요."}</div></div>` : ""}
+  ${!visible.length ? `<div class="card empty"><b>${REFRESH_ERRORS.includes("영상 대기열") ? "대기열을 확인하지 못했어요." : wait.length ? "선택한 조건에 맞는 영상이 없어요." : "올릴 영상이 없어요."}</b>${wait.length ? "상태나 채널 선택을 바꿔 주세요." : "새 영상이 만들어지면 여기 표시됩니다."}</div>` : ""}
     <p class="sub"><a href="#" data-uphelp="1">채널 연결하는 법</a></p>`;
 }
 function upSheet(id) {
@@ -1409,25 +1427,28 @@ function paintChrome(pg) {
   const badge = (id) => { if (id === "upload") { const n = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length; return n ? `<em>${n}</em>` : ""; }
     if (id === "home" && D && !D.empty && D.errors.length) return `<em class="bad">${D.errors.length}</em>`; return ""; };
   $("#sideNav").innerHTML = GROUPS.map((g) => `<div class="nav-g">${g.pages.length > 1 ? `<div class="nav-h">${g.name}</div>` : ""}
-    ${g.pages.filter(([id]) => id !== "more").map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
-  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab === pg.group.id));
+    ${g.pages.filter(([id]) => id !== "more").map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}" ${pg.id === id ? 'aria-current="page"' : ""}>${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
+  document.querySelectorAll(".tabs a").forEach((a) => { const active=a.dataset.tab===pg.group.id; a.classList.toggle("on",active); if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current"); });
   document.querySelectorAll(".tabs a").forEach((a) => { const g = GROUPS.find((x) => x.id === a.dataset.tab); if (g && pg.group.id !== g.id) a.href = "#" + groupLanding(g); });
   store.set("last_" + pg.group.id, pg.id);
-  const sub = pg.group.pages.length > 1 && !pg.group.hub ? `<div class="subnav-in">${pg.group.pages.map(([id, name]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}">${name}</a>`).join("")}</div>` : "";
-  $("#subnav").innerHTML = sub; $("#subnav").hidden = !sub;
-  $("#crumb").innerHTML = `<b>${pg.name}</b>`;
+  const sub = pg.group.pages.length > 1 && !pg.group.hub ? `<div class="subnav-in">${pg.group.pages.map(([id, name]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}" ${pg.id === id ? 'aria-current="page"' : ""}>${name}</a>`).join("")}</div>` : "";
+  if ($("#subnav").innerHTML !== sub) $("#subnav").innerHTML = sub;
+  $("#subnav").hidden = !sub;
+  const nav=$(".subnav-in"), active=nav?.querySelector(".on");
+  if(active && (active.offsetLeft < nav.scrollLeft || active.offsetLeft+active.offsetWidth > nav.scrollLeft+nav.clientWidth)) nav.scrollLeft=Math.max(0,active.offsetLeft-12);
+  $("#crumb").innerHTML = pg.group.pages.length>1 && !pg.group.hub ? `<span>${pg.group.name}</span>${I("chev","sep")}<b>${pg.name}</b>` : `<b>${pg.name}</b>`;
   document.title = `${pg.name} · JARVIS`;
   paintStatus();
 }
 function paintStatus() {
   const el = $("#statusbar"); if (!el) return;
-  if (!D || D.empty) { el.innerHTML = `<span><span class="dot warn"></span>데이터 불러오는 중</span>`; return; }
+  if (!D || D.empty) { el.innerHTML = `<span><span class="dot warn"></span>${D?.empty ? "대시보드 확인 불가" : "데이터 불러오는 중"}</span>`; return; }
   const conn = D.providers.filter((p) => p.connected).length, errs = D.errors.length;
-  el.innerHTML = `<button data-go="#home"><span class="dot ${errs ? "bad" : conn ? "" : "warn"}"></span>${errs ? `문제 ${errs}건` : "정상"}</button>
+  el.innerHTML = `<button data-go="#home"><span class="dot ${errs ? "bad" : REFRESH_ERRORS.length || !conn ? "warn" : ""}"></span>${errs ? `문제 ${errs}건` : REFRESH_ERRORS.length ? "일부 데이터 확인 불가" : conn ? "기록상 오류 없음" : "AI 미연결"}</button>
     <button data-go="#ai">AI ${conn}/${D.providers.length}</button>
-    <button data-go="#pc">PC ${PC() ? "이 PC" : PCT.seen ? ago(PCT.seen) : "응답 없음"}</button>
+    <button data-go="#pc">PC ${PC() ? "이 PC" : PC_READ_FAILED ? "조회 실패" : PCT.seen ? ago(PCT.seen) : "기록 없음"}</button>
     <span class="grow"></span>
-    <span>데이터 ${ago(D.updated)}</span><span>${token() ? "실행 연결됨" : "실행 미연결"}</span><span>v${APP_V}</span>`;
+    <span>데이터 ${ago(D.updated)}</span><span>${token() ? "토큰 저장됨" : "토큰 미설정"}</span><span>UI 40</span>`;
 }
 
 /* ───────── 명령 팔레트 (Ctrl+K): 모든 화면·명령을 이름으로 찾아 실행 ───────── */
@@ -1473,7 +1494,7 @@ function render() {
   if (!D) { $("#view").innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`; return; }
   if (hash.startsWith("#report=")) return viewReport(decodeURIComponent(hash.slice(8)));
   const quick = { "#cmd": commandSheet, "#google": googleSheet, "#keys": keysSheet };  // 홈 화면 아이콘 바로가기
-  if (quick[hash]) { history.replaceState(null, "", "#home"); paintChrome(PAGE.home); $("#view").innerHTML = `<div class="view-enter">${viewHome()}</div>`; return openSheet(quick[hash]()); }
+  if (quick[hash]) { history.replaceState(null, "", "#home"); paintChrome(PAGE.home); $("#view").innerHTML = `<div class="view-enter page-home">${viewHome()}</div>`; return openSheet(quick[hash]()); }
   const v = { upload: viewUpload, more: viewMoreHub, home: viewHome, make: viewMake, story: viewStory, videos: viewVideos, sales: viewSales, pipes: viewPipes, pc: viewPc, services: viewServices,
     biz: viewBiz, team: viewTeam, ai: viewAI, reports: viewReports, handoff: viewHandoff }[pg.id] || viewHome;
   const stale = D.app_version && D.app_version > APP_V
@@ -1654,6 +1675,14 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "/") { e.preventDefault(); return openPalette(); }
     const n = +e.key; if (n >= 1 && n <= GROUPS.length) { const g = GROUPS[n - 1]; location.hash = "#" + groupLanding(g); }
   }
+});
+document.addEventListener("change", (e) => {
+  const id=e.target.id;
+  if(id === "handoffFilter") handoffFilter=e.target.value;
+  else if(id === "uploadFilter") uploadFilter=e.target.value;
+  else if(id === "uploadChannel") uploadChannel=e.target.value;
+  else return;
+  render(); $("#"+id)?.focus({preventScroll:true});
 });
 document.addEventListener("input", (e) => { if (e.target.id === "palQ") { PAL.q = e.target.value; PAL.i = 0; paintPalette(); } });
 $("#fab").onclick = () => openSheet(commandSheet());
