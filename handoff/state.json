@@ -1,5 +1,5 @@
 {
- "beat": "2026-12-28T17:36:05.301Z",
+ "beat": "2026-12-28T17:36:08.099Z",
  "jobs": {
   "w-a1": {
    "tries": 1,
@@ -48,6 +48,10 @@
    "status": "todo"
   },
   "w-c2": {
+   "tries": 0,
+   "status": "todo"
+  },
+  "w-c3": {
    "tries": 0,
    "status": "todo"
   }
