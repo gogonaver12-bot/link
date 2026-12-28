@@ -1,5 +1,7 @@
 {
  "beat": "2026-12-28T17:55:47.368Z",
+ "limit_until": "2026-12-28T18:39:24.000Z",
+ "signal_at": "2026-12-28T17:54:28.000Z",
  "jobs": {
   "w-a1": {
    "tries": 1,
@@ -30,12 +32,18 @@
    "at": "2026-12-26T03:23:00.994Z"
   },
   "w-b2": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "done",
+   "ai": "geminiflash",
+   "reviewer": "gptoss",
+   "at": "2026-12-28T18:12:12.276Z"
   },
   "w-b3": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "done",
+   "ai": "geminiflash",
+   "reviewer": "gptoss",
+   "at": "2026-12-28T18:28:38.075Z"
   },
   "w-c1": {
    "tries": 1,
@@ -66,6 +74,5 @@
    "tries": 0,
    "status": "todo"
   }
- },
- "limit_until": "2026-12-28T18:06:58.000Z"
+ }
 }
