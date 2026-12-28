@@ -393,10 +393,12 @@ function viewHome() {
   const teamAvg = scored.length ? (scored.reduce((a, t) => a + t.avg, 0) / scored.length).toFixed(1) : "–";
   const errs = D.errors.length, conn = D.providers.filter((p) => p.connected).length;
   const failed = (UPQ.items || []).filter(it => it.status === "failed").length;
+  const handoffIssues = Object.values(HANDOFF?.jobs || {}).filter(v => ["failed","blocked"].includes(v.status)).length;
   const wait = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length;
   const now = new Date();
   const todo = [
     failed ? `<button class="todo tap" type="button" data-go="#upload"><span class="dot bad"></span><div class="grow"><b>영상 업로드 오류 ${failed}건</b><span>원인 확인 · 이미 만든 영상은 그대로</span></div>${I("chev", "chev")}</button>` : "",
+    handoffIssues ? `<button class="todo tap" type="button" data-go="#handoff"><span class="dot bad"></span><div class="grow"><b>AI 인계 실패·차단 ${handoffIssues}건</b><span>인계 상태 및 작업 담당 확인</span></div>${I("chev", "chev")}</button>` : "",
     wait > failed ? `<button class="todo tap" type="button" data-go="#upload"><span class="dot warn"></span><div class="grow"><b>올릴 영상 ${wait-failed}편이 기다려요</b><span>눌러서 확인하고 올리기</span></div>${I("chev", "chev")}</button>` : "",
     errs ? `<button class="todo tap" type="button" data-errlog="0"><span class="dot bad"></span><div class="grow"><b>작업 오류 ${errs}건 — 원인 확인</b><span class="clamp1">${esc(D.errors[0].msg || D.errors[0].error)}</span></div>${I("chev", "chev")}</button>` : "",
     D.progress && D.progress.blocker ? `<button class="todo tap" type="button" ${{ google: 'data-open="google"', scout: 'data-open="scout"', log: 'data-open="log"' }[D.progress.action] || 'data-go="#biz"'}><span class="dot warn"></span><div class="grow"><b>막힌 곳이 있어요</b><span class="clamp1">${esc(D.progress.blocker)}</span></div>${I("chev", "chev")}</button>` : "",
@@ -404,8 +406,8 @@ function viewHome() {
   const big = (attr, icon, t, m) => `<button class="bigbtn" ${attr}><span class="ico">${I(icon)}</span><span class="action-txt"><b>${t}</b><small>${m}</small></span>${I("chev", "action-arrow")}</button>`;
   return `<div class="home-heading"><div><h1 class="page">오늘 자비스</h1><p class="sub">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })} · ${ago(D.updated)} 갱신</p></div><button class="btn ghost small home-refresh" data-reload="1">${I("refresh")} 갱신</button></div>
   <div id="runbox">${runCard()}</div>
-  <div class="card status-card home-status"><span class="dot big ${errs || failed ? "bad" : REFRESH_ERRORS.length ? "warn" : conn ? "" : "warn"}"></span>
-    <div class="grow"><b>${errs || failed || REFRESH_ERRORS.length ? "확인이 필요한 작업이 있어요" : conn ? "현재 기록에 오류가 없어요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 기록 · 오늘 비용 ${usd(b.today)} / ${usd(b.daily)}</span></div>
+  <div class="card status-card home-status"><span class="dot big ${errs || failed || handoffIssues ? "bad" : REFRESH_ERRORS.length ? "warn" : conn ? "" : "warn"}"></span>
+    <div class="grow"><b>${errs || failed || handoffIssues || REFRESH_ERRORS.length ? "확인이 필요한 작업이 있어요" : conn ? "현재 기록에 오류가 없어요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 기록 · 오늘 비용 ${usd(b.today)} / ${usd(b.daily)}</span></div>
     <a class="status-link" href="#ai" aria-label="AI 연결 상세 보기">${I("chev")}</a></div>
   <div class="kpis home-kpis">
     <div class="card kpi"><div class="lbl">${I("money")} 총매출</div><div class="num">${usd(money.revenue)}</div></div>
@@ -1444,11 +1446,15 @@ function paintStatus() {
   const el = $("#statusbar"); if (!el) return;
   if (!D || D.empty) { el.innerHTML = `<span><span class="dot warn"></span>${D?.empty ? "대시보드 확인 불가" : "데이터 불러오는 중"}</span>`; return; }
   const conn = D.providers.filter((p) => p.connected).length, errs = D.errors.length;
-  el.innerHTML = `<button data-go="#home"><span class="dot ${errs ? "bad" : REFRESH_ERRORS.length || !conn ? "warn" : ""}"></span>${errs ? `문제 ${errs}건` : REFRESH_ERRORS.length ? "일부 데이터 확인 불가" : conn ? "기록상 오류 없음" : "AI 미연결"}</button>
+  const failed = (UPQ.items || []).filter(i=>i.status === "failed").length;
+  const handoffIssues = Object.values(HANDOFF?.jobs || {}).filter(v=>["failed","blocked"].includes(v.status)).length;
+  const problem = errs ? `작업 오류 ${errs}건` : failed ? `업로드 오류 ${failed}건` : handoffIssues ? `인계 문제 ${handoffIssues}건` : "";
+  const target = errs ? "#home" : failed ? "#upload" : handoffIssues ? "#handoff" : "#home";
+  el.innerHTML = `<button data-go="${target}"><span class="dot ${problem ? "bad" : REFRESH_ERRORS.length || !conn ? "warn" : ""}"></span>${problem || (REFRESH_ERRORS.length ? "일부 데이터 확인 불가" : conn ? "기록상 오류 없음" : "AI 미연결")}</button>
     <button data-go="#ai">AI ${conn}/${D.providers.length}</button>
     <button data-go="#pc">PC ${PC() ? "이 PC" : PC_READ_FAILED ? "조회 실패" : PCT.seen ? ago(PCT.seen) : "기록 없음"}</button>
     <span class="grow"></span>
-    <span>데이터 ${ago(D.updated)}</span><span>${token() ? "토큰 저장됨" : "토큰 미설정"}</span><span>UI 40</span>`;
+    <span>데이터 ${ago(D.updated)}</span><span>${token() ? "토큰 저장됨" : "토큰 미설정"}</span><span>UI 41</span>`;
 }
 
 /* ───────── 명령 팔레트 (Ctrl+K): 모든 화면·명령을 이름으로 찾아 실행 ───────── */

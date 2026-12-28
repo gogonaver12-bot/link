@@ -703,3 +703,5 @@ button.vcard { appearance: none; padding: 0; border: none; background: none; tex
 button.todo { width: 100%; border: 0; background: transparent; color: var(--fg); text-align: left; font: inherit; }
 button.todo + button.todo { border-top: 1px solid var(--line); }
 .report-row { color: var(--fg); }
+
+.home-layout .section-title { min-height: 36px; }
