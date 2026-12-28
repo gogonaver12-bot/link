@@ -35,8 +35,11 @@ def words(s): return re.findall(r"[a-z0-9']+", s.lower())
 from faster_whisper import WhisperModel
 wm = WhisperModel('small.en', device='cpu', compute_type='int8')
 def transcribe(path):
-    segs, _ = wm.transcribe(str(path), word_timestamps=True, beam_size=5, language='en')
-    return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
+    try:
+        segs, _ = wm.transcribe(str(path), word_timestamps=True, beam_size=5, language='en')
+        return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
+    except Exception as e:
+        print('  transcribe failed', type(e).__name__, flush=True); return []
 def score(text, W):
     return round(difflib.SequenceMatcher(None, words(text), words(' '.join(w[0] for w in W))).ratio(), 4)
 for c in LINES:
@@ -50,7 +53,7 @@ for c in LINES:
             W = transcribe(p); sc = score(c['text'], W)
             print(cid, 'gemini', used, 'score', sc, flush=True)
             report[f'g_{cid}'] = {'used': used, 'score': sc}; json.dump(W, open(OUT / f'g_{cid}.words.json', 'w'))
-            if sc >= 0.93: break
+            if sc >= 0.93 or not W: break
         except Exception as e:
             report[f'g_{cid}'] = {'fail': str(e)[:120]}; print(cid, 'gemini fail', str(e)[:80], flush=True); break
     try:
