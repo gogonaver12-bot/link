@@ -17,7 +17,8 @@ let REPO = guessRepo();
 let D = null;          // dashboard.json
 let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
-let UPQ = { items: [] }, UPCH = [];
+let UPQ = { items: [] }, UPCH = [], UPCHSTATUS = {};
+const UP_PENDING = new Map();
 let REFRESH_ERRORS = [], HANDOFF = null, refreshSeq = 0, PC_READ_FAILED = false;  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
@@ -166,6 +167,7 @@ async function load(silent) {
     ["PC 작업", read("jarvis/pc_tasks.json", x => x && typeof x === "object"), x => { PCT = x; }],
     ["영상 대기열", read("data/upload_queue.json", x => x && Array.isArray(x.items)), x => { UPQ = x; }],
     ["채널 목록", read("data/upload_channels.json", x => x && Array.isArray(x.channels)), x => { UPCH = x.channels; }],
+    ["채널 연결 상태", read("data/upload_channel_status.json", x => x && typeof x === "object" && !Array.isArray(x)), x => { UPCHSTATUS = x; }],
     ["AI 인계", fetchHandoff(), x => { HANDOFF = x; }]
   ];
   const results = await Promise.allSettled(jobs.map(j => j[1]));
@@ -176,6 +178,12 @@ async function load(silent) {
     if (r.status === "fulfilled") jobs[i][2](r.value);
     else if (jobs[i][0] !== "PC 작업") REFRESH_ERRORS.push(jobs[i][0]);
   });
+  // 새 결과가 기록되기 전에는 방금 보낸 영상의 중복 요청을 막는다.
+  for (const i of UPQ.items || []) { const p=UP_PENDING.get(i.id); if(!p)continue;
+    if(i.status==="uploaded" || (i.attempted_at && Date.parse(i.attempted_at)>=p.at-1000 && ["failed","uploaded"].includes(i.status))) UP_PENDING.delete(i.id);
+    else if(Date.now()-p.at<30*60*1000) {i.status="uploading";i.channel=p.channel;}
+    else UP_PENDING.delete(i.id);
+  }
   if (!D) D = {empty: true};
   $("#company").textContent = D.company || "LINK AI Company";
   if (!silent) toast(REFRESH_ERRORS.length ? "일부 갱신 실패 · 기존 데이터 유지" : "최신 데이터로 갱신했어요");
@@ -438,6 +446,67 @@ function viewHome() {
   </details>`;
 }
 
+/* ───────── 외부 AI 작업기: 비공개 저장소를 통해 사용자 지시·결과만 공유 ───────── */
+const bridgeAgents={muse:"Meta Muse",claude:"Claude Code",codex:"Codex",copilot:"GitHub Copilot"};
+const bridgeChannels={general:"공통 작업",beatmachine:"비트머신",blocksull:"블록sull",beatscience:"Bit Science",bodyscience:"몸 상식 과학"};
+function bridgeSheet() {
+  const repo=store.get("agent_bridge_repo","");
+  return '<h3>외부 AI 작업기</h3><p class="note">뮤즈·클로드·코덱스·코파일럿의 작업 대기열입니다. 원격 API 직접 실행이 아니며, 각 AI에서 최초 연결과 작업 수락이 필요합니다.</p>'+
+    '<div class="field"><label>비공개 GitHub 저장소</label><input id="bridgeRepo" placeholder="owner/private-repo" autocomplete="off" value="'+esc(repo)+'"></div>'+
+    '<div class="btns"><button class="btn" id="bridgeVerify">저장소 연결 확인</button><button class="btn ghost" id="bridgeList">작업 조회</button></div>'+
+    '<div id="bridgeStatus" class="m" aria-live="polite">연결 여부는 확인 버튼으로 검증합니다. 기존 JARVIS 토큰에 해당 비공개 저장소 Contents 읽기·쓰기 권한이 필요해요.</div>'+
+    '<div class="field"><label>작업 담당 AI</label><select id="bridgeAgent">'+Object.entries(bridgeAgents).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join("")+'</select></div>'+
+    '<div class="field"><label>채널</label><select id="bridgeChannel">'+Object.entries(bridgeChannels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join("")+'</select></div>'+
+    '<button class="btn ghost" id="bridgeSetup">AI 연결 지침 복사</button><textarea id="bridgePrompt" rows="4" readonly hidden></textarea>'+
+    '<div class="btns"><a class="btn ghost" href="https://muse.ai/" target="_blank" rel="noopener">Muse 열기</a><a class="btn ghost" href="https://claude.ai/" target="_blank" rel="noopener">Claude 열기</a><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a class="btn ghost" href="https://github.com/copilot" target="_blank" rel="noopener">Copilot 열기</a></div>'+
+    '<div class="field"><label>AI에게 맡길 작업</label><textarea id="bridgeTask" rows="4" maxlength="4000" placeholder="예: 승인된 채널 성장 지침을 읽고 비트머신 영상 3편의 구독 전환 실험안과 테스트 기준을 작성"></textarea></div>'+
+    '<p class="note">저장소가 비공개인지 매번 검사합니다. 키·비밀번호·개인정보는 넣지 마세요. 등록은 실행 완료가 아니며 결제, 게시, 삭제, main 병합은 별도 승인입니다.</p>'+
+    '<button class="btn" id="bridgeSend">승인한 이 작업 등록</button><div id="bridgeJobs" style="margin-top:12px"></div>';
+}
+async function bridgeAction(action) {
+  const status=$("#bridgeStatus"), repoInput=$("#bridgeRepo");
+  if(!status || !repoInput) return;
+  const buttons=["bridgeVerify","bridgeList","bridgeSend","bridgeSetup"].map(id=>$("#"+id)).filter(Boolean);
+  for(const b of buttons)b.disabled=true;
+  try {
+    const B=window.JarvisAgentBridge;
+    if(!B)throw Error("앱 새 버전을 받아 주세요.");
+    const repo=B.repoName(repoInput.value), agent=$("#bridgeAgent").value;
+    if(action==="setup") {
+      const prompt=B.setupPrompt(repo,agent), field=$("#bridgePrompt");
+      field.hidden=false;field.value=prompt;
+      try{await navigator.clipboard.writeText(prompt);status.textContent="연결 지침을 복사했어요. 선택한 AI에서 직접 붙여넣고 권한을 승인하세요.";}
+      catch{status.textContent="아래 연결 지침을 직접 복사하세요.";}
+      return;
+    }
+    if(!token())throw Error("자비스 설정에서 GitHub 토큰을 먼저 연결하세요.");
+    const api=B.client(gh,repo);
+    if(action==="verify") {
+      const branch=await api.verify(true);store.set("agent_bridge_repo",repo);
+      status.textContent="비공개 대기열 접근 확인 ("+branch+"). 외부 AI 실행 권한은 아직 별도 확인이 필요합니다.";
+    } else if(action==="send") {
+      const taskInput=$("#bridgeTask"), task=taskInput.value, channel=$("#bridgeChannel").value;
+      const j=await api.enqueue({agent,channel,task});store.set("agent_bridge_repo",repo);
+      if(taskInput.isConnected)taskInput.value="";else toast("작업 대기열 등록 완료 · AI 수락 대기");status.textContent="대기열 등록 완료: "+j.id+" · AI 수락 대기 (실행 완료 아님)";
+    } else if(action==="list") {
+      const items=await api.list();store.set("agent_bridge_repo",repo);
+      const label={queued:"AI 수락 대기",claimed:"작업 중",done:"결과 등록",blocked:"승인·연결 필요",failed:"실패",unreadable:"확인 불가"};
+      const list=$("#bridgeJobs");
+      if(list)list.innerHTML=items.length?items.map(j=>'<div class="card"><b>'+esc(bridgeAgents[j.agent]||j.agent||"")+' · '+esc(bridgeChannels[j.channel]||j.channel||"")+'</b><div class="m">'+esc(label[j.status]||j.status)+' · '+esc(j.id)+'</div><p class="wrap">'+esc(j.task)+'</p>'+(j.result?'<details><summary>결과 보기</summary><p class="wrap" style="white-space:pre-wrap">'+esc(j.result)+'</p></details>':"")+'</div>').join(""):'<p class="m">등록된 작업이 없습니다.</p>';
+      status.textContent="최근 작업 "+items.length+"건 조회 완료.";
+    }
+  } catch(e) {
+    const m=String(e.message||"");
+    status.textContent=/^(401|403|404)\b/.test(m)?"GitHub 저장소 또는 토큰 권한을 확인하세요. 작업이 등록되었다고 가정하지 않습니다.":m.slice(0,180);
+  } finally{for(const b of buttons)b.disabled=false;}
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="bridgeOpen"){openSheet(bridgeSheet());return;}
+  const action={bridgeVerify:"verify",bridgeList:"list",bridgeSend:"send",bridgeSetup:"setup"}[t.id];
+  if(action)bridgeAction(action);
+});
+
 /* ───────── 화면: 더보기 (큰 타일 메뉴) ───────── */
 function viewHandoff() {
   const j = HANDOFF;
@@ -452,6 +521,7 @@ function viewHandoff() {
     <div class="card kpi"><div class="lbl">대기·검수 전</div><div class="num">${stats.todo+stats.unreviewed}</div></div>
     <div class="card kpi"><div class="lbl">Claude 마지막 인계 기록</div><div class="m">${esc(j.beat ? ago(j.beat) : "기록 없음")}</div></div>
   </div><div class="card">${jobs.length ? jobs.map(([id,v])=>`<div class="row"><div class="grow"><div class="t">${esc(id)}</div><div class="m">${esc(v.ai || "담당 미정")} · ${v.tries || 0}회${v.reviewer ? " · 검수 "+esc(v.reviewer) : ""}</div></div><span class="pill ${v.status==="failed"||v.status==="blocked"?"bad":v.status==="done"?"ok":"candidate"}">${esc(label[v.status] || v.status)}</span></div>`).join("") : "<p>등록된 인계 작업이 없어요.</p>"}</div>` : '<div class="card alert"><b>인계 상태를 확인하지 못했어요</b><p class="m">작업이 없다는 의미가 아닙니다. 새로고침 후 다시 확인해 주세요.</p></div>'}
+  <div class="card"><b>외부 AI 작업기</b><p class="m">뮤즈·클로드·코덱스·코파일럿에 작업 배정 및 결과 회수 · 비공개 대기열</p><button class="btn" id="bridgeOpen">작업기 연결 · 배정</button></div>
   <div class="card"><b>영상 제작 이어서 진행</b><p class="m">승인된 원본 소스·대본과 음성이 준비된 작업은 기존 PC 렌더 환경에서 계속 제작할 수 있어요. 이 인계 목록은 영상 렌더 진행률이나 실제 Claude 잔여량이 아닙니다.</p><div class="btns"><button class="btn" data-go="#pc">PC 영상공장</button><button class="btn ghost" data-go="#make">영상 제작</button></div><p class="note">AI 없이 준비된 몸 상식 과학 편을 처리하는 <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-body-20261226/factory/OFFLINE.md" target="_blank" rel="noopener">오프라인 제작 가이드</a> · <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-studio-20261226/tools/offline/OFFLINE.md" target="_blank" rel="noopener">입체 영상 재개 가이드</a>도 확인할 수 있어요.</p></div>
   <div class="btns"><button class="btn ghost" data-reload="1">상태 새로고침</button><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/actions/workflows/handoff.yml">인계 실행 로그</a></div>
   <p class="note">앱에서는 인계 작업 이름·상태만 조회해요. 암호화된 원문이나 키를 공개하지 않습니다.</p>`;
@@ -743,8 +813,25 @@ async function uploadChar(input) {
 document.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.charslug) uploadChar(e.target); });
 
 /* ───────── 화면: 영상 올리기 ───────── */
+function growthSnapshot() {
+  const channels={beatmachine:"익숙한 사물 원리: 결과 먼저 vs 질문 먼저",blocksull:"독창적 캐릭터: 갈등 오프닝 vs 선택 오프닝",beatscience:"영어 시청자: 실생활 규모 비교 vs 극단 가정",bodyscience:"몸의 원리: 경험형 질문 vs 메커니즘 시각화"};
+  const all=UPQ.items||[], num=v=>Number(v||0).toLocaleString();
+  const cards=Object.entries(channels).map(([key,next])=>{
+    const jobs=all.filter(i=>i.status==="uploaded" && chOf(i)===key), measured=jobs.filter(i=>i.stats?.at && Number.isFinite(Number(i.stats.views)));
+    const views=measured.reduce((s,i)=>s+Number(i.stats.views||0),0);
+    const likes=measured.reduce((s,i)=>s+Number(i.stats.likes||0),0),comments=measured.reduce((s,i)=>s+Number(i.stats.comments||0),0);
+    const dates=measured.map(i=>i.stats.at).sort();
+    const dateRange=dates.length?dates[0].slice(0,10)+" ~ "+dates[dates.length-1].slice(0,10):"측정 기록 없음";
+    return '<div class="card"><b>'+esc(chName(key))+'</b><div class="m">올림 '+jobs.length+'편 · 측정 '+measured.length+'편</div>'+
+      '<div class="row"><span>조회 '+num(views)+'</span><span>좋아요 '+num(likes)+'</span><span>댓글 '+num(comments)+'</span></div>'+
+      '<div class="m">저장 조회 1,000회당 좋아요: '+(views?(likes*1000/views).toFixed(1):"미확인")+' · '+esc(dateRange)+'</div>'+
+      '<p class="m">다음 실험 가설: '+esc(next)+'</p></div>';
+  }).join("");
+  return '<div class="section-title"><h2>채널 성장 점검</h2></div>'+cards+'<p class="note">기존 저장 기록 기반이며 실시간 Studio 자료가 아닙니다. 영상별 측정 시점이 달라 채널 순위를 단정하지 않습니다. 신규 구독자·시청 지속률·시청 선택률은 Studio 확인 필요. 성장 지침은 skills/shorts-channel-growth.md.</p>';
+}
+
 function viewUpload() {
-  return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${upQueueBlock()}`;
+  return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${upQueueBlock()}${growthSnapshot()}`;
 }
 /* ───────── 화면: 영상 확인 ───────── */
 function viewVideos() {  // 대기열은 대시보드와 별도로 조회
@@ -772,7 +859,7 @@ function viewVideos() {  // 대기열은 대시보드와 별도로 조회
 const UPST = { ready: ["올릴 차례", "warn"], uploading: ["올리는 중", "warn"], uploaded: ["올림", ""], failed: ["실패", "bad"] };
 function cleanUploadDesc(value) {
   const input = String(value || "");
-  const normalized = input.replace(/->/g, "→").replace(/<-/g, "←").replace(/</g, "‹").replace(/>/g, "›");
+  const normalized = input.replace(/->/g, "→").replace(/<-/g, "←").replace(/</g, "‹").replace(/>/g, "›").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"");
   const enc = new TextEncoder();
   if (enc.encode(normalized).length <= 5000) return normalized;
   let out = "", bytes = 0;
@@ -782,7 +869,7 @@ function cleanUploadDesc(value) {
 function upIssue(it) {
   const err = String(it.error || "");
   if (/uploadLimit|exceeded the number of videos|업로드 한도/i.test(err)) return ["채널 업로드 한도", "채널 한도가 풀린 뒤 다시 올려 주세요."];
-  if (/invalid.*description|invalidDe|설명란/i.test(err) || cleanUploadDesc(it.description) !== String(it.description || "")) return ["설명란 형식", "업로드 전 교정된 설명을 확인하세요."];
+  if (/invalid.*description|invalidDe|설명란/i.test(err) || cleanUploadDesc(it.description) !== String(it.description || "")) return ["설명란 형식", "교정된 설명을 확인한 뒤 다시 시도하세요. 영상 원본은 그대로입니다."];
   if (/연결 키|로그인 갱신|unauthorized|invalid_grant/i.test(err)) return ["채널 연결", "채널 연결 상태를 확인하세요."];
   if (/영상 파일|download/i.test(err)) return ["영상 파일", "원본 파일 접근 상태를 확인하세요."];
   return ["실행 실패", "기록을 열어 원인을 확인하세요."];
@@ -790,7 +877,7 @@ function upIssue(it) {
 
 const upItem = (id) => (UPQ.items || []).find((i) => i.id === id);
 const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperCase()];
-const upLinked = (key) => SECRETS ? upSecretFor(key).some((n) => SECRETS[n]) : null;  // null = 확인 못 함(토큰 권한)
+const upLinked = (key) => {const s=UPCHSTATUS[key]; if(s && s.connected===true && s.can_upload===true) return true; if(s && s.connected===false && !(SECRETS && SECRETS.UPLOADPOST_API_KEY)) return false; return SECRETS ? upSecretFor(key).some(n=>SECRETS[n]) : null;}; // 채널 상태 기록 우선, 키 존재만으로 실시간 업로드 성공을 보장하지 않음
 const upDefaultCh = (it) => (UPCH.find((c) => (c.sources || []).includes(it.source)) || UPCH[0] || {}).key || "";
 let UPSHARE = null;  // 폰 공유용으로 받아 둔 영상 파일 { id, file }
 const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)", body: "몸 상식 과학" };
@@ -844,7 +931,7 @@ function upQueueBlock() {
       ${it.status === "failed" && /연결 키/.test(it.error || "") ? `<button class="btn small" style="margin-top:6px" data-ytc="${esc(it.channel || chOf(it))}">폰으로 채널 연결</button>` : ""}
       ${it.locked_private ? `<div class="m">구글 심사 전이라 비공개로 올라갔어요</div>` : ""}
       ${it.youtube_url ? `<a class="m" href="${esc(it.youtube_url)}" target="_blank" rel="noopener">유튜브에서 보기</a>` : ""}</div></div>
-      ${it.status === "uploaded" ? "" : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
+      ${it.status === "uploaded" ? "" : it.status === "uploading" ? `<button class="btn small ghost" style="margin-top:8px;width:100%" disabled>결과 대기 · 새로고침</button>` : `<button class="btn small" style="margin-top:8px;width:100%" data-upq="${esc(it.id)}">확인하고 올리기</button>`}</div>`; };
   const fail = wait.filter(i=>i.status==="failed"), ready=wait.filter(i=>i.status==="ready"), running=wait.filter(i=>i.status==="uploading");
   const other=wait.filter(i=>!["failed","ready","uploading"].includes(i.status));
   return `<div class="kpis"><div class="card kpi"><div class="lbl">업로드 대기</div><div class="num">${ready.length}</div></div><div class="card kpi"><div class="lbl">실패</div><div class="num neg">${fail.length}</div></div><div class="card kpi"><div class="lbl">올리는 중</div><div class="num">${running.length}</div></div><div class="card kpi"><div class="lbl">업로드 기록</div><div class="num">${done.length}</div></div></div>
@@ -870,7 +957,7 @@ function upSheet(id) {
   <div class="field"><label>태그</label><div class="m">${(it.tags || []).map((t) => "#" + esc(t)).join(" ") || "(없음)"}</div></div>
   <div class="field"><label>설정</label><div class="m">공개 · 아동용 아님 · AI 제작 표시 켬</div></div>
   <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">채널 목록이 없어요</span>'}</div></div>
-  <button class="btn" id="upGo" data-id="${esc(it.id)}" style="width:100%">이 영상 올리기</button>
+  <button class="btn" id="upGo" data-id="${esc(it.id)}" style="width:100%" ${["uploaded","uploading"].includes(it.status)?"disabled":""}>${it.status==="uploading"?"결과 대기":it.status==="uploaded"?"이미 올린 영상":"이 영상 올리기"}</button>
   <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">폰 유튜브 앱으로 직접 올리기</button>
   <p class="note">'이 영상 올리기'는 이 한 편만 올려요. 같은 영상은 두 번 올라가지 않아요.</p>`;
 }
@@ -973,10 +1060,12 @@ document.addEventListener("click", (e) => {
 async function upGo(id) {
   const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
   if (!it || !ch) return toast("채널을 골라 주세요");
+  if (it.status==="uploaded" || it.status==="uploading" || UP_PENDING.has(id)) return toast("이미 올렸거나 결과를 기다리는 중이에요");
   if (!token()) return openSheet(noTokenSheet(""));
   const title = ($("#upTitle").value || "").trim();
   if (!title) return toast("제목을 적어 주세요");
   $("#upGo").disabled = true; $("#upGo").textContent = "보내는 중…";
+  UP_PENDING.set(id,{at:Date.now(),channel:ch}); let dispatchStarted=false;
   try {
     if (title !== (it.title_edit || it.title)) {  // 제목을 고쳤으면 대기열에 먼저 저장
       const f = await gh(`/repos/${REPO}/contents/data/upload_queue.json?ref=main`);
@@ -985,28 +1074,42 @@ async function upGo(id) {
       await gh(`/repos/${REPO}/contents/data/upload_queue.json`, { method: "PUT", body: JSON.stringify({ message: `upload queue: 제목 수정 ${id}`,
         content: btoa(unescape(encodeURIComponent(JSON.stringify(qd, null, 1)))), branch: "main", sha: f.sha }) });
     }
+    dispatchStarted=true;
     await gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST",
       body: JSON.stringify({ ref: "main", inputs: { action: "upload", item: id, channel: ch } }) });
     it.status = "uploading"; it.channel = ch; closeSheet(); render();
     toast("올리기 시작 — 1~3분 뒤 새로고침하면 결과가 떠요");
-  } catch (e) { openSheet(tokenFixSheet(String(e.message).slice(0, 3))); }
+  } catch (e) { const code=String(e.message).slice(0,3);
+    if(!dispatchStarted || /^(401|403|404|409|422)$/.test(code))UP_PENDING.delete(id);
+    else {it.status="uploading";render();return openSheet(`<h3>접수 여부 확인 필요</h3><p class="note">네트워크 오류로 요청 접수 여부를 확정할 수 없어요. 중복 업로드를 막기 위해 우선 결과를 조회하세요.</p>`);}
+    if (code==="409") openSheet(`<h3>다른 작업이 대기열을 수정했어요</h3><p class="note">실행 요청이 접수되지 않았어요. 다시 불러온 뒤 제목과 채널을 확인해 주세요.</p><button class="btn" data-go="#upload">대기열로 돌아가기</button>`);
+    else if(code==="422") openSheet(`<h3>업로드 요청 형식 오류</h3><p class="note">워크플로 입력과 해당 영상 ID를 확인해 주세요. 성공으로 기록하지 않았습니다.</p>`);
+    else openSheet(tokenFixSheet(code)); }
 }
 async function upShare(id) {
-  const it = upItem(id), b = $("#upShare"); if (!it) return;
-  const text = `${it.title_edit || it.title}\n\n${cleanUploadDesc(it.description)}`;
-  try { await navigator.clipboard.writeText(text); } catch { /* 복사 불가 */ }
-  if (UPSHARE && UPSHARE.id === id) {
-    if (navigator.canShare && navigator.canShare({ files: [UPSHARE.file] })) {
-      try { await navigator.share({ files: [UPSHARE.file], title: it.title_edit || it.title, text }); toast("유튜브를 고르고, 제목·설명은 붙여넣기 하세요"); } catch { /* 취소 */ }
-    } else { const a = document.createElement("a"); a.href = URL.createObjectURL(UPSHARE.file); a.download = UPSHARE.file.name; a.click(); toast("영상을 저장했어요 — 유튜브 앱에서 올려 주세요"); }
-    return;
+  const it=upItem(id), b=$("#upShare"); if(!it||!b)return;
+  const title=($("#upTitle")?.value || it.title_edit || it.title);
+  const text=title+"\n\n"+cleanUploadDesc(it.description);
+  // 2차 클릭은 파일 공유를 바로 시작한다. 클립보드 await 때문에 사용자 제스처가 만료되지 않도록 한다.
+  if(UPSHARE && UPSHARE.id===id) {
+    let can=false;
+    try{can=!!navigator.canShare && navigator.canShare({files:[UPSHARE.file]});}catch{}
+    if(can && navigator.share) {
+      try{await navigator.share({files:[UPSHARE.file],title,text});toast("유튜브 앱에서 제목·설명과 공개 여부를 확인하세요");return;}
+      catch(e){if(e.name==="AbortError")return;toast("공유가 지원되지 않아 파일 저장을 시도합니다");}
+    }
+    const url=URL.createObjectURL(UPSHARE.file),a=document.createElement("a");a.href=url;a.download=UPSHARE.file.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);toast("파일 저장을 요청했어요 — 유튜브 앱에서 직접 올려 주세요");return;
   }
-  b.disabled = true; b.textContent = "영상 받는 중…";
-  try {
-    const r = await fetch(it.video_url); if (!r.ok) throw new Error(r.status);
-    UPSHARE = { id, file: new File([await r.blob()], (it.id || "video") + ".mp4", { type: "video/mp4" }) };
-    b.disabled = false; b.textContent = "유튜브 앱으로 보내기 (한 번 더 누르기)"; toast("제목·설명을 복사했어요");
-  } catch { b.disabled = false; b.textContent = "폰 유튜브 앱으로 직접 올리기"; toast("영상을 못 받았어요 — 잠시 후 다시 해 주세요"); }
+  b.disabled=true;b.textContent="영상 받는 중…";
+  try{
+    const copied=navigator.clipboard?.writeText(text).then(()=>true,()=>false);
+    const r=await fetch(it.video_url);if(!r.ok)throw Error(String(r.status));
+    const blob=await r.blob();if(blob.size<10000 || (blob.type && !/^(video\/|application\/octet-stream)/.test(blob.type)))throw Error("영상 파일 확인 필요");
+    UPSHARE={id,file:new File([blob],(it.id||"video")+".mp4",{type:"video/mp4"})};
+    b.disabled=false;b.textContent="유튜브 앱으로 보내기 (한 번 더 누르기)";
+    toast(await copied?"제목·설명 복사 완료 · 한 번 더 누르세요":"제목·설명 자동 복사 불가 · 영상 공유는 가능");
+  }catch{b.disabled=false;b.textContent="폰 유튜브 앱으로 직접 올리기";toast("영상을 받지 못했어요 — 원본과 연결 상태 확인 필요");}
 }
 async function upBuild() {
   if (!token()) return openSheet(noTokenSheet(""));
@@ -1415,7 +1518,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   const upq = e.target.closest("[data-upq]");
-  if (upq) { openSheet(upSheet(upq.dataset.upq)); refreshSecrets().then(() => { const g = $("#upGo"); if (g && !$("#sheet").hidden) { const id = g.dataset.id; $("#sheetBody").innerHTML = upSheet(id); } }); return; }
+  if (upq) { const openedId=upq.dataset.upq; openSheet(upSheet(openedId)); refreshSecrets().then(() => { const g=$("#upGo"); if (g && !$("#sheet").hidden && g.dataset.id===openedId && !g.disabled) { const title=$("#upTitle")?.value, picked=$("#upChSeg .accent")?.dataset.upch; $("#sheetBody").innerHTML=upSheet(openedId); if(title!==undefined && $("#upTitle"))$("#upTitle").value=title; if(picked)$("#upChSeg")?.querySelectorAll("button").forEach(b=>b.classList.toggle("accent",b.dataset.upch===picked)); } }); return; }
   const upch = e.target.closest("[data-upch]");
   if (upch) { upch.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === upch)); return; }
   if (e.target.id === "upGo") return upGo(e.target.dataset.id);

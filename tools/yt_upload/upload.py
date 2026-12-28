@@ -48,6 +48,7 @@ def shorts_title(it):
 def clean_description(value):
     """Match the app preview: YouTube disallows ASCII angle brackets and >5000 UTF-8 bytes."""
     t = str(value or "").replace("->", "→").replace("<-", "←").replace("<", "‹").replace(">", "›")
+    t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", t)
     raw = t.encode("utf-8")
     if len(raw) <= 5000:
         return t
@@ -141,25 +142,25 @@ def main():
     if it.get("status") == "uploaded":
         sys.exit(f"이미 올린 영상이에요 ({it.get('youtube_id')}) — 두 번 올리지 않아요")
 
+    it["attempted_at"] = now()
     upkey = os.getenv("UPLOADPOST_API_KEY", "").strip()
     refresh = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", a.channel.upper()), "").strip()
     if not upkey and not refresh:
         it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
     else:
-        code, _, video = http(it["video_url"], timeout=300)
-        if code != 200 or len(video) < 10000:
-            it.update({"status": "failed", "error": f"영상 파일을 못 받음 ({code})", "channel": a.channel})
-        else:
-            try:
-                res = via_google(it, ch, video, refresh) if refresh else via_uploadpost(it, ch, video, upkey)
-                it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
-                it.pop("error", None)
-                if res.get("youtube_id"):
-                    it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
-                it.update(cross_post(it, ch, video, upkey))
-            except Exception as e:  # 키 값은 메시지에 들어가지 않음
-                msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
-                it.update({"status": "failed", "error": msg[:300], "channel": a.channel})
+        try:
+            code, _, video = http(it["video_url"], timeout=300)
+            if code != 200 or len(video) < 10000:
+                raise RuntimeError(f"영상 파일을 못 받음 ({code})")
+            res = via_google(it, ch, video, refresh) if refresh else via_uploadpost(it, ch, video, upkey)
+            it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
+            it.pop("error", None)
+            if res.get("youtube_id"):
+                it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
+            it.update(cross_post(it, ch, video, upkey))
+        except Exception as e:  # 다운로드/네트워크 오류도 대기열에 기록; 키 값은 남기지 않음
+            msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
+            it.update({"status": "failed", "error": msg[:300], "channel": a.channel})
     q["updated"] = now()
     QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
     print(("✅ 올림: " + it.get("youtube_url", it["id"])) if it["status"] == "uploaded" else ("⚠️ " + it.get("error", "")))

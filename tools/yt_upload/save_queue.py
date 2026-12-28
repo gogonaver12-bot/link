@@ -19,13 +19,19 @@ def merge(latest, after, item=""):
     out = []
     for a in after.get("items", []):
         l = lat.pop(a["id"], None)
-        if a["id"] == item or l is None:
+        # 확정 업로드는 뒤늦은 실패/대기 결과로 되돌리지 않는다.
+        if l and l.get("status") == "uploaded" and a.get("status") != "uploaded":
+            out.append({**a, **{k: l[k] for k in l if k not in ("video_url", "thumb_url", "path", "branch")}})
+        elif a["id"] == item or l is None:
             out.append(a)
         elif RANK.get(l.get("status"), 0) > RANK.get(a.get("status"), 0) or (l.get("status") == "uploaded"):
             out.append({**a, **{k: l[k] for k in l if k not in ("video_url", "thumb_url", "path", "branch")}})
         else:
             out.append(a)
     out += list(lat.values())  # 최신 main에만 있는 줄도 버리지 않음
+    for i in out:
+        if i.get("status") == "uploaded":
+            i.pop("error", None)
     out.sort(key=lambda i: (i.get("status") == "uploaded", i.get("source", ""), i["id"]))
     return {"updated": max(latest.get("updated", ""), after.get("updated", "")), "items": out}
 
