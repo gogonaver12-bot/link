@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:29:14+00:00",
+ "updated": "2026-12-28T18:29:29+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -2258,33 +2258,6 @@
     "lightning",
     "bottle lightning",
     "lightning energy",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
-   "id": "bsci-whatif25-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif25/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif25/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif25/thumb.png",
-   "title": "What if the Moon were 2x closer? 8x the tidal pull",
-   "description": "Bring the Moon to half its distance and it looks twice as wide, has 8x the tidal pull on our oceans, and laps Earth about every 10 days.\n\nAt 119,000 miles it would look 2x wider (about 1° across) and full moons would be about 4x brighter.\nTidal pull grows with 1/distance³: 2 × 2 × 2 = 8x. With the Sun added, simple tide theory gives spring tides about 6x bigger.\nKepler’s third law: one orbit in about 9.7 days, so a full moon about every 10 days.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #26: What if Earth had no tilt?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Moon fact sheet: mean distance 384,400 km, radius 1,737.4 km; angular size 0.52° -> 1.04° at half distance\n• NOAA tides tutorial: tidal force varies with 1/distance³, and the Sun’s is about half the Moon’s (0.46 by calculation from masses and distances)\n• Kepler’s third law: period ∝ distance^1.5 -> 27.3 days × 0.354 = 9.7 days\n\n#mooncloser #tides #whatif #science #space",
-   "tags": [
-    "moon closer",
-    "tides",
-    "moon",
     "what if",
     "science",
     "space",
@@ -6623,6 +6596,40 @@
     "at": "2026-12-27T02:51:43+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif25-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif25/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif25/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif25/thumb.png",
+   "title": "What if the Moon were 2x closer? 8x the tidal pull",
+   "description": "Bring the Moon to half its distance and it looks twice as wide, has 8x the tidal pull on our oceans, and laps Earth about every 10 days.\n\nAt 119,000 miles it would look 2x wider (about 1° across) and full moons would be about 4x brighter.\nTidal pull grows with 1/distance³: 2 × 2 × 2 = 8x. With the Sun added, simple tide theory gives spring tides about 6x bigger.\nKepler’s third law: one orbit in about 9.7 days, so a full moon about every 10 days.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #26: What if Earth had no tilt?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Moon fact sheet: mean distance 384,400 km, radius 1,737.4 km; angular size 0.52° -> 1.04° at half distance\n• NOAA tides tutorial: tidal force varies with 1/distance³, and the Sun’s is about half the Moon’s (0.46 by calculation from masses and distances)\n• Kepler’s third law: period ∝ distance^1.5 -> 27.3 days × 0.354 = 9.7 days\n\n#mooncloser #tides #whatif #science #space",
+   "tags": [
+    "moon closer",
+    "tides",
+    "moon",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "attempted_at": "2026-12-28T18:29:27+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-28T18:29:29+00:00",
+   "method": "google",
+   "youtube_id": "VLSF8JpELK0",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/VLSF8JpELK0"
   },
   {
    "id": "bsci-whatif34-en",
