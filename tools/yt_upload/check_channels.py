@@ -6,12 +6,15 @@
 """
 import json
 import os
-import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ytkeys  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "upload_channel_status.json"
@@ -30,7 +33,7 @@ def http(url, data=None, headers=None):
 
 
 def check(key):
-    ref = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", key.upper()), "").strip()
+    ref = ytkeys.refresh(key)
     if not ref:
         return {"connected": False, "error": "연결 키가 아직 없어요"}
     body = urllib.parse.urlencode({"client_id": os.getenv("GOOGLE_OAUTH_CLIENT_ID", ""), "client_secret": os.getenv("GOOGLE_OAUTH_CLIENT_SECRET", ""),
@@ -39,17 +42,20 @@ def check(key):
     if code != 200:
         return {"connected": False, "error": f"구글 로그인 갱신 실패({code}) — 연결 파일을 다시 실행해 주세요"}
     tok = json.loads(r)["access_token"]
-    code, r = http("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", headers={"Authorization": f"Bearer {tok}"})
+    code, r = http("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true", headers={"Authorization": f"Bearer {tok}"})
     if code != 200:
         return {"connected": False, "error": f"채널 읽기 실패({code})"}
     items = json.loads(r).get("items", [])
     if not items:
         return {"connected": False, "error": "이 구글 계정에 유튜브 채널이 없어요"}
-    sn = items[0]["snippet"]
+    sn, stt = items[0]["snippet"], items[0].get("statistics", {})
     code, r = http("https://oauth2.googleapis.com/tokeninfo?access_token=" + urllib.parse.quote(tok))
     scopes = json.loads(r).get("scope", "") if code == 200 else ""
     can_upload = "youtube.upload" in scopes or "auth/youtube " in scopes + " "
-    return {"connected": True, "can_upload": can_upload, "channel_title": sn.get("title", ""), "channel_id": items[0]["id"], "handle": sn.get("customUrl", "")}
+    return {"connected": True, "can_upload": can_upload, "channel_title": sn.get("title", ""), "channel_id": items[0]["id"], "handle": sn.get("customUrl", ""),
+            "subs": None if stt.get("hiddenSubscriberCount") else int(stt.get("subscriberCount", 0) or 0),
+            "total_views": int(stt.get("viewCount", 0) or 0), "videos": int(stt.get("videoCount", 0) or 0),
+            "can_analytics": "yt-analytics" in scopes}
 
 
 def main():

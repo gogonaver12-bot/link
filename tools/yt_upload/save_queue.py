@@ -12,6 +12,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
 RANK = {"uploaded": 3, "failed": 2, "ready": 1}
+FILE_KEYS = ("video_url", "thumb_url", "path", "branch")
+
+
+def keep_latest(l, a):
+    """이미 확정된 최신 main 값을 지키되, 성적(stats)은 더 나중에 잰 쪽을 쓴다.
+    (예전엔 여기서 새 조회수를 버려 올린 직후의 0회가 그대로 남았음)"""
+    out = {**a, **{k: l[k] for k in l if k not in FILE_KEYS}}
+    if (a.get("stats") or {}).get("at", "") > (l.get("stats") or {}).get("at", ""):
+        out["stats"] = a["stats"]
+        out.pop("reupload", None)
+        if a.get("reupload"):
+            out["reupload"] = True
+    return out
 
 
 def merge(latest, after, item=""):
@@ -21,13 +34,13 @@ def merge(latest, after, item=""):
         l = lat.pop(a["id"], None)
         # 확정 업로드는 뒤늦은 실패/대기 결과로 되돌리지 않는다.
         if l and l.get("status") == "uploaded" and a.get("status") != "uploaded":
-            out.append({**a, **{k: l[k] for k in l if k not in ("video_url", "thumb_url", "path", "branch")}})
+            out.append(keep_latest(l, a))
         elif a["id"] == item or l is None:
             out.append(a)
         elif RANK.get(l.get("status"), 0) > RANK.get(a.get("status"), 0) or (l.get("status") == "uploaded"):
-            out.append({**a, **{k: l[k] for k in l if k not in ("video_url", "thumb_url", "path", "branch")}})
+            out.append(keep_latest(l, a))
         else:
-            out.append(a)
+            out.append({**a, "title_edit": l["title_edit"]} if l.get("title_edit") else a)  # 도는 사이 앱에서 고친 제목 지키기
     out += list(lat.values())  # 최신 main에만 있는 줄도 버리지 않음
     for i in out:
         if i.get("status") == "uploaded":

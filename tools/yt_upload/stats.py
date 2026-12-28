@@ -11,11 +11,15 @@
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ytkeys  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
@@ -49,7 +53,7 @@ def iso_dur(d):
 
 
 def access_token(channel):
-    ref = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", channel.upper()), "").strip()
+    ref = ytkeys.refresh(channel)
     cid, sec = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "").strip(), os.getenv("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
     if not (ref and cid and sec):
         return ""
@@ -84,6 +88,16 @@ def fetch_videos(ids, token="", key=""):
     return out
 
 
+def fetch_watched(token):
+    """영상별 평균 시청률(%). 채널 연결에 '분석 읽기' 허락(yt-analytics.readonly)이 있을 때만, 없으면 빈 dict."""
+    q = {"ids": "channel==MINE", "startDate": "2026-01-01", "endDate": datetime.now(timezone.utc).date().isoformat(),
+         "metrics": "views,averageViewPercentage,subscribersGained", "dimensions": "video", "sort": "-views", "maxResults": 200}
+    code, r = http("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(q), headers={"Authorization": f"Bearer {token}"})
+    if code != 200:
+        return {}
+    return {row[0]: {"watched": round(row[2], 1), "subs_gained": int(row[3])} for row in json.loads(r).get("rows") or []}
+
+
 def shorts_check(vid):
     """youtube.com/shorts/<id> 가 200이면 쇼츠, 다른 곳(watch)으로 넘기면 쇼츠 아님. 못 알아내면 None."""
     code, _ = http(f"https://www.youtube.com/shorts/{urllib.parse.quote(vid)}", follow=False, timeout=30)
@@ -97,6 +111,10 @@ def apply(items, found, shorts, at):
         if not vid or vid not in found:
             continue
         st = dict(found[vid])
+        if it.get("kind") == "long" or st.get("privacy") not in (None, "", "public"):  # 긴 영상·예약(아직 비공개)은 쇼츠 검사를 안 함
+            it["stats"] = {**st, "is_short": None, "at": at}
+            it.pop("reupload", None)
+            continue
         sh = shorts.get(vid)
         if st.get("duration_s") and st["duration_s"] > 180:
             sh = False
@@ -123,7 +141,11 @@ def main():
         by_ch.setdefault(it.get("channel", ""), []).append(it["youtube_id"])
     for ch, ids in by_ch.items():
         tok = access_token(ch) if ch else ""
-        found.update(fetch_videos(ids, tok, key))
+        got = fetch_videos(ids, tok, key)
+        for vid, w in (fetch_watched(tok) if tok else {}).items():
+            if vid in got:
+                got[vid].update(w)
+        found.update(got)
     shorts = {i["youtube_id"]: shorts_check(i["youtube_id"]) for i in up}
     at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     apply(up, found, shorts, at)

@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
 REPO = "gogonaver12-bot/link"
 SOURCES = {"blocksull": "blocksull-media", "dot": "dot-principle-media", "whatif": "beatscience-media", "body": "bodyscience-media"}
+CHANNELS = ROOT / "data" / "upload_channels.json"
+PREFIX = {"dot": "dp", "whatif": "bsci", "body": "body"}
+RELEASE = f"https://github.com/{REPO}/releases/download/"   # 100MB 넘는 긴 영상은 릴리스에 두고 폴더에 video_url.txt
 ALREADY = {"bs-ep01_admin": "Q_UgWQuFFS0"}  # 2026-12-22 Windsor로 블록sull에 올린 1화
 
 
@@ -89,7 +92,8 @@ def items_dot(ref, branch, prefix="dp", source="dot"):
     영어판(video_en.mp4 + upload_en.txt, 있을 때만)을 따로 만든다."""
     files = git("ls-tree", "-r", "--name-only", ref).split()
     for f in files:
-        if not f.endswith("/video.mp4"):
+        big = f.endswith("/video_url.txt")
+        if not f.endswith("/video.mp4") and not big:
             continue
         folder = f.rsplit("/", 1)[0]
         thumb = next((folder + "/" + n for n in ("thumb.png", "thumb.jpg") if folder + "/" + n in files), "")
@@ -106,32 +110,50 @@ def items_dot(ref, branch, prefix="dp", source="dot"):
             m = re.match(r"i18n/([a-z]{2})/(.+)$", folder)   # 다국어판(dp-i18n): i18n/<lang>/<편>/
             if m:
                 lang = m.group(1); src = f"{source}_{lang}"; iid = f"{prefix}-{lang}-{m.group(2)}"
+            url = raw(branch, vid)
+            if big:
+                url = (show(ref, f) or "").strip()
+                if not url.startswith(RELEASE) or re.search(r"\s|\.\.", url):
+                    continue
             yield {"id": iid, "source": src, "lang": lang, "branch": branch, "path": vid,
-                   "video_url": raw(branch, vid), "thumb_url": raw(branch, thumb) if thumb else "",
+                   "video_url": url, "thumb_url": raw(branch, thumb) if thumb else "",
                    "title": title, "description": desc, "tags": tags}
+
+
+def media(channels):
+    """채널 목록(upload_channels.json)에 적힌 media까지 합친 [(소재, 가지, id 앞글자, 설정)].
+    새 채널은 목록에 media만 적으면 된다: {"source": "history", "branch": "history-media", "kind": "long"}"""
+    out = [(s, b, PREFIX.get(s, "bs"), {}) for s, b in SOURCES.items()]
+    for c in channels:
+        for m in c.get("media", []):
+            if re.fullmatch(r"[a-z0-9_]+", m.get("source", "")) and re.fullmatch(r"[A-Za-z0-9._/-]+", m.get("branch", "")):
+                out.append((m["source"], m["branch"], m["source"], {k: m[k] for k in ("kind", "lang") if m.get(k)}))
+    return out
 
 
 def main():
     old = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else {"items": []}
     keep = {i["id"]: i for i in old.get("items", [])}
     out, seen = [], set()
-    for src, branch in SOURCES.items():
+    channels = json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"] if CHANNELS.exists() else []
+    for src, branch, prefix, extra in media(channels):
         ref = fetch(branch)
         if not ref:
             print(f"⚠️ {branch} 브랜치를 못 받음 — 건너뜀")
             continue
-        gen = items_blocksull(ref, branch) if src == "blocksull" else items_dot(ref, branch, {"dot": "dp", "whatif": "bsci", "body": "body"}[src], src)
+        gen = items_blocksull(ref, branch) if src == "blocksull" else items_dot(ref, branch, prefix, src)
         for it in gen:
+            it.update(extra)
             seen.add(it["id"])
             prev = keep.get(it["id"], {})
             it["title"] = re.sub(r"\s+", " ", it["title"]).strip()[:100]
             it["tags"] = [str(t)[:30] for t in it["tags"]][:30]
             it.update({"made_for_kids": False, "privacy": "public",
                        "status": prev.get("status", "ready"), "added": prev.get("added") or datetime.now(timezone.utc).isoformat(timespec="seconds")})
-            for k in ("youtube_id", "youtube_url", "channel", "method", "uploaded_at", "attempted_at", "error", "locked_private", "title_edit", "stats", "reupload", "cross"):
+            for k in ("youtube_id", "youtube_url", "channel", "method", "uploaded_at", "attempted_at", "error", "locked_private", "title_edit", "stats", "reupload", "cross", "publish_at", "thumb_set"):
                 if prev.get(k):
                     it[k] = prev[k]
-            if it["id"] in ALREADY and it["status"] == "ready":
+            if it["id"] in ALREADY:
                 it.update({"status": "uploaded", "youtube_id": ALREADY[it["id"]], "channel": "blocksull", "method": "windsor", "title": "1화 신입 관리자"})
             out.append(it)
     for i in old.get("items", []):  # 브랜치에서 사라졌어도 올린 기록은 남김

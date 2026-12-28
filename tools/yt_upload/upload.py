@@ -18,8 +18,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ytkeys  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
@@ -41,6 +44,8 @@ def http(url, data=None, headers=None, method=None, timeout=600):
 
 
 def shorts_title(it):
+    if it.get("kind") == "long":
+        return (it.get("title_edit") or it["title"]).strip()[:100]
     t = (it.get("title_edit") or it["title"]).strip()[:90]
     return t if "#shorts" in t.lower() else (t + " #shorts")[:100]
 
@@ -53,6 +58,23 @@ def clean_description(value):
     if len(raw) <= 5000:
         return t
     return raw[:5000].decode("utf-8", "ignore").rstrip()
+
+
+def category(it, ch):
+    """유튜브 분류: 채널 설정(category)이 있으면 그것, 없으면 예전 규칙."""
+    return str(ch.get("category") or ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"))
+
+
+def publish_time(value, at=None):
+    """예약 공개 시각 검사: 15분 뒤 ~ 14일 안의 UTC 시각만. 빈 값이면 바로 공개."""
+    if not value:
+        return ""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value):
+        raise ValueError("예약 시각 모양이 잘못됐어요")
+    t, n = datetime.fromisoformat(value.replace("Z", "+00:00")), at or datetime.now(timezone.utc)
+    if not n + timedelta(minutes=15) <= t <= n + timedelta(days=14):
+        raise ValueError("예약 시각이 지났거나 너무 멀어요. 다시 골라 주세요")
+    return value
 
 
 def multipart(fields, files):
@@ -71,7 +93,7 @@ def via_uploadpost(it, ch, video, key):
     fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("platform[]", "youtube"),
               ("title", shorts_title(it)), ("youtube_title", shorts_title(it)),
               ("description", clean_description(it.get("description", ""))), ("privacyStatus", it.get("privacy", "public")),
-              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"))]
+              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", category(it, ch))]
     fields += [("tags[]", t) for t in it.get("tags", [])]
     body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
     code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
@@ -105,7 +127,23 @@ def cross_post(it, ch, video, key):
         return {"cross": {"platforms": plats, "ok": False, "at": now(), "note": str(e).replace(key, "***")[:200]}}
 
 
-def via_google(it, ch, video, refresh):
+def set_thumb(it, vid, access):
+    """긴 영상만 준비한 썸네일을 단다(쇼츠는 영상 장면이 보여서 안 씀). 실패해도 업로드는 성공으로 둔다."""
+    if it.get("kind") != "long" or not it.get("thumb_url"):
+        return {}
+    try:
+        code, _, img = http(it["thumb_url"], timeout=60)
+        if code != 200 or not 1000 < len(img) <= 2_000_000:
+            return {"thumb_set": False}
+        ctype = "image/png" if img[:4] == b"\x89PNG" else "image/jpeg"
+        code, _, _ = http(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", img,
+                          {"Authorization": f"Bearer {access}", "Content-Type": ctype}, "POST", 120)
+        return {"thumb_set": code == 200}
+    except Exception:
+        return {"thumb_set": False}
+
+
+def via_google(it, ch, video, refresh, publish_at=""):
     tok = urllib.parse.urlencode({"client_id": os.environ["GOOGLE_OAUTH_CLIENT_ID"], "client_secret": os.environ["GOOGLE_OAUTH_CLIENT_SECRET"],
                                   "refresh_token": refresh, "grant_type": "refresh_token"}).encode()
     code, _, r = http("https://oauth2.googleapis.com/token", tok, {"Content-Type": "application/x-www-form-urlencoded"}, "POST", 60)
@@ -113,8 +151,10 @@ def via_google(it, ch, video, refresh):
         raise RuntimeError(f"구글 로그인 갱신 실패 {code} — 채널을 다시 연결해 주세요")
     access = json.loads(r)["access_token"]
     meta = {"snippet": {"title": shorts_title(it), "description": clean_description(it.get("description", "")), "tags": it.get("tags", []),
-                        "categoryId": ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
+                        "categoryId": category(it, ch), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
             "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    if publish_at:  # 예약 공개: 비공개로 올려 두면 유튜브가 그 시각에 공개로 바꿈
+        meta["status"].update({"privacyStatus": "private", "publishAt": publish_at})
     code, h, r = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                       json.dumps(meta).encode(), {"Authorization": f"Bearer {access}", "Content-Type": "application/json; charset=UTF-8",
                                                   "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))}, "POST", 60)
@@ -125,13 +165,15 @@ def via_google(it, ch, video, refresh):
     if code not in (200, 201):
         raise RuntimeError(f"유튜브 업로드 실패 {code}: {r.decode('utf-8', 'replace')[:300]}")
     v = json.loads(r)
-    return {"method": "google", "youtube_id": v["id"], "locked_private": v.get("status", {}).get("privacyStatus") != "public"}
+    return {"method": "google", "youtube_id": v["id"], **({"publish_at": publish_at} if publish_at else {}), **set_thumb(it, v["id"], access),
+            "locked_private": not publish_at and v.get("status", {}).get("privacyStatus") != "public"}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", required=True)
     ap.add_argument("--channel", required=True)
+    ap.add_argument("--publish-at", default="", help="예약 공개 UTC 시각(예: 2026-12-29T10:30:00Z). 비우면 바로 공개")
     a = ap.parse_args()
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
     chs = {c["key"]: c for c in json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"]}
@@ -144,20 +186,24 @@ def main():
 
     it["attempted_at"] = now()
     upkey = os.getenv("UPLOADPOST_API_KEY", "").strip()
-    refresh = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", a.channel.upper()), "").strip()
+    refresh = ytkeys.refresh(a.channel)
     if not upkey and not refresh:
         it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
     else:
         try:
+            publish_at = publish_time(a.publish_at)
+            if publish_at and not refresh:
+                raise RuntimeError("예약 공개는 채널이 구글로 연결돼 있어야 해요")
             code, _, video = http(it["video_url"], timeout=300)
             if code != 200 or len(video) < 10000:
                 raise RuntimeError(f"영상 파일을 못 받음 ({code})")
-            res = via_google(it, ch, video, refresh) if refresh else via_uploadpost(it, ch, video, upkey)
+            res = via_google(it, ch, video, refresh, publish_at) if refresh else via_uploadpost(it, ch, video, upkey)
             it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
             it.pop("error", None)
             if res.get("youtube_id"):
-                it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
-            it.update(cross_post(it, ch, video, upkey))
+                it["youtube_url"] = ("https://www.youtube.com/watch?v=" if it.get("kind") == "long" else "https://youtube.com/shorts/") + res["youtube_id"]
+            if not publish_at:  # 예약 공개는 다른 곳에 먼저 새어 나가지 않게
+                it.update(cross_post(it, ch, video, upkey))
         except Exception as e:  # 다운로드/네트워크 오류도 대기열에 기록; 키 값은 남기지 않음
             msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
             it.update({"status": "failed", "error": msg[:300], "channel": a.channel})

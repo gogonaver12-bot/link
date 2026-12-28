@@ -9,7 +9,14 @@
     "whatif_ko"
    ],
    "uploadpost_user": "beatmachine",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "publish": {
+    "tz": "Asia/Seoul",
+    "slots": [
+     "19:30",
+     "21:00"
+    ]
+   }
   },
   {
    "key": "blocksull",
@@ -18,7 +25,14 @@
     "blocksull"
    ],
    "uploadpost_user": "blocksull",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "publish": {
+    "tz": "Asia/Seoul",
+    "slots": [
+     "19:30",
+     "21:00"
+    ]
+   }
   },
   {
    "key": "beatscience",
@@ -28,7 +42,14 @@
    ],
    "uploadpost_user": "beatscience",
    "lang": "en",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "publish": {
+    "tz": "America/New_York",
+    "slots": [
+     "19:00",
+     "21:00"
+    ]
+   }
   },
   {
    "key": "bodyscience",
@@ -37,7 +58,14 @@
     "body"
    ],
    "uploadpost_user": "bodyscience",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "publish": {
+    "tz": "Asia/Seoul",
+    "slots": [
+     "19:30",
+     "21:00"
+    ]
+   }
   },
   {
    "key": "dot_ja",
@@ -73,5 +101,6 @@
    "pending": true
   }
  ],
- "_note_cross": "cross_platforms: 유튜브에 올린 영상을 같이 올릴 곳(tiktok, instagram). Upload-Post 대시보드에서 그 채널 이름(uploadpost_user)에 틱톡·인스타 계정을 연결한 뒤에만 넣기. 비어 있으면 유튜브만."
+ "_note_cross": "cross_platforms: 유튜브에 올린 영상을 같이 올릴 곳(tiktok, instagram). Upload-Post 대시보드에서 그 채널 이름(uploadpost_user)에 틱톡·인스타 계정을 연결한 뒤에만 넣기. 비어 있으면 유튜브만.",
+ "_note_new": "새 채널 더하기: python tools/yt_upload/add_channel.py 로 한 줄을 넣고, 앱에서 '폰으로 연결'을 한 번 누르면 끝(docs/channel-hub.md). publish.slots는 그 나라 시각의 추천 공개 시각. 저녁 7~9시는 공개 조사(Buffer 180만 편)를 따른 출발점이라 우리 성적이 쌓이면 바꿈."
 }
