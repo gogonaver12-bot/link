@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:30:04+00:00",
+ "updated": "2026-12-28T18:31:01+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -737,30 +737,6 @@
     "로블록스 스토리",
     "공포",
     "기다림",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T03:41:40+00:00"
-  },
-  {
-   "id": "bs-story57_fake_admin",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story57_fake_admin.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story57_fake_admin.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story57_fake_admin.jpg",
-   "title": "관리자를 사칭한 아이의 최후｜로블록스 스토리",
-   "description": "관리자인 척 아이템을 뺏던 아이의 결말\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "사칭",
-    "교훈",
     "반전",
     "shorts"
    ],
@@ -4475,6 +4451,37 @@
     "at": "2026-12-28T05:28:02+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story57_fake_admin",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story57_fake_admin.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story57_fake_admin.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story57_fake_admin.jpg",
+   "title": "관리자를 사칭한 아이의 최후｜로블록스 스토리",
+   "description": "관리자인 척 아이템을 뺏던 아이의 결말\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "사칭",
+    "교훈",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T03:41:40+00:00",
+   "attempted_at": "2026-12-28T18:30:58+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-28T18:31:01+00:00",
+   "method": "google",
+   "youtube_id": "xXI3KI5Ynyo",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/xXI3KI5Ynyo"
   },
   {
    "id": "bs-story60_last_day",
