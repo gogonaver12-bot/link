@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:22:00+00:00",
+ "updated": "2026-12-28T05:22:03+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -929,30 +929,6 @@
     "로블록스 스토리",
     "감동",
     "우정",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T03:41:40+00:00"
-  },
-  {
-   "id": "bs-story60_last_day",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story60_last_day.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story60_last_day.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story60_last_day.jpg",
-   "title": "서버가 닫히는 마지막 날｜로블록스 스토리",
-   "description": "내일이면 서버가 영원히 닫힌다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "감동",
-    "마지막",
     "반전",
     "shorts"
    ],
@@ -4836,6 +4812,37 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story60_last_day",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story60_last_day.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story60_last_day.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story60_last_day.jpg",
+   "title": "서버가 닫히는 마지막 날｜로블록스 스토리",
+   "description": "내일이면 서버가 영원히 닫힌다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "감동",
+    "마지막",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T03:41:40+00:00",
+   "attempted_at": "2026-12-28T05:22:00+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-28T05:22:03+00:00",
+   "method": "google",
+   "youtube_id": "ikUNrhijAUU",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/ikUNrhijAUU"
   },
   {
    "id": "bs-story6_mirror_town",
