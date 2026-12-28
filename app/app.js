@@ -438,6 +438,67 @@ function viewHome() {
   </details>`;
 }
 
+/* ───────── 외부 AI 작업기: 비공개 저장소를 통해 사용자 지시·결과만 공유 ───────── */
+const bridgeAgents={muse:"Meta Muse",claude:"Claude Code",codex:"Codex",copilot:"GitHub Copilot"};
+const bridgeChannels={general:"공통 작업",beatmachine:"비트머신",blocksull:"블록sull",beatscience:"Bit Science",bodyscience:"몸 상식 과학"};
+function bridgeSheet() {
+  const repo=store.get("agent_bridge_repo","");
+  return '<h3>외부 AI 작업기</h3><p class="note">뮤즈·클로드·코덱스·코파일럿의 작업 대기열입니다. 원격 API 직접 실행이 아니며, 각 AI에서 최초 연결과 작업 수락이 필요합니다.</p>'+
+    '<div class="field"><label>비공개 GitHub 저장소</label><input id="bridgeRepo" placeholder="owner/private-repo" autocomplete="off" value="'+esc(repo)+'"></div>'+
+    '<div class="btns"><button class="btn" id="bridgeVerify">저장소 연결 확인</button><button class="btn ghost" id="bridgeList">작업 조회</button></div>'+
+    '<div id="bridgeStatus" class="m" aria-live="polite">연결 여부는 확인 버튼으로 검증합니다. 기존 JARVIS 토큰에 해당 비공개 저장소 Contents 읽기·쓰기 권한이 필요해요.</div>'+
+    '<div class="field"><label>작업 담당 AI</label><select id="bridgeAgent">'+Object.entries(bridgeAgents).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join("")+'</select></div>'+
+    '<div class="field"><label>채널</label><select id="bridgeChannel">'+Object.entries(bridgeChannels).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join("")+'</select></div>'+
+    '<button class="btn ghost" id="bridgeSetup">AI 연결 지침 복사</button><textarea id="bridgePrompt" rows="4" readonly hidden></textarea>'+
+    '<div class="btns"><a class="btn ghost" href="https://muse.ai/" target="_blank" rel="noopener">Muse 열기</a><a class="btn ghost" href="https://claude.ai/" target="_blank" rel="noopener">Claude 열기</a><a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a><a class="btn ghost" href="https://github.com/copilot" target="_blank" rel="noopener">Copilot 열기</a></div>'+
+    '<div class="field"><label>AI에게 맡길 작업</label><textarea id="bridgeTask" rows="4" maxlength="4000" placeholder="예: 승인된 채널 성장 지침을 읽고 비트머신 영상 3편의 구독 전환 실험안과 테스트 기준을 작성"></textarea></div>'+
+    '<p class="note">저장소가 비공개인지 매번 검사합니다. 키·비밀번호·개인정보는 넣지 마세요. 등록은 실행 완료가 아니며 결제, 게시, 삭제, main 병합은 별도 승인입니다.</p>'+
+    '<button class="btn" id="bridgeSend">승인한 이 작업 등록</button><div id="bridgeJobs" style="margin-top:12px"></div>';
+}
+async function bridgeAction(action) {
+  const status=$("#bridgeStatus"), repoInput=$("#bridgeRepo");
+  if(!status || !repoInput) return;
+  const buttons=["bridgeVerify","bridgeList","bridgeSend","bridgeSetup"].map(id=>$("#"+id)).filter(Boolean);
+  for(const b of buttons)b.disabled=true;
+  try {
+    const B=window.JarvisAgentBridge;
+    if(!B)throw Error("앱 새 버전을 받아 주세요.");
+    const repo=B.repoName(repoInput.value), agent=$("#bridgeAgent").value;
+    if(action==="setup") {
+      const prompt=B.setupPrompt(repo,agent), field=$("#bridgePrompt");
+      field.hidden=false;field.value=prompt;
+      try{await navigator.clipboard.writeText(prompt);status.textContent="연결 지침을 복사했어요. 선택한 AI에서 직접 붙여넣고 권한을 승인하세요.";}
+      catch{status.textContent="아래 연결 지침을 직접 복사하세요.";}
+      return;
+    }
+    if(!token())throw Error("자비스 설정에서 GitHub 토큰을 먼저 연결하세요.");
+    const api=B.client(gh,repo);
+    if(action==="verify") {
+      const branch=await api.verify(true);store.set("agent_bridge_repo",repo);
+      status.textContent="비공개 대기열 접근 확인 ("+branch+"). 외부 AI 실행 권한은 아직 별도 확인이 필요합니다.";
+    } else if(action==="send") {
+      const taskInput=$("#bridgeTask"), task=taskInput.value, channel=$("#bridgeChannel").value;
+      const j=await api.enqueue({agent,channel,task});store.set("agent_bridge_repo",repo);
+      if(taskInput.isConnected)taskInput.value="";else toast("작업 대기열 등록 완료 · AI 수락 대기");status.textContent="대기열 등록 완료: "+j.id+" · AI 수락 대기 (실행 완료 아님)";
+    } else if(action==="list") {
+      const items=await api.list();store.set("agent_bridge_repo",repo);
+      const label={queued:"AI 수락 대기",claimed:"작업 중",done:"결과 등록",blocked:"승인·연결 필요",failed:"실패",unreadable:"확인 불가"};
+      const list=$("#bridgeJobs");
+      if(list)list.innerHTML=items.length?items.map(j=>'<div class="card"><b>'+esc(bridgeAgents[j.agent]||j.agent||"")+' · '+esc(bridgeChannels[j.channel]||j.channel||"")+'</b><div class="m">'+esc(label[j.status]||j.status)+' · '+esc(j.id)+'</div><p class="wrap">'+esc(j.task)+'</p>'+(j.result?'<details><summary>결과 보기</summary><p class="wrap" style="white-space:pre-wrap">'+esc(j.result)+'</p></details>':"")+'</div>').join(""):'<p class="m">등록된 작업이 없습니다.</p>';
+      status.textContent="최근 작업 "+items.length+"건 조회 완료.";
+    }
+  } catch(e) {
+    const m=String(e.message||"");
+    status.textContent=/^(401|403|404)\b/.test(m)?"GitHub 저장소 또는 토큰 권한을 확인하세요. 작업이 등록되었다고 가정하지 않습니다.":m.slice(0,180);
+  } finally{for(const b of buttons)b.disabled=false;}
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="bridgeOpen"){openSheet(bridgeSheet());return;}
+  const action={bridgeVerify:"verify",bridgeList:"list",bridgeSend:"send",bridgeSetup:"setup"}[t.id];
+  if(action)bridgeAction(action);
+});
+
 /* ───────── 화면: 더보기 (큰 타일 메뉴) ───────── */
 function viewHandoff() {
   const j = HANDOFF;
@@ -452,6 +513,7 @@ function viewHandoff() {
     <div class="card kpi"><div class="lbl">대기·검수 전</div><div class="num">${stats.todo+stats.unreviewed}</div></div>
     <div class="card kpi"><div class="lbl">Claude 마지막 인계 기록</div><div class="m">${esc(j.beat ? ago(j.beat) : "기록 없음")}</div></div>
   </div><div class="card">${jobs.length ? jobs.map(([id,v])=>`<div class="row"><div class="grow"><div class="t">${esc(id)}</div><div class="m">${esc(v.ai || "담당 미정")} · ${v.tries || 0}회${v.reviewer ? " · 검수 "+esc(v.reviewer) : ""}</div></div><span class="pill ${v.status==="failed"||v.status==="blocked"?"bad":v.status==="done"?"ok":"candidate"}">${esc(label[v.status] || v.status)}</span></div>`).join("") : "<p>등록된 인계 작업이 없어요.</p>"}</div>` : '<div class="card alert"><b>인계 상태를 확인하지 못했어요</b><p class="m">작업이 없다는 의미가 아닙니다. 새로고침 후 다시 확인해 주세요.</p></div>'}
+  <div class="card"><b>외부 AI 작업기</b><p class="m">뮤즈·클로드·코덱스·코파일럿에 작업 배정 및 결과 회수 · 비공개 대기열</p><button class="btn" id="bridgeOpen">작업기 연결 · 배정</button></div>
   <div class="card"><b>영상 제작 이어서 진행</b><p class="m">승인된 원본 소스·대본과 음성이 준비된 작업은 기존 PC 렌더 환경에서 계속 제작할 수 있어요. 이 인계 목록은 영상 렌더 진행률이나 실제 Claude 잔여량이 아닙니다.</p><div class="btns"><button class="btn" data-go="#pc">PC 영상공장</button><button class="btn ghost" data-go="#make">영상 제작</button></div><p class="note">AI 없이 준비된 몸 상식 과학 편을 처리하는 <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-body-20261226/factory/OFFLINE.md" target="_blank" rel="noopener">오프라인 제작 가이드</a> · <a href="https://github.com/gogonaver12-bot/link/blob/jarvis-offline-studio-20261226/tools/offline/OFFLINE.md" target="_blank" rel="noopener">입체 영상 재개 가이드</a>도 확인할 수 있어요.</p></div>
   <div class="btns"><button class="btn ghost" data-reload="1">상태 새로고침</button><a class="btn ghost" target="_blank" rel="noopener" href="https://github.com/${esc(REPO)}/actions/workflows/handoff.yml">인계 실행 로그</a></div>
   <p class="note">앱에서는 인계 작업 이름·상태만 조회해요. 암호화된 원문이나 키를 공개하지 않습니다.</p>`;
