@@ -37,6 +37,13 @@ async function groq(prompt, tag) {
   if (mode === 'forecast') {
     const p = fs.readFileSync(path.join(D, 'forecast.md'), 'utf8');
     await Promise.all([(async () => { for (let k = 0; k < +gN; k++) await gemini([{ text: p }], { n: 'forecast', run: k }); })(), (async () => { for (let k = 0; k < +qN; k++) await groq(p, { n: 'forecast', run: k }); })()]);
+  } else if (mode === 'rank') {   // 한 번에 보고 순위만. 순서를 매번 섞음
+    const p = fs.readFileSync(path.join(D, 'rank.md'), 'utf8'), mix = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const late5 = ['50pHXh6YQzw', 'MnyWGv7OcnY', '_DqSAoQePSE', 'YmkQrARt1fg', 'ikUNrhijAUU'], S = [items.filter(v => !late5.includes(v.id)), items.filter(v => late5.includes(v.id))];
+    await Promise.all([
+      (async () => { for (let k = 0; k < +gN; k++) for (const [i, set] of S.entries()) { const m = mix(set); await gemini([...m.flatMap(v => [{ text: `번호 ${v.n} · 제목: ${v.title}` }, { file_data: { file_uri: 'https://www.youtube.com/watch?v=' + v.id } }]), { text: p }], { n: 'rank' + i, run: k }); await zz(20); } })(),
+      (async () => { for (let k = 0; k < +qN; k++) for (const [i, set] of S.entries()) { await groq(p + '\n\n' + mix(set).map(v => `### 번호 ${v.n} · 제목: ${v.title} (${v.len}초)\n${v.script}`).join('\n\n'), { n: 'rank' + i, run: k }); await zz(35); } })(),
+    ]);
   } else {
     const fill = (v, m, s) => T.replace('{{MODE}}', m).replace('{{TITLE}}', v.title).replace('{{LEN}}', v.len).replace('{{SCRIPT}}', s);
     await Promise.all([
