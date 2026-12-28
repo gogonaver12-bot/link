@@ -5,7 +5,7 @@ JOB, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_o
 pf = JOB / 'factcheck.md'
 if not pf.exists(): print('no factcheck prompt'); sys.exit(0)
 prompt = pf.read_text()
-SEC = json.loads(os.environ.get('ALL_SECRETS') or '{}')
+SEC = {k: os.environ.get(k, '') for k in ('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY', 'GROQ_API_KEY')}
 def keys(pat): return [v.strip() for k, v in SEC.items() if v and re.search(pat, k, re.I) and len(v.strip()) > 20]
 def post(url, body, headers):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json', **headers})

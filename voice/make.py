@@ -4,7 +4,7 @@ import json, os, sys, base64, wave, subprocess, urllib.request, urllib.error, di
 from pathlib import Path
 JOB, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 LINES = json.load(open(JOB / 'lines.json'))
-SEC = json.loads(os.environ.get('ALL_SECRETS') or '{}')
+SEC = {k: os.environ.get(k, '') for k in ('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY', 'GROQ_API_KEY')}
 gkeys = []
 for k, v in SEC.items():
     if v and re.search(r'GEMINI|GOOGLE', k, re.I) and v.strip() not in gkeys and len(v.strip()) > 20: gkeys.append(v.strip())
