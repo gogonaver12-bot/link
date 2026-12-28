@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:28:52+00:00",
+ "updated": "2026-12-28T18:29:00+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -258,30 +258,6 @@
     "감동",
     "반전",
     "우정",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story32_teacher_rule",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story32_teacher_rule.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story32_teacher_rule.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story32_teacher_rule.jpg",
-   "title": "선생님만 모르는 우리 반 규칙｜로블록스 스토리",
-   "description": "우리 반엔 선생님만 모르는 규칙이 있다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "학교",
-    "공포",
-    "반전",
     "shorts"
    ],
    "made_for_kids": false,
@@ -4618,6 +4594,37 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story32_teacher_rule",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story32_teacher_rule.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story32_teacher_rule.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story32_teacher_rule.jpg",
+   "title": "선생님만 모르는 우리 반 규칙｜로블록스 스토리",
+   "description": "우리 반엔 선생님만 모르는 규칙이 있다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "학교",
+    "공포",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "attempted_at": "2026-12-28T18:28:58+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-28T18:29:00+00:00",
+   "method": "google",
+   "youtube_id": "uOcfWYHoh3M",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/uOcfWYHoh3M"
   },
   {
    "id": "bs-story51_only_i_see",
