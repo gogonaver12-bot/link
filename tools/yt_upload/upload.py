@@ -106,6 +106,8 @@ def via_uploadpost(it, ch, video, key):
     except Exception:
         raise Unsure("보내다 끊겨서 올라갔는지 몰라요. 유튜브 채널에서 먼저 봐 주세요")
     txt = resp.decode("utf-8", "replace")
+    if code >= 500:
+        raise Unsure("보내다 끊겨서 올라갔는지 몰라요. 유튜브 채널에서 먼저 봐 주세요")
     if code >= 300:
         raise RuntimeError(f"Upload-Post {code}: {txt[:300]}")
     m = re.search(r"(?:youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)([\w-]{11})", txt) or re.search(r'"video_id"\s*:\s*"([\w-]{11})"', txt)
@@ -150,8 +152,18 @@ def find_recent(want, access, since):
     try:
         code, _, r = http("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true", headers=hdr, timeout=60)
         pl = json.loads(r)["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"] if code == 200 else ""
-        code, _, r = http(f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId={pl}", headers=hdr, timeout=60) if pl else (0, {}, b"")
-        rows = json.loads(r)["items"] if code == 200 else None
+        rows, page = [] if pl else None, ""
+        for _ in range(6 if pl else 0):   # 최근 300편까지
+            code, _, r = http(f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId={pl}" + (f"&pageToken={page}" if page else ""), headers=hdr, timeout=60)
+            if code == 404 and not rows:   # 아직 한 편도 안 올린 새 채널
+                break
+            j = json.loads(r) if code == 200 else None
+            if j is None:
+                rows = None
+                break
+            rows, page = rows + j["items"], j.get("nextPageToken", "")
+            if not page or (since and j["items"] and j["items"][-1]["snippet"]["publishedAt"] < since[:16]):
+                break
     except Exception:
         rows = None
     if rows is None:
@@ -166,6 +178,7 @@ def send_video(it, loc, video, access, since):
         code, _, r = http(loc, video, {"Content-Type": "video/mp4"}, "PUT", 900)
     except Exception:
         code, r = 0, b""
+    cut = not code or code >= 500   # 한 번이라도 끊겼으면 뒤의 거절(4xx)은 '안 올라감'의 증거가 아님
     for _ in range(3):
         if code and code < 500:
             break
@@ -176,7 +189,7 @@ def send_video(it, loc, video, access, since):
             code, r = 0, b""
     if code in (200, 201):
         return json.loads(r)
-    if code and code < 500 and code != 308:
+    if code and code != 308 and not cut:
         raise RuntimeError(f"유튜브 업로드 실패 {code}: {r.decode('utf-8', 'replace')[:300]}")
     vid = find_recent(shorts_title(it), access, since)   # 못 읽으면 Unsure
     if vid:
@@ -260,9 +273,7 @@ def main():
         vid = ""
         if unsure:  # 지난번에 올라갔는지 모르는 영상: 채널부터 찾아보고, 없는 게 확실할 때만 다시 올린다
             vid = look_first(it, a.channel, refresh)
-        if vid:
-            res, video = {"method": "google", "youtube_id": vid, "locked_private": False}, b""
-        else:
+        if not vid:
             it["status"] = "ready"
             it.pop("publish_at", None)
             if not upkey and not refresh:
@@ -272,6 +283,14 @@ def main():
                 raise RuntimeError("예약 공개는 채널이 구글로 연결돼 있어야 해요")
             if publish_at and any(i["id"] != a.id and i.get("channel") == a.channel and i.get("publish_at") == publish_at for i in q["items"]):
                 raise RuntimeError("그 시각에는 이미 다른 영상이 예약돼 있어요. 다시 골라 주세요")
+            if refresh:  # 기록이 빠졌어도 채널에 같은 제목이 이미 있으면 올리지 않는다
+                try:
+                    vid = find_recent(shorts_title(it), google_token(refresh), "")
+                except Unsure:
+                    raise RuntimeError("채널에 같은 영상이 있는지 확인하지 못해 올리지 않았어요. 잠시 뒤 다시 눌러 주세요")
+        if vid:
+            res, video = {"method": "google", "youtube_id": vid, "locked_private": False}, b""
+        else:
             code, _, video = http(it["video_url"], timeout=300)
             if code != 200 or len(video) < 10000:
                 raise RuntimeError(f"영상 파일을 못 받음 ({code})")
@@ -280,7 +299,7 @@ def main():
                        "sent_title": shorts_title(it), **({"publish_at": publish_at} if publish_at else {})})
             QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
             res = via_google(it, ch, video, refresh, publish_at) if refresh else via_uploadpost(it, ch, video, upkey)
-        it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
+        it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": (it.get("first_sent_at") if vid else "") or now(), **res})
         for k in ("error", "first_sent_at", "sent_title"):
             it.pop(k, None)
         if it.get("youtube_id"):

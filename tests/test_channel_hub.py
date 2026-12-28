@@ -163,7 +163,7 @@ def test_workflow_uploads_only_when_pressed_on_main():
     assert y.count("- cron:") == 1 and y.count("upload.py") == 1
 
 
-def cut_case(u, monkeypatch, tmp_path, item, replies, argv=()):
+def cut_case(u, monkeypatch, tmp_path, item, replies, argv=(), look=None):
     """업로드 한 번을 가짜 유튜브로 돌린다. replies(url, method, data) → (코드, 머리글, 본문) 또는 예외."""
     calls = []
 
@@ -175,7 +175,7 @@ def cut_case(u, monkeypatch, tmp_path, item, replies, argv=()):
             return 200, {"Location": "https://up"}, b""
         if "raw/" in url:
             return 200, {}, b"v" * 20000
-        r = replies(url, method, data)
+        r = (look or listing())(url) if "youtube/v3" in url and "/upload/" not in url else replies(url, method, data)
         if isinstance(r, BaseException):
             raise r
         return r
@@ -218,20 +218,21 @@ def test_cut_and_unknown_blocks_second_upload_until_checked(monkeypatch, tmp_pat
     cut = lambda *a: TimeoutError("cut")
     puts = lambda calls: [c for c in calls if c[0] == "PUT" and c[2] > 100]
     t = (datetime.now(timezone.utc) + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), cut, ["--publish-at", t])
+    dead, gone = [], lambda url: TimeoutError("cut") if dead else listing()(url)
+    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda *a: dead.append(1) or TimeoutError("cut"), ["--publish-at", t], gone)
     assert it["status"] == "check" and it["publish_at"] == t and it["sent_title"] == "가 #shorts"
-    again, calls = cut_case(u, monkeypatch, tmp_path, dict(it), cut, ["--publish-at", "2020-01-01T00:00:00Z"])   # 확인 못 하면 다른 오류가 겹쳐도 안 올림
+    again, calls = cut_case(u, monkeypatch, tmp_path, dict(it), cut, ["--publish-at", "2020-01-01T00:00:00Z"], lambda url: TimeoutError("cut"))   # 확인 못 하면 다른 오류가 겹쳐도 안 올림
     assert again["status"] == "check" and not puts(calls) and again["attempted_at"] >= it["attempted_at"]
     again, calls = cut_case(u, monkeypatch, tmp_path, {**it, "channel": "other"}, cut)        # 다른 채널로 바꿔도 안 올림
     assert again["status"] == "check" and not calls
     none = listing()
-    again, calls = cut_case(u, monkeypatch, tmp_path, dict(it), lambda url, m, d: none(url))   # 방금 보낸 건 없다고 나와도 15분은 기다림
+    again, calls = cut_case(u, monkeypatch, tmp_path, dict(it), cut, (), none)   # 방금 보낸 건 없다고 나와도 15분은 기다림
     assert again["status"] == "check" and not puts(calls)
     ls = listing(("가 #shorts", "2099-01-01T00:00:00Z", "found123456"))
-    got, calls = cut_case(u, monkeypatch, tmp_path, {**it, "title_edit": "바꾼 제목"}, lambda url, m, d: ls(url))   # 제목을 고쳤어도 보낸 제목으로 찾음
-    assert got["status"] == "uploaded" and got["youtube_id"] == "found123456" and got["publish_at"] == t and not puts(calls)
+    got, calls = cut_case(u, monkeypatch, tmp_path, {**it, "title_edit": "바꾼 제목"}, cut, (), ls)   # 제목을 고쳤어도 보낸 제목으로 찾음
+    assert got["status"] == "uploaded" and got["youtube_id"] == "found123456" and got["publish_at"] == t and got["uploaded_at"] == it["first_sent_at"] and not puts(calls)
     old = {**it, "first_sent_at": "2026-01-01T00:00:00+00:00"}
-    ok = lambda url, m, d: none(url) if "youtube/v3" in url else (200, {}, b'{"id":"new12345678","status":{"privacyStatus":"public"}}')
+    ok = lambda url, m, d: (200, {}, b'{"id":"new12345678","status":{"privacyStatus":"public"}}')
     got, calls = cut_case(u, monkeypatch, tmp_path, old, ok)                                  # 확실히 없을 때만 다시 올림
     assert got["status"] == "uploaded" and got["youtube_id"] == "new12345678" and len(puts(calls)) == 1 and "publish_at" not in got
 
@@ -261,3 +262,27 @@ def test_no_effect_data_rarely_makes_advice():
         bad += bool(ls)
         sure += any(x.get("sure") for x in ls)
     assert bad / 200 < 0.3 and sure / 200 < 0.05, (bad, sure)
+
+
+def test_probe_refusal_after_cut_is_not_proof(monkeypatch, tmp_path):
+    u, dead = load("upload"), []
+    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda url, m, d: (dead.append(1) or TimeoutError("cut")) if d else (410, {}, b""),
+                     (), lambda url: TimeoutError("x") if dead else listing()(url))
+    assert it["status"] == "check"
+    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda *a: (400, {}, b"bad"))   # 처음부터 거절이면 평범한 실패, 다시 누를 수 있음
+    assert it["status"] == "failed"
+
+
+def test_lost_record_does_not_upload_again(monkeypatch, tmp_path):
+    u = load("upload")
+    it, calls = cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda *a: (200, {}, b"{}"), (), listing(("가 #shorts", "2026-12-20T00:00:00Z", "exist123456")))
+    assert it["status"] == "uploaded" and it["youtube_id"] == "exist123456" and not [c for c in calls if c[0] == "PUT"]
+
+
+def test_old_schedule_does_not_come_back():
+    sq = load("save_queue")
+    l = {"id": "a", "status": "uploaded", "youtube_id": "A", "path": "old"}
+    got = sq.merge({"items": [l]}, {"items": [{"id": "a", "status": "check", "publish_at": "2027-01-01T00:00:00Z", "sent_title": "x", "path": "new"}]})["items"][0]
+    assert "publish_at" not in got and "sent_title" not in got and got["path"] == "new"
+    got = sq.merge({"items": [{"id": "a", "status": "check", "attempted_at": "2", "first_sent_at": "2"}]}, {"items": [{"id": "a", "status": "check", "attempted_at": "1", "first_sent_at": "1"}]})["items"][0]
+    assert got["first_sent_at"] == "2"

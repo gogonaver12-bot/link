@@ -18,7 +18,8 @@ FILE_KEYS = ("video_url", "thumb_url", "path", "branch")
 def keep_latest(l, a):
     """이미 확정된 최신 main 값을 지키되, 성적(stats)은 더 나중에 잰 쪽을 쓴다.
     (예전엔 여기서 새 조회수를 버려 올린 직후의 0회가 그대로 남았음)"""
-    out = {**a, **{k: l[k] for k in l if k not in FILE_KEYS}}
+    base = {k: a[k] for k in FILE_KEYS if k in a} if l.get("status") == "uploaded" else a   # 끝난 편에 옛 예약·오류 기록이 되살아나지 않게
+    out = {**base, **{k: l[k] for k in l if k not in FILE_KEYS or k not in base}}
     if (a.get("stats") or {}).get("at", "") > (l.get("stats") or {}).get("at", ""):
         out["stats"] = a["stats"]
         out.pop("reupload", None)
@@ -38,6 +39,8 @@ def merge(latest, after, item=""):
         elif a["id"] == item or l is None:
             out.append(a)
         elif RANK.get(l.get("status"), 0) > RANK.get(a.get("status"), 0) or (l.get("status") == "uploaded"):
+            out.append(keep_latest(l, a))
+        elif (l.get("attempted_at") or "") > (a.get("attempted_at") or ""):   # 더 나중에 시도한 기록을 지킴
             out.append(keep_latest(l, a))
         else:
             out.append({**a, "title_edit": l["title_edit"]} if l.get("title_edit") else a)  # 도는 사이 앱에서 고친 제목 지키기

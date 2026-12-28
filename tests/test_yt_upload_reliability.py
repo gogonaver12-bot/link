@@ -28,7 +28,7 @@ class UploadTest(unittest.TestCase):
             queue=Path(d)/"q.json"; channels=Path(d)/"c.json"
             queue.write_text(json.dumps({"items":[{"id":"a","title":"original","status":"ready","video_url":"https://example.invalid/v.mp4","path":"v.mp4"}]}))
             channels.write_text(json.dumps({"channels":[{"key":"beatmachine","name":"test"}]}))
-            with patch.object(u,"QUEUE",queue),patch.object(u,"CHANNELS",channels),patch.dict("os.environ",{"YT_REFRESH_BEATMACHINE":"test"},clear=True),patch.object(u,"http",side_effect=TimeoutError("network timeout")),patch.object(sys,"argv",["upload","--id","a","--channel","beatmachine"]):
+            with patch.object(u,"QUEUE",queue),patch.object(u,"CHANNELS",channels),patch.dict("os.environ",{"YT_REFRESH_BEATMACHINE":"test","GOOGLE_OAUTH_CLIENT_ID":"i","GOOGLE_OAUTH_CLIENT_SECRET":"s"},clear=True),patch.object(u,"http",side_effect=TimeoutError("network timeout")),patch.object(sys,"argv",["upload","--id","a","--channel","beatmachine"]):
                 with self.assertRaises(SystemExit):u.main()
             got=json.loads(queue.read_text())["items"][0]
             self.assertEqual(got["status"],"failed");self.assertIn("network timeout",got["error"])
