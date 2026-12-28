@@ -32,3 +32,6 @@ description: "영상 만들 때 먼저 읽는 통합 안내 — 숏츠·시네�
 
 ## 4. PC 준비 (한 번)
 `pip install -r .claude/skills/cinematic-film/requirements.txt` + ffmpeg · `tools/local_runner/local_config.json`의 `factory_dir`·`tts_python`·`ko_model`이 맞으면 다큐도 Supertonic 목소리(`film_voice` M1~M5·F1~F5)로 자동.
+
+## 5. 채널 성장 운영
+비트머신·블록sull·Bit Science·몸 상식 과학의 제목·대본·영상·성과 분석에는 `skills/shorts-channel-growth.md`를 먼저 적용한다. 기존 원본과 렌더 파이프라인은 보존하고 기획 카드·시청 유지·구독 전환을 비교한다.
