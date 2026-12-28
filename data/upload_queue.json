@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:22:10+00:00",
+ "updated": "2026-12-28T05:22:14+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -713,30 +713,6 @@
     "로블록스 스토리",
     "감동",
     "학교",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T03:41:40+00:00"
-  },
-  {
-   "id": "bs-story51_only_i_see",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story51_only_i_see.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story51_only_i_see.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story51_only_i_see.jpg",
-   "title": "나한테만 보이는 친구｜로블록스 스토리",
-   "description": "아무도 못 보는 친구가 나한테만 보인다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "공포",
-    "우정",
     "반전",
     "shorts"
    ],
@@ -4768,6 +4744,37 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story51_only_i_see",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story51_only_i_see.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story51_only_i_see.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story51_only_i_see.jpg",
+   "title": "나한테만 보이는 친구｜로블록스 스토리",
+   "description": "아무도 못 보는 친구가 나한테만 보인다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "공포",
+    "우정",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T03:41:40+00:00",
+   "attempted_at": "2026-12-28T05:22:11+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-28T05:22:14+00:00",
+   "method": "google",
+   "youtube_id": "YmkQrARt1fg",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/YmkQrARt1fg"
   },
   {
    "id": "bs-story60_last_day",
