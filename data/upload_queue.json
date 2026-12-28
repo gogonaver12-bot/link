@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:29:00+00:00",
+ "updated": "2026-12-28T18:29:05+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1065,31 +1065,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-24T03:43:12+00:00"
-  },
-  {
-   "id": "body-bs20_cold_pee",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs20_cold_pee/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/thumb.jpg",
-   "title": "추우면 오줌이 마려운 진짜 이유 #쇼츠",
-   "description": "추우면 손발 혈관이 조여 피가 몸 가운데로 몰리고, 몸은 물이 남는다고 판단해 소변을 더 내보내요. 이를 한랭 이뇨라고 해요.\n\n추우면 화장실이 급해지는 현상, 이름까지 있어요. 바로 '한랭 이뇨'예요. 몸이 차가워지면 열을 지키려고 손발과 피부의 혈관을 꽉 조여요. 그러면 그쪽 피가 몸 한가운데로 몰리죠. 심장 근처에 피가 많아지면 심장과 큰 혈관의 센서가 알아채요. 몸은 물이 남는다고 판단하고 소변을 붙잡아 두는 호르몬이 줄어들어요. 콩팥은 물을 덜 붙잡고 더 내보내요. 방광이 금방 차서 화장실이 급해지는 거예요. 다만 어떤 호르몬이 주역인지는 실험마다 결과가 달라 아직 연구 중이에요. 추울 때 오줌은 열을 지키려 피를 안쪽에 모은 결과예요.\n\n출처\n• 추위 초기에 말초 혈관이 수축해 중심 혈액량이 늘고, 경동맥·심장 압력수용체가 자극돼 ANP·바소프레신(AVP) 변화, AVP 분비 억제가 제안된 경로; 추위는 혈중 AVP를 낮춤(미 해군 항공우주의학연구소 1989 보고서): https://apps.dtic.mil/sti/pdfs/ADA218098.pdf\n• 추위에 교감신경성 혈관 수축이 손발로 가는 피를 줄이고 피를 몸통·심부 쪽으로 옮겨 열 손실을 줄인다(Cheung 2015, Temperature): https://pmc.ncbi.nlm.nih.gov/articles/PMC4843861\n• 쥐 실험: 바소프레신을 일정하게 유지해도 추위 이뇨가 일어나 바소프레신 억제 외 다른 기전도 작동(1993): https://pubmed.ncbi.nlm.nih.gov/8457004/\n• 사람 물 잠김 실험: 차가운 물에서 이뇨는 AVP 선택적 억제 때문이 아니었고 ANP·유로딜라틴이 늘어 — 호르몬 주역은 연구마다 다름: https://pubmed.ncbi.nlm.nih.gov/7836219/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#한랭이뇨 #인체상식 #과학",
-   "tags": [
-    "한랭 이뇨",
-    "추울 때 소변",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "콩팥",
-    "혈관",
-    "체온"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T04:58:49+00:00"
   },
   {
    "id": "dp-ep001-heart",
@@ -5340,6 +5315,38 @@
     "at": "2026-12-28T05:28:02+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "body-bs20_cold_pee",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs20_cold_pee/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/thumb.jpg",
+   "title": "추우면 오줌이 마려운 진짜 이유 #쇼츠",
+   "description": "추우면 손발 혈관이 조여 피가 몸 가운데로 몰리고, 몸은 물이 남는다고 판단해 소변을 더 내보내요. 이를 한랭 이뇨라고 해요.\n\n추우면 화장실이 급해지는 현상, 이름까지 있어요. 바로 '한랭 이뇨'예요. 몸이 차가워지면 열을 지키려고 손발과 피부의 혈관을 꽉 조여요. 그러면 그쪽 피가 몸 한가운데로 몰리죠. 심장 근처에 피가 많아지면 심장과 큰 혈관의 센서가 알아채요. 몸은 물이 남는다고 판단하고 소변을 붙잡아 두는 호르몬이 줄어들어요. 콩팥은 물을 덜 붙잡고 더 내보내요. 방광이 금방 차서 화장실이 급해지는 거예요. 다만 어떤 호르몬이 주역인지는 실험마다 결과가 달라 아직 연구 중이에요. 추울 때 오줌은 열을 지키려 피를 안쪽에 모은 결과예요.\n\n출처\n• 추위 초기에 말초 혈관이 수축해 중심 혈액량이 늘고, 경동맥·심장 압력수용체가 자극돼 ANP·바소프레신(AVP) 변화, AVP 분비 억제가 제안된 경로; 추위는 혈중 AVP를 낮춤(미 해군 항공우주의학연구소 1989 보고서): https://apps.dtic.mil/sti/pdfs/ADA218098.pdf\n• 추위에 교감신경성 혈관 수축이 손발로 가는 피를 줄이고 피를 몸통·심부 쪽으로 옮겨 열 손실을 줄인다(Cheung 2015, Temperature): https://pmc.ncbi.nlm.nih.gov/articles/PMC4843861\n• 쥐 실험: 바소프레신을 일정하게 유지해도 추위 이뇨가 일어나 바소프레신 억제 외 다른 기전도 작동(1993): https://pubmed.ncbi.nlm.nih.gov/8457004/\n• 사람 물 잠김 실험: 차가운 물에서 이뇨는 AVP 선택적 억제 때문이 아니었고 ANP·유로딜라틴이 늘어 — 호르몬 주역은 연구마다 다름: https://pubmed.ncbi.nlm.nih.gov/7836219/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#한랭이뇨 #인체상식 #과학",
+   "tags": [
+    "한랭 이뇨",
+    "추울 때 소변",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "콩팥",
+    "혈관",
+    "체온"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T04:58:49+00:00",
+   "attempted_at": "2026-12-28T18:29:02+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-28T18:29:05+00:00",
+   "method": "google",
+   "youtube_id": "11raEuvF_Go",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/11raEuvF_Go"
   },
   {
    "id": "dp-ep003-keyboard",
