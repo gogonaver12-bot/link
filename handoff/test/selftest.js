@@ -8,6 +8,8 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
   assert(!R.claudeAlive({ beat: iso(91) }, now / 1000 - 6000, now)); assert(!R.claudeAlive({}, '', now));
   const st = { beat: iso(0) }; R.setLimit(st, iso(-60), now); assert(!R.claudeAlive(st, now / 1000, now)); assert(R.claudeAlive(st, now / 1000, now + 61 * 60000 - 60000 + 1000)); // 한도 표시가 있으면 맡고, 풀리면 멈춤
   R.setLimit(st, 'off'); assert(R.claudeAlive(st, 0, now)); for (const b of ['내일', iso(5), iso(-20 * 1440), '1']) assert.throws(() => R.setLimit({}, b, now), /BAD_LIMIT_TIME/);
+  { const t = {}; assert(R.readSignal(t, JSON.stringify({ limit_until: iso(-60) }), now) && !R.claudeAlive(t, now / 1000, now)); assert(R.readSignal(t, '{"limit_until":"off"}', now) && !t.limit_until);
+    for (const b of ['', '{}', 'x', '{"limit_until":"' + iso(5) + '"}']) assert(!R.readSignal(t, b, now)); assert(!t.limit_until); }   // 한도 표시: 이상한 값은 무시
   assert.deepEqual(R.ready({ jobs: { a: { status: 'done' }, b: { status: 'failed', tries: 3 }, c: { status: 'failed', tries: 1 }, d: { status: 'taken' } } }, ['a', 'b', 'c', 'd', 'e']), ['c', 'e']);
   assert.deepEqual(R.parseFiles(ans('1') + '\n===FILE ../b===\nx\n===END===', ['a.js']), { 'a.js': '1\n' });
   // 첫 답 실패 → 시험 결과를 받아 고침 → 다른 AI가 검수
@@ -22,6 +24,9 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
   // 두 번 실패한 AI는 빠지고 다음 AI가 이어받음
   seen.length = 0; await R.doJob(job, '', 1, fake([['chatgpt', ans('1')], ['chatgpt', ans('1')], ['', ans('module.exports=3')], ['', '합격']])); assert.notEqual(seen[2][0], 'chatgpt');
   // 시험을 속이거나 밖으로 나가려는 코드는 거부
+  { const d = { title: 't', role: 'text', task: '글', outputs: ['a.md'] }, A = (await R.doJob(d, '', 1, fake([['', '===FILE a.md===\n글\n===END==='], ['', '합격']])));   // 시험 없는 글은 검수만 거친 초안
+    assert.equal(A.status, 'done'); assert.equal(A.draft, true); assert.notEqual(A.ai, A.reviewer);
+    assert.equal((await R.doJob(d, '', 1, fake([['', '파일 표시가 없는 답'], ['', '===FILE a.md===\n글\n===END==='], ['', '합격']]))).round, 2); }
   for (const bad of ["process.exit(0)", "require('fs')", "require('child_process')", "eval('1')", 'process.env.X']) assert(R.BANNED.test(bad), bad);
   assert(!R.check(job, { 'a.js': "console.log('CHECK_OK');module.exports=1" }).ok);
   console.log('모두 통과');

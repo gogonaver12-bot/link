@@ -2,14 +2,14 @@ name: handoff
 run-name: handoff ${{ inputs.reply_to && format('pull {0}', inputs.reply_to) || github.event_name }}
 # Claude가 90분 넘게 조용하면 잠긴 할 일을 다른 AI가 이어받는다. 사용법: handoff/README.md (handoff 가지)
 on:
-  schedule: [{ cron: "23 * * * *" }]
+  schedule: [{ cron: "3,13,23,33,43,53 * * * *" }]
+  push: { branches: [handoff], paths: [handoff/signal.json] }   # 한도 표시가 올라오면 바로 (handoff 가지에서만 작동)
   workflow_dispatch:
     inputs:
       force: { description: "지금 바로 넘기기 (true)", default: "false" }
       max: { description: "한 번에 할 일 개수", default: "3" }
       limit_until: { description: "사용량 90% 넘음: 풀리는 시각(ISO) 또는 off", default: "" }
       reply_to: { description: "결과 받기용 공개 열쇠 (claude.js가 넣음)", default: "" }
-  push: { branches: [handoff], paths: [handoff/register] }
 permissions: { contents: write }
 concurrency: { group: handoff, cancel-in-progress: false }
 jobs:

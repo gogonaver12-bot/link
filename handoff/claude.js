@@ -29,7 +29,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
 (async () => {
   if (cmd === 'add') {
     const j = JSON.parse(fs.readFileSync(outside(a), 'utf8'));
-    if (!L.RE_NAME.test(b || '') || !j.title || !j.task || !j.outputs?.length || !j.check || !j.check_files?.[j.check]) die('할 일에 title, task, outputs, check, check_files 가 필요하고 이름은 영어 소문자');
+    if (!L.RE_NAME.test(b || '') || !j.title || !j.task || !j.outputs?.length || (j.check ? !j.check_files?.[j.check] : j.role !== 'text')) die('할 일에 title, task, outputs 가 필요. 코드는 check, check_files 도 필요. 이름은 영어 소문자');
     save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); s.jobs[b] = { tries: 0, status: 'todo' }; });
   } else if (cmd === 'context') save('handoff: 인계 글 갱신', () => fs.writeFileSync(path.join(__dirname, 'context.age'), L.lock(fs.readFileSync(outside(a)), me())));
   else if (cmd === 'beat') save('handoff: beat', () => {});

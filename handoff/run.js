@@ -5,7 +5,7 @@ const { spawnSync } = require('child_process');
 const L = require('../game-studio/lib');
 const { askChain } = require('../game-studio/run');
 const E = process.env, D = E.HANDOFF_DIR || __dirname, say = s => console.log(s);
-const SILENT_MIN = 90, MAX_TRIES = 3, MAX_JOBS = 3, BUDGET_MS = 30 * 60000, ROUNDS = 4;
+const SILENT_MIN = 90, MAX_TRIES = 3, MAX_JOBS = 8, BUDGET_MS = 30 * 60000, ROUNDS = 4;
 
 // 역할별 순서(R15: 한 일은 한 AI만). 앞이 막히면 다음 AI가 같은 일을 이어받는다. 만든 AI는 검수를 못 한다.
 const CHAIN = {
@@ -26,6 +26,10 @@ function claudeAlive(state, gitBeat, now = Date.now()) {
   if (Date.parse(state.limit_until || 0) > now) return false;
   const last = Math.max(Date.parse(state.beat || 0) || 0, (Number(gitBeat) || 0) * 1000);
   return now - last < SILENT_MIN * 60000;
+}
+// PC나 Claude가 올린 한도 표시(signal.json). 시각만 들어 있다. 이상한 값이면 무시한다.
+function readSignal(state, text, now = Date.now()) {
+  try { setLimit(state, JSON.parse(text).limit_until, now); return true; } catch { return false; }
 }
 const ready = (state, ids) => ids.filter(id => {
   const j = state.jobs[id] || {};
@@ -67,13 +71,15 @@ async function doJob(job, context, no, ask = askChain, runCheck = check) {
     let c = { ok: false, log: '' };
     if (miss.length) c.log = '빠진 파일: ' + miss.join(', ');
     else if (Object.entries(out).some(([n, s]) => /\.(c|m)?js$/.test(n) && BANNED.test(s))) c.log = '금지된 기능(파일·인터넷·프로세스)을 썼음';
+    else if (!job.check) c = { ok: true, log: '자동 시험 없음(초안)' };   // 글 초안은 검수만. 확정은 Claude나 민님이
     else c = runCheck(job, out);
-    say(`${no}번: ${round}회째 ${a.ai} → 시험 ${c.ok ? '통과' : '실패'}`);
+    say(`${no}번: ${round}회째 ${a.ai} → 시험 ${c.ok ? (job.check ? '통과' : '없음(초안)') : '실패'}`);
     last = { ai: a.ai, model: a.model, files: out, log: c.log, checked: c.ok, round };
     if (!c.ok) { fb = `\n\n[직전 답이 시험에서 떨어짐. 고쳐서 파일 전체를 다시]\n${Object.entries(out).map(([n, s]) => `--- ${n}\n${s}`).join('\n').slice(0, 9000)}\n[시험 결과]\n${c.log}`; continue; }
-    const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), `너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. 자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다. 취향 문제로 떨어뜨리지 않는다.\n첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.\n\n[할 일]\n${job.task}\n\n[결과]\n${Object.entries(out).map(([n, s]) => `--- ${n}\n${s}`).join('\n')}`, new Set(), no, undefined, 30000, dead);
+    const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), `너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 개수·형식·금지 조건을 하나씩 세어 보고, 지어낸 사실이나 서로 비슷한 항목이 있으면 불합격.'} 취향 문제로 떨어뜨리지 않는다.\n첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.\n\n[할 일]\n${job.task}\n\n[결과]\n${Object.entries(out).map(([n, s]) => `--- ${n}\n${s}`).join('\n')}`, new Set(), no, undefined, 30000, dead);
     last.reviewer = rv.ai || null; last.review = rv.text || '검수할 AI가 모두 막힘';
     const pass = /^\W*합격/.test(last.review);
+    last.draft = !job.check;
     say(`${no}번: 검수 ${rv.ai || '없음'} → ${rv.text ? (pass ? '합격' : '불합격') : '못 함'}`);
     if (pass) return { status: 'done', ...last, tried };
     if (!rv.text) return { status: 'unreviewed', ...last, tried };
@@ -95,6 +101,11 @@ async function main() {
     return say(s.trim());
   }
   if (input.limit_until) { setLimit(state, input.limit_until); fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); say('한도 표시: ' + (state.limit_until || '풀림')); if (!state.limit_until) return; }
+  if (E.GITHUB_EVENT_NAME === 'push') {
+    const f = path.join(D, 'signal.json');
+    if (!fs.existsSync(f) || !readSignal(state, fs.readFileSync(f, 'utf8'))) return say('한도 표시를 못 읽음: 아무것도 안 함');
+    fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); say('한도 표시 받음: ' + (state.limit_until || '풀림')); if (!state.limit_until) return;
+  }
   const force = String(input.force) === 'true';
   if (!force && claudeAlive(state, E.GIT_BEAT)) return say('Claude가 일하는 중이라 아무것도 안 함');
   say(force ? 'Claude가 직접 넘김' : state.limit_until && Date.parse(state.limit_until) > Date.now() ? '한도 표시가 있어 이어받음' : 'Claude가 조용해서 이어받음');
@@ -113,5 +124,5 @@ async function main() {
   }
   if (!n) say('남은 할 일 없음');
 }
-module.exports = { claudeAlive, setLimit, ready, parseFiles, doJob, check, BANNED };
+module.exports = { claudeAlive, setLimit, readSignal, ready, parseFiles, doJob, check, BANNED };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });
