@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:29:29+00:00",
+ "updated": "2026-12-28T18:29:35+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -2261,33 +2261,6 @@
     "earth tilt",
     "no seasons",
     "axial tilt",
-    "what if",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
-   "id": "bsci-whatif27-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif27/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif27/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif27/thumb.png",
-   "title": "What if you drove a Mars rover live? 22-min lag",
-   "description": "Steering a rover on Mars with a joystick sounds fun, until every button press takes 3 to 22 minutes to arrive.\n\nRadio travels at light speed, but Mars is 54.6 to 401 million km away: 3 to 22 minutes one way.\nRound trip can hit about 45 minutes. Even at its top speed (0.1 mph), Perseverance could roll about 371 ft in that time.\nSo NASA sends a plan once a day, and the rover picks its own safe path with its hazard cameras.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #28: What if a day were 25 hours?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Mars fact sheet: Earth-Mars distance ranges from about 54.6 million km (closest possible) to about 401 million km (farthest); light time = distance / 299,792 km/s\n• NASA Mars 2020 rover components: Perseverance top speed just under 0.1 mph (152 m per hour) on flat hard ground\n• NASA/JPL: Perseverance uses AutoNav and hazard cameras to choose its own path between daily command uplinks\n\n#marsrover #perseverance #whatif #science #space",
-   "tags": [
-    "mars rover",
-    "perseverance",
-    "signal delay",
     "what if",
     "science",
     "space",
@@ -6637,6 +6610,40 @@
    "youtube_id": "VLSF8JpELK0",
    "locked_private": false,
    "youtube_url": "https://youtube.com/shorts/VLSF8JpELK0"
+  },
+  {
+   "id": "bsci-whatif27-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif27/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif27/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif27/thumb.png",
+   "title": "What if you drove a Mars rover live? 22-min lag",
+   "description": "Steering a rover on Mars with a joystick sounds fun, until every button press takes 3 to 22 minutes to arrive.\n\nRadio travels at light speed, but Mars is 54.6 to 401 million km away: 3 to 22 minutes one way.\nRound trip can hit about 45 minutes. Even at its top speed (0.1 mph), Perseverance could roll about 371 ft in that time.\nSo NASA sends a plan once a day, and the rover picks its own safe path with its hazard cameras.\nSimplified visuals for education. All art and music are made with code.\n\n▶ Next: What If #28: What if a day were 25 hours?\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Mars fact sheet: Earth-Mars distance ranges from about 54.6 million km (closest possible) to about 401 million km (farthest); light time = distance / 299,792 km/s\n• NASA Mars 2020 rover components: Perseverance top speed just under 0.1 mph (152 m per hour) on flat hard ground\n• NASA/JPL: Perseverance uses AutoNav and hazard cameras to choose its own path between daily command uplinks\n\n#marsrover #perseverance #whatif #science #space",
+   "tags": [
+    "mars rover",
+    "perseverance",
+    "signal delay",
+    "what if",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "attempted_at": "2026-12-28T18:29:32+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-28T18:29:35+00:00",
+   "method": "google",
+   "youtube_id": "2xG9pOvuECY",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/2xG9pOvuECY"
   },
   {
    "id": "bsci-whatif34-en",
