@@ -1,0 +1,170 @@
+{
+ "updated": "2026-12-28T17:54:39+00:00",
+ "channels": {
+  "beatmachine": {
+   "uploaded": 22,
+   "ready": 79,
+   "noted": 0,
+   "subs": null,
+   "subs_week": null,
+   "views": 10242,
+   "likes": 36,
+   "comments": 1,
+   "compared": 0,
+   "median": null,
+   "spread": 0,
+   "best": null,
+   "measured_at": "2026-12-28T05:28:02+00:00",
+   "picks": [
+    {
+     "id": "bsci-whatif03",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "dp-ep001-heart",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "dp-ep051-muscle",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    }
+   ],
+   "lessons": [
+    {
+     "text": "아직 견줄 영상이 적어요. 5편이 이틀 지나면 고칠 점이 나와요.",
+     "why": "지금 0편",
+     "gap": 0
+    }
+   ]
+  },
+  "blocksull": {
+   "uploaded": 18,
+   "ready": 38,
+   "noted": 0,
+   "subs": null,
+   "subs_week": null,
+   "views": 9862,
+   "likes": 82,
+   "comments": 0,
+   "compared": 12,
+   "median": 1202,
+   "spread": 8,
+   "best": {
+    "id": "bs-story14_lie_shrink",
+    "title": "거짓말하면 키가 줄어드는 마을｜로블록스 스토리",
+    "views": 1278
+   },
+   "measured_at": "2026-12-28T17:48:00+00:00",
+   "picks": [
+    {
+     "id": "bs-story17_rewind",
+     "reason": "'능력' 소재가 2편 중 2편 퍼졌어요",
+     "ready": true
+    },
+    {
+     "id": "bs-story34_no_back",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "bs-story15_wall",
+     "reason": "'반전' 소재가 9편 중 7편 퍼졌어요",
+     "ready": true
+    }
+   ],
+   "lessons": [
+    {
+     "text": "능력을 쓰는 이야기를 먼저 만들기",
+     "why": "평균 시청률이 능력 이야기 3편 67~104%, 마을 수수께끼 3편 58~67% (12-29 유튜브 분석, 편수가 적어 참고만)",
+     "at": "2026-12-29"
+    },
+    {
+     "text": "한 번에 3편까지만 올리기",
+     "why": "퍼진 비율 89%(9편) 대 0%(3편)",
+     "gap": 0.89
+    }
+   ]
+  },
+  "beatscience": {
+   "uploaded": 14,
+   "ready": 31,
+   "noted": 0,
+   "subs": null,
+   "subs_week": null,
+   "views": 1453,
+   "likes": 8,
+   "comments": 1,
+   "compared": 0,
+   "median": null,
+   "spread": 0,
+   "best": null,
+   "measured_at": "2026-12-27T02:51:43+00:00",
+   "picks": [
+    {
+     "id": "bsci-whatif12-en",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "bsci-whatif32-en",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "bsci-whatif36-en",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    }
+   ],
+   "lessons": [
+    {
+     "text": "아직 견줄 영상이 적어요. 5편이 이틀 지나면 고칠 점이 나와요.",
+     "why": "지금 0편",
+     "gap": 0
+    }
+   ]
+  },
+  "bodyscience": {
+   "uploaded": 12,
+   "ready": 8,
+   "noted": 0,
+   "subs": null,
+   "subs_week": null,
+   "views": 3189,
+   "likes": 11,
+   "comments": 0,
+   "compared": 0,
+   "median": null,
+   "spread": 0,
+   "best": null,
+   "measured_at": "2026-12-28T05:28:02+00:00",
+   "picks": [
+    {
+     "id": "body-bs09_taller_morning",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "body-bs12_muscle_cramp",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    },
+    {
+     "id": "body-bs14_brain_freeze",
+     "reason": "새 소재라 반응을 볼 차례예요",
+     "ready": true
+    }
+   ],
+   "lessons": [
+    {
+     "text": "아직 견줄 영상이 적어요. 5편이 이틀 지나면 고칠 점이 나와요.",
+     "why": "지금 0편",
+     "gap": 0
+    }
+   ]
+  }
+ }
+}
