@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:29:43+00:00",
+ "updated": "2026-12-28T18:30:04+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -114,30 +114,6 @@
     "공포",
     "미스터리",
     "괴담",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story23_old_npc",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story23_old_npc.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story23_old_npc.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story23_old_npc.jpg",
-   "title": "모두가 무시한 NPC 할아버지의 정체｜로블록스 스토리",
-   "description": "광장의 말 없는 할아버지, 알고 보니?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "반전",
-    "참교육",
-    "NPC",
     "shorts"
    ],
    "made_for_kids": false,
@@ -4218,6 +4194,37 @@
     "at": "2026-12-24T20:45:15+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story23_old_npc",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story23_old_npc.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story23_old_npc.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story23_old_npc.jpg",
+   "title": "모두가 무시한 NPC 할아버지의 정체｜로블록스 스토리",
+   "description": "광장의 말 없는 할아버지, 알고 보니?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "반전",
+    "참교육",
+    "NPC",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "attempted_at": "2026-12-28T18:30:00+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-28T18:30:04+00:00",
+   "method": "google",
+   "youtube_id": "wofddgW38Cc",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/wofddgW38Cc"
   },
   {
    "id": "bs-story25_freeze_skill",
