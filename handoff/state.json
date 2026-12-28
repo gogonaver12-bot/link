@@ -67,8 +67,11 @@
    "at": "2026-12-28T17:46:37.758Z"
   },
   "w-c4": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "done",
+   "ai": "geminiflash",
+   "reviewer": "gptoss",
+   "at": "2026-12-28T20:12:33.813Z"
   },
   "w-c5": {
    "tries": 0,
