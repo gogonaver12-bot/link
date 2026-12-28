@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:29:35+00:00",
+ "updated": "2026-12-28T18:29:43+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -329,30 +329,6 @@
     "로블록스 스토리",
     "공포",
     "그림자",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T03:39:58+00:00"
-  },
-  {
-   "id": "bs-story37_lie_ear",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story37_lie_ear.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story37_lie_ear.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story37_lie_ear.jpg",
-   "title": "거짓말이 빨갛게 들리는 능력을 뽑았다｜로블록스 스토리",
-   "description": "모든 거짓말이 빨갛게 들린다면?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "능력",
-    "우정",
     "반전",
     "shorts"
    ],
@@ -4421,6 +4397,37 @@
    "youtube_id": "uOcfWYHoh3M",
    "locked_private": false,
    "youtube_url": "https://youtube.com/shorts/uOcfWYHoh3M"
+  },
+  {
+   "id": "bs-story37_lie_ear",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story37_lie_ear.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story37_lie_ear.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story37_lie_ear.jpg",
+   "title": "거짓말이 빨갛게 들리는 능력을 뽑았다｜로블록스 스토리",
+   "description": "모든 거짓말이 빨갛게 들린다면?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "능력",
+    "우정",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T03:39:58+00:00",
+   "attempted_at": "2026-12-28T18:29:40+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-28T18:29:43+00:00",
+   "method": "google",
+   "youtube_id": "YEZv_YAMaVE",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/YEZv_YAMaVE"
   },
   {
    "id": "bs-story51_only_i_see",
