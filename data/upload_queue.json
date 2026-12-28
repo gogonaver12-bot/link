@@ -3108,32 +3108,6 @@
    "added": "2026-12-23T02:53:41+00:00"
   },
   {
-   "id": "bsci-whatif11",
-   "source": "whatif_ko",
-   "lang": "ko",
-   "branch": "beatscience-media",
-   "path": "whatif11/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/thumb.png",
-   "title": "우주 엘리베이터를 타면? 정지궤도까지 7.5일 | 만약에 #11",
-   "description": "우주 엘리베이터 정지궤도 정거장은 35,786km 위. 시속 200km로 가면 약 7.5일 걸려요.\n\n3분이면 비행기 높이, 30분이면 우주에 닿아요.\nISS 높이에서도 몸무게는 약 88%. ISS가 뜨는 건 초속 7.7km로 날기 때문이에요.\n정지궤도에선 공전 속도가 자전과 같아서 둥둥 떠요. 함정: 그만큼 강한 줄은 아직 없어요.\n이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.\n\n▶ 다음 편: 만약에 #12 태양이 블랙홀로 바뀌면? (관련 동영상에 연결)\n\n구독하면 다음 편 알림이 가요.\n\n출처\n• 정지궤도 고도 35,786km — 항성일과 케플러 제3법칙으로 계산\n• NASA: ISS 고도 약 400~420km, 시속 약 28,000km(초속 약 7.7km)\n• 적도 엘리베이터 안 몸무게 = 중력 − 원심력(GM/r² − ω²r), 코드로 계산\n• 우주 엘리베이터 연구(ISEC 등): 줄 길이 약 10만km, 지금 있는 재료로는 강도가 모자람\n\n#우주엘리베이터 #정지궤도 #만약에 #과학 #도트",
-   "tags": [
-    "우주엘리베이터",
-    "정지궤도",
-    "만약에",
-    "과학",
-    "우주",
-    "지구",
-    "도트",
-    "픽셀아트",
-    "과학쇼츠"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
    "id": "bsci-whatif12",
    "source": "whatif_ko",
    "lang": "ko",
@@ -6765,6 +6739,39 @@
     "at": "2026-12-28T05:28:02+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif11",
+   "source": "whatif_ko",
+   "lang": "ko",
+   "branch": "beatscience-media",
+   "path": "whatif11/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif11/thumb.png",
+   "title": "우주 엘리베이터를 타면? 정지궤도까지 7.5일 | 만약에 #11",
+   "description": "우주 엘리베이터 정지궤도 정거장은 35,786km 위. 시속 200km로 가면 약 7.5일 걸려요.\n\n3분이면 비행기 높이, 30분이면 우주에 닿아요.\nISS 높이에서도 몸무게는 약 88%. ISS가 뜨는 건 초속 7.7km로 날기 때문이에요.\n정지궤도에선 공전 속도가 자전과 같아서 둥둥 떠요. 함정: 그만큼 강한 줄은 아직 없어요.\n이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.\n\n▶ 다음 편: 만약에 #12 태양이 블랙홀로 바뀌면? (관련 동영상에 연결)\n\n구독하면 다음 편 알림이 가요.\n\n출처\n• 정지궤도 고도 35,786km — 항성일과 케플러 제3법칙으로 계산\n• NASA: ISS 고도 약 400~420km, 시속 약 28,000km(초속 약 7.7km)\n• 적도 엘리베이터 안 몸무게 = 중력 − 원심력(GM/r² − ω²r), 코드로 계산\n• 우주 엘리베이터 연구(ISEC 등): 줄 길이 약 10만km, 지금 있는 재료로는 강도가 모자람\n\n#우주엘리베이터 #정지궤도 #만약에 #과학 #도트",
+   "tags": [
+    "우주엘리베이터",
+    "정지궤도",
+    "만약에",
+    "과학",
+    "우주",
+    "지구",
+    "도트",
+    "픽셀아트",
+    "과학쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "attempted_at": "2026-12-28T18:29:07+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-28T18:29:09+00:00",
+   "method": "google",
+   "youtube_id": "v61HUch0-eQ",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/v61HUch0-eQ"
   },
   {
    "id": "bsci-whatif14",
