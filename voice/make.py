@@ -36,7 +36,9 @@ from faster_whisper import WhisperModel
 wm = WhisperModel('small.en', device='cpu', compute_type='int8')
 def transcribe(path):
     try:
-        segs, _ = wm.transcribe(str(path), word_timestamps=True, beam_size=5, language='en')
+        import numpy as np
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True, check=True).stdout
+        segs, _ = wm.transcribe(np.frombuffer(raw, np.float32), word_timestamps=True, beam_size=5, language='en')
         return [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
     except Exception as e:
         print('  transcribe failed', type(e).__name__, flush=True); return []
