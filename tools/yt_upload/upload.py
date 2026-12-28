@@ -101,7 +101,10 @@ def via_uploadpost(it, ch, video, key):
               ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", category(it, ch))]
     fields += [("tags[]", t) for t in it.get("tags", [])]
     body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
-    code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
+    try:
+        code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
+    except Exception:
+        raise Unsure("보내다 끊겨서 올라갔는지 몰라요. 유튜브 채널에서 먼저 봐 주세요")
     txt = resp.decode("utf-8", "replace")
     if code >= 300:
         raise RuntimeError(f"Upload-Post {code}: {txt[:300]}")
@@ -141,7 +144,7 @@ def google_token(refresh):
     return json.loads(r)["access_token"]
 
 
-def find_recent(it, access, since):
+def find_recent(want, access, since):
     """채널의 최근 올린 영상에서 같은 제목을 찾는다(since 뒤에 올라간 것만). 찾으면 id, 없으면 "". 못 읽으면 Unsure."""
     hdr = {"Authorization": f"Bearer {access}"}
     try:
@@ -153,7 +156,6 @@ def find_recent(it, access, since):
         rows = None
     if rows is None:
         raise Unsure("올라갔는지 아직 확인하지 못했어요. 유튜브 채널에서 먼저 봐 주세요")
-    want = shorts_title(it)
     return next((x["snippet"]["resourceId"]["videoId"] for x in rows
                  if x["snippet"]["title"].strip() == want.strip() and x["snippet"]["publishedAt"] >= since[:16]), "")
 
@@ -176,12 +178,29 @@ def send_video(it, loc, video, access, since):
         return json.loads(r)
     if code and code < 500 and code != 308:
         raise RuntimeError(f"유튜브 업로드 실패 {code}: {r.decode('utf-8', 'replace')[:300]}")
-    vid = find_recent(it, access, since)   # 못 읽으면 Unsure
+    vid = find_recent(shorts_title(it), access, since)   # 못 읽으면 Unsure
     if vid:
         return {"id": vid}
     if code == 308:
         raise RuntimeError("유튜브로 보내다 끊겼어요. 채널에 올라간 영상은 없어요. 다시 올려 주세요")
     raise Unsure("보내다 끊겨서 올라갔는지 몰라요. 잠시 뒤 다시 누르면 먼저 확인해요")
+
+
+def look_first(it, channel, refresh):
+    """'확인 필요' 영상을 보낸 채널에서 찾는다. 찾으면 id, 확실히 없으면 "". 그 밖의 모든 경우는 Unsure(올리지 않음)."""
+    if channel != it.get("channel"):
+        raise Unsure("지난번에 보낸 채널에서 먼저 확인해야 해요. 그 채널을 골라 다시 눌러 주세요")
+    try:
+        sent = it["first_sent_at"]
+        vid = find_recent(it["sent_title"], google_token(refresh), sent)
+        old = datetime.now(timezone.utc) - datetime.fromisoformat(sent) >= timedelta(minutes=15)
+    except Unsure:
+        raise
+    except Exception:
+        raise Unsure("올라갔는지 아직 확인하지 못했어요. 유튜브 채널에서 먼저 봐 주세요")
+    if not vid and not old:
+        raise Unsure("유튜브가 아직 정리 중일 수 있어요. 15분 뒤에 다시 눌러 주세요")
+    return vid
 
 
 def set_thumb(it, vid, access):
@@ -233,43 +252,48 @@ def main():
     if it.get("status") == "uploaded":
         sys.exit(f"이미 올린 영상이에요 ({it.get('youtube_id')}) — 두 번 올리지 않아요")
 
-    first_try = it.get("attempted_at") if it.get("status") == "check" else ""
+    unsure = it.get("status") == "check"
     it["attempted_at"] = now()
     upkey = os.getenv("UPLOADPOST_API_KEY", "").strip()
     refresh = ytkeys.refresh(a.channel)
-    if not upkey and not refresh:
-        it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
-    else:
-        try:
+    try:
+        vid = ""
+        if unsure:  # 지난번에 올라갔는지 모르는 영상: 채널부터 찾아보고, 없는 게 확실할 때만 다시 올린다
+            vid = look_first(it, a.channel, refresh)
+        if vid:
+            res, video = {"method": "google", "youtube_id": vid, "locked_private": False}, b""
+        else:
+            it["status"] = "ready"
+            it.pop("publish_at", None)
+            if not upkey and not refresh:
+                raise RuntimeError(f"채널 '{ch['name']}' 연결 키가 아직 없어요")
             publish_at = publish_time(a.publish_at)
             if publish_at and not refresh:
                 raise RuntimeError("예약 공개는 채널이 구글로 연결돼 있어야 해요")
             if publish_at and any(i["id"] != a.id and i.get("channel") == a.channel and i.get("publish_at") == publish_at for i in q["items"]):
                 raise RuntimeError("그 시각에는 이미 다른 영상이 예약돼 있어요. 다시 골라 주세요")
-            if first_try:  # 지난번에 올라갔는지 모르는 영상: 채널부터 찾아보고 있으면 올리지 않음
-                it["attempted_at"] = first_try
-                if not refresh:
-                    raise Unsure("올라갔는지 확인할 수 없어요. 유튜브 채널에서 먼저 봐 주세요")
-                vid = find_recent(it, google_token(refresh), first_try)
-                it["attempted_at"] = now()
-            code, _, video = (200, {}, b"") if first_try and vid else http(it["video_url"], timeout=300)
-            if first_try and vid:
-                res = {"method": "google", "youtube_id": vid, "locked_private": False}
-            elif code != 200 or len(video) < 10000:
+            code, _, video = http(it["video_url"], timeout=300)
+            if code != 200 or len(video) < 10000:
                 raise RuntimeError(f"영상 파일을 못 받음 ({code})")
-            else:
-                res = via_google(it, ch, video, refresh, publish_at) if refresh else via_uploadpost(it, ch, video, upkey)
-            it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
-            it.pop("error", None)
-            if res.get("youtube_id"):
-                it["youtube_url"] = ("https://www.youtube.com/watch?v=" if it.get("kind") == "long" else "https://youtube.com/shorts/") + res["youtube_id"]
-            if not publish_at and video:  # 예약 공개는 다른 곳에 먼저 새어 나가지 않게
-                it.update(cross_post(it, ch, video, upkey))
-        except Unsure as e:
-            it.update({"status": "check", "error": str(e)[:300], "channel": a.channel})
-        except Exception as e:  # 다운로드/네트워크 오류도 대기열에 기록; 키 값은 남기지 않음
-            msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
-            it.update({"status": "failed", "error": msg[:300], "channel": a.channel})
+            # 보내기 직전에 '확인 필요'로 적어 둔다: 도중에 실행이 꺼져도 다음에 확인부터 하게
+            it.update({"status": "check", "error": "보내는 중에 멈췄어요. 다시 누르면 먼저 확인해요", "channel": a.channel, "first_sent_at": now(),
+                       "sent_title": shorts_title(it), **({"publish_at": publish_at} if publish_at else {})})
+            QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
+            res = via_google(it, ch, video, refresh, publish_at) if refresh else via_uploadpost(it, ch, video, upkey)
+        it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
+        for k in ("error", "first_sent_at", "sent_title"):
+            it.pop(k, None)
+        if it.get("youtube_id"):
+            it["youtube_url"] = ("https://www.youtube.com/watch?v=" if it.get("kind") == "long" else "https://youtube.com/shorts/") + it["youtube_id"]
+        if not it.get("publish_at") and video:  # 예약 공개는 다른 곳에 먼저 새어 나가지 않게
+            it.update(cross_post(it, ch, video, upkey))
+    except Unsure as e:
+        it.update({"status": "check", "error": str(e)[:300]})
+    except Exception as e:  # 다운로드/네트워크 오류도 대기열에 기록; 키 값은 남기지 않음
+        msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
+        for k in ("publish_at", "first_sent_at", "sent_title"):
+            it.pop(k, None)
+        it.update({"status": "failed", "error": msg[:300], "channel": a.channel})
     q["updated"] = now()
     QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
     print(("✅ 올림: " + it.get("youtube_url", it["id"])) if it["status"] == "uploaded" else ("⚠️ " + it.get("error", "")))

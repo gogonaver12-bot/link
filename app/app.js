@@ -400,9 +400,9 @@ function viewHome() {
   const scored = D.team.filter((t) => t.avg != null);
   const teamAvg = scored.length ? (scored.reduce((a, t) => a + t.avg, 0) / scored.length).toFixed(1) : "–";
   const errs = D.errors.length, conn = D.providers.filter((p) => p.connected).length;
-  const failed = (UPQ.items || []).filter(it => it.status === "failed").length;
+  const failed = (UPQ.items || []).filter(it => ["failed","check"].includes(it.status)).length;
   const handoffIssues = Object.values(HANDOFF?.jobs || {}).filter(v => ["failed","blocked"].includes(v.status)).length;
-  const wait = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length;
+  const wait = (UPQ.items || []).filter((i) => ["ready", "failed", "check"].includes(i.status)).length;
   const now = new Date(), pick = hubTodo();
   const todo = [
     failed ? `<button class="todo tap" type="button" data-go="#upload"><span class="dot bad"></span><div class="grow"><b>영상 업로드 오류 ${failed}건</b><span>원인 확인 · 이미 만든 영상은 그대로</span></div>${I("chev", "chev")}</button>` : "",
@@ -895,7 +895,7 @@ function hubChannel(c) {
     <div class="growth-metrics hub-metrics">${cell("구독자", n(p.subs) + (p.subs_week > 0 ? ` <small>+${n(p.subs_week)}</small>` : ""))}${cell("보통 조회수", n(p.median))}${cell("퍼진 영상", p.compared ? `${p.spread}<small>/${p.compared}편</small>` : "–")}</div>
     ${p.best ? `<div class="m wrap">가장 잘 된 영상: ${esc(p.best.title)} (${n(p.best.views)}회)</div>` : ""}
     ${(p.lessons || []).length ? `<div class="hub-lessons"><b>다음 영상에 해 볼 것</b><ul>${p.lessons.slice(0, 3).map((l) => `<li>${esc(l.text)}<small>${esc(l.why || "")}</small></li>`).join("")}</ul></div>` : ""}
-    <div class="btns"><button class="btn small ghost" data-chlist="${esc(c.key)}">올릴 영상 ${ready.length}편${bad ? ` · 실패 ${bad}` : ""}${noted ? ` · 고칠 것 ${noted}` : ""}</button><button class="btn small ghost" data-go="#videos">올린 영상 성적</button></div></div>`;
+    <div class="btns"><button class="btn small ghost" data-chlist="${esc(c.key)}">올릴 영상 ${ready.length}편${bad ? ` · 문제 ${bad}` : ""}${noted ? ` · 고칠 것 ${noted}` : ""}</button><button class="btn small ghost" data-go="#videos">올린 영상 성적</button></div></div>`;
 }
 function viewChannels() {
   const chs = hubChannels(), todo = hubTodo();
@@ -954,7 +954,7 @@ function viewVideos() {  // 대기열은 대시보드와 별도로 조회
   const upped = new Set([...(D.videos || []).map((v) => norm(v.title)), ...(UPQ.items || []).filter((i) => i.status === "uploaded").map((i) => norm(i.title_edit || i.title))]);
   const wait = (UPQ.items || []).filter((i) => i.status !== "uploaded");
   const pv = (D.previews || []).filter((p) => !upped.has(norm(p.title)));
-  const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 원인 확인" };
+  const UPST2 = { ready: "올릴 차례", uploading: "올리는 중", failed: "실패 · 원인 확인", check: "확인 필요" };
   return `<h1 class="page">영상 보기</h1><p class="sub">아직 안 올린 영상만 보여요 · 누르면 바로 재생</p>
   ${wait.length ? `<div class="section-title"><h2>올릴 영상 ${wait.length}편 · 채널별 폴더</h2><a href="#upload">올리기 화면으로</a></div>
     ${folders(wait, (it) => `<button class="vcard tap" type="button" data-upq="${esc(it.id)}">
@@ -1066,12 +1066,12 @@ function upQueueBlock() {
 function upSheet(id) {
   const it = upItem(id); if (!it) return "<h3>영상을 찾지 못했어요</h3>";
   const def = it.channel || upDefaultCh(it), busy = ["uploaded","uploading"].includes(it.status), slot = upLinked(def) === true ? nextSlot(def) : 0;
-  const chBtns = UPCH.map((c) => { const l = upLinked(c.key);
+  const chBtns = UPCH.filter((c) => it.status !== "check" || c.key === def).map((c) => { const l = upLinked(c.key);
     return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
   return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
   ${["failed", "check"].includes(it.status) ? `<div class="card alert"><b>${it.status === "check" ? "올라갔는지 확인이 필요해요" : `지난번에 못 올라갔어요: ${esc(upIssue(it)[0])}`}</b><div class="m wrap">${it.status === "check" ? "다시 누르면 채널부터 찾아보고, 없을 때만 올려요." : esc(upIssue(it)[1])}</div></div>` : ""}
-  <div class="field"><label>제목</label><input id="upTitle" maxlength="100" value="${esc(it.title_edit || it.title)}"></div>
+  <div class="field"><label>제목</label><input id="upTitle" maxlength="100" ${it.status === "check" ? "readonly" : ""} value="${esc(it.title_edit || it.title)}"></div>
   <div class="field"><label>설명 · ${new TextEncoder().encode(cleanUploadDesc(it.description)).length} / 5000바이트</label>
     ${cleanUploadDesc(it.description) !== String(it.description || "") ? '<p class="note">유튜브 제한에 맞게 금지 기호를 바꾸고 길이를 줄였어요. 아래 설명으로 업로드됩니다.</p>' : ""}
     <div class="card md" style="max-height:160px;overflow:auto;white-space:pre-wrap">${esc(cleanUploadDesc(it.description) || "(없음)")}</div></div>
@@ -1537,7 +1537,7 @@ const provSheet = (id) => {
 
 /* ───────── 왼쪽 메뉴 · 아래 탭 · 페이지 탭 · 상태줄 ───────── */
 function paintChrome(pg) {
-  const badge = (id) => { if (id === "channels") { const n = hubTodo(); return n ? `<em>${n}</em>` : ""; } if (id === "upload") { const n = (UPQ.items || []).filter((i) => i.status === "ready" || i.status === "failed").length; return n ? `<em>${n}</em>` : ""; }
+  const badge = (id) => { if (id === "channels") { const n = hubTodo(); return n ? `<em>${n}</em>` : ""; } if (id === "upload") { const n = (UPQ.items || []).filter((i) => ["ready", "failed", "check"].includes(i.status)).length; return n ? `<em>${n}</em>` : ""; }
     if (id === "home" && D && !D.empty && D.errors.length) return `<em class="bad">${D.errors.length}</em>`; return ""; };
   $("#sideNav").innerHTML = GROUPS.map((g) => `<div class="nav-g">${g.pages.length > 1 ? `<div class="nav-h">${g.name}</div>` : ""}
     ${g.pages.filter(([id]) => id !== "more").map(([id, name, icon]) => `<a href="#${id}" class="${pg.id === id ? "on" : ""}" ${pg.id === id ? 'aria-current="page"' : ""}>${I(icon)}<span>${name}</span>${badge(id)}</a>`).join("")}</div>`).join("");
@@ -1557,7 +1557,7 @@ function paintStatus() {
   const el = $("#statusbar"); if (!el) return;
   if (!D || D.empty) { el.innerHTML = `<span><span class="dot warn"></span>${D?.empty ? "대시보드 확인 불가" : "데이터 불러오는 중"}</span>`; return; }
   const conn = D.providers.filter((p) => p.connected).length, errs = D.errors.length;
-  const failed = (UPQ.items || []).filter(i=>i.status === "failed").length;
+  const failed = (UPQ.items || []).filter(i=>["failed","check"].includes(i.status)).length;
   const handoffIssues = Object.values(HANDOFF?.jobs || {}).filter(v=>["failed","blocked"].includes(v.status)).length;
   const problem = errs ? `작업 오류 ${errs}건` : failed ? `업로드 오류 ${failed}건` : handoffIssues ? `인계 문제 ${handoffIssues}건` : "";
   const target = errs ? "#home" : failed ? "#upload" : handoffIssues ? "#handoff" : "#home";

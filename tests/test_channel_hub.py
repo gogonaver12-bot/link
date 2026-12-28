@@ -176,7 +176,7 @@ def cut_case(u, monkeypatch, tmp_path, item, replies, argv=()):
         if "raw/" in url:
             return 200, {}, b"v" * 20000
         r = replies(url, method, data)
-        if isinstance(r, Exception):
+        if isinstance(r, BaseException):
             raise r
         return r
     q, c = tmp_path / "q.json", tmp_path / "c.json"
@@ -215,13 +215,32 @@ def test_cut_connection_but_video_arrived(monkeypatch, tmp_path):
 
 def test_cut_and_unknown_blocks_second_upload_until_checked(monkeypatch, tmp_path):
     u = load("upload")
-    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda *a: TimeoutError("cut"))
-    assert it["status"] == "check"
-    again, calls = cut_case(u, monkeypatch, tmp_path, it, lambda *a: TimeoutError("cut"))       # 확인 못 하면 안 올림
-    assert again["status"] == "check" and not [c for c in calls if c[0] == "PUT"]
+    cut = lambda *a: TimeoutError("cut")
+    puts = lambda calls: [c for c in calls if c[0] == "PUT" and c[2] > 100]
+    t = (datetime.now(timezone.utc) + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), cut, ["--publish-at", t])
+    assert it["status"] == "check" and it["publish_at"] == t and it["sent_title"] == "가 #shorts"
+    again, calls = cut_case(u, monkeypatch, tmp_path, dict(it), cut, ["--publish-at", "2020-01-01T00:00:00Z"])   # 확인 못 하면 다른 오류가 겹쳐도 안 올림
+    assert again["status"] == "check" and not puts(calls) and again["attempted_at"] >= it["attempted_at"]
+    again, calls = cut_case(u, monkeypatch, tmp_path, {**it, "channel": "other"}, cut)        # 다른 채널로 바꿔도 안 올림
+    assert again["status"] == "check" and not calls
+    none = listing()
+    again, calls = cut_case(u, monkeypatch, tmp_path, dict(it), lambda url, m, d: none(url))   # 방금 보낸 건 없다고 나와도 15분은 기다림
+    assert again["status"] == "check" and not puts(calls)
     ls = listing(("가 #shorts", "2099-01-01T00:00:00Z", "found123456"))
-    got, calls = cut_case(u, monkeypatch, tmp_path, again, lambda url, m, d: ls(url))            # 채널에 있으면 그걸로 끝
-    assert got["status"] == "uploaded" and got["youtube_id"] == "found123456" and not [c for c in calls if c[0] == "PUT"]
+    got, calls = cut_case(u, monkeypatch, tmp_path, {**it, "title_edit": "바꾼 제목"}, lambda url, m, d: ls(url))   # 제목을 고쳤어도 보낸 제목으로 찾음
+    assert got["status"] == "uploaded" and got["youtube_id"] == "found123456" and got["publish_at"] == t and not puts(calls)
+    old = {**it, "first_sent_at": "2026-01-01T00:00:00+00:00"}
+    ok = lambda url, m, d: none(url) if "youtube/v3" in url else (200, {}, b'{"id":"new12345678","status":{"privacyStatus":"public"}}')
+    got, calls = cut_case(u, monkeypatch, tmp_path, old, ok)                                  # 확실히 없을 때만 다시 올림
+    assert got["status"] == "uploaded" and got["youtube_id"] == "new12345678" and len(puts(calls)) == 1 and "publish_at" not in got
+
+
+def test_killed_while_sending_leaves_check(monkeypatch, tmp_path):
+    u = load("upload")
+    with pytest.raises(KeyboardInterrupt):
+        cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda *a: KeyboardInterrupt())
+    assert json.loads((tmp_path / "q.json").read_text())["items"][0]["status"] == "check"
 
 
 def test_same_slot_twice_is_refused(monkeypatch, tmp_path):
@@ -229,7 +248,7 @@ def test_same_slot_twice_is_refused(monkeypatch, tmp_path):
     t = (datetime.now(timezone.utc) + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
     other = {"id": "2", "status": "uploaded", "channel": "a", "publish_at": t}
     it, calls = cut_case(u, monkeypatch, tmp_path, [dict(ITEM), other], lambda *a: (500, {}, b""), ["--publish-at", t])
-    assert it["status"] == "failed" and "예약돼" in it["error"] and not calls
+    assert it["status"] == "failed" and "예약돼" in it["error"] and not calls and "publish_at" not in it
 
 
 def test_no_effect_data_rarely_makes_advice():

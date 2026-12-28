@@ -33,6 +33,9 @@ jobs:
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
           YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
           YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
+          YT_REFRESH_DOT_JA: ${{ secrets.YT_REFRESH_DOT_JA }}
+          YT_REFRESH_DOT_ES: ${{ secrets.YT_REFRESH_DOT_ES }}
+          YT_REFRESH_DOT_PT: ${{ secrets.YT_REFRESH_DOT_PT }}
         run: python3 tools/yt_upload/stats.py
       - name: channel connection check (read only)
         if: github.event.inputs.action != 'upload'
@@ -44,6 +47,9 @@ jobs:
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
           YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
           YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
+          YT_REFRESH_DOT_JA: ${{ secrets.YT_REFRESH_DOT_JA }}
+          YT_REFRESH_DOT_ES: ${{ secrets.YT_REFRESH_DOT_ES }}
+          YT_REFRESH_DOT_PT: ${{ secrets.YT_REFRESH_DOT_PT }}
         run: python3 tools/yt_upload/check_channels.py
       - name: comments without reply (read only, drafts only)
         if: github.event.inputs.action != 'upload'
@@ -68,6 +74,9 @@ jobs:
           YT_REFRESH_BLOCKSULL: ${{ secrets.YT_REFRESH_BLOCKSULL }}
           YT_REFRESH_BEATSCIENCE: ${{ secrets.YT_REFRESH_BEATSCIENCE }}
           YT_REFRESH_BODYSCIENCE: ${{ secrets.YT_REFRESH_BODYSCIENCE }}
+          YT_REFRESH_DOT_JA: ${{ secrets.YT_REFRESH_DOT_JA }}
+          YT_REFRESH_DOT_ES: ${{ secrets.YT_REFRESH_DOT_ES }}
+          YT_REFRESH_DOT_PT: ${{ secrets.YT_REFRESH_DOT_PT }}
         run: |
           [[ "$ITEM" =~ ^[A-Za-z0-9._-]+$ && "$CHANNEL" =~ ^[a-z0-9_]+$ ]] || { echo "잘못된 id/채널"; exit 1; }
           python3 tools/yt_upload/upload.py --id "$ITEM" --channel "$CHANNEL" --publish-at "$PUBLISH_AT"
