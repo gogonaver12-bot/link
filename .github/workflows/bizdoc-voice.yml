@@ -1,0 +1,63 @@
+name: bizdoc-voice
+# Narration + fact check for the business-history channel. Script text never sits in this public repo:
+# the runner makes a one-time key pair, the script arrives encrypted to it, and results leave encrypted to keys/me.pub.
+on:
+  push:
+    branches: [bizdoc-lab]
+    paths: ["jobs/**"]
+permissions: { contents: write }
+concurrency: { group: bizdoc-voice, cancel-in-progress: false }
+jobs:
+  voice:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q faster-whisper edge-tts
+      - name: exchange
+        run: |
+          set -e
+          RID=${GITHUB_RUN_ID}
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out /tmp/k.pem 2>/dev/null
+          openssl pkey -in /tmp/k.pem -pubout -out /tmp/k.pub
+          git config --global user.name "github-actions[bot]"; git config --global user.email "41898+github-actions[bot]@users.noreply.github.com"
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          rm -rf /tmp/x && mkdir /tmp/x && cd /tmp/x
+          if git clone -q --depth 1 -b bizdoc-xchg "$URL" . 2>/dev/null; then :; else git init -q -b bizdoc-xchg && git remote add origin "$URL"; fi
+          mkdir -p pub && cp /tmp/k.pub pub/$RID.pem && git add pub && git commit -q -m "pub $RID" && git push -q origin bizdoc-xchg
+          echo "waiting for in/$RID"
+          for i in $(seq 1 90); do
+            sleep 10; git pull -q origin bizdoc-xchg || true
+            if [ -f in/$RID.enc ] && [ -f in/$RID.key ]; then break; fi
+          done
+          [ -f in/$RID.enc ] || { echo "no input"; exit 1; }
+          openssl pkeyutl -decrypt -inkey /tmp/k.pem -in in/$RID.key -out /tmp/aes.key
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass file:/tmp/aes.key -in in/$RID.enc -out /tmp/job.tgz
+          mkdir -p /tmp/job && tar -xzf /tmp/job.tgz -C /tmp/job
+          git rm -q pub/$RID.pem in/$RID.enc in/$RID.key && git commit -q -m "taken $RID" && git push -q origin bizdoc-xchg || true
+          echo "input ok"
+      - name: voice
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python3 voice/make.py /tmp/job /tmp/vo
+      - name: factcheck
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python3 voice/factcheck.py /tmp/job /tmp/vo || true
+      - name: send back
+        if: always()
+        run: |
+          set -e
+          RID=${GITHUB_RUN_ID}; mkdir -p /tmp/vo
+          cd /tmp/vo && for f in *.wav; do [ -f "$f" ] && ffmpeg -v error -y -i "$f" -c:a flac "${f%.wav}.flac" && rm "$f"; done; cd /
+          tar -czf /tmp/res.tgz -C /tmp vo
+          openssl rand -hex 32 > /tmp/raes.key
+          openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/raes.key -in /tmp/res.tgz -out /tmp/res.enc
+          openssl pkeyutl -encrypt -pubin -inkey $GITHUB_WORKSPACE/keys/me.pub -in /tmp/raes.key -out /tmp/res.key
+          cd /tmp/x && git pull -q origin bizdoc-xchg || true
+          mkdir -p out && cp /tmp/res.enc out/$RID.enc && cp /tmp/res.key out/$RID.key
+          git add out && git commit -q -m "out $RID" && git push -q origin bizdoc-xchg
