@@ -13,7 +13,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 <div class="app">
@@ -45,6 +45,7 @@
     </header>
     <nav id="subnav" class="subnav" aria-label="화면" hidden></nav>
     <main id="view" aria-live="polite"></main>
+    <footer id="statusbar" class="statusbar d-only" aria-label="연결 상태"></footer>
   </div>
 </div>
 
@@ -62,14 +63,14 @@
   <div class="pal-bg" data-palclose></div>
   <section class="pal-card" role="dialog" aria-modal="true" aria-label="찾기·명령">
     <div class="pal-in"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-      <input id="palQ" autocomplete="off" spellcheck="false" placeholder="무엇을 찾을까요? (예: 영상, 매출, 키)"></div>
+      <input id="palQ" aria-label="화면 또는 명령 검색" autocomplete="off" spellcheck="false" placeholder="무엇을 찾을까요? (예: 영상, 매출, 키)"></div>
     <div id="palList" class="pal-list"></div>
     <div class="pal-foot d-only"><span><kbd>↑</kbd><kbd>↓</kbd> 이동</span><span><kbd>Enter</kbd> 실행</span><span><kbd>Esc</kbd> 닫기</span><span><kbd>1</kbd>~<kbd>5</kbd> 메뉴 바로가기</span></div>
   </section>
 </div>
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-bg" data-close></div>
-  <section class="sheet-card" role="dialog" aria-modal="true">
+  <section class="sheet-card" role="dialog" aria-modal="true" aria-label="작업 상세">
     <div class="grab" data-close></div>
     <button class="sheet-x" data-close aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div id="sheetBody"></div>
@@ -77,6 +78,6 @@
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script src="agent-bridge.js?v=1"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>
