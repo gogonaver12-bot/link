@@ -30,6 +30,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
   if (cmd === 'add') {
     const j = JSON.parse(fs.readFileSync(outside(a), 'utf8'));
     if (!L.RE_NAME.test(b || '') || !j.title || !j.task || !j.outputs?.length || (j.check ? !j.check_files?.[j.check] : j.role !== 'text')) die('할 일에 title, task, outputs 가 필요. 코드는 check, check_files 도 필요. 이름은 영어 소문자');
+    if ([...j.outputs, ...Object.keys(j.files || {}), ...Object.keys(j.check_files || {})].some(x => !/^[\w.-]+$/.test(x))) die('파일 이름은 영어·숫자·점·- 만. 폴더(/)는 안 됨');
     save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); const n = Number((c || '').match(/^repeat=([1-9])$/)?.[1]); if (c && c !== 'wait' && !n) die('마지막 칸은 wait 또는 repeat=1~9'); s.jobs[b] = { tries: 0, status: 'todo', ...(c === 'wait' && { wait: true }), ...(n && { repeat: n }) }; });
   } else if (cmd === 'context') save('handoff: 인계 글 갱신', () => fs.writeFileSync(path.join(__dirname, 'context.age'), L.lock(fs.readFileSync(outside(a)), me())));
   else if (cmd === 'beat') save('handoff: beat', () => {});

@@ -31,6 +31,11 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
     let A = await R.doJob(d, '', 1, fake([['', KO], ['', '개수 - 지킴 - 3개\n합격']])); assert.equal(A.status, 'done'); assert.equal(A.draft, true); assert.notEqual(A.ai, A.reviewer);
     for (const bad of ['파일 표시가 없는 답', EN, F('짧음')]) assert.equal((await R.doJob(d, '', 1, fake([['', bad], ['', KO], ['', '합격']]))).round, 2);
     for (const no of ['개수 - 어김 - 2개\n합격', '합격인 줄 알았으나\n불합격']) assert.equal((await R.doJob(d, '', 1, fake([['', KO], ['', no], ['', KO], ['', '합격']]))).round, 2); }
+  for (const t of ['불합격', '합격 여부: 불합격', '합격/불합격: 불합격', '합격 아님', '합격이 아님', '']) { assert(!R.passed(t, true), t); assert(!R.passed(t + '\n이유', false), t); }
+  for (const t of ['개수: 어김\n합격', '| 어김 |\n**합격**', '**어김**\n합격']) assert(!R.passed(t, true), t);
+  assert(R.passed('개수 - 지킴\n**합격**', true)); assert(R.passed('"합격".\n이유', false));
+  { const one = async (c, p, x, n, m, w, dead) => p.includes('검수만') ? {} : dead.x ? {} : c.includes('chatgpt') ? { ai: 'chatgpt', text: ans('module.exports=9') } : { text: '' };   // 살아 있는 AI가 하나뿐이고 계속 떨어지면 막힘이 아니라 실패
+    assert.equal((await R.doJob(job, '', 1, one)).status, 'failed'); }
   for (const bad of ["process.exit(0)", "require('fs')", "require('child_process')", "eval('1')", 'process.env.X', "process['exit'](0)", "console.log('CHECK_OK')"]) assert(R.BANNED.test(bad), bad);
   assert(!R.check(job, { 'a.js': "console.log('CHECK_OK');module.exports=1" }).ok);
   console.log('모두 통과');
