@@ -74,11 +74,11 @@
    "at": "2026-12-28T20:12:33.813Z"
   },
   "w-c5": {
-   "tries": 1,
-   "status": "failed",
+   "tries": 2,
+   "status": "done",
    "ai": "geminiflash",
-   "reviewer": "nvidia",
-   "at": "2026-12-28T20:31:34.853Z"
+   "reviewer": "gptoss",
+   "at": "2026-12-28T20:44:44.868Z"
   },
   "w-r1": {
    "tries": 0,
