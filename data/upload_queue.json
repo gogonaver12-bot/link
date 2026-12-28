@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:28:06+00:00",
+ "updated": "2026-12-28T18:28:52+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -920,7 +920,7 @@
    "branch": "bodyscience-media",
    "path": "bs09_taller_morning/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs09_taller_morning/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs09_taller_morning/thumb.jpg",
    "title": "아침에 키가 더 큰 진짜 이유 #쇼츠",
    "description": "낮에는 몸무게가 등뼈 사이 디스크의 물을 짜내 키가 약 1~2cm 줄고, 밤에 누우면 디스크가 물을 다시 채워요.\n\n저녁엔 키가 아침보다 1센티 넘게 작을 수 있어요. 키가 줄었다 늘었다 하는 건 등뼈 사이 디스크 때문이에요. 디스크는 척추 길이의 약 4분의 1, 가운데는 물이 약 70퍼센트인 젤리예요. 낮에 몸무게가 누르면 디스크 속 물이 조금씩 빠져나가요. 그래서 하루에 약 1에서 2센티 줄어요. 한 연구에선 절반 넘게가 일어나고 한 시간 안에 줄었어요. 밤에 누우면 무게가 사라지고 디스크가 물을 다시 빨아들여요. 우주에선 키가 약 3퍼센트 커지기도 해요. 아침 키가 큰 건 뼈가 자라서가 아니라 밤새 디스크가 물을 채워서예요.\n\n출처\n• Tyrrell·Reilly·Troup 1985(Spine): 하루 키 변화 평균 19.3mm(키의 1.1%), 그중 54%가 일어난 뒤 첫 1시간에 줄고, 밤 전반부에 약 70% 회복: https://scilit.com/publications/54cf6a90b28c1186def73df917b79ed6\n• Leatt·Reilly·Troup 1986: 하루 키 변화 평균 14.4mm, 밤잠 동안 회복: https://pmc.ncbi.nlm.nih.gov/articles/PMC1478354\n• Jentzsch 외 2020(Sci Rep): 디스크는 척추 높이의 약 25%; 서 있을 때 압력으로 디스크 물이 빠져 하루 동안 최대 거의 2cm(키의 약 1%) 줄고 밤에 회복; 수핵은 약 70%가 물: https://pmc.ncbi.nlm.nih.gov/articles/PMC7462995\n• NASA: 무중력에서 첫 3~4일 동안 키가 약 3% 커지며 거의 전부 척추 변화; 지구로 돌아오면 곧 원래 키로: https://www.nasa.gov/wp-content/uploads/2018/05/whatisyourspaceheight.pdf\n• 계산 확인: 19.3mm≈1.9cm, 14.4mm≈1.4cm → '약 1~2cm', '1cm 넘게' 범위와 일치; 175cm×1.1%=1.9cm: https://scilit.com/publications/54cf6a90b28c1186def73df917b79ed6\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#키 #인체상식 #과학",
    "tags": [
@@ -945,7 +945,7 @@
    "branch": "bodyscience-media",
    "path": "bs12_muscle_cramp/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs12_muscle_cramp/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs12_muscle_cramp/thumb.jpg",
    "title": "근육에 쥐가 나는 진짜 이유 #쇼츠",
    "description": "물·소금 부족만으로는 쥐를 다 설명하지 못해요. 특히 운동 중 쥐는 지친 근육에서 '그만' 신호가 약해진다는 신경 피로설이 유력하고, 원인은 아직 연구 중이에요.\n\n자다가, 운동하다가 쥐 나서 고생한 적 있죠? 미국 조사에선 어른 열에 셋이 밤에 다리 쥐를 겪었대요. 쥐는 근육이 내 뜻과 상관없이 꽉 수축한 채 안 풀리는 상태예요. 흔히 물이나 소금 부족 탓이라고 하죠. 그런 경우도 있지만 그것만으론 부족해요. 특히 운동 중 쥐는 신경 피로설이 유력해요. 근육엔 '더 당겨' 하는 센서와 '그만 당겨' 하는 센서가 있는데 근육이 지치면 '그만' 신호가 약해져요. 그러면 척수의 수축 명령이 멈추지 않아 근육이 그대로 굳어요. 원인은 아직 연구 중이고 여러 가지일 수 있어요. 유력한 답은 지친 근육의 브레이크가 약해졌다는 거예요.\n\n출처\n• 미국 NHANES 2005~2008 성인 조사: 지난 한 달 '잠들려 할 때 다리 쥐'를 경미(<15일/월) 24~25%, 중등도 이상(≥15일/월) 6% 보고 → 합쳐 약 30%('열에 셋') — 대본엔 '한 달 사이 밤에 다리 쥐'로 표기: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460850\n• 근육 쥐 = 일시적이지만 강하고 아픈 골격근의 불수의 수축. 운동 중 쥐의 원인·해결책은 아직 불확실; 일부는 수분·염분 균형과 관련된 근거, 일부는 근육 피로로 인한 비정상적 척수 반사 활동이 관여; 종류마다 기전이 다를 가능성: https://pubmed.ncbi.nlm.nih.gov/31696455/\n• 전향적 코호트 4건은 탈수·전해질 고갈 가설을 지지하지 않음; '신경근 조절 변화'가 주된 기전이라는 자료가 쌓이는 중(추가 근거 필요): https://pubmed.ncbi.nlm.nih.gov/18981039/\n• 신경근 이론: 피로 등이 α 운동신경에서 흥분·억제 자극의 불균형을 만듦; 피로가 근방추·골지건기관 발화율을 바꾸고 골지건기관의 억제가 줄어듦; 쥐는 여러 관절에 걸친 근육(종아리 비복근·햄스트링·대퇴사두근)에 흔함; 기전은 아직 논쟁 중: https://pmc.ncbi.nlm.nih.gov/articles/PMC8775277\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#쥐 #인체상식 #과학",
    "tags": [
@@ -970,7 +970,7 @@
    "branch": "bodyscience-media",
    "path": "bs14_brain_freeze/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs14_brain_freeze/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs14_brain_freeze/thumb.jpg",
    "title": "아이스크림 먹고 머리가 띵한 진짜 이유 #쇼츠",
    "description": "정식 이름은 한랭 자극 두통. 입천장의 혈관이 조였다 넓어지는 신호를 뇌가 머리에서 온 것으로 착각한다는 설이 유력해요. 보통 1~2분이면 사라져요.\n\n입이 차가운데, 왜 이마가 아플까요? 정식 이름은 한랭 자극 두통이에요. 차가운 게 입천장이나 목 뒤에 닿으면 그곳 작은 혈관이 확 조였다가 다시 빠르게 넓어진다는 설이 유력해요. 이 신호가 삼차신경을 타고 뇌로 가는데 뇌는 이걸 머리에서 온 신호로 착각해요. 이걸 연관통이라고 해요. 2012년 하버드 연구진의 작은 실험에선 어른 13명이 빨대로 얼음물을 마시자 뇌 앞쪽 동맥이 갑자기 넓어졌고 다시 좁아지자 통증이 사라졌대요. 보통 1~2분이면 사라지는 무해한 두통이고요. 이마가 띵한 건, 입천장 신호를 뇌가 헷갈린 거예요.\n\n출처\n• ICHD-3: 이전 이름 '아이스크림 두통·브레인프리즈'. 차가운 물질이 입천장·인두 뒤벽을 지날 때 생기는 짧은 이마·관자놀이 통증, 자극을 없애면 10분 안에 사라짐, 일반인에게 흔하고 편두통 있는 사람에게 더 흔함: https://ichd-3.org/other-primary-headache-disorders/4-5-cold-stimulus-headache/4-5-2-headache-attributed-to-ingestion-or-inhalation-of-a-cold-stimulus/\n• 유력 이론: 입천장·목 뒤의 작은 혈관이 조였다가 빠르게 다시 넓어지고, 신호가 삼차신경으로 가며 뇌가 머리에서 온 감각으로 읽음(원인은 아직 논쟁); 보통 2분 안에 끝나고 무해: https://www.harvardhealth.org/pain/what-happens-during-a-brain-freeze-and-is-it-harmful\n• 입천장 감각신경·삼차신경 가설, 연관통으로 이마·관자놀이에서 느낌; 약 10~20초에 정점, 대개 1~2분이면 사라짐: https://www.uclahealth.org/news/article/physiology-ice-cream-headache\n• 2012년 하버드 의대 Serrador 등 학회 초록(Experimental Biology 2012): 건강한 성인 13명이 빨대로 얼음물을 입천장에 대고 마시자 전대뇌동맥이 빠르게 넓어지고, 동맥이 다시 좁아지면 두통이 사라짐(소규모·학회 발표라 '작은 실험'으로 표기, 뇌 보호 해석은 넣지 않음): https://sciencedaily.com/releases/2012/04/120422231742.htm\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#아이스크림 #인체상식 #과학",
    "tags": [
@@ -995,7 +995,7 @@
    "branch": "bodyscience-media",
    "path": "bs15_nail_growth/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs15_nail_growth/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs15_nail_growth/thumb.jpg",
    "title": "손톱이 발톱보다 빨리 자라는 진짜 이유 #쇼츠",
    "description": "손톱은 한 달 약 3.5mm, 발톱은 약 1.6mm로 두 배 넘게 빨리 자라요. 이유는 아직 연구 중이지만, 많이 쓰고 부딪히는 손톱이 더 빨리 자란다는 해석이 있어요.\n\n손톱이 새로 다 자라려면 최소 6개월, 발톱은 1년에서 1년 반이 걸려요. 미국 젊은 성인 22명의 손발톱을 재 봤더니 손톱은 한 달에 약 3.5mm, 발톱은 약 1.6mm 자랐어요. 두 배 넘게 차이가 나죠. 손발톱은 뿌리 쪽 조갑기질에서 만들어져요. 새 케라틴이 손톱을 계속 앞으로 밀어내죠. 그럼 왜 손톱만 빠를까요? 정확한 이유는 아직 연구 중이지만 작은 충격을 받으면 더 빨리 자란다고 알려져 있어요. 손은 종일 쓰고 두드리고 부딪히죠. 발은 그만큼 자주 쓰진 않고요. 많이 쓰는 손톱이 더 빨리 자란다는 해석이죠.\n\n출처\n• 손톱은 한 달 약 3mm, 발톱 약 1.5mm; 다시 다 자라는 데 손톱 최소 6개월, 발톱 12~18개월: https://my.clevelandclinic.org/health/body/nail-anatomy\n• Yaemsiri 외 2010(JEADV): 건강한 미국 젊은 성인 22명, 손톱 3.47mm/월 vs 발톱 1.62mm/월(P<0.01). 계산: 3.47/1.62 ≈ 2.14배 → '두 배 넘게': https://pubmed.ncbi.nlm.nih.gov/19744178/\n• 조갑기질(matrix)이 새 케라틴을 계속 만들어 손발톱을 앞으로 밀어냄; 손톱 약 3mm/월, 발톱은 조금 느림: https://www.ncbi.nlm.nih.gov/books/NBK513133/\n• 작은 외상(minor trauma), 낮, 임신, 여름 등에 손발톱이 더 빨리 자람(Oppel·Korting 2003): https://pmc.ncbi.nlm.nih.gov/articles/PMC2703226/\n• 손발톱 속도 차이는 쓰임(사용·충격) 차이로 설명하는 편이 낫다는 해석 — 근거는 정황적이고 확정 아님(NYU Clinical Correlations, 동료 검토 글) → 대본에선 '연구 중·설명이 유력'으로 표기: https://www.clinicalcorrelations.org/2014/11/14/why-do-toenails-grow-more-slowly-than-fingernails/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#손톱 #인체상식 #과학",
    "tags": [
@@ -1022,7 +1022,7 @@
    "branch": "bodyscience-media",
    "path": "bs16_cry_runny_nose/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs16_cry_runny_nose/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs16_cry_runny_nose/thumb.jpg",
    "title": "울면 콧물이 나는 진짜 이유 #쇼츠",
    "description": "눈물은 눈 안쪽 작은 구멍과 관을 지나 코로 빠져요. 펑펑 울면 넘친 눈물이 코로 쏟아져 콧물과 섞이는 거예요.\n\n울 때 나오는 콧물, 사실 눈물이 섞인 거예요. 눈물은 평소에도 계속 만들어져요. 1분에 약 1에서 2마이크로리터씩. 남은 눈물은 눈 안쪽 구석, 0.2에서 0.3밀리 작은 구멍으로 빠져요. 가는 관을 지나 눈물주머니에 모였다가 코로 이어진 관을 타고 내려가요. 이 관의 끝이 바로 콧속 아래쪽 통로예요. 평소엔 양이 적어 아무도 모르지만 펑펑 울면 눈물이 훨씬 많이 쏟아지죠. 눈이 머금는 양은 3에서 10마이크로리터뿐. 넘친 눈물은 뺨으로 흐르고 나머지는 코로 쏟아져 콧물과 섞여요. 울 때 콧물은 코로 간 눈물이었던 거죠.\n\n출처\n• 눈물은 아래·위 눈물점(puncta, 지름 0.2~0.3mm) → 눈물소관 → 눈물주머니 → 코눈물관을 거쳐 코의 아래콧길(inferior meatus)로 열린다: https://statpearls.com/point-of-care/23996\n• 눈물은 눈물점으로 빠져 눈물소관·눈물주머니·코눈물관으로 간다: https://www.msdmanuals.com/professional/eye-disorders/symptoms-of-ophthalmologic-disorders/tearing\n• 눈물막은 분당 1~2μL로 분비되고 부피는 약 3~10μL; 반사 눈물은 기초 눈물보다 많이 만들어진다: https://www.ncbi.nlm.nih.gov/books/NBK572136/\n• 눈물은 코 뒤쪽으로 비워지는 눈물관으로 빠진다; 눈물 종류(기초·반사·감정): https://my.clevelandclinic.org/health/body/tears\n• 평소엔 눈물이 코로 조금씩 빠져 모르지만, 울어서 눈물이 쏟아지면 많은 양이 코로 흘러 분비물을 적셔 콧물이 된다(인디애나대 A Moment of Science): https://indianapublicmedia.org/amomentofscience/why-does-crying-make-your-nose-run.php\n• 남는 눈물이 코로 이어진 배수관을 넘치게 해 콧물이 나고, 넘친 눈물은 뺨으로 흐른다(안과의 Penny Asbell 인용): https://www.popsci.com/article/science/why-does-crying-make-my-nose-run/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#눈물 #인체상식 #과학",
    "tags": [
@@ -1047,7 +1047,7 @@
    "branch": "bodyscience-media",
    "path": "bs18_blinking/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs18_blinking/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs18_blinking/thumb.jpg",
    "title": "눈 깜빡임은 하루 몇 번일까 #쇼츠",
    "description": "어른은 1분에 약 15~20번, 깨어 있는 16시간이면 하루 약 1만 4천~1만 9천 번 깜빡여요. 2013년 연구에선 깜빡일 때 뇌의 집중 회로가 잠잠해졌어요.\n\n하루 눈 깜빡임, 1만 번이 훌쩍 넘는 거 아세요? 어른은 보통 1분에 약 15에서 20번. 깨어 있는 16시간으로 계산하면 하루 약 1만 4천에서 1만 9천 번이에요. 사람마다 차이는 커요. 한 번 깜빡이는 데는 0.1에서 0.4초. 눈꺼풀이 와이퍼처럼 눈물을 펴 발라 줘요. 그런데 눈을 적시는 데 필요한 것보다 더 자주 깜빡인다고 해요. 2013년 뇌 연구에선 영상을 볼 때 장면이 끊기는 틈에 맞춰 깜빡였어요. 그 순간 집중 회로는 잠잠해지고 멍때릴 때 쓰는 회로가 켜졌어요. 하루 1만 번 넘는 깜빡임은 눈을 닦고 뇌도 숨 돌리는 틈일 수 있어요.\n\n출처\n• 성인 10명 평균 자발 깜빡임 17.6±2.4회/분(약 15~20회), 개인 범위 6.9~25.5회/분: https://pmc.ncbi.nlm.nih.gov/articles/PMC3156585\n• 대부분 성인은 분당 약 14~17회 깜빡이며 깨어 있는 동안 하루 약 13,440~16,320회(8시간 수면 가정); 사람마다 다르다; 깜빡임은 눈물을 펴 바르고 자극물로부터 눈을 보호: https://my.clevelandclinic.org/health/articles/blinking\n• 계산: 15~20회/분 × 60분 × 16시간 = 14,400~19,200회(약 1만 4천~1만 9천): https://pmc.ncbi.nlm.nih.gov/articles/PMC3156585\n• 자발 깜빡임 횟수는 여성 19회/분, 남성 11회/분으로 차이(사람마다 차이): https://pubmed.ncbi.nlm.nih.gov/18565090/\n• 깜빡임으로 보는 눈꺼풀 움직임 시간은 보통 100~400ms: https://pmc.ncbi.nlm.nih.gov/articles/PMC3577009\n• Nakano 외 2013(PNAS): 사람은 눈 적시는 데 필요한 것보다 자주 깜빡이며, 영상 시청 중 암묵적 끊김 지점에서 깜빡이고, 깜빡임 순간 디폴트 모드 네트워크가 잠깐 활성·배측 주의 네트워크는 비활성 → 주의를 잠깐 내려놓는 데 관여한다는 해석: https://pubmed.ncbi.nlm.nih.gov/23267078/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#눈깜빡임 #인체상식 #과학",
    "tags": [
@@ -1072,7 +1072,7 @@
    "branch": "bodyscience-media",
    "path": "bs19_food_coma/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs19_food_coma/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs19_food_coma/thumb.jpg",
    "title": "배부르면 졸린 진짜 이유 #쇼츠",
    "description": "피가 위로 몰려서, 트립토판 때문이라는 설명은 지금은 정확하지 않다고 봐요. 몸의 오후 졸음 리듬에 식사 신호가 겹친 결과로 보이며, 원리는 아직 연구 중이에요.\n\n밥 먹고 졸린 이유, 흔한 설명은 틀렸대요. 피가 위로 몰려 뇌에 모자란다는 말, 지금은 정확하지 않다고 봐요. 고기 속 트립토판 때문이라는 말도 한 끼 양으론 효과가 작대요. 몸엔 원래 오후에 졸린 리듬이 있어요. 점심을 안 먹어도 졸릴 수 있고 많이, 특히 탄수화물을 먹으면 더 심해져요. 장의 신호와 혈당 변화가 뇌의 각성 회로를 건드린다는 설이 유력해요. 쥐 뇌세포 실험에선 포도당이 깨어 있게 돕는 오렉신 신경을 억눌렀고 초파리는 단백질과 소금을 먹고 더 잤어요. 오후 리듬에 식사 신호가 겹친 결과로 보여요. 정확한 원리는 아직 연구 중이에요.\n\n출처\n• 식후 피가 뇌에서 빠져 졸리다는 예전 설명은 부정확; 장-뇌 신호, 혈중 포도당·아미노산 변화, 뇌 각성 경로 변화 등이 거론; 이른 오후 생체시계 하강; 큰 고열량 식사 뒤 더 강함; 원인은 아직 확실하지 않음: https://my.clevelandclinic.org/health/articles/food-coma\n• 칠면조 1인분 트립토판(85g당 약 250mg)은 닭·소고기와 비슷하고 효과를 낼 만큼 많지 않다('turkey coma'는 의학적 미신) — Harvard Health: https://www.health.harvard.edu/diet-and-nutrition/the-turkey-coma-fact-or-fiction\n• Monk 2005: 오후 하강(post-lunch dip)은 점심을 안 먹어도 생길 수 있는 생체리듬 현상이며 고탄수화물 점심이 더 심하게 한다: https://pubmed.ncbi.nlm.nih.gov/15892914/\n• Burdakov 외 2006(Neuron, 쥐): 각성을 돕는 오렉신 신경이 식사 사이 수준의 포도당 변화에 억제됨(식후 졸음과의 연결은 해석): https://www.pubmed.gov/16731510/\n• Murphy 외 2016(eLife): 초파리는 식후 20~40분 잠이 늘고, 먹은 양·단백질·소금이 잠을 늘림(설탕은 아님); 사람의 식후 졸음 연구 결과는 엇갈림: https://elifesciences.org/articles/19334\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#식곤증 #인체상식 #과학",
    "tags": [
@@ -1097,7 +1097,7 @@
    "branch": "bodyscience-media",
    "path": "bs20_cold_pee/video.mp4",
    "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/video.mp4",
-   "thumb_url": "",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs20_cold_pee/thumb.jpg",
    "title": "추우면 오줌이 마려운 진짜 이유 #쇼츠",
    "description": "추우면 손발 혈관이 조여 피가 몸 가운데로 몰리고, 몸은 물이 남는다고 판단해 소변을 더 내보내요. 이를 한랭 이뇨라고 해요.\n\n추우면 화장실이 급해지는 현상, 이름까지 있어요. 바로 '한랭 이뇨'예요. 몸이 차가워지면 열을 지키려고 손발과 피부의 혈관을 꽉 조여요. 그러면 그쪽 피가 몸 한가운데로 몰리죠. 심장 근처에 피가 많아지면 심장과 큰 혈관의 센서가 알아채요. 몸은 물이 남는다고 판단하고 소변을 붙잡아 두는 호르몬이 줄어들어요. 콩팥은 물을 덜 붙잡고 더 내보내요. 방광이 금방 차서 화장실이 급해지는 거예요. 다만 어떤 호르몬이 주역인지는 실험마다 결과가 달라 아직 연구 중이에요. 추울 때 오줌은 열을 지키려 피를 안쪽에 모은 결과예요.\n\n출처\n• 추위 초기에 말초 혈관이 수축해 중심 혈액량이 늘고, 경동맥·심장 압력수용체가 자극돼 ANP·바소프레신(AVP) 변화, AVP 분비 억제가 제안된 경로; 추위는 혈중 AVP를 낮춤(미 해군 항공우주의학연구소 1989 보고서): https://apps.dtic.mil/sti/pdfs/ADA218098.pdf\n• 추위에 교감신경성 혈관 수축이 손발로 가는 피를 줄이고 피를 몸통·심부 쪽으로 옮겨 열 손실을 줄인다(Cheung 2015, Temperature): https://pmc.ncbi.nlm.nih.gov/articles/PMC4843861\n• 쥐 실험: 바소프레신을 일정하게 유지해도 추위 이뇨가 일어나 바소프레신 억제 외 다른 기전도 작동(1993): https://pubmed.ncbi.nlm.nih.gov/8457004/\n• 사람 물 잠김 실험: 차가운 물에서 이뇨는 AVP 선택적 억제 때문이 아니었고 ANP·유로딜라틴이 늘어 — 호르몬 주역은 연구마다 다름: https://pubmed.ncbi.nlm.nih.gov/7836219/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#한랭이뇨 #인체상식 #과학",
    "tags": [
@@ -3292,32 +3292,6 @@
    "added": "2026-12-23T02:53:41+00:00"
   },
   {
-   "id": "bsci-whatif14",
-   "source": "whatif_ko",
-   "lang": "ko",
-   "branch": "beatscience-media",
-   "path": "whatif14/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif14/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif14/thumb.png",
-   "title": "80억 명이 한곳에 모이면? 한 변 64km | 만약에 #14",
-   "description": "82억 명이 1m²에 2명씩 서면 한 변 64km 정사각형에 다 들어가요.\n\n서울 면적의 약 6.8배예요. 시속 5km로 가로질러 걸으면 약 13시간.\n우주에서 보면 지구 땅의 약 0.003%밖에 안 돼요.\n어깨를 붙여 한 줄로 서면 달까지 거리의 약 10.7배, 달을 다섯 번 넘게 왕복하는 길이예요.\n이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.\n\n▶ 다음 편: 만약에 #15 공룡을 끝낸 소행성이 오늘 떨어지면? (관련 동영상에 연결)\n\n구독하면 다음 편 알림이 가요.\n\n출처\n• UN 세계인구전망 2024: 세계 인구 82억 명\n• 1m²에 2명(한 명 0.5m²) 가정: 82억 ÷ 2 = 4,100km², 한 변 64km 정사각형\n• 지구 육지 약 1억 4,890만km² → 0.003%, 서울 면적 605.2km² → 약 6.8배\n• 달까지 384,400km (NASA), 어깨 폭 0.5m 가정\n\n#세계인구 #80억명 #만약에 #과학 #도트",
-   "tags": [
-    "세계인구",
-    "80억명",
-    "만약에",
-    "과학",
-    "우주",
-    "지구",
-    "도트",
-    "픽셀아트",
-    "과학쇼츠"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:41+00:00"
-  },
-  {
    "id": "bsci-whatif15",
    "source": "whatif_ko",
    "lang": "ko",
@@ -5101,13 +5075,22 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-24T03:43:12+00:00",
-   "channel": "bodyscience",
-   "attempted_at": "2026-12-28T05:28:03+00:00",
-   "uploaded_at": "2026-12-28T05:28:05+00:00",
-   "method": "google",
    "youtube_id": "-wgh94_VpLQ",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/-wgh94_VpLQ"
+   "youtube_url": "https://youtube.com/shorts/-wgh94_VpLQ",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-28T05:28:05+00:00",
+   "attempted_at": "2026-12-28T05:28:03+00:00",
+   "stats": {
+    "views": 826,
+    "likes": 5,
+    "comments": 1,
+    "privacy": "public",
+    "duration_s": 36,
+    "is_short": true,
+    "at": "2026-12-28T18:28:50+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "body-bs07_sneeze_eyes",
@@ -6320,13 +6303,22 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-23T02:53:41+00:00",
-   "channel": "beatscience",
-   "attempted_at": "2026-12-28T05:28:01+00:00",
-   "uploaded_at": "2026-12-28T05:28:06+00:00",
-   "method": "google",
    "youtube_id": "T7Jk7mO-d-c",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/T7Jk7mO-d-c"
+   "youtube_url": "https://youtube.com/shorts/T7Jk7mO-d-c",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-28T05:28:06+00:00",
+   "attempted_at": "2026-12-28T05:28:01+00:00",
+   "stats": {
+    "views": 930,
+    "likes": 11,
+    "comments": 1,
+    "privacy": "public",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-28T18:28:50+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif07-en",
@@ -6745,6 +6737,39 @@
     "at": "2026-12-28T05:28:02+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif14",
+   "source": "whatif_ko",
+   "lang": "ko",
+   "branch": "beatscience-media",
+   "path": "whatif14/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif14/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif14/thumb.png",
+   "title": "80억 명이 한곳에 모이면? 한 변 64km | 만약에 #14",
+   "description": "82억 명이 1m²에 2명씩 서면 한 변 64km 정사각형에 다 들어가요.\n\n서울 면적의 약 6.8배예요. 시속 5km로 가로질러 걸으면 약 13시간.\n우주에서 보면 지구 땅의 약 0.003%밖에 안 돼요.\n어깨를 붙여 한 줄로 서면 달까지 거리의 약 10.7배, 달을 다섯 번 넘게 왕복하는 길이예요.\n이해를 돕기 위해 단순화한 그림입니다. 그림과 음악은 모두 코드로 만들었습니다.\n\n▶ 다음 편: 만약에 #15 공룡을 끝낸 소행성이 오늘 떨어지면? (관련 동영상에 연결)\n\n구독하면 다음 편 알림이 가요.\n\n출처\n• UN 세계인구전망 2024: 세계 인구 82억 명\n• 1m²에 2명(한 명 0.5m²) 가정: 82억 ÷ 2 = 4,100km², 한 변 64km 정사각형\n• 지구 육지 약 1억 4,890만km² → 0.003%, 서울 면적 605.2km² → 약 6.8배\n• 달까지 384,400km (NASA), 어깨 폭 0.5m 가정\n\n#세계인구 #80억명 #만약에 #과학 #도트",
+   "tags": [
+    "세계인구",
+    "80억명",
+    "만약에",
+    "과학",
+    "우주",
+    "지구",
+    "도트",
+    "픽셀아트",
+    "과학쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:41+00:00",
+   "attempted_at": "2026-12-28T18:28:50+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-28T18:28:52+00:00",
+   "method": "google",
+   "youtube_id": "izmA710tjqM",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/izmA710tjqM"
   }
  ]
 }
