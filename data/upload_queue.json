@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T05:22:14+00:00",
+ "updated": "2026-12-28T05:22:21+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1802,28 +1802,6 @@
     "작동원리",
     "픽셀아트",
     "원리"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T14:51:59+00:00"
-  },
-  {
-   "id": "dp-ep046-dryer",
-   "source": "dot",
-   "lang": "ko",
-   "branch": "dot-principle-media",
-   "path": "ep046-dryer/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep046-dryer/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep046-dryer/thumb.png",
-   "title": "드라이기는 1초에 333바퀴 돈다? | 원리 #46",
-   "description": "드라이기 팬은 1초에 약 333바퀴(20,000rpm) 돕니다. 그걸 1024배 느리게 열어 봤어요.\n\n[무엇이 돌리나]\n통 뒤쪽 작은 직류 모터(지름 약 28mm)가 12~17V에서 약 20,000rpm으로 돕니다. 코일에 전기가 흐르면 자석을 밀어내며 회전해요.\n[바람은 어디서]\n모터 축 끝 팬이 뒤 흡입구로 공기를 빨아 앞으로 밉니다. 측정된 드라이어 바람양은 1초에 약 17L(우유 1L 팩 17개 분량).\n[무엇이 데우나]\n바람이 운모판에 감긴 니크롬 열선을 지나며 데워집니다. 니크롬은 구리보다 전기가 약 67배 안 통해서 전류가 흐르면 뜨거워져요.\n[반전]\n분해해 본 드라이기(iFixit)에서는 모터 전기도 열선이 나눠 줍니다. 열선(저항) 하나가 전압을 낮추는 일과 데우는 일을 같이 하고, 다이오드 브리지가 교류를 직류로 바꿔 모터에 보내요.\n[왜 안 탈까]\n흡입구가 먼지로 막히면 바람이 줄어 열선이 과열됩니다(HowStuffWorks). 그러면 바이메탈(두 금속을 붙인 띠)이 휘어 접점을 떼고, 식으면 다시 붙어요. iFixit이 분해한 모델은 약 100°C에서 열립니다.\n[얼마나 뜨겁나]\n1976년 미국 NBS 시험에서 드라이기·스타일러 7종의 출구 2.5cm 앞 바람은 45~86°C였습니다. 두피는 약 60°C 넘으면 화상을 입을 수 있어요.\n\n용어 풀기: rpm = 1분에 도는 바퀴 수. 니크롬 = 니켈+크롬 합금. 바이메탈 = 늘어나는 정도가 다른 금속 두 장을 붙여 열 받으면 휘는 띠.\n알아 둘 것: 드라이기마다 모터 속도·와트·차단 온도는 다릅니다. 그림의 크기(통 지름 72mm, 손잡이 10.5cm, 날개 7장)는 보통 드라이기를 가정했어요. 느린 배율은 20,000rpm 기준 계산입니다.\n\nHOW A HAIR DRYER WORKS\nA small DC motor (about 20,000 rpm at 12-17 V) spins a fan that pulls air in at the back and pushes it over a nichrome coil wound on mica. Part of the heating coil often drops the voltage for the motor and a diode bridge turns AC into DC. A bimetal switch opens if the air is blocked and things overheat.\n\n출처 확인 2026-12-23. 코드로 만든 설명용 그림입니다(단순화). 그림과 음악은 모두 코드로 만들었습니다.\n다음 원리: 프린터는 어떻게 글자를 찍을까?\n\n출처\n• 분해 모델(Philips SalonDry Compact, 모터 RS-365S)은 12~17V 직류에서 약 20,000rpm, 다이오드 브리지로 직류를 받음, 다른 모델은 저항 R3가 모터 전압을 나누는 일과 열선 일을 같이 함, 열선은 운모 받침에 감김: https://www.ifixit.com/Guide/2-+Hair+dryer+-+How+does+it+work-/169680\n• 온도 안전 스위치는 약 100°C 넘어야 열림, 모터 축에 머리카락·먼지가 쌓이면 모터가 멈출 수 있음: https://www.ifixit.com/Guide/3+-+Hair+dryer+-+Common+failures/169685\n• RS-365 모터 크기 지름 약 28mm, 몸통 약 32mm: https://makerbazar.in/products/rs-365-28x32mm-3-30v-dc-motor\n• 총 모양 드라이어 바람양 16.7×10^-3 m³/s(약 17L/초), 출구 2.5cm 앞 바람 45~86°C(드라이기 4종 54~86°C + 스타일러 3종 45~75°C), 바람길을 막으면(출구 제한) 바람이 줄고 출구 온도가 오름(D1: 78°C→124°C): https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-1112.pdf\n• 두피는 약 60°C(140°F) 넘으면 화상, 열선은 운모판에 감긴 니크롬, 바이메탈이 과열 때 전기를 끊음, 흡입구가 보풀로 막히면 과열됨: https://home.howstuffworks.com/hair-dryer.htm\n• 니크롬 비저항 약 1.12μΩ·m, 드라이기에 쓰임: https://en.wikipedia.org/wiki/Nichrome\n• 구리 비저항 1.68×10^-8 Ω·m: https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity\n• 니크롬은 구리보다 약 67배 전기가 안 통함: 1.12e-6/1.68e-8\n• 20,000rpm = 1초에 약 333바퀴: 20000/60\n• 실제 속도에서 한 바퀴 3ms: 60/20000×1000\n• 1024배 느리게 = 19.5rpm(한 바퀴 약 3.07초): 20000/1024\n• 256배 느리게 = 78.1rpm: 20000/256\n• 64배 느리게 = 312.5rpm: 20000/64\n• 16배 느리게 = 1,250rpm: 20000/16\n• 4배 느리게 = 5,000rpm(장마다 4배씩 빨라짐: 1024→256→64→16→4→1): 20000/4\n• 17L/초 = 우유 1L 팩 약 17개: 16.7e-3×1000\n• 통 안(지름 68mm) 바람 속도 약 4.6m/s: 16.7e-3/(3.14159×0.034^2)\n• 영상 길이 13마디(84bpm) = 약 37.1초, 장 하나 2마디 = 약 5.7초: 13×4×60/84\n\n#드라이기 #작동원리 #픽셀아트 #원리 #howitworks",
-   "tags": [
-    "드라이기",
-    "작동원리",
-    "픽셀아트",
-    "원리",
-    "howitworks"
    ],
    "made_for_kids": false,
    "privacy": "public",
@@ -5950,6 +5928,35 @@
     "at": "2026-12-25T19:33:36+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "dp-ep046-dryer",
+   "source": "dot",
+   "lang": "ko",
+   "branch": "dot-principle-media",
+   "path": "ep046-dryer/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep046-dryer/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/dot-principle-media/ep046-dryer/thumb.png",
+   "title": "드라이기는 1초에 333바퀴 돈다? | 원리 #46",
+   "description": "드라이기 팬은 1초에 약 333바퀴(20,000rpm) 돕니다. 그걸 1024배 느리게 열어 봤어요.\n\n[무엇이 돌리나]\n통 뒤쪽 작은 직류 모터(지름 약 28mm)가 12~17V에서 약 20,000rpm으로 돕니다. 코일에 전기가 흐르면 자석을 밀어내며 회전해요.\n[바람은 어디서]\n모터 축 끝 팬이 뒤 흡입구로 공기를 빨아 앞으로 밉니다. 측정된 드라이어 바람양은 1초에 약 17L(우유 1L 팩 17개 분량).\n[무엇이 데우나]\n바람이 운모판에 감긴 니크롬 열선을 지나며 데워집니다. 니크롬은 구리보다 전기가 약 67배 안 통해서 전류가 흐르면 뜨거워져요.\n[반전]\n분해해 본 드라이기(iFixit)에서는 모터 전기도 열선이 나눠 줍니다. 열선(저항) 하나가 전압을 낮추는 일과 데우는 일을 같이 하고, 다이오드 브리지가 교류를 직류로 바꿔 모터에 보내요.\n[왜 안 탈까]\n흡입구가 먼지로 막히면 바람이 줄어 열선이 과열됩니다(HowStuffWorks). 그러면 바이메탈(두 금속을 붙인 띠)이 휘어 접점을 떼고, 식으면 다시 붙어요. iFixit이 분해한 모델은 약 100°C에서 열립니다.\n[얼마나 뜨겁나]\n1976년 미국 NBS 시험에서 드라이기·스타일러 7종의 출구 2.5cm 앞 바람은 45~86°C였습니다. 두피는 약 60°C 넘으면 화상을 입을 수 있어요.\n\n용어 풀기: rpm = 1분에 도는 바퀴 수. 니크롬 = 니켈+크롬 합금. 바이메탈 = 늘어나는 정도가 다른 금속 두 장을 붙여 열 받으면 휘는 띠.\n알아 둘 것: 드라이기마다 모터 속도·와트·차단 온도는 다릅니다. 그림의 크기(통 지름 72mm, 손잡이 10.5cm, 날개 7장)는 보통 드라이기를 가정했어요. 느린 배율은 20,000rpm 기준 계산입니다.\n\nHOW A HAIR DRYER WORKS\nA small DC motor (about 20,000 rpm at 12-17 V) spins a fan that pulls air in at the back and pushes it over a nichrome coil wound on mica. Part of the heating coil often drops the voltage for the motor and a diode bridge turns AC into DC. A bimetal switch opens if the air is blocked and things overheat.\n\n출처 확인 2026-12-23. 코드로 만든 설명용 그림입니다(단순화). 그림과 음악은 모두 코드로 만들었습니다.\n다음 원리: 프린터는 어떻게 글자를 찍을까?\n\n출처\n• 분해 모델(Philips SalonDry Compact, 모터 RS-365S)은 12~17V 직류에서 약 20,000rpm, 다이오드 브리지로 직류를 받음, 다른 모델은 저항 R3가 모터 전압을 나누는 일과 열선 일을 같이 함, 열선은 운모 받침에 감김: https://www.ifixit.com/Guide/2-+Hair+dryer+-+How+does+it+work-/169680\n• 온도 안전 스위치는 약 100°C 넘어야 열림, 모터 축에 머리카락·먼지가 쌓이면 모터가 멈출 수 있음: https://www.ifixit.com/Guide/3+-+Hair+dryer+-+Common+failures/169685\n• RS-365 모터 크기 지름 약 28mm, 몸통 약 32mm: https://makerbazar.in/products/rs-365-28x32mm-3-30v-dc-motor\n• 총 모양 드라이어 바람양 16.7×10^-3 m³/s(약 17L/초), 출구 2.5cm 앞 바람 45~86°C(드라이기 4종 54~86°C + 스타일러 3종 45~75°C), 바람길을 막으면(출구 제한) 바람이 줄고 출구 온도가 오름(D1: 78°C→124°C): https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-1112.pdf\n• 두피는 약 60°C(140°F) 넘으면 화상, 열선은 운모판에 감긴 니크롬, 바이메탈이 과열 때 전기를 끊음, 흡입구가 보풀로 막히면 과열됨: https://home.howstuffworks.com/hair-dryer.htm\n• 니크롬 비저항 약 1.12μΩ·m, 드라이기에 쓰임: https://en.wikipedia.org/wiki/Nichrome\n• 구리 비저항 1.68×10^-8 Ω·m: https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity\n• 니크롬은 구리보다 약 67배 전기가 안 통함: 1.12e-6/1.68e-8\n• 20,000rpm = 1초에 약 333바퀴: 20000/60\n• 실제 속도에서 한 바퀴 3ms: 60/20000×1000\n• 1024배 느리게 = 19.5rpm(한 바퀴 약 3.07초): 20000/1024\n• 256배 느리게 = 78.1rpm: 20000/256\n• 64배 느리게 = 312.5rpm: 20000/64\n• 16배 느리게 = 1,250rpm: 20000/16\n• 4배 느리게 = 5,000rpm(장마다 4배씩 빨라짐: 1024→256→64→16→4→1): 20000/4\n• 17L/초 = 우유 1L 팩 약 17개: 16.7e-3×1000\n• 통 안(지름 68mm) 바람 속도 약 4.6m/s: 16.7e-3/(3.14159×0.034^2)\n• 영상 길이 13마디(84bpm) = 약 37.1초, 장 하나 2마디 = 약 5.7초: 13×4×60/84\n\n#드라이기 #작동원리 #픽셀아트 #원리 #howitworks",
+   "tags": [
+    "드라이기",
+    "작동원리",
+    "픽셀아트",
+    "원리",
+    "howitworks"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-24T14:51:59+00:00",
+   "attempted_at": "2026-12-28T05:22:18+00:00",
+   "channel": "beatmachine",
+   "uploaded_at": "2026-12-28T05:22:21+00:00",
+   "method": "google",
+   "youtube_id": "qT34OpPciWw",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/qT34OpPciWw"
   },
   {
    "id": "dp-ep049-piano",
