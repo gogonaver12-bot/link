@@ -17,7 +17,7 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
   let r = await R.doJob(job, 'ctx', 1, fake([['', ans('module.exports=2')], ['', ans('module.exports=3')], ['', '합격\n좋음']]));
   assert.equal(r.status, 'done'); assert(seen[1][1].includes('3이 아님')); assert.notEqual(r.ai, r.reviewer); assert.equal(r.round, 2);
   // 검수 불합격이면 고치게 함, 끝까지 안 되면 failed / 모두 막히면 blocked / 검수할 AI가 없으면 unreviewed
-  r = await R.doJob(job, '', 1, fake([['', ans('module.exports=3')], ['', '불합격\n이유'], ['', ans('module.exports=3')], ['', '합격']])); assert.equal(r.status, 'done');
+  r = await R.doJob(job, '', 1, fake([['', ans('module.exports=3')], ['', '불합격\n이유'], ['', ans('module.exports=3')], ['', '합격']])); assert.equal(r.status, 'done'); assert.equal(r.round, 2);   // '불합격'을 합격으로 읽으면 안 됨 assert.equal(r.round, 2);   // '불합격'을 합격으로 읽지 않음
   r = await R.doJob(job, '', 1, fake(Array(8).fill(0).map(() => ['', ans('module.exports=9')]))); assert.equal(r.status, 'failed');
   assert.equal((await R.doJob(job, '', 1, fake([]))).status, 'blocked');
   assert.equal((await R.doJob(job, '', 1, fake([['', ans('module.exports=3')]]))).status, 'unreviewed');

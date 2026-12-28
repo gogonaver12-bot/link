@@ -89,7 +89,7 @@ async function doJob(job, context, no, ask = askChain, runCheck = check) {
     if (!c.ok) { fb = `\n\n[직전 답이 시험에서 떨어짐. 고쳐서 파일 전체를 다시]\n${Object.entries(out).map(([n, s]) => `--- ${n}\n${s}`).join('\n').slice(0, 9000)}\n[시험 결과]\n${c.log}`; continue; }
     const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), `너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 조건(개수, 칸, 언어, 길이, 금지)을 하나씩 결과와 맞춰 본다. 하나라도 어겼거나, 틀린 사실을 맞다고 썼거나, 서로 비슷한 항목이 있거나, 이야기의 앞뒤가 안 맞으면 불합격.'} 취향 문제로 떨어뜨리지 않는다.\n${job.check ? '첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.' : '먼저 조건마다 "조건 - 지킴/어김 - 근거"를 한 줄씩 쓰고, 맨 마지막 줄에 "합격" 또는 "불합격"만 쓴다.'}\n\n[할 일]\n${job.task}\n\n[결과]\n${Object.entries(out).map(([n, s]) => `--- ${n}\n${s}`).join('\n')}`, new Set(), no, undefined, 30000, dead);
     last.reviewer = rv.ai || null; last.review = rv.text || '검수할 AI가 모두 막힘';
-    const pass = /^\W*합격/.test(job.check ? last.review : last.review.trim().split('\n').pop()) && (!!job.check || !/- *어김/.test(last.review));
+    const pass = /^[^가-힣A-Za-z]*합격/.test(job.check ? last.review : last.review.trim().split('\n').pop()) && (!!job.check || !/- *어김/.test(last.review));
     last.draft = !job.check;
     say(`${no}번: 검수 ${rv.ai || '없음'} → ${rv.text ? (pass ? '합격' : '불합격') : '못 함'}`);
     if (pass) return { status: 'done', ...last, tried };
@@ -130,7 +130,8 @@ async function main() {
     Object.assign(s, { status: r.status, ai: r.ai || null, reviewer: r.reviewer || null, at: new Date().toISOString() });
     if (r.status === 'blocked') { s.status = s.tries ? 'failed' : 'todo'; fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); say(`${n}번: 모두 막힘, 다음에 다시`); continue; }   // 앞서 만든 결과를 덮지 않음
     const locked = L.lock(JSON.stringify({ title: job.title, ...r }), me); if (!L.isLocked(locked)) throw new Error('NOT_LOCKED');
-    fs.writeFileSync(path.join(D, 'out', `${q}.v${s.tries}.age`), locked);   // 판마다 따로 남김. 옛 판을 덮지 않음
+    const v = 1 + Math.max(0, ...names('out').filter(n => n.startsWith(q + '.v')).map(n => +n.slice(q.length + 2) || 0));
+    fs.writeFileSync(path.join(D, 'out', `${q}.v${v}.age`), locked);   // 판마다 따로 남김. 옛 판을 덮지 않음
     fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n');
     say(`${n}번: 끝 (${r.status})`);
   }

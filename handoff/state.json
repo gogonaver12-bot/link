@@ -30,29 +30,23 @@
    "at": "2026-12-26T03:23:00.994Z"
   },
   "w-b2": {
-   "tries": 3,
-   "status": "done",
-   "ai": "geminiflash",
-   "reviewer": "gptoss",
-   "at": "2026-12-26T03:24:37.259Z"
+   "tries": 0,
+   "status": "todo"
   },
   "w-b3": {
-   "tries": 2,
-   "status": "done",
-   "ai": "geminiflash",
-   "reviewer": "qwen",
-   "at": "2026-12-25T23:33:32.136Z"
+   "tries": 0,
+   "status": "todo"
   },
   "w-c1": {
    "tries": 1,
-   "status": "done",
+   "status": "taken",
    "ai": "qwen",
    "reviewer": "gptoss",
    "at": "2026-12-28T17:40:52.375Z"
   },
   "w-c2": {
    "tries": 1,
-   "status": "done",
+   "status": "taken",
    "ai": "nvidia",
    "reviewer": "gptoss",
    "at": "2026-12-28T17:42:20.339Z"
