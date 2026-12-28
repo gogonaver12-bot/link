@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
-RANK = {"uploaded": 3, "failed": 2, "ready": 1}
+RANK = {"uploaded": 3, "check": 2.5, "failed": 2, "ready": 1}
 FILE_KEYS = ("video_url", "thumb_url", "path", "branch")
 
 

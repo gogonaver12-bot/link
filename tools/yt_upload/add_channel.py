@@ -10,7 +10,9 @@ import re
 import sys
 from pathlib import Path
 
-CHANNELS = Path(__file__).resolve().parents[2] / "data" / "upload_channels.json"
+ROOT = Path(__file__).resolve().parents[2]
+CHANNELS = ROOT / "data" / "upload_channels.json"
+WORKFLOW = ROOT / ".github" / "workflows" / "yt-upload.yml"
 TIMES = {"ko": {"tz": "Asia/Seoul", "slots": ["19:30", "21:00"]}, "ja": {"tz": "Asia/Tokyo", "slots": ["19:30", "21:00"]},
          "en": {"tz": "America/New_York", "slots": ["19:00", "21:00"]}}
 
@@ -32,6 +34,15 @@ def add(data, e):
     return data
 
 
+def workflow_env(text, key):
+    """워크플로의 채널 키 묶음(세 곳)마다 새 채널 줄을 하나씩 더한다. 이미 있으면 그대로."""
+    name = "YT_REFRESH_" + key.upper()
+    if name + ":" in text:
+        return text
+    return re.sub(r"((?:^ +YT_REFRESH_\w+: \$\{\{ secrets\.YT_REFRESH_\w+ \}\}\n)+)",
+                  lambda m: m.group(1) + re.match(r" +", m.group(1)).group(0) + name + ": ${{ secrets." + name + " }}\n", text, flags=re.M)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", required=True)
@@ -47,6 +58,7 @@ def main():
     except ValueError as e:
         sys.exit(str(e))
     CHANNELS.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    WORKFLOW.write_text(workflow_env(WORKFLOW.read_text(encoding="utf-8"), a.key), encoding="utf-8")
     print(f"'{a.name}' 채널을 더했어요. 남은 일: 앱 채널 관리에서 폰으로 연결")
 
 

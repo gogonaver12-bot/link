@@ -64,7 +64,8 @@ def test_lessons_need_enough_videos_and_real_gap():
     flat = [up(str(n), 500, "질문?" if n % 2 else "답", hours=100 + 5 * n) for n in range(10)]
     assert "뚜렷한 차이가 없어요" in m.lessons(flat, flat)[0]["text"]
     burst = [up(str(n), 900 if n < 3 else 1, hours=100 - n * 0.01) for n in range(8)]
-    assert m.lessons(burst, burst)[0]["text"] == "한 번에 3편까지만 올리기"
+    got = m.lessons(burst, burst)[0]
+    assert got["text"] == "한 번에 3편까지만 올리기" and not got["sure"] and got["why"].startswith("참고만")
 
 
 def test_history_one_row_a_day():
@@ -123,7 +124,10 @@ def test_comments_only_unanswered_and_no_names():
     def th(i, who, text, replies=()):
         return {"snippet": {"topLevelComment": {"id": i, "snippet": {"authorChannelId": {"value": who}, "authorDisplayName": "비밀이름", "textOriginal": text}}},
                 "replies": {"comments": [{"snippet": {"authorChannelId": {"value": r}}} for r in replies]}}
-    got = c.unanswered([th("1", "fan", "재밌어요"), th("2", "me", "내 댓글"), th("3", "fan", "왜요?", ["me"])], "me")
+    rows = [th("1", "fan", "재밌어요"), th("2", "me", "내 댓글"), th("3", "fan", "왜요?", ["me"])]
+    for t in rows:
+        t["snippet"]["channelId"] = "me"
+    got = c.unanswered(rows)
     assert [g["cid"] for g in got] == ["1"] and "비밀이름" not in json.dumps(got, ensure_ascii=False)
     assert c.safe_draft("고마워요!") and not c.safe_draft("여기로 오세요 https://x.y") and not c.safe_draft("문의 01012345678")
 
@@ -136,8 +140,12 @@ def test_new_channel_is_one_entry(monkeypatch):
         a.add(d, a.entry("history", "또"))
     with pytest.raises(ValueError):
         a.entry("역사", "x")
+    y = (ROOT / ".github/workflows/yt-upload.yml").read_text(encoding="utf-8")
+    y2 = a.workflow_env(y, "history")
+    assert y2.count("YT_REFRESH_HISTORY: ${{ secrets.YT_REFRESH_HISTORY }}") == 3 and a.workflow_env(y2, "history") == y2
+    assert len(y2.splitlines()) == len(y.splitlines()) + 3 and "toJSON(secrets)" not in y
     k = load("ytkeys")
-    monkeypatch.setenv("SECRETS_JSON", json.dumps({"YT_REFRESH_HISTORY": "r"}))
+    monkeypatch.setenv("YT_REFRESH_HISTORY", "r")
     assert k.refresh("history") == "r" and k.refresh("none") == ""
 
 
@@ -153,3 +161,84 @@ def test_workflow_uploads_only_when_pressed_on_main():
     y = (ROOT / ".github/workflows/yt-upload.yml").read_text(encoding="utf-8")
     assert "github.event.inputs.action == 'upload' && github.ref_name == 'main'" in y
     assert y.count("- cron:") == 1 and y.count("upload.py") == 1
+
+
+def cut_case(u, monkeypatch, tmp_path, item, replies, argv=()):
+    """업로드 한 번을 가짜 유튜브로 돌린다. replies(url, method, data) → (코드, 머리글, 본문) 또는 예외."""
+    calls = []
+
+    def http(url, data=None, headers=None, method=None, timeout=0):
+        calls.append((method or "GET", url, len(data or b"")))
+        if "oauth2" in url:
+            return 200, {}, b'{"access_token":"t"}'
+        if "uploadType=resumable" in url:
+            return 200, {"Location": "https://up"}, b""
+        if "raw/" in url:
+            return 200, {}, b"v" * 20000
+        r = replies(url, method, data)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    q, c = tmp_path / "q.json", tmp_path / "c.json"
+    q.write_text(json.dumps({"items": item if isinstance(item, list) else [item]}))
+    c.write_text(json.dumps({"channels": [{"key": "a", "name": "A"}]}))
+    for k, v in {"QUEUE": q, "CHANNELS": c, "http": http, "WAIT": 0}.items():
+        monkeypatch.setattr(u, k, v)
+    for k in ("GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "YT_REFRESH_A"):
+        monkeypatch.setenv(k, "x")
+    monkeypatch.delenv("UPLOADPOST_API_KEY", raising=False)
+    monkeypatch.setattr("sys.argv", ["x", "--id", "1", "--channel", "a", *argv])
+    try:
+        u.main()
+    except SystemExit:
+        pass
+    return json.loads(q.read_text())["items"][0], calls
+
+
+ITEM = {"id": "1", "status": "ready", "source": "dot", "title": "가", "video_url": "https://x/raw/v.mp4", "path": "v.mp4", "description": "d"}
+
+
+def listing(*rows):
+    def f(url):
+        if "/channels?" in url:
+            return 200, {}, json.dumps({"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU"}}}]}).encode()
+        return 200, {}, json.dumps({"items": [{"snippet": {"title": t, "publishedAt": at, "resourceId": {"videoId": v}}} for t, at, v in rows]}).encode()
+    return f
+
+
+def test_cut_connection_but_video_arrived(monkeypatch, tmp_path):
+    u = load("upload")
+    ask = lambda url, m, d: TimeoutError("cut") if d and len(d) > 100 else (200, {}, b'{"id":"vid12345678","status":{"privacyStatus":"public"}}')
+    it, calls = cut_case(u, monkeypatch, tmp_path, dict(ITEM), ask)
+    assert it["status"] == "uploaded" and it["youtube_id"] == "vid12345678" and sum(1 for c in calls if c[2] > 100 and c[0] == "PUT") == 1
+
+
+def test_cut_and_unknown_blocks_second_upload_until_checked(monkeypatch, tmp_path):
+    u = load("upload")
+    it, _ = cut_case(u, monkeypatch, tmp_path, dict(ITEM), lambda *a: TimeoutError("cut"))
+    assert it["status"] == "check"
+    again, calls = cut_case(u, monkeypatch, tmp_path, it, lambda *a: TimeoutError("cut"))       # 확인 못 하면 안 올림
+    assert again["status"] == "check" and not [c for c in calls if c[0] == "PUT"]
+    ls = listing(("가 #shorts", "2099-01-01T00:00:00Z", "found123456"))
+    got, calls = cut_case(u, monkeypatch, tmp_path, again, lambda url, m, d: ls(url))            # 채널에 있으면 그걸로 끝
+    assert got["status"] == "uploaded" and got["youtube_id"] == "found123456" and not [c for c in calls if c[0] == "PUT"]
+
+
+def test_same_slot_twice_is_refused(monkeypatch, tmp_path):
+    u = load("upload")
+    t = (datetime.now(timezone.utc) + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    other = {"id": "2", "status": "uploaded", "channel": "a", "publish_at": t}
+    it, calls = cut_case(u, monkeypatch, tmp_path, [dict(ITEM), other], lambda *a: (500, {}, b""), ["--publish-at", t])
+    assert it["status"] == "failed" and "예약돼" in it["error"] and not calls
+
+
+def test_no_effect_data_rarely_makes_advice():
+    import random
+    m, rnd = load("manage"), random.Random(1)
+    bad = sure = 0
+    for _ in range(200):
+        d = [up(str(n), rnd.choice([1, 900]), rnd.choice(["왜 3?", "답", "질문?", "숫자 7"]), hours=100 + rnd.random() * 9, duration_s=rnd.choice([30, 40])) for n in range(18)]
+        ls = [x for x in m.lessons(d, d) if x["gap"]]
+        bad += bool(ls)
+        sure += any(x.get("sure") for x in ls)
+    assert bad / 200 < 0.3 and sure / 200 < 0.05, (bad, sure)

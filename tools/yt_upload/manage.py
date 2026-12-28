@@ -11,6 +11,7 @@ import json
 import re
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from math import comb
 from pathlib import Path
 from statistics import median
 
@@ -19,6 +20,7 @@ DATA = ROOT / "data"
 SPREAD = 300        # 이만큼 넘으면 '퍼진 영상'으로 셈(지금 채널들은 0~30회 아니면 400회 이상으로 갈림)
 MATURE_H = 48       # 올린 지 48시간 지난 뒤 잰 것만 비교에 씀
 MIN_GROUP = 3       # 한쪽에 3편도 없으면 비교하지 않음
+TESTS = 4           # 한 번에 보는 비교 수(우연히 하나 걸릴 확률을 그만큼 깎음)
 STOP = set("진짜 이유 원리 만약에 what the and you your with from how does why shorts 쇼츠 로블록스 스토리 roblox 로블록스썰 로블록스스토리 "
            "과학 상식 science physics pixel art 도트 픽셀아트 pixelart 몸 인체 있는 없는 하면 되는 왜 어떻게 절대 매일 if were had all".split())
 JOSA = re.compile(r"(으로|에서|에게|까지|부터|이나|은|는|이|가|을|를|의|에|로|도|과|와)$")
@@ -104,17 +106,27 @@ def rate(vs):
     return sum(1 for v in vs if v >= SPREAD) / len(vs)
 
 
+def fisher(a, n1, b, n2):
+    """두 비율 차이가 우연일 확률(피셔 정확 검정, 양쪽)."""
+    k, n = a + b, n1 + n2
+    pr = lambda x: comb(n1, x) * comb(n2, k - x) / comb(n, k)
+    p0 = pr(a)
+    return sum(pr(x) for x in range(max(0, k - n2), min(k, n1) + 1) if pr(x) <= p0 * (1 + 1e-9))
+
+
 def compare(done, test, yes, no):
-    """두 묶음의 '퍼진 비율'을 견준다. 차이가 30%p 넘을 때만 한 줄."""
+    """두 묶음의 '퍼진 비율'을 견준다. 우연으로 보기 어려울 때만 한 줄, 편수가 적으면 '참고'로 낮춰 적는다."""
     a = [i["stats"]["views"] for i in done if test(i)]
     b = [i["stats"]["views"] for i in done if not test(i)]
     if len(a) < MIN_GROUP or len(b) < MIN_GROUP:
         return None
     ra, rb = rate(a), rate(b)
-    if abs(ra - rb) < 0.3:
+    p = fisher(round(ra * len(a)), len(a), round(rb * len(b)), len(b))
+    if abs(ra - rb) < 0.3 or p > 0.1:
         return None
+    sure = p * TESTS <= 0.05 and min(len(a), len(b)) >= 8
     pick, r1, n1, r2, n2 = (yes, ra, len(a), rb, len(b)) if ra > rb else (no, rb, len(b), ra, len(a))
-    return {"text": pick, "why": f"퍼진 비율 {round(r1 * 100)}%({n1}편) 대 {round(r2 * 100)}%({n2}편)", "gap": round(abs(ra - rb), 2)}
+    return {"text": pick, "sure": sure, "why": f"{'' if sure else '참고만, 아직 편수가 적어요. '}퍼진 비율 {round(r1 * 100)}%({n1}편) 대 {round(r2 * 100)}%({n2}편)", "gap": round(abs(ra - rb), 2)}
 
 
 def batch_index(items):
@@ -141,7 +153,7 @@ def lessons(done, uploaded):
     if len(w) >= MIN_GROUP * 2:
         m = median(i["stats"]["watched"] for i in w)
         low = min(w, key=lambda i: i["stats"]["watched"])
-        if m < 70:
+        if m < (35 if all(i.get("kind") == "long" for i in w) else 70):
             out.append({"text": "첫 3초에 결과나 사건부터 보여 주기", "why": f"평균 시청률 가운데값 {round(m)}%, 가장 낮은 편 '{title_of(low)[:24]}' {round(low['stats']['watched'])}%", "gap": 0.5})
     out = sorted((x for x in out if x), key=lambda x: -x["gap"])
     return out[:3] or [{"text": "아직 뚜렷한 차이가 없어요. 한 번에 한 가지만 바꿔 보기.", "why": f"{len(done)}편을 견줌", "gap": 0}]

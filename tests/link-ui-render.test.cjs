@@ -19,7 +19,7 @@ run(`UPCH=[{key:'beatmachine',name:'비트머신',sources:['dot'],publish:{tz:'A
 UPCHSTATUS={beatmachine:{connected:true,can_upload:true},blocksull:{connected:true,can_upload:true},newch:{connected:false}};
 UPQ={items:[{id:'p1',status:'ready',title:'<b>첫 영상</b>',source:'dot',description:'x',video_url:'https://x/v.mp4'},{id:'p2',status:'ready',title:'둘째',source:'dot',description:'x',thumb_url:'https://x/t.jpg'},{id:'d1',status:'uploaded',title:'오늘 것',source:'blocksull',uploaded_at:new Date().toISOString(),youtube_id:'abc'},{id:'d2',status:'ready',title:'다음 것',source:'blocksull',description:'x'}]};
 CPLAN={updated:new Date().toISOString(),channels:{beatmachine:{subs:12,subs_week:3,median:700,compared:10,spread:7,best:{title:'지퍼',views:1196},picks:[{id:'p2',reason:'이유'},{id:'p1',reason:''}],lessons:[{text:'고칠 점 <i>',why:'근거'}]}}};
-VCOMMENTS=[{cid:'c1',video_id:'v',channel:'beatmachine',title:'t',text:'<script>x</script>',draft:'고마워요'}];`);
+VCOMMENTS=[{cid:'c1',video_id:'v',channel:'beatmachine',title:'t',draft:'<script>x</script>'}];`);
 let hub=run('viewChannels()');
 assert.match(hub,/오늘 확인할 영상 1편/);assert.match(hub,/둘째/);assert.match(hub,/오늘 올렸어요/);assert.match(hub,/data-ytc="newch"/);assert.doesNotMatch(hub,/준비 중/);
 assert.doesNotMatch(hub,/<script>x|<b>첫|점 <i>/);assert.match(hub,/7<small>\/10편/);assert.match(hub,/\+3/);
@@ -33,4 +33,17 @@ assert.equal(run(`new Date(slotTime({y:2027,m:7,d:1},'19:00','America/New_York')
 assert.equal(run(`nextSlot('newch')`),0);
 const sheet=run(`upSheet('p1')`);assert.match(sheet,/id="upBook"/);assert.match(sheet,/에 공개로 올리기/);assert.match(sheet,/고쳐 주세요/);assert.doesNotMatch(run(`upSheet('d1')`),/id="upBook"/);
 assert.match(run(`CPLAN=null;VCOMMENTS=[];viewChannels()`),/성적은 다음 새로고침/);
+// 예약 버튼: 적힌 시각과 보낸 시각이 늘 같고, 시각이 지나면 보내지 않고 새 시각을 보여 준다
+nodes.set('#upBook',{dataset:{},classList:{toggle(){}},hidden:false,textContent:''});nodes.set('#upTitle',{value:'첫 영상'});nodes.set('#upChSeg .accent',{dataset:{upch:'beatmachine'}});
+(async()=>{
+ run(`UPQ.items=[{id:'p1',status:'ready',title:'첫 영상',source:'dot',description:'x'}];UP_PENDING.clear();var sent=[];gh=async(p,o)=>{sent.push(JSON.parse(o.body).inputs);return null};store.get=(k)=>k==='gh_token'?'t':'';closeSheet=()=>{};render=()=>{};toast=()=>{};`);
+ const shown=run(`paintBook('beatmachine')`);await run(`upGo('p1',true)`);
+ assert.equal(run('sent.length'),1);assert.equal(Date.parse(run('sent[0].publish_at')),shown);
+ await run(`upGo('p1',true)`);assert.equal(run('sent.length'),1);
+ run(`UPQ.items=[{id:'p2',status:'ready',title:'첫 영상',source:'dot',description:'x'}]`);
+ assert.notEqual(run(`paintBook('beatmachine')`),shown);            // 보낸 시각은 다른 영상에 안 줌
+ nodes.get('#upBook').dataset.slot=String(shown);await run(`upGo('p2',true)`);
+ assert.equal(run('sent.length'),1);assert.notEqual(Number(nodes.get('#upBook').dataset.slot),shown);
+ console.log('PASS booked time equals shown time, no double send');
+})().catch(e=>{console.error(e);process.exitCode=1});
 console.log('PASS channel hub: picks, notes, slots, schedule button, escaping, empty state');

@@ -2,7 +2,7 @@
 """올린 영상에 달린 댓글 중 아직 답하지 않은 것을 읽어 답 초안을 붙여 data/video_comments.json 에 적는다.
 
 - 읽기와 초안까지만 한다. 댓글을 달거나 지우지 않는다(다는 건 민님이 앱에서 확인하고 직접).
-- 공개 저장소라 쓴 사람 이름·프로필은 저장하지 않는다. 댓글 글자는 유튜브에 이미 공개된 것만 300자까지.
+- 공개 저장소라 댓글 글자·쓴 사람은 저장하지 않는다(지워도 기록에 남고 개인 정보가 섞일 수 있음). 댓글 번호와 우리 답 초안만 남기고, 앱은 링크로 연다.
 - 초안은 무료 AI(Gemini → Groq). 둘 다 안 되면 초안 없이 댓글만 보인다.
 """
 import json
@@ -19,7 +19,6 @@ import ytkeys  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
-STATUS = ROOT / "data" / "upload_channel_status.json"
 OUT = ROOT / "data" / "video_comments.json"
 AIS = [("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY", "gemini-flash-latest"),
        ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY", "llama-3.3-70b-versatile")]
@@ -49,14 +48,15 @@ def safe_draft(t):
     return "" if re.search(r"https?:|www\.|\w@\w|\d{5,}|\.(com|net|kr|io)\b", t, re.I) else t
 
 
-def unanswered(threads, own_id):
-    """commentThreads 응답 → 주인이 안 쓴 댓글 가운데 주인 답이 없는 것만."""
+def unanswered(threads):
+    """commentThreads 응답 → 주인이 안 쓴 댓글 가운데 주인 답이 없는 것만. 주인은 응답의 channelId로 안다."""
     out = []
     for th in threads:
         s = th.get("snippet", {})
+        own_id = s.get("channelId")
         top = s.get("topLevelComment", {})
         ts = top.get("snippet", {})
-        if not top.get("id") or (ts.get("authorChannelId") or {}).get("value") == own_id:
+        if not top.get("id") or not own_id or (ts.get("authorChannelId") or {}).get("value") == own_id:
             continue
         reps = (th.get("replies") or {}).get("comments", [])
         if any((r.get("snippet", {}).get("authorChannelId") or {}).get("value") == own_id for r in reps):
@@ -87,7 +87,6 @@ def main():
     if not key:
         return print("유튜브 읽기 키가 없어 댓글은 건너뜀")
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
-    st = json.loads(STATUS.read_text(encoding="utf-8")) if STATUS.exists() else {}
     old = json.loads(OUT.read_text(encoding="utf-8")).get("items", []) if OUT.exists() else []
     drafts = {c["cid"]: c.get("draft", "") for c in old}
     out = []
@@ -101,8 +100,8 @@ def main():
             out += prev  # 못 읽은 날은 전에 적은 것을 지킴
             continue
         title = it.get("title_edit") or it.get("title", "")
-        for c in unanswered(json.loads(r).get("items", []), st.get(it.get("channel", ""), {}).get("channel_id")):
-            out.append({**c, "video_id": it["youtube_id"], "channel": it.get("channel", ""), "title": title,
+        for c in unanswered(json.loads(r).get("items", [])):
+            out.append({"cid": c["cid"], "at": c["at"], "video_id": it["youtube_id"], "channel": it.get("channel", ""), "title": title,
                         "draft": drafts.get(c["cid"]) or draft(c["text"], title)})
     out.sort(key=lambda c: c["at"], reverse=True)
     OUT.write_text(json.dumps({"updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "items": out[:60]},

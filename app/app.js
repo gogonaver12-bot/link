@@ -19,7 +19,12 @@ let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 �
 let bizFilter = "all";
 let handoffFilter = "all", uploadFilter = "all", uploadChannel = "all";
 let UPQ = { items: [] }, UPCH = [], UPCHSTATUS = {};
-const UP_PENDING = new Map();
+const UP_PENDING = new (class extends Map {  // 방금 보낸 업로드: 앱을 새로 열어도 기억해 두 번 보내기·같은 시각 예약을 막음
+  keep() { try { localStorage.setItem("up_pending", JSON.stringify([...this])); } catch { /* 저장 불가 */ } }
+  set(k, v) { super.set(k, v); this.keep?.(); return this; }
+  delete(k) { const r = super.delete(k); this.keep?.(); return r; }
+})();
+try { for (const [k, v] of JSON.parse(localStorage.getItem("up_pending") || "[]")) if (Date.now() - v.at < 30 * 60 * 1000) UP_PENDING.set(k, v); } catch { /* 깨진 값 무시 */ }
 let REFRESH_ERRORS = [], HANDOFF = null, refreshSeq = 0, PC_READ_FAILED = false;  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
 
 const NAMES = { anthropic: "Claude", gemini: "Gemini", groq: "Groq", cerebras: "Cerebras", nvidia: "NVIDIA", openrouter: "OpenRouter", mistral: "Mistral",
@@ -186,7 +191,7 @@ async function load(silent) {
   });
   // 새 결과가 기록되기 전에는 방금 보낸 영상의 중복 요청을 막는다.
   for (const i of UPQ.items || []) { const p=UP_PENDING.get(i.id); if(!p)continue;
-    if(i.status==="uploaded" || (i.attempted_at && Date.parse(i.attempted_at)>=p.at-1000 && ["failed","uploaded"].includes(i.status))) UP_PENDING.delete(i.id);
+    if(i.status==="uploaded" || (i.attempted_at && Date.parse(i.attempted_at)>=p.at-1000 && ["failed","uploaded","check"].includes(i.status))) UP_PENDING.delete(i.id);
     else if(Date.now()-p.at<30*60*1000) {i.status="uploading";i.channel=p.channel;}
     else UP_PENDING.delete(i.id);
   }
@@ -878,18 +883,18 @@ function hubPick(c) {
   const it = p.it, slot = nextSlot(c.key);
   return `<div class="card hub-pick"><button class="hub-thumb" data-upq="${esc(it.id)}" aria-label="영상 보기">${it.thumb_url ? `<img src="${esc(it.thumb_url)}" alt="" loading="lazy">` : `<video src="${esc(it.video_url)}#t=1" preload="metadata" muted playsinline></video>`}<span>${I("play")}</span></button>
     <div class="grow"><div class="m">${esc(chName(c.key))}</div><div class="t">${esc(it.title_edit || it.title)}</div>
-      ${p.reason ? `<div class="m">${esc(p.reason)}</div>` : ""}${slot ? `<div class="m">추천 시간: ${whenText(slot)}</div>` : ""}
+      ${it.status === "failed" ? `<div class="m hub-bad">지난번에 못 올라갔어요: ${esc(upIssue(it)[0])}. ${esc(upIssue(it)[1])}</div>` : p.reason ? `<div class="m">${esc(p.reason)}</div>` : ""}${slot ? `<div class="m">추천 시간: ${whenText(slot)}</div>` : ""}
       <button class="btn" data-upq="${esc(it.id)}">보고 결정하기</button></div></div>`;
 }
 function hubChannel(c) {
   const p = (CPLAN?.channels || {})[c.key] || {}, n = (v) => v == null ? "–" : Number(v).toLocaleString(), linked = upLinked(c.key);
-  const items = (UPQ.items || []).filter((i) => chOf(i) === c.key), ready = items.filter((i) => i.status === "ready" || i.status === "failed"), bad = ready.filter((i) => i.status === "failed").length, noted = ready.filter((i) => noteOf(i.id)).length;
+  const items = (UPQ.items || []).filter((i) => chOf(i) === c.key), ready = items.filter((i) => ["ready", "failed", "check"].includes(i.status)), bad = ready.filter((i) => i.status !== "ready").length, noted = ready.filter((i) => noteOf(i.id)).length;
   const cell = (label, v) => `<div><span>${label}</span><b>${v}</b></div>`;
   return `<div class="card hub-ch"><div class="row" style="padding:0"><div class="grow"><b class="hub-name">${esc(chName(c.key))}</b><div class="m">${linked === false ? "아직 연결 안 됨" : `올린 영상 ${items.filter((i) => i.status === "uploaded").length}편`}</div></div>
       ${linked === false ? `<button class="btn small" data-ytc="${esc(c.key)}">폰으로 연결</button>` : ""}</div>
     <div class="growth-metrics hub-metrics">${cell("구독자", n(p.subs) + (p.subs_week > 0 ? ` <small>+${n(p.subs_week)}</small>` : ""))}${cell("보통 조회수", n(p.median))}${cell("퍼진 영상", p.compared ? `${p.spread}<small>/${p.compared}편</small>` : "–")}</div>
     ${p.best ? `<div class="m wrap">가장 잘 된 영상: ${esc(p.best.title)} (${n(p.best.views)}회)</div>` : ""}
-    ${(p.lessons || []).length ? `<div class="hub-lessons"><b>다음 영상에 고칠 점</b><ul>${p.lessons.slice(0, 3).map((l) => `<li>${esc(l.text)}<small>${esc(l.why || "")}</small></li>`).join("")}</ul></div>` : ""}
+    ${(p.lessons || []).length ? `<div class="hub-lessons"><b>다음 영상에 해 볼 것</b><ul>${p.lessons.slice(0, 3).map((l) => `<li>${esc(l.text)}<small>${esc(l.why || "")}</small></li>`).join("")}</ul></div>` : ""}
     <div class="btns"><button class="btn small ghost" data-chlist="${esc(c.key)}">올릴 영상 ${ready.length}편${bad ? ` · 실패 ${bad}` : ""}${noted ? ` · 고칠 것 ${noted}` : ""}</button><button class="btn small ghost" data-go="#videos">올린 영상 성적</button></div></div>`;
 }
 function viewChannels() {
@@ -897,7 +902,7 @@ function viewChannels() {
   const cm = VCOMMENTS.slice(0, 20);
   return `<h1 class="page">채널 관리</h1><p class="sub">${todo ? `오늘 확인할 영상 ${todo}편이에요. 보고 정하기만 하면 돼요.` : "오늘 확인할 영상은 없어요."}</p>
   <div class="hub-grid">${chs.map(hubPick).join("")}</div>
-  ${cm.length ? `<div class="section-title"><h2>답할 댓글 ${VCOMMENTS.length}개</h2></div>${cm.map((c) => `<div class="card hub-cm"><div class="m clamp1">${esc(chName(c.channel))} · ${esc(c.title)}</div><div class="t wrap">${esc(c.text)}</div>
+  ${cm.length ? `<div class="section-title"><h2>답할 댓글 ${VCOMMENTS.length}개 · 답 초안</h2></div>${cm.map((c) => `<div class="card hub-cm"><div class="m clamp1">${esc(chName(c.channel))} · ${esc(c.title)}</div>
     ${c.draft ? `<div class="hub-draft wrap">${esc(c.draft)}</div>` : `<div class="m">답 초안은 아직 없어요.</div>`}
     <button class="btn small ghost" data-cmopen="${esc(c.cid)}">${c.draft ? "답 복사하고 댓글 열기" : "댓글 열기"}</button></div>`).join("")}` : ""}
   <div class="section-title"><h2>채널별 성적</h2><button data-upbuild="1">${I("refresh")} 새로 재기</button></div>
@@ -966,7 +971,7 @@ function viewVideos() {  // 대기열은 대시보드와 별도로 조회
 }
 
 /* ───────── 영상 올리기 대기열: 영상마다 민님이 '올리기'를 눌러야만 올라감 ───────── */
-const UPST = { ready: ["올릴 차례", "warn"], uploading: ["올리는 중", "warn"], uploaded: ["올림", ""], failed: ["실패", "bad"] };
+const UPST = { ready: ["올릴 차례", "warn"], uploading: ["올리는 중", "warn"], check: ["올라갔는지 확인 필요", "bad"], uploaded: ["올림", ""], failed: ["실패", "bad"] };
 function cleanUploadDesc(value) {
   const input = String(value || "");
   const normalized = input.replace(/->/g, "→").replace(/<-/g, "←").replace(/</g, "‹").replace(/>/g, "›").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"");
@@ -1065,6 +1070,7 @@ function upSheet(id) {
     return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
   return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
+  ${["failed", "check"].includes(it.status) ? `<div class="card alert"><b>${it.status === "check" ? "올라갔는지 확인이 필요해요" : `지난번에 못 올라갔어요: ${esc(upIssue(it)[0])}`}</b><div class="m wrap">${it.status === "check" ? "다시 누르면 채널부터 찾아보고, 없을 때만 올려요." : esc(upIssue(it)[1])}</div></div>` : ""}
   <div class="field"><label>제목</label><input id="upTitle" maxlength="100" value="${esc(it.title_edit || it.title)}"></div>
   <div class="field"><label>설명 · ${new TextEncoder().encode(cleanUploadDesc(it.description)).length} / 5000바이트</label>
     ${cleanUploadDesc(it.description) !== String(it.description || "") ? '<p class="note">유튜브 제한에 맞게 금지 기호를 바꾸고 길이를 줄였어요. 아래 설명으로 업로드됩니다.</p>' : ""}
@@ -1073,7 +1079,7 @@ function upSheet(id) {
   <div class="field"><label>설정</label><div class="m">공개 · 아동용 아님 · AI 제작 표시 켬${isLong(it) ? " · 긴 영상" : ""}</div></div>
   ${noteOf(it.id) ? `<div class="card alert"><b>고칠 점을 적어 둔 영상이에요</b><div class="m wrap">${esc(noteOf(it.id))}</div></div>` : ""}
   <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">채널 목록이 없어요</span>'}</div></div>
-  ${busy ? "" : `<button class="btn" id="upBook" data-id="${esc(it.id)}" style="width:100%;margin-bottom:8px" ${slot ? "" : "hidden"}>${slot ? whenText(slot) : ""}에 공개로 올리기</button>`}
+  ${busy ? "" : `<button class="btn" id="upBook" data-id="${esc(it.id)}" data-slot="${slot}" style="width:100%;margin-bottom:8px" ${slot ? "" : "hidden"}>${slot ? whenText(slot) : ""}에 공개로 올리기</button>`}
   <button class="btn ${busy || !slot ? "" : "ghost"}" id="upGo" data-id="${esc(it.id)}" style="width:100%" ${busy?"disabled":""}>${it.status==="uploading"?"결과 대기":it.status==="uploaded"?"이미 올린 영상":"지금 바로 공개로 올리기"}</button>
   ${it.status === "uploaded" ? "" : `<button class="btn ghost" data-notefor="${esc(it.id)}" style="width:100%;margin-top:8px">고쳐 주세요</button>`}
   <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">폰 유튜브 앱으로 직접 올리기</button>
@@ -1175,6 +1181,10 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("[data-ytcresume]")) { const P = ytcGet(); return P && P.url ? openSheet(ytcCodeSheet(P)) : null; }
   if (e.target.id === "ytcFinish") return ytcFinish();
 });
+function paintBook(ch) {  // 예약 버튼 글자와 보낼 시각을 늘 같게
+  const bk = $("#upBook"), t = ch && upLinked(ch) === true ? nextSlot(ch) : 0; if (!bk) return 0;
+  bk.hidden = !t; bk.dataset.slot = t; bk.textContent = t ? `${whenText(t)}에 공개로 올리기` : ""; $("#upGo")?.classList.toggle("ghost", !!t); return t;
+}
 async function upGo(id, book) {
   const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
   if (!it || !ch) return toast("채널을 골라 주세요");
@@ -1182,7 +1192,9 @@ async function upGo(id, book) {
   if (!token()) return openSheet(noTokenSheet(""));
   const title = ($("#upTitle").value || "").trim();
   if (!title) return toast("제목을 적어 주세요");
-  const slot = book ? nextSlot(ch) : 0; if (book && !slot) return toast("추천 시각을 찾지 못했어요. 지금 올리기를 눌러 주세요");
+  const bk = $("#upBook"), slot = book ? Number(bk.dataset.slot) : 0;  // 버튼에 적힌 바로 그 시각만 보냄
+  if (book && (!slot || slot !== nextSlot(ch))) {
+    return toast(paintBook(ch) ? "시간이 바뀌었어요. 새 시간을 보고 다시 눌러 주세요" : "추천 시각을 찾지 못했어요. 지금 올리기를 눌러 주세요"); }
   const btn = $(book ? "#upBook" : "#upGo"); document.querySelectorAll("#upGo,#upBook").forEach((b) => { b.disabled = true; }); btn.textContent = "보내는 중…";
   UP_PENDING.set(id,{at:Date.now(),channel:ch,...(slot?{publish:slot}:{})}); let dispatchStarted=false;
   try {
@@ -1644,10 +1656,10 @@ document.addEventListener("click", (e) => {
     return;
   }
   const upq = e.target.closest("[data-upq]");
-  if (upq) { const openedId=upq.dataset.upq; openSheet(upSheet(openedId)); refreshSecrets().then(() => { const g=$("#upGo"); if (g && !$("#sheet").hidden && g.dataset.id===openedId && !g.disabled) { const title=$("#upTitle")?.value, picked=$("#upChSeg .accent")?.dataset.upch; $("#sheetBody").innerHTML=upSheet(openedId); if(title!==undefined && $("#upTitle"))$("#upTitle").value=title; if(picked)$("#upChSeg")?.querySelectorAll("button").forEach(b=>b.classList.toggle("accent",b.dataset.upch===picked)); } }); return; }
+  if (upq) { const openedId=upq.dataset.upq; openSheet(upSheet(openedId)); refreshSecrets().then(() => { const g=$("#upGo"); if (g && !$("#sheet").hidden && g.dataset.id===openedId && !g.disabled) { const title=$("#upTitle")?.value, picked=$("#upChSeg .accent")?.dataset.upch; $("#sheetBody").innerHTML=upSheet(openedId); if(title!==undefined && $("#upTitle"))$("#upTitle").value=title; if(picked)$("#upChSeg")?.querySelectorAll("button").forEach(b=>b.classList.toggle("accent",b.dataset.upch===picked)); paintBook(picked); } }); return; }
   const upch = e.target.closest("[data-upch]");
   if (upch) { upch.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === upch));
-    const bk = $("#upBook"), t = upLinked(upch.dataset.upch) === true ? nextSlot(upch.dataset.upch) : 0; if (bk) { bk.hidden = !t; bk.textContent = t ? `${whenText(t)}에 공개로 올리기` : ""; $("#upGo").classList.toggle("ghost", !!t); } return; }
+    paintBook(upch.dataset.upch); return; }
   if (e.target.id === "upGo") return upGo(e.target.dataset.id);
   if (e.target.id === "upShare") return upShare(e.target.dataset.id);
   if (e.target.closest("[data-upbuild]")) return upBuild();
