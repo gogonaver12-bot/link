@@ -11,7 +11,7 @@ on:
       limit_until: { description: "사용량 90% 넘음: 풀리는 시각(ISO) 또는 off", default: "" }
       reply_to: { description: "결과 받기용 공개 열쇠 (claude.js가 넣음)", default: "" }
 permissions: { contents: write }
-concurrency: { group: handoff, cancel-in-progress: false }
+concurrency: { group: "handoff${{ inputs.reply_to && '-pull' || '' }}", cancel-in-progress: false }
 jobs:
   run:
     if: github.repository_owner == 'gogonaver12-bot'   # 실행 잠금: 주인 저장소에서만
@@ -45,4 +45,4 @@ jobs:
           for f in handoff/out/*.age handoff/queue/*.age; do [ -f "$f" ] || continue; head -1 "$f" | grep -q '^-----BEGIN AGE ENCRYPTED FILE-----$' || { echo "::error::안 잠긴 파일"; exit 1; }; done
           git add handoff/out handoff/state.json; git diff --cached --quiet && exit 0
           git -c user.name=handoff-bot -c user.email=actions@users.noreply.github.com commit -qm "handoff: 이어받은 결과"
-          for i in 1 2 3; do git push -q "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" HEAD:handoff && exit 0; git pull -q --rebase "https://github.com/${GITHUB_REPOSITORY}.git" handoff; done; exit 1
+          for i in 1 2 3; do git push -q "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" HEAD:handoff && exit 0; git pull -q --rebase "https://github.com/${GITHUB_REPOSITORY}.git" handoff || { git rebase --abort; echo "::error::결과 저장 실패"; exit 1; }; done; exit 1
