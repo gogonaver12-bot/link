@@ -8,6 +8,9 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
   assert(!R.claudeAlive({ beat: iso(91) }, now / 1000 - 6000, now)); assert(!R.claudeAlive({}, '', now));
   const st = { beat: iso(0) }; R.setLimit(st, iso(-60), now); assert(!R.claudeAlive(st, now / 1000, now)); assert(R.claudeAlive(st, now / 1000, now + 61 * 60000 - 60000 + 1000)); // 한도 표시가 있으면 맡고, 풀리면 멈춤
   R.setLimit(st, 'off'); assert(R.claudeAlive(st, 0, now)); for (const b of ['내일', iso(5), iso(-20 * 1440), '1']) assert.throws(() => R.setLimit({}, b, now), /BAD_LIMIT_TIME/);
+  { const q = { jobs: { a: {}, w: { wait: true }, r: { repeat: 2 } } }, all = ['a', 'r', 'w'];   // 넣은 일은 바로, wait·repeat는 멈췄을 때만, repeat는 맨 나중
+    assert.deepEqual(R.ready(q, all, true), ['a']); assert.deepEqual(R.ready(q, all), ['a', 'w']); q.jobs.a.status = q.jobs.w.status = 'done';
+    assert.deepEqual(R.ready(q, all), ['r']); assert.deepEqual(R.ready(q, all, true), []); }
   { const t = {}; assert(R.readSignal(t, JSON.stringify({ limit_until: iso(-60), at: iso(3) }), now) && !R.claudeAlive(t, now / 1000, now)); assert(R.readSignal(t, JSON.stringify({ limit_until: 'off', at: iso(2) }), now) && !t.limit_until);
     for (const b of ['', '{}', 'x', JSON.stringify({ limit_until: iso(5), at: iso(1) }), JSON.stringify({ limit_until: iso(-60), at: iso(3) })]) assert(!R.readSignal(t, b, now)); assert(!t.limit_until); }   // 한도 표시: 이상한 값은 무시
   assert.deepEqual(R.ready({ jobs: { a: { status: 'done' }, b: { status: 'failed', tries: 3 }, c: { status: 'failed', tries: 1 }, d: { status: 'taken' } } }, ['a', 'b', 'c', 'd', 'e']), ['c', 'e']);

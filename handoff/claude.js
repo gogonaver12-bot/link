@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Claude 세션이 쓰는 도구 (age, gh, git 필요). handoff 가지를 받은 폴더에서 실행. 평문은 저장소 밖에만 둔다.
-//   node handoff/claude.js add <할일.json> <영어-이름>   할 일을 잠가 대기열에 넣고 푸시
+//   node handoff/claude.js add <할일.json> <영어-이름> [wait|repeat=N]   할 일을 잠가 넣음. 바로 시작 / wait: Claude가 멈췄을 때만 / repeat: 할 일이 다 떨어졌을 때 N번까지
 //   node handoff/claude.js context <인계글.md>          공통 규칙·현재 상태를 잠가 바꾸고 푸시
 //   node handoff/claude.js beat                        "Claude 살아 있음" 표시
 //   node handoff/claude.js go [개수]                    한도가 다 됐을 때 지금 바로 넘기기
@@ -11,7 +11,7 @@
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const L = require('../game-studio/lib');
 const REPO = 'gogonaver12-bot/link', BR = 'handoff', WF = 'handoff.yml', ROOT = fs.realpathSync(path.join(__dirname, '..'));
-const [cmd, a, b] = process.argv.slice(2), die = m => { console.error(m); process.exit(1); };
+const [cmd, a, b, c] = process.argv.slice(2), die = m => { console.error(m); process.exit(1); };
 const git = (...x) => execFileSync('git', ['-C', ROOT, ...x], { encoding: 'utf8' }), gh = (...x) => execFileSync('gh', ['api', ...x], { encoding: 'utf8', maxBuffer: 1 << 28 });
 const sf = path.join(__dirname, 'state.json'), me = () => fs.readFileSync(path.join(ROOT, 'game-studio/recipient.txt'), 'utf8').trim();
 const outside = p => { const r = path.resolve(p); if (r === ROOT || r.startsWith(ROOT + path.sep)) die('평문은 저장소 밖에 두세요'); return r; };
@@ -30,7 +30,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
   if (cmd === 'add') {
     const j = JSON.parse(fs.readFileSync(outside(a), 'utf8'));
     if (!L.RE_NAME.test(b || '') || !j.title || !j.task || !j.outputs?.length || (j.check ? !j.check_files?.[j.check] : j.role !== 'text')) die('할 일에 title, task, outputs 가 필요. 코드는 check, check_files 도 필요. 이름은 영어 소문자');
-    save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); s.jobs[b] = { tries: 0, status: 'todo' }; });
+    save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); const n = Number((c || '').match(/^repeat=([1-9])$/)?.[1]); if (c && c !== 'wait' && !n) die('마지막 칸은 wait 또는 repeat=1~9'); s.jobs[b] = { tries: 0, status: 'todo', ...(c === 'wait' && { wait: true }), ...(n && { repeat: n }) }; });
   } else if (cmd === 'context') save('handoff: 인계 글 갱신', () => fs.writeFileSync(path.join(__dirname, 'context.age'), L.lock(fs.readFileSync(outside(a)), me())));
   else if (cmd === 'beat') save('handoff: beat', () => {});
   else if (cmd === 'taken') save('handoff: Claude가 가져감', s => { if (!s.jobs[a]) die('없는 이름'); s.jobs[a].status = 'taken'; });

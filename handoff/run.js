@@ -34,10 +34,12 @@ function readSignal(state, text, now = Date.now()) {
     state.signal_at = new Date(Date.parse(s.at)).toISOString(); setLimit(state, s.limit_until, now); return true;
   } catch { return false; }
 }
-const ready = (state, ids) => ids.filter(id => {
-  const j = state.jobs[id] || {};
-  return !['done', 'taken'].includes(j.status) && (j.tries || 0) < MAX_TRIES;
-});
+// 지금 할 수 있는 일. 기본은 넣자마자 시작(이 줄에 든 일은 이 AI들만 하므로 Claude와 안 겹침).
+// wait: Claude가 멈췄을 때만. repeat: 다른 일이 다 떨어졌을 때 하는 '늘 있는 일'(남은 횟수). 대기열이 비어 그냥 끝나는 걸 막는다.
+const ready = (state, ids, alive = false) => {
+  const ok = ids.filter(id => { const j = state.jobs[id] || {}; return !['done', 'taken'].includes(j.status) && (j.tries || 0) < MAX_TRIES && !(alive && (j.wait || j.repeat)); });
+  const once = ok.filter(id => !state.jobs[id]?.repeat); return once.length ? once : ok;
+};
 
 function parseFiles(text, allowed) {
   const out = {}; const re = /^===FILE ([^\n=]+?)===\s*\n([\s\S]*?)^===END===\s*$/gm; let m;
@@ -115,27 +117,38 @@ async function main() {
   // 표시는 어떤 실행이든 읽는다: 밀려서 취소된 실행이 있어도 다음 실행이 본다.
   const gf = path.join(D, 'signal.json');
   if (fs.existsSync(gf) && readSignal(state, fs.readFileSync(gf, 'utf8'))) { fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); say('한도 표시 받음: ' + (state.limit_until || '풀림')); }
-  const force = String(input.force) === 'true';
-  if (!force && claudeAlive(state, E.GIT_BEAT)) return say('Claude가 일하는 중이라 아무것도 안 함');
-  say(force ? 'Claude가 직접 넘김' : state.limit_until && Date.parse(state.limit_until) > Date.now() ? '한도 표시가 있어 이어받음' : 'Claude가 조용해서 이어받음');
+  const force = String(input.force) === 'true', chain = Number(input.chain) || 0;
+  const alive = !force && claudeAlive(state, E.GIT_BEAT);
+  if (!ready(state, names('queue'), alive).length) return say(alive ? 'Claude가 일하는 중이고 맡은 일도 없음' : '남은 할 일 없음');
+  say(force ? 'Claude가 직접 넘김' : alive ? '맡은 일 하기' : Date.parse(state.limit_until || 0) > Date.now() ? '한도 표시가 있어 이어받음' : 'Claude가 조용해서 이어받음');
   const context = fs.existsSync(path.join(D, 'context.age')) ? L.unlockFile(path.join(D, 'context.age'), id) : '';
   // 저장 단계의 rebase에서 state.json이 겹치면 두 쪽을 합친다 (그 사이 Claude가 할 일을 더 넣은 경우)
   for (const [k, v] of [['merge.hostate.driver', 'node handoff/merge-state.js %O %A %B'], ['user.name', 'handoff-bot'], ['user.email', 'actions@users.noreply.github.com']]) spawnSync('git', ['-C', path.join(__dirname, '..'), 'config', k, v]);
   const t0 = Date.now(); let n = 0;
-  for (const q of ready(state, names('queue'))) {
-    if (n >= (Number(input.max) || MAX_JOBS) || Date.now() - t0 > BUDGET_MS) break;
+  const seen = new Set(); let moved = 0;
+  for (;;) {
+    const q = ready(state, names('queue').filter(x => !seen.has(x)), alive)[0];
+    if (!q || n >= (Number(input.max) || MAX_JOBS) || Date.now() - t0 > BUDGET_MS) break;
+    seen.add(q);
     const job = JSON.parse(L.unlockFile(path.join(D, 'queue', q + '.age'), id)), s = state.jobs[q] = state.jobs[q] || { tries: 0 };
+    if (s.repeat) {                             // 되풀이하는 일: 앞에 나온 것과 겹치지 않게 보여 준다
+      const old = names('out').filter(x => x.startsWith(q + '.v')).slice(-3).map(x => Object.values(JSON.parse(L.unlockFile(path.join(D, 'out', x + '.age'), id)).files || {}).join('\n')).join('\n').slice(-7000);
+      if (old) job.task += `\n\n[이미 나온 것 — 겹치면 불합격. 전혀 다른 것으로]\n${old}`;
+    }
     const r = await doJob(job, context, ++n);
-    if (r.status !== 'blocked') s.tries++;    // 모두 한도에 걸린 건 횟수로 안 침: 다음 시간에 다시
+    if (r.status !== 'blocked') { s.tries++; moved++; }    // 모두 한도에 걸린 건 횟수로 안 침: 다음 시간에 다시
     Object.assign(s, { status: r.status, ai: r.ai || null, reviewer: r.reviewer || null, at: new Date().toISOString() });
     if (r.status === 'blocked') { s.status = s.tries ? 'failed' : 'todo'; fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); say(`${n}번: 모두 막힘, 다음에 다시`); continue; }   // 앞서 만든 결과를 덮지 않음
     const locked = L.lock(JSON.stringify({ title: job.title, ...r }), me); if (!L.isLocked(locked)) throw new Error('NOT_LOCKED');
     const v = 1 + Math.max(0, ...names('out').filter(n => n.startsWith(q + '.v')).map(n => +n.slice(q.length + 2) || 0));
     fs.writeFileSync(path.join(D, 'out', `${q}.v${v}.age`), locked);   // 판마다 따로 남김. 옛 판을 덮지 않음
     fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n');
+    if (r.status === 'done' && s.repeat) { s.repeat--; if (s.repeat) Object.assign(s, { status: 'todo', tries: 0 }); else delete s.repeat; fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n'); }
     say(`${n}번: 끝 (${r.status})`);
   }
-  if (!n) say('남은 할 일 없음');
+  // 남았으면 다음 실행을 스스로 부른다. 모두 막혔으면 10분 쉬고 최대 3번. 그래도 막히면 예약이 다시 본다.
+  const left = ready(state, names('queue'), alive).length, next = moved ? 0 : chain + 1;
+  if (left && next <= 3 && E.GITHUB_ENV) { fs.appendFileSync(E.GITHUB_ENV, `CHAIN=${next}\nCHAIN_WAIT=${moved ? 0 : 600}\nCHAIN_FORCE=${force}\n`); say(`남은 일 ${left}개: 이어서 계속`); }
 }
 module.exports = { claudeAlive, setLimit, readSignal, ready, parseFiles, doJob, check, BANNED };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });

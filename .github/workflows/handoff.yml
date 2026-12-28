@@ -3,14 +3,15 @@ run-name: handoff ${{ inputs.reply_to && format('pull {0}', inputs.reply_to) || 
 # Claude가 90분 넘게 조용하면 잠긴 할 일을 다른 AI가 이어받는다. 사용법: handoff/README.md (handoff 가지)
 on:
   schedule: [{ cron: "3,13,23,33,43,53 * * * *" }]
-  push: { branches: [handoff], paths: [handoff/signal.json] }   # 한도 표시가 올라오면 바로 (handoff 가지에서만 작동)
+  push: { branches: [handoff], paths: [handoff/signal.json, 'handoff/queue/**'] }   # 한도 표시가 올라오면 바로 (handoff 가지에서만 작동)
   workflow_dispatch:
     inputs:
       force: { description: "지금 바로 넘기기 (true)", default: "false" }
       max: { description: "한 번에 할 일 개수", default: "3" }
       limit_until: { description: "사용량 90% 넘음: 풀리는 시각(ISO) 또는 off", default: "" }
+      chain: { description: "모두 막혀서 다시 부른 횟수 (저절로 채워짐)", default: "0" }
       reply_to: { description: "결과 받기용 공개 열쇠 (claude.js가 넣음)", default: "" }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }   # actions: 남은 일이 있으면 다음 실행을 스스로 부름
 concurrency: { group: "handoff${{ inputs.reply_to && '-pull' || '' }}", cancel-in-progress: false }
 jobs:
   run:
@@ -46,3 +47,9 @@ jobs:
           git add handoff/out handoff/state.json; git diff --cached --quiet && exit 0
           git -c user.name=handoff-bot -c user.email=actions@users.noreply.github.com commit -qm "handoff: 이어받은 결과"
           for i in 1 2 3; do git push -q "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" HEAD:handoff && exit 0; git pull -q --rebase "https://github.com/${GITHUB_REPOSITORY}.git" handoff || { git rebase --abort; echo "::error::결과 저장 실패"; exit 1; }; done; exit 1
+      - name: 남은 일 이어서 계속
+        if: success() && env.CHAIN != ''
+        env: { T: "${{ github.token }}" }
+        run: |
+          sleep "$CHAIN_WAIT"
+          curl -sSf -X POST -H "Authorization: Bearer $T" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/handoff.yml/dispatches" -d "{\"ref\":\"handoff\",\"inputs\":{\"chain\":\"$CHAIN\",\"force\":\"$CHAIN_FORCE\"}}"
