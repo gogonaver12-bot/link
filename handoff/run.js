@@ -233,12 +233,12 @@ async function main() {
         const had = Object.keys(carry.parts || {}).length; waited = carry.last?.pending;
         r = await doJob(job, context, no, ask, check, { lib, carry, save: () => write(q + '.carry', carry), until: t0 + BUDGET_MS + 6 * 60000 });
         if (r.status === 'unreviewed') {              // 만든 것은 있고 검수할 AI만 막힘: 실패로 안 세고 기다린다. 여섯 번 기다려도 안 되면 Claude가 검수
-          s.waits = (s.waits || 0) + 1; if (s.waits >= 6) s.tries = MAX_TRIES; if (!waited) moved++;
+          s.waits = (s.waits || 0) + 1; if (s.waits >= 6) s.tries = MAX_TRIES; if (!waited || r.round > 1) moved++;
         } else if (r.status !== 'blocked') { s.tries++; moved++; } else if (Object.keys(carry.parts || {}).length > had) moved++;   // 모두 막힌 건 실패로 안 셈
       } catch { s.tries = job ? (s.tries || 0) + 1 : MAX_TRIES; s.status = 'broken'; moved++; keep(); say('망가진 할 일 하나를 건너뜀'); continue; }   // 하나가 망가져도 뒤의 일은 한다
       Object.assign(s, { status: r.status, ai: r.ai || null, reviewer: r.reviewer || null, at: new Date().toISOString() });
       if (r.status === 'blocked') { s.status = s.tries ? 'failed' : 'todo'; keep(); say(`${no}번: 모두 막힘, 한 데까지 남기고 다음에 이어서`); continue; }   // 앞서 만든 결과를 덮지 않음
-      if (r.status === 'unreviewed' && waited) { keep(); say(`${no}번: 아직 검수할 AI가 없음`); continue; }   // 같은 초안을 또 쌓지 않음
+      if (r.status === 'unreviewed' && waited && r.round === 1) { keep(); say(`${no}번: 아직 검수할 AI가 없음`); continue; }   // 같은 초안을 또 쌓지 않음
       write(`${q}.v${1 + Math.max(0, ...names('out').filter(x => x.startsWith(q + '.v')).map(x => +x.slice(q.length + 2) || 0))}`, { title: job.title, ...r });   // 판마다 따로 남김
       if (r.status === 'done' && s.repeat) { s.repeat--; if (s.repeat) Object.assign(s, { status: 'todo', tries: 0 }); else delete s.repeat; }
       keep(); say(`${no}번: 끝 (${r.status})`);
