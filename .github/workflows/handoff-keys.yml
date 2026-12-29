@@ -72,3 +72,22 @@ jobs:
           KC_META_API_KEY: ${{ secrets.META_API_KEY }}
           KC_CLOVA_API_KEY: ${{ secrets.CLOVA_API_KEY }}
           KC_COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          KC_GROK_AI_API_KEY: ${{ secrets.GROK_AI_API_KEY }}
+          KC_XAI_GROK_API_KEY: ${{ secrets.XAI_GROK_API_KEY }}
+          KC_GROK_XAI_API_KEY: ${{ secrets.GROK_XAI_API_KEY }}
+          KC_X_API_KEY: ${{ secrets.X_API_KEY }}
+          KC_GROK_API_TOKEN: ${{ secrets.GROK_API_TOKEN }}
+          KC_XAI_TOKEN: ${{ secrets.XAI_TOKEN }}
+          KC_GROK_SECRET_KEY: ${{ secrets.GROK_SECRET_KEY }}
+          KC_XAI_SECRET_KEY: ${{ secrets.XAI_SECRET_KEY }}
+          KC_GROK_AI_KEY: ${{ secrets.GROK_AI_KEY }}
+          KC_OPENAI_TOKEN: ${{ secrets.OPENAI_TOKEN }}
+          KC_OPENAI_SECRET_KEY: ${{ secrets.OPENAI_SECRET_KEY }}
+          KC_CHAT_GPT_API_KEY: ${{ secrets.CHAT_GPT_API_KEY }}
+          KC_CHATGPT_SECRET_KEY: ${{ secrets.CHATGPT_SECRET_KEY }}
+          KC_OPEN_AI_API_KEY: ${{ secrets.OPEN_AI_API_KEY }}
+          KC_OPENAPI_KEY: ${{ secrets.OPENAPI_KEY }}
+          KC_OPENAI_API_KEY2: ${{ secrets.OPENAI_API_KEY2 }}
+          KC_CHATGPT_API_KEY2: ${{ secrets.CHATGPT_API_KEY2 }}
+          KC_GROQ_API_KEY2: ${{ secrets.GROQ_API_KEY2 }}
+          KC_NVIDIA_API_KEY2: ${{ secrets.NVIDIA_API_KEY2 }}

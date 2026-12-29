@@ -1,7 +1,7 @@
 // 링크 메인 시크릿의 AI 열쇠가 지금 되는지 하나씩 불러 본다. 공개 로그라서 열쇠 이름, 되는지, 짧은 이유만 찍는다(값, 오류 본문은 찍지 않음).
 const P = {   // 이름: [주소, 시크릿 이름들, 열쇠 모양, 고를 모델]
-  챗GPT: ['https://api.openai.com/v1', /^(OPENAI|CHATGPT|GPT)/, /^sk-(?!ant|or)/, /^gpt-[\d.]+(-mini|-nano)?$/],
-  그록: ['https://api.x.ai/v1', /^(XAI|GROK|X_AI)/, /^xai-/, /^grok-(?!.*(image|video|imagine))/],
+  챗GPT: ['https://api.openai.com/v1', /^(OPENAI|CHATGPT|GPT|OPEN_AI|OPENAPI|CHAT_GPT)/, /^sk-(?!ant|or)/, /^gpt-[\d.]+(-mini|-nano)?$/],
+  그록: ['https://api.x.ai/v1', /^(XAI|GROK|X_AI|X_API)/, /^xai-/, /^grok-(?!.*(image|video|imagine))/],
   제미나이: ['https://generativelanguage.googleapis.com/v1beta/openai', /^(GEMINI|GOOGLE_AI|GOOGLE_API)/, /^(AIza|AQ\.)/, /^gemini-[\d.]+-flash(-lite)?(-preview)?$/],
   엔비디아: ['https://integrate.api.nvidia.com/v1', /^(NVIDIA|NVAPI|NIM)/, /^nvapi-/, /^nvidia\/.*nemotron.*(super|nano)(?!.*(embed|guard|safety|reward|parse|vl))/],
   Groq: ['https://api.groq.com/openai/v1', /^GROQ/, /^gsk_/, /^openai\/gpt-oss-120b$/],
@@ -29,7 +29,12 @@ async function call(url, key, body, h) {
 const ask = m => ({ model: m, messages: [{ role: 'user', content: 'What is 1+1? Answer with the number only.' }] });
 async function one(ai, name, raw) {
   const [base, , shape, pick] = P[ai], key = raw.trim().replace(/^["']|["']$/g, ''), dirt = key !== raw ? ' (앞뒤에 빈칸이나 따옴표 있음)' : '';
-  if (/\s/.test(key)) return `${ai} ${name}: 안 됨, 열쇠 안에 빈칸이나 줄바꿈이 있음`;
+  if (/\s/.test(key)) {   // 이름이나 다른 글과 같이 붙여 넣은 경우: 열쇠 모양인 부분만 꺼내 본다
+    const got = [...new Set(key.match(/(sk-(?!ant|or)|xai-|gsk_|nvapi-|sk-or-|sk-ant-|AIza)[A-Za-z0-9_-]{16,}/g) || [])], kinds = got.map(k => k.match(/^(sk-proj|sk-svcacct|sk-ant|sk-or|xai|gsk|nvapi|AIza|sk)/)[0]);
+    const mine = got.filter(k => shape.test(k)), head = `${ai} ${name}: 여러 줄이나 빈칸이 섞여 있음 (조각 ${key.split(/\s+/).length}개, 열쇠 모양 ${kinds.join(',') || '없음'}, 한글 ${/[가-힣]/.test(key) ? '있음' : '없음'})`;
+    const glued = key.replace(/\s+/g, ''), tryk = [...new Set([...mine, ...(shape.test(glued) ? [glued] : [])])]; if (!tryk.length) return head;
+    return head + ' → ' + (await Promise.all(tryk.map((k, i) => one(ai, `꺼낸 열쇠${i + 1}`, k)))).join(' | ');
+  }
   if (!shape.test(key)) return `${ai} ${name}: 안 부름, 이 회사 열쇠 모양이 아님${dirt}`;
   if (ai === '클로드') { const r = await call(base + '/models', key, null, { 'x-api-key': key, 'anthropic-version': '2023-06-01' }); return `${ai} ${name}: ${r.s === 200 ? '열쇠 됨(목록만 봄, 돈 안 씀)' : `안 됨 ${r.s} ${r.w}`}${dirt}`; }
   let ids = [].concat(pick instanceof RegExp ? [] : pick), n = '';
@@ -38,6 +43,7 @@ async function one(ai, name, raw) {
     const all = (m.j.data || (Array.isArray(m.j) ? m.j : [])).map(x => String(x.id).replace(/^models\//, '')); n = ` 모델 ${all.length}개`;
     ids = all.filter(x => pick.test(x)).sort((a, b) => b.localeCompare(a, 'en', { numeric: true })).slice(0, 5); if (!ids.length) return `${ai} ${name}: 목록은 됨${n}, 맞는 모델 없음 (${all.slice(0, 8).join(', ')})`;
   }
+  if (ai === '깃허브모델') { try { const r = await fetch(base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify(ask(ids[2])) }); const t = await r.text(); console.log('깃허브모델 답 모양:', r.status, r.headers.get('content-type'), t.length, t.slice(0, 160).replace(/\s+/g, ' ')); } catch {} }
   const out = []; for (const m of ids) { const r = await call(base + '/chat/completions', key, ask(m)); const ok = r.s === 200 && /2/.test(JSON.stringify(r.j.choices?.[0]?.message || '')); out.push(`${m} ${ok ? '됨' : `안 됨 ${r.s} ${r.w}`}`); if (ok && pick instanceof RegExp) break; }
   return `${ai} ${name}:${n} ${out.join(' / ')}${dirt}`;
 }
