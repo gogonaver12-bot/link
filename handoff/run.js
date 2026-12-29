@@ -212,7 +212,8 @@ async function main() {
       seen.add(q); const no = ++n, s = state.jobs[q] = state.jobs[q] || { tries: 0 }; let r, job, carry = {};
       try {
         job = JSON.parse(L.unlockFile(path.join(D, 'queue', q + '.age'), id));
-        const cf = path.join(D, 'out', q + '.carry.age'); if (fs.existsSync(cf)) carry = JSON.parse(L.unlockFile(cf, id));
+        const cf = path.join(D, 'out', q + '.carry.age'); if (fs.existsSync(cf)) { const c = JSON.parse(L.unlockFile(cf, id)); if ((c.rev || 0) === (s.rev || 0)) carry = c; }   // 새로 넣은 일이면 옛 초안은 안 봄
+        carry.rev = s.rev || 0;
         if (s.repeat) {                         // 되풀이하는 일: 앞에 나온 것과 겹치지 않게 보여 준다
           const old = names('out').filter(x => x.startsWith(q + '.v')).slice(-3).map(x => Object.values(JSON.parse(L.unlockFile(path.join(D, 'out', x + '.age'), id)).files || {}).join('\n')).join('\n').slice(-7000);
           if (old) job.task += `\n\n[이미 나온 것 — 겹치면 불합격. 전혀 다른 것으로]\n${old}`;

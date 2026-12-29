@@ -69,5 +69,9 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
     const t = new Date().toISOString(); assert(R.near({ at: t, left: 0.1 }) && R.near({ at: t, stuck: 2 }) && !R.near({ at: t, left: 0.5, stuck: 1 }) && !R.near({ at: '2020-01-01T00:00:00Z', left: 0 }) && !R.near(undefined));
     const S = { usage: { a: { at: t, left: 0.05 } } }, order = [], ask = R.spreader(S, async ai => { order.push(ai); await new Promise(z => setTimeout(z, 20)); return ai === 'b' ? { why: 429 } : { text: 'x', model: 'm' }; });
     const [x, y] = await Promise.all([ask(['a', 'b', 'c'], 'p', new Set(), 1, undefined, 1, new Set()), ask(['a', 'b', 'c'], 'p', new Set(), 2, undefined, 1, new Set())]); assert.notEqual(order[0], order[1]); assert(order.indexOf('a') !== 0); assert(x.text && y.text); assert.equal(S.usage.b.stuck, 1); }
+  { // 도는 사이에 같은 이름의 새 일이 들어오면 새 일이 남는다
+    const os = require('os'), fs2 = require('fs'), pt = require('path'), d = fs2.mkdtempSync(pt.join(os.tmpdir(), 'ms-')), w = (n, o) => { const f = pt.join(d, n); fs2.writeFileSync(f, JSON.stringify(o)); return f; };
+    const go = (o, a, b) => { const A = w('A', { jobs: { x: a } }); require('child_process').execFileSync('node', [pt.join(__dirname, '../merge-state.js'), w('O', { jobs: { x: o } }), A, w('B', { jobs: { x: b } })]); return JSON.parse(fs2.readFileSync(A)).jobs.x; };
+    assert.equal(go({ rev: 1, status: 'todo' }, { rev: 2, status: 'todo' }, { rev: 1, status: 'failed' }).rev, 2); assert.equal(go({ rev: 1, status: 'todo' }, { rev: 1, status: 'todo' }, { rev: 1, status: 'done' }).status, 'done'); }
   console.log('모두 통과');
 })().catch(e => { console.error(e); process.exit(1); });

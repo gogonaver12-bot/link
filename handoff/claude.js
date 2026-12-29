@@ -37,13 +37,13 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
   };
   if (cmd === 'add') {
     const j = good(JSON.parse(fs.readFileSync(outside(a), 'utf8')), b);
-    save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); const n = Number((c || '').match(/^repeat=([1-9])$/)?.[1]); if (c && c !== 'wait' && !n) die('마지막 칸은 wait 또는 repeat=1~9'); s.jobs[b] = { tries: 0, status: 'todo', ...(c === 'wait' && { wait: true }), ...(n && { repeat: n }) }; });
+    save('handoff: 할 일 추가', s => { fs.writeFileSync(path.join(__dirname, 'queue', b + '.age'), L.lock(JSON.stringify(j), me())); const n = Number((c || '').match(/^repeat=([1-9])$/)?.[1]); if (c && c !== 'wait' && !n) die('마지막 칸은 wait 또는 repeat=1~9'); s.jobs[b] = { tries: 0, status: 'todo', rev: Date.now(), ...(c === 'wait' && { wait: true }), ...(n && { repeat: n }) }; });
   } else if (cmd === 'context') save('handoff: 인계 글 갱신', () => fs.writeFileSync(path.join(__dirname, 'context.age'), L.lock(fs.readFileSync(outside(a)), me())));
   else if (cmd === 'take') {
     const d = outside(a), brain = JSON.parse(fs.readFileSync(path.join(d, 'brain.json'), 'utf8')), jobs = fs.readdirSync(d).filter(f => /^job-.+\.json$/.test(f)).map(f => [f.slice(4, -5), JSON.parse(fs.readFileSync(path.join(d, f), 'utf8'))]);
     if (!brain.guide || !brain.rules || !brain.now || !['writer', 'coder', 'review', 'split'].every(k => brain.roles?.[k])) die('지침이나 역할 글이 빠짐');
     jobs.forEach(([n, j]) => good(j, n));
-    save('handoff: 인계 글과 할 일', s => { lock('brain.age', brain); for (const [n, j] of jobs) { lock(`queue/${n}.age`, j); s.jobs[n] = { tries: 0, status: 'todo' }; fs.rmSync(path.join(__dirname, 'out', n + '.carry.age'), { force: true }); } });
+    save('handoff: 인계 글과 할 일', s => { lock('brain.age', brain); for (const [n, j] of jobs) { lock(`queue/${n}.age`, j); s.jobs[n] = { tries: 0, status: 'todo', rev: Date.now() }; } });
   } else if (cmd === 'skills') {
     const o = {}, walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const p = path.join(d, e.name); if (e.isDirectory()) return walk(p); if (e.name !== 'SKILL.md') return;
       const t = fs.readFileSync(p, 'utf8'), m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(t); if (!m) return; o[path.basename(d)] = { desc: (/^description:\s*(.+)$/m.exec(m[1])?.[1] || '').replace(/^["']|["']$/g, ''), body: m[2].trim() }; });
