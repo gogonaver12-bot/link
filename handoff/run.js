@@ -64,7 +64,7 @@ const ready = (state, ids, alive = false) => {
 };
 
 function parseFiles(text, allowed) {
-  const out = {}; const re = /^===FILE ([^\n=]+?)===\s*\n([\s\S]*?)^===END===\s*$/gm; let m;
+  const out = {}; const re = /^===FILE ([^\n=]+?)===\s*\n([\s\S]*?)(?:^===END===\s*$|(?=^===(?:FILE |READ===))|(?![\s\S]))/gm; let m;   // 끝 표시를 빼먹어도 받는다
   while ((m = re.exec(text))) if (allowed.includes(m[1].trim())) out[m[1].trim()] = m[2].replace(/^```\w*\n|^```\s*$/gm, '');
   return out;
 }

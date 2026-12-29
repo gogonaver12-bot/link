@@ -15,6 +15,7 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
     for (const b of ['', '{}', 'x', JSON.stringify({ limit_until: iso(5), at: iso(1) }), JSON.stringify({ limit_until: iso(-60), at: iso(3) })]) assert(!R.readSignal(t, b, now)); assert(!t.limit_until); }   // 한도 표시: 이상한 값은 무시
   assert.deepEqual(R.ready({ jobs: { a: { status: 'done' }, b: { status: 'failed', tries: 3 }, c: { status: 'failed', tries: 1 }, d: { status: 'taken' } } }, ['a', 'b', 'c', 'd', 'e']), ['c', 'e']);
   assert.deepEqual(R.parseFiles(ans('1') + '\n===FILE ../b===\nx\n===END===', ['a.js']), { 'a.js': '1\n' });
+  assert.deepEqual(R.parseFiles('===FILE a.js===\n1\n2', ['a.js']), { 'a.js': '1\n2' }); assert.deepEqual(R.parseFiles('===FILE a.js===\n1\n===FILE b.js===\n2\n===READ===\nx\n===END===', ['a.js', 'b.js']), { 'a.js': '1\n', 'b.js': '2\n' });
   // 첫 답 실패 → 시험 결과를 받아 고침 → 다른 AI가 검수
   const seen = []; const fake = list => async (chain, p) => { const x = list.shift(); if (typeof p === 'function') p = p(chain[0]); seen.push([chain[0], p]); return x && { ai: x[0] || chain[0], model: 'm', text: x[1], tried: [] } || { tried: [] }; };
   let r = await R.doJob(job, 'ctx', 1, fake([['', ans('module.exports=2')], ['', ans('module.exports=3')], ['', '합격\n좋음']]));
