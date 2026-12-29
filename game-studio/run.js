@@ -18,9 +18,12 @@ const AI = {
 const newest = (a, b) => b.localeCompare(a, 'en', { numeric: true });
 const say = s => console.log(s);
 
+const LEFT = {};
 async function http(url, key, body) {
   const r = await fetch(url, { method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(body ? TIMEOUT : 20000),
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: body && JSON.stringify(body) });
+  // 남은 사용량(알려 주는 곳만): 오늘 부를 수 있는 횟수가 얼마나 남았나 (0~1)
+  const max = +r.headers.get('x-ratelimit-limit-requests'); if (body && max) LEFT[body.model] = +r.headers.get('x-ratelimit-remaining-requests') / max;
   if (!r.ok) { await r.body?.cancel(); return { status: r.status }; }   // 오류 본문은 읽지도 찍지도 않음
   return { status: 200, json: await r.json() };
 }
@@ -112,5 +115,5 @@ async function main() {
   say(locked.trim());
   if (out.answers.some(a => !a.text)) process.exitCode = 1;
 }
-module.exports = { askChain, AI, askOne };
+module.exports = { askChain, AI, askOne, LEFT };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });
