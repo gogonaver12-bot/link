@@ -1,9 +1,11 @@
 {
  "made_by": "codex",
  "facts_by": "claude-code",
- "at": "2026-12-29T02:52:58Z",
+ "at": "2026-12-29T10:07:04Z",
  "sha256": {
-  "video.mp4": "25c3cc4c5de42c08984d20683feebe58bc225d754eb0bce377b5f7b9721ad446",
+  "video.mp4": "ba5227f5cfa1647244afe1ceab457aed25c5502eeca55b4dc6da4818793deea9",
   "upload.txt": "a9ee130f4627d555c3da1a332ccc2c3718357fd6d83ccf53e14089caac93b812"
- }
+ },
+ "revised_by": "claude",
+ "revised": "first scene"
 }
