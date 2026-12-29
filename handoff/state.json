@@ -91,11 +91,11 @@
    "repeat": 3
   },
   "bs-long": {
-   "tries": 0,
-   "status": "failed",
+   "tries": 1,
+   "status": "done",
    "ai": "geminiflash",
    "reviewer": "qwen",
-   "at": "2026-12-29T07:48:42.757Z"
+   "at": "2026-12-29T08:00:59.208Z"
   },
   "bs-titles": {
    "tries": 3,
@@ -107,33 +107,34 @@
   "paper-ep": {
    "tries": 0,
    "status": "unreviewed",
-   "ai": "qwen",
+   "ai": "nvidia",
    "reviewer": null,
-   "at": "2026-12-29T07:58:30.007Z"
+   "at": "2026-12-29T08:16:11.982Z",
+   "waits": 1
   }
  },
  "usage": {
   "qwen": {
    "stuck": 0,
-   "at": "2026-12-29T07:51:18.889Z",
-   "left": 0.77
+   "at": "2026-12-29T08:00:59.201Z",
+   "left": 0.75
   },
   "gptoss": {
-   "stuck": 1,
-   "at": "2026-12-29T07:47:55.240Z",
+   "stuck": 6,
+   "at": "2026-12-29T08:16:11.627Z",
    "left": 0.68
   },
   "gemini": {
-   "stuck": 12,
-   "at": "2026-12-29T07:58:30.001Z"
+   "stuck": 15,
+   "at": "2026-12-29T08:16:11.977Z"
   },
   "nvidia": {
-   "stuck": 3,
-   "at": "2026-12-29T07:58:29.612Z"
+   "stuck": 0,
+   "at": "2026-12-29T08:15:40.880Z"
   },
   "geminiflash": {
-   "stuck": 0,
-   "at": "2026-12-29T07:48:41.037Z"
+   "stuck": 1,
+   "at": "2026-12-29T08:14:18.793Z"
   }
  }
 }
