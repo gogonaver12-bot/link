@@ -91,49 +91,49 @@
    "repeat": 3
   },
   "bs-long": {
-   "tries": 1,
-   "status": "failed",
-   "ai": "qwen",
+   "tries": 2,
+   "status": "unreviewed",
+   "ai": "gptoss",
    "reviewer": null,
-   "at": "2026-12-29T07:29:16.818Z"
+   "at": "2026-12-29T07:40:48.585Z"
   },
   "bs-titles": {
-   "tries": 1,
+   "tries": 2,
    "status": "unreviewed",
-   "ai": "gptoss+geminiflash",
+   "ai": "qwen",
    "reviewer": null,
-   "at": "2026-12-29T07:27:34.419Z"
+   "at": "2026-12-29T07:41:16.997Z"
   },
   "paper-ep": {
-   "tries": 1,
-   "status": "failed",
-   "ai": "qwen",
-   "reviewer": "gptoss",
-   "at": "2026-12-29T07:28:13.010Z"
+   "tries": 2,
+   "status": "unreviewed",
+   "ai": "gptoss",
+   "reviewer": null,
+   "at": "2026-12-29T07:42:38.342Z"
   }
  },
  "usage": {
   "qwen": {
    "stuck": 0,
-   "at": "2026-12-29T07:29:16.813Z",
-   "left": 0.86
+   "at": "2026-12-29T07:34:22.274Z",
+   "left": 0.82
   },
   "gptoss": {
    "stuck": 0,
-   "at": "2026-12-29T07:28:13.005Z",
-   "left": 0.75
+   "at": "2026-12-29T07:35:24.670Z",
+   "left": 0.71
   },
   "gemini": {
-   "stuck": 4,
-   "at": "2026-12-29T07:27:34.414Z"
+   "stuck": 10,
+   "at": "2026-12-29T07:42:38.337Z"
   },
   "nvidia": {
-   "stuck": 9,
-   "at": "2026-12-29T07:28:42.231Z"
+   "stuck": 6,
+   "at": "2026-12-29T07:42:37.359Z"
   },
   "geminiflash": {
-   "stuck": 0,
-   "at": "2026-12-29T07:25:16.313Z"
+   "stuck": 8,
+   "at": "2026-12-29T07:42:38.048Z"
   }
  }
 }
