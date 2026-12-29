@@ -4,12 +4,17 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const L = require('./lib');
 const { roles: ROLES, order: ORDER } = require('./roles.json');
 const E = process.env, K = (...n) => [...new Set(n.map(x => (E[x] || '').trim()).filter(Boolean))];
-const TIMEOUT = 100000, MAX_TRY = 12;
+const SLOW = { gemini4: 400000, qwen4: 300000, nemotron: 240000 }, TIMEOUT = 100000, MAX_TRY = 12;
 
 const BAD = /embed|guard|safety|reward|retriev|parse|translate|vision|image|tts|audio|live|whisper/i;
 const AI = {
   gemini: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-pro-latest'], auto: /^gemini-[\d.]+-pro(-preview)?$/ },
   geminiflash: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-flash-latest'], auto: /^gemini-[\d.]+-flash(-preview)?$/ },
+  gemini4: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-4-helium', 'gemini-4-hydrogen'] },   // 느리지만 가장 잘함 (12-29 시험)
+  gemini3: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-3-flash-preview'] },
+  geminilite: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-3.5-flash-lite'] },
+  nemotron: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['nvidia/nemotron-3.5-super-vl-120b-a12b'] },
+  qwen4: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['qwen/qwen4-35b-a3b'] },
   gptoss: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'] },
   qwen: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: [], auto: /^(qwen\/|moonshotai\/kimi)/ },
   nvidia: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: [], auto: [/^nvidia\/.*nemotron.*(super|ultra)/, /^(deepseek-ai\/deepseek-v|moonshotai\/kimi|z-ai\/glm|minimaxai\/|mistralai\/mistral-(large|medium)|openai\/gpt-oss-120b)/, /^(qwen\/qwen3|nvidia\/.*nemotron|meta\/llama)/] },
@@ -33,7 +38,7 @@ async function listModels(name) {
 }
 
 // 돌려주는 값: { text, model } 또는 { why }  (why = nokey / HTTP 번호 / timeout / empty)
-async function askOne(name, prompt, log = () => {}, only = '', ms = TIMEOUT) {
+async function askOne(name, prompt, log = () => {}, only = '', ms = SLOW[name] || TIMEOUT) {
   const c = AI[name]; let why = 'nokey', slow = 0;
   const set = w => { if (![429, 503, 'timeout'].includes(why)) why = w; };   // 한도 표시는 남겨서 나중에 다시 시도
   for (const key of c.keys) {

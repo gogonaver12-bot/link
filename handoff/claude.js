@@ -9,6 +9,7 @@
 //   node handoff/claude.js pull <밖의 폴더>             다른 AI가 한 결과 받기 (원본은 안 건드림)
 //   node handoff/claude.js take <폴더>                  장부(baton.py handover)가 부름: 지침·장부와 할 일 여러 개를 한 번에 잠가 넣음
 //   node handoff/claude.js skills <스킬 폴더>           AI들이 골라 읽을 스킬 글을 잠가 바꿈
+//   node handoff/claude.js school <폴더>             배울 것(lessons/종류.md)과 맡길 순서(route.json)를 잠가 바꿈
 //   node handoff/claude.js taken <이름>                 Claude가 직접 할 일은 대기열에서 뺌
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const L = require('../game-studio/lib');
@@ -50,6 +51,12 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
       const t = fs.readFileSync(p, 'utf8'), m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(t); if (!m) return; o[path.basename(d)] = { desc: (/^description:\s*(.+)$/m.exec(m[1])?.[1] || '').replace(/^["']|["']$/g, ''), body: m[2].trim() }; });
     walk(outside(a)); if (!Object.keys(o).length) die('SKILL.md가 없음');
     save('handoff: 스킬 글', () => lock('skills.age', o)); console.log(Object.keys(o).length + '개');
+  }
+  else if (cmd === 'school') {
+    const d = outside(a), route = JSON.parse(fs.readFileSync(path.join(d, 'route.json'), 'utf8')), lessons = {};
+    for (const f of fs.readdirSync(path.join(d, 'lessons'))) if (f.endsWith('.md')) lessons[f.slice(0, -3)] = fs.readFileSync(path.join(d, 'lessons', f), 'utf8').trim();
+    if (!Object.keys(lessons).length || !Object.values(route).every(Array.isArray)) die('lessons/*.md 와 route.json 이 필요');
+    save('handoff: 배울 것', () => lock('school.age', { lessons, route })); console.log(Object.keys(lessons).join(', '));
   }
   else if (cmd === 'beat') save('handoff: beat', () => {});
   else if (cmd === 'taken') save('handoff: Claude가 가져감', s => { if (!s.jobs[a]) die('없는 이름'); s.jobs[a].status = 'taken'; });

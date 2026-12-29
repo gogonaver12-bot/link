@@ -85,5 +85,12 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
     const os = require('os'), fs2 = require('fs'), pt = require('path'), d = fs2.mkdtempSync(pt.join(os.tmpdir(), 'ms-')), w = (n, o) => { const f = pt.join(d, n); fs2.writeFileSync(f, JSON.stringify(o)); return f; };
     const go = (o, a, b) => { const A = w('A', { jobs: { x: a } }); require('child_process').execFileSync('node', [pt.join(__dirname, '../merge-state.js'), w('O', { jobs: { x: o } }), A, w('B', { jobs: { x: b } })]); return JSON.parse(fs2.readFileSync(A)).jobs.x; };
     assert.equal(go({ rev: 1, status: 'todo' }, { rev: 2, status: 'todo' }, { rev: 1, status: 'failed' }).rev, 2); assert.equal(go({ rev: 1, status: 'todo' }, { rev: 1, status: 'todo' }, { rev: 1, status: 'done' }).status, 'done'); }
+  { // 배울 것과 맡길 순서: 종류에 맞는 교재만 붙고, 기준을 넘은 AI에게만 간다. 배경의 명령 순서는 빠진다
+    const g = '# 지침\n\n## 순서 (폴더)\n1. next --by 이름\n\n## 규칙\n- 지킬것\n\n## 고친 기록\n- 옛일', S2 = { ...lib, guide: g, lessons: { title: '제목교재', review: '검수교재' }, route: { title: ['nemotron', '없는AI', 'gemini3'], review: ['gemini4', 'nemotron'] } }, J = { ...T, kind: 'title' };
+    const t = B.brief(S2, J, ['hook-a'], 'gemini3'); assert(t.includes('제목교재') && !t.includes('검수교재') && t.includes('지킬것') && !t.includes('next --by') && !t.includes('옛일')); assert(t.trimEnd().endsWith('결과만.'));
+    assert(B.brief(S2, J, ['hook-a'], 'gemini3', 'review').includes('검수교재')); assert.deepEqual(R.chainOf(S2, J), ['nemotron', 'gemini3']); assert(R.chainOf(S2, { ...T, kind: 'plan' }).includes('qwen'));
+    const c = [], A = await R.doJob(J, '', 1, async (ch, p) => { c.push(ch); p = typeof p === 'function' ? p(ch[0]) : p; return p.includes('스킬 목록에서') ? { ai: 'qwen', text: 'hook-a', tried: [] } : p.includes('검수만') ? { ai: ch[0], text: '합격', tried: [] } : { ai: 'gemini3', model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', text: F(KO), tried: [] }; }, undefined, { lib: S2, carry: {} });
+    assert.equal(A.status, 'done'); assert.deepEqual(c[1], ['nemotron', 'gemini3']); assert.deepEqual(c[2], ['gemini4'], '같은 모델은 검수에서 빠짐');
+    for (const [k, x] of [['title', '영어 제목 10개를 쓴다'], ['script', '30초 대본'], ['scene', '파이썬 장면 코드'], ['', '주제 10개']]) assert.equal(B.kindOf({ role: 'text', title: '', task: x }), k, x); }
   console.log('모두 통과');
 })().catch(e => { console.error(e); process.exit(1); });

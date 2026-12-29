@@ -3,7 +3,7 @@
 const fs = require('fs'), os = require('os'), path = require('path');
 const { spawnSync } = require('child_process');
 const L = require('../game-studio/lib');
-const { askChain, askOne, listModels, LEFT } = require('../game-studio/run');
+const { AI, askChain, askOne, listModels, LEFT } = require('../game-studio/run');
 const B = require('./brief');
 const E = process.env, D = E.HANDOFF_DIR || __dirname, say = s => console.log(s);
 const SILENT_MIN = 90, MAX_TRIES = 3, MAX_JOBS = 8, BUDGET_MS = 25 * 60000, ROUNDS = 4, LANES = 2;
@@ -14,6 +14,9 @@ const CHAIN = {
   text: ['nvidia', 'qwen', 'geminiflash', 'gptoss'],
   review: ['gptoss', 'qwen', 'nvidia', 'geminiflash', 'gemini'],
 };
+
+// 실력 시험(2026-12-29)에서 그 종류의 일을 기준만큼 해낸 AI에게만 맡긴다. 순서표는 배울 것과 함께 잠겨서 온다(school.age). 다 막히면 못하는 AI에게 넘기지 않고 기다린다.
+const chainOf = (lib, job, kind = B.kindOf(job)) => { const r = (lib?.route?.[kind] || []).filter(a => Object.hasOwn(AI, a)); return r.length ? r : CHAIN[kind === 'review' ? 'review' : job.role] || CHAIN.code; };
 
 // 사용량 90%를 넘기면 limit_until까지는 Claude가 아직 움직여도 다른 AI가 맡는다.
 const RE_ISO = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/;
@@ -112,7 +115,7 @@ async function doParts(job, lib, names, carry, no, ask, save) {
   say(`${no}번: ${N}몫으로 나눔`);
   await Promise.all(carry.scopes.map(async (scope, i) => {
     if (P[i]) return;
-    const a = await ask(CHAIN[job.role] || CHAIN.code, ai => `${B.brief(lib, job, names, ai)}너는 큰 일의 한 몫만 한다. 다른 몫은 다른 AI가 지금 하고 있다. 네 영역 밖은 쓰지 않는다.\n\n[전체 일]\n${job.task}\n\n[네 몫]\n${scope}\n\n[남의 몫 — 겹치면 안 됨]\n${carry.scopes.filter((_, j) => j !== i).join('\n')}\n\n${FMT([file])}\n네 몫의 항목만 쓴다. 머리말과 전체 제목은 쓰지 않는다.${B.PROOF(names)}`, new Set(), no, undefined, 30000, dead);
+    const a = await ask(chainOf(lib, job), ai => `${B.brief(lib, job, names, ai)}너는 큰 일의 한 몫만 한다. 다른 몫은 다른 AI가 지금 하고 있다. 네 영역 밖은 쓰지 않는다.\n\n[전체 일]\n${job.task}\n\n[네 몫]\n${scope}\n\n[남의 몫 — 겹치면 안 됨]\n${carry.scopes.filter((_, j) => j !== i).join('\n')}\n\n${FMT([file])}\n네 몫의 항목만 쓴다. 머리말과 전체 제목은 쓰지 않는다.${B.PROOF(names)}`, new Set(), no, undefined, 30000, dead);
     const t = a.text && parseFiles(a.text, [file])[file];
     if (t) { P[i] = { ai: a.ai, model: a.model, text: t.trim(), used: lib ? B.proof(lib, names, a.text) : [] }; save(); }
     say(`${no}번: 몫 ${i + 1} ${t ? a.ai + ' 끝' : '남음'}`);
@@ -141,7 +144,7 @@ async function doExam(job, lib, carry, no, save, one = askOne, until = Infinity,
 async function doJob(job, context, no, ask = askChain, runCheck = check, { lib = null, carry = {}, save = () => {}, until = Infinity } = {}) {
   const files = Object.entries(job.files || {}).map(([n, c]) => `\n\n[파일 ${n}]\n${c}`).join('');
   const makers = new Set(carry.makers || []), dead = new Set(), tried = [];
-  let fb = '', last = null, lost = '', names = [], ready = null, chain = CHAIN[job.role] || CHAIN.code;
+  let fb = '', last = null, lost = '', names = [], ready = null, chain = chainOf(lib, job);
   if (lib) {                                               // 스킬 고르기: 목록을 먼저 읽고 맞는 것만. 고른 것은 남겨서 다음 AI도 같은 것을 읽는다
     names = (carry.skills || job.skills || []).filter(n => Object.hasOwn(lib.skills, n)).slice(0, 3);   // 그 사이 없어진 스킬은 빼고
     if (!names.length) { const p = await ask(['gptoss', 'geminiflash', 'qwen', 'nvidia'], B.pickPrompt(lib, job), new Set(), no, undefined, 30000, dead); names = p.text ? B.readPick(lib, p.text) : []; if (!names.length) names = B.nearest(lib, job); }
@@ -192,7 +195,7 @@ async function doJob(job, context, no, ask = askChain, runCheck = check, { lib =
     last = { ai: a.ai, model: a.model, files: out, log: c.log, checked: c.ok, round, used };
     if (!c.ok) { if (!miss.length) keepLast(); fb = `\n\n[직전 답이 시험에서 떨어짐. 고쳐서 파일 전체를 다시]\n${show(out, 1e6)}\n[시험 결과]\n${c.log}`; if (miss.length) last = null, lost = c.log; continue; }
     keepLast(true);
-    const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), ai => `${B.brief(lib, job, names, ai, 'review')}너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 조건(개수, 칸, 언어, 길이, 금지)을 하나씩 결과와 맞춰 본다. 하나라도 어겼거나, 틀린 사실을 맞다고 썼거나, 서로 비슷한 항목이 있거나, 이야기의 앞뒤가 안 맞거나, 까닭 없이 일어나는 일이나 뜻 모를 문장이 있으면 불합격. 그런 문장을 찾으면 그대로 옮겨 적는다.'} 취향 문제로 떨어뜨리지 않는다.\n${job.check ? '첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.' : '먼저 조건마다 "조건 - 지킴/어김 - 근거"를 한 줄씩 쓰고, 맨 마지막 줄에 "합격" 또는 "불합격"만 쓴다.'}\n\n[할 일]\n${job.task}\n\n[결과]\n${show(out, 1e6)}`, new Set(), no, undefined, 30000, dead);
+    const rv = await ask(chainOf(lib, job, 'review').filter(x => !makers.has(x) && !(AI[x]?.pref || []).includes(last.model)), ai => `${B.brief(lib, job, names, ai, 'review')}너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 조건(개수, 칸, 언어, 길이, 금지)을 하나씩 결과와 맞춰 본다. 하나라도 어겼거나, 틀린 사실을 맞다고 썼거나, 서로 비슷한 항목이 있거나, 이야기의 앞뒤가 안 맞거나, 까닭 없이 일어나는 일이나 뜻 모를 문장이 있으면 불합격. 그런 문장을 찾으면 그대로 옮겨 적는다.'} 취향 문제로 떨어뜨리지 않는다.\n${job.check ? '첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.' : '먼저 조건마다 "조건 - 지킴/어김 - 근거"를 한 줄씩 쓰고, 맨 마지막 줄에 "합격" 또는 "불합격"만 쓴다.'}\n\n[할 일]\n${job.task}\n\n[결과]\n${show(out, 1e6)}`, new Set(), no, undefined, 30000, dead);
     last.reviewer = rv.ai || null; last.review = rv.text || '검수할 AI가 모두 막힘';
     const pass = passed(last.review, !job.check);
     last.draft = !job.check;
@@ -228,8 +231,8 @@ async function main() {
   const context = fs.existsSync(path.join(D, 'context.age')) ? L.unlockFile(path.join(D, 'context.age'), id) : '';
   // 저장 단계의 rebase에서 state.json이 겹치면 두 쪽을 합친다 (그 사이 Claude가 할 일을 더 넣은 경우)
   for (const [k, v] of [['merge.hostate.driver', 'node handoff/merge-state.js %O %A %B'], ['user.name', 'handoff-bot'], ['user.email', 'actions@users.noreply.github.com']]) spawnSync('git', ['-C', path.join(__dirname, '..'), 'config', k, v]);
-  const open = f => fs.existsSync(path.join(D, f)) ? JSON.parse(L.unlockFile(path.join(D, f), id)) : null, brain = open('brain.age'), skills = open('skills.age');
-  const lib = brain && skills ? { ...brain, skills } : null;                 // brain: 지침·역할 글·장부(넘길 때마다 새로) / skills: 스킬 글
+  const open = f => fs.existsSync(path.join(D, f)) ? JSON.parse(L.unlockFile(path.join(D, f), id)) : null, brain = open('brain.age'), skills = open('skills.age'), school = open('school.age');
+  const lib = brain && skills ? { ...brain, ...school, skills } : null;                 // brain: 지침·역할 글·장부(넘길 때마다 새로) / skills: 스킬 글 / school: 배울 것과 맡길 순서
   say(lib ? `인수인계 지침, 역할 글 ${Object.keys(lib.roles).length}개, 장부, 스킬 ${Object.keys(lib.skills).length}개를 준비함` : '읽을 묶음이 없음');
   const write = (f, o) => { const s = L.lock(JSON.stringify(o), me); if (!L.isLocked(s)) throw new Error('NOT_LOCKED'); fs.writeFileSync(path.join(D, 'out', f + '.age'), s); };
   const keep = () => fs.writeFileSync(sf, JSON.stringify(state, null, 1) + '\n');
@@ -268,5 +271,5 @@ async function main() {
   const left = ready(state, names('queue'), alive).length, next = moved ? 0 : chain + 1;
   if (left && next <= 3 && E.GITHUB_ENV) { fs.appendFileSync(E.GITHUB_ENV, `CHAIN=${next}\nCHAIN_WAIT=${moved ? 0 : 600}\nCHAIN_FORCE=${force}\n`); say(`남은 일 ${left}개: 이어서 계속`); }
 }
-module.exports = { doExam, near, spreader, passed, claudeAlive, setLimit, readSignal, ready, parseFiles, doJob, check, BANNED };
+module.exports = { chainOf, doExam, near, spreader, passed, claudeAlive, setLimit, readSignal, ready, parseFiles, doJob, check, BANNED };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });
