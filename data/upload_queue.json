@@ -146,30 +146,6 @@
    "added": "2026-12-23T02:53:15+00:00"
   },
   {
-   "id": "bs-story30_money_skill",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story30_money_skill.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story30_money_skill.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story30_money_skill.jpg",
-   "title": "1초마다 1원 버는 능력을 뽑은 아이｜로블록스 스토리",
-   "description": "1초마다 1원 버는 능력, 그 결말은?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "능력",
-    "웃긴",
-    "반전",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
    "id": "bs-story31_birthday",
    "source": "blocksull",
    "branch": "blocksull-media",
@@ -4049,6 +4025,7 @@
     "is_short": true,
     "at": "2026-12-27T02:51:43+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4088,6 +4065,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4127,6 +4105,7 @@
     "is_short": true,
     "at": "2026-12-27T02:51:43+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4197,6 +4176,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4237,6 +4217,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4276,6 +4257,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4316,6 +4298,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4355,6 +4338,7 @@
     "is_short": true,
     "at": "2026-12-27T02:51:43+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4394,7 +4378,39 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
+  },
+  {
+   "id": "bs-story30_money_skill",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story30_money_skill.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story30_money_skill.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story30_money_skill.jpg",
+   "title": "1초마다 1원 버는 능력을 뽑은 아이｜로블록스 스토리",
+   "description": "1초마다 1원 버는 능력, 그 결말은?\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "능력",
+    "웃긴",
+    "반전",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "attempted_at": "2026-12-29T09:01:03+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-29T09:01:09+00:00",
+   "method": "google",
+   "youtube_id": "Wb_FNtkkqUI",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/Wb_FNtkkqUI"
   },
   {
    "id": "bs-story32_teacher_rule",
@@ -4434,6 +4450,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4505,6 +4522,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4545,6 +4563,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4585,6 +4604,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4625,6 +4645,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4663,7 +4684,8 @@
     "duration_s": 39,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "bs-story7_zero_skill",
@@ -4701,7 +4723,8 @@
     "duration_s": 43,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "bs-story8_midnight_jump",
@@ -4739,7 +4762,8 @@
     "duration_s": 40,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "bs-story9_knock",
@@ -4777,7 +4801,8 @@
     "duration_s": 37,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "body-bs01_goosebumps",
@@ -4817,6 +4842,7 @@
     "is_short": true,
     "at": "2026-12-23T19:07:44+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4857,6 +4883,7 @@
     "is_short": true,
     "at": "2026-12-23T19:02:11+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4897,6 +4924,7 @@
     "is_short": true,
     "at": "2026-12-23T19:07:44+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4937,6 +4965,7 @@
     "is_short": true,
     "at": "2026-12-23T19:12:46+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -4977,6 +5006,7 @@
     "is_short": true,
     "at": "2026-12-24T03:43:49+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5018,6 +5048,7 @@
     "is_short": true,
     "at": "2026-12-28T18:28:50+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5058,6 +5089,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5098,6 +5130,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5138,6 +5171,7 @@
     "is_short": true,
     "at": "2026-12-25T03:23:12+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5178,6 +5212,7 @@
     "is_short": true,
     "at": "2026-12-25T03:23:12+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5219,6 +5254,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5260,6 +5296,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5301,6 +5338,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5342,6 +5380,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5387,6 +5426,7 @@
     "is_short": true,
     "at": "2026-12-29T04:57:45+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5423,7 +5463,8 @@
     "duration_s": 29,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep004-scale",
@@ -5459,7 +5500,8 @@
     "duration_s": 27,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep005-lock",
@@ -5495,7 +5537,8 @@
     "duration_s": 28,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep007-bulb",
@@ -5531,7 +5574,8 @@
     "duration_s": 29,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep011-camera",
@@ -5569,6 +5613,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5604,7 +5649,8 @@
     "duration_s": 29,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep013-engine",
@@ -5640,7 +5686,8 @@
     "duration_s": 28,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep014-brake",
@@ -5676,7 +5723,8 @@
     "duration_s": 28,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "dp-ep018-turbo",
@@ -5714,6 +5762,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5751,6 +5800,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5788,6 +5838,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5826,6 +5877,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5863,6 +5915,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5900,6 +5953,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5937,6 +5991,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -5974,6 +6029,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6012,6 +6068,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6049,6 +6106,7 @@
     "is_short": true,
     "at": "2026-12-25T19:33:36+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6087,6 +6145,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6124,6 +6183,7 @@
     "is_short": true,
     "at": "2026-12-25T03:23:12+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6220,6 +6280,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6260,7 +6321,8 @@
     "duration_s": 33,
     "is_short": true,
     "at": "2026-12-23T16:17:06+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "bsci-whatif02-en",
@@ -6301,7 +6363,8 @@
     "duration_s": 33,
     "is_short": true,
     "at": "2026-12-23T17:51:17+00:00"
-   }
+   },
+   "reupload": true
   },
   {
    "id": "bsci-whatif03-en",
@@ -6343,6 +6406,7 @@
     "is_short": true,
     "at": "2026-12-23T18:34:45+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6384,6 +6448,7 @@
     "is_short": true,
     "at": "2026-12-23T18:34:45+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6426,6 +6491,7 @@
     "is_short": true,
     "at": "2026-12-23T19:02:11+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6469,6 +6535,7 @@
     "is_short": true,
     "at": "2026-12-28T18:28:50+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6509,6 +6576,7 @@
     "is_short": true,
     "at": "2026-12-23T19:12:46+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6551,6 +6619,7 @@
     "is_short": true,
     "at": "2026-12-23T19:02:11+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6593,6 +6662,7 @@
     "is_short": true,
     "at": "2026-12-23T19:02:11+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6635,6 +6705,7 @@
     "is_short": true,
     "at": "2026-12-23T19:12:46+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6677,6 +6748,7 @@
     "is_short": true,
     "at": "2026-12-24T20:45:15+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6719,6 +6791,7 @@
     "is_short": true,
     "at": "2026-12-27T02:51:43+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6761,6 +6834,7 @@
     "is_short": true,
     "at": "2026-12-25T03:23:12+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6803,6 +6877,7 @@
     "is_short": true,
     "at": "2026-12-27T02:51:43+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6846,6 +6921,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6889,6 +6965,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6932,6 +7009,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -6980,6 +7058,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -7022,6 +7101,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -7064,6 +7144,7 @@
     "is_short": true,
     "at": "2026-12-28T05:28:02+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -7106,6 +7187,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   },
   {
@@ -7148,6 +7230,7 @@
     "is_short": true,
     "at": "2026-12-29T02:07:00+00:00"
    },
+   "reupload": true,
    "locked_private": false
   }
  ]
