@@ -157,6 +157,15 @@ def test_big_video_url_must_be_our_release(monkeypatch):
     assert [g["id"] for g in got] == ["history-e1"] and got[0]["video_url"].endswith("e1.mp4")
 
 
+def test_other_ai_video_is_labelled_until_reviewed(monkeypatch):
+    b = load("build_queue")
+    monkeypatch.setattr(b, "git", lambda *a, **k: "e1/video.mp4\ne1/handoff.json\ne2/video.mp4\ne2/handoff.json\ne3/video.mp4")
+    monkeypatch.setattr(b, "show", lambda ref, p: {"e1/handoff.json": '{"made_by":"codex"}', "e2/handoff.json": '{"made_by":"codex","reviewed_by":"claude"}'}.get(p, "제목\n\n설명\n태그: 몸"))
+    got = {g["id"]: g for g in b.items_dot("r", "bodyscience-media", "body", "body")}
+    assert got["body-e1"]["made_by"] == "챗GPT(코덱스)" and "made_by" not in got["body-e2"] and "made_by" not in got["body-e3"]
+    assert b.made_by('{"made_by":"<img>"}') == {} and b.made_by("깨진 글") == {} == b.made_by("[1]") == b.made_by('{"made_by":[1]}')
+
+
 def test_workflow_uploads_only_when_pressed_on_main():
     y = (ROOT / ".github/workflows/yt-upload.yml").read_text(encoding="utf-8")
     assert "github.event.inputs.action == 'upload' && github.ref_name == 'main'" in y

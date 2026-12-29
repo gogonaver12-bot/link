@@ -66,6 +66,20 @@ def parse_upload_txt(txt):
     return title, desc, tags
 
 
+MAKERS = {"codex": "챗GPT(코덱스)", "chatgpt": "챗GPT", "gemini": "제미나이", "muse": "뮤즈"}
+
+
+def made_by(txt):
+    """Claude가 한도로 멈춘 사이 다른 AI가 만든 편(video-kit의 handoff.json). Claude가 본 뒤엔 reviewed_by가 적혀 표시가 사라진다."""
+    try:
+        d = json.loads(txt or "{}")
+    except ValueError:
+        return {}
+    if not isinstance(d, dict) or not isinstance(d.get("made_by"), str):
+        return {}
+    return {"made_by": MAKERS[d["made_by"]]} if d["made_by"] in MAKERS and not d.get("reviewed_by") else {}
+
+
 def items_blocksull(ref, branch):
     files = git("ls-tree", "-r", "--name-only", ref).split()
     for f in files:
@@ -115,7 +129,8 @@ def items_dot(ref, branch, prefix="dp", source="dot"):
                 url = (show(ref, f) or "").strip()
                 if not url.startswith(RELEASE) or re.search(r"\s|\.\.", url):
                     continue
-            yield {"id": iid, "source": src, "lang": lang, "branch": branch, "path": vid,
+            yield {**made_by(show(ref, folder + "/handoff.json") if folder + "/handoff.json" in files else None),
+                   "id": iid, "source": src, "lang": lang, "branch": branch, "path": vid,
                    "video_url": url, "thumb_url": raw(branch, thumb) if thumb else "",
                    "title": title, "description": desc, "tags": tags}
 

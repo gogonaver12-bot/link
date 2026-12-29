@@ -873,6 +873,7 @@ function pickFor(key) {  // 추천 순서대로, 이미 올렸거나 고쳐 달�
   const it = (UPQ.items || []).find((i) => open(i) && i.status === "ready"); return it ? { it, reason: "" } : null;
 }
 const hubTodo = () => hubChannels().filter((c) => !doneToday(c.key).length && pickFor(c.key)).length;
+const madeBy = (it) => it.made_by ? `<div class="m">${esc(it.made_by)}가 만든 편이에요. Claude는 아직 안 봤어요.</div>` : "";
 function hubPick(c) {
   const done = doneToday(c.key), sending = (UPQ.items || []).find((i) => i.status === "uploading" && chOf(i) === c.key);
   if (sending) return `<div class="card hub-done"><span class="dot warn"></span><div class="grow"><b>${esc(chName(c.key))}</b><div class="m">올리는 중이에요. 1~3분 뒤 새로고침해 주세요.</div></div></div>`;
@@ -883,7 +884,7 @@ function hubPick(c) {
   const it = p.it, slot = nextSlot(c.key);
   return `<div class="card hub-pick"><button class="hub-thumb" data-upq="${esc(it.id)}" aria-label="영상 보기">${it.thumb_url ? `<img src="${esc(it.thumb_url)}" alt="" loading="lazy">` : `<video src="${esc(it.video_url)}#t=1" preload="metadata" muted playsinline></video>`}<span>${I("play")}</span></button>
     <div class="grow"><div class="m">${esc(chName(c.key))}</div><div class="t">${esc(it.title_edit || it.title)}</div>
-      ${it.status === "failed" ? `<div class="m hub-bad">지난번에 못 올라갔어요: ${esc(upIssue(it)[0])}. ${esc(upIssue(it)[1])}</div>` : p.reason ? `<div class="m">${esc(p.reason)}</div>` : ""}${slot ? `<div class="m">추천 시간: ${whenText(slot)}</div>` : ""}
+      ${it.status === "failed" ? `<div class="m hub-bad">지난번에 못 올라갔어요: ${esc(upIssue(it)[0])}. ${esc(upIssue(it)[1])}</div>` : p.reason ? `<div class="m">${esc(p.reason)}</div>` : ""}${madeBy(it)}${slot ? `<div class="m">추천 시간: ${whenText(slot)}</div>` : ""}
       <button class="btn" data-upq="${esc(it.id)}">보고 결정하기</button></div></div>`;
 }
 function hubChannel(c) {
@@ -1070,6 +1071,7 @@ function upSheet(id) {
     return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
   return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
+  ${madeBy(it)}
   ${["failed", "check"].includes(it.status) ? `<div class="card alert"><b>${it.status === "check" ? "올라갔는지 확인이 필요해요" : `지난번에 못 올라갔어요: ${esc(upIssue(it)[0])}`}</b><div class="m wrap">${it.status === "check" ? "다시 누르면 채널부터 찾아보고, 없을 때만 올려요." : esc(upIssue(it)[1])}</div></div>` : ""}
   <div class="field"><label>제목</label><input id="upTitle" maxlength="100" ${it.status === "check" ? "readonly" : ""} value="${esc(it.title_edit || it.title)}"></div>
   <div class="field"><label>설명 · ${new TextEncoder().encode(cleanUploadDesc(it.description)).length} / 5000바이트</label>
