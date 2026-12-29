@@ -1,0 +1,74 @@
+name: handoff-keys
+# AI 열쇠가 지금 되는지 확인. handoff 가지에서 handoff/keycheck.txt 를 고쳐 올리면 한 번 돈다. 값은 찍지 않는다.
+on: { push: { branches: [handoff], paths: [handoff/keycheck.txt] } }
+permissions: { contents: read, models: read }
+jobs:
+  run:
+    if: github.repository_owner == 'gogonaver12-bot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: node handoff/keycheck.js
+        env:
+          KC_GH_MODELS: ${{ github.token }}
+          KC_OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          KC_OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
+          KC_OPENAI_API: ${{ secrets.OPENAI_API }}
+          KC_OPENAI: ${{ secrets.OPENAI }}
+          KC_CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
+          KC_CHATGPT_API: ${{ secrets.CHATGPT_API }}
+          KC_CHATGPT_KEY: ${{ secrets.CHATGPT_KEY }}
+          KC_CHATGPT: ${{ secrets.CHATGPT }}
+          KC_GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
+          KC_GPT_API: ${{ secrets.GPT_API }}
+          KC_GPT_KEY: ${{ secrets.GPT_KEY }}
+          KC_XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          KC_XAI_KEY: ${{ secrets.XAI_KEY }}
+          KC_XAI_API: ${{ secrets.XAI_API }}
+          KC_XAI: ${{ secrets.XAI }}
+          KC_X_AI_API_KEY: ${{ secrets.X_AI_API_KEY }}
+          KC_GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
+          KC_GROK_API: ${{ secrets.GROK_API }}
+          KC_GROK_KEY: ${{ secrets.GROK_KEY }}
+          KC_GROK: ${{ secrets.GROK }}
+          KC_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KC_GEMINI_API: ${{ secrets.GEMINI_API }}
+          KC_GOOGLE_AI_API_KEY: ${{ secrets.GOOGLE_AI_API_KEY }}
+          KC_GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          KC_NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          KC_NVIDIA_API: ${{ secrets.NVIDIA_API }}
+          KC_NVIDIA_KEY: ${{ secrets.NVIDIA_KEY }}
+          KC_NVIDIA: ${{ secrets.NVIDIA }}
+          KC_NVAPI_KEY: ${{ secrets.NVAPI_KEY }}
+          KC_NIM_API_KEY: ${{ secrets.NIM_API_KEY }}
+          KC_GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          KC_GROQ_API: ${{ secrets.GROQ_API }}
+          KC_GROQ_KEY: ${{ secrets.GROQ_KEY }}
+          KC_CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          KC_CLAUDE_API: ${{ secrets.CLAUDE_API }}
+          KC_ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KC_OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          KC_OPENROUTER_API: ${{ secrets.OPENROUTER_API }}
+          KC_OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          KC_MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          KC_MISTRAL_API: ${{ secrets.MISTRAL_API }}
+          KC_CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          KC_CEREBRAS_API: ${{ secrets.CEREBRAS_API }}
+          KC_DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          KC_DEEPSEEK_API: ${{ secrets.DEEPSEEK_API }}
+          KC_TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
+          KC_PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          KC_MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
+          KC_KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          KC_UPSTAGE_API_KEY: ${{ secrets.UPSTAGE_API_KEY }}
+          KC_DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          KC_QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+          KC_HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          KC_HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
+          KC_HUGGINGFACE_API_KEY: ${{ secrets.HUGGINGFACE_API_KEY }}
+          KC_LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
+          KC_META_API_KEY: ${{ secrets.META_API_KEY }}
+          KC_CLOVA_API_KEY: ${{ secrets.CLOVA_API_KEY }}
+          KC_COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}

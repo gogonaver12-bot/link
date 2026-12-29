@@ -1,0 +1,48 @@
+// 링크 메인 시크릿의 AI 열쇠가 지금 되는지 하나씩 불러 본다. 공개 로그라서 열쇠 이름, 되는지, 짧은 이유만 찍는다(값, 오류 본문은 찍지 않음).
+const P = {   // 이름: [주소, 시크릿 이름들, 열쇠 모양, 고를 모델]
+  챗GPT: ['https://api.openai.com/v1', /^(OPENAI|CHATGPT|GPT)/, /^sk-(?!ant|or)/, /^gpt-[\d.]+(-mini|-nano)?$/],
+  그록: ['https://api.x.ai/v1', /^(XAI|GROK|X_AI)/, /^xai-/, /^grok-(?!.*(image|video|imagine))/],
+  제미나이: ['https://generativelanguage.googleapis.com/v1beta/openai', /^(GEMINI|GOOGLE_AI|GOOGLE_API)/, /^(AIza|AQ\.)/, /^gemini-[\d.]+-flash(-lite)?(-preview)?$/],
+  엔비디아: ['https://integrate.api.nvidia.com/v1', /^(NVIDIA|NVAPI|NIM)/, /^nvapi-/, /^nvidia\/.*nemotron.*(super|nano)(?!.*(embed|guard|safety|reward|parse|vl))/],
+  Groq: ['https://api.groq.com/openai/v1', /^GROQ/, /^gsk_/, /^openai\/gpt-oss-120b$/],
+  클로드: ['https://api.anthropic.com/v1', /^(CLAUDE|ANTHROPIC)/, /^sk-ant-/, null],
+  오픈라우터: ['https://openrouter.ai/api/v1', /^OPENROUTER/, /^sk-or-/, /:free$/],
+  미스트랄: ['https://api.mistral.ai/v1', /^MISTRAL/, /./, /^mistral-(large|medium|small)-latest$/],
+  세레브라스: ['https://api.cerebras.ai/v1', /^CEREBRAS/, /^csk-/, /./],
+  딥시크: ['https://api.deepseek.com', /^DEEPSEEK/, /^sk-/, /^deepseek-/],
+  투게더: ['https://api.together.xyz/v1', /^TOGETHER/, /./, /(Llama|Qwen|gpt-oss).*(Turbo|Free|120b|Instruct)/],
+  퍼플렉시티: ['https://api.perplexity.ai', /^PERPLEXITY/, /^pplx-/, 'sonar'],
+  문샷: ['https://api.moonshot.ai/v1', /^(MOONSHOT|KIMI)/, /^sk-/, /^kimi/],
+  업스테이지: ['https://api.upstage.ai/v1', /^UPSTAGE/, /^up_/, /^solar-(pro|mini)/],
+  알리바바큐원: ['https://dashscope-intl.aliyuncs.com/compatible-mode/v1', /^(DASHSCOPE|QWEN)/, /^sk-/, /^qwen.*(plus|flash)$/],
+  허깅페이스: ['https://router.huggingface.co/v1', /^(HF_TOKEN|HUGGINGFACE|HF_API_KEY$)/, /^hf_/, /(gpt-oss-120b|Llama-3\.3-70B)/],
+  메타라마: ['https://api.llama.com/compat/v1', /^(LLAMA|META)/, /^LLM/, /./],
+  클로바: ['https://clovastudio.stream.ntruss.com/v1/openai', /^CLOVA/, /^nv-/, /^HCX/],
+  코히어: ['https://api.cohere.ai/compatibility/v1', /^COHERE/, /./, 'command-a-03-2025'],
+  깃허브모델: ['https://models.github.ai/inference', /^GH_MODELS$/, /./, ['openai/gpt-5', 'openai/gpt-5-mini', 'openai/gpt-4.1', 'xai/grok-3', 'xai/grok-3-mini', 'deepseek/DeepSeek-V3-0324', 'mistral-ai/mistral-medium-2505', 'meta/Llama-4-Maverick-17B-128E-Instruct-FP8']],
+};
+const why = (s, b) => /credit|quota|billing|spend|balance|payment|license/i.test(b) ? '잔액 없음' : /rate|limit|exhaust/i.test(b) ? '한도' : /(invalid|incorrect|not valid).{0,20}key|unauthori/i.test(b) ? '틀린 열쇠' : /permission|denied|forbidden|disabled|blocked/i.test(b) ? '권한 없음' : '기타';
+async function call(url, key, body, h) {
+  try { const r = await fetch(url, { method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(60000), headers: h || { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: body && JSON.stringify(body) }); const t = await r.text(); let j = {}; try { j = JSON.parse(t); } catch {} return { s: r.status, j, w: r.ok ? '' : why(r.status, t) }; }
+  catch (e) { return { s: 0, j: {}, w: '시간 초과' }; }
+}
+const ask = m => ({ model: m, messages: [{ role: 'user', content: 'What is 1+1? Answer with the number only.' }] });
+async function one(ai, name, raw) {
+  const [base, , shape, pick] = P[ai], key = raw.trim().replace(/^["']|["']$/g, ''), dirt = key !== raw ? ' (앞뒤에 빈칸이나 따옴표 있음)' : '';
+  if (/\s/.test(key)) return `${ai} ${name}: 안 됨, 열쇠 안에 빈칸이나 줄바꿈이 있음`;
+  if (!shape.test(key)) return `${ai} ${name}: 안 부름, 이 회사 열쇠 모양이 아님${dirt}`;
+  if (ai === '클로드') { const r = await call(base + '/models', key, null, { 'x-api-key': key, 'anthropic-version': '2023-06-01' }); return `${ai} ${name}: ${r.s === 200 ? '열쇠 됨(목록만 봄, 돈 안 씀)' : `안 됨 ${r.s} ${r.w}`}${dirt}`; }
+  let ids = [].concat(pick instanceof RegExp ? [] : pick), n = '';
+  if (pick instanceof RegExp) {
+    const m = await call(base + '/models', key); if (m.s !== 200) return `${ai} ${name}: 안 됨, 목록 ${m.s} ${m.w}${dirt}`;
+    const all = (m.j.data || (Array.isArray(m.j) ? m.j : [])).map(x => String(x.id).replace(/^models\//, '')); n = ` 모델 ${all.length}개`;
+    ids = all.filter(x => pick.test(x)).sort((a, b) => b.localeCompare(a, 'en', { numeric: true })).slice(0, 5); if (!ids.length) return `${ai} ${name}: 목록은 됨${n}, 맞는 모델 없음 (${all.slice(0, 8).join(', ')})`;
+  }
+  const out = []; for (const m of ids) { const r = await call(base + '/chat/completions', key, ask(m)); const ok = r.s === 200 && /2/.test(JSON.stringify(r.j.choices?.[0]?.message || '')); out.push(`${m} ${ok ? '됨' : `안 됨 ${r.s} ${r.w}`}`); if (ok && pick instanceof RegExp) break; }
+  return `${ai} ${name}:${n} ${out.join(' / ')}${dirt}`;
+}
+(async () => {
+  const E = Object.entries(process.env).filter(([k, v]) => k.startsWith('KC_') && v.trim()).map(([k, v]) => [k.slice(3), v]), seen = new Map(), jobs = [];
+  for (const [ai, p] of Object.entries(P)) { const mine = E.filter(([k]) => p[1].test(k)); if (!mine.length) console.log(`${ai}: 시크릿 없음`); for (const [k, v] of mine) { const t = ai + v.trim(); if (seen.has(t)) console.log(`${ai} ${k}: ${seen.get(t)}와 같은 열쇠`); else { seen.set(t, k); jobs.push(one(ai, k, v)); } } }
+  for (const l of await Promise.all(jobs)) console.log(l);
+})();
