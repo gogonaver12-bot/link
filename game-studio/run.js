@@ -28,6 +28,10 @@ async function http(url, key, body) {
   return { status: 200, json: await r.json() };
 }
 
+async function listModels(name) {
+  const c = AI[name]; for (const key of c.keys) { try { const m = await http(c.base + '/models', key); if (m.json) return m.json.data.map(x => String(x.id)); } catch { /* 다음 열쇠 */ } } return [];
+}
+
 // 돌려주는 값: { text, model } 또는 { why }  (why = nokey / HTTP 번호 / timeout / empty)
 async function askOne(name, prompt, log = () => {}) {
   const c = AI[name]; let why = 'nokey', slow = 0;
@@ -115,5 +119,5 @@ async function main() {
   say(locked.trim());
   if (out.answers.some(a => !a.text)) process.exitCode = 1;
 }
-module.exports = { askChain, AI, askOne, LEFT };
+module.exports = { listModels, askChain, AI, askOne, LEFT };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });

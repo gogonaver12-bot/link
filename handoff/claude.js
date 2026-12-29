@@ -31,6 +31,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
 (async () => {
   const lock = (f, o) => fs.writeFileSync(path.join(__dirname, f), L.lock(JSON.stringify(o), me()));
   const good = (j, b) => {
+    if (j.exam && L.RE_NAME.test(b || '')) return j;
     if (!L.RE_NAME.test(b || '') || !j.title || !j.task || !j.outputs?.length || (j.check ? !j.check_files?.[j.check] : j.role !== 'text')) die('할 일에 title, task, outputs 가 필요. 코드는 check, check_files 도 필요. 이름은 영어 소문자');
     if ([...j.outputs, ...Object.keys(j.files || {}), ...Object.keys(j.check_files || {})].some(x => !/^[\w.-]+$/.test(x))) die('파일 이름은 영어·숫자·점·- 만. 폴더(/)는 안 됨');
     return j;

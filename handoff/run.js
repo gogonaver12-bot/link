@@ -3,7 +3,7 @@
 const fs = require('fs'), os = require('os'), path = require('path');
 const { spawnSync } = require('child_process');
 const L = require('../game-studio/lib');
-const { askChain, askOne, LEFT } = require('../game-studio/run');
+const { askChain, askOne, listModels, LEFT } = require('../game-studio/run');
 const B = require('./brief');
 const E = process.env, D = E.HANDOFF_DIR || __dirname, say = s => console.log(s);
 const SILENT_MIN = 90, MAX_TRIES = 3, MAX_JOBS = 8, BUDGET_MS = 25 * 60000, ROUNDS = 4, LANES = 2;
@@ -121,6 +121,23 @@ async function doParts(job, lib, names, carry, no, ask, save) {
   return got.every(Boolean) ? got : 'blocked';
 }
 
+// 실력 시험: 문제마다 정해진 AI 한 곳에만 묻는다(다음 AI로 안 넘김). 답은 하나씩 바로 저장해서 끊겨도 남은 문제만 한다.
+async function doExam(job, lib, carry, no, save, one = askOne, until = Infinity, wait = 65000) {
+  const got = carry.answers ||= {}, by = {};
+  for (const it of job.exam) (by[it.ai] ||= []).push(it);
+  await Promise.all(Object.entries(by).map(async ([ai, items]) => {
+    for (const it of items) {
+      if (got[it.id]?.text || (got[it.id]?.miss || 0) >= 2) continue;
+      if (it.list) { got[it.id] = { text: (await listModels(ai)).join('\n') || '없음' }; save(); continue; }
+      const head = B.brief(lib, job, (it.skills || []).filter(n => Object.hasOwn(lib?.skills || {}, n)), ai, it.role || 'writer') + (it.lesson ? `[배울 것: 이 종류의 일을 잘하는 법]\n${it.lesson}\n\n` : '');
+      let r; for (let k = 0; k < 6; k++) { if (Date.now() > until) return; r = await one(ai, head + it.prompt); if (r.text || ![429, 503, 'timeout'].includes(r.why) || (r.why === 'timeout' && k > 0)) break; await new Promise(z => setTimeout(z, wait)); }
+      got[it.id] = r.text ? { text: r.text, model: r.model } : { why: r.why, miss: (got[it.id]?.miss || 0) + 1 }; save(); say(`${no}번 시험: ${ai} ${r.text ? '답함' : '못 함 (' + r.why + ')'}`);
+    }
+  }));
+  const left = job.exam.filter(it => !got[it.id]?.text && (got[it.id]?.miss || 0) < 2).length;
+  return left ? { status: 'blocked' } : { status: 'done', exam: true, files: { 'answers.json': JSON.stringify(got, null, 1) } };
+}
+
 async function doJob(job, context, no, ask = askChain, runCheck = check, { lib = null, carry = {}, save = () => {}, until = Infinity } = {}) {
   const files = Object.entries(job.files || {}).map(([n, c]) => `\n\n[파일 ${n}]\n${c}`).join('');
   const makers = new Set(carry.makers || []), dead = new Set(), tried = [];
@@ -231,7 +248,9 @@ async function main() {
           if (old) job.task += `\n\n[이미 나온 것 — 겹치면 불합격. 전혀 다른 것으로]\n${old}`;
         }
         const had = Object.keys(carry.parts || {}).length; waited = carry.last?.pending;
-        r = await doJob(job, context, no, ask, check, { lib, carry, save: () => write(q + '.carry', carry), until: t0 + BUDGET_MS + 6 * 60000 });
+        const opt = { save: () => write(q + '.carry', carry), until: t0 + BUDGET_MS + 6 * 60000 }, answered = Object.keys(carry.answers || {}).length;
+        r = job.exam ? await doExam(job, lib, carry, no, opt.save, askOne, opt.until) : await doJob(job, context, no, ask, check, { lib, carry, ...opt });
+        if (Object.keys(carry.answers || {}).length > answered) moved++;
         if (r.status === 'unreviewed') {              // 만든 것은 있고 검수할 AI만 막힘: 실패로 안 세고 기다린다. 여섯 번 기다려도 안 되면 Claude가 검수
           s.waits = (s.waits || 0) + 1; if (s.waits >= 6) s.tries = MAX_TRIES; if (!waited || r.round > 1) moved++;
         } else if (r.status !== 'blocked') { s.tries++; moved++; } else if (Object.keys(carry.parts || {}).length > had) moved++;   // 모두 막힌 건 실패로 안 셈
@@ -249,5 +268,5 @@ async function main() {
   const left = ready(state, names('queue'), alive).length, next = moved ? 0 : chain + 1;
   if (left && next <= 3 && E.GITHUB_ENV) { fs.appendFileSync(E.GITHUB_ENV, `CHAIN=${next}\nCHAIN_WAIT=${moved ? 0 : 600}\nCHAIN_FORCE=${force}\n`); say(`남은 일 ${left}개: 이어서 계속`); }
 }
-module.exports = { near, spreader, passed, claudeAlive, setLimit, readSignal, ready, parseFiles, doJob, check, BANNED };
+module.exports = { doExam, near, spreader, passed, claudeAlive, setLimit, readSignal, ready, parseFiles, doJob, check, BANNED };
 if (require.main === module) main().catch(e => { say('::error::실패 ' + (/^[A-Z_]+$/.test(e.message) ? e.message : e.name)); process.exit(1); });
