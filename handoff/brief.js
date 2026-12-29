@@ -18,7 +18,7 @@ const readPick = (lib, text) => [...new Set(text.split('\n').map(l => l.replace(
 const NO_HANDS = /^## (?:순서|Claude가 할 일|고친 기록|어디까지 저절로 되나)[\s\S]*?(?=^## |(?![\s\S]))/gm;
 const FOCUS = '\n[여기까지는 배경 글이다. 네가 할 일은 바로 아래 하나뿐이다]\n명령이나 도구는 쓸 수 없고, 답 글 하나만 낸다. 장부의 다른 일은 하지 않고 이름도 꺼내지 않는다. 인사, 과정, 끝 보고 없이 시킨 형식의 결과만.\n\n';
 const KINDS = { scene: /장면 ?코드|def scene/, review: /^검수|검수한다/m, title: /제목.{0,12}(쓴다|짓|뽑|후보|개)/, plan: /장면.{0,10}(짠다|짜기|설계)|콘티|장면표/, script: /대본|자막 ?글|내레이션/ };
-const kindOf = job => job.kind || (roleOf(job) === 'coder' ? 'code' : Object.keys(KINDS).find(k => KINDS[k].test(job.title + '\n' + job.task)) || '');
+const kindOf = job => job.kind || (roleOf(job) === 'coder' ? 'code' : [job.title, job.task].map(t => Object.keys(KINDS).find(k => KINDS[k].test(t || ''))).find(Boolean) || '');   // 이름을 먼저 본다
 
 function brief(lib, job, names, ai, role = roleOf(job), lesson = lib?.lessons?.[role === 'review' ? 'review' : role === 'split' ? '' : kindOf(job)]) {
   if (!lib) return '';

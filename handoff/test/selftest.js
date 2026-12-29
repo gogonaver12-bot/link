@@ -91,6 +91,6 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
     assert(B.brief(S2, J, ['hook-a'], 'gemini3', 'review').includes('검수교재')); assert.deepEqual(R.chainOf(S2, J), ['nemotron', 'gemini3']); assert(R.chainOf(S2, { ...T, kind: 'plan' }).includes('qwen'));
     const c = [], A = await R.doJob(J, '', 1, async (ch, p) => { c.push(ch); p = typeof p === 'function' ? p(ch[0]) : p; return p.includes('스킬 목록에서') ? { ai: 'qwen', text: 'hook-a', tried: [] } : p.includes('검수만') ? { ai: ch[0], text: '합격', tried: [] } : { ai: 'gemini3', model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', text: F(KO), tried: [] }; }, undefined, { lib: S2, carry: {} });
     assert.equal(A.status, 'done'); assert.deepEqual(c[1], ['nemotron', 'gemini3']); assert.deepEqual(c[2], ['gemini4'], '같은 모델은 검수에서 빠짐');
-    for (const [k, x] of [['title', '영어 제목 10개를 쓴다'], ['script', '30초 대본'], ['scene', '파이썬 장면 코드'], ['', '주제 10개']]) assert.equal(B.kindOf({ role: 'text', title: '', task: x }), k, x); }
+    for (const [k, x] of [['title', '영어 제목 10개를 쓴다'], ['script', '30초 대본'], ['scene', '파이썬 장면 코드'], ['', '주제 10개']]) assert.equal(B.kindOf({ role: 'text', title: '', task: x }), k, x); assert.equal(B.kindOf({ role: 'text', title: '대본: 심장', task: '뒤에 제목 하나, 태그 8개' }), 'script'); }
   console.log('모두 통과');
 })().catch(e => { console.error(e); process.exit(1); });
