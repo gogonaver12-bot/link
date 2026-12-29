@@ -1,8 +1,8 @@
 {
- "req": "ctest0003",
+ "req": "ctest0004",
  "channel": "kstory",
- "step": "start",
- "at": "2026-12-29T20:38:20+00:00",
- "ok": true,
- "sealed": "2dsstf/MbK9G0EK6WX6N2d1lz+P5k4OaXjv8G6NseX20A3q9ORVF7enif6vFRN9cyQUDx0TXM8mnPuEs/+fsxHMw2Tzy7mNSQEai7yW7Q15HNRHcYR6hXMUxBYPqbR2eoWDxCbszxCiNTY9vXyf8OWC8Q4wxNdVKVL4fzRp7V3yIiIKm7fIIhkGPAocE/aHVtv3VxRGz9Kq/mxoR0wEzGs5tWDAkZGITSis/EVgBAPykPsESBuiLVVEzDN9Fj2JiXukForIzDifcQE4fjdUNaagIrV1CbNxbmc1eS9fUVhgcxqPK/jHbGDUhTFRJWTyYfTyzMZG8D5s9kdfS/6iUUYjOQ12dR8lx0YovVI2InKDii0fjWVQra2727BLsA+32h1K0r45kPGJ0HLIJJaDdEUmGq1bOKABbPTOUbCjIBAJI6pQK+Ckq7nYonq+Mi6uo5LdR7ymTyoQU8mhJRiiElXciZNyGgWg0I1R1w2oiEpyflOlRDtKRPcmomGjWZ0+BP1SHbi1qY98VEFlisyiNbez/pN8LpWbfhEQ39r8HbuT1Fd27nLuGveVXC4MtDgj+hGukMmTLmfLQF2A5bWqN5qVK/WjpnxV0pMw="
+ "step": "finish",
+ "at": "2026-12-29T20:38:55+00:00",
+ "ok": false,
+ "error": "코드가 만료됐거나 이미 썼어요. 처음부터 다시 해 주세요"
 }
