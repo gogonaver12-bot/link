@@ -48,6 +48,10 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
   { seen.length = 0; const c = {}; let A = await R.doJob(T, '', 1, fake([['', 'hook-a'], ['nvidia', F(KO, '지어낸 규칙 문장입니다')], ['nvidia', F(KO)], ['gptoss', '합격']]), undefined, { lib, carry: c });
     assert.equal(A.status, 'done'); assert.equal(A.round, 2, '안 읽고 읽었다고 하면 다시'); assert.deepEqual(A.read.skills, ['hook-a']); assert.equal(A.read.used.length, 1);
     const p = seen[1][1]; for (const x of ['긴지침', '글역할', '장부글', '역할표', '사건 한가운데']) assert(p.includes(x), x); assert(!p.includes('보스는')); assert(seen[3][1].includes('검수역할')); }
+  assert.deepEqual(B.nearest(lib, { title: '게임 보스', task: '' }), ['game-b']);
+  { const c = {}; const A = await R.doJob(T, '', 1, fake([['', '없음'], ['nvidia', F(KO)], ['gptoss', '합격']]), undefined, { lib, carry: c }); assert.equal(A.read.skills.length, 1, '스킬 없이는 시작하지 않음'); }
+  { const d = { ...T }; for (const bad of ['개미大小의 광부', '바닷물(?)로 떨어진다']) assert.equal((await R.doJob(d, '', 1, fake([['', `===FILE a.md===\n${KO}${bad}\n===END===`], ['', `===FILE a.md===\n${KO}\n===END===`], ['', '합격']]))).round, 2, bad);
+    assert.equal((await R.doJob(d, '', 1, fake([['', `===FILE a.md===\n${KO}${'How a Piston Turns a Wheel '.repeat(25)}\n===END===`], ['', '합격']]))).round, 1, '영어 제목이 많은 글은 괜찮음'); }
   assert(B.brief(lib, T, ['hook-a'], 'qwen').includes('짧은규칙') && !B.brief(lib, T, ['hook-a'], 'qwen').includes('긴지침'));
   { // 나누기: 몫 2가 막히면 저장하고, 다음 실행은 남은 몫만 한다
     const c = {}, big = { ...T, split: 2 }, scopes = '몫1: 번호 1~5, 바다에서 일어나는 일\n몫2: 번호 6~10, 하늘에서 일어나는 일'; let log = [];
@@ -57,9 +61,9 @@ const ans = v => `===FILE a.js===\n${v}\n===END===`;
     log = []; const c2 = JSON.parse(JSON.stringify(c)); let rv; A = await R.doJob(big, '', 1, by((k, p, ch) => k === 'part' ? (assert(p.includes('[네 몫]\n번호 6~10')), ['qwen', F('하늘' + KO)]) : k === 'tail' ? (assert.deepEqual(ch.sort(), ['nvidia', 'qwen']), ['qwen', '추천: 3번']) : k === 'review' ? (rv = ch, ['gptoss', '합격']) : assert.fail(k)), undefined, { lib, carry: c2 });
     assert.equal(A.status, 'done'); assert.deepEqual(log, ['part', 'tail', 'review']); const t = A.files['a.md']; assert(t.indexOf('바다') < t.indexOf('하늘') && t.includes('추천: 3번') && !t.includes('READ')); assert(!rv.includes('nvidia') && !rv.includes('qwen')); assert(!c2.parts && !c2.last); assert.equal(A.ai, 'nvidia+qwen');
     // 검수할 AI가 막히면 만든 것을 남기고, 다음 AI는 거기서부터
-    const c3 = {}; await R.doJob(T, '', 1, by(k => k === 'pick' ? ['qwen', '없음'] : k === 'whole' ? ['nvidia', F('첫판' + KO)] : k === 'review' ? ['gptoss', '불합격'] : null), undefined, { lib, carry: c3 }); assert(c3.last);
+    const c3 = {}; await R.doJob(T, '', 1, by(k => k === 'pick' ? ['qwen', 'hook-a'] : k === 'whole' ? ['nvidia', F('첫판' + KO)] : k === 'review' ? ['gptoss', '불합격'] : null), undefined, { lib, carry: c3 }); assert(c3.last);
     log = []; await R.doJob(T, '', 1, by((k, p) => k === 'whole' ? (assert(p.includes('앞의 AI가 여기까지') && p.includes('첫판')), ['qwen', F(KO)]) : ['gptoss', '합격']), undefined, { lib, carry: c3 }); assert.deepEqual(log, ['whole', 'review']);
-    const c4 = {}; let U = await R.doJob(T, '', 1, by(k => k === 'pick' ? ['qwen', '없음'] : k === 'whole' ? ['nvidia', F(KO)] : null), undefined, { lib, carry: c4 }); assert.equal(U.status, 'unreviewed'); assert.equal(U.note.next, '검수만 하기');
+    const c4 = {}; let U = await R.doJob(T, '', 1, by(k => k === 'pick' ? ['qwen', 'hook-a'] : k === 'whole' ? ['nvidia', F(KO)] : null), undefined, { lib, carry: c4 }); assert.equal(U.status, 'unreviewed'); assert.equal(U.note.next, '검수만 하기');
     log = []; U = await R.doJob(T, '', 1, by((k, p, ch) => k === 'review' ? (assert(!ch.includes('nvidia')), ['gptoss', '합격']) : assert.fail(k)), undefined, { lib, carry: c4 }); assert.equal(U.status, 'done'); assert.deepEqual(log, ['review']); }
   { // 한도가 가까운 AI와 지금 일하는 AI는 뒤로
     const t = new Date().toISOString(); assert(R.near({ at: t, left: 0.1 }) && R.near({ at: t, stuck: 2 }) && !R.near({ at: t, left: 0.5, stuck: 1 }) && !R.near({ at: '2020-01-01T00:00:00Z', left: 0 }) && !R.near(undefined));

@@ -5,7 +5,13 @@ const roleOf = job => job.role === 'text' ? 'writer' : 'coder';
 const cut = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\n[^\n]*$/, '') + '\n(뒤는 줄임)';
 
 const skillList = lib => Object.entries(lib.skills).map(([n, s]) => `- ${n}: ${s.desc.slice(0, 90)}`).join('\n');
-const pickPrompt = (lib, job) => `스킬 목록에서 아래 일을 잘하는 데 꼭 필요한 스킬만 고른다. 많아야 3개. 상관없는 것을 억지로 고르지 않는다. 맞는 것이 없으면 "없음"만.\n답은 스킬 이름만 한 줄에 하나씩.\n\n[할 일]\n${job.title}\n${job.task.slice(0, 1500)}\n\n[스킬 목록]\n${skillList(lib)}`;
+const pickPrompt = (lib, job) => `스킬 목록에서 아래 일의 질을 가장 올려 줄 스킬을 1개에서 3개까지 반드시 고른다. 이름이 딱 맞지 않아도 그 방법을 이 일에 옮겨 쓸 수 있으면 고른다.\n답은 스킬 이름만 한 줄에 하나씩.\n\n[할 일]\n${job.title}\n${job.task.slice(0, 1500)}\n\n[스킬 목록]\n${skillList(lib)}`;
+// AI가 못 고르면 할 일의 낱말이 가장 많이 겹치는 스킬 하나. 스킬 없이는 시작하지 않는다.
+function nearest(lib, job) {
+  const words = [...new Set((job.title + ' ' + job.task).match(/[가-힣]{2,}|[A-Za-z]{4,}/g) || [])].map(w => w.toLowerCase().slice(0, /[가-힣]/.test(w) ? 2 : 9));
+  const score = ([n, s]) => { const d = (n + ' ' + s.desc).toLowerCase(); return new Set(words.filter(w => d.includes(w))).size; };
+  return Object.entries(lib.skills).sort((a, b) => score(b) - score(a)).slice(0, 1).map(x => x[0]);
+}
 const readPick = (lib, text) => [...new Set(text.split('\n').map(l => l.replace(/^[\s\-*\d.)`]+|[`*:].*$/g, '').trim()).filter(n => Object.hasOwn(lib.skills, n)))].slice(0, 3);
 
 function brief(lib, job, names, ai, role = roleOf(job)) {
@@ -26,4 +32,4 @@ function proof(lib, names, text) {
   }
   return out;
 }
-module.exports = { brief, pickPrompt, readPick, proof, PROOF, roleOf, BIG };
+module.exports = { nearest, brief, pickPrompt, readPick, proof, PROOF, roleOf, BIG };

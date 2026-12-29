@@ -73,8 +73,10 @@ const BANNED = /\bprocess\b|CHECK_OK|globalThis|child_process|require\(\s*['"](?
 // 시험이 없는 글: 한국어로 쓰라는데 영어로 쓴 것, 너무 짧은 것은 기계가 먼저 거른다. lang: 'en'이면 한국어 검사는 뺀다.
 function checkText(job, out) {
   const t = Object.values(out).join('\n'), ko = (t.match(/[가-힣]/g) || []).length, en = (t.match(/[A-Za-z]/g) || []).length;
-  if (t.trim().length < (job.min_chars || 300)) return { ok: false, log: '너무 짧음' };
-  if (job.lang !== 'en' && ko < en) return { ok: false, log: '한국어로 써야 할 칸을 영어로 씀. 영어를 내라고 한 칸만 영어로' };
+  if (t.trim().length < (job.min_chars || 300)) return { ok: false, why: '짧음', log: '너무 짧음' };
+  if (/[\u4e00-\u9fff\u3040-\u30ff]/.test(t)) return { ok: false, why: '한자 섞임', log: '한자나 일본 글자가 섞임. 쉬운 한국어로 바꾼다' };
+  if (/\(\?\)/.test(t)) return { ok: false, why: '덜 쓴 곳', log: '"(?)"처럼 정하지 않고 넘어간 곳이 있음. 하나로 정해서 쓴다' };
+  if (job.lang !== 'en' && ko * 3 < en) return { ok: false, why: '영어가 많음', log: '한국어로 써야 할 칸을 영어로 씀. 영어를 내라고 한 칸만 영어로' };
   return { ok: true, log: '자동 시험 없음(초안)' };
 }
 
@@ -125,8 +127,8 @@ async function doJob(job, context, no, ask = askChain, runCheck = check, { lib =
   let fb = '', last = null, names = [], ready = null, chain = CHAIN[job.role] || CHAIN.code;
   if (lib) {                                               // 스킬 고르기: 목록을 먼저 읽고 맞는 것만. 고른 것은 남겨서 다음 AI도 같은 것을 읽는다
     names = carry.skills || (job.skills || []).filter(n => Object.hasOwn(lib.skills, n)).slice(0, 3);
-    if (!carry.skills && !names.length) { const p = await ask(['gptoss', 'geminiflash', 'qwen', 'nvidia'], B.pickPrompt(lib, job), new Set(), no, undefined, 30000, dead); names = p.text ? B.readPick(lib, p.text) : []; if (p.text) carry.skills = names; }
-    else carry.skills = names;
+    if (!carry.skills && !names.length) { const p = await ask(['gptoss', 'geminiflash', 'qwen', 'nvidia'], B.pickPrompt(lib, job), new Set(), no, undefined, 30000, dead); names = p.text ? B.readPick(lib, p.text) : []; if (!names.length) names = B.nearest(lib, job); }
+    carry.skills = names;
     save(); say(`${no}번: 지침, 역할 글, 스킬 ${names.length}개를 읽고 시작`);
   }
   const over = r => { carry.makers = r.status === 'done' ? [] : r.ai ? r.ai.split('+') : [...makers]; if (r.files) carry.last = { files: r.files, log: r.log, review: r.review, checked: r.checked, ...(r.status === 'unreviewed' && { ai: r.ai, model: r.model, used: r.used, pending: true }) }; if (r.status === 'done') for (const k of ['last', 'parts', 'scopes', 'used']) delete carry[k];
@@ -154,15 +156,15 @@ async function doJob(job, context, no, ask = askChain, runCheck = check, { lib =
     if (!ready) makers.add(a.ai);
     const out = a.out || parseFiles(a.text, job.outputs), miss = job.outputs.filter(n => !out[n]), used = a.used || (lib ? B.proof(lib, names, a.text) : []); ready = null;
     let c = { ok: false, log: '' };
-    if (miss.length) c.log = '빠진 파일: ' + miss.join(', ');
-    else if (names.length && !used.length) c.log = '스킬을 읽고 쓴 기록(===READ===)이 없거나, 따옴표 안이 스킬 글에 없는 문장이다. 스킬 글에서 글자 그대로 옮기고, 그 규칙을 결과에 실제로 쓴다.';
+    if (miss.length) c = { ok: false, why: '파일 빠짐', log: '빠진 파일: ' + miss.join(', ') };
+    else if (names.length && !used.length) c.why = '스킬 쓴 기록 없음', c.log = '스킬을 읽고 쓴 기록(===READ===)이 없거나, 따옴표 안이 스킬 글에 없는 문장이다. 스킬 글에서 글자 그대로 옮기고, 그 규칙을 결과에 실제로 쓴다.';
     else if (Object.entries(out).some(([n, s]) => /\.(c|m)?js$/.test(n) && BANNED.test(s))) c.log = '금지된 기능(파일·인터넷·프로세스)을 썼음';
     else if (!job.check) c = checkText(job, out);   // 글 초안은 검수만. 확정은 Claude나 민님이
     else c = runCheck(job, out);
-    say(`${no}번: ${round}회째 ${a.ai} → 시험 ${c.ok ? (job.check ? '통과' : '없음(초안)') : '실패'}${names.length ? `, 스킬 쓴 기록 ${used.length}개` : ''}`);
+    say(`${no}번: ${round}회째 ${a.ai} → 시험 ${c.ok ? (job.check ? '통과' : '없음(초안)') : '실패' + (c.why ? ` (${c.why})` : '')}${names.length ? `, 스킬 쓴 기록 ${used.length}개` : ''}`);
     last = { ai: a.ai, model: a.model, files: out, log: c.log, checked: c.ok, round, used };
     if (!c.ok) { fb = `\n\n[직전 답이 시험에서 떨어짐. 고쳐서 파일 전체를 다시]\n${show(out)}\n[시험 결과]\n${c.log}`; continue; }
-    const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), ai => `${B.brief(lib, job, names, ai, 'review')}너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 조건(개수, 칸, 언어, 길이, 금지)을 하나씩 결과와 맞춰 본다. 하나라도 어겼거나, 틀린 사실을 맞다고 썼거나, 서로 비슷한 항목이 있거나, 이야기의 앞뒤가 안 맞으면 불합격.'} 취향 문제로 떨어뜨리지 않는다.\n${job.check ? '첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.' : '먼저 조건마다 "조건 - 지킴/어김 - 근거"를 한 줄씩 쓰고, 맨 마지막 줄에 "합격" 또는 "불합격"만 쓴다.'}\n\n[할 일]\n${job.task}\n\n[결과]\n${show(out, 1e6)}`, new Set(), no, undefined, 30000, dead);
+    const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), ai => `${B.brief(lib, job, names, ai, 'review')}너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 조건(개수, 칸, 언어, 길이, 금지)을 하나씩 결과와 맞춰 본다. 하나라도 어겼거나, 틀린 사실을 맞다고 썼거나, 서로 비슷한 항목이 있거나, 이야기의 앞뒤가 안 맞거나, 까닭 없이 일어나는 일이나 뜻 모를 문장이 있으면 불합격. 그런 문장을 찾으면 그대로 옮겨 적는다.'} 취향 문제로 떨어뜨리지 않는다.\n${job.check ? '첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.' : '먼저 조건마다 "조건 - 지킴/어김 - 근거"를 한 줄씩 쓰고, 맨 마지막 줄에 "합격" 또는 "불합격"만 쓴다.'}\n\n[할 일]\n${job.task}\n\n[결과]\n${show(out, 1e6)}`, new Set(), no, undefined, 30000, dead);
     last.reviewer = rv.ai || null; last.review = rv.text || '검수할 AI가 모두 막힘';
     const pass = passed(last.review, !job.check);
     last.draft = !job.check;
