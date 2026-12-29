@@ -9,7 +9,8 @@
     "whatif_ko"
    ],
    "uploadpost_user": "beatmachine",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "expect_id": "UC-XphmX5NE_ZCUCFMv2vmBg"
   },
   {
    "key": "blocksull",
@@ -18,7 +19,8 @@
     "blocksull"
    ],
    "uploadpost_user": "blocksull",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "expect_id": "UCgCQ_YBSfEhaqYuwoAJ3HJQ"
   },
   {
    "key": "beatscience",
@@ -28,7 +30,8 @@
    ],
    "uploadpost_user": "beatscience",
    "lang": "en",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "expect_id": "UC2FKqGR4lFhu3boTSADdLFw"
   },
   {
    "key": "bodyscience",
@@ -37,7 +40,8 @@
     "body"
    ],
    "uploadpost_user": "bodyscience",
-   "cross_platforms": []
+   "cross_platforms": [],
+   "expect_id": "UCAyrKjbZOfGf5FqhlDs04uw"
   },
   {
    "key": "kstory",
@@ -49,6 +53,33 @@
    "lang": "ko",
    "cross_platforms": [],
    "channel_id": "UCoLt2P-hIgVm2scoKcFt-hA",
+   "pending": true
+  },
+  {
+   "key": "longform",
+   "name": "롱폼 채널 (이름 임시)",
+   "sources": [],
+   "uploadpost_user": "longform",
+   "lang": "ko",
+   "cross_platforms": [],
+   "pending": true
+  },
+  {
+   "key": "horror",
+   "name": "공포 채널 (이름 임시)",
+   "sources": [],
+   "uploadpost_user": "horror",
+   "lang": "ko",
+   "cross_platforms": [],
+   "pending": true
+  },
+  {
+   "key": "clouder",
+   "name": "클라우더 (이름 임시)",
+   "sources": [],
+   "uploadpost_user": "clouder",
+   "lang": "ko",
+   "cross_platforms": [],
    "pending": true
   },
   {
@@ -85,5 +116,16 @@
    "pending": true
   }
  ],
- "_note_cross": "cross_platforms: 유튜브에 올린 영상을 같이 올릴 곳(tiktok, instagram). Upload-Post 대시보드에서 그 채널 이름(uploadpost_user)에 틱톡·인스타 계정을 연결한 뒤에만 넣기. 비어 있으면 유튜브만."
+ "_note_cross": "cross_platforms: 유튜브에 올린 영상을 같이 올릴 곳(tiktok, instagram). Upload-Post 대시보드에서 그 채널 이름(uploadpost_user)에 틱톡·인스타 계정을 연결한 뒤에만 넣기. 비어 있으면 유튜브만.",
+ "_note_expect": "expect_id: 연결할 때 다른 유튜브 채널을 고르면 저장하지 않으려고 적어 둔 채널 ID. 올리기 단추의 동작에는 쓰지 않아요.",
+ "connect_order": [
+  "kstory",
+  "beatmachine",
+  "blocksull",
+  "beatscience",
+  "bodyscience",
+  "longform",
+  "horror",
+  "clouder"
+ ]
 }

@@ -18,7 +18,7 @@ let D = null;          // dashboard.json
 let SERVICES = [], PCT = {};  // PCT: jarvis/pc_tasks.json (폰 → PC 원격 대기열)     // data/services.json — 더보기 '모든 서비스'
 let bizFilter = "all";
 let handoffFilter = "all", uploadFilter = "all", uploadChannel = "all";
-let UPQ = { items: [] }, UPCH = [], UPCHSTATUS = {};
+let UPQ = { items: [] }, UPCH = [], UPORDER = [], UPCHSTATUS = {};
 const UP_PENDING = new Map();
 let REFRESH_ERRORS = [], HANDOFF = null, refreshSeq = 0, PC_READ_FAILED = false;  // data/upload_queue.json · data/upload_channels.json (영상 올리기 대기열)
 
@@ -168,7 +168,7 @@ async function load(silent) {
     ["서비스", read("data/services.json", Array.isArray), x => { SERVICES = x; }],
     ["PC 작업", read("jarvis/pc_tasks.json", x => x && typeof x === "object"), x => { PCT = x; }],
     ["영상 대기열", read("data/upload_queue.json", x => x && Array.isArray(x.items)), x => { UPQ = x; }],
-    ["채널 목록", read("data/upload_channels.json", x => x && Array.isArray(x.channels)), x => { UPCH = x.channels; }],
+    ["채널 목록", read("data/upload_channels.json", x => x && Array.isArray(x.channels)), x => { UPCH = x.channels; UPORDER = x.connect_order || []; }],
     ["채널 연결 상태", read("data/upload_channel_status.json", x => x && typeof x === "object" && !Array.isArray(x)), x => { UPCHSTATUS = x; }],
     ["AI 인계", fetchHandoff(), x => { HANDOFF = x; }]
   ];
@@ -405,7 +405,7 @@ function viewHome() {
   ].join("");
   const big = (attr, icon, t, m) => `<button class="bigbtn" ${attr}><span class="ico">${I(icon)}</span><span class="action-txt"><b>${t}</b><small>${m}</small></span>${I("chev", "action-arrow")}</button>`;
   return `<div class="home-heading"><div><h1 class="page">오늘 자비스</h1><p class="sub">${now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" })} · ${ago(D.updated)} 갱신</p></div><button class="btn ghost small home-refresh" data-reload="1">${I("refresh")} 갱신</button></div>
-  <div id="runbox">${runCard()}</div>
+  ${connectCard(true)}<div id="runbox">${runCard()}</div>
   <div class="card status-card home-status"><span class="dot big ${errs || failed || handoffIssues ? "bad" : REFRESH_ERRORS.length ? "warn" : conn ? "" : "warn"}"></span>
     <div class="grow"><b>${errs || failed || handoffIssues || REFRESH_ERRORS.length ? "확인이 필요한 작업이 있어요" : conn ? "현재 기록에 오류가 없어요" : "AI 키를 연결해 주세요"}</b><span>AI ${conn}개 연결 기록 · 오늘 비용 ${usd(b.today)} / ${usd(b.daily)}</span></div>
     <a class="status-link" href="#ai" aria-label="AI 연결 상세 보기">${I("chev")}</a></div>
@@ -846,7 +846,7 @@ function growthSnapshot() {
 }
 
 function viewUpload() {
-  return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${upQueueBlock()}${growthSnapshot()}`;
+  return `<h1 class="page">영상 올리기</h1><p class="sub">영상마다 확인하고 '올리기'를 눌러야만 올라가요</p>${connectCard()}${upQueueBlock()}${growthSnapshot()}`;
 }
 /* ───────── 화면: 영상 확인 ───────── */
 function viewVideos() {  // 대기열은 대시보드와 별도로 조회
@@ -966,7 +966,7 @@ function upQueueBlock() {
 function upSheet(id) {
   const it = upItem(id); if (!it) return "<h3>영상을 찾지 못했어요</h3>";
   const def = it.channel || upDefaultCh(it);
-  const chBtns = UPCH.map((c) => { const l = upLinked(c.key);
+  const chBtns = UPCH.filter((c) => (c.sources || []).length || upLinked(c.key) === true).map((c) => { const l = upLinked(c.key);
     return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
   return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
@@ -1074,9 +1074,105 @@ async function ytcFinish() {
 }
 document.addEventListener("click", (e) => {
   const y = e.target.closest("[data-ytc]"); if (y) { e.preventDefault(); return ytcStart(y.dataset.ytc); }
-  if (e.target.closest("[data-ytcresume]")) { const P = ytcGet(); return P && P.url ? openSheet(ytcCodeSheet(P)) : null; }
+  if (e.target.closest("[data-callopen]")) { e.preventDefault(); return callOpen(); }
+  if (e.target.closest("[data-callstart]")) return callStep();
+  if (e.target.closest("[data-callreset]")) { callSet(null); ytcSet(null); return openSheet(callIntro()); }
+  if (e.target.closest("[data-callskip]")) { const A = callGet(), k = callNext(A); if (k) A.skip.push(k); callSet(A); ytcSet(null); return callStep(); }
+  if (e.target.closest("[data-callpaste]")) { navigator.clipboard?.readText?.().then((t) => { const b = $("#callCode"); if (b) { b.value = t; callFinish(); } }).catch(() => toast("칸을 길게 눌러 붙여넣어 주세요")); return; }
+  if (e.target.closest("[data-ytcresume]")) { const P = ytcGet(); if (P && P.all) return callStep(); return P && P.url ? openSheet(ytcCodeSheet(P)) : null; }
   if (e.target.id === "ytcFinish") return ytcFinish();
 });
+/* ───────── 채널 한 번에 연결: 위의 '폰으로 연결'을 채널 순서대로 이어 붙인 것. 구글 주소는 처음 한 번만 만들고, 다음 채널은 폰에서 바로 이어짐 ───────── */
+const callGet = () => { let a = null; try { a = JSON.parse(store.get("ytcall") || "null"); } catch { /* 새로 시작 */ } return { url: "", done: {}, skip: [], ...(a || {}) }; };
+const callSet = (a) => store.set("ytcall", a ? JSON.stringify(a) : "");
+const callList = () => (UPORDER.length ? UPORDER : UPCH.map((c) => c.key)).filter((k) => UPCH.some((c) => c.key === k));
+const callNext = (A) => callList().find((k) => !A.done[k] && !A.skip.includes(k));
+const callOk = (k) => (UPCHSTATUS[k] || {}).connected === true;
+function connectCard(home) {
+  const L = callList(); if (!L.length) return "";
+  const A = callGet(), left = L.filter((k) => !A.done[k] && !callOk(k)), going = Object.keys(A.done).length + A.skip.length > 0 && callNext(A);
+  if (home && !left.length) return "";
+  return `<div class="card${left.length ? " alert" : ""}"><b>${left.length ? `연결 안 된 채널 ${left.length}개` : "채널이 모두 연결돼 있어요"}</b>
+    <div class="m wrap">${left.length ? esc(left.map(chName).join(", ")) : "끊기면 여기서 다시 이어요"}</div>
+    <button class="btn" data-callopen="1" style="width:100%;margin-top:10px">${going ? "채널 연결 이어서 하기" : "채널 한 번에 연결"}</button></div>`;
+}
+const callRows = (A, cur) => `<div class="card">${callList().map((k) => { const d = A.done[k];
+  return `<div class="row" style="padding:6px 0"><span class="dot ${d ? "" : k === cur ? "warn" : callOk(k) ? "" : "bad"}"></span><div class="grow"><div class="t">${k === cur ? "<b>" : ""}${esc(chName(k))}${k === cur ? "</b>" : ""}</div>
+    <div class="m">${d ? `이번에 연결함 · ${esc(d.title)}` : k === cur ? "지금 할 차례" : A.skip.includes(k) ? "건너뜀" : callOk(k) ? "연결돼 있음 · 다시 이으면 새로 시작돼요" : "남음"}</div></div></div>`; }).join("")}</div>`;
+const callIntro = () => { const A = callGet();
+  return `<h3>채널 한 번에 연결</h3>
+  <div class="card alert"><b>먼저 구글에서 '앱 게시'</b><div class="m wrap">구글 앱이 '테스트' 상태면 연결이 7일마다 끊겨요. 아래를 열어 '앱 게시'를 누르고 돌아오세요. '프로덕션'이라고 보이면 이미 된 거예요.</div>
+    <a class="btn ghost" href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener" style="width:100%;margin-top:10px">구글 앱 게시 화면 열기</a></div>
+  ${callRows(A, callNext(A))}
+  <button class="btn" data-callstart="1" style="width:100%">${Object.keys(A.done).length ? "이어서 연결" : "연결 시작"}</button>
+  ${Object.keys(A.done).length + A.skip.length ? `<button class="btn ghost" data-callreset="1" style="width:100%;margin-top:8px">처음부터 다시</button>` : ""}
+  <p class="note">채널 하나가 끝나면 다음 채널로 저절로 넘어가요. 중간에 닫아도 이어서 할 수 있어요.</p>`; };
+const callSheet = (P, A, err) => { const L = callList();
+  return `<h3>${L.indexOf(P.ch) + 1}/${L.length} · ${esc(chName(P.ch))}</h3>
+  ${err ? `<div class="card alert"><b>저장하지 않았어요</b><div class="m wrap">${esc(err)}</div></div>` : ""}
+  <a class="btn" href="${esc(P.url)}" target="_blank" rel="noopener" style="width:100%">① 구글에서 ${esc(chName(P.ch))} 고르고 허용</a>
+  <p class="note">'확인되지 않은 앱'이 나오면 '고급' → '이동'. 마지막에 '사이트에 연결할 수 없음'이 떠야 정상이에요. 그 화면의 <b>주소를 전체 복사</b>해서 돌아오세요.</p>
+  <button class="btn" data-callpaste="1" style="width:100%">② 복사한 주소 붙여넣기</button>
+  <div class="field"><textarea id="callCode" rows="2" placeholder="단추가 안 되면 여기를 길게 눌러 붙여넣기"></textarea></div>
+  <button class="btn ghost" data-callskip="1" style="width:100%">이 채널은 건너뛰기</button>
+  ${callRows(A, P.ch)}`; };
+async function callOpen() {
+  if (!token()) return openSheet(noTokenSheet(""));
+  openSheet(callIntro());
+}
+async function callStep(err) {
+  const A = callGet(), ch = callNext(A);
+  if (!ch) { ytcSet(null); return openSheet(callDone(A)); }
+  try {
+    await loadJs("vendor/nacl-fast.min.js"); await loadJs("vendor/blake2b.js");
+    let P = ytcGet();
+    if (P && P.all && P.ch === ch && P.url && !err) return openSheet(callSheet(P, A));   // 구글 화면에 다녀온 사이 앱이 새로 떠도 그대로 이어짐
+    if (!A.url) {
+      openSheet(ytcWaitSheet("키 넣을 권한 확인 중"));
+      await refreshSecrets();
+      if (SECRETS === null) return openSheet(secretPermSheet());
+      openSheet(ytcWaitSheet("구글 로그인 주소 만드는 중 (처음 한 번만)"));
+    }
+    const kp = nacl.box.keyPair();
+    P = { all: true, ch, req: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), pk: b64e(kp.publicKey), sk: b64e(kp.secretKey) };
+    if (!A.url) {
+      const r = await ytcRun("start", P);
+      if (!r.ok) return openSheet(`<h3>연결 준비 실패</h3><p class="note">${esc(r.error || "")}</p>`);
+      A.url = sealOpen(r.sealed, P.pk, P.sk).url; callSet(A);
+    }
+    const u = new URL(A.url); u.searchParams.set("state", P.req); P.url = u.toString(); ytcSet(P);
+    openSheet(callSheet(P, A, err));
+  } catch (e) { callFail(e); }
+}
+const callFail = (e) => { const c = String(e.message).slice(0, 3);
+  openSheet(/^(401|403|404)$/.test(c) ? tokenFixSheet(c) : `<h3>잠시 후 다시 해 주세요</h3><p class="note">${esc(e.message)}</p><button class="btn" data-callopen="1" style="width:100%">채널 연결 이어서 하기</button>`); };
+let CALLBUSY = false;
+async function callFinish() {
+  const P = ytcGet(); if (CALLBUSY || !P || !P.all || !P.url) return;
+  const txt = (($("#callCode") || {}).value || "").trim(), m = /[?&]code=([^&#\s]+)/.exec(txt), st = /[?&]state=([^&#\s]+)/.exec(txt);
+  if (!m) return toast(/error=access_denied/.test(txt) ? "구글에서 '허용'을 눌러야 해요. ①을 다시 눌러 주세요" : "'code=' 가 들어 있는 주소 전체를 복사해 주세요");
+  if (st && decodeURIComponent(st[1]) !== P.req) return toast("앞 채널에서 쓴 주소예요. 이번 채널에서 새로 복사해 주세요");
+  CALLBUSY = true;
+  try {
+    openSheet(ytcWaitSheet(`${chName(P.ch)} 저장하는 중`));
+    await loadJs("vendor/nacl-fast.min.js"); await loadJs("vendor/blake2b.js");
+    const r = await ytcRun("finish", P, decodeURIComponent(m[1]));
+    if (!r.ok) { ytcSet(null); CALLBUSY = false; return callStep(r.error || "다시 해 주세요"); }
+    const v = sealOpen(r.sealed, P.pk, P.sk), A = callGet();
+    const dup = Object.keys(A.done).find((k) => k !== P.ch && A.done[k].id === v.channel_id);
+    if (dup) { ytcSet(null); CALLBUSY = false; return callStep(`고른 채널 '${v.channel_title}'은 방금 '${chName(dup)}'에 연결한 채널이에요. 다른 채널을 골라 주세요`); }
+    await putSecret("YT_REFRESH_" + P.ch.toUpperCase(), v.refresh_token);
+    A.done[P.ch] = { title: v.channel_title || "", id: v.channel_id || "" }; callSet(A); ytcSet(null);
+    gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { action: "check" } }) }).catch(() => {});   // 읽기만 하는 연결 확인
+    toast(`${chName(P.ch)} 연결됨 · ${v.channel_title}`);
+    CALLBUSY = false; return callStep();
+  } catch (e) { CALLBUSY = false; const c = String(e.message).slice(0, 3); if (c === "403" || c === "404") openSheet(secretPermSheet()); else callFail(e); }
+}
+const callDone = (A) => `<h3>${Object.keys(A.done).length}개 채널을 연결했어요</h3>${callRows(A, "")}
+  <p class="note">채널 이름이 다르면 '처음부터 다시'로 맞는 채널을 골라 주세요. 연결만 했고 영상은 올리지 않았어요.</p>
+  <button class="btn" data-go="#upload" style="width:100%">영상 올리기로 가기</button>
+  <button class="btn ghost" data-callreset="1" style="width:100%;margin-top:8px">처음부터 다시</button>`;
+document.addEventListener("input", (e) => { if (e.target.id === "callCode" && /[?&]code=/.test(e.target.value)) callFinish(); });
 async function upGo(id) {
   const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
   if (!it || !ch) return toast("채널을 골라 주세요");

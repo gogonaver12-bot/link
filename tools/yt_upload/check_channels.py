@@ -59,8 +59,11 @@ def main():
         if c.get("pending") and not os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", c["key"].upper()), "").strip():
             continue  # 아직 연결 전인 채널은 조용히 건너뜀(키가 생기면 그때부터 확인)
         st = check(c["key"])
-        if st.get("connected") and c.get("channel_id") and st.get("channel_id") != c["channel_id"]:
+        if st.get("connected") and (c.get("channel_id") or c.get("expect_id")) and st.get("channel_id") != (c.get("channel_id") or c["expect_id"]):
             st = {"connected": False, "error": f"다른 유튜브 채널({st.get('channel_title', '')})에 연결됐어요 — 연결 파일을 다시 실행해 맞는 채널을 골라 주세요"}
+        dup = next((k for k, v in out.items() if v.get("connected") and v.get("channel_id") == st.get("channel_id")), "") if st.get("connected") else ""
+        if dup:
+            st = {"connected": False, "error": f"'{st.get('channel_title', '')}' 채널은 이미 다른 자리({dup})에 연결돼 있어요 — 맞는 채널로 다시 연결해 주세요"}
         out[c["key"]] = {**st, "checked_at": now}
         print(c["key"], ("✅ " + out[c["key"]].get("channel_title", "") + (" · 올리기 권한 있음" if out[c["key"]].get("can_upload") else " · 올리기 권한 없음")) if out[c["key"]]["connected"] else "⚠️ " + out[c["key"]]["error"])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -69,12 +69,26 @@ def channel_title(access):
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             items = json.loads(r.read()).get("items", [])
-            return items[0]["snippet"]["title"] if items else ""
+            return (items[0]["snippet"]["title"], items[0]["id"]) if items else ("", "")
     except Exception:
-        return ""
+        return "", ""
 
 
-def run(step, channel, pk, req, code, cid, sec, exchange=post, title=channel_title):
+def wrong_channel(key, title, cid, root=ROOT):
+    """고른 유튜브 채널이 이 자리에 맞는지. 맞으면 빈 글, 아니면 이유. 새 채널처럼 ID를 모르면 다른 자리와 겹치는지만 본다."""
+    read = lambda n: json.loads((root / "data" / n).read_text(encoding="utf-8")) if (root / "data" / n).exists() else {}
+    chs, st = read("upload_channels.json").get("channels", []), read("upload_channel_status.json")
+    ids = {c["key"]: c.get("channel_id") or c.get("expect_id") or st.get(c["key"], {}).get("channel_id", "") for c in chs}
+    name = {c["key"]: re.sub(r"\s*\(.*\)\s*$", "", c["name"]) for c in chs}
+    if not cid:
+        return "어느 유튜브 채널인지 확인하지 못해 저장하지 않았어요. 유튜브 채널이 있는 계정인지 보고 다시 해 주세요"
+    if ids.get(key) and ids[key] != cid:
+        return f"고른 채널이 '{title}'이에요. '{name.get(key, key)}' 채널이 아니라서 저장하지 않았어요"
+    dup = next((k for k, v in ids.items() if v == cid and k != key), "")
+    return f"고른 채널 '{title}'은 이미 '{name[dup]}' 자리에 쓰는 채널이라 저장하지 않았어요" if dup else ""
+
+
+def run(step, channel, pk, req, code, cid, sec, exchange=post, title=channel_title, wrong=wrong_channel):
     rec = {"req": req, "channel": channel, "step": step, "at": now(), "ok": False}
     if not cid or not sec:
         rec["error"] = "자비스 구글 앱 키(GOOGLE_OAUTH_CLIENT_ID/SECRET)가 Secrets에 없어요"
@@ -97,8 +111,12 @@ def run(step, channel, pk, req, code, cid, sec, exchange=post, title=channel_tit
         else:
             rec["error"] = f"구글 연결 실패 ({str(why)[:120]})"
         return rec
-    t = title(j.get("access_token", "")) if j.get("access_token") else ""
-    rec.update(ok=True, channel_title=t, sealed=seal(pk, {"refresh_token": j["refresh_token"], "channel_title": t}))
+    t, yid = title(j.get("access_token", "")) if j.get("access_token") else ("", "")
+    bad = wrong(channel, t, yid)
+    if bad:
+        rec.update(error=bad, wrong_channel=True)
+        return rec
+    rec.update(ok=True, channel_title=t, channel_id=yid, sealed=seal(pk, {"refresh_token": j["refresh_token"], "channel_title": t, "channel_id": yid}))
     return rec
 
 

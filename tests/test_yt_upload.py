@@ -90,7 +90,7 @@ def test_connect_start_and_finish(monkeypatch):
         calls.append(data)
         return 200, {"refresh_token": "1//rt", "access_token": "at"}
     r = cn.run("finish", "beatscience", "pk", "c123456", "http://localhost/?code=4/0Xyz-abcdefg&scope=x", "cid.apps", "sec",
-               exchange=fake_post, title=lambda a: "Bit science")
+               exchange=fake_post, title=lambda a: ("Bit science", "UC2FKqGR4lFhu3boTSADdLFw"))
     assert r["ok"] and r["channel_title"] == "Bit science" and "1//rt" in r["sealed"] and "1//rt" not in json.dumps({k: v for k, v in r.items() if k != "sealed"})
     assert calls[0]["code"] == "4/0Xyz-abcdefg" and calls[0]["redirect_uri"] == "http://localhost"
     r = cn.run("finish", "beatscience", "pk", "c123456", "4/0Xyz-abcdefg", "cid", "sec", exchange=lambda *a, **k: (400, {"error": "invalid_grant"}))
@@ -168,3 +168,23 @@ def test_private_stops_before_upload(tmp_path, monkeypatch, kw):
 def test_private_but_public_answer_is_an_error(tmp_path, monkeypatch):
     it, sent, stop = private_run(tmp_path, monkeypatch, ["--privacy", "private"], back="public")
     assert it["status"] == "uploaded" and it["yt_privacy"] == "public" and "멈춰" in stop
+
+
+def test_connect_refuses_other_channels(monkeypatch):
+    """다른 채널을 고르면 열쇠를 돌려주지 않는다. 새 채널은 ID를 몰라도 되지만 다른 자리와 겹치면 안 된다."""
+    cn = load("connect")
+    monkeypatch.setattr(cn, "seal", lambda pk, obj: "SEALED:" + json.dumps(obj))
+    go = lambda ch, who: cn.run("finish", ch, "pk", "c123456", "4/0Xyz-abcdefg", "cid", "sec", exchange=lambda *a, **k: (200, {"refresh_token": "1//rt", "access_token": "at"}), title=lambda a: who)
+    sw = "UCoLt2P-hIgVm2scoKcFt-hA"
+    assert go("kstory", ("스위치극장", sw))["ok"] and go("horror", ("새 채널", "UCnew"))["ok"]
+    for ch, who in (("kstory", ("Bit science", "UC2FKqGR4lFhu3boTSADdLFw")), ("horror", ("스위치극장", sw)), ("horror", ("", "")), ("blocksull", ("몸", "UCAyrKjbZOfGf5FqhlDs04uw"))):
+        r = go(ch, who)
+        assert not r["ok"] and "sealed" not in r and "저장하지 않았어요" in r["error"]
+
+
+def test_connect_order_and_secrets():
+    d = json.loads((ROOT / "data" / "upload_channels.json").read_text(encoding="utf-8"))
+    wf = (ROOT / ".github/workflows/yt-upload.yml").read_text(encoding="utf-8")
+    keys = [c["key"] for c in d["channels"]]
+    assert d["connect_order"][0] == "kstory" and len(d["connect_order"]) == 8 and set(d["connect_order"]) <= set(keys)
+    assert all(wf.count("YT_REFRESH_" + k.upper() + ":") == 3 for k in d["connect_order"])
