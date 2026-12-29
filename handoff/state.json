@@ -147,7 +147,10 @@
   "ex-ping": {
    "tries": 0,
    "status": "todo",
-   "rev": 1798534723115
+   "rev": 1798534723115,
+   "ai": null,
+   "reviewer": null,
+   "at": "2026-12-29T09:18:20.900Z"
   }
  }
 }
