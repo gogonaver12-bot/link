@@ -4,34 +4,34 @@
  "signal_at": "2026-12-29T08:17:40.000Z",
  "usage": {
   "qwen": {
-   "stuck": 0,
-   "at": "2026-12-29T08:00:59.201Z",
-   "left": 0.75
+   "stuck": 1,
+   "at": "2026-12-29T19:06:48.959Z",
+   "left": 0.92
   },
   "gptoss": {
    "stuck": 0,
-   "at": "2026-12-29T15:21:13.112Z",
-   "left": 0.7
+   "at": "2026-12-29T19:03:23.899Z",
+   "left": 0.84
   },
   "gemini": {
    "stuck": 22,
    "at": "2026-12-29T08:41:07.381Z"
   },
   "nvidia": {
-   "stuck": 0,
-   "at": "2026-12-29T08:18:20.766Z"
+   "stuck": 2,
+   "at": "2026-12-29T19:10:09.276Z"
   },
   "geminiflash": {
-   "stuck": 1,
-   "at": "2026-12-29T08:14:18.793Z"
+   "stuck": 0,
+   "at": "2026-12-29T19:10:58.024Z"
   },
   "gemini4": {
    "stuck": 2,
-   "at": "2026-12-29T12:32:01.005Z"
+   "at": "2026-12-29T19:06:27.726Z"
   },
   "nemotron": {
    "stuck": 0,
-   "at": "2026-12-29T15:26:22.736Z"
+   "at": "2026-12-29T19:13:02.143Z"
   },
   "gemini3": {
    "stuck": 2,
@@ -132,12 +132,18 @@
   "w-r1": {
    "tries": 0,
    "status": "todo",
-   "repeat": 3
+   "repeat": 2,
+   "ai": "geminiflash",
+   "reviewer": "nemotron",
+   "at": "2026-12-29T19:13:02.150Z"
   },
   "w-r2": {
    "tries": 0,
    "status": "todo",
-   "repeat": 3
+   "repeat": 3,
+   "ai": null,
+   "reviewer": null,
+   "at": "2026-12-29T19:06:27.741Z"
   },
   "bs-long": {
    "tries": 1,
