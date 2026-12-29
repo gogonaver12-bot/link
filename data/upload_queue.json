@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:00:52+00:00",
+ "updated": "2026-12-29T09:00:59+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -90,30 +90,6 @@
     "감동",
     "반전",
     "NPC",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story21_unknown_friend",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story21_unknown_friend.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story21_unknown_friend.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story21_unknown_friend.jpg",
-   "title": "친구 목록에 모르는 이름이 생긴 날｜로블록스 스토리",
-   "description": "자고 일어나니 친구 목록에 모르는 이름이 있었다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "공포",
-    "미스터리",
-    "괴담",
     "shorts"
    ],
    "made_for_kids": false,
@@ -4198,6 +4174,37 @@
     "at": "2026-12-27T02:51:43+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story21_unknown_friend",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story21_unknown_friend.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story21_unknown_friend.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story21_unknown_friend.jpg",
+   "title": "친구 목록에 모르는 이름이 생긴 날｜로블록스 스토리",
+   "description": "자고 일어나니 친구 목록에 모르는 이름이 있었다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "공포",
+    "미스터리",
+    "괴담",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "attempted_at": "2026-12-29T09:00:57+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-29T09:00:59+00:00",
+   "method": "google",
+   "youtube_id": "Fe9WSOfnGjg",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/Fe9WSOfnGjg"
   },
   {
    "id": "bs-story22_lv1_boss",
