@@ -1,5 +1,5 @@
 {
- "beat": "2026-12-29T12:13:16.054Z",
+ "beat": "2026-12-29T12:19:22.854Z",
  "limit_until": "2026-12-28T18:39:24.000Z",
  "signal_at": "2026-12-29T08:17:40.000Z",
  "usage": {
@@ -170,7 +170,7 @@
   },
   "ex-three": {
    "tries": 0,
-   "status": "todo",
+   "status": "taken",
    "rev": 1798542526535,
    "ai": null,
    "reviewer": null,
