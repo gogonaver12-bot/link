@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T02:07:03+00:00",
+ "updated": "2026-12-29T04:56:15+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -944,6 +944,31 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-24T03:43:12+00:00"
+  },
+  {
+   "id": "body-bs22_scab",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs22_scab/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs22_scab/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs22_scab/thumb.jpg",
+   "title": "상처에 딱지가 생기는 이유 #쇼츠",
+   "description": "상처에서 뭉친 피의 겉이 마르면 딱지가 돼요. 그 아래에선 새 피부가 자라요.\n\n딱지 밑에선 무슨 일이 벌어질까요? 살짝 베여 피가 나면, 피는 피부 속 손상된 혈관에서 나와요. 혈소판이 상처에 모여 붙어요. 피브린이 실처럼 얽혀 그물을 만들죠. 이 그물이 뭉친 피를 제자리에 붙잡아요. 이렇게 뭉친 피가 출혈을 막아요. 그 피의 겉이 마르면 딱지가 돼요. 딱지는 상처를 덮어 보호해요. 그 아래에선 새 피부가 자라요. 상처 가장자리에서 안쪽으로 자라 들어와요. 피부가 아물면 딱지는 저절로 떨어져요.\n\n출처\n• 피는 피부 속 손상된 혈관에서 나와요.: https://my.clevelandclinic.org/health/body/22879-platelets · https://pmc.ncbi.nlm.nih.gov/articles/PMC3532577/pdf/\n• 이 그물이 뭉친 피를 제자리에 붙잡아요.: https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/how-wounds-heal · https://my.clevelandclinic.org/health/body/22879-platelets\n• 상처 가장자리에서 안쪽으로 자라 들어와요.: https://pmc.ncbi.nlm.nih.gov/articles/PMC3532577/pdf/ · https://pmc.ncbi.nlm.nih.gov/articles/PMC2107509/pdf/\n• 피부가 베이면 피가 날 수 있어요.: https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/how-wounds-heal · https://my.clevelandclinic.org/health/body/scab\n• 혈소판이 상처에 모여 붙어요.: https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/how-wounds-heal · https://my.clevelandclinic.org/health/body/scab\n• 피브린이 실처럼 얽혀 그물을 만들죠.: https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/how-wounds-heal · https://my.clevelandclinic.org/health/body/scab\n• 이렇게 뭉친 피가 출혈을 막아요.: https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/how-wounds-heal · https://medlineplus.gov/ency/patientinstructions/000741.htm\n• 그 피의 겉이 마르면 딱지가 돼요.: https://my.clevelandclinic.org/health/body/scab · https://pmc.ncbi.nlm.nih.gov/articles/PMC3532577/pdf/\n• 딱지는 상처를 덮어 보호해요.: https://my.clevelandclinic.org/health/body/scab · https://medlineplus.gov/ency/patientinstructions/000741.htm\n• 그 아래에선 새 피부가 자라요.: https://my.clevelandclinic.org/health/body/scab · https://pmc.ncbi.nlm.nih.gov/articles/PMC3532577/pdf/\n• 피부가 아물면 딱지는 저절로 떨어져요.: https://my.clevelandclinic.org/health/body/scab · https://pmc.ncbi.nlm.nih.gov/articles/PMC3532577/pdf/\n• 딱지는 몸이 만든 임시 덮개예요.: https://my.clevelandclinic.org/health/body/scab · https://pmc.ncbi.nlm.nih.gov/articles/PMC3532577/pdf/\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#딱지 #인체상식 #과학",
+   "tags": [
+    "딱지",
+    "상처 딱지",
+    "상처 회복",
+    "혈소판",
+    "피브린",
+    "피부",
+    "인체 상식",
+    "과학 상식"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-29T04:56:15+00:00"
   },
   {
    "id": "dp-ep001-heart",
@@ -2704,6 +2729,38 @@
    "added": "2026-12-24T03:42:51+00:00"
   },
   {
+   "id": "bsci-whatif46-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif46/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif46/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif46/thumb.png",
+   "title": "What if Earth had two moons? 9x the tidal pull | What If #46",
+   "description": "Add a twin of our Moon at half the distance: 5x the moonlight when both are full, and 9x our Moon's tidal pull when they line up.\n\n[Our assumption] The second moon has the same size and mass as ours and orbits at half the distance, about 119,000 miles (192,000 km).\n[Orbit] By Kepler's third law it circles Earth in about 9.7 days. Our Moon takes 27.3.\n[Tides] Tidal pull falls with the cube of distance, so half the distance gives 2 × 2 × 2 = 8x. Add our Moon and it is 9x (the Sun is not counted).\n[Eclipses] The twin would look about 1.0° wide and the Sun about 0.5°, so solar eclipses could happen far more often if its orbit is close to the plane of ours.\n[The ending] Know this: computer models find an Earth-like planet could keep at most about two or three Moon-size moons, and only at the right spacing. Half the distance is a tight fit, so the pair might not last. A crash and a ring are one possible ending, not a sure one.\nMoon sizes, distances and water height are not to scale. Simplified for a short video; visuals made with code for explanation.\n\n▶ Next: What If #47: Earth were twice as big\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Moon Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\n• NASA Sun Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\n• NOAA, what causes tides: https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html\n• Discover Magazine, two moons (Neil Comins): https://www.discovermagazine.com/the-sciences/5-ways-life-on-earth-would-be-different-if-we-had-two-moons\n• Moon packing around an Earth-mass planet (MNRAS 2022): https://arxiv.org/abs/2208.03604\n• Tidal evolution of packed moon systems (2026 preprint): https://arxiv.org/abs/2607.14323\n\n#whatifearthhadtwomoons #twomoons #whatif #science #space",
+   "tags": [
+    "what if earth had two moons",
+    "two moons",
+    "second moon",
+    "tides",
+    "solar eclipse",
+    "moon",
+    "what if",
+    "astronomy",
+    "space facts",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-29T04:55:52+00:00"
+  },
+  {
    "id": "bsci-whatif03",
    "source": "whatif_ko",
    "lang": "ko",
@@ -3837,6 +3894,35 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-24T03:42:51+00:00"
+  },
+  {
+   "id": "bsci-whatif46",
+   "source": "whatif_ko",
+   "lang": "ko",
+   "branch": "beatscience-media",
+   "path": "whatif46/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif46/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif46/thumb.png",
+   "title": "달이 두 개라면? 밀물 만드는 힘 9배 | 만약에 #46",
+   "description": "지금 달과 똑같은 달을 절반 거리에 하나 더 놓으면, 둘 다 보름달일 때 달빛은 5배, 한 줄로 설 때 밀물을 만드는 힘(조석력)은 지금 달의 9배가 돼요.\n\n[가정] 두 번째 달은 크기와 질량이 지금 달과 같고, 절반 거리인 약 192,000km에서 돌아요.\n[공전] 케플러 제3법칙으로 계산하면 새 달은 약 9.7일, 지금 달은 27.3일에 지구를 한 바퀴 돌아요.\n[밀물] 조석력은 거리의 세제곱에 반비례해요. 절반 거리면 2×2×2 = 8배, 지금 달까지 더하면 9배예요(태양은 빼고 계산).\n[일식] 새 달은 약 1.0°, 태양은 약 0.5° 넓이로 보여요. 궤도가 지구 공전면에 가까우면 일식이 훨씬 잦아질 수 있어요.\n[끝] 알아 둘 것: 컴퓨터 계산으로는 지구 같은 행성이 달만 한 위성을 많아야 두세 개쯤, 간격이 맞을 때만 붙잡아 둘 수 있어요. 절반 거리는 아슬아슬해서 오래 못 갈 수도 있어요. 충돌과 고리는 가능한 결말 중 하나예요.\n달 크기, 거리, 물 높이는 실제 비율이 아니에요. 짧은 영상을 위해 단순화했어요. 그림은 설명용으로 코드로 만들었어요.\n\n▶ 다음 편: 만약에 #47 지구가 두 배로 커지면? (관련 동영상에 연결)\n\n구독하면 다음 편 알림이 가요.\n\n출처\n• NASA 달 자료: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\n• NASA 태양 자료: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html\n• NOAA 조석 교재: https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html\n• Discover Magazine 달이 두 개라면(닐 코민스): https://www.discovermagazine.com/the-sciences/5-ways-life-on-earth-would-be-different-if-we-had-two-moons\n• 지구만 한 행성의 위성 개수 연구(MNRAS 2022): https://arxiv.org/abs/2208.03604\n• 위성 궤도의 조석 변화 연구(2026 초고): https://arxiv.org/abs/2607.14323\n\n#달이두개라면 #달 #만약에 #과학 #도트",
+   "tags": [
+    "달이 두 개라면",
+    "달",
+    "밀물 썰물",
+    "일식",
+    "만약에",
+    "천문학",
+    "우주",
+    "과학",
+    "지구",
+    "도트",
+    "픽셀아트",
+    "과학쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-29T04:55:52+00:00"
   },
   {
    "id": "bs-ep01_admin",
@@ -5316,13 +5402,22 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-29T02:05:10+00:00",
-   "attempted_at": "2026-12-29T02:07:01+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-29T02:07:03+00:00",
-   "method": "google",
    "youtube_id": "fayqXSutmVY",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/fayqXSutmVY"
+   "youtube_url": "https://youtube.com/shorts/fayqXSutmVY",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-29T02:07:03+00:00",
+   "attempted_at": "2026-12-29T02:07:01+00:00",
+   "stats": {
+    "views": 880,
+    "likes": 9,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 31,
+    "is_short": true,
+    "at": "2026-12-29T04:57:45+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "dp-ep003-keyboard",
