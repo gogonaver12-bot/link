@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:35:56+00:00",
+ "updated": "2026-12-29T20:41:15+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -7235,14 +7235,23 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-24T03:42:51+00:00",
-   "attempted_at": "2026-12-29T20:35:53+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-29T20:35:56+00:00",
-   "method": "google",
    "youtube_id": "6tpnFe7hPJQ",
+   "youtube_url": "https://youtube.com/shorts/6tpnFe7hPJQ",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-29T20:35:56+00:00",
+   "attempted_at": "2026-12-29T20:35:53+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/6tpnFe7hPJQ"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "private",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-29T20:43:59+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif42-en",
@@ -7421,14 +7430,23 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-24T03:42:51+00:00",
-   "attempted_at": "2026-12-29T20:35:54+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-29T20:35:56+00:00",
-   "method": "google",
    "youtube_id": "sFAsJkmpzW8",
+   "youtube_url": "https://youtube.com/shorts/sFAsJkmpzW8",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-29T20:35:56+00:00",
+   "attempted_at": "2026-12-29T20:35:54+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/sFAsJkmpzW8"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "private",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-29T20:43:59+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif01",
