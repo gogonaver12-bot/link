@@ -1,5 +1,5 @@
 {
- "beat": "2026-12-29T07:04:19.240Z",
+ "beat": "2026-12-29T07:04:32.233Z",
  "limit_until": "2026-12-28T18:39:24.000Z",
  "signal_at": "2026-12-28T17:54:28.000Z",
  "jobs": {
@@ -89,6 +89,18 @@
    "tries": 0,
    "status": "todo",
    "repeat": 3
+  },
+  "bs-long": {
+   "tries": 0,
+   "status": "todo"
+  },
+  "bs-titles": {
+   "tries": 0,
+   "status": "todo"
+  },
+  "paper-ep": {
+   "tries": 0,
+   "status": "todo"
   }
  }
 }
