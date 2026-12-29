@@ -137,9 +137,12 @@
    "waits": 4
   },
   "ex-list": {
-   "tries": 0,
-   "status": "todo",
-   "rev": 1798534590242
+   "tries": 1,
+   "status": "done",
+   "rev": 1798534590242,
+   "ai": null,
+   "reviewer": null,
+   "at": "2026-12-29T08:57:08.415Z"
   }
  }
 }
