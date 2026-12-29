@@ -106,3 +106,65 @@ def test_save_queue_merge_keeps_parallel_results():
     m = {i["id"]: i for i in sq.merge(latest, after, "b")["items"]}
     assert m["a"]["status"] == "uploaded" and m["a"]["youtube_id"] == "AAA"  # 다른 실행이 올린 것 지킴
     assert m["b"]["youtube_id"] == "BBB" and "c" in m
+
+
+def private_run(tmp_path, monkeypatch, args, mine="UC1", titles=(), back=None):
+    """가짜 유튜브로 한 편 올려 보고 (올림 뒤 대기열 줄, 보낸 공개 상태들, 종료 신호)를 돌려준다."""
+    up = load("upload")
+    q, c, st = tmp_path / "q.json", tmp_path / "c.json", tmp_path / "s.json"
+    q.write_text(json.dumps({"items": [{"id": "x", "status": "ready", "source": "body", "title": "제목 #쇼츠", "video_url": "v", "path": "x.mp4", "privacy": "public"}]}))
+    c.write_text(json.dumps({"channels": [{"key": "bodyscience", "name": "몸", "cross_platforms": ["tiktok"]}]}))
+    st.write_text(json.dumps({"bodyscience": {"channel_id": "UC1"}}))
+    sent = []
+
+    def http(url, data=None, headers=None, method=None, timeout=0):
+        J = lambda o: (200, {}, json.dumps(o).encode())
+        if url == "v":
+            return 200, {}, b"0" * 20000
+        if "oauth2" in url:
+            return J({"access_token": "a"})
+        if "channels?part=id" in url:
+            return J({"items": [{"id": mine}]})
+        if "contentDetails" in url:
+            return J({"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]})
+        if "playlistItems" in url:
+            return J({"items": [{"snippet": {"title": t, "resourceId": {"videoId": "old"}}} for t in titles]})
+        if "uploadType" in url:
+            sent.append(json.loads(data)["status"]["privacyStatus"])
+            return 200, {"Location": "put"}, b""
+        if url == "put":
+            return J({"id": "abc", "status": {"privacyStatus": back or sent[-1]}})
+        sent.append("cross")
+        return J({})
+    monkeypatch.setattr(up, "QUEUE", q); monkeypatch.setattr(up, "CHANNELS", c); monkeypatch.setattr(up, "STATUS", st); monkeypatch.setattr(up, "http", http)
+    for k in ("GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET", "YT_REFRESH_BODYSCIENCE"):
+        monkeypatch.setenv(k, "z")
+    monkeypatch.setenv("UPLOADPOST_API_KEY", "u")
+    monkeypatch.setattr("sys.argv", ["x", "--id", "x", "--channel", "bodyscience", *args])
+    stop = None
+    try:
+        up.main()
+    except SystemExit as e:
+        stop = str(e)
+    return json.loads(q.read_text())["items"][0], sent, stop
+
+
+def test_button_upload_is_unchanged(tmp_path, monkeypatch):
+    it, sent, stop = private_run(tmp_path, monkeypatch, [], mine="다른 채널", titles=["제목 #쇼츠 #shorts"])   # 단추 길은 전처럼 공개, 새 확인도 안 함
+    assert it["status"] == "uploaded" and it["privacy"] == "public" and sent == ["public", "cross"] and stop is None
+
+
+def test_private_upload(tmp_path, monkeypatch):
+    it, sent, stop = private_run(tmp_path, monkeypatch, ["--privacy", "private"], titles=["다른 제목 #shorts"])
+    assert it["status"] == "uploaded" and it["yt_privacy"] == it["privacy"] == "private" and it["locked_private"] is False and sent == ["private"] and stop is None
+
+
+@pytest.mark.parametrize("kw", [{"mine": "UC9"}, {"titles": ["제목 #쇼츠 #shorts"]}])
+def test_private_stops_before_upload(tmp_path, monkeypatch, kw):
+    it, sent, stop = private_run(tmp_path, monkeypatch, ["--privacy", "private"], **kw)
+    assert it["status"] == "failed" and "올리지 않고 멈췄어요" in it["error"] and sent == [] and stop
+
+
+def test_private_but_public_answer_is_an_error(tmp_path, monkeypatch):
+    it, sent, stop = private_run(tmp_path, monkeypatch, ["--privacy", "private"], back="public")
+    assert it["status"] == "uploaded" and it["yt_privacy"] == "public" and "멈춰" in stop

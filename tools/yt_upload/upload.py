@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 QUEUE = ROOT / "data" / "upload_queue.json"
 CHANNELS = ROOT / "data" / "upload_channels.json"
+STATUS = ROOT / "data" / "upload_channel_status.json"
 UA = {"User-Agent": "link-yt-upload/1.0"}
 
 
@@ -71,6 +72,33 @@ def check_channel_id(ch, access):
     if got != [want]:
         raise RuntimeError(f"올리지 않고 멈췄어요: 연결된 유튜브 채널이 '{ch['name']}'이 아니에요 — 연결 파일을 다시 실행해 그 채널을 골라 주세요" if got
                            else f"올리지 않고 멈췄어요: 연결된 채널을 확인하지 못했어요({code})")
+
+
+def check_before_private(it, ch, access):
+    """비공개로 올려 두기 전에: 연결 확인 때 적어 둔 채널 ID와 같은지, 같은 제목이 이미 그 채널에 없는지 본다. 하나라도 확인이 안 되면 멈춘다."""
+    want = json.loads(STATUS.read_text(encoding="utf-8")).get(ch["key"], {}).get("channel_id", "")
+    if not want:
+        raise RuntimeError("올리지 않고 멈췄어요: 이 채널의 ID가 아직 확인되지 않았어요")
+    check_channel_id({**ch, "channel_id": want}, access)
+    api, auth = "https://www.googleapis.com/youtube/v3/", {"Authorization": f"Bearer {access}"}
+
+    def get(q):
+        code, _, r = http(api + q, headers=auth, timeout=60)
+        if code != 200:
+            raise RuntimeError(f"올리지 않고 멈췄어요: 이미 올라간 편인지 확인하지 못했어요({code})")
+        return json.loads(r)
+    bare = lambda t: re.sub(r"\s+|#shorts", "", t.lower())
+    pl = get("channels?part=contentDetails&mine=true")["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    page = ""
+    for _ in range(20):
+        d = get(f"playlistItems?part=snippet&maxResults=50&playlistId={pl}" + (f"&pageToken={page}" if page else ""))
+        for v in d.get("items", []):
+            if bare(v["snippet"]["title"]) == bare(shorts_title(it)):
+                raise RuntimeError(f"올리지 않고 멈췄어요: 같은 제목이 이미 채널에 있어요({v['snippet']['resourceId']['videoId']})")
+        page = d.get("nextPageToken", "")
+        if not page:
+            return
+    raise RuntimeError("올리지 않고 멈췄어요: 채널의 영상을 끝까지 확인하지 못했어요")
 
 
 def multipart(fields, files):
@@ -131,6 +159,8 @@ def via_google(it, ch, video, refresh):
         raise RuntimeError(f"구글 로그인 갱신 실패 {code} — 채널을 다시 연결해 주세요")
     access = json.loads(r)["access_token"]
     check_channel_id(ch, access)
+    if it.get("privacy", "public") != "public":
+        check_before_private(it, ch, access)
     meta = {"snippet": {"title": shorts_title(it), "description": clean_description(it.get("description", "")), "tags": it.get("tags", []),
                         "categoryId": category(it), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
             "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
@@ -144,13 +174,14 @@ def via_google(it, ch, video, refresh):
     if code not in (200, 201):
         raise RuntimeError(f"유튜브 업로드 실패 {code}: {r.decode('utf-8', 'replace')[:300]}")
     v = json.loads(r)
-    return {"method": "google", "youtube_id": v["id"], "locked_private": v.get("status", {}).get("privacyStatus") != "public"}
+    return {"method": "google", "youtube_id": v["id"], "yt_privacy": v.get("status", {}).get("privacyStatus", ""), "locked_private": it.get("privacy", "public") == "public" and v.get("status", {}).get("privacyStatus") != "public"}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", required=True)
     ap.add_argument("--channel", required=True)
+    ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"], help="private: 비공개로 올려 두고 나중에 유튜브 앱에서 공개")
     a = ap.parse_args()
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
     chs = {c["key"]: c for c in json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"]}
@@ -162,9 +193,12 @@ def main():
         sys.exit(f"이미 올린 영상이에요 ({it.get('youtube_id')}) — 두 번 올리지 않아요")
 
     it["attempted_at"] = now()
+    it["privacy"] = a.privacy
     upkey = os.getenv("UPLOADPOST_API_KEY", "").strip()
     refresh = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", a.channel.upper()), "").strip()
-    if not upkey and not refresh:
+    if a.privacy != "public" and not refresh:
+        it.update({"status": "failed", "error": "비공개로 올리기는 구글 연결로만 돼요", "channel": a.channel})
+    elif not upkey and not refresh:
         it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
     elif ch.get("channel_id") and not refresh:  # 채널 ID를 확인할 수 없는 통로로는 올리지 않음
         it.update({"status": "failed", "error": f"채널 '{ch['name']}'은 구글 연결 뒤에만 올릴 수 있어요", "channel": a.channel})
@@ -178,7 +212,8 @@ def main():
             it.pop("error", None)
             if res.get("youtube_id"):
                 it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
-            it.update(cross_post(it, ch, video, upkey))
+            if a.privacy == "public":  # 비공개로 올려 둔 영상은 다른 곳에도 퍼뜨리지 않음
+                it.update(cross_post(it, ch, video, upkey))
         except Exception as e:  # 다운로드/네트워크 오류도 대기열에 기록; 키 값은 남기지 않음
             msg = str(e).replace(upkey or "\0", "***").replace(refresh or "\0", "***")
             it.update({"status": "failed", "error": msg[:300], "channel": a.channel})
@@ -187,6 +222,8 @@ def main():
     print(("✅ 올림: " + it.get("youtube_url", it["id"])) if it["status"] == "uploaded" else ("⚠️ " + it.get("error", "")))
     if it["status"] != "uploaded":
         sys.exit(1)
+    if a.privacy != "public" and it.get("yt_privacy") != a.privacy:
+        sys.exit(f"⚠️ 비공개로 올렸는데 유튜브 응답이 '{it.get('yt_privacy')}'이에요. 여기서 멈춰 주세요")
 
 
 if __name__ == "__main__":

@@ -126,9 +126,9 @@ def main():
             prev = keep.get(it["id"], {})
             it["title"] = re.sub(r"\s+", " ", it["title"]).strip()[:100]
             it["tags"] = [str(t)[:30] for t in it["tags"]][:30]
-            it.update({"made_for_kids": False, "privacy": "public",
+            it.update({"made_for_kids": False, "privacy": prev.get("privacy", "public") if prev.get("status") == "uploaded" else "public",
                        "status": prev.get("status", "ready"), "added": prev.get("added") or datetime.now(timezone.utc).isoformat(timespec="seconds")})
-            for k in ("youtube_id", "youtube_url", "channel", "method", "uploaded_at", "attempted_at", "error", "locked_private", "title_edit", "stats", "reupload", "cross"):
+            for k in ("youtube_id", "youtube_url", "channel", "method", "uploaded_at", "attempted_at", "error", "locked_private", "yt_privacy", "title_edit", "stats", "reupload", "cross"):
                 if prev.get(k):
                     it[k] = prev[k]
             if it["id"] in ALREADY and it["status"] == "ready":
