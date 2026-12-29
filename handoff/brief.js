@@ -1,5 +1,5 @@
 // 깃허브 AI가 일을 시작할 때 읽는 것: 인수인계 지침, 역할 글, 장부, 맞는 스킬. 원본은 비공개 저장소에 있고 여기엔 잠근 묶음(library.age)만 온다.
-const BIG = ['gemini', 'gemini4', 'gemini3', 'geminiflash', 'geminilite', 'nvidia', 'nemotron', 'qwen4', 'chatgpt'];   // 한 번에 많이 읽을 수 있는 AI. 나머지(Groq 무료)는 1분에 읽는 양이 작아 줄인 판을 준다
+const BIG = ['gemini', 'gemini4', 'gemini3', 'geminiflash', 'geminilite', 'nvidia', 'nemotron', 'qwen4', 'chatgpt', 'grok', 'kimi', 'glm', 'minimax', 'step', 'nemolight'];   // 한 번에 많이 읽을 수 있는 AI. 나머지(Groq 무료)는 1분에 읽는 양이 작아 줄인 판을 준다
 const flat = s => String(s).replace(/[^가-힣A-Za-z0-9]/g, '');
 const roleOf = job => job.role === 'text' ? 'writer' : 'coder';
 const cut = (s, n) => s.length <= n ? s : s.slice(0, n).replace(/\n[^\n]*$/, '') + '\n(뒤는 줄임)';
@@ -22,7 +22,7 @@ const kindOf = job => job.kind || (roleOf(job) === 'coder' ? 'code' : [job.title
 
 function brief(lib, job, names, ai, role = roleOf(job), lesson = lib?.lessons?.[role === 'review' ? 'review' : role === 'split' ? '' : kindOf(job)]) {
   if (!lib) return '';
-  const big = BIG.includes(ai), mid = ['nvidia', 'nemotron', 'qwen4'].includes(ai), each = mid ? 3000 : big ? 9000 : Math.floor(2400 / Math.max(1, names.length));   // nvidia는 길면 200초를 넘겨 끊긴다
+  const big = BIG.includes(ai), mid = ['nvidia', 'nemotron', 'qwen4', 'kimi', 'glm', 'minimax', 'step', 'nemolight'].includes(ai), each = mid ? 3000 : big ? 9000 : Math.floor(2400 / Math.max(1, names.length));   // nvidia는 길면 200초를 넘겨 끊긴다
   return `[인수인계 지침]\n${big ? lib.guide.replace(NO_HANDS, '').trim() : lib.rules}\n\n[네 역할]\n${lib.roles[role]}\n`
     + (big && role !== 'review' ? `\n[AI끼리 나눈 역할]\n${lib.ai_roles}\n\n[장부: 지금 상태. 다른 일은 건드리지 않는다]\n${cut(lib.now, mid ? 2500 : 7000)}\n` : '')
     + names.map(n => `\n[스킬 ${n}: 읽고 규칙을 실제로 쓴다]\n${cut(lib.skills[n].body, each)}\n`).join('') + (lesson ? `\n[배울 것: 이 종류의 일을 잘하는 법. 꼭 따른다]\n${lesson}\n` : '') + FOCUS;

@@ -38,6 +38,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           CHATGPT_API_KEY: ${{ secrets.CHATGPT_API_KEY }}
           GPT_API_KEY: ${{ secrets.GPT_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROK_API_KEY: ${{ secrets.GROK_API_KEY }}
         run: node handoff/run.js
       - name: 잠긴 결과 저장
         if: always() && !inputs.reply_to
