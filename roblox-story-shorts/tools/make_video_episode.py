@@ -272,6 +272,8 @@ def main():
                 wav = make_voice(sc, backend, cfg, tmp)
                 v = clean_voice(read_wav(wav)); need = len(v) / SR + 0.32
                 need = max(need, min(sc.get("dur", need), need + 0.6))
+                if sc.get("voice_raw"):   # 다시 편집본: 장면 소리 통째(자르지 않고 장면 길이 그대로)
+                    v = read_wav(wav); need = len(v) / SR
         d = max(need, min(cd, need + 1.5)) if cd >= need else need
         speed = cd / d if cd < d else 1.0  # 클립이 짧으면 살짝 느리게(최대 0.7배까지)
         speed = max(speed, 0.7)
@@ -322,7 +324,7 @@ def main():
     video = tmp / "video.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video)])
     total = sum(durs)
-    mus = music(total, ep.get("music", "calm")) * 0.5
+    mus = np.zeros(int(total * SR)) if ep.get("music") == "none" else music(total, ep.get("music", "calm")) * 0.5   # none: 소리 통째로 가져온 다시 편집본
     mix = np.zeros_like(mus); venv = np.zeros_like(mus)
     t0 = 0.0
     for sc, d, v, (_, ca) in zip(ep["scenes"], durs, voices, parts):
@@ -346,7 +348,7 @@ def main():
             s2 = st + int(off * SR)
             mix[s2:s2 + len(s)] += s[:max(0, len(mix) - s2)]
         if v is not None:
-            s2 = int((t0 + 0.15) * SR); mix[s2:s2 + len(v)] += 0.95 * v[:len(mix) - s2]
+            s2 = int((t0 + sc.get("voice_at", 0.15)) * SR); mix[s2:s2 + len(v)] += sc.get("voice_gain", 0.95) * v[:len(mix) - s2]
             venv[s2:s2 + len(v)] = 1.0
         t0 += d
     k = int(0.2 * SR); venv = np.convolve(venv, np.ones(k) / k, mode="same")

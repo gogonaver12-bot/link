@@ -45,6 +45,7 @@ class Camera:
     def __init__(self, eye, target, fov=50, roll=0.0):
         self.eye = np.asarray(eye, float)
         self.target = np.asarray(target, float)
+        self.fov = fov
         f = np.asarray(target, float) - self.eye
         self.f = f / np.linalg.norm(f)
         r = np.cross(self.f, [0, 1, 0]); r /= np.linalg.norm(r)

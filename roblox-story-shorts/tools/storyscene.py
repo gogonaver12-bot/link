@@ -348,6 +348,14 @@ def build(scene, t, dur):
     elif scene.get("cam2"):
         kc = k / max(1e-6, scene.get("cut_at", 0.5))
     cam = camera(cspec_cam, kc, t, positions, facing, heads, hands, st)
+    if scene.get("cam_from") and k < scene.get("cam_blend", 0.2):   # 묶음 안 대사 바뀔 때 앞 대사 구도에서 카메라가 부드럽게 옮겨 감(컷 없음)
+        ca = camera(scene["cam_from"], 1.0, t, positions, facing, heads, hands, st)
+        w = ease(k / max(1e-6, scene.get("cam_blend", 0.2)))
+        tg = lerp(ca.target, cam.target, w)   # 대상 둘레로 돌아가며 옮김(사람을 뚫고 지나가지 않게)
+        da, db = ca.eye - ca.target, cam.eye - cam.target; la, lb = np.linalg.norm(da), np.linalg.norm(db)
+        ua, ub = da / la, db / lb; om = math.acos(max(-1.0, min(1.0, float(ua @ ub))))
+        u = ua if om < 1e-4 else (math.sin((1 - w) * om) * ua + math.sin(w * om) * ub) / math.sin(om)
+        cam = Camera(tg + u * (la * (1 - w) + lb * w), tg, fov=ca.fov * (1 - w) + cam.fov * w)
     shot = cspec_cam.get("shot", "wide")
     sc.dof = cspec_cam.get("dof", {"close": 1.0, "medium": 0.9, "chest": 1.0, "hand": 1.0, "low": 0.8, "ots": 0.9,
                                              "touch": 0.7, "follow": 0.4, "two": 0.6}.get(shot, 0.0))

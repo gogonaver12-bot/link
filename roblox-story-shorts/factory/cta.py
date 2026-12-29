@@ -28,12 +28,12 @@ def main():
           f"drawbox=x=40:y={py}:w=860:h=420:color=0xFFD93D@0.95:t=6:enable='{on(0)}',"
           f"drawtext=fontfile={FONT}:text='{a.like}':fontsize=72:fontcolor=white:borderw=6:bordercolor=black:x=80:y={py + 40}:enable='{on(0)}':{al(0)},"
           f"drawtext=fontfile={FONT}:text='좋아요':fontsize=92:fontcolor=0xFFD93D:borderw=7:bordercolor=black:x=870-tw:y={py + 30}:enable='{on(0)}':{al(0)},"
-          f"drawtext=fontfile={FONT}:text='{a.comment}':fontsize=72:fontcolor=white:borderw=6:bordercolor=black:x=80:y={py + 165}:enable='{on(1.2)}':{al(1.2)},"
-          f"drawtext=fontfile={FONT}:text='댓글':fontsize=92:fontcolor=0x5EC8FF:borderw=7:bordercolor=black:x=870-tw:y={py + 155}:enable='{on(1.2)}':{al(1.2)},"
-          + (f"drawbox=x=170:y={py + 290}:w=600:h=100:color=0xFF8A2A@1:t=fill:enable='{on(2.4)}',"
-             f"drawtext=fontfile={FONT}:text='구독 + 댓글':fontsize=64:fontcolor=white:x=470-text_w/2:y={py + 308}:enable='{on(2.4)}'" if IC else
-             f"drawbox=x=130:y={py + 290}:w=680:h=100:color=0xE62117@1:t=fill:enable='{on(2.4)}',"
-             f"drawtext=fontfile={FONT}:text='{a.sub}':fontsize=60:fontcolor=white:x=470-text_w/2:y={py + 310}:enable='{on(2.4)}'")
+          f"drawtext=fontfile={FONT}:text='{a.comment}':fontsize=72:fontcolor=white:borderw=6:bordercolor=black:x=80:y={py + 165}:enable='{on(0.6)}':{al(0.6)},"
+          f"drawtext=fontfile={FONT}:text='댓글':fontsize=92:fontcolor=0x5EC8FF:borderw=7:bordercolor=black:x=870-tw:y={py + 155}:enable='{on(0.6)}':{al(0.6)},"
+          + (f"drawbox=x=170:y={py + 290}:w=600:h=100:color=0xFF8A2A@1:t=fill:enable='{on(1.2)}',"
+             f"drawtext=fontfile={FONT}:text='구독 + 댓글':fontsize=64:fontcolor=white:x=470-text_w/2:y={py + 308}:enable='{on(1.2)}'" if IC else
+             f"drawbox=x=130:y={py + 290}:w=680:h=100:color=0xE62117@1:t=fill:enable='{on(1.2)}',"
+             f"drawtext=fontfile={FONT}:text='{a.sub}':fontsize=60:fontcolor=white:x=470-text_w/2:y={py + 310}:enable='{on(1.2)}'")
           + f",drawtext=fontfile={FONT}:text='블록sull':fontsize=24:fontcolor=white@0.16:x=36:y=h-66")
     if dur > 26:   # 가운데 구독 한 번(성장 규칙 midroll_cta, 18초)
         m0, m1 = 18.0, 20.6
