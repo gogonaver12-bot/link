@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:01:06+00:00",
+ "updated": "2026-12-29T09:01:10+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -210,30 +210,6 @@
     "참교육",
     "반전",
     "빈부",
-    "shorts"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-23T02:53:15+00:00"
-  },
-  {
-   "id": "bs-story34_no_back",
-   "source": "blocksull",
-   "branch": "blocksull-media",
-   "path": "shorts/story34_no_back.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story34_no_back.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story34_no_back.jpg",
-   "title": "이 마을 사람들은 절대 뒤를 돌아보지 않는다｜로블록스 스토리",
-   "description": "이 마을 사람들은 절대 뒤를 돌아보지 않는다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
-   "tags": [
-    "로블록스",
-    "roblox",
-    "로블록스썰",
-    "로블록스 스토리",
-    "이 마을은",
-    "공포",
-    "괴담",
     "shorts"
    ],
    "made_for_kids": false,
@@ -4459,6 +4435,37 @@
     "at": "2026-12-29T02:07:00+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bs-story34_no_back",
+   "source": "blocksull",
+   "branch": "blocksull-media",
+   "path": "shorts/story34_no_back.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story34_no_back.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/blocksull-media/shorts/story34_no_back.jpg",
+   "title": "이 마을 사람들은 절대 뒤를 돌아보지 않는다｜로블록스 스토리",
+   "description": "이 마을 사람들은 절대 뒤를 돌아보지 않는다\n다음 썰이 궁금하면 좋아요, 댓글 부탁드려요\n#로블록스 #로블록스썰 #shorts",
+   "tags": [
+    "로블록스",
+    "roblox",
+    "로블록스썰",
+    "로블록스 스토리",
+    "이 마을은",
+    "공포",
+    "괴담",
+    "shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-23T02:53:15+00:00",
+   "attempted_at": "2026-12-29T09:01:08+00:00",
+   "channel": "blocksull",
+   "uploaded_at": "2026-12-29T09:01:10+00:00",
+   "method": "google",
+   "youtube_id": "LDfHWKF4ZcE",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/LDfHWKF4ZcE"
   },
   {
    "id": "bs-story37_lie_ear",
