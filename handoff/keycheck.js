@@ -31,7 +31,7 @@ async function one(ai, name, raw) {
   const [base, , shape, pick] = P[ai], key = raw.trim().replace(/^["']|["']$/g, ''), dirt = key !== raw ? ' (앞뒤에 빈칸이나 따옴표 있음)' : '';
   if (/\s/.test(key)) {   // 이름이나 다른 글과 같이 붙여 넣은 경우: 열쇠 모양인 부분만 꺼내 본다
     const got = [...new Set(key.match(/(sk-(?!ant|or)|xai-|gsk_|nvapi-|sk-or-|sk-ant-|AIza)[A-Za-z0-9_-]{16,}/g) || [])], kinds = got.map(k => k.match(/^(sk-proj|sk-svcacct|sk-ant|sk-or|xai|gsk|nvapi|AIza|sk)/)[0]);
-    const mine = got.filter(k => shape.test(k)), head = `${ai} ${name}: 여러 줄이나 빈칸이 섞여 있음 (조각 ${key.split(/\s+/).length}개, 열쇠 모양 ${kinds.join(',') || '없음'}, 한글 ${/[가-힣]/.test(key) ? '있음' : '없음'})`;
+    const mine = got.filter(k => shape.test(k)), head = `${ai} ${name}: 여러 줄이나 빈칸이 섞여 있음 (조각 ${key.split(/\s+/).length}개, 열쇠 모양 ${kinds.join(',') || '없음'}, 한글 ${/[가-힣]/.test(key) ? '있음' : '없음'}, 길이 ${key.length < 30 ? '30자보다 짧음' : key.length < 80 ? '30~80자' : '80자 넘음'}, 'sk' ${/sk/i.test(key) ? '있음' : '없음'}, 주소나 등호 ${/https?:|=/.test(key) ? '있음' : '없음'})`;
     const glued = key.replace(/\s+/g, ''), tryk = [...new Set([...mine, ...(shape.test(glued) ? [glued] : [])])]; if (!tryk.length) return head;
     return head + ' → ' + (await Promise.all(tryk.map((k, i) => one(ai, `꺼낸 열쇠${i + 1}`, k)))).join(' | ');
   }
@@ -51,4 +51,8 @@ async function one(ai, name, raw) {
   const E = Object.entries(process.env).filter(([k, v]) => k.startsWith('KC_') && v.trim()).map(([k, v]) => [k.slice(3), v]), seen = new Map(), jobs = [];
   for (const [ai, p] of Object.entries(P)) { const mine = E.filter(([k]) => p[1].test(k)); if (!mine.length) console.log(`${ai}: 시크릿 없음`); for (const [k, v] of mine) { const t = ai + v.trim(); if (seen.has(t)) console.log(`${ai} ${k}: ${seen.get(t)}와 같은 열쇠`); else { seen.set(t, k); jobs.push(one(ai, k, v)); } } }
   for (const l of await Promise.all(jobs)) console.log(l);
+  // 깃허브 모델 옛 주소와 목록, 엔비디아와 Groq에 어떤 AI가 더 있나
+  const g = process.env.KC_GH_MODELS; if (g) for (const [n, u, b] of [['목록', 'https://models.github.ai/catalog/models'], ['옛 주소', 'https://models.inference.ai.azure.com/chat/completions', ask('gpt-4.1')]]) { const r = await call(u, g, b); console.log('깃허브모델', n, r.s, r.w, Array.isArray(r.j) ? r.j.length + '개 ' + r.j.map(x => x.id).slice(0, 60).join(',') : r.j.choices ? '답함' : '답 없음'); }
+  for (const ai of ['엔비디아', 'Groq']) { const k = (process.env[ai === 'Groq' ? 'KC_GROQ_API_KEY' : 'KC_NVIDIA_API_KEY'] || '').trim(); if (!k) continue; const m = await call(P[ai][0] + '/models', k); const all = (m.j.data || []).map(x => String(x.id)).filter(x => !/embed|guard|safety|reward|retriev|parse|translate|whisper|tts|clip|orpheus|deplot|compound/i.test(x)); console.log(ai, '목록', all.join(', '));
+    console.log(ai, '시험', (await Promise.all(all.map(async q => { const t0 = Date.now(), r = await call(P[ai][0] + '/chat/completions', k, ask(q)); return `${q} ${r.s === 200 && /2/.test(JSON.stringify(r.j.choices?.[0]?.message || '')) ? '됨 ' + Math.round((Date.now() - t0) / 1000) + '초' : '안 됨 ' + r.s}`; }))).join(' / ')); }
 })();
