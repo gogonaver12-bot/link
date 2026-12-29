@@ -4,7 +4,7 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const L = require('./lib');
 const { roles: ROLES, order: ORDER } = require('./roles.json');
 const E = process.env, K = (...n) => [...new Set(n.map(x => (E[x] || '').trim()).map(v => /\s/.test(v) ? (v.match(/(sk-|xai-|gsk_|nvapi-|AIza)[\w-]{16,}/) || [''])[0] : v).filter(Boolean))];   // 다른 글과 섞여 들어간 열쇠는 열쇠 부분만, 열쇠가 없으면 뺀다
-const SLOW = { gemini4: 400000, qwen4: 300000, nemotron: 240000, kimi: 240000, glm: 240000, minimax: 240000, step: 240000 }, TIMEOUT = 100000, MAX_TRY = 12;
+const SLOW = { gemini4: 400000, qwen4: 300000, nemotron: 240000, glm: 240000, laguna: 240000 }, TIMEOUT = 100000, MAX_TRY = 12;
 
 const BAD = /embed|guard|safety|reward|retriev|parse|translate|vision|image|tts|audio|live|whisper/i;
 const AI = {
@@ -14,11 +14,8 @@ const AI = {
   gemini3: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-3-flash-preview'] },
   geminilite: { base: 'https://generativelanguage.googleapis.com/v1beta/openai', keys: K('GEMINI_API_KEY', 'GOOGLE_AI_API_KEY'), pref: ['gemini-3.5-flash-lite'] },
   nemotron: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['nvidia/nemotron-3.5-super-vl-120b-a12b'] },
-  kimi: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['moonshotai/kimi-k3.1-pro'] },
   glm: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['z-ai/glm-5.3-flash'] },
-  minimax: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['minimaxai/minimax-m3.1-flash'] },
-  step: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['stepfun-ai/step-5-preview'] },
-  nemolight: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['nvidia/nemotron-3.5-lightning-30b-a3b'] },
+  laguna: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['poolside/laguna-xs-2.1'] },   // kimi, minimax, step, nemotron 작은 것은 170초 안에 답을 못 해서 안 넣음 (12-30 시험)
   qwen38: { base: 'https://api.groq.com/openai/v1', keys: K('GROQ_API_KEY'), pref: ['qwen/qwen3.8-27b'] },
   grok: { base: 'https://api.x.ai/v1', keys: K('XAI_API_KEY', 'GROK_API_KEY'), pref: [], auto: /^grok-\d[\w.]*(-fast)?$/ },   // 열쇠가 들어오면 저절로 쓰인다
   qwen4: { base: 'https://integrate.api.nvidia.com/v1', keys: K('NVIDIA_API_KEY'), pref: ['qwen/qwen4-35b-a3b'] },

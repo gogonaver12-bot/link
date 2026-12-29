@@ -20,7 +20,7 @@ const sf = path.join(__dirname, 'state.json'), me = () => fs.readFileSync(path.j
 const outside = p => { const r = path.resolve(p); if (r === ROOT || r.startsWith(ROOT + path.sep)) die('평문은 저장소 밖에 두세요'); return r; };
 function save(msg, change) {
   for (let i = 0; i < 4; i++) {
-    git('fetch', '-q', 'origin', BR); git('reset', '-q', '--hard', 'FETCH_HEAD');
+    git('fetch', '-q', 'origin', BR); if (git('log', '--format=%h', 'FETCH_HEAD..HEAD')?.toString().trim()) throw new Error('안 올린 커밋이 있음. 먼저 git push'); git('reset', '-q', '--hard', 'FETCH_HEAD');
     const s = JSON.parse(fs.readFileSync(sf, 'utf8')); s.beat = new Date().toISOString(); change(s);
     fs.writeFileSync(sf, JSON.stringify(s, null, 1) + '\n'); git('add', 'handoff'); git('commit', '-qm', msg + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>');
     try { git('push', '-q', 'origin', 'HEAD:' + BR); return console.log('올림'); } catch { /* 그 사이 바뀜: 다시 */ }
