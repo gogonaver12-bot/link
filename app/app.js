@@ -895,7 +895,7 @@ const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperC
 const upLinked = (key) => {const s=UPCHSTATUS[key]; if(s && s.connected===true && s.can_upload===true) return true; if(s && s.connected===false && !(SECRETS && SECRETS.UPLOADPOST_API_KEY)) return false; return SECRETS ? upSecretFor(key).some(n=>SECRETS[n]) : null;}; // 채널 상태 기록 우선, 키 존재만으로 실시간 업로드 성공을 보장하지 않음
 const upDefaultCh = (it) => (UPCH.find((c) => (c.sources || []).includes(it.source)) || UPCH[0] || {}).key || "";
 let UPSHARE = null;  // 폰 공유용으로 받아 둔 영상 파일 { id, file }
-const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)", body: "몸 상식 과학" };
+const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)", body: "몸 상식 과학", kstory: "스위치극장" };
 const seriesName = (src) => SERIES[src] || (/^dot_([a-z]{2})$/.test(src || "") ? `도트 원리 (${src.slice(4)}판)` : src || "기타");
 const chOf = (it) => it.channel || (UPCH.find((c) => (c.sources || []).includes(it.source)) || {}).key || "";
 const chName = (key) => { const c = UPCH.find((x) => x.key === key); return c ? c.name.replace(/\s*\(.*\)\s*$/, "") : key ? key : "올릴 채널 미정"; };

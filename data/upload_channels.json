@@ -40,6 +40,18 @@
    "cross_platforms": []
   },
   {
+   "key": "kstory",
+   "name": "스위치극장 (@스위치극장)",
+   "sources": [
+    "kstory"
+   ],
+   "uploadpost_user": "kstory",
+   "lang": "ko",
+   "cross_platforms": [],
+   "channel_id": "UCoLt2P-hIgVm2scoKcFt-hA",
+   "pending": true
+  },
+  {
    "key": "dot_ja",
    "name": "도트 원리 일본어판 (채널 만들기 전)",
    "sources": [

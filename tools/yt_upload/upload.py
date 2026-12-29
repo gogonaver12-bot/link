@@ -55,6 +55,24 @@ def clean_description(value):
     return raw[:5000].decode("utf-8", "ignore").rstrip()
 
 
+def category(it):
+    """유튜브 분류: 로블록스 20(게임), 만약에·몸 상식 28(과학), 이야기 채널 24(엔터테인먼트), 나머지 27(교육)."""
+    s = it["source"]
+    return "20" if s == "blocksull" else "24" if s == "kstory" else "28" if s.startswith(("whatif", "body")) else "27"
+
+
+def check_channel_id(ch, access):
+    """채널 목록에 channel_id가 적힌 채널은, 로그인된 유튜브 채널이 정말 그 채널일 때만 올린다(이름은 바뀔 수 있어 ID로 본다)."""
+    want = (ch.get("channel_id") or "").strip()
+    if not want:
+        return
+    code, _, r = http("https://www.googleapis.com/youtube/v3/channels?part=id&mine=true", headers={"Authorization": f"Bearer {access}"}, timeout=60)
+    got = [i.get("id") for i in json.loads(r).get("items", [])] if code == 200 else []
+    if got != [want]:
+        raise RuntimeError(f"올리지 않고 멈췄어요: 연결된 유튜브 채널이 '{ch['name']}'이 아니에요 — 연결 파일을 다시 실행해 그 채널을 골라 주세요" if got
+                           else f"올리지 않고 멈췄어요: 연결된 채널을 확인하지 못했어요({code})")
+
+
 def multipart(fields, files):
     b = uuid.uuid4().hex
     out = bytearray()
@@ -71,7 +89,7 @@ def via_uploadpost(it, ch, video, key):
     fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("platform[]", "youtube"),
               ("title", shorts_title(it)), ("youtube_title", shorts_title(it)),
               ("description", clean_description(it.get("description", ""))), ("privacyStatus", it.get("privacy", "public")),
-              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"))]
+              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", category(it))]
     fields += [("tags[]", t) for t in it.get("tags", [])]
     body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
     code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
@@ -112,8 +130,9 @@ def via_google(it, ch, video, refresh):
     if code != 200:
         raise RuntimeError(f"구글 로그인 갱신 실패 {code} — 채널을 다시 연결해 주세요")
     access = json.loads(r)["access_token"]
+    check_channel_id(ch, access)
     meta = {"snippet": {"title": shorts_title(it), "description": clean_description(it.get("description", "")), "tags": it.get("tags", []),
-                        "categoryId": ("20" if it["source"] == "blocksull" else "28" if it["source"].startswith(("whatif", "body")) else "27"), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
+                        "categoryId": category(it), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
             "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     code, h, r = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                       json.dumps(meta).encode(), {"Authorization": f"Bearer {access}", "Content-Type": "application/json; charset=UTF-8",
@@ -147,6 +166,8 @@ def main():
     refresh = os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", a.channel.upper()), "").strip()
     if not upkey and not refresh:
         it.update({"status": "failed", "error": f"채널 '{ch['name']}' 연결 키가 아직 없어요", "channel": a.channel})
+    elif ch.get("channel_id") and not refresh:  # 채널 ID를 확인할 수 없는 통로로는 올리지 않음
+        it.update({"status": "failed", "error": f"채널 '{ch['name']}'은 구글 연결 뒤에만 올릴 수 있어요", "channel": a.channel})
     else:
         try:
             code, _, video = http(it["video_url"], timeout=300)

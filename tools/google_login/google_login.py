@@ -43,6 +43,15 @@ def main():
 
     ch = build("youtube", "v3", credentials=creds, cache_discovery=False).channels().list(part="snippet", mine=True).execute()
     channel = ch["items"][0]["snippet"]["title"] if ch.get("items") else "(유튜브 채널 없음 — youtube.com 에서 채널 만들기)"
+    want = ""
+    if chkey:  # 채널 목록에 ID가 적힌 채널이면, 다른 채널을 골랐을 때 저장하지 않고 멈춤
+        try:
+            lst = json.loads((HERE.parents[1] / "data" / "upload_channels.json").read_text(encoding="utf-8"))["channels"]
+            want = next((c.get("channel_id", "") for c in lst if c["key"] == chkey), "")
+        except (OSError, ValueError, KeyError):
+            pass
+    if want and (not ch.get("items") or ch["items"][0]["id"] != want):
+        sys.exit(f"고른 채널이 '{channel}'이에요. 올릴 채널이 아니라서 저장하지 않았어요. 이 파일을 다시 실행해 맞는 채널을 골라 주세요.")
     if youtube_only:
         name = ("YT_REFRESH_" + chkey.upper()) if chkey else ("YOUTUBE_STORY_REFRESH_TOKEN" if story else "YOUTUBE_OAUTH_REFRESH_TOKEN")
         blogs, values = [], {name: creds.refresh_token}

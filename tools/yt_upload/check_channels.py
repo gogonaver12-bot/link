@@ -56,9 +56,12 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     out = {}
     for c in json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"]:
-        if c.get("pending"):
-            continue
-        out[c["key"]] = {**check(c["key"]), "checked_at": now}
+        if c.get("pending") and not os.getenv("YT_REFRESH_" + re.sub(r"\W", "_", c["key"].upper()), "").strip():
+            continue  # 아직 연결 전인 채널은 조용히 건너뜀(키가 생기면 그때부터 확인)
+        st = check(c["key"])
+        if st.get("connected") and c.get("channel_id") and st.get("channel_id") != c["channel_id"]:
+            st = {"connected": False, "error": f"다른 유튜브 채널({st.get('channel_title', '')})에 연결됐어요 — 연결 파일을 다시 실행해 맞는 채널을 골라 주세요"}
+        out[c["key"]] = {**st, "checked_at": now}
         print(c["key"], ("✅ " + out[c["key"]].get("channel_title", "") + (" · 올리기 권한 있음" if out[c["key"]].get("can_upload") else " · 올리기 권한 없음")) if out[c["key"]]["connected"] else "⚠️ " + out[c["key"]]["error"])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
