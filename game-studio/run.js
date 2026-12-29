@@ -19,8 +19,8 @@ const newest = (a, b) => b.localeCompare(a, 'en', { numeric: true });
 const say = s => console.log(s);
 
 const LEFT = {};
-async function http(url, key, body) {
-  const r = await fetch(url, { method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(body ? TIMEOUT : 20000),
+async function http(url, key, body, ms = TIMEOUT) {
+  const r = await fetch(url, { method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(body ? ms : 20000),
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: body && JSON.stringify(body) });
   // 남은 사용량(알려 주는 곳만): 오늘 부를 수 있는 횟수가 얼마나 남았나 (0~1)
   const max = +r.headers.get('x-ratelimit-limit-requests'); if (body && max) LEFT[body.model] = +r.headers.get('x-ratelimit-remaining-requests') / max;
@@ -33,7 +33,7 @@ async function listModels(name) {
 }
 
 // 돌려주는 값: { text, model } 또는 { why }  (why = nokey / HTTP 번호 / timeout / empty)
-async function askOne(name, prompt, log = () => {}) {
+async function askOne(name, prompt, log = () => {}, only = '', ms = TIMEOUT) {
   const c = AI[name]; let why = 'nokey', slow = 0;
   const set = w => { if (![429, 503, 'timeout'].includes(why)) why = w; };   // 한도 표시는 남겨서 나중에 다시 시도
   for (const key of c.keys) {
@@ -44,11 +44,11 @@ async function askOne(name, prompt, log = () => {}) {
       ids = (m.json?.data || []).map(x => String(x.id).replace(/^models\//, ''));
     } catch { /* 목록 없이 시도 */ }
     const auto = [c.auto || []].flat().flatMap(re => ids.filter(x => re.test(x) && !BAD.test(x)).sort(newest));
-    const models = [...new Set([...c.pref.filter(x => !ids.length || ids.includes(x)), ...auto])].slice(0, MAX_TRY);
+    const models = only ? [only] : [...new Set([...c.pref.filter(x => !ids.length || ids.includes(x)), ...auto])].slice(0, MAX_TRY);
     if (!models.length) set('nomodel');
     for (const model of models) {
       try {
-        const r = await http(c.base + '/chat/completions', key, { model, messages: [{ role: 'user', content: prompt }] });
+        const r = await http(c.base + '/chat/completions', key, { model, messages: [{ role: 'user', content: prompt }] }, ms);
         if (r.status !== 200) { log(model, r.status); set(r.status); if (r.status === 401 || r.status === 402) break; continue; }
         const text = (r.json.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (text) return { text, model };

@@ -124,14 +124,14 @@ async function doParts(job, lib, names, carry, no, ask, save) {
 // 실력 시험: 문제마다 정해진 AI 한 곳에만 묻는다(다음 AI로 안 넘김). 답은 하나씩 바로 저장해서 끊겨도 남은 문제만 한다.
 async function doExam(job, lib, carry, no, save, one = askOne, until = Infinity, wait = 65000) {
   const got = carry.answers ||= {}, by = {};
-  for (const it of job.exam) (by[it.ai] ||= []).push(it);
-  await Promise.all(Object.entries(by).map(async ([ai, items]) => {
-    for (const it of items) {
+  for (const it of job.exam) (by[it.lane || it.model || it.ai] ||= []).push(it);
+  await Promise.all(Object.values(by).map(async items => {
+    for (const it of items) { const ai = it.ai, t1 = Date.now();
       if (got[it.id]?.text || (got[it.id]?.miss || 0) >= 2) continue;
       if (it.list) { got[it.id] = { text: (await listModels(ai)).join('\n') || '없음' }; save(); continue; }
       const head = B.brief(lib, job, (it.skills || []).filter(n => Object.hasOwn(lib?.skills || {}, n)), ai, it.role || 'writer') + (it.lesson ? `[배울 것: 이 종류의 일을 잘하는 법]\n${it.lesson}\n\n` : '');
-      let r; for (let k = 0; k < 6; k++) { if (Date.now() > until) return; r = await one(ai, head + it.prompt); if (r.text || ![429, 503, 'timeout'].includes(r.why) || (r.why === 'timeout' && k > 0)) break; await new Promise(z => setTimeout(z, wait)); }
-      got[it.id] = r.text ? { text: r.text, model: r.model } : { why: r.why, miss: (got[it.id]?.miss || 0) + 1 }; save(); say(`${no}번 시험: ${ai} ${r.text ? '답함' : '못 함 (' + r.why + ')'}`);
+      let r; for (let k = 0; k < 6; k++) { if (Date.now() > until) return; r = await one(ai, (it.bare ? '' : head) + it.prompt, undefined, it.model, it.ms); if (r.text || ![429, 503, 'timeout'].includes(r.why) || (r.why === 'timeout' && k > 0)) break; await new Promise(z => setTimeout(z, wait)); }
+      got[it.id] = r.text ? { text: r.text, model: r.model, sec: Math.round((Date.now() - t1) / 1000) } : { why: r.why, miss: (got[it.id]?.miss || 0) + 1 }; save(); say(`${no}번 시험: ${ai} ${r.text ? '답함' : '못 함 (' + r.why + ')'}`);
     }
   }));
   const left = job.exam.filter(it => !got[it.id]?.text && (got[it.id]?.miss || 0) < 2).length;
