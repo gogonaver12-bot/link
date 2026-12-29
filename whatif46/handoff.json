@@ -1,0 +1,11 @@
+{
+ "made_by": "claude",
+ "facts_by": "claude-2",
+ "at": "2026-12-29T02:02:43Z",
+ "sha256": {
+  "video.mp4": "dede410bd36f6156daa3e4531365b75b27debc8c317f7bb73999e3e19e74849f",
+  "upload.txt": "9c63ef14506887f00994ccc3195720b047af6e7ccc7a997a5fecbc8bcab7205a",
+  "video_en.mp4": "01c963ab21e64e7052879029656d8fc3fa7b393f7156cf32e45e234fe46e218d",
+  "upload_en.txt": "16387d3d15281353585893522e8fa2c78c70e1bffd3833b933e6fcc1efc5832e"
+ }
+}
