@@ -9,9 +9,9 @@
    "left": 0.75
   },
   "gptoss": {
-   "stuck": 6,
-   "at": "2026-12-29T08:41:07.002Z",
-   "left": 0.68
+   "stuck": 0,
+   "at": "2026-12-29T08:51:34.694Z",
+   "left": 0.69
   },
   "gemini": {
    "stuck": 22,
@@ -129,11 +129,11 @@
    "at": "2026-12-29T07:47:57.915Z"
   },
   "paper-ep": {
-   "tries": 0,
-   "status": "unreviewed",
+   "tries": 1,
+   "status": "done",
    "ai": "nvidia",
-   "reviewer": null,
-   "at": "2026-12-29T08:41:07.391Z",
+   "reviewer": "gptoss",
+   "at": "2026-12-29T08:51:34.777Z",
    "waits": 4
   }
  }
