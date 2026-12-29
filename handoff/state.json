@@ -91,16 +91,49 @@
    "repeat": 3
   },
   "bs-long": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "done",
+   "ai": "gptoss",
+   "reviewer": "nvidia",
+   "at": "2026-12-29T07:06:07.766Z"
   },
   "bs-titles": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "failed",
+   "ai": "nvidia",
+   "reviewer": null,
+   "at": "2026-12-29T07:07:27.928Z"
   },
   "paper-ep": {
-   "tries": 0,
-   "status": "todo"
+   "tries": 1,
+   "status": "done",
+   "ai": "qwen",
+   "reviewer": "gptoss",
+   "at": "2026-12-29T07:08:18.885Z"
+  }
+ },
+ "usage": {
+  "qwen": {
+   "stuck": 0,
+   "at": "2026-12-29T07:08:16.557Z",
+   "left": 0.91
+  },
+  "gptoss": {
+   "stuck": 0,
+   "at": "2026-12-29T07:08:18.878Z",
+   "left": 0.9
+  },
+  "gemini": {
+   "stuck": 1,
+   "at": "2026-12-29T07:05:00.378Z"
+  },
+  "nvidia": {
+   "stuck": 1,
+   "at": "2026-12-29T07:08:12.272Z"
+  },
+  "geminiflash": {
+   "stuck": 2,
+   "at": "2026-12-29T07:06:36.916Z"
   }
  }
 }
