@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:03:07+00:00",
+ "updated": "2026-12-29T13:36:23+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -2623,6 +2623,38 @@
    "added": "2026-12-29T04:55:52+00:00"
   },
   {
+   "id": "bsci-whatif48-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif48/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif48/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif48/thumb.png",
+   "title": "What if gravity were cut in half? We could lose the Moon | What If #48",
+   "description": "Halve Earth's gravity and the scale drops from 154 to 77 lb while your jump doubles from 1.6 to 3.3 ft. Then the air thins out, and the Moon could drift away.\n\n[Our assumption] Earth keeps its size and all of its air. Only its pull is cut in half.\n[Jump] With the same takeoff speed you rise twice as high and stay up twice as long (0.64 to 1.28 seconds).\n[Air] Air pressure is the weight of the air above you, so half the gravity means half the pressure, much like standing at about 18,000 ft (5,500 m) today.\n[Moon] The Moon orbits at about 2,290 mph (1.02 km/s). With half the pull, that is almost exactly escape speed.\n[The ending] Know this: it sits right on the edge, so the Moon would not have to leave. It depends on where it is in its orbit and on the Sun's pull.\nMoon size, distance and motion are not to scale. Simplified for a short video; visuals made with code for explanation.\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Moon Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\n• NOAA JetStream, air pressure and altitude: https://www.noaa.gov/jetstream/atmosphere/air-pressure\n• University Physics, orbital and escape speed: https://courses.lumenlearning.com/suny-osuniversityphysics/?p=1141\n\n#whatifgravitywerehalved #gravity #whatif #science #space",
+   "tags": [
+    "what if gravity were cut in ha",
+    "half gravity",
+    "gravity",
+    "low gravity",
+    "escape velocity",
+    "moon",
+    "air pressure",
+    "what if",
+    "physics",
+    "space facts",
+    "science",
+    "space",
+    "earth",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-29T13:36:23+00:00"
+  },
+  {
    "id": "bsci-whatif03",
    "source": "whatif_ko",
    "lang": "ko",
@@ -3785,6 +3817,37 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-29T04:55:52+00:00"
+  },
+  {
+   "id": "bsci-whatif48",
+   "source": "whatif_ko",
+   "lang": "ko",
+   "branch": "beatscience-media",
+   "path": "whatif48/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif48/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif48/thumb.png",
+   "title": "중력이 절반이 되면? 달이 떠날 수도 있어요 | 만약에 #48",
+   "description": "지구 중력이 갑자기 절반이 되면 체중계 숫자는 70에서 35로, 점프는 0.5m에서 1m로 바뀌어요. 그런데 공기도 가벼워져서 숨이 차고, 달은 지구를 떠날 수도 있어요.\n\n[가정] 지구 크기와 공기의 양은 그대로 두고, 지구가 당기는 힘만 절반으로 줄였어요.\n[점프] 같은 힘으로 뛰어오르면 높이도, 공중에 뜬 시간도 두 배예요(0.64초 → 1.28초).\n[기압] 기압은 머리 위 공기의 무게라서 중력이 절반이면 기압도 절반이에요. 지금의 해발 약 5,500m와 비슷해요.\n[달] 지금 달은 초속 약 1.02km로 돌아요. 중력이 절반이 되면 이 속도가 탈출 속도와 거의 같아져요.\n[끝] 알아 둘 것: 딱 경계에 걸린 값이라 달이 꼭 떠난다는 뜻은 아니에요. 그 순간 달의 위치와 태양의 힘에 따라 달라져요.\n달 크기와 거리, 움직이는 속도는 실제 비율이 아니에요. 짧은 영상을 위해 단순화했어요. 그림은 설명용으로 코드로 만들었어요.\n\n구독하면 다음 편 알림이 가요.\n\n출처\n• NASA 달 자료: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html\n• NOAA 기압과 높이: https://www.noaa.gov/jetstream/atmosphere/air-pressure\n• 대학 물리 교재, 궤도 속도와 탈출 속도: https://courses.lumenlearning.com/suny-osuniversityphysics/?p=1141\n\n#중력이절반이면 #중력 #만약에 #과학 #도트",
+   "tags": [
+    "중력이 절반이 되면",
+    "중력",
+    "점프",
+    "기압",
+    "달",
+    "탈출 속도",
+    "만약에",
+    "물리",
+    "우주",
+    "과학",
+    "지구",
+    "도트",
+    "픽셀아트",
+    "과학쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-29T13:36:23+00:00"
   },
   {
    "id": "bs-ep01_admin",
