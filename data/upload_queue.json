@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T20:29:17+00:00",
+ "updated": "2026-12-29T20:35:56+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1636,6 +1636,33 @@
    "added": "2026-12-23T02:53:35+00:00"
   },
   {
+   "id": "ks-dukkeobi01",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi01/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi01/video.mp4",
+   "thumb_url": "",
+   "title": "이름이 지워지면, 불이 꺼진다 | 두꺼비집 1화 '두 그릇'",
+   "description": "이 아파트에서는 가끔, 사람이 꺼진다.\n할머니는 왜 밥을 두 그릇 펐는지 기억하지 못합니다.\n지워진 이름을 찾아야 302호에 다시 불이 켜집니다.\n\n그럼 세 번째 그릇은, 누구 걸까요? 댓글로 남겨 주세요.\n\n첫 번째 시리즈 '두꺼비집' 1화입니다. 다음 이야기는 2화에서 이어집니다.\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 1화",
+    "미스터리 애니메이션",
+    "감동 애니",
+    "단편 애니메이션",
+    "반전 이야기",
+    "옴니버스",
+    "아파트 괴담",
+    "한국 애니메이션",
+    "이야기 쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-29T20:33:51+00:00"
+  },
+  {
    "id": "bsci-whatif12-en",
    "source": "whatif_en",
    "lang": "en",
@@ -2209,38 +2236,6 @@
     "earth",
     "physics",
     "pixel art"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-24T03:42:51+00:00"
-  },
-  {
-   "id": "bsci-whatif45-en",
-   "source": "whatif_en",
-   "lang": "en",
-   "branch": "beatscience-media",
-   "path": "whatif45/video_en.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif45/video_en.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif45/thumb.png",
-   "title": "Would Saturn float in a bathtub? Its density is 0.687",
-   "description": "Saturn averages 0.687 g/cm³, less than water (1.0), so on paper it floats about 69% underwater.\n\n[Size] Saturn is about 9 times wider than Earth, and about 764 Earths could fit inside it.\n[The tub] It would need to be over 74,900 miles (120,536 km) long, about 3 laps of Earth's equator.\n[Density] Earth (5.514 g/cm³) and Jupiter (1.326) would sink. Saturn is the only planet less dense than water.\nKnow this: no such tub exists, and Saturn's gravity would pull the water onto it.\nSimplified for a short video; visuals made with code for explanation.\n\n▶ Next: What If #46: Earth had two moons\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Saturn Fact Sheet (nssdc.gsfc.nasa.gov)\n• NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov)\n• NASA Science: Saturn facts (science.nasa.gov/saturn/facts)\n• NASA Planetary Fact Sheet: Earth diameter\n\n#wouldsaturnfloatinwater #saturndensity #whatif #science #space",
-   "tags": [
-    "would saturn float in water",
-    "saturn density",
-    "saturn in a bathtub",
-    "saturn",
-    "planet density",
-    "what if",
-    "astronomy",
-    "solar system",
-    "space facts",
-    "science",
-    "space",
-    "earth",
-    "physics",
-    "pixel art",
-    "science shorts"
    ],
    "made_for_kids": false,
    "privacy": "public",
@@ -5300,14 +5295,23 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-24T03:43:12+00:00",
-   "attempted_at": "2026-12-29T20:28:11+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-29T20:28:14+00:00",
-   "method": "google",
    "youtube_id": "u4yB6q5ScBI",
+   "youtube_url": "https://youtube.com/shorts/u4yB6q5ScBI",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-29T20:28:14+00:00",
+   "attempted_at": "2026-12-29T20:28:11+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/u4yB6q5ScBI"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "private",
+    "duration_s": 40,
+    "is_short": true,
+    "at": "2026-12-29T20:35:53+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "body-bs20_cold_pee",
@@ -7262,14 +7266,23 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-24T03:42:51+00:00",
-   "attempted_at": "2026-12-29T20:28:34+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-29T20:28:37+00:00",
-   "method": "google",
    "youtube_id": "-lIJECRgv7A",
+   "youtube_url": "https://youtube.com/shorts/-lIJECRgv7A",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-29T20:28:37+00:00",
+   "attempted_at": "2026-12-29T20:28:34+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/-lIJECRgv7A"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "private",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-29T20:35:53+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif43-en",
@@ -7302,14 +7315,23 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-24T03:42:51+00:00",
-   "attempted_at": "2026-12-29T20:29:15+00:00",
-   "channel": "beatscience",
-   "uploaded_at": "2026-12-29T20:29:17+00:00",
-   "method": "google",
    "youtube_id": "801pP5V5q04",
+   "youtube_url": "https://youtube.com/shorts/801pP5V5q04",
+   "channel": "beatscience",
+   "method": "google",
+   "uploaded_at": "2026-12-29T20:29:17+00:00",
+   "attempted_at": "2026-12-29T20:29:15+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/801pP5V5q04"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "private",
+    "duration_s": 33,
+    "is_short": true,
+    "at": "2026-12-29T20:35:53+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif44-en",
@@ -7359,6 +7381,46 @@
     "at": "2026-12-29T20:23:41+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "bsci-whatif45-en",
+   "source": "whatif_en",
+   "lang": "en",
+   "branch": "beatscience-media",
+   "path": "whatif45/video_en.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif45/video_en.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/beatscience-media/whatif45/thumb.png",
+   "title": "Would Saturn float in a bathtub? Its density is 0.687",
+   "description": "Saturn averages 0.687 g/cm³, less than water (1.0), so on paper it floats about 69% underwater.\n\n[Size] Saturn is about 9 times wider than Earth, and about 764 Earths could fit inside it.\n[The tub] It would need to be over 74,900 miles (120,536 km) long, about 3 laps of Earth's equator.\n[Density] Earth (5.514 g/cm³) and Jupiter (1.326) would sink. Saturn is the only planet less dense than water.\nKnow this: no such tub exists, and Saturn's gravity would pull the water onto it.\nSimplified for a short video; visuals made with code for explanation.\n\n▶ Next: What If #46: Earth had two moons\n\nSubscribe so you never miss the next one.\n\nSources\n• NASA Saturn Fact Sheet (nssdc.gsfc.nasa.gov)\n• NASA Planetary Fact Sheet (nssdc.gsfc.nasa.gov)\n• NASA Science: Saturn facts (science.nasa.gov/saturn/facts)\n• NASA Planetary Fact Sheet: Earth diameter\n\n#wouldsaturnfloatinwater #saturndensity #whatif #science #space",
+   "tags": [
+    "would saturn float in water",
+    "saturn density",
+    "saturn in a bathtub",
+    "saturn",
+    "planet density",
+    "what if",
+    "astronomy",
+    "solar system",
+    "space facts",
+    "science",
+    "space",
+    "earth",
+    "physics",
+    "pixel art",
+    "science shorts"
+   ],
+   "made_for_kids": false,
+   "privacy": "private",
+   "status": "uploaded",
+   "added": "2026-12-24T03:42:51+00:00",
+   "attempted_at": "2026-12-29T20:35:54+00:00",
+   "channel": "beatscience",
+   "uploaded_at": "2026-12-29T20:35:56+00:00",
+   "method": "google",
+   "youtube_id": "sFAsJkmpzW8",
+   "yt_privacy": "private",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/sFAsJkmpzW8"
   },
   {
    "id": "bsci-whatif01",
