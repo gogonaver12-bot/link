@@ -59,7 +59,7 @@ const sleep = s => new Promise(z => setTimeout(z, s * 1000));
   else if (cmd === 'pull') {
     const dir = outside(a), mine = L.run('age-keygen', []).toString().match(/AGE-SECRET-KEY-1[A-Z0-9]+/)[0], to = L.recipientOf(mine);
     dispatch({ reply_to: to }); let r;
-    for (let i = 0; i < 60; i++) { await sleep(5); r = JSON.parse(gh(`repos/${REPO}/actions/workflows/${WF}/runs?event=workflow_dispatch&per_page=10`)).workflow_runs.find(x => x.display_title.includes(to.slice(-8))); if (r?.status === 'completed') break; }
+    for (let i = 0; i < 240; i++) { await sleep(5); r = JSON.parse(gh(`repos/${REPO}/actions/workflows/${WF}/runs?event=workflow_dispatch&per_page=10`)).workflow_runs.find(x => x.display_title.includes(to.slice(-8))); if (r?.status === 'completed') break; }
     if (r?.status !== 'completed') die('시간 안에 안 끝남');
     const jid = JSON.parse(gh(`repos/${REPO}/actions/runs/${r.id}/jobs`)).jobs[0].id, log = gh(`repos/${REPO}/actions/jobs/${jid}/logs`).split(/\r?\n/).map(l => l.replace(/^\S+Z /, ''));
     const x = log.indexOf(L.HEAD), y = log.indexOf(L.TAIL); if (x < 0 || y < 0) die('답이 없음: 실행 ' + r.id);
