@@ -27,15 +27,21 @@ jobs:
           CHANNEL: ${{ github.event.inputs.channel }}
           PK: ${{ github.event.inputs.pk }}
           REQ: ${{ github.event.inputs.req }}
-          CODE: ${{ github.event.inputs.code }}
           GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
           GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
-        run: python3 tools/yt_upload/connect.py
+        run: |   # 한 번 쓰는 구글 코드는 실행 기록에 안 보이게 이벤트 파일에서 바로 읽음
+          CODE="$(jq -r '.inputs.code // ""' "$GITHUB_EVENT_PATH")" python3 tools/yt_upload/connect.py
       - name: save result
         run: |
           git config user.name "yt-connect"
           git config user.email "yt-connect@users.noreply.github.com"
-          git add data/yt_connect.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "yt-connect: result"
-          for i in 1 2 3 4; do git pull --rebase -X theirs -q origin main && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }; done
+          cp data/yt_connect.json /tmp/yt_connect.json
+          for i in 1 2 3 4 5 6; do   # 줄바꿈 때문에 작업 폴더가 늘 '바뀜'으로 보이는 파일이 있어, 최신 main으로 맞춘 뒤 결과만 얹음
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/yt_connect.json data/yt_connect.json && git add data/yt_connect.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "yt-connect: result"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 5 + 2))
+          done
+          echo "결과 저장 실패"; exit 1
