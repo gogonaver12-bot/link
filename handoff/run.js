@@ -6,7 +6,7 @@ const L = require('../game-studio/lib');
 const { askChain, askOne, LEFT } = require('../game-studio/run');
 const B = require('./brief');
 const E = process.env, D = E.HANDOFF_DIR || __dirname, say = s => console.log(s);
-const SILENT_MIN = 90, MAX_TRIES = 3, MAX_JOBS = 8, BUDGET_MS = 25 * 60000, ROUNDS = 4, LANES = 3;
+const SILENT_MIN = 90, MAX_TRIES = 3, MAX_JOBS = 8, BUDGET_MS = 25 * 60000, ROUNDS = 4, LANES = 2;
 
 // 역할별 순서(R15: 한 일은 한 AI만). 앞이 막히면 다음 AI가 같은 일을 이어받는다. 만든 AI는 검수를 못 한다.
 const CHAIN = {
@@ -121,23 +121,27 @@ async function doParts(job, lib, names, carry, no, ask, save) {
   return got.every(Boolean) ? got : 'blocked';
 }
 
-async function doJob(job, context, no, ask = askChain, runCheck = check, { lib = null, carry = {}, save = () => {} } = {}) {
+async function doJob(job, context, no, ask = askChain, runCheck = check, { lib = null, carry = {}, save = () => {}, until = Infinity } = {}) {
   const files = Object.entries(job.files || {}).map(([n, c]) => `\n\n[파일 ${n}]\n${c}`).join('');
   const makers = new Set(carry.makers || []), dead = new Set(), tried = [];
-  let fb = '', last = null, names = [], ready = null, chain = CHAIN[job.role] || CHAIN.code;
+  let fb = '', last = null, lost = '', names = [], ready = null, chain = CHAIN[job.role] || CHAIN.code;
   if (lib) {                                               // 스킬 고르기: 목록을 먼저 읽고 맞는 것만. 고른 것은 남겨서 다음 AI도 같은 것을 읽는다
-    names = carry.skills || (job.skills || []).filter(n => Object.hasOwn(lib.skills, n)).slice(0, 3);
-    if (!carry.skills && !names.length) { const p = await ask(['gptoss', 'geminiflash', 'qwen', 'nvidia'], B.pickPrompt(lib, job), new Set(), no, undefined, 30000, dead); names = p.text ? B.readPick(lib, p.text) : []; if (!names.length) names = B.nearest(lib, job); }
+    names = (carry.skills || job.skills || []).filter(n => Object.hasOwn(lib.skills, n)).slice(0, 3);   // 그 사이 없어진 스킬은 빼고
+    if (!names.length) { const p = await ask(['gptoss', 'geminiflash', 'qwen', 'nvidia'], B.pickPrompt(lib, job), new Set(), no, undefined, 30000, dead); names = p.text ? B.readPick(lib, p.text) : []; if (!names.length) names = B.nearest(lib, job); }
     carry.skills = names;
     save(); say(`${no}번: 지침, 역할 글, 스킬 ${names.length}개를 읽고 시작`);
   }
-  const over = r => { carry.makers = r.status === 'done' ? [] : r.ai ? r.ai.split('+') : [...makers]; if (r.files) carry.last = { files: r.files, log: r.log, review: r.review, checked: r.checked, ...(r.status === 'unreviewed' && { ai: r.ai, model: r.model, used: r.used, pending: true }) }; if (r.status === 'done') for (const k of ['last', 'parts', 'scopes', 'used']) delete carry[k];
-    carry.note = { by: [...makers], did: r.status === 'done' ? '끝' : r.files ? '만들었지만 ' + (r.status === 'unreviewed' ? '검수할 AI가 막힘' : (r.checked ? '검수' : '시험') + '에서 걸림') : carry.parts ? `${Object.keys(carry.parts).length}/${job.split}몫 끝` : '시작 못 함', next: r.status === 'done' ? 'Claude가 읽고 고르기' : r.status === 'unreviewed' ? '검수만 하기' : r.files ? '걸린 곳만 고치기' : '남은 몫부터' };
+  // 만들거나 검수할 때마다 바로 남긴다: 언제 끊겨도 다음 AI는 거기서부터. 만든 AI는 모두 적어 두어 나중에도 자기 것을 검수하지 않는다.
+  const keepLast = pending => { carry.makers = [...makers]; carry.last = { files: last.files, log: last.log, review: last.review, checked: last.checked, ai: last.ai, model: last.model, used: last.used, ...(pending && { pending: true }) }; save(); };
+  const over = r => {
+    if (r.status === 'done') { for (const k of ['last', 'parts', 'scopes', 'used']) delete carry[k]; carry.makers = []; } else carry.makers = [...makers];
+    const l = carry.last;
+    carry.note = { by: [...makers], did: r.status === 'done' ? '끝' : l ? '만들었지만 ' + (l.pending ? '검수할 AI가 막힘' : (l.checked ? '검수' : '시험') + '에서 걸림') : carry.parts ? `${Object.keys(carry.parts).length}/${job.split}몫 끝` : '시작 못 함', next: r.status === 'done' ? 'Claude가 읽고 고르기' : l ? (l.pending ? '검수만 하기' : '걸린 곳만 고치기') : '남은 몫부터' };
     save(); return { ...r, tried, makers: [...makers], read: lib ? { guide: true, role: B.roleOf(job), skills: names, used: r.used || [] } : undefined, note: carry.note }; };
   const base = ai => `${B.brief(lib, job, names, ai)}${context}\n\n너는 멈춘 Claude 대신 아래 일 하나만 이어서 한다. 기획·숫자·범위는 바꾸지 않는다. 더 나은 생각은 맨 끝 "제안:" 한 줄로만.\n\n[할 일]\n${job.task}${files}\n\n${FMT(job.outputs)}${B.PROOF(names)}`;
   // 앞 AI가 하다 만 것이 있으면 처음부터가 아니라 거기서부터
   if (carry.last?.pending) { const l = carry.last; ready = { ai: l.ai, model: l.model, out: l.files, used: l.used, whole: true }; say(`${no}번: 만든 것은 있어서 검수부터`); }
-  else if (carry.last) { const l = carry.last; fb = `\n\n[앞의 AI가 여기까지 함. ${l.checked ? '검수' : '시험'}에서 걸린 곳을 고쳐서 파일 전체를 다시]\n${show(l.files)}\n[걸린 이유]\n${(l.checked ? l.review : l.log || '').slice(0, 1800)}`; say(`${no}번: 앞 AI가 하던 데서 이어서`); }
+  else if (carry.last) { const l = carry.last; fb = `\n\n[앞의 AI가 여기까지 함. ${l.checked ? '검수' : '시험'}에서 걸린 곳을 고쳐서 파일 전체를 다시]\n${show(l.files, 1e6)}\n[걸린 이유]\n${(l.checked ? l.review : l.log || '').slice(0, 1800)}`; say(`${no}번: 앞 AI가 하던 데서 이어서`); }
   else if (job.split > 1 && job.outputs.length === 1) {
     const g = await doParts(job, lib, names, carry, no, ask, save);
     if (g === 'blocked') return over({ status: 'blocked' });
@@ -145,25 +149,32 @@ async function doJob(job, context, no, ask = askChain, runCheck = check, { lib =
   }
   if (ready && !ready.whole) {                         // 전체를 봐야 하는 것(추천, 고르기)은 합친 뒤에 만든 AI 하나가 쓴다
     const t = await ask([...makers], ai => `${B.brief(lib, job, [], ai)}아래는 여러 AI가 나눠 만든 것을 합친 글이다. [할 일]이 전체를 놓고 하라고 한 것(추천 하나, 가장 좋은 짝, 이유 같은 것)만 쓴다. 이미 있거나 그런 것이 없으면 "없음"만. 항목을 다시 쓰지 않는다.\n\n[할 일]\n${job.task}\n\n[합친 글]\n${show(ready.out, 12000)}`, new Set(), no, undefined, 30000, dead);
-    if (t.text && !/^\W*없음/.test(t.text)) { ready.out[job.outputs[0]] += '\n' + t.text.trim() + '\n'; say(`${no}번: 합친 뒤 고르기까지 끝`); }
+    const end = t.text && (parseFiles(t.text, job.outputs)[job.outputs[0]] || t.text.replace(/^===.*===\s*$/gm, '')).trim();
+    if (end && !/^[^가-힣A-Za-z0-9]*없음[^가-힣A-Za-z0-9]*$/.test(end)) { ready.out[job.outputs[0]] += '\n' + end + '\n'; say(`${no}번: 합친 뒤 고르기까지 끝`); }
   }
   for (let round = 1; round <= ROUNDS; round++) {
     // 같은 AI가 두 번 실패하면 그 AI는 빼고 다음 AI가 이어받음
     if (round === 3 && last) chain = chain.filter(a => a !== last.ai);
+    if (Date.now() > until) { say(`${no}번: 시간이 다 돼 한 데까지 남김`); return over({ status: 'blocked' }); }
+    // 고치는 건 이미 만들어 본 AI가 먼저: 검수할 AI를 남겨 둔다
+    if (makers.size) chain = [...chain.filter(a => makers.has(a)), ...chain.filter(a => !makers.has(a))];
     const a = ready || await ask(chain, ai => base(ai) + fb, new Set(), no, undefined, 30000, dead);
     tried.push(...(a.tried || []));
-    if (!a.text && !a.out) return over(last ? { status: 'failed', ...last } : { status: 'blocked' });   // 만들어 봤다가 떨어진 건 실패로 센다
+    if (!a.text && !a.out) return over(last || lost ? { status: 'failed', ...last } : { status: 'blocked' });   // 만들어 봤다가 떨어진 건 실패로 센다
     if (!ready) makers.add(a.ai);
     const out = a.out || parseFiles(a.text, job.outputs), miss = job.outputs.filter(n => !out[n]), used = a.used || (lib ? B.proof(lib, names, a.text) : []); ready = null;
     let c = { ok: false, log: '' };
     if (miss.length) c = { ok: false, why: '파일 빠짐', log: '빠진 파일: ' + miss.join(', ') };
-    else if (names.length && !used.length) c.why = '스킬 쓴 기록 없음', c.log = '스킬을 읽고 쓴 기록(===READ===)이 없거나, 따옴표 안이 스킬 글에 없는 문장이다. 스킬 글에서 글자 그대로 옮기고, 그 규칙을 결과에 실제로 쓴다.';
+    else if (names.length && !used.length && !a.whole) c.why = '스킬 쓴 기록 없음', c.log = '스킬을 읽고 쓴 기록(===READ===)이 없거나, 따옴표 안이 스킬 글에 없는 문장이다. 스킬 글에서 글자 그대로 옮기고, 그 규칙을 결과에 실제로 쓴다.';
     else if (Object.entries(out).some(([n, s]) => /\.(c|m)?js$/.test(n) && BANNED.test(s))) c.log = '금지된 기능(파일·인터넷·프로세스)을 썼음';
     else if (!job.check) c = checkText(job, out);   // 글 초안은 검수만. 확정은 Claude나 민님이
     else c = runCheck(job, out);
     say(`${no}번: ${round}회째 ${a.ai} → 시험 ${c.ok ? (job.check ? '통과' : '없음(초안)') : '실패' + (c.why ? ` (${c.why})` : '')}${names.length ? `, 스킬 쓴 기록 ${used.length}개` : ''}`);
+    // 파일이 빠진 답은 앞의 초안을 덮지 않는다
+    if (miss.length && (last?.files || carry.last?.files)) { if (!last) last = { ...carry.last }; last.round = round; if (!fb.includes('[바로 앞 답]')) fb += `\n[바로 앞 답] ${c.log}. 답 형식을 꼭 지킨다.`; continue; }
     last = { ai: a.ai, model: a.model, files: out, log: c.log, checked: c.ok, round, used };
-    if (!c.ok) { fb = `\n\n[직전 답이 시험에서 떨어짐. 고쳐서 파일 전체를 다시]\n${show(out)}\n[시험 결과]\n${c.log}`; continue; }
+    if (!c.ok) { if (!miss.length) keepLast(); fb = `\n\n[직전 답이 시험에서 떨어짐. 고쳐서 파일 전체를 다시]\n${show(out, 1e6)}\n[시험 결과]\n${c.log}`; if (miss.length) last = null, lost = c.log; continue; }
+    keepLast(true);
     const rv = await ask(CHAIN.review.filter(x => !makers.has(x)), ai => `${B.brief(lib, job, names, ai, 'review')}너는 검수만 한다. 새로 만들지 않는다. 아래 결과가 할 일의 조건을 지켰는지 본다. ${job.check ? '자동 시험은 통과했다. 시험을 속이는 코드인지, 할 일과 어긋난 곳이 있는지 본다.' : '글 초안이라 자동 시험이 없다. 할 일의 조건(개수, 칸, 언어, 길이, 금지)을 하나씩 결과와 맞춰 본다. 하나라도 어겼거나, 틀린 사실을 맞다고 썼거나, 서로 비슷한 항목이 있거나, 이야기의 앞뒤가 안 맞거나, 까닭 없이 일어나는 일이나 뜻 모를 문장이 있으면 불합격. 그런 문장을 찾으면 그대로 옮겨 적는다.'} 취향 문제로 떨어뜨리지 않는다.\n${job.check ? '첫 줄에 "합격" 또는 "불합격"만 쓰고, 다음 줄부터 이유를 3줄 안으로.' : '먼저 조건마다 "조건 - 지킴/어김 - 근거"를 한 줄씩 쓰고, 맨 마지막 줄에 "합격" 또는 "불합격"만 쓴다.'}\n\n[할 일]\n${job.task}\n\n[결과]\n${show(out, 1e6)}`, new Set(), no, undefined, 30000, dead);
     last.reviewer = rv.ai || null; last.review = rv.text || '검수할 AI가 모두 막힘';
     const pass = passed(last.review, !job.check);
@@ -171,9 +182,10 @@ async function doJob(job, context, no, ask = askChain, runCheck = check, { lib =
     say(`${no}번: 검수 ${rv.ai || '없음'} → ${rv.text ? (pass ? '합격' : '불합격') : '못 함'}`);
     if (pass) return over({ status: 'done', ...last });
     if (!rv.text) return over({ status: 'unreviewed', ...last });
-    fb = `\n\n[직전 답은 시험을 통과했지만 검수에서 떨어짐. 고쳐서 파일 전체를 다시]\n${show(out)}\n[검수 의견]\n${last.review.slice(0, 1500)}`;
+    keepLast();
+    fb = `\n\n[직전 답은 시험을 통과했지만 검수에서 떨어짐. 고쳐서 파일 전체를 다시]\n${show(out, 1e6)}\n[검수 의견]\n${last.review.slice(0, 1500)}`;
   }
-  return over({ status: 'failed', ...last });
+  return over({ status: 'failed', ...(last || { log: lost }) });
 }
 
 async function main() {
@@ -209,7 +221,7 @@ async function main() {
     for (;;) {
       const q = ready(state, names('queue').filter(x => !seen.has(x)), alive)[0];
       if (!q || n >= (Number(input.max) || MAX_JOBS) || Date.now() - t0 > BUDGET_MS) return;
-      seen.add(q); const no = ++n, s = state.jobs[q] = state.jobs[q] || { tries: 0 }; let r, job, carry = {};
+      seen.add(q); const no = ++n, s = state.jobs[q] = state.jobs[q] || { tries: 0 }; let r, job, waited, carry = {};
       try {
         job = JSON.parse(L.unlockFile(path.join(D, 'queue', q + '.age'), id));
         const cf = path.join(D, 'out', q + '.carry.age'); if (fs.existsSync(cf)) { const c = JSON.parse(L.unlockFile(cf, id)); if ((c.rev || 0) === (s.rev || 0)) carry = c; }   // 새로 넣은 일이면 옛 초안은 안 봄
@@ -218,12 +230,15 @@ async function main() {
           const old = names('out').filter(x => x.startsWith(q + '.v')).slice(-3).map(x => Object.values(JSON.parse(L.unlockFile(path.join(D, 'out', x + '.age'), id)).files || {}).join('\n')).join('\n').slice(-7000);
           if (old) job.task += `\n\n[이미 나온 것 — 겹치면 불합격. 전혀 다른 것으로]\n${old}`;
         }
-        const had = Object.keys(carry.parts || {}).length;
-        r = await doJob(job, context, no, ask, check, { lib, carry, save: () => write(q + '.carry', carry) });
-        if (r.status !== 'blocked') { s.tries++; moved++; } else if (Object.keys(carry.parts || {}).length > had) moved++;   // 모두 막힌 건 실패로 안 셈
-      } catch { s.tries = MAX_TRIES; s.status = 'broken'; moved++; keep(); say('망가진 할 일 하나를 건너뜀'); continue; }   // 하나가 망가져도 뒤의 일은 한다
+        const had = Object.keys(carry.parts || {}).length; waited = carry.last?.pending;
+        r = await doJob(job, context, no, ask, check, { lib, carry, save: () => write(q + '.carry', carry), until: t0 + BUDGET_MS + 6 * 60000 });
+        if (r.status === 'unreviewed') {              // 만든 것은 있고 검수할 AI만 막힘: 실패로 안 세고 기다린다. 여섯 번 기다려도 안 되면 Claude가 검수
+          s.waits = (s.waits || 0) + 1; if (s.waits >= 6) s.tries = MAX_TRIES; if (!waited) moved++;
+        } else if (r.status !== 'blocked') { s.tries++; moved++; } else if (Object.keys(carry.parts || {}).length > had) moved++;   // 모두 막힌 건 실패로 안 셈
+      } catch { s.tries = job ? (s.tries || 0) + 1 : MAX_TRIES; s.status = 'broken'; moved++; keep(); say('망가진 할 일 하나를 건너뜀'); continue; }   // 하나가 망가져도 뒤의 일은 한다
       Object.assign(s, { status: r.status, ai: r.ai || null, reviewer: r.reviewer || null, at: new Date().toISOString() });
       if (r.status === 'blocked') { s.status = s.tries ? 'failed' : 'todo'; keep(); say(`${no}번: 모두 막힘, 한 데까지 남기고 다음에 이어서`); continue; }   // 앞서 만든 결과를 덮지 않음
+      if (r.status === 'unreviewed' && waited) { keep(); say(`${no}번: 아직 검수할 AI가 없음`); continue; }   // 같은 초안을 또 쌓지 않음
       write(`${q}.v${1 + Math.max(0, ...names('out').filter(x => x.startsWith(q + '.v')).map(x => +x.slice(q.length + 2) || 0))}`, { title: job.title, ...r });   // 판마다 따로 남김
       if (r.status === 'done' && s.repeat) { s.repeat--; if (s.repeat) Object.assign(s, { status: 'todo', tries: 0 }); else delete s.repeat; }
       keep(); say(`${no}번: 끝 (${r.status})`);

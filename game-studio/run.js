@@ -65,7 +65,7 @@ async function askChain(chain, prompt, used, no, ask = askOne, wait = 30000, dea
     for (const ai of list) {
       const r = await ask(ai, prompt);
       if (r.text) { say(`${no}번: ${ai} (${r.model}) 응답`); used.add(ai); return { ...r, ai, tried }; }
-      say(`${no}번: ${ai} 안 됨 (${r.why}) → 다음 AI`); tried.push({ ai, why: r.why }); if (![429, 503, 'timeout'].includes(r.why)) dead.add(ai);
+      say(`${no}번: ${ai} 안 됨 (${r.why}) → 다음 AI`); tried.push({ ai, why: r.why }); if (![413, 429, 503, 'timeout'].includes(r.why)) dead.add(ai);   // 413은 이번 글이 길 뿐
     }
   }
   return { tried };
