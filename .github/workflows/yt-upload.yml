@@ -25,7 +25,7 @@ jobs:
       - name: build queue
         run: python3 tools/yt_upload/build_queue.py
       - name: views and shorts check (read only)
-        if: github.event.inputs.action != 'check'   # 연결 확인은 결과가 빨리 뜨게 조회수는 건너뜀
+        if: github.event.inputs.action != 'check' && github.event.inputs.action != 'upload'   # 연결 확인과 올리기는 빨리 끝나게 조회수는 건너뜀
         continue-on-error: true
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

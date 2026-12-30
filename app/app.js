@@ -892,7 +892,9 @@ function upIssue(it) {
 
 const upItem = (id) => (UPQ.items || []).find((i) => i.id === id);
 const upSecretFor = (key) => ["UPLOADPOST_API_KEY", "YT_REFRESH_" + key.toUpperCase()];
-const upLinked = (key) => {const s=UPCHSTATUS[key]; if(s && s.connected===true && s.can_upload===true) return true; if(s && s.connected===false && !(SECRETS && SECRETS.UPLOADPOST_API_KEY)) return false; return SECRETS ? upSecretFor(key).some(n=>SECRETS[n]) : null;}; // 채널 상태 기록 우선, 키 존재만으로 실시간 업로드 성공을 보장하지 않음
+const upLinked = (key) => {const s=UPCHSTATUS[key]; if(upJust(key)) return true; if(s && s.connected===true && s.can_upload===true) return true; if(s && s.connected===false && !(SECRETS && SECRETS.UPLOADPOST_API_KEY)) return false; return SECRETS ? upSecretFor(key).some(n=>SECRETS[n]) : null;}; // 채널 상태 기록 우선, 키 존재만으로 실시간 업로드 성공을 보장하지 않음
+// 방금 폰에서 이은 채널은 연결 확인 결과가 저장되기 전이라도 '연결됨'으로 본다
+const upJust = (key) => { const d = callGet().done[key], s = UPCHSTATUS[key]; return !!(d && d.at && !(s && Date.parse(s.checked_at) > d.at)); };
 const upDefaultCh = (it) => (UPCH.find((c) => (c.sources || []).includes(it.source)) || UPCH[0] || {}).key || "";
 let UPSHARE = null;  // 폰 공유용으로 받아 둔 영상 파일 { id, file }
 const SERIES = { dot: "도트 원리", whatif_ko: "만약에 (한국어)", whatif_en: "만약에 (영어)", whatif: "만약에", blocksull: "로블록스 썰", dot_ja: "도트 원리 (일본어판)", body: "몸 상식 과학", kstory: "스위치극장" };
@@ -918,12 +920,12 @@ function uploadedBlock() {
   const done = (UPQ.items || []).filter((i) => i.status === "uploaded");
   if (!done.length) return "";
   const n = (v) => Number(v || 0).toLocaleString();
-  const re = done.filter((i) => i.stats && i.stats.is_short === false);
+  const re = done.filter((i) => i.kind !== "long" && i.stats && i.stats.is_short === false);
   const row = (it) => { const st = it.stats || {};
     return `<div class="row"><div class="grow"><div class="t">${esc(it.title_edit || it.title)}</div>
       <div class="m">${st.at ? `조회 ${n(st.views)} · 좋아요 ${n(st.likes)} · 댓글 ${n(st.comments)}` : "조회수 받기 전"}${it.uploaded_at ? " · " + esc(it.uploaded_at.slice(5, 10)) + " 올림" : ""}</div></div>
-      ${st.is_short === false ? `<span class="pill bad">쇼츠 아님 · 다시 올리기</span>` : st.privacy && st.privacy !== "public" ? `<span class="pill candidate">${st.privacy === "private" ? "비공개" : "일부 공개"}</span>` : ""}
-      ${it.youtube_id ? `<a class="pill accent" href="https://youtube.com/shorts/${encodeURIComponent(it.youtube_id)}" target="_blank" rel="noopener">보기</a>` : ""}</div>`; };
+      ${st.is_short === false && it.kind !== "long" ? `<span class="pill bad">쇼츠 아님 · 다시 올리기</span>` : st.privacy && st.privacy !== "public" ? `<span class="pill candidate">${st.privacy === "private" ? "비공개" : "일부 공개"}</span>` : ""}
+      ${it.youtube_id ? `<a class="pill accent" href="${it.kind === "long" ? "https://www.youtube.com/watch?v=" : "https://youtube.com/shorts/"}${encodeURIComponent(it.youtube_id)}" target="_blank" rel="noopener">보기</a>` : ""}</div>`; };
   const byCh = {}; done.forEach((it) => { (byCh[chOf(it)] = byCh[chOf(it)] || []).push(it); });
   const chCards = Object.entries(byCh).map(([k, list]) => { const v = list.reduce((a, i) => a + ((i.stats || {}).views || 0), 0);
     const best = list.slice().sort((a, b) => ((b.stats || {}).views || 0) - ((a.stats || {}).views || 0))[0];
@@ -966,8 +968,12 @@ function upQueueBlock() {
 function upSheet(id) {
   const it = upItem(id); if (!it) return "<h3>영상을 찾지 못했어요</h3>";
   const def = it.channel || upDefaultCh(it);
-  const chBtns = UPCH.filter((c) => (c.sources || []).length || upLinked(c.key) === true).map((c) => { const l = upLinked(c.key);
-    return `<button class="pill${c.key === def ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(c.name)}${l === false ? " · 연결 안 됨" : ""}</button>`; }).join("");
+  const isOn = (c) => upLinked(c.key) !== false, use = UPCH.filter((c) => (c.sources || []).length && !/^dot_/.test(c.key) || upLinked(c.key) === true || callList().includes(c.key));
+  const on = use.filter(isOn), off = use.filter((c) => !isOn(c)), pick = on.some((c) => c.key === def) ? def : "";
+  const chBtns = on.sort((a, b) => (b.key === pick) - (a.key === pick)).map((c) => `<button class="pill${c.key === pick ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(chName(c.key))}</button>`).join("");
+  const offBtns = off.length ? `<div class="m wrap" style="margin-top:10px">${pick ? "" : `<b>${esc(chName(def))}</b>은 연결이 필요해요. `}아직 연결 안 된 채널은 누르면 폰에서 이을 수 있어요.</div>
+    <div class="chips" style="margin-top:6px">${off.map((c) => `<button class="pill candidate" data-ytc="${esc(c.key)}">${esc(chName(c.key))} 연결</button>`).join("")}</div>` : "";
+  const kids = it.ask_kids ? `<div class="chips" id="upKidsSeg"><button class="pill" data-upkids="no">아동용 아님</button><button class="pill" data-upkids="yes">아동용</button></div>` : "";
   return `<h3>올리기 전 확인</h3>
   <video src="${esc(it.video_url)}" ${it.thumb_url ? `poster="${esc(it.thumb_url)}"` : ""} controls playsinline preload="none" style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
   <div class="field"><label>제목</label><input id="upTitle" maxlength="100" value="${esc(it.title_edit || it.title)}"></div>
@@ -975,8 +981,8 @@ function upSheet(id) {
     ${cleanUploadDesc(it.description) !== String(it.description || "") ? '<p class="note">유튜브 제한에 맞게 금지 기호를 바꾸고 길이를 줄였어요. 아래 설명으로 업로드됩니다.</p>' : ""}
     <div class="card md" style="max-height:160px;overflow:auto;white-space:pre-wrap">${esc(cleanUploadDesc(it.description) || "(없음)")}</div></div>
   <div class="field"><label>태그</label><div class="m">${(it.tags || []).map((t) => "#" + esc(t)).join(" ") || "(없음)"}</div></div>
-  <div class="field"><label>설정</label><div class="m">공개 · 아동용 아님 · AI 제작 표시 켬</div></div>
-  <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">채널 목록이 없어요</span>'}</div></div>
+  <div class="field"><label>설정</label><div class="m">공개 · ${it.kind === "long" ? "롱폼 · " : ""}${it.ask_kids ? "아동용인지 골라 주세요" : "아동용 아님"} · AI 제작 표시 켬</div>${kids}</div>
+  <div class="field"><label>올릴 채널</label><div class="chips" id="upChSeg">${chBtns || '<span class="m">연결된 채널이 없어요</span>'}</div>${offBtns}</div>
   <button class="btn" id="upGo" data-id="${esc(it.id)}" style="width:100%" ${["uploaded","uploading"].includes(it.status)?"disabled":""}>${it.status==="uploading"?"결과 대기":it.status==="uploaded"?"이미 올린 영상":"이 영상 올리기"}</button>
   <button class="btn ghost" id="upShare" data-id="${esc(it.id)}" style="width:100%;margin-top:8px">폰 유튜브 앱으로 직접 올리기</button>
   <p class="note">'이 영상 올리기'는 이 한 편만 올려요. 같은 영상은 두 번 올라가지 않아요.</p>`;
@@ -1064,6 +1070,8 @@ async function ytcFinish() {
     if (!r.ok) { P.url = ""; ytcSet(null); return openSheet(`<h3>연결 실패</h3><p class="note">${esc(r.error || "")}</p><button class="btn" data-ytc="${esc(P.ch)}" style="width:100%">처음부터 다시</button>`); }
     const v = sealOpen(r.sealed, P.pk, P.sk);
     await putSecret("YT_REFRESH_" + P.ch.toUpperCase(), v.refresh_token);
+    { const A = callGet(); A.done[P.ch] = { title: v.channel_title || "", id: v.channel_id || "", at: Date.now() }; callSet(A); }
+    gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { action: "check" } }) }).catch(() => {});   // 읽기만 하는 연결 확인
     ytcSet(null); await refreshSecrets();
     openSheet(`<h3>${esc(chName(P.ch))} 연결 완료</h3><p class="note">구글에서 고른 채널: <b>${esc(v.channel_title || "(이름 확인 못 함)")}</b>. 이름이 다르면 '다시 연결'로 맞는 채널을 골라 주세요.</p>
       <button class="btn" data-go="#upload" style="width:100%">영상 올리기로 가기</button>`);
@@ -1087,7 +1095,7 @@ const callGet = () => { let a = null; try { a = JSON.parse(store.get("ytcall") |
 const callSet = (a) => store.set("ytcall", a ? JSON.stringify(a) : "");
 const callList = () => (UPORDER.length ? UPORDER : UPCH.map((c) => c.key)).filter((k) => UPCH.some((c) => c.key === k));
 const callNext = (A) => callList().find((k) => !A.done[k] && !A.skip.includes(k));
-const callOk = (k) => (UPCHSTATUS[k] || {}).connected === true;
+const callOk = (k) => upJust(k) || (UPCHSTATUS[k] || {}).connected === true;
 function connectCard(home) {
   const L = callList(); if (!L.length) return "";
   const A = callGet(), left = L.filter((k) => !A.done[k] && !callOk(k)), going = Object.keys(A.done).length + A.skip.length > 0 && callNext(A);
@@ -1162,7 +1170,7 @@ async function callFinish() {
     const dup = Object.keys(A.done).find((k) => k !== P.ch && A.done[k].id === v.channel_id);
     if (dup) { ytcSet(null); CALLBUSY = false; return callStep(`고른 채널 '${v.channel_title}'은 방금 '${chName(dup)}'에 연결한 채널이에요. 다른 채널을 골라 주세요`); }
     await putSecret("YT_REFRESH_" + P.ch.toUpperCase(), v.refresh_token);
-    A.done[P.ch] = { title: v.channel_title || "", id: v.channel_id || "" }; callSet(A); ytcSet(null);
+    A.done[P.ch] = { title: v.channel_title || "", id: v.channel_id || "", at: Date.now() }; callSet(A); ytcSet(null);
     gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { action: "check" } }) }).catch(() => {});   // 읽기만 하는 연결 확인
     toast(`${chName(P.ch)} 연결됨 · ${v.channel_title}`);
     CALLBUSY = false; return callStep();
@@ -1174,8 +1182,9 @@ const callDone = (A) => `<h3>${Object.keys(A.done).length}개 채널을 연결�
   <button class="btn ghost" data-callreset="1" style="width:100%;margin-top:8px">처음부터 다시</button>`;
 document.addEventListener("input", (e) => { if (e.target.id === "callCode" && /[?&]code=/.test(e.target.value)) callFinish(); });
 async function upGo(id) {
-  const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || upDefaultCh(it || {});
-  if (!it || !ch) return toast("채널을 골라 주세요");
+  const it = upItem(id), ch = ($("#upChSeg .accent") || {}).dataset?.upch || "", kids = ($("#upKidsSeg .accent") || {}).dataset?.upkids || "";
+  if (!it || !ch) return toast("올릴 채널을 골라 주세요");
+  if (it.ask_kids && !kids) return toast("아동용인지 먼저 골라 주세요");
   if (it.status==="uploaded" || it.status==="uploading" || UP_PENDING.has(id)) return toast("이미 올렸거나 결과를 기다리는 중이에요");
   if (!token()) return openSheet(noTokenSheet(""));
   const title = ($("#upTitle").value || "").trim();
@@ -1192,7 +1201,7 @@ async function upGo(id) {
     }
     dispatchStarted=true;
     await gh(`/repos/${REPO}/actions/workflows/yt-upload.yml/dispatches`, { method: "POST",
-      body: JSON.stringify({ ref: "main", inputs: { action: "upload", item: id, channel: ch } }) });
+      body: JSON.stringify({ ref: "main", inputs: { action: "upload", item: id, channel: ch, ...(kids ? { kids } : {}) } }) });
     it.status = "uploading"; it.channel = ch; closeSheet(); render();
     toast("올리기 시작 — 1~3분 뒤 새로고침하면 결과가 떠요");
   } catch (e) { const code=String(e.message).slice(0,3);
@@ -1641,9 +1650,11 @@ document.addEventListener("click", (e) => {
     return;
   }
   const upq = e.target.closest("[data-upq]");
-  if (upq) { const openedId=upq.dataset.upq; openSheet(upSheet(openedId)); refreshSecrets().then(() => { const g=$("#upGo"); if (g && !$("#sheet").hidden && g.dataset.id===openedId && !g.disabled) { const title=$("#upTitle")?.value, picked=$("#upChSeg .accent")?.dataset.upch; $("#sheetBody").innerHTML=upSheet(openedId); if(title!==undefined && $("#upTitle"))$("#upTitle").value=title; if(picked)$("#upChSeg")?.querySelectorAll("button").forEach(b=>b.classList.toggle("accent",b.dataset.upch===picked)); } }); return; }
+  if (upq) { const openedId=upq.dataset.upq; openSheet(upSheet(openedId)); refreshSecrets().then(() => { const g=$("#upGo"); if (g && !$("#sheet").hidden && g.dataset.id===openedId && !g.disabled) { const title=$("#upTitle")?.value, picked=$("#upChSeg .accent")?.dataset.upch, kid=$("#upKidsSeg .accent")?.dataset.upkids; $("#sheetBody").innerHTML=upSheet(openedId); if(title!==undefined && $("#upTitle"))$("#upTitle").value=title; if(picked)$("#upChSeg")?.querySelectorAll("button").forEach(b=>b.classList.toggle("accent",b.dataset.upch===picked)); if(kid)$("#upKidsSeg")?.querySelectorAll("button").forEach(b=>b.classList.toggle("accent",b.dataset.upkids===kid)); } }); return; }
   const upch = e.target.closest("[data-upch]");
   if (upch) { upch.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === upch)); return; }
+  const upk = e.target.closest("[data-upkids]");
+  if (upk) { upk.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("accent", b === upk)); return; }
   if (e.target.id === "upGo") return upGo(e.target.dataset.id);
   if (e.target.id === "upShare") return upShare(e.target.dataset.id);
   if (e.target.closest("[data-upbuild]")) return upBuild();

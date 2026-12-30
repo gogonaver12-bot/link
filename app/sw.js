@@ -1,6 +1,6 @@
 // 앱 화면은 캐시(오프라인에서도 열림), 데이터는 항상 최신 우선
-const C = "jarvis-v49";
-const SHELL = ["./", "index.html", "style.css?v=38", "app.js?v=43", "agent-bridge.js?v=1", "icon.svg", "icon-192.png", "manifest.webmanifest"];
+const C = "jarvis-v50";
+const SHELL = ["./", "index.html", "style.css?v=38", "app.js?v=44", "agent-bridge.js?v=1", "icon.svg", "icon-192.png", "manifest.webmanifest"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("jarvis-v") && k !== C).map((k) => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", (e) => {
