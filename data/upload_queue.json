@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:15:29+00:00",
+ "updated": "2026-12-30T03:31:06+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -6295,6 +6295,46 @@
     "at": "2026-12-30T03:17:36+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "ks-dukkeobi02_long",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi02_long/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi02_long/video.mp4",
+   "thumb_url": "",
+   "title": "이름 없는 스위치를 올리면 | 두꺼비집 2화 '대답'",
+   "description": "이름 없는 31번 스위치가 올라가자, 처음으로 대답이 들렸습니다.\n대신 한 아이가 꺼졌습니다. 나를 켤까, 아이를 켤까.\n\n31번은 누구 걸까요? 댓글로 남겨 주세요.\n\n시리즈 '두꺼비집' 2화입니다.\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 2화",
+    "미스터리 애니메이션",
+    "감동 애니",
+    "단편 애니메이션",
+    "반전 이야기",
+    "옴니버스",
+    "한국 애니메이션"
+   ],
+   "kind": "long",
+   "parts": [
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi02_long/full/part00",
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi02_long/full/part01",
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi02_long/full/part02"
+   ],
+   "full_sha256": "c92e85ab3c0546b78e103208bf759ba9d165a6fe269d6537b53e41616c164467",
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-30T03:28:32+00:00",
+   "attempted_at": "2026-12-30T03:30:36+00:00",
+   "channel": "kstory",
+   "uploaded_at": "2026-12-30T03:31:06+00:00",
+   "method": "google",
+   "youtube_id": "0470O6VZg9k",
+   "yt_privacy": "public",
+   "locked_private": false,
+   "youtube_url": "https://www.youtube.com/watch?v=0470O6VZg9k"
   },
   {
    "id": "bsci-whatif01-en",
