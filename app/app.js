@@ -968,7 +968,7 @@ function upQueueBlock() {
 function upSheet(id) {
   const it = upItem(id); if (!it) return "<h3>영상을 찾지 못했어요</h3>";
   const def = it.channel || upDefaultCh(it);
-  const isOn = (c) => upLinked(c.key) !== false, use = UPCH.filter((c) => (c.sources || []).length && !/^dot_/.test(c.key) || upLinked(c.key) === true || callList().includes(c.key));
+  const isOn = (c) => c.pending ? callOk(c.key) : upLinked(c.key) !== false, use = UPCH.filter((c) => (c.sources || []).length && !/^dot_/.test(c.key) || upLinked(c.key) === true || callList().includes(c.key));
   const on = use.filter(isOn), off = use.filter((c) => !isOn(c)), pick = on.some((c) => c.key === def) ? def : "";
   const chBtns = on.sort((a, b) => (b.key === pick) - (a.key === pick)).map((c) => `<button class="pill${c.key === pick ? " accent" : ""}" data-upch="${esc(c.key)}">${esc(chName(c.key))}</button>`).join("");
   const offBtns = off.length ? `<div class="m wrap" style="margin-top:10px">${pick ? "" : `<b>${esc(chName(def))}</b>은 연결이 필요해요. `}아직 연결 안 된 채널은 누르면 폰에서 이을 수 있어요.</div>

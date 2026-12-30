@@ -15,7 +15,7 @@ run(`UPCH=${JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname,'../..
  const a=run("upSheet('a')"), b=run("upSheet('b')");
  assert(/pill accent" data-upch="kstory"/.test(a)); assert(a.includes('data-upkids="no"') && a.includes('롱폼'));
  assert(!/data-upch="blocksull"/.test(b) && /data-ytc="blocksull"/.test(b) && /data-upch="kstory"/.test(b) && !/pill accent/.test(b),'끊긴 채널은 연결 단추로'); assert(!b.includes('data-upkids'));
- assert(/data-ytc="longform"/.test(a)); assert(!/dot_ja/.test(a));
+ assert(/data-ytc="longform"/.test(a) && /data-ytc="horror"/.test(a) && !/data-upch="horror"/.test(a),'한 번도 안 이은 채널은 고를 수 없음'); assert(!/dot_ja/.test(a));
  run("callSet({url:'',done:{longform:{title:'x',id:'y',at:Date.now()}},skip:[]})"); assert(/data-upch="longform"/.test(run("upSheet('a')")),'방금 이은 채널은 바로 고를 수 있음');
  run("UPCHSTATUS.longform={connected:false,checked_at:new Date(Date.now()+9e4).toISOString()}"); assert(/data-ytc="longform"/.test(run("upSheet('a')")),'나중 확인 결과가 우선');
  ids.set('#upTitle',{value:'가'}); ids.set('#upGo',el());
