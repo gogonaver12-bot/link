@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:07:58+00:00",
+ "updated": "2026-12-30T06:08:45+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1634,32 +1634,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "ks-dukkeobi02_teaser",
-   "source": "kstory",
-   "lang": "ko",
-   "branch": "kstory-media",
-   "path": "dukkeobi02_teaser/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi02_teaser/video.mp4",
-   "thumb_url": "",
-   "title": "엄마 품에서 아이가 사라졌다 | 두꺼비집 2화",
-   "description": "이름 없는 31번 스위치가 올라가자, 한 아이가 꺼졌습니다.\n엄마는 왜 팔이 저린지 기억하지 못합니다.\n\n아이는 어디로 갔을까요? 전체 이야기는 채널에 들어와서 동영상 '두꺼비집 2화 대답'으로 보세요.\n구독하시면 다음 화도 이어서 보실 수 있어요.\n\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
-   "tags": [
-    "두꺼비집",
-    "두꺼비집 2화",
-    "미스터리 애니메이션",
-    "감동 애니",
-    "단편 애니메이션",
-    "반전 이야기",
-    "옴니버스",
-    "한국 애니메이션",
-    "이야기 쇼츠"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-30T06:07:56+00:00"
   },
   {
    "id": "bsci-whatif12-en",
@@ -6392,14 +6366,14 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-30T06:07:56+00:00",
-   "attempted_at": "2026-12-30T06:07:56+00:00",
-   "channel": "kstory",
-   "uploaded_at": "2026-12-30T06:07:58+00:00",
-   "method": "google",
    "youtube_id": "satiX2woa3E",
+   "youtube_url": "https://youtube.com/shorts/satiX2woa3E",
+   "channel": "kstory",
+   "method": "google",
+   "uploaded_at": "2026-12-30T06:07:58+00:00",
+   "attempted_at": "2026-12-30T06:07:56+00:00",
    "yt_privacy": "public",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/satiX2woa3E"
+   "locked_private": false
   },
   {
    "id": "ks-dukkeobi02_long",
@@ -6449,6 +6423,40 @@
     "at": "2026-12-30T03:44:52+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "ks-dukkeobi02_teaser",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi02_teaser/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi02_teaser/video.mp4",
+   "thumb_url": "",
+   "title": "엄마 품에서 아이가 사라졌다 | 두꺼비집 2화",
+   "description": "이름 없는 31번 스위치가 올라가자, 한 아이가 꺼졌습니다.\n엄마는 왜 팔이 저린지 기억하지 못합니다.\n\n아이는 어디로 갔을까요? 전체 이야기는 채널에 들어와서 동영상 '두꺼비집 2화 대답'으로 보세요.\n구독하시면 다음 화도 이어서 보실 수 있어요.\n\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 2화",
+    "미스터리 애니메이션",
+    "감동 애니",
+    "단편 애니메이션",
+    "반전 이야기",
+    "옴니버스",
+    "한국 애니메이션",
+    "이야기 쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-30T06:07:56+00:00",
+   "attempted_at": "2026-12-30T06:08:43+00:00",
+   "channel": "kstory",
+   "uploaded_at": "2026-12-30T06:08:45+00:00",
+   "method": "google",
+   "youtube_id": "uM3F--2P8Og",
+   "yt_privacy": "public",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/uM3F--2P8Og"
   },
   {
    "id": "bsci-whatif01-en",
