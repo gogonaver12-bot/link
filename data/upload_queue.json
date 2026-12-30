@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:08:45+00:00",
+ "updated": "2026-12-30T06:09:14+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -6373,6 +6373,15 @@
    "uploaded_at": "2026-12-30T06:07:58+00:00",
    "attempted_at": "2026-12-30T06:07:56+00:00",
    "yt_privacy": "public",
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 28,
+    "is_short": true,
+    "at": "2026-12-30T06:11:07+00:00"
+   },
    "locked_private": false
   },
   {
@@ -6449,14 +6458,23 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-30T06:07:56+00:00",
-   "attempted_at": "2026-12-30T06:08:43+00:00",
-   "channel": "kstory",
-   "uploaded_at": "2026-12-30T06:08:45+00:00",
-   "method": "google",
    "youtube_id": "uM3F--2P8Og",
+   "youtube_url": "https://youtube.com/shorts/uM3F--2P8Og",
+   "channel": "kstory",
+   "method": "google",
+   "uploaded_at": "2026-12-30T06:08:45+00:00",
+   "attempted_at": "2026-12-30T06:08:43+00:00",
    "yt_privacy": "public",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/uM3F--2P8Og"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 0,
+    "is_short": true,
+    "at": "2026-12-30T06:11:07+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "bsci-whatif01-en",
