@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:18:51+00:00",
+ "updated": "2026-12-30T17:19:16+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -742,9 +742,12 @@
     "눈물"
    ],
    "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-30T16:02:32+00:00"
+   "privacy": "private",
+   "status": "failed",
+   "added": "2026-12-30T16:02:32+00:00",
+   "attempted_at": "2026-12-30T17:19:15+00:00",
+   "error": "유튜브 업로드 시작 실패 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason\": \"uploadLimit",
+   "channel": "bodyscience"
   },
   {
    "id": "body-bs19_food_coma_music",
@@ -5259,14 +5262,14 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-30T16:02:32+00:00",
-   "attempted_at": "2026-12-30T17:18:48+00:00",
-   "channel": "bodyscience",
-   "uploaded_at": "2026-12-30T17:18:51+00:00",
-   "method": "google",
    "youtube_id": "hIzBCFmbOjA",
+   "youtube_url": "https://youtube.com/shorts/hIzBCFmbOjA",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-30T17:18:51+00:00",
+   "attempted_at": "2026-12-30T17:18:48+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/hIzBCFmbOjA"
+   "locked_private": false
   },
   {
    "id": "body-bs16_cry_runny_nose",
