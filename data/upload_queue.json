@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:09:14+00:00",
+ "updated": "2026-12-30T10:12:31+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1634,6 +1634,32 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
+  },
+  {
+   "id": "ks-dukkeobi03_teaser",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi03_teaser/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_teaser/video.mp4",
+   "thumb_url": "",
+   "title": "복권만 남기고 아저씨가 사라졌다 | 두꺼비집 3화",
+   "description": "\"딱 한 장만.\" 402호 아저씨의 말이 끊기고 복권 한 장만 남았습니다.\n아주머니는 방금 누구와 싸웠는지 기억하지 못합니다.\n\n아저씨는 돌아올 수 있을까요? 전체 이야기는 채널에 들어와서 동영상 '두꺼비집 3화 꽝'으로 보세요.\n구독하시면 다음 화도 이어서 보실 수 있어요.\n\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 3화",
+    "두꺼비집 꽝",
+    "미스터리 애니메이션",
+    "애니메이션 쇼츠",
+    "3D 인형극",
+    "31번 스위치",
+    "복권",
+    "402호"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "ready",
+   "added": "2026-12-30T10:12:23+00:00"
   },
   {
    "id": "bsci-whatif12-en",
@@ -6475,6 +6501,48 @@
     "at": "2026-12-30T06:11:07+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "ks-dukkeobi03_long",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi03_long/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_long/video.mp4",
+   "thumb_url": "",
+   "title": "두 사람 앞에 놓인 젓가락 세 벌 | 두꺼비집 3화 ‘꽝’",
+   "description": "오래된 아파트에서 31번 스위치가 올라가면, 누군가의 이름이 사라집니다.\n402호 아주머니는 저절로 켜지는 텔레비전이 고장 났다고 합니다. 그런데 수리기사 도윤의 눈에 먼저 들어온 건 아주머니가 자꾸 두드리는 빈 의자와, 두 사람 앞에 놓인 젓가락 세 벌입니다.\n\n인형극 느낌의 미스터리 애니메이션 ‘두꺼비집’ 3화입니다. 1·2화는 채널 동영상에서 볼 수 있습니다.\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 3화",
+    "두꺼비집 꽝",
+    "미스터리 단편",
+    "한국 애니메이션",
+    "3D 인형극",
+    "오래된 아파트",
+    "31번 스위치",
+    "402호"
+   ],
+   "kind": "long",
+   "parts": [
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_long/full/part00",
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_long/full/part01",
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_long/full/part02",
+    "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_long/full/part03"
+   ],
+   "full_sha256": "89b3e0c278b456a5f2d1be983e4bdc5ca0644587b9c32d2b7fdf7c3e3cabeaeb",
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-30T10:12:23+00:00",
+   "attempted_at": "2026-12-30T10:12:23+00:00",
+   "channel": "kstory",
+   "uploaded_at": "2026-12-30T10:12:31+00:00",
+   "method": "google",
+   "youtube_id": "bDvKpmbc9Ds",
+   "yt_privacy": "public",
+   "locked_private": false,
+   "youtube_url": "https://www.youtube.com/watch?v=bDvKpmbc9Ds"
   },
   {
    "id": "bsci-whatif01-en",
