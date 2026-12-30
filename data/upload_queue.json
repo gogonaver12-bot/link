@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:52:25+00:00",
+ "updated": "2026-12-30T03:53:09+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -6322,14 +6322,23 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-30T03:49:21+00:00",
-   "attempted_at": "2026-12-30T03:52:22+00:00",
-   "channel": "kstory",
-   "uploaded_at": "2026-12-30T03:52:25+00:00",
-   "method": "google",
    "youtube_id": "qaH1jhXbREU",
+   "youtube_url": "https://www.youtube.com/watch?v=qaH1jhXbREU",
+   "channel": "kstory",
+   "method": "google",
+   "uploaded_at": "2026-12-30T03:52:25+00:00",
+   "attempted_at": "2026-12-30T03:52:22+00:00",
    "yt_privacy": "public",
-   "locked_private": false,
-   "youtube_url": "https://www.youtube.com/watch?v=qaH1jhXbREU"
+   "stats": {
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public",
+    "duration_s": 327,
+    "is_short": false,
+    "at": "2026-12-30T03:55:01+00:00"
+   },
+   "locked_private": false
   },
   {
    "id": "ks-dukkeobi02_long",
