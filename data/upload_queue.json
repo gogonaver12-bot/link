@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:49:21+00:00",
+ "updated": "2026-12-30T03:52:25+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1634,33 +1634,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "ks-dukkeobi01_long",
-   "source": "kstory",
-   "lang": "ko",
-   "branch": "kstory-media",
-   "path": "dukkeobi01_long/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi01_long/video.mp4",
-   "thumb_url": "",
-   "title": "이름이 지워지면, 불이 꺼진다 | 두꺼비집 1화 '두 그릇'",
-   "description": "이 아파트에서는 가끔, 사람이 꺼진다.\n스위치 하나가 내려가면 이름 하나가 지워지고, 이름을 찾으면 불이 다시 켜진다.\n\n수리기사 도윤이 302호 할머니가 잃어버린 이름을 찾으러 간다.\n세 번째 밥은 누구 거였을까요? 댓글로 남겨 주세요.\n\n시리즈 '두꺼비집' 1화 '두 그릇'입니다.\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n효과음: \"Oculus Audio Pack 01\" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0. 잘라서 편집함.\n\n#두꺼비집 #미스터리 #애니메이션",
-   "tags": [
-    "두꺼비집",
-    "두꺼비집 1화",
-    "미스터리 애니메이션",
-    "감동 애니",
-    "단편 애니메이션",
-    "반전 이야기",
-    "옴니버스",
-    "아파트 괴담",
-    "한국 애니메이션"
-   ],
-   "kind": "long",
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-30T03:49:21+00:00"
   },
   {
    "id": "bsci-whatif12-en",
@@ -6322,6 +6295,41 @@
     "at": "2026-12-30T03:17:36+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "ks-dukkeobi01_long",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi01_long/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi01_long/video.mp4",
+   "thumb_url": "",
+   "title": "이름이 지워지면, 불이 꺼진다 | 두꺼비집 1화 '두 그릇'",
+   "description": "이 아파트에서는 가끔, 사람이 꺼진다.\n스위치 하나가 내려가면 이름 하나가 지워지고, 이름을 찾으면 불이 다시 켜진다.\n\n수리기사 도윤이 302호 할머니가 잃어버린 이름을 찾으러 간다.\n세 번째 밥은 누구 거였을까요? 댓글로 남겨 주세요.\n\n시리즈 '두꺼비집' 1화 '두 그릇'입니다.\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n효과음: \"Oculus Audio Pack 01\" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0. 잘라서 편집함.\n\n#두꺼비집 #미스터리 #애니메이션",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 1화",
+    "미스터리 애니메이션",
+    "감동 애니",
+    "단편 애니메이션",
+    "반전 이야기",
+    "옴니버스",
+    "아파트 괴담",
+    "한국 애니메이션"
+   ],
+   "kind": "long",
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-30T03:49:21+00:00",
+   "attempted_at": "2026-12-30T03:52:22+00:00",
+   "channel": "kstory",
+   "uploaded_at": "2026-12-30T03:52:25+00:00",
+   "method": "google",
+   "youtube_id": "qaH1jhXbREU",
+   "yt_privacy": "public",
+   "locked_private": false,
+   "youtube_url": "https://www.youtube.com/watch?v=qaH1jhXbREU"
   },
   {
    "id": "ks-dukkeobi02_long",
