@@ -103,7 +103,7 @@ def apply(items, found, shorts, at):
         st["is_short"] = sh
         st["at"] = at
         it["stats"] = st
-        if sh is False:
+        if sh is False and it.get("kind") != "long":
             it["reupload"] = True
         else:
             it.pop("reupload", None)

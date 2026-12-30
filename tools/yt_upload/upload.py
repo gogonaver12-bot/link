@@ -9,6 +9,7 @@
 사용: python tools/yt_upload/upload.py --id bs-story6_mirror_town --channel blocksull
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -42,6 +43,8 @@ def http(url, data=None, headers=None, method=None, timeout=600):
 
 
 def shorts_title(it):
+    if it.get("kind") == "long":
+        return (it.get("title_edit") or it["title"]).strip()[:100]
     t = (it.get("title_edit") or it["title"]).strip()[:90]
     return t if "#shorts" in t.lower() else (t + " #shorts")[:100]
 
@@ -101,6 +104,23 @@ def check_before_private(it, ch, access):
     raise RuntimeError("올리지 않고 멈췄어요: 채널의 영상을 끝까지 확인하지 못했어요")
 
 
+def get_video(it):
+    """올릴 파일을 받는다. 나눠 둔 큰 원본(parts)은 이어 붙이고, 적어 둔 sha256과 다르면 멈춘다."""
+    urls = it.get("parts") or [it["video_url"]]
+    buf = []
+    for u in urls:
+        code, _, b = http(u, timeout=300)
+        if code != 200 or not b:
+            raise RuntimeError(f"영상 파일을 못 받음 ({code})")
+        buf.append(b)
+    video = b"".join(buf)
+    if it.get("parts") and hashlib.sha256(video).hexdigest() != it.get("full_sha256"):
+        raise RuntimeError("영상 파일 조각이 원본과 달라 올리지 않았어요")
+    if len(video) < 10000:
+        raise RuntimeError("영상 파일을 못 받음 (너무 작음)")
+    return video
+
+
 def multipart(fields, files):
     b = uuid.uuid4().hex
     out = bytearray()
@@ -117,7 +137,7 @@ def via_uploadpost(it, ch, video, key):
     fields = [("user", ch.get("uploadpost_user") or ch["key"]), ("platform[]", "youtube"),
               ("title", shorts_title(it)), ("youtube_title", shorts_title(it)),
               ("description", clean_description(it.get("description", ""))), ("privacyStatus", it.get("privacy", "public")),
-              ("selfDeclaredMadeForKids", "false"), ("containsSyntheticMedia", "true"), ("categoryId", category(it))]
+              ("selfDeclaredMadeForKids", "true" if it.get("made_for_kids") else "false"), ("containsSyntheticMedia", "true"), ("categoryId", category(it))]
     fields += [("tags[]", t) for t in it.get("tags", [])]
     body, ctype = multipart(fields, [("video", Path(it["path"]).name, video, "video/mp4")])
     code, _, resp = http("https://api.upload-post.com/api/upload", body, {"Authorization": f"Apikey {key}", "Content-Type": ctype}, "POST", 900)
@@ -163,7 +183,7 @@ def via_google(it, ch, video, refresh):
         check_before_private(it, ch, access)
     meta = {"snippet": {"title": shorts_title(it), "description": clean_description(it.get("description", "")), "tags": it.get("tags", []),
                         "categoryId": category(it), "defaultLanguage": it.get("lang", "ko"), "defaultAudioLanguage": it.get("lang", "ko")},
-            "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+            "status": {"privacyStatus": it.get("privacy", "public"), "selfDeclaredMadeForKids": bool(it.get("made_for_kids")), "containsSyntheticMedia": True}}
     code, h, r = http("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                       json.dumps(meta).encode(), {"Authorization": f"Bearer {access}", "Content-Type": "application/json; charset=UTF-8",
                                                   "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))}, "POST", 60)
@@ -182,6 +202,7 @@ def main():
     ap.add_argument("--id", required=True)
     ap.add_argument("--channel", required=True)
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"], help="private: 비공개로 올려 두고 나중에 유튜브 앱에서 공개")
+    ap.add_argument("--kids", default="", choices=["", "yes", "no"], help="yes: 아동용, no: 아동용 아님. 비우면 아동용 아님(ask_kids 영상은 꼭 골라야 함)")
     a = ap.parse_args()
     q = json.loads(QUEUE.read_text(encoding="utf-8"))
     chs = {c["key"]: c for c in json.loads(CHANNELS.read_text(encoding="utf-8"))["channels"]}
@@ -192,6 +213,9 @@ def main():
     if it.get("status") == "uploaded":
         sys.exit(f"이미 올린 영상이에요 ({it.get('youtube_id')}) — 두 번 올리지 않아요")
 
+    if it.get("ask_kids") and not a.kids:
+        sys.exit("올리지 않았어요: 아동용인지 먼저 골라 주세요")
+    it["made_for_kids"] = a.kids == "yes"
     it["attempted_at"] = now()
     it["privacy"] = a.privacy
     upkey = os.getenv("UPLOADPOST_API_KEY", "").strip()
@@ -204,14 +228,12 @@ def main():
         it.update({"status": "failed", "error": f"채널 '{ch['name']}'은 구글 연결 뒤에만 올릴 수 있어요", "channel": a.channel})
     else:
         try:
-            code, _, video = http(it["video_url"], timeout=300)
-            if code != 200 or len(video) < 10000:
-                raise RuntimeError(f"영상 파일을 못 받음 ({code})")
+            video = get_video(it)
             res = via_google(it, ch, video, refresh) if refresh else via_uploadpost(it, ch, video, upkey)
             it.update({"status": "uploaded", "channel": a.channel, "uploaded_at": now(), **res})
             it.pop("error", None)
             if res.get("youtube_id"):
-                it["youtube_url"] = f"https://youtube.com/shorts/{res['youtube_id']}"
+                it["youtube_url"] = ("https://www.youtube.com/watch?v=" if it.get("kind") == "long" else "https://youtube.com/shorts/") + res["youtube_id"]
             if a.privacy == "public":  # 비공개로 올려 둔 영상은 다른 곳에도 퍼뜨리지 않음
                 it.update(cross_post(it, ch, video, upkey))
         except Exception as e:  # 다운로드/네트워크 오류도 대기열에 기록; 키 값은 남기지 않음

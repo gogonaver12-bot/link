@@ -23,7 +23,7 @@ def git(*a, check=True):
 
 def fetch(branch):
     ref = f"refs/remotes/origin/{branch}"
-    r = subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "--depth=1", "origin", f"+{branch}:{ref}"], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "--depth=1", "--filter=blob:limit=300k", "origin", f"+{branch}:{ref}"], capture_output=True, text=True)
     return ref if r.returncode == 0 else None
 
 
@@ -38,7 +38,7 @@ def raw(branch, path):
     return f"https://raw.githubusercontent.com/{REPO}/{branch}/{path}"
 
 
-META_LINES = ("태그:", "고정 댓글", "관련 동영상", "올릴 시간")
+META_LINES = ("태그:", "고정 댓글", "관련 동영상", "올릴 시간", "형식:", "아동용:")
 
 
 def parse_upload_txt(txt):
@@ -99,8 +99,17 @@ def items_dot(ref, branch, prefix="dp", source="dot"):
         for lang, vid, txt, suf in langs:
             title, desc, tags = folder, "", []
             t = show(ref, folder + "/" + txt)
+            extra = {}
             if t:
                 title, desc, tags = parse_upload_txt(t)
+                if re.search(r"^형식:\s*롱폼", t, re.M):
+                    extra["kind"] = "long"          # 쇼츠가 아닌 긴 영상: 제목에 #shorts를 붙이지 않음
+                if re.search(r"^아동용:\s*묻기", t, re.M):
+                    extra["ask_kids"] = True        # 올릴 때 아동용인지 앱에서 고름
+            parts = sorted(x for x in files if x.startswith(folder + "/full/part"))
+            if parts:                               # 100MB 넘는 원본은 나눠 둔 조각을 이어 붙여 올림(video.mp4는 미리보기)
+                extra["parts"] = [raw(branch, x) for x in parts]
+                extra["full_sha256"] = (show(ref, folder + "/full/sha256") or "").split(" ")[0].strip()
             src = f"{source}_{lang}" if source == "whatif" else source
             iid = f"{prefix}-{folder}{suf}"
             m = re.match(r"i18n/([a-z]{2})/(.+)$", folder)   # 다국어판(dp-i18n): i18n/<lang>/<편>/
@@ -108,7 +117,7 @@ def items_dot(ref, branch, prefix="dp", source="dot"):
                 lang = m.group(1); src = f"{source}_{lang}"; iid = f"{prefix}-{lang}-{m.group(2)}"
             yield {"id": iid, "source": src, "lang": lang, "branch": branch, "path": vid,
                    "video_url": raw(branch, vid), "thumb_url": raw(branch, thumb) if thumb else "",
-                   "title": title, "description": desc, "tags": tags}
+                   "title": title, "description": desc, "tags": tags, **extra}
 
 
 def main():
@@ -126,7 +135,7 @@ def main():
             prev = keep.get(it["id"], {})
             it["title"] = re.sub(r"\s+", " ", it["title"]).strip()[:100]
             it["tags"] = [str(t)[:30] for t in it["tags"]][:30]
-            it.update({"made_for_kids": False, "privacy": prev.get("privacy", "public") if prev.get("status") == "uploaded" else "public",
+            it.update({"made_for_kids": bool(prev.get("made_for_kids")) if prev.get("status") == "uploaded" else False, "privacy": prev.get("privacy", "public") if prev.get("status") == "uploaded" else "public",
                        "status": prev.get("status", "ready"), "added": prev.get("added") or datetime.now(timezone.utc).isoformat(timespec="seconds")})
             for k in ("youtube_id", "youtube_url", "channel", "method", "uploaded_at", "attempted_at", "error", "locked_private", "yt_privacy", "title_edit", "stats", "reupload", "cross"):
                 if prev.get(k):
