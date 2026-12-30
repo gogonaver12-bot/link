@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:12:31+00:00",
+ "updated": "2026-12-30T10:13:22+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1634,32 +1634,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "ks-dukkeobi03_teaser",
-   "source": "kstory",
-   "lang": "ko",
-   "branch": "kstory-media",
-   "path": "dukkeobi03_teaser/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_teaser/video.mp4",
-   "thumb_url": "",
-   "title": "복권만 남기고 아저씨가 사라졌다 | 두꺼비집 3화",
-   "description": "\"딱 한 장만.\" 402호 아저씨의 말이 끊기고 복권 한 장만 남았습니다.\n아주머니는 방금 누구와 싸웠는지 기억하지 못합니다.\n\n아저씨는 돌아올 수 있을까요? 전체 이야기는 채널에 들어와서 동영상 '두꺼비집 3화 꽝'으로 보세요.\n구독하시면 다음 화도 이어서 보실 수 있어요.\n\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
-   "tags": [
-    "두꺼비집",
-    "두꺼비집 3화",
-    "두꺼비집 꽝",
-    "미스터리 애니메이션",
-    "애니메이션 쇼츠",
-    "3D 인형극",
-    "31번 스위치",
-    "복권",
-    "402호"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-30T10:12:23+00:00"
   },
   {
    "id": "bsci-whatif12-en",
@@ -6535,14 +6509,48 @@
    "privacy": "public",
    "status": "uploaded",
    "added": "2026-12-30T10:12:23+00:00",
-   "attempted_at": "2026-12-30T10:12:23+00:00",
-   "channel": "kstory",
-   "uploaded_at": "2026-12-30T10:12:31+00:00",
-   "method": "google",
    "youtube_id": "bDvKpmbc9Ds",
+   "youtube_url": "https://www.youtube.com/watch?v=bDvKpmbc9Ds",
+   "channel": "kstory",
+   "method": "google",
+   "uploaded_at": "2026-12-30T10:12:31+00:00",
+   "attempted_at": "2026-12-30T10:12:23+00:00",
+   "yt_privacy": "public",
+   "locked_private": false
+  },
+  {
+   "id": "ks-dukkeobi03_teaser",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi03_teaser/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi03_teaser/video.mp4",
+   "thumb_url": "",
+   "title": "복권만 남기고 아저씨가 사라졌다 | 두꺼비집 3화",
+   "description": "\"딱 한 장만.\" 402호 아저씨의 말이 끊기고 복권 한 장만 남았습니다.\n아주머니는 방금 누구와 싸웠는지 기억하지 못합니다.\n\n아저씨는 돌아올 수 있을까요? 전체 이야기는 채널에 들어와서 동영상 '두꺼비집 3화 꽝'으로 보세요.\n구독하시면 다음 화도 이어서 보실 수 있어요.\n\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 3화",
+    "두꺼비집 꽝",
+    "미스터리 애니메이션",
+    "애니메이션 쇼츠",
+    "3D 인형극",
+    "31번 스위치",
+    "복권",
+    "402호"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-30T10:12:23+00:00",
+   "attempted_at": "2026-12-30T10:13:20+00:00",
+   "channel": "kstory",
+   "uploaded_at": "2026-12-30T10:13:22+00:00",
+   "method": "google",
+   "youtube_id": "vHuw_EYvYNs",
    "yt_privacy": "public",
    "locked_private": false,
-   "youtube_url": "https://www.youtube.com/watch?v=bDvKpmbc9Ds"
+   "youtube_url": "https://youtube.com/shorts/vHuw_EYvYNs"
   },
   {
    "id": "bsci-whatif01-en",
