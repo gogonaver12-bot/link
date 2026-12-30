@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:17:18+00:00",
+ "updated": "2026-12-30T17:17:47+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -720,31 +720,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-24T03:41:40+00:00"
-  },
-  {
-   "id": "body-bs12_muscle_cramp_music",
-   "source": "body",
-   "lang": "ko",
-   "branch": "bodyscience-media",
-   "path": "bs12_muscle_cramp_music/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs12_muscle_cramp_music/video.mp4",
-   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs12_muscle_cramp_music/thumb.jpg",
-   "title": "근육에 쥐가 나는 진짜 이유 (음악판) #쇼츠",
-   "description": "물·소금 부족만으로는 쥐를 다 설명하지 못해요. 특히 운동 중 쥐는 지친 근육에서 '그만' 신호가 약해진다는 신경 피로설이 유력하고, 원인은 아직 연구 중이에요.\n\n자다가, 운동하다가 쥐 나서 고생한 적 있죠? 미국 조사에선 어른 열에 셋이 밤에 다리 쥐를 겪었대요. 쥐는 근육이 내 뜻과 상관없이 꽉 수축한 채 안 풀리는 상태예요. 흔히 물이나 소금 부족 탓이라고 하죠. 그런 경우도 있지만 그것만으론 부족해요. 특히 운동 중 쥐는 신경 피로설이 유력해요. 근육엔 '더 당겨' 하는 센서와 '그만 당겨' 하는 센서가 있는데 근육이 지치면 '그만' 신호가 약해져요. 그러면 척수의 수축 명령이 멈추지 않아 근육이 그대로 굳어요. 원인은 아직 연구 중이고 여러 가지일 수 있어요. 유력한 답은 지친 근육의 브레이크가 약해졌다는 거예요.\n\n출처\n• 미국 NHANES 2005~2008 성인 조사: 지난 한 달 '잠들려 할 때 다리 쥐'를 경미(<15일/월) 24~25%, 중등도 이상(≥15일/월) 6% 보고 → 합쳐 약 30%('열에 셋') — 대본엔 '한 달 사이 밤에 다리 쥐'로 표기: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460850\n• 근육 쥐 = 일시적이지만 강하고 아픈 골격근의 불수의 수축. 운동 중 쥐의 원인·해결책은 아직 불확실; 일부는 수분·염분 균형과 관련된 근거, 일부는 근육 피로로 인한 비정상적 척수 반사 활동이 관여; 종류마다 기전이 다를 가능성: https://pubmed.ncbi.nlm.nih.gov/31696455/\n• 전향적 코호트 4건은 탈수·전해질 고갈 가설을 지지하지 않음; '신경근 조절 변화'가 주된 기전이라는 자료가 쌓이는 중(추가 근거 필요): https://pubmed.ncbi.nlm.nih.gov/18981039/\n• 신경근 이론: 피로 등이 α 운동신경에서 흥분·억제 자극의 불균형을 만듦; 피로가 근방추·골지건기관 발화율을 바꾸고 골지건기관의 억제가 줄어듦; 쥐는 여러 관절에 걸친 근육(종아리 비복근·햄스트링·대퇴사두근)에 흔함; 기전은 아직 논쟁 중: https://pmc.ncbi.nlm.nih.gov/articles/PMC8775277\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#쥐 #인체상식 #과학",
-   "tags": [
-    "쥐",
-    "근육 경련",
-    "다리 쥐",
-    "인체 상식",
-    "몸 상식",
-    "과학 상식",
-    "근육",
-    "신경"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-30T16:02:32+00:00"
   },
   {
    "id": "body-bs14_brain_freeze_music",
@@ -4985,14 +4960,14 @@
    "privacy": "private",
    "status": "uploaded",
    "added": "2026-12-30T16:02:32+00:00",
-   "channel": "bodyscience",
-   "attempted_at": "2026-12-30T17:17:14+00:00",
-   "uploaded_at": "2026-12-30T17:17:18+00:00",
-   "method": "google",
    "youtube_id": "UGocOPlkwbI",
+   "youtube_url": "https://youtube.com/shorts/UGocOPlkwbI",
+   "channel": "bodyscience",
+   "method": "google",
+   "uploaded_at": "2026-12-30T17:17:18+00:00",
+   "attempted_at": "2026-12-30T17:17:14+00:00",
    "yt_privacy": "private",
-   "locked_private": false,
-   "youtube_url": "https://youtube.com/shorts/UGocOPlkwbI"
+   "locked_private": false
   },
   {
    "id": "body-bs10_bruise_colors",
@@ -5117,6 +5092,39 @@
     "at": "2026-12-29T20:23:41+00:00"
    },
    "locked_private": false
+  },
+  {
+   "id": "body-bs12_muscle_cramp_music",
+   "source": "body",
+   "lang": "ko",
+   "branch": "bodyscience-media",
+   "path": "bs12_muscle_cramp_music/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs12_muscle_cramp_music/video.mp4",
+   "thumb_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/bodyscience-media/bs12_muscle_cramp_music/thumb.jpg",
+   "title": "근육에 쥐가 나는 진짜 이유 (음악판) #쇼츠",
+   "description": "물·소금 부족만으로는 쥐를 다 설명하지 못해요. 특히 운동 중 쥐는 지친 근육에서 '그만' 신호가 약해진다는 신경 피로설이 유력하고, 원인은 아직 연구 중이에요.\n\n자다가, 운동하다가 쥐 나서 고생한 적 있죠? 미국 조사에선 어른 열에 셋이 밤에 다리 쥐를 겪었대요. 쥐는 근육이 내 뜻과 상관없이 꽉 수축한 채 안 풀리는 상태예요. 흔히 물이나 소금 부족 탓이라고 하죠. 그런 경우도 있지만 그것만으론 부족해요. 특히 운동 중 쥐는 신경 피로설이 유력해요. 근육엔 '더 당겨' 하는 센서와 '그만 당겨' 하는 센서가 있는데 근육이 지치면 '그만' 신호가 약해져요. 그러면 척수의 수축 명령이 멈추지 않아 근육이 그대로 굳어요. 원인은 아직 연구 중이고 여러 가지일 수 있어요. 유력한 답은 지친 근육의 브레이크가 약해졌다는 거예요.\n\n출처\n• 미국 NHANES 2005~2008 성인 조사: 지난 한 달 '잠들려 할 때 다리 쥐'를 경미(<15일/월) 24~25%, 중등도 이상(≥15일/월) 6% 보고 → 합쳐 약 30%('열에 셋') — 대본엔 '한 달 사이 밤에 다리 쥐'로 표기: https://pmc.ncbi.nlm.nih.gov/articles/PMC5460850\n• 근육 쥐 = 일시적이지만 강하고 아픈 골격근의 불수의 수축. 운동 중 쥐의 원인·해결책은 아직 불확실; 일부는 수분·염분 균형과 관련된 근거, 일부는 근육 피로로 인한 비정상적 척수 반사 활동이 관여; 종류마다 기전이 다를 가능성: https://pubmed.ncbi.nlm.nih.gov/31696455/\n• 전향적 코호트 4건은 탈수·전해질 고갈 가설을 지지하지 않음; '신경근 조절 변화'가 주된 기전이라는 자료가 쌓이는 중(추가 근거 필요): https://pubmed.ncbi.nlm.nih.gov/18981039/\n• 신경근 이론: 피로 등이 α 운동신경에서 흥분·억제 자극의 불균형을 만듦; 피로가 근방추·골지건기관 발화율을 바꾸고 골지건기관의 억제가 줄어듦; 쥐는 여러 관절에 걸친 근육(종아리 비복근·햄스트링·대퇴사두근)에 흔함; 기전은 아직 논쟁 중: https://pmc.ncbi.nlm.nih.gov/articles/PMC8775277\n\n그림과 음악은 모두 코드로 만든 설명용 그림이에요. 의학적 진단·치료 정보가 아니에요.\n\n#쥐 #인체상식 #과학",
+   "tags": [
+    "쥐",
+    "근육 경련",
+    "다리 쥐",
+    "인체 상식",
+    "몸 상식",
+    "과학 상식",
+    "근육",
+    "신경"
+   ],
+   "made_for_kids": false,
+   "privacy": "private",
+   "status": "uploaded",
+   "added": "2026-12-30T16:02:32+00:00",
+   "attempted_at": "2026-12-30T17:17:44+00:00",
+   "channel": "bodyscience",
+   "uploaded_at": "2026-12-30T17:17:47+00:00",
+   "method": "google",
+   "youtube_id": "Oy0Z7MUnJng",
+   "yt_privacy": "private",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/Oy0Z7MUnJng"
   },
   {
    "id": "body-bs13_head_rush",
