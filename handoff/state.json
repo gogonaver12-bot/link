@@ -27,15 +27,15 @@
   },
   "gemini4": {
    "stuck": 0,
-   "at": "2026-12-30T15:19:56.492Z"
+   "at": "2026-12-30T21:32:07.598Z"
   },
   "nemotron": {
    "stuck": 0,
-   "at": "2026-12-30T15:23:08.645Z"
+   "at": "2026-12-30T21:32:08.019Z"
   },
   "gemini3": {
    "stuck": 0,
-   "at": "2026-12-30T15:20:43.974Z"
+   "at": "2026-12-30T21:32:16.398Z"
   },
   "geminilite": {
    "stuck": 0,
@@ -147,10 +147,10 @@
   "w-r2": {
    "tries": 0,
    "status": "todo",
-   "repeat": 2,
+   "repeat": 1,
    "ai": "gemini4",
-   "reviewer": "nemotron",
-   "at": "2026-12-30T15:23:08.652Z"
+   "reviewer": "gemini3",
+   "at": "2026-12-30T21:32:16.404Z"
   },
   "bs-long": {
    "tries": 1,
