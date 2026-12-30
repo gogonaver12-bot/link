@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:00:47+00:00",
+ "updated": "2026-12-30T03:13:37+00:00",
  "items": [
   {
    "id": "bs-story13_invisible",
@@ -1634,33 +1634,6 @@
    "privacy": "public",
    "status": "ready",
    "added": "2026-12-23T02:53:35+00:00"
-  },
-  {
-   "id": "ks-dukkeobi01",
-   "source": "kstory",
-   "lang": "ko",
-   "branch": "kstory-media",
-   "path": "dukkeobi01/video.mp4",
-   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi01/video.mp4",
-   "thumb_url": "",
-   "title": "이름이 지워지면, 불이 꺼진다 | 두꺼비집 1화 '두 그릇'",
-   "description": "이 아파트에서는 가끔, 사람이 꺼진다.\n할머니는 왜 밥을 두 그릇 펐는지 기억하지 못합니다.\n지워진 이름을 찾아야 302호에 다시 불이 켜집니다.\n\n그럼 세 번째 그릇은, 누구 걸까요? 댓글로 남겨 주세요.\n\n첫 번째 시리즈 '두꺼비집' 1화입니다. 다음 이야기는 2화에서 이어집니다.\n이 영상은 지어낸 이야기이며, 그림과 목소리는 컴퓨터로 만들었습니다.\n\n#두꺼비집 #미스터리 #애니메이션 #shorts",
-   "tags": [
-    "두꺼비집",
-    "두꺼비집 1화",
-    "미스터리 애니메이션",
-    "감동 애니",
-    "단편 애니메이션",
-    "반전 이야기",
-    "옴니버스",
-    "아파트 괴담",
-    "한국 애니메이션",
-    "이야기 쇼츠"
-   ],
-   "made_for_kids": false,
-   "privacy": "public",
-   "status": "ready",
-   "added": "2026-12-29T20:33:45+00:00"
   },
   {
    "id": "bsci-whatif12-en",
@@ -6278,6 +6251,41 @@
    },
    "reupload": true,
    "locked_private": false
+  },
+  {
+   "id": "ks-dukkeobi01",
+   "source": "kstory",
+   "lang": "ko",
+   "branch": "kstory-media",
+   "path": "dukkeobi01/video.mp4",
+   "video_url": "https://raw.githubusercontent.com/gogonaver12-bot/link/kstory-media/dukkeobi01/video.mp4",
+   "thumb_url": "",
+   "title": "이름을 찾으면, 불이 켜진다 | 두꺼비집 1화",
+   "description": "이 아파트에서는 가끔, 사람이 꺼진다.\n스위치 하나가 내려가면 이름 하나가 지워지고, 이름을 찾으면 불이 다시 켜진다.\n\n수리기사 도윤이 302호 할머니가 잃어버린 이름을 찾으러 간다.\n세 번째 밥은 누구 거였을까요? 댓글로 남겨 주세요.\n\n두꺼비집 1화 '두 그릇'\n그림은 코드로 그린 3D 애니메이션이고, 목소리는 AI로 만들었습니다.\n\n#두꺼비집 #단편애니메이션 #미스터리",
+   "tags": [
+    "두꺼비집",
+    "두꺼비집 1화",
+    "미스터리 애니메이션",
+    "감동 애니",
+    "단편 애니메이션",
+    "반전 이야기",
+    "옴니버스",
+    "아파트 괴담",
+    "한국 애니메이션",
+    "이야기 쇼츠"
+   ],
+   "made_for_kids": false,
+   "privacy": "public",
+   "status": "uploaded",
+   "added": "2026-12-29T20:33:45+00:00",
+   "attempted_at": "2026-12-30T03:13:34+00:00",
+   "channel": "kstory",
+   "uploaded_at": "2026-12-30T03:13:37+00:00",
+   "method": "google",
+   "youtube_id": "NRebxffdDG8",
+   "yt_privacy": "public",
+   "locked_private": false,
+   "youtube_url": "https://youtube.com/shorts/NRebxffdDG8"
   },
   {
    "id": "bsci-whatif01-en",
