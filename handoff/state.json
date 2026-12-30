@@ -19,23 +19,23 @@
   },
   "nvidia": {
    "stuck": 0,
-   "at": "2026-12-30T00:38:54.829Z"
+   "at": "2026-12-30T15:20:31.625Z"
   },
   "geminiflash": {
    "stuck": 0,
    "at": "2026-12-30T00:47:34.310Z"
   },
   "gemini4": {
-   "stuck": 2,
-   "at": "2026-12-30T00:32:12.701Z"
+   "stuck": 0,
+   "at": "2026-12-30T15:19:56.492Z"
   },
   "nemotron": {
    "stuck": 0,
-   "at": "2026-12-30T00:49:53.654Z"
+   "at": "2026-12-30T15:23:08.645Z"
   },
   "gemini3": {
-   "stuck": 1,
-   "at": "2026-12-29T19:18:14.318Z"
+   "stuck": 0,
+   "at": "2026-12-30T15:20:43.974Z"
   },
   "geminilite": {
    "stuck": 0,
@@ -138,20 +138,19 @@
    "at": "2026-12-28T20:44:44.868Z"
   },
   "w-r1": {
-   "tries": 0,
-   "status": "todo",
-   "repeat": 1,
-   "ai": "geminiflash",
-   "reviewer": "nemotron",
-   "at": "2026-12-30T00:49:53.658Z"
+   "tries": 1,
+   "status": "done",
+   "ai": "nvidia",
+   "reviewer": "gemini3",
+   "at": "2026-12-30T15:20:43.981Z"
   },
   "w-r2": {
    "tries": 0,
    "status": "todo",
-   "repeat": 3,
-   "ai": null,
-   "reviewer": null,
-   "at": "2026-12-30T00:32:12.705Z"
+   "repeat": 2,
+   "ai": "gemini4",
+   "reviewer": "nemotron",
+   "at": "2026-12-30T15:23:08.652Z"
   },
   "bs-long": {
    "tries": 1,
